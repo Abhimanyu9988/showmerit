@@ -6,4 +6,5 @@
 - Name only sources that really import.
 - The try-it box runs in the visitor's browser and saves nothing.
 - Run `python build.py && python tools/check.py` before pushing.
-- Never commit credentials. Sign-up and passwords can't run on GitHub Pages.
+- Never commit credentials. Sign-up and passwords can't run on GitHub Pages; Join the team runs on AWS (`join/`).
+- Never show member emails or notes on a page. Only names members chose to show.

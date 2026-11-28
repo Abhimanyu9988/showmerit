@@ -180,3 +180,15 @@ footer .wrap { padding-block: 16px 26px; display: flex; flex-wrap: wrap; justify
 .finding .proof { font-size: 14px; }
 .finding .proof a, .finding .when a { color: var(--ink); text-underline-offset: 3px; }
 .stub.broke span:first-child { background: var(--highlight); }
+
+/* Join the team */
+.join textarea { flex: 1 1 200px; min-width: 0; border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); font: 400 17px var(--body); padding: 10px 12px; resize: vertical; }
+.join .check { display: flex; gap: 8px; align-items: center; font-weight: 400; margin: 4px 0 8px; }
+.join .check input { flex: none; width: 20px; height: 20px; padding: 0; accent-color: var(--accent); }
+.join { margin-top: 16px; }
+.join label + div { margin-bottom: 8px; }
+.join .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.join-state { font-weight: 700; margin: 12px 0 0; }
+.team { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.team li { border: 1px solid var(--line); padding: 6px 12px; }
+@media (max-width: 440px) { .bar nav { gap: 12px; font-size: 14px; } .bar .wrap { gap: 10px; } }

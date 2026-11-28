@@ -15,6 +15,19 @@ OUT = ROOT / ("_preview" if "--preview" in sys.argv else "_site")
 PREVIEW = "--preview" in sys.argv
 SITE = "https://showmerit.com"
 GOATCOUNTER = "https://abhimanyu9988.goatcounter.com/count"
+JOIN_API = re.compile(r"https://[a-z0-9]{6,20}\.execute-api\.[a-z0-9-]+\.amazonaws\.com")
+
+
+def join_endpoint():
+    """The Join the team API, saved by the join workflow after it deploys. Until then the page and its links stay hidden."""
+    try:
+        found = json.loads((ROOT / "data/join.json").read_text()).get("endpoint", "")
+    except (OSError, ValueError, AttributeError):
+        return ""
+    return found if isinstance(found, str) and JOIN_API.fullmatch(found) else ""
+
+
+JOIN = join_endpoint()
 INDEXNOW_KEY = "12e28cedda84667ed629a944c5c211ea"            # public by design: Bing and other IndexNow engines read /<key>.txt to confirm the site is ours
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 GROUPS = [("owner", "Code owner"), ("std", "Standards"), ("fix", "Fixes and docs")]
@@ -264,7 +277,7 @@ def page(title, description, path, content, image="/share.png", kind="website", 
 <script data-goatcounter="{GOATCOUNTER}" async src="https://gc.zgo.at/count.js"></script>
 </head><body>
 <header class="bar"><div class="wrap"><a class="brand" href="/">ShowMerit</a>
-<nav><a href="/abhimanyu/">Profile</a><a href="/abhimanyu/articles/">Articles</a><a href="/abhimanyu/rechecks/">Rechecks</a></nav></div></header>
+<nav><a href="/abhimanyu/">Profile</a><a href="/abhimanyu/articles/">Articles</a><a href="/abhimanyu/rechecks/">Rechecks</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
 {content}
 <footer><div class="wrap"><span>ShowMerit. Every line links to its proof.</span><span>Free for now.</span></div></footer>
 </body></html>
@@ -400,6 +413,56 @@ def feed(profile, articles):
             f"{items}</channel></rss>\n")
 
 
+JOIN_HOME = """<section class="block wrap">
+<h2>Join the team</h2>
+<p class="lead">We test real tech, catch what breaks and tell everyone. Your ideas shape what we test next, and you hear first when something breaks.</p>
+<a class="button" href="/join/">Join the team</a>
+</section>
+"""
+
+
+def join_page():
+    content = f"""<main>
+<section class="hero"><div class="wrap">
+<h1>Join the <span class="mark">team</span>.</h1>
+<p>We test real tech, catch what breaks and tell everyone. Become an official member of the ShowMerit team.</p>
+<p id="join-state" class="join-state" aria-live="polite" hidden></p>
+</div></section>
+<section class="block wrap">
+<h2>What members get</h2>
+<ol class="steps">
+<li><b>Your voice counts</b>Tell us what to test or fix next. We read every note.</li>
+<li><b>You hear first</b>When a lab we proved stops working on a newer version, you get what broke and the workaround.</li>
+<li><b>Your name on the team</b>Show it on this page, or stay private. Your choice.</li>
+</ol>
+</section>
+<section class="block wrap">
+<h2>Join</h2>
+<form id="join-form" class="try join" data-api="{JOIN}" autocomplete="on">
+<label for="join-email">Email</label>
+<div><input id="join-email" name="email" type="email" maxlength="254" required placeholder="you@example.com"></div>
+<label for="join-name">Name <span class="note">(optional)</span></label>
+<div><input id="join-name" name="name" type="text" maxlength="60" autocomplete="name"></div>
+<label class="check"><input id="join-show" name="show_name" type="checkbox"> Show my name on the team page</label>
+<label for="join-note">What should we test or fix next? <span class="note">(optional)</span></label>
+<div><textarea id="join-note" name="note" maxlength="500" rows="3"></textarea></div>
+<div class="trap" aria-hidden="true"><label for="join-website">Leave this empty</label><input id="join-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div><button class="button" type="submit">Join the team</button></div>
+<p class="note">We email you once to confirm. We keep your email, name and note only to run the team and send team updates. Leave anytime with one click.</p>
+<p id="join-result" class="join-state" aria-live="polite" hidden></p>
+</form>
+</section>
+<section class="block wrap">
+<h2>The team</h2>
+<p class="lead">Members who chose to show their name.</p>
+<ul id="team" class="team"></ul>
+</section>
+</main>
+<script src="/join.js" defer></script>"""
+    return page("Join the ShowMerit team", "We test real tech, catch what breaks and tell everyone. Join the team: shape what we test next and hear first when something breaks.",
+                "/join/", content)
+
+
 def home(profile, rows, articles):
     picks = [r for r in rows if r["kind"] == "owner"][:2]
     picks += [r for r in rows if r["kind"] == "std"][:1] + [r for r in rows if r["kind"] == "fix"][:1]
@@ -426,7 +489,7 @@ def home(profile, rows, articles):
 <li><b>Every line keeps its proof</b>Readers can open the source behind any claim.</li>
 </ol>
 </section>
-<section class="block wrap">
+{JOIN_HOME if JOIN else ""}<section class="block wrap">
 <h2>Latest articles</h2>
 <ul class="ledger" style="margin-top:16px">{''.join(article_row(a) for a in articles[:3])}</ul>
 </section>
@@ -591,11 +654,14 @@ def main():
     write("/404.html", page("Page not found", "This page isn't on ShowMerit.", "/404.html",
                             '<main><section class="person wrap"><h1>Not here</h1><p>This page isn\'t on ShowMerit. '
                             f'<a href="/{slug}/">See a real profile</a>.</p></section></main>'))
+    if JOIN:
+        write("/join/", join_page())
     write("/llms.txt", llms(profile, articles))
     write("/feed.xml", feed(profile, articles))
     urls = [("/", today.isoformat()), (f"/{slug}/", today.isoformat()), (f"/{slug}/articles/", articles[0]["date"]),
             (f"/{slug}/rechecks/", max([f["date"] for f in findings] + [articles[0]["date"]]))]
     urls += [(a["url"], a["date"]) for a in articles]
+    urls += [("/join/", today.isoformat())] if JOIN else []
     sitemap = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sitemap}</urlset>\n')
     write(f"/{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
