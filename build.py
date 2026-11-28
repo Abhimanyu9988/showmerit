@@ -401,8 +401,7 @@ def feed(profile, articles):
 
 
 def home(profile, rows, articles):
-    picks = [r for r in rows if r["kind"] == "owner"][:2]
-    picks += [r for r in rows if r["kind"] == "std"][:1] + [r for r in rows if r["kind"] == "fix"][:1]
+    picks = sorted(rows, key=lambda r: (r["date"], r["number"]), reverse=True)[:4]   # newest merged work first
     content = f"""<main>
 <section class="hero"><div class="wrap">
 <h1>A profile where every claim links to its <span class="mark">proof</span>.</h1>
