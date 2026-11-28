@@ -1,0 +1,116 @@
+name: join
+# Join the team: tests on every change, deploys from main, and emails members once a day if a recheck found a broken lab.
+# Needs the repository variable JOIN_ROLE_ARN (the pipeline repo's infra/bootstrap output join_role_arn). Until it is set,
+# the deploy and alert jobs say so and stop, and the site keeps the join page hidden.
+on:
+  push:
+    branches: [main]
+    paths: ["join/**", "deploy/join/**", "tools/join_*.py", ".github/workflows/join.yml"]
+  pull_request:
+    paths: ["join/**", "deploy/join/**", "tools/join_*.py", ".github/workflows/join.yml"]
+  schedule: [{ cron: "41 6 * * *" }]   # after the site's daily refresh
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: join, cancel-in-progress: false }
+env:
+  AWS_REGION: eu-central-1
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python join/tests/test_app.py
+      - run: python tests/test_join_alerts.py
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_wrapper: false }
+      - run: terraform -chdir=deploy/join init -backend=false && terraform -chdir=deploy/join validate
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions: { contents: write, id-token: write, actions: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - id: ready
+        run: |
+          if [ -z "${{ vars.JOIN_ROLE_ARN }}" ]; then
+            echo "::notice::Join the team isn't set up yet: apply the pipeline repo's infra/bootstrap and set JOIN_ROLE_ARN."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else echo "go=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.ready.outputs.go == 'true'
+        uses: aws-actions/configure-aws-credentials@v4
+        with: { role-to-assume: "${{ vars.JOIN_ROLE_ARN }}", aws-region: "${{ env.AWS_REGION }}" }
+      - if: steps.ready.outputs.go == 'true'
+        uses: hashicorp/setup-terraform@v3
+        with: { terraform_wrapper: false }
+      - if: steps.ready.outputs.go == 'true'
+        name: Apply
+        run: |
+          acct=$(aws sts get-caller-identity --query Account --output text)
+          cd deploy/join
+          terraform init -input=false -backend-config="bucket=hero-pipeline-tfstate-$acct"
+          terraform apply -input=false -auto-approve -var "boundary=arn:aws:iam::$acct:policy/showmerit-join-boundary"
+          terraform output -json dkim_records > "$RUNNER_TEMP/dkim.json"
+          echo "ENDPOINT=$(terraform output -raw endpoint)" >> "$GITHUB_ENV"
+      - if: steps.ready.outputs.go == 'true'
+        name: Email signing records at Porkbun
+        run: python tools/join_dns.py "$RUNNER_TEMP/dkim.json"
+        env:
+          PORKBUN_API_KEY: ${{ secrets.PORKBUN_API_KEY }}
+          PORKBUN_SECRET_KEY: ${{ secrets.PORKBUN_SECRET_KEY }}
+      - if: steps.ready.outputs.go == 'true'
+        name: Ask AWS to let SES email anyone (once; AWS reviews it)
+        run: |
+          state=$(aws sesv2 get-account --query '[ProductionAccessEnabled, Details.ReviewDetails.Status]' --output text)
+          echo "SES: $state"
+          case "$state" in
+            True*|*PENDING*|*GRANTED*) echo "Already granted or under review." ;;
+            *) aws sesv2 put-account-details --production-access-enabled --mail-type MARKETING \
+                 --website-url https://showmerit.com --contact-language EN \
+                 --use-case-description "ShowMerit (showmerit.com) emails people who join its team on https://showmerit.com/join/. Every sign-up confirms by email first (double opt-in). Members get a welcome email and rare alerts when a lab behind one of our technical articles stops working on a newer software version. Every email has a one-click leave link and List-Unsubscribe headers. Expected volume is under 1,000 emails a month." ;;
+          esac
+      - if: steps.ready.outputs.go == 'true'
+        name: Show the join page once the API answers
+        run: |
+          case "$ENDPOINT" in https://*.execute-api.eu-central-1.amazonaws.com) ;; *) echo "Unexpected endpoint"; exit 1 ;; esac
+          curl -sf "$ENDPOINT/members" > /dev/null
+          printf '{"endpoint": "%s"}\n' "$ENDPOINT" > data/join.json
+          if git diff --quiet data/join.json; then echo "Endpoint unchanged."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Join the team: save the API address" data/join.json
+          git push origin HEAD:main
+          gh workflow run site.yml --ref main   # a push by this job's token doesn't start the site build by itself
+        env: { GH_TOKEN: "${{ github.token }}" }
+
+  alerts:
+    if: >-
+      !cancelled() && needs.test.result == 'success' && needs.deploy.result != 'failure' &&
+      github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    needs: [test, deploy]
+    runs-on: ubuntu-latest
+    permissions: { contents: read, id-token: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - id: ready
+        run: |
+          endpoint=$(python3 -c "import json;print(json.load(open('data/join.json')).get('endpoint',''))")
+          if [ -z "${{ vars.JOIN_ROLE_ARN }}" ] || [ -z "$endpoint" ]; then echo "::notice::Join the team isn't live yet."; echo "go=false" >> "$GITHUB_OUTPUT"
+          else echo "go=true" >> "$GITHUB_OUTPUT"; echo "ENDPOINT=$endpoint" >> "$GITHUB_ENV"; fi
+      - if: steps.ready.outputs.go == 'true'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: steps.ready.outputs.go == 'true'
+        run: pip install -r requirements.txt && python -c "import sys; sys.path.insert(0, 'tools'); import rechecks; rechecks.refresh()"
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+      - if: steps.ready.outputs.go == 'true'
+        uses: aws-actions/configure-aws-credentials@v4
+        with: { role-to-assume: "${{ vars.JOIN_ROLE_ARN }}", aws-region: "${{ env.AWS_REGION }}" }
+      - if: steps.ready.outputs.go == 'true'
+        run: python tools/join_alerts.py showmerit-join "$ENDPOINT"
