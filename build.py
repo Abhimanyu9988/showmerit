@@ -110,6 +110,11 @@ def load_findings():
         found = json.loads((ROOT / "data/recheck-findings.json").read_text()).get("findings") or []
     except (OSError, ValueError, AttributeError):
         return []
+    try:   # tools/refresh.py saves whether each linked upstream item is done; missing or broken means "use the file"
+        upstream = json.loads((ROOT / "data/upstream.json").read_text())
+        upstream = upstream if isinstance(upstream, dict) else {}
+    except (OSError, ValueError):
+        upstream = {}
     out = []
     for f in found:
         if not isinstance(f, dict) or not all(isinstance(f.get(k), str) and f[k] for k in ("article", "date", "run", "what")):
@@ -121,7 +126,10 @@ def load_findings():
                   and FINDING_LINK.fullmatch(i["url"]) and isinstance(i.get("label"), str)]
         if len(issues) != len(f.get("issues") or []):
             continue
-        out.append({**f, "issues": issues, "status": f.get("status") if f.get("status") in ("open", "fixed") else "open"})
+        status = f.get("status") if f.get("status") in ("open", "fixed") else "open"
+        if any(upstream.get(i["url"], {}).get("done") is True for i in issues):   # merged or closed as completed upstream
+            status = "fixed"
+        out.append({**f, "issues": issues, "status": status})
     return sorted(out, key=lambda f: f["date"], reverse=True)
 
 

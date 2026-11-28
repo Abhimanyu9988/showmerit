@@ -2,6 +2,7 @@
 import json
 import os
 import pathlib
+import re
 import urllib.parse
 import urllib.request
 
@@ -55,12 +56,30 @@ def credly():
         print(f"  {row['issued']} {row['expires']} {row['name']}")
 
 
+def upstream():
+    """Whether each issue or pull request a recheck finding links is done upstream: merged, or closed as completed.
+    build.py marks a finding "Fixed upstream" from this, so the badge never waits for someone to edit it by hand."""
+    findings = json.loads((ROOT / "data/recheck-findings.json").read_text()).get("findings") or []
+    urls = {i["url"] for f in findings for i in f.get("issues") or [] if isinstance(i, dict) and isinstance(i.get("url"), str)}
+    headers = {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"}
+    state = {}
+    for url in sorted(urls):
+        found = re.fullmatch(r"https://github\.com/([\w.-]+/[\w.-]+)/(?:issues|pull)/(\d+)", url)
+        if not found:
+            continue
+        item = fetch(f"https://api.github.com/repos/{found[1]}/issues/{found[2]}", headers)
+        merged = bool((item.get("pull_request") or {}).get("merged_at"))
+        state[url] = {"done": merged or (item.get("state") == "closed" and item.get("state_reason") == "completed")}
+    (ROOT / "data/upstream.json").write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
+    print(f"Upstream: {sum(s['done'] for s in state.values())} of {len(state)} linked items done")
+
+
 def rechecks():
     import rechecks as found          # the lab recheck results, from the pipeline repo's public analytics branch
     found.refresh()
 
 
-for source in (github, credly, rechecks):
+for source in (github, credly, rechecks, upstream):
     try:
         source()
     except (OSError, ValueError, KeyError) as error:
