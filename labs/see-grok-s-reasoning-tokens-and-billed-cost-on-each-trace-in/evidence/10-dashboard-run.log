@@ -1,16 +1,5 @@
 # Second run of this lab, 30 Nov 2026 (GitHub Actions run 46438200405), with the app's usage metrics on for the Splunk dashboard.
 # The workflow log shows the end of each script's output; the account is masked.
-# Dashboard check. The run's per-group figures below (6 calls each, HERO_MEASURE lines), summed:
-#   reasoning tokens  6 x (173.2 + 366.2 + 176.5 + 347.3) = 6379.2
-#   answer tokens     6 x (15.8 + 15.3 + 17 + 15.7)       = 382.8
-#   reasoning share   6379.2 / (6379.2 + 382.8)           = 94.3 %
-#   billed USD per 1,000 calls, low  (1.89 + 1.917) / 2   = 1.9035 (from rounded group figures)
-#   billed USD per 1,000 calls, high (3.045 + 2.934) / 2  = 2.9895
-#   check against Splunk's total: 12 x 1.903 / 1000 + 12 x 2.990 / 1000 = 0.058716
-# Read back from Splunk (SignalFlow API, the run's deployment.environment, after the run), the metrics the app sent:
-#   grok.calls 24, grok.usage.tokens reasoning 6379, answer 383, grok.usage.cost_usd 0.058716
-# The dashboard shows 94.3 %, $1.903 (low) and $2.990 (high).
-#
 $ [reproduce] exit 0 after 145s
 [... earlier output cut ...]
 NE mode=plain efforts=low,high calls=6 failed=0
@@ -128,3 +117,26 @@ fixed-high: 6 of 6 traces in Splunk APM; chat span output_tokens avg 15.7; chat 
 HERO_MEASURE: trace_output_tokens[fixed-high]=15.7
 HERO_MEASURE: chat_spans_with_usage[fixed-high]=6
 HERO_RESULT: fixed
+
+# Dashboard check (the figures this sums are the HERO_MEASURE lines above, quoted here):
+#   HERO_MEASURE: completion_tokens[plain-low]=15.8
+#   HERO_MEASURE: reasoning_tokens[plain-low]=173.2
+#   HERO_MEASURE: billed_usd_per_1000_calls[plain-low]=1.89
+#   HERO_MEASURE: completion_tokens[plain-high]=15.3
+#   HERO_MEASURE: reasoning_tokens[plain-high]=366.2
+#   HERO_MEASURE: billed_usd_per_1000_calls[plain-high]=3.045
+#   HERO_MEASURE: completion_tokens[fixed-low]=17
+#   HERO_MEASURE: reasoning_tokens[fixed-low]=176.5
+#   HERO_MEASURE: billed_usd_per_1000_calls[fixed-low]=1.917
+#   HERO_MEASURE: completion_tokens[fixed-high]=15.7
+#   HERO_MEASURE: reasoning_tokens[fixed-high]=347.3
+#   HERO_MEASURE: billed_usd_per_1000_calls[fixed-high]=2.934
+# Summed over the 4 groups of 6 calls:
+#   reasoning tokens  6 x (173.2 + 366.2 + 176.5 + 347.3) = 6379.2
+#   answer tokens     6 x (15.8 + 15.3 + 17 + 15.7)       = 382.8
+#   reasoning share   6379.2 / (6379.2 + 382.8)           = 94.3 %
+#   billed USD per 1,000 calls, low  (1.89 + 1.917) / 2   = 1.9035 (from rounded group figures)
+#   billed USD per 1,000 calls, high (3.045 + 2.934) / 2  = 2.9895
+# Read back from Splunk after the run (SignalFlow API, this run's deployment.environment), the metrics the app sent:
+#   grok.calls 24, grok.usage.tokens reasoning 6379, answer 383, grok.usage.cost_usd 0.058716
+# The dashboard shows 94.3 %, $1.903 (low) and $2.990 (high); 12 x 1.903 / 1000 + 12 x 2.990 / 1000 = 0.058716.
