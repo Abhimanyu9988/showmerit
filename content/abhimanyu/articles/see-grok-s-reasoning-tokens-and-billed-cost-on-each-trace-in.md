@@ -174,7 +174,7 @@ A trace shows one call at a time. To see a whole run at once, I ran the lab a se
 
 _The second run in Splunk. Each column is a 5-second window: reasoning tokens in pink, the answer in blue. Reasoning was 94.3% of billed output, and 1,000 calls would cost $1.903 at low effort and $2.990 at high._
 
-The dashboard's numbers match the run's own log ([evidence](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/see-grok-s-reasoning-tokens-and-billed-cost-on-each-trace-in/evidence/10-dashboard-run.log)). The app sends the metrics as delta counters. Splunk treats the first value of a cumulative counter as a starting point and doesn't count it, which would leave each series' first window off the chart.
+The dashboard's numbers match the run's own per-call figures; the sums are at the top of its log ([evidence](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/see-grok-s-reasoning-tokens-and-billed-cost-on-each-trace-in/evidence/10-dashboard-run.log)). The app sends the metrics as delta counters, every 5 seconds; the code is in `k8s/20-asker.yaml`.
 
 ## Try it yourself
 
