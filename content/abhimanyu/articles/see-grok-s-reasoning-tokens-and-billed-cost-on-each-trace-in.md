@@ -1,7 +1,8 @@
 ---
 title: See Grok's Reasoning Tokens and Billed Cost on Each Trace in Splunk APM
-description: 'grok-4.7 on EKS, traced with OpenTelemetry into Splunk APM: xAI reports reasoning tokens apart from completion
-  tokens. A span processor puts them and xAI''s billed cost on each chat span; all 12 enriched traces matched xAI''s numbers.'
+description: 'An app on EKS calls grok-4.7, traced with OpenTelemetry into Splunk APM: xAI reports reasoning tokens apart
+  from completion tokens. A span processor puts them and xAI''s billed cost on each chat span; all 12 enriched traces matched
+  xAI''s numbers.'
 date: '2026-11-30'
 linkedin_date: '2026-11-30'
 author: Abhimanyu Bajaj
@@ -32,7 +33,7 @@ linkedin: 'A 20-token answer. 166 tokens of thinking.
   → xai.usage.cost_usd (xAI''s billed cost)
 
 
-  24 calls to grok-4.7 on EKS, traced into Splunk APM:
+  24 calls to grok-4.7 from an app on EKS, traced into Splunk APM:
 
   → reasoning was 91.2 to 95.9% of billed output (group averages)
 
