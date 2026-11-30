@@ -23,9 +23,9 @@ linkedin: "Your monitoring backend goes down. Then the server holding your waiti
   \ OpenTelemetry Collector had accepted never arrived.\n→ Queue on disk: the new pod brought back 1,120 and 1,095 spans and\
   \ delivered every span it had accepted.\n\nThe fix is one line in the exporter, plus the file_storage extension on a directory\
   \ that outlives the pod:\nsending_queue:\n  storage: file_storage\n\nWhat I took away:\n→ A queue on disk keeps what the\
-  \ OpenTelemetry Collector already accepted through a restart.\n→ It can't save spans sent while no pod was accepting them:\
-  \ 288 to 325 per run here.\n→ Give it a directory that outlives the pod, and one OpenTelemetry Collector per directory.\n\
-  \nEvery config and raw count, from a throwaway AWS account:\n\nhttps://showmerit.com/abhimanyu/articles/opentelemetry-collector-restarts-mid-outage-file-storage/\n\
+  \ OpenTelemetry Collector already accepted through a restart.\n→ It can't save spans the OpenTelemetry Collector never accepted:\
+  \ 288 to 325 per run here, mostly sent while no pod was up.\n→ Give it a directory that outlives the pod, and one OpenTelemetry\
+  \ Collector per directory.\n\nEvery config and raw count, from a throwaway AWS account:\n\nhttps://showmerit.com/abhimanyu/articles/opentelemetry-collector-restarts-mid-outage-file-storage/\n\
   \nIs your OpenTelemetry Collector's queue in memory or on disk?\n\nI work at Splunk, part of Cisco. Views are my own.\n\n\
   #OpenTelemetry #Observability #Kubernetes #showmerit"
 ---
@@ -44,7 +44,7 @@ A node drain, an eviction or a rollout can land during a backend incident. So I 
 - telemetrygen sent spans to a gateway Collector (contrib 0.165.0), one span per request: 60 a second before the outage, measured in every run.
 - About 10 seconds in, the gateway's export target went away. That's a small relay Collector, scaled to 0.
 - About 30 seconds in, I deleted the gateway's pod. The script starts the delete at 25 seconds; reading the gateway first and a 1-second wait put it at 29 to 30 seconds. A one-pod StatefulSet started the replacement on the same node.
-- The relay came back 40 seconds in, or 2 seconds after the old pod was gone if that was later, so the old pod couldn't send its queue on its way out.
+- The relay was set to come back 40 seconds in, but the script waited until the old pod was gone, so the old pod couldn't send its queue on its way out. In these runs the old pod was gone at 41 to 45 seconds, and the relay was scaled back at 44 to 49 seconds and ready at 46 to 51 seconds: outages of 32 to 38 seconds.
 
 Both configs are the queue I sized in [last week's batching lab](https://showmerit.com/abhimanyu/articles/batch-processor-deprecated-size-sending-queue-in-items/): exporter batching, `sizer: items`, `queue_size: 100000`. The only change is where the queue lives. Two runs each.
 
