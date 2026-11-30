@@ -75,7 +75,7 @@ _One call in Splunk APM from the 30 Nov 2026 lab run: 20 output tokens, 166 reas
 
 - **A token** is a small piece of text. AI providers count and bill in tokens: input tokens for what you send, output tokens for what comes back.
 - **Reasoning tokens** are output the model writes for itself and never shows you. In this lab, every grok-4.7 call reasoned, at `reasoning_effort` low and at high.
-- **A trace** is the record of one request in your app. Each step inside it is a **span**. The OpenTelemetry OpenAI instrumentation (`opentelemetry-instrumentation-openai-v2` 2.4b0) gives every Grok call a `chat` span with its token counts, because the app calls xAI through the OpenAI client at `https://api.x.ai/v1`.
+- **A trace** is the record of one request in your app. Each step inside it is a **span**. The OpenTelemetry OpenAI instrumentation (`opentelemetry-instrumentation-openai-v2` 2.4b0) gives every Grok call a `chat` span with its token counts, because the app calls xAI through the OpenAI Python client.
 - **Splunk APM** is where those traces land, so you can open any call and see what it did.
 
 ## What I tested
@@ -162,9 +162,9 @@ The lab read all 24 traces back from Splunk APM. In the 12 fixed calls, every ch
 
 _The same call's billed cost on its span: $0.001872._
 
-![xAI console request log listing the lab's grok-4.7 calls by time and request ID](/abhimanyu/articles/see-grok-s-reasoning-tokens-and-billed-cost-on-each-trace-in/xai-logs.png)
+![Screenshot of the xAI console's Logs page](/abhimanyu/articles/see-grok-s-reasoning-tokens-and-billed-cost-on-each-trace-in/xai-logs.png)
 
-_xAI's request log for the lab's key, listing its grok-4.7 calls._
+_The xAI console's Logs page._
 
 ## Try it yourself
 
@@ -179,9 +179,10 @@ export AWS_REGION=eu-central-1   # with AWS credentials already configured
 terraform init && terraform apply
 ./reproduce.sh   # plain: the instrumentation only
 ./fix.sh         # the span processor, then every trace read back from Splunk APM
+./cleanup.sh && terraform destroy   # remove what the lab created
 ```
 
-Use a separate xAI key with a spending limit, and pass it to the pod as a Kubernetes secret, the way `reproduce.sh` does. Everything here ran in a throwaway AWS account that was destroyed after the run.
+Use a separate xAI key with a spending limit, and pass it to the pod as a Kubernetes secret, the way `reproduce.sh` does. After my run, `cleanup.sh` and `terraform destroy` removed everything the lab created (17 resources).
 
 ## What to take away
 
