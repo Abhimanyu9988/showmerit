@@ -20,12 +20,18 @@ data:
     #   response: gen_ai.usage.reasoning.output_tokens (the OpenTelemetry GenAI attribute) and xai.usage.cost_usd (this
     #   app's own attribute: xAI's billed cost_in_usd_ticks / 10,000,000,000). The chat span is held until the response is
     #   back, then exported with both added.
+    # Both modes also send the app's own usage metrics (OTLP delta counters, every 5 s) so a Splunk dashboard can chart them: grok.usage.tokens
+    #   by token_type (input, cached_input, answer, reasoning), grok.usage.cost_usd, and grok.calls by outcome, each by effort
+    #   and mode. They come from the same response as the CALL line and never touch the spans. A METRICS line at the end
+    #   prints the totals the app recorded, to compare with the CALL lines.
     # It must never print the API key.
     import json, os, sys, time
 
     from openai import OpenAI
     from opentelemetry import trace
     from opentelemetry.instrumentation.openai_v2 import OpenAIInstrumentor
+    from opentelemetry.sdk.metrics import Counter, MeterProvider
+    from opentelemetry.sdk.metrics.export import AggregationTemporality, InMemoryMetricReader, PeriodicExportingMetricReader
     from opentelemetry.sdk.resources import Resource
     from opentelemetry.sdk.trace import ReadableSpan, SpanProcessor, SynchronousMultiSpanProcessor, TracerProvider
     from opentelemetry.sdk.trace.export import BatchSpanProcessor, SimpleSpanProcessor, SpanExporter, SpanExportResult
@@ -77,9 +83,9 @@ data:
         def force_flush(self, timeout_millis=30000):
             return self.delegate.force_flush(timeout_millis)
 
-    provider = TracerProvider(resource=Resource.create({"service.name": "grok-asker",
-                                                        "deployment.environment": os.environ.get("LAB_ENV", "check"),
-                                                        "lab.run": os.environ.get("LAB_RUN", "check")}))
+    resource = Resource.create({"service.name": "grok-asker", "deployment.environment": os.environ.get("LAB_ENV", "check"),
+                                "lab.run": os.environ.get("LAB_RUN", "check")})
+    provider = TracerProvider(resource=resource)
     exporters = SynchronousMultiSpanProcessor()
     exporters.add_span_processor(SimpleSpanProcessor(PrintSpans()))
     endpoint = os.environ.get("OTLP_ENDPOINT", "")
@@ -87,6 +93,19 @@ data:
         from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
         exporters.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(endpoint=endpoint.rstrip("/") + "/v1/traces")))
     usage = AddUsage(exporters)
+    readers = [InMemoryMetricReader()]
+    if endpoint:
+        from opentelemetry.exporter.otlp.proto.http.metric_exporter import OTLPMetricExporter
+        # Delta, not cumulative: Splunk keeps the first value of a cumulative counter only as its baseline, which would
+        # drop each series' first window from the dashboard. Delta points are counted whole.
+        readers.append(PeriodicExportingMetricReader(OTLPMetricExporter(endpoint=endpoint.rstrip("/") + "/v1/metrics",
+                                                                        preferred_temporality={Counter: AggregationTemporality.DELTA}),
+                                                     export_interval_millis=5000))
+    meters = MeterProvider(resource=resource, metric_readers=readers)
+    meter = meters.get_meter("grok-asker")
+    m_tokens = meter.create_counter("grok.usage.tokens", unit="{token}", description="Tokens xAI reported for each call")
+    m_cost = meter.create_counter("grok.usage.cost_usd", unit="USD", description="xAI billed cost: cost_in_usd_ticks / 1e10")
+    m_calls = meter.create_counter("grok.calls", unit="{call}", description="Calls to xAI, by outcome")
     provider.add_span_processor(usage)
     trace.set_tracer_provider(provider)
     OpenAIInstrumentor().instrument(tracer_provider=provider)
@@ -115,6 +134,7 @@ data:
                 except Exception as e:                         # the run reports it and goes on; the scripts count failures
                     failed += 1
                     usage.add(tid, {})
+                    m_calls.add(1, {"effort": effort, "mode": MODE, "outcome": "error"})
                     print("ERROR " + json.dumps({"effort": effort, "call": i, "error": f"{type(e).__name__}: {str(e)[:300]}"}), flush=True)
                     continue
                 ms = round((time.time() - t0) * 1000)
@@ -124,6 +144,14 @@ data:
                 if MODE == "fixed":
                     usage.add(tid, {"gen_ai.usage.reasoning.output_tokens": reasoning,
                                     **({"xai.usage.cost_usd": int(ticks) / TICKS_PER_USD} if ticks is not None else {})})
+                dims = {"effort": effort, "mode": MODE}
+                m_calls.add(1, {**dims, "outcome": "ok"})
+                cached = int(pdet.get("cached_tokens") or 0)
+                for kind, n in (("input", int(u.get("prompt_tokens") or 0) - cached), ("cached_input", cached),
+                                ("answer", int(u.get("completion_tokens") or 0)), ("reasoning", reasoning)):
+                    m_tokens.add(n, {**dims, "token_type": kind})
+                if ticks is not None:
+                    m_cost.add(int(ticks) / TICKS_PER_USD, dims)
                 answer = (r.choices[0].message.content or "").strip()
                 print("CALL " + json.dumps({
                     "mode": MODE, "effort": effort, "call": i, "model": r.model, "ms": ms, "trace_id": format(tid, "032x"),
@@ -135,6 +163,16 @@ data:
 
     provider.force_flush(30_000)
     provider.shutdown()
+    totals = {}
+    for rm in readers[0].get_metrics_data().resource_metrics:
+        for sm in rm.scope_metrics:
+            for m in sm.metrics:
+                for dp in m.data.data_points:
+                    a = dict(dp.attributes)
+                    key = m.name + ("." + a["token_type"] if "token_type" in a else "") + ("." + a["outcome"] if "outcome" in a else "")
+                    totals[key] = round(totals.get(key, 0) + dp.value, 6)
+    meters.shutdown()                                  # the periodic reader sends its last batch here
+    print("METRICS " + json.dumps(dict(sorted(totals.items()))), flush=True)
     print(f"DONE mode={MODE} efforts={','.join(EFFORTS)} calls={CALLS} failed={failed}", flush=True)
     sys.exit(0)
 ---

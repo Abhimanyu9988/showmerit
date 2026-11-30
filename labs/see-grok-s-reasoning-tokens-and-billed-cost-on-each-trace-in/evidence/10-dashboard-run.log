@@ -1,0 +1,142 @@
+# Second run of this lab, 30 Nov 2026 (GitHub Actions run 46438200405), with the app's usage metrics on for the Splunk dashboard.
+# The workflow log shows the end of each script's output; the account is masked.
+$ [reproduce] exit 0 after 145s
+[... earlier output cut ...]
+NE mode=plain efforts=low,high calls=6 failed=0
+plain: 12 calls answered, 24 spans printed, in 80 s including pip install
+plain: metrics sent: {"grok.calls.ok": 12, "grok.usage.cost_usd": 0.02961, "grok.usage.tokens.answer": 187, "grok.usage.tokens.cached_input": 13824, "grok.usage.tokens.input": 1080, "grok.usage.tokens.reasoning": 3236}
+plain: metrics match the CALL lines: yes
+plain: per call (xAI usage | the instrumentation's chat span):
+  low #1 2201 ms | prompt 1242 cached 1152 completion 11 reasoning 156 total 1409 | billed ticks 17580000 list-price ticks 11820000 (cached prompt tokens: not priced) | span input 1242 output 11 | answer 56 chars: The dashboard is most likely double-counting each order.
+  high #1 4987 ms | prompt 1242 cached 1152 completion 22 reasoning 380 total 1644 | billed ticks 31680000 list-price ticks 25920000 (cached prompt tokens: not priced) | span input 1242 output 22 | answer 116 chars: The dashboard is most likely double-counting each order, usually from 
+  low #2 2787 ms | prompt 1242 cached 1152 completion 21 reasoning 127 total 1390 | billed ticks 16440000 list-price ticks 10680000 (cached prompt tokens: not priced) | span input 1242 output 21 | answer 104 chars: The dashboard is most likely double-counting each order (duplicate eve
+  high #2 3913 ms | prompt 1242 cached 1152 completion 11 reasoning 245 total 1498 | billed ticks 22920000 list-price ticks 17160000 (cached prompt tokens: not priced) | span input 1242 output 11 | answer 56 chars: The dashboard is most likely double-counting each order.
+  low #3 3012 ms | prompt 1242 cached 1152 completion 11 reasoning 187 total 1440 | billed ticks 19440000 list-price ticks 13680000 (cached prompt tokens: not priced) | span input 1242 output 11 | answer 56 chars: The dashboard is most likely double-counting each order.
+  high #3 4350 ms | prompt 1242 cached 1152 completion 18 reasoning 276 total 1536 | billed ticks 25200000 list-price ticks 19440000 (cached prompt tokens: not priced) | span input 1242 output 18 | answer 83 chars: The dashboard is most likely double-counting each order due to a data 
+  low #4 4385 ms | prompt 1242 cached 1152 completion 24 reasoning 230 total 1496 | billed ticks 22800000 list-price ticks 17040000 (cached prompt tokens: not priced) | span input 1242 output 24 | answer 128 chars: The dashboard is almost certainly double-counting each order, usually 
+  high #4 5686 ms | prompt 1242 cached 1152 completion 21 reasoning 392 total 1655 | billed ticks 32340000 list-price ticks 26580000 (cached prompt tokens: not priced) | span input 1242 output 21 | answer 98 chars: The dashboard is most likely double-counting each order because of a d
+  low #5 2822 ms | prompt 1242 cached 1152 completion 11 reasoning 176 total 1429 | billed ticks 18780000 list-price ticks 13020000 (cached prompt tokens: not priced) | span input 1242 output 11 | answer 56 chars: The dashboard is most likely double-counting each order.
+  high #5 9209 ms | prompt 1242 cached 1152 completion 9 reasoning 612 total 1863 | billed ticks 44820000 list-price ticks 39060000 (cached prompt tokens: not priced) | span input 1242 output 9 | answer 44 chars: The dashboard is double-counting each order.
+  low #6 3022 ms | prompt 1242 cached 1152 completion 17 reasoning 163 total 1422 | billed ticks 18360000 list-price ticks 12600000 (cached prompt tokens: not priced) | span input 1242 output 17 | answer 91 chars: The dashboard is most likely double-counting each order due to duplica
+  high #6 4524 ms | prompt 1242 cached 1152 completion 11 reasoning 292 total 1545 | billed ticks 25740000 list-price ticks 19980000 (cached prompt tokens: not priced) | span input 1242 output 11 | answer 56 chars: The dashboard is most likely double-counting each order.
+== Figures, plain
+plain-low: 6 calls, completion_tokens avg 15.8, reasoning_tokens avg 173.2 (min 127, max 230), cached prompt tokens avg 1152, reasoning counted apart 1, chat span output_tokens avg 15.8, chat spans carrying reasoning.output_tokens 0
+plain-low: unseen output 91.5 % (min 85.8, max 94.4), billed USD per 1,000 calls 1.89 (min 1.644, max 2.28), list-price reconstruction of the full usage 1.314 (within 1% of the bill in 0 of 6 calls; calls with cached prompt tokens: 6), span-only estimate 2.579, median 2822 ms, failed 0
+HERO_MEASURE: completion_tokens[plain-low]=15.8
+HERO_MEASURE: reasoning_tokens[plain-low]=173.2
+HERO_MEASURE: reasoning_counted_apart[plain-low]=1
+HERO_MEASURE: unseen_output_pct[plain-low]=91.5
+HERO_MEASURE: billed_usd_per_1000_calls[plain-low]=1.89
+HERO_MEASURE: recon_match_calls[plain-low]=0
+HERO_MEASURE: span_estimate_usd_per_1000_calls[plain-low]=2.579
+HERO_MEASURE: calls_failed[plain-low]=0
+plain-high: 6 calls, completion_tokens avg 15.3, reasoning_tokens avg 366.2 (min 245, max 612), cached prompt tokens avg 1152, reasoning counted apart 1, chat span output_tokens avg 15.3, chat spans carrying reasoning.output_tokens 0
+plain-high: unseen output 95.7 % (min 93.9, max 98.6), billed USD per 1,000 calls 3.045 (min 2.292, max 4.482), list-price reconstruction of the full usage 2.469 (within 1% of the bill in 0 of 6 calls; calls with cached prompt tokens: 6), span-only estimate 2.576, median 4524 ms, failed 0
+HERO_MEASURE: completion_tokens[plain-high]=15.3
+HERO_MEASURE: reasoning_tokens[plain-high]=366.2
+HERO_MEASURE: reasoning_counted_apart[plain-high]=1
+HERO_MEASURE: unseen_output_pct[plain-high]=95.7
+HERO_MEASURE: billed_usd_per_1000_calls[plain-high]=3.045
+HERO_MEASURE: recon_match_calls[plain-high]=0
+HERO_MEASURE: span_estimate_usd_per_1000_calls[plain-high]=2.576
+HERO_MEASURE: calls_failed[plain-high]=0
+plain: low and high ranges overlap: reasoning tokens 0, billed cost 0 (1 = overlap, so a low-vs-high difference is not shown by these calls)
+plain: cached-input price the bill implies, USD per million tokens (cached calls only): 12 calls, avg 0.5, min 0.5, max 0.5
+plain: prompt_tokens per call: 1242, for a question of 21 words
+HERO_RESULT: reproduced
+
+$ [fix] exit 0 after 237s
+[... earlier output cut ...]
+double-counting orders due to a reporting bug.
+  low #6 2115 ms | prompt 1242 cached 1152 completion 10 reasoning 168 total 1420 | billed ticks 18240000 list-price ticks 12480000 (cached prompt tokens: not priced) | span input 1242 output 10 | answer 52 chars: The dashboard is most likely double-counting orders.
+  high #6 2744 ms | prompt 1242 cached 1152 completion 11 reasoning 197 total 1450 | billed ticks 20040000 list-price ticks 14280000 (cached prompt tokens: not priced) | span input 1242 output 11 | answer 56 chars: The dashboard is most likely double-counting each order.
+== Figures, fixed
+fixed-low: 6 calls, completion_tokens avg 17, reasoning_tokens avg 176.5 (min 144, max 252), cached prompt tokens avg 1152, reasoning counted apart 1, chat span output_tokens avg 17, chat spans carrying reasoning.output_tokens 6
+fixed-low: unseen output 91 % (min 86.2, max 94.4), billed USD per 1,000 calls 1.917 (min 1.716, max 2.382), list-price reconstruction of the full usage 1.341 (within 1% of the bill in 0 of 6 calls; calls with cached prompt tokens: 6), span-only estimate 2.586, median 2468 ms, failed 0
+HERO_MEASURE: completion_tokens[fixed-low]=17
+HERO_MEASURE: reasoning_tokens[fixed-low]=176.5
+HERO_MEASURE: reasoning_counted_apart[fixed-low]=1
+HERO_MEASURE: unseen_output_pct[fixed-low]=91
+HERO_MEASURE: billed_usd_per_1000_calls[fixed-low]=1.917
+HERO_MEASURE: recon_match_calls[fixed-low]=0
+HERO_MEASURE: span_estimate_usd_per_1000_calls[fixed-low]=2.586
+HERO_MEASURE: calls_failed[fixed-low]=0
+fixed-high: 6 calls, completion_tokens avg 15.7, reasoning_tokens avg 347.3 (min 197, max 505), cached prompt tokens avg 1152, reasoning counted apart 1, chat span output_tokens avg 15.7, chat spans carrying reasoning.output_tokens 6
+fixed-high: unseen output 95.5 % (min 93, max 97), billed USD per 1,000 calls 2.934 (min 2.004, max 3.924), list-price reconstruction of the full usage 2.358 (within 1% of the bill in 0 of 6 calls; calls with cached prompt tokens: 6), span-only estimate 2.578, median 4253 ms, failed 0
+HERO_MEASURE: completion_tokens[fixed-high]=15.7
+HERO_MEASURE: reasoning_tokens[fixed-high]=347.3
+HERO_MEASURE: reasoning_counted_apart[fixed-high]=1
+HERO_MEASURE: unseen_output_pct[fixed-high]=95.5
+HERO_MEASURE: billed_usd_per_1000_calls[fixed-high]=2.934
+HERO_MEASURE: recon_match_calls[fixed-high]=0
+HERO_MEASURE: span_estimate_usd_per_1000_calls[fixed-high]=2.578
+HERO_MEASURE: calls_failed[fixed-high]=0
+fixed: low and high ranges overlap: reasoning tokens 1, billed cost 1 (1 = overlap, so a low-vs-high difference is not shown by these calls)
+fixed: cached-input price the bill implies, USD per million tokens (cached calls only): 12 calls, avg 0.5, min 0.5, max 0.5
+fixed: prompt_tokens per call: 1242, for a question of 21 words
+== Every trace of both runs, read back from Splunk APM by trace ID
+plain: one span as Splunk APM returns it (keys only): ["durationMicros","logs","objectType","operationName","parentId","processTags","serviceName","spanId","splunk","startTime","tags","traceId"]
+plain: Splunk APM holds 12 of 12 answered calls' traces. Per trace: effort, and on the chat span: output_tokens, reasoning.output_tokens, xai.usage.cost_usd
+  c9667a84255bd8916daa454e3153d1cf
+  52159286782b7687b4d9b76fd365a3b4
+  52879e2a058369552e6c8f3acbed2ee5
+  d18cf1f27f28b181cc649386d2720624
+  f9c49696fbf83013a716c80d5a2c9928
+  b0b17e81cb4e5ac0c64b316275d52ed5
+  85e0fecdd82a4ee0402abee8c394244e
+  da9e8c3c998a05324c6d7cb796c1fa4c
+  c42be3e83b0447294d64c22915d04713
+  6fe5f23d8baba46e2b076e65919ace4d
+  b1884542d4590027cd6164d3852b2f20
+  418b8b777f9bd6c02a01e5806ccb73ac
+fixed: one span as Splunk APM returns it (keys only): ["durationMicros","logs","objectType","operationName","parentId","processTags","serviceName","spanId","splunk","startTime","tags","traceId"]
+fixed: Splunk APM holds 12 of 12 answered calls' traces. Per trace: effort, and on the chat span: output_tokens, reasoning.output_tokens, xai.usage.cost_usd
+  9d0d0f90bfa9ef4c3215f4ede3ebe312
+  8138fa0cbb40e16289775d27b78f4f4f
+  6db28698bb9f2b18fa0e326a19617489
+  73b7b6d078fe53b1310afcc7811be32a
+  82fb7374c592fca27a70f54369032602
+  55712dd398dec59003539bde62954417
+  7895de0b00b2add37eadcdefc75210bc
+  eb4764fac6ad14a04dbfc287974564b0
+  ed9241fd88c9cffc730293250754d288
+  2e8a165f5ac05c0ec2ea67ae8d9425c3
+  314149588f3774dddd593936cbd1eb28
+  b9dc258725f26af21c7e2cc659bf5459
+== From Splunk APM
+plain-low: 6 of 6 traces in Splunk APM; chat span output_tokens avg 15.8; chat spans with reasoning.output_tokens 0 (equal to xAI's 0), with xai.usage.cost_usd 0 (equal to xAI's billed cost 0)
+HERO_MEASURE: trace_output_tokens[plain-low]=15.8
+HERO_MEASURE: chat_spans_with_usage[plain-low]=0
+plain-high: 6 of 6 traces in Splunk APM; chat span output_tokens avg 15.3; chat spans with reasoning.output_tokens 0 (equal to xAI's 0), with xai.usage.cost_usd 0 (equal to xAI's billed cost 0)
+HERO_MEASURE: trace_output_tokens[plain-high]=15.3
+HERO_MEASURE: chat_spans_with_usage[plain-high]=0
+fixed-low: 6 of 6 traces in Splunk APM; chat span output_tokens avg 17; chat spans with reasoning.output_tokens 6 (equal to xAI's 6), with xai.usage.cost_usd 6 (equal to xAI's billed cost 6)
+HERO_MEASURE: trace_output_tokens[fixed-low]=17
+HERO_MEASURE: chat_spans_with_usage[fixed-low]=6
+fixed-high: 6 of 6 traces in Splunk APM; chat span output_tokens avg 15.7; chat spans with reasoning.output_tokens 6 (equal to xAI's 6), with xai.usage.cost_usd 6 (equal to xAI's billed cost 6)
+HERO_MEASURE: trace_output_tokens[fixed-high]=15.7
+HERO_MEASURE: chat_spans_with_usage[fixed-high]=6
+HERO_RESULT: fixed
+
+# Dashboard check (the figures this sums are the HERO_MEASURE lines above, quoted here):
+#   HERO_MEASURE: completion_tokens[plain-low]=15.8
+#   HERO_MEASURE: reasoning_tokens[plain-low]=173.2
+#   HERO_MEASURE: billed_usd_per_1000_calls[plain-low]=1.89
+#   HERO_MEASURE: completion_tokens[plain-high]=15.3
+#   HERO_MEASURE: reasoning_tokens[plain-high]=366.2
+#   HERO_MEASURE: billed_usd_per_1000_calls[plain-high]=3.045
+#   HERO_MEASURE: completion_tokens[fixed-low]=17
+#   HERO_MEASURE: reasoning_tokens[fixed-low]=176.5
+#   HERO_MEASURE: billed_usd_per_1000_calls[fixed-low]=1.917
+#   HERO_MEASURE: completion_tokens[fixed-high]=15.7
+#   HERO_MEASURE: reasoning_tokens[fixed-high]=347.3
+#   HERO_MEASURE: billed_usd_per_1000_calls[fixed-high]=2.934
+# Summed over the 4 groups of 6 calls:
+#   reasoning tokens  6 x (173.2 + 366.2 + 176.5 + 347.3) = 6379.2
+#   answer tokens     6 x (15.8 + 15.3 + 17 + 15.7)       = 382.8
+#   reasoning share   6379.2 / (6379.2 + 382.8)           = 94.3 %
+#   billed USD per 1,000 calls, low  (1.89 + 1.917) / 2   = 1.9035 (from rounded group figures)
+#   billed USD per 1,000 calls, high (3.045 + 2.934) / 2  = 2.9895
+# Read back from Splunk after the run (SignalFlow API, this run's deployment.environment), the metrics the app sent:
+#   grok.calls 24, grok.usage.tokens reasoning 6379, answer 383, grok.usage.cost_usd 0.058716
+# The dashboard shows 94.3 %, $1.903 (low) and $2.990 (high); 12 x 1.903 / 1000 + 12 x 2.990 / 1000 = 0.058716.

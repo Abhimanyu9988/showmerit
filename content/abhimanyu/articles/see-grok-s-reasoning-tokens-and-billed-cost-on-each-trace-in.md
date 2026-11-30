@@ -1,7 +1,8 @@
 ---
 title: See Grok's Reasoning Tokens and Billed Cost on Each Trace in Splunk APM
-description: 'grok-4.7 on EKS, traced with OpenTelemetry into Splunk APM: xAI reports reasoning tokens apart from completion
-  tokens. A span processor puts them and xAI''s billed cost on each chat span; all 12 enriched traces matched xAI''s numbers.'
+description: 'An app on EKS calls grok-4.7, traced with OpenTelemetry into Splunk APM: xAI reports reasoning tokens apart
+  from completion tokens. A span processor puts them and xAI''s billed cost on each chat span; all 12 enriched traces matched
+  xAI''s numbers.'
 date: '2026-11-30'
 linkedin_date: '2026-11-30'
 author: Abhimanyu Bajaj
@@ -32,7 +33,7 @@ linkedin: 'A 20-token answer. 166 tokens of thinking.
   → xai.usage.cost_usd (xAI''s billed cost)
 
 
-  24 calls to grok-4.7 on EKS, traced into Splunk APM:
+  24 calls to grok-4.7 from an app on EKS, traced into Splunk APM:
 
   → reasoning was 91.2 to 95.9% of billed output (group averages)
 
@@ -166,6 +167,16 @@ _The same call's billed cost on its span: $0.001872._
 
 _The xAI console's Logs page._
 
+## The same numbers on a Splunk dashboard
+
+A trace shows one call at a time. To see a whole run at once, I ran the lab a second time with the app also sending its own usage metrics to Splunk: tokens by type, the billed cost and the number of calls, each taken from xAI's response. The second run made its own 24 calls, so its numbers differ a little from the ones above.
+
+![Splunk dashboard of the second run: stacked columns of reasoning and answer tokens, a single value of 94.3 percent reasoning share, and billed cost per 1,000 calls of 1.903 dollars at low effort and 2.990 dollars at high](/abhimanyu/articles/see-grok-s-reasoning-tokens-and-billed-cost-on-each-trace-in/splunk-dashboard.png)
+
+_The second run in Splunk. Each column is a 5-second window: reasoning tokens in pink, the answer in blue. Reasoning was 94.3% of billed output, and 1,000 calls would cost $1.903 at low effort and $2.990 at high._
+
+The dashboard's numbers match the run's own per-call figures; the sums are at the end of its log ([evidence](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/see-grok-s-reasoning-tokens-and-billed-cost-on-each-trace-in/evidence/10-dashboard-run.log)). The app sends the metrics as delta counters, every 5 seconds; the code is in `k8s/20-asker.yaml`.
+
 ## Try it yourself
 
 What runs: EKS 1.34 with one t3.large node, the Splunk OTel Collector chart 0.163.1, and one Python 3.13 pod with openai 3.60.0, opentelemetry-instrumentation-openai-v2 2.4b0 and opentelemetry-util-genai 1.1b0, sending traces over OTLP/HTTP to the Splunk agent on its node.
@@ -204,7 +215,7 @@ Everything above runs from these files. Open any of them to copy it, or clone th
 - [`providers.tf`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/see-grok-s-reasoning-tokens-and-billed-cost-on-each-trace-in/providers.tf)
 - [`reproduce.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/see-grok-s-reasoning-tokens-and-billed-cost-on-each-trace-in/reproduce.sh)
 - [`splunk.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/see-grok-s-reasoning-tokens-and-billed-cost-on-each-trace-in/splunk.sh)
-- [`evidence/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/see-grok-s-reasoning-tokens-and-billed-cost-on-each-trace-in/evidence): the raw output of my run
+- [`evidence/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/see-grok-s-reasoning-tokens-and-billed-cost-on-each-trace-in/evidence): the raw output of my runs (`10-dashboard-run.log` is the second run, with the metrics on)
 
 ## Sources
 

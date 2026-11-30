@@ -5,7 +5,7 @@
 # code from lib.sh. It proves: the packages install and import together, every call prints a CALL line and the chat span a
 # SPAN line, the chat span's output_tokens is the response's completion_tokens, the fixed mode adds
 # gen_ai.usage.reasoning.output_tokens and xai.usage.cost_usd to the chat span with the response's values, the efforts alternate, and lib.sh turns the lines
-# into the figures the HERO lines print.
+# into the figures the HERO lines print, and the usage metrics the app records add up to its CALL lines.
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p c/app
@@ -82,5 +82,6 @@ jq -s -e 'map(.effort) == ["low", "high", "low", "high"]' calls-plain.jsonl >/de
 echo "== lib.sh figures from the check's lines"
 . ./lib.sh
 for m in plain fixed; do for e in low high; do effort_figures "$m" "$e"; [ "$n" = 2 ] || fail "$m-$e: figures counted $n calls"; done; done
+for m in plain fixed; do metrics_match "$m"; [ "$METRICS_OK" = 1 ] || fail "$m: the METRICS totals do not match the CALL lines"; done
 rm -rf c
 echo "CHECK PASSED: both modes run with the pinned packages, the chat span carries completion_tokens, the fix adds the reasoning tokens and the cost"
