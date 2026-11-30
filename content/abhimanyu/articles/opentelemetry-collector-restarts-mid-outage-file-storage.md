@@ -24,8 +24,8 @@ linkedin: "Your monitoring backend goes down. Then Kubernetes replaces the pod h
   \ spans and delivered every span it had accepted.\n\nThe fix is one line in the exporter, plus the file_storage extension\
   \ on a directory that outlives the pod:\nsending_queue:\n  storage: file_storage\n\nWhat I took away:\n→ A queue on disk\
   \ keeps what the OpenTelemetry Collector already accepted through a restart.\n→ It can't save spans the OpenTelemetry Collector\
-  \ never accepted: 288 to 325 per run here, mostly sent while no pod was up.\n→ Give it a directory that outlives the pod,\
-  \ and one OpenTelemetry Collector per directory.\n\nEvery config and raw count, from a throwaway AWS account:\n\nhttps://showmerit.com/abhimanyu/articles/opentelemetry-collector-restarts-mid-outage-file-storage/\n\
+  \ never accepted: 288 to 325 per run here.\n→ Give it a directory that outlives the pod, and one OpenTelemetry Collector\
+  \ per directory.\n\nEvery config and raw count, from a throwaway AWS account:\n\nhttps://showmerit.com/abhimanyu/articles/opentelemetry-collector-restarts-mid-outage-file-storage/\n\
   \nIs your OpenTelemetry Collector's queue in memory or on disk?\n\nI work at Splunk, part of Cisco. Views are my own.\n\n\
   #OpenTelemetry #Observability #Kubernetes #showmerit"
 ---
