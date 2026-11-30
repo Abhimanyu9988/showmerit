@@ -31,6 +31,25 @@ ask_run() {   # mode (plain or fixed), seconds allowed. Leaves calls-<mode>.json
   grep '^ERROR ' "log-$mode.txt" | head -3 | cut -c1-300
   grep '^DONE ' "log-$mode.txt" || fail "$pod printed no DONE line"
   echo "$mode: $(wc -l < "calls-$mode.jsonl") calls answered, $(wc -l < "spans-$mode.jsonl") spans printed, in $(( $(cat "end-$mode.txt") - $(cat "start-$mode.txt") )) s including pip install"
+  metrics_match "$mode"
+}
+
+metrics_match() {   # mode: the totals the app sent as metrics (for the Splunk dashboard) against the sums of its CALL lines
+  local m; m=$(sed -n 's/^METRICS //p' "log-$1.txt")
+  [ -n "$m" ] || { echo "$1: no METRICS line"; METRICS_OK=0; return; }
+  echo "$1: metrics sent: $m"
+  if jq -s --argjson m "$m" '
+      (map(.prompt_tokens - .cached_tokens) | add) == $m["grok.usage.tokens.input"]
+      and (map(.cached_tokens) | add) == $m["grok.usage.tokens.cached_input"]
+      and (map(.completion_tokens) | add) == $m["grok.usage.tokens.answer"]
+      and (map(.reasoning_tokens) | add) == $m["grok.usage.tokens.reasoning"]
+      and length == $m["grok.calls.ok"]
+      and (((map(.cost_in_usd_ticks // 0) | add) / 10000000000 * 1000000 | round) == ($m["grok.usage.cost_usd"] * 1000000 | round))' \
+      -e "calls-$1.jsonl" >/dev/null; then
+    echo "$1: metrics match the CALL lines: yes"; METRICS_OK=1
+  else
+    echo "$1: metrics match the CALL lines: no"; METRICS_OK=0
+  fi
 }
 
 show_calls() {   # mode: every call, raw, as xAI reported it next to the chat span's token counts

@@ -18,6 +18,11 @@ carries. Then it adds two attributes to each request's span and reads every trac
 | plain | the OpenTelemetry instrumentation only |
 | fixed | the same, plus a span processor that adds `gen_ai.usage.reasoning.output_tokens` (OpenTelemetry) and `xai.usage.cost_usd` (this app's own) to the instrumentation's chat span, from the response |
 
+Both runs also send the app's own usage metrics over OTLP every 5 s, as delta counters, for a Splunk dashboard: `grok.usage.tokens` by
+`token_type` (input, cached_input, answer, reasoning), `grok.usage.cost_usd` and `grok.calls` by outcome, each with the
+dimensions `effort` and `mode`. They come from the same response as the `CALL` line and never touch the spans. The script
+prints the totals it recorded on a `METRICS` line, and the lab checks they add up to its `CALL` lines.
+
 Every call prints a `CALL` line (xAI's usage) and every span a `SPAN` line (its token attributes). The figures come from
 those lines with jq. The same trace IDs are then read from Splunk APM.
 
