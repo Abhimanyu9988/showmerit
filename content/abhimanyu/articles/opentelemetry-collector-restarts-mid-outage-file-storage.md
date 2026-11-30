@@ -29,7 +29,9 @@ linkedin: "Your monitoring backend goes down. Then Kubernetes replaces the pod h
   \nIs your OpenTelemetry Collector's queue in memory or on disk?\n\nI work at Splunk, part of Cisco. Views are my own.\n\n\
   #OpenTelemetry #Observability #Kubernetes #showmerit"
 ---
-![Summary table of four runs: with the in-memory queue, 1,204 and 1,152 accepted spans never arrived and nothing was restored; with file_storage, 1,120 and 1,095 spans were restored and none were lost.](/abhimanyu/articles/opentelemetry-collector-restarts-mid-outage-file-storage/cover.png)
+![Splunk APM, service checkout-load, 29 Nov 16:07 to 16:18 Brussels time: request spikes from the four runs, with the two biggest after 4:13 PM](/abhimanyu/articles/opentelemetry-collector-restarts-mid-outage-file-storage/splunk-apm-checkout-load.png)
+
+_Splunk APM during the four runs (29 Nov, 16:07 to 16:18 Brussels time). The two runs after 4:13 PM used file_storage; Splunk APM counted 1,028 and 1,124 spans for them, against 453 and 415 in the two memory runs._
 
 When Kubernetes deleted my gateway OpenTelemetry Collector's pod in the middle of a backend outage, a sending queue on disk (`file_storage`) brought back everything the old pod was holding: **1,120 and 1,095 spans, exactly the old pod's final queue**. Every span the gateway had accepted arrived at the relay in front of Splunk, counted by trace and span ID, in both runs.
 
@@ -49,6 +51,10 @@ A node drain, an eviction or a rollout can land during a backend incident. So I 
 Both configs are the queue I sized in [last week's batching lab](https://showmerit.com/abhimanyu/articles/batch-processor-deprecated-size-sending-queue-in-items/): exporter batching, `sizer: items`, `queue_size: 100000`. The only change is where the queue lives. Two runs each.
 
 I counted three ways: the gateway's own metrics, every span the relay received (counted by trace and span ID, so a duplicate counts once), and Splunk APM.
+
+![Splunk Observability Cloud Kubernetes view of pod gateway-0 in StatefulSet gateway: one otel container Terminated and one Running, with the same for the scrape sidecar](/abhimanyu/articles/opentelemetry-collector-restarts-mid-outage-file-storage/splunk-k8s-gateway-0.png)
+
+_The gateway pod in Splunk Observability Cloud's Kubernetes view: a terminated OpenTelemetry Collector container (otel) and the one that replaced it, each with its scrape sidecar._
 
 ## With the queue in memory, the replacement starts empty
 
