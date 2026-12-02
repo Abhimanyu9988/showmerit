@@ -14,7 +14,7 @@ tags:
 lab_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/splunk-otel-collector-0-165-keep-disk-ops-total-charts-same
 evidence_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/splunk-otel-collector-0-165-keep-disk-ops-total-charts-same/evidence
 region: eu-central-1
-keep_share_image: false
+keep_share_image: true
 laptop_check: false
 linkedin: 'My disk chart moved to a new metric.
 
@@ -108,9 +108,7 @@ All six runs, in operations over each run's window:
 
 With 0.165.1, Splunk held no `disk_ops.total` point for the node in any of the three windows, and the query carried straight on through the upgrade. The first window after the rollout, v165-1, read 4.6% above the kernel on `nvme0n1`, against 0.6% to 0.7% in the other five runs.
 
-![v164-1: disk_ops.total and the replacement query agree](/abhimanyu/articles/splunk-otel-collector-0-165-keep-disk-ops-total-charts-same/step-1.png)
-
-![Side by side after the upgrade: no disk_ops.total points on 0.165.1](/abhimanyu/articles/splunk-otel-collector-0-165-keep-disk-ops-total-charts-same/step-2.png)
+![Splunk chart for node A across all six runs: disk_ops.total (grey columns) sits under the release note's query (orange line) on 0.164.0, then only the query arrives on 0.165.1](/abhimanyu/articles/splunk-otel-collector-0-165-keep-disk-ops-total-charts-same/splunk-chart.png)
 
 ## Partitions are devices too
 
