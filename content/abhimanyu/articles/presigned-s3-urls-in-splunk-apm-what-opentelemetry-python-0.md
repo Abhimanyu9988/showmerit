@@ -150,8 +150,8 @@ I didn't test a way to mask these fields. What you can do today is check: read a
 ## Try it yourself
 
 ```bash
-git clone https://github.com/Abhimanyu9988/Abhimanyu9988.github.io
-cd Abhimanyu9988.github.io/labs/presigned-s3-urls-in-splunk-apm-what-opentelemetry-python-0
+git clone https://github.com/Abhimanyu9988/showmerit.git
+cd showmerit/labs/presigned-s3-urls-in-splunk-apm-what-opentelemetry-python-0
 export SPLUNK_REALM=us1 SPLUNK_ACCESS_TOKEN=... SPLUNK_API_TOKEN=...
 export LAB_NAME=presign-lab AWS_REGION=eu-central-1
 ./check.sh       # free first: the same app and downloads in Docker
