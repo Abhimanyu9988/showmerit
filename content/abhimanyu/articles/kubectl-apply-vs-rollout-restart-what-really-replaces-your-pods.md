@@ -4,7 +4,6 @@ description: On a throwaway Kubernetes 1.34 cluster, 5 of 9 steps on one Deploym
   that changed the pod template. Re-applying an unchanged Git file after a tool patched the Deployment replaced every pod and reset
   the one env var Git declares; kubectl diff showed that line first.
 date: '2026-12-04'
-linkedin_date: '2026-12-04'
 author: Abhimanyu Bajaj
 tags:
 - kubernetes
@@ -15,54 +14,6 @@ evidence_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/kubectl-
 keep_share_image: true
 laptop_text: Creates a throwaway kind cluster, runs every step and deletes the cluster. Free, needs Docker, kind, kubectl
   and jq, and took about 2.5 minutes on a GitHub runner. No cloud account.
-linkedin: 'I ran kubectl apply on a file nobody had touched.
-
-  All 3 pods restarted, and the -javaagent flag in JAVA_TOOL_OPTIONS was gone.
-
-
-  A tool had patched my Deployment to add a Java agent: an init container, a volume, and -javaagent appended to
-  JAVA_TOOL_OPTIONS. My Git file sets JAVA_TOOL_OPTIONS too, so the next apply put Git''s value back.
-
-
-  I ran 9 steps on one Deployment in a throwaway Kubernetes 1.34 cluster and counted which ones replaced pods.
-
-
-  What I saw:
-
-  → 5 of the 9 replaced all 3 pods: each time the pod template changed, and only then.
-
-  → An annotation on the Deployment, the same file applied twice, a ConfigMap change: 0 pods replaced. The pods kept the
-  old ConfigMap value.
-
-  → The tool''s init container, volume and own env var survived the apply. Only the variable Git also declares was reset.
-
-  → kubectl rollout restart replaced 3 of 3 pods, and JAVA_TOOL_OPTIONS still had no -javaagent. A restart re-runs the
-  spec; it doesn''t fix it.
-
-  → kubectl diff showed that one line before I applied.
-
-
-  What I took away:
-
-  → Keep settings another tool owns out of your Git files.
-
-  → Run kubectl diff before kubectl apply.
-
-  → To roll pods on a ConfigMap change, put its checksum in the pod template.
-
-
-  One command reruns it on your laptop, no cloud account:
-
-  https://showmerit.com/abhimanyu/articles/kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods/
-
-
-  Has an apply ever undone something you didn''t know was there?
-
-
-  I work at Splunk, part of Cisco. Views are my own.
-
-
-  #Kubernetes #DevOps #GitOps #showmerit'
 ---
 
 `kubectl apply` updates the Deployment object; it does not restart pods by itself. On a throwaway Kubernetes 1.34
