@@ -64,3 +64,8 @@ Before step 5 it saves `kubectl diff -f steps/03-image-1.37.yaml` (`diff-before-
 (workflow `lab-kind.yml`, run 47371051243, 4 Dec 2026). Their `results.tsv` files are identical, byte for byte
 (both runs reached the restart in the same second, so even the `restartedAt` value matched); the pod names in `run.log`
 differ.
+
+Two more runs went through `check.sh` exactly as a reader would (cluster in, steps, cluster out; run 47372888144).
+Every count and field matched `evidence/run1/results.tsv`; only the `restartedAt` time, and so the template hashes from
+step 6 on, differed. Run 47372584408 also matched, but its job is marked failed: its print step tried to `cat` the
+`run1/` folder after this evidence was committed (fixed in `lab-kind.yml`).

@@ -1,7 +1,7 @@
 ---
-title: 'kubectl apply vs kubectl rollout restart: 9 Kubernetes Deployment Changes, 5 Replaced Every Pod'
-description: On a throwaway Kubernetes 1.34 cluster, 9 changes to one Deployment replaced all 3 pods exactly when the pod
-  template changed. Re-applying an unchanged Git file after a tool patched the Deployment replaced every pod and reset
+title: 'kubectl apply vs kubectl rollout restart: 9 Steps on One Kubernetes Deployment, 5 Replaced Every Pod'
+description: On a throwaway Kubernetes 1.34 cluster, 5 of 9 steps on one Deployment replaced all 3 pods, exactly the ones
+  that changed the pod template. Re-applying an unchanged Git file after a tool patched the Deployment replaced every pod and reset
   the one env var Git declares; kubectl diff showed that line first.
 date: '2026-12-04'
 linkedin_date: '2026-12-04'
@@ -17,14 +17,14 @@ laptop_text: Creates a throwaway kind cluster, runs every step and deletes the c
   and jq, and took about 2.5 minutes on a GitHub runner. No cloud account.
 linkedin: 'I ran kubectl apply on a file nobody had touched.
 
-  All 3 pods restarted, and the Java agent flag was gone.
+  All 3 pods restarted, and the -javaagent flag in JAVA_TOOL_OPTIONS was gone.
 
 
   A tool had patched my Deployment to add a Java agent: an init container, a volume, and -javaagent appended to
   JAVA_TOOL_OPTIONS. My Git file sets JAVA_TOOL_OPTIONS too, so the next apply put Git''s value back.
 
 
-  I made 9 changes to one Deployment on a throwaway Kubernetes 1.34 cluster and counted which ones replaced pods.
+  I ran 9 steps on one Deployment in a throwaway Kubernetes 1.34 cluster and counted which ones replaced pods.
 
 
   What I saw:
@@ -36,8 +36,8 @@ linkedin: 'I ran kubectl apply on a file nobody had touched.
 
   → The tool''s init container, volume and own env var survived the apply. Only the variable Git also declares was reset.
 
-  → kubectl rollout restart replaced 3 of 3 pods, and the flag was still missing. A restart re-runs the spec; it
-  doesn''t fix it.
+  → kubectl rollout restart replaced 3 of 3 pods, and JAVA_TOOL_OPTIONS still had no -javaagent. A restart re-runs the
+  spec; it doesn''t fix it.
 
   → kubectl diff showed that one line before I applied.
 
@@ -66,14 +66,14 @@ linkedin: 'I ran kubectl apply on a file nobody had touched.
 ---
 
 `kubectl apply` updates the Deployment object; it does not restart pods by itself. On a throwaway Kubernetes 1.34
-cluster I made 9 changes to one Deployment after creating it, and 5 of them replaced all 3 pods: each time the pod
+cluster I ran 9 steps on one Deployment after creating it, and 5 of them replaced all 3 pods: each time the pod
 template (`spec.template`) changed, and only then. An annotation on the Deployment's own metadata, the same file applied
 again and a ConfigMap change replaced 0 of 3.
 
 The surprise was an apply of a Git file nobody had edited. A stand-in agent installer had patched the Deployment in place:
 an init container, a volume, a new env var, and `-javaagent` appended to `JAVA_TOOL_OPTIONS`, which the Git file also
 sets. Re-applying the unchanged file put Git's value back, which changed the template, so all 3 pods were replaced and
-came up without the flag. Everything else the installer added stayed. `kubectl diff` showed exactly that one line before
+came up without `-javaagent` in `JAVA_TOOL_OPTIONS`. Everything else the installer added stayed. `kubectl diff` showed exactly that one line before
 the apply.
 
 **TL;DR**
@@ -95,13 +95,14 @@ applied with `--field-manager agent-injector`, the way a tool that edits Deploym
 writes a placeholder `/agent/agent.jar`; no JVM runs. What the lab measures is the Kubernetes side.
 
 I ran it twice, on two GitHub-hosted runners with a new cluster each (run 47371051243). The two `results.tsv` files are
-identical, byte for byte.
+identical, byte for byte. Two more runs through `check.sh`, the one command below, gave the same counts and fields
+(run 47372888144); only the restart time, and so the later template hashes, differed.
 
 ![The lab's results.tsv as GitHub shows it: one row per step, with kubectl's output, template hash before and after, and pods replaced](/abhimanyu/articles/kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods/results-table.png)
 
-## 9 changes, 5 rollouts
+## 9 steps, 5 rollouts
 
-| Step | Change | kubectl said | Template hash changed? | Pods replaced |
+| Step | What I did | kubectl said | Template hash changed? | Pods replaced |
 | --- | --- | --- | --- | --- |
 | 0 | First apply of the Git file (busybox 1.36.1) | created | new | (3 created) |
 | 1 | Same file again | unchanged | no | 0 of 3 |
@@ -150,8 +151,10 @@ After the apply, this is what was left of the installer's work:
 | volume and mount at `/agent` | no | kept (the new pods still had `/agent/agent.jar`) |
 | `example.com/agent-state: instrumented` on the Deployment | no | kept |
 
-So the Deployment still carried every sign of being set up, including an annotation saying so, while the variable the
-JVM reads had lost its flag. Any tool that trusts such an annotation would see a finished job.
+So the Deployment still carried every sign of being set up, including an annotation saying so, while
+`JAVA_TOOL_OPTIONS` had lost its flag. In this lab the installer had also set `_JAVA_OPTIONS`, which survived; an
+installer that relied on `JAVA_TOOL_OPTIONS` alone would have been left with no flag at all, and any tool that trusts
+the annotation would still see a finished job.
 
 ## What kubectl rollout restart did
 
