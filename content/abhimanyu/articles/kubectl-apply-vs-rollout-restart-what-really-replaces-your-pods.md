@@ -115,6 +115,17 @@ annotation on the Deployment's own metadata wasn't touched.
 
 At step 7 the Git file was applied again. It never declared `restartedAt`, so the value stayed, and no pod moved.
 
+## Should you run kubectl rollout restart after every kubectl apply?
+
+No. Steps 5 and 6 are exactly that pairing: the apply had already replaced all 3 pods, and the restart replaced all 3
+again, with the same spec. Whenever an apply changes the template, the rollout has already started; a restart on top
+only rolls the pods a second time. And when the spec is wrong, as it was after step 5, a restart brings the same wrong
+spec back on new pods.
+
+A restart earns its place in one case: the spec is right, but the pods need to read something again that lives outside
+the template, such as a changed ConfigMap or Secret. Even there, the checksum annotation below does it from Git, in the
+same apply, and only when the config really changed.
+
 ## kubectl scale and a file without replicas
 
 A second Deployment had no `replicas` field in its file. The first apply gave it 1 pod. `kubectl scale --replicas=3`
@@ -161,7 +172,7 @@ lab.
 - **Preview with `kubectl diff`.** It showed the one line that would reset the agent, before anything changed.
 - **Read the template hash, not kubectl's verb.** `configured` appeared on applies that replaced 3 pods and on ones that replaced none.
 - **Roll pods for config changes from Git.** A checksum annotation in the pod template did it in one apply, with the reason in the file.
-- **Restart when the spec is right, not to fix it.** `kubectl rollout restart` replaced every pod and changed nothing else.
+- **Don't add a restart after every apply.** An apply that changes the template already rolls the pods; `kubectl rollout restart` replaced every pod again and changed nothing else.
 
 ## Try it yourself
 
