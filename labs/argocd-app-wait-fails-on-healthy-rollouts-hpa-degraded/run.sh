@@ -79,6 +79,9 @@ spec:
 YAML
   "$ARGOCD" app sync web --core --timeout 300 >/dev/null 2>&1
   said=$("$ARGOCD" app wait web --core --health --timeout 300 2>&1 | tail -1); echo "   first sync: $said"
+  { echo "== argocd app get after the first sync ($name)"; "$ARGOCD" app get web --core 2>&1
+    echo; echo "== Application status.sync, status.health, status.conditions"
+    kubectl -n argocd get application web -o json | jq '{sync: .status.sync, health: .status.health, conditions: .status.conditions}'; } > "$OUT/first-sync-$name.txt" 2>&1
   # let metrics-server report the first pod, so the HPA starts healthy
   for _ in $(seq 1 60); do kubectl -n web get hpa web -o json | jq -e '.status.currentMetrics[0].resource.current.averageUtilization != null' >/dev/null 2>&1 && break; sleep 3; done
   echo "   HPA before rollouts: $(kubectl -n web get hpa web -o jsonpath='{range .status.conditions[*]}{.type}={.status}/{.reason} {end}')"
@@ -94,6 +97,11 @@ YAML
     for _ in $(seq 1 60); do
       op=$(kubectl -n argocd get application web -o json | jq -r --arg t "$t0iso" '.status.operationState | select(.startedAt >= $t) | .phase // empty')
       [ "$op" = Succeeded ] && break; sleep 1
+    done
+    # don't let argocd app wait read the Healthy status from before the rollout: wait until Argo CD has seen it start
+    for _ in $(seq 1 30); do
+      h=$(kubectl -n argocd get application web -o jsonpath='{.status.health.status}')
+      [ "$h" != Healthy ] && break; sleep 1
     done
     said=$("$ARGOCD" app wait web --core --health --timeout 240 2>&1); rc=$?
     t1=$(date -u +%s.%N | cut -c1-14)
