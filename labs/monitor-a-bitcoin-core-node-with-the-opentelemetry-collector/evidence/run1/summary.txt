@@ -1,0 +1,10 @@
+scrape interval (median gap between my-node data points): 5.0 s; my-node data points kept: 40
+healthy: my-node peers [1.0], most blocks behind 0
+healthy: 10 payments sent on network-node -> Collector saw 10 in my-node's mempool after 16.1 s
+fault: my-node blocks the Collector saw during the 60 s cut-off: [102]
+fault: my-node verification progress during the cut-off: [1.0]
+fault: first data point with my-node peers = 0: 3.0 s after the cut
+fault: first data point with my-node behind the network: 8.0 s after the cut (1 block behind)
+fault: most blocks behind: 12
+recovery: first data point with my-node caught up and a peer back: 62.0 s after the network came back
+recovery: my-node's own RPC showed it caught up 59.9 s after the network came back

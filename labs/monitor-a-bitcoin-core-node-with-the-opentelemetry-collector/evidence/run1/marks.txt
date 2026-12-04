@@ -1,0 +1,9 @@
+healthy_start 1796402801.625
+payments_sent 1796402802.678
+payments_seen_by_my_node 1796402810.125
+block_102_added 1796402820.426
+block_102_seen_by_my_node 1796402820.483
+fault_start 1796402835.780
+recovery_start 1796402901.787
+caught_up_by_rpc 1796402961.735
+end 1796402986.975
