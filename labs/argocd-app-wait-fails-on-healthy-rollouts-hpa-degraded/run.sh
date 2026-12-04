@@ -23,16 +23,15 @@ kubectl version 2>&1 | sed 's/^/   /'
 echo "   metrics-server: $(kubectl -n kube-system get deploy metrics-server -o jsonpath='{.spec.template.spec.containers[0].image}')"
 echo "   app source: $REPO @ $REVISION, rollouts per config: $ROLLOUTS"
 echo "   started $(date -u +%FT%TZ)"
-printf 'config\targo_cd\tapp_path\trollout\timage\twait_exit\twait_seconds\twait_said\tdegraded_samples_app\tdegraded_samples_hpa\tfirst_hpa_degraded_reason\tscalingactive_false_samples\n' > "$OUT/results.tsv"
+printf 'config\targo_cd\tapp_path\trollout\timage\twait_exit\twait_seconds\twait_said\tapp_degraded_samples\twatcher_samples\thpa_scalingactive_false_reason\thpa_scalingactive_false_samples\n' > "$OUT/results.tsv"
 
-watch_loop() {  # file: t app_health hpa_health(from app status) ScalingActive reason deployment_ready
+watch_loop() {  # file: t app_health ScalingActive/reason deployment_ready
   while :; do
     local app hpa sa
     app=$(kubectl -n argocd get application web -o json 2>/dev/null)
     hpa=$(kubectl -n web get hpa web -o json 2>/dev/null)
-    printf '%s\t%s\t%s\t%s\t%s\n' "$(date -u +%s.%N | cut -c1-14)" \
+    printf '%s\t%s\t%s\t%s\n' "$(date -u +%s.%N | cut -c1-14)" \
       "$(echo "$app" | jq -r '.status.health.status // "?"')" \
-      "$(echo "$app" | jq -r '[.status.resources[]? | select(.kind=="HorizontalPodAutoscaler") | .health.status // "?"] | first // "?"')" \
       "$(echo "$hpa" | jq -r '[.status.conditions[]? | select(.type=="ScalingActive") | "\(.status)/\(.reason)"] | first // "?"')" \
       "$(kubectl -n web get deploy web -o jsonpath='{.status.readyReplicas}/{.status.replicas}' 2>/dev/null)"
     sleep 2
@@ -51,6 +50,7 @@ install_argocd() {  # version
 uninstall_argocd() {
   kubectl -n argocd delete application web --ignore-not-found --wait=true --timeout=120s >/dev/null 2>&1
   kubectl delete namespace web argocd --ignore-not-found --wait=true --timeout=300s >/dev/null 2>&1
+  kubectl wait --for=delete namespace/web namespace/argocd --timeout=300s >/dev/null 2>&1
   kubectl delete crd applications.argoproj.io applicationsets.argoproj.io appprojects.argoproj.io --ignore-not-found >/dev/null 2>&1
 }
 
@@ -82,7 +82,7 @@ YAML
   # let metrics-server report the first pod, so the HPA starts healthy
   for _ in $(seq 1 60); do kubectl -n web get hpa web -o json | jq -e '.status.currentMetrics[0].resource.current.averageUtilization != null' >/dev/null 2>&1 && break; sleep 3; done
   echo "   HPA before rollouts: $(kubectl -n web get hpa web -o jsonpath='{range .status.conditions[*]}{.type}={.status}/{.reason} {end}')"
-  TL="$OUT/timeline-$name.tsv"; printf 't\tapp_health\thpa_health\thpa_scalingactive\tdeploy_ready\n' > "$TL"
+  TL="$OUT/timeline-$name.tsv"; printf 't\tapp_health\thpa_scalingactive\tdeploy_ready\n' > "$TL"
   watch_loop "$TL" & WPID=$!
   sleep 10
   for i in $(seq 1 "$ROLLOUTS"); do
@@ -90,17 +90,21 @@ YAML
     kubectl -n argocd patch application web --type merge -p "{\"spec\":{\"source\":{\"kustomize\":{\"images\":[\"web=nginx:$tag\"]}}}}" >/dev/null
     t0=$(date -u +%s.%N | cut -c1-14)
     "$ARGOCD" app sync web --core --async >/dev/null 2>&1
-    sleep 2
+    t0iso=$(date -u -d "@${t0%.*}" +%FT%TZ)
+    for _ in $(seq 1 60); do
+      op=$(kubectl -n argocd get application web -o json | jq -r --arg t "$t0iso" '.status.operationState | select(.startedAt >= $t) | .phase // empty')
+      [ "$op" = Succeeded ] && break; sleep 1
+    done
     said=$("$ARGOCD" app wait web --core --health --timeout 240 2>&1); rc=$?
     t1=$(date -u +%s.%N | cut -c1-14)
     said=$(echo "$said" | grep -v '^$' | tail -1 | tr '\t' ' ')
     sleep 75   # stay past the rollout so the watcher sees the whole HPA window
-    stats=$(awk -F'\t' -v a="$t0" -v b="$(date -u +%s)" 'NR>1 && $1>=a && $1<=b {n++; if($2=="Degraded")ad++; if($3=="Degraded"){hd++}; if($4 ~ /^False/){sf++; if(!r) r=$4}} END {printf "%d\t%d\t%s\t%d", ad, hd, (r?r:"-"), sf}' "$TL")
-    IFS=$'\t' read -r ad hd reason sf <<< "$stats"
+    stats=$(awk -F'\t' -v a="$t0" -v b="$(date -u +%s)" 'NR>1 && $1>=a && $1<=b {n++; if($2=="Degraded")ad++; if($3 ~ /^False/){sf++; if(!r) r=$3}} END {printf "%d\t%d\t%s\t%d", ad, n, (r?r:"-"), sf}' "$TL")
+    IFS=$'\t' read -r ad n reason sf <<< "$stats"
     secs=$(python3 -c "print(f'{$t1-$t0:.1f}')")
     echo "   rollout $i -> nginx:$tag | argocd app wait exit $rc after ${secs}s: $said"
-    echo "     watcher: app Degraded in $ad samples, HPA Degraded in $hd, ScalingActive=False in $sf (first: $reason)"
-    printf '%s\t%s\t%s\t%s\tnginx:%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$ver" "$path" "$i" "$tag" "$rc" "$secs" "$said" "$ad" "$hd" "$reason" "$sf" >> "$OUT/results.tsv"
+    echo "     watcher ($n samples, every 2 s): app Degraded in $ad, HPA ScalingActive=False in $sf (first: $reason)"
+    printf '%s\t%s\t%s\t%s\tnginx:%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$ver" "$path" "$i" "$tag" "$rc" "$secs" "$said" "$ad" "$n" "$reason" "$sf" >> "$OUT/results.tsv"
     # wait until healthy again before the next rollout
     "$ARGOCD" app wait web --core --health --timeout 240 >/dev/null 2>&1
   done
@@ -118,8 +122,9 @@ for r in rows:
     by.setdefault(r["config"], []).append(r)
 for cfg, rs in by.items():
     fails = sum(r["wait_exit"] != "0" for r in rs)
-    hpa = sum(int(r["degraded_samples_hpa"]) > 0 for r in rs)
-    print(f"   {cfg:<22} app wait failed {fails} of {len(rs)} | HPA Degraded during {hpa} of {len(rs)} rollouts")
+    deg = sum(int(r["app_degraded_samples"]) > 0 for r in rs)
+    sa = sum(int(r["hpa_scalingactive_false_samples"]) > 0 for r in rs)
+    print(f"   {cfg:<22} app wait failed {fails} of {len(rs)} | app Degraded during {deg} of {len(rs)} | HPA ScalingActive=False during {sa} of {len(rs)}")
 len(rows) == len(by) * int(rows and max(int(r["rollout"]) for r in rows)) or print("WARN: missing rollouts")
 PY
 echo
