@@ -1,0 +1,48 @@
+== versions
+   bitcoin: bitcoin/bitcoin:31.1 | exporter: jvstein/bitcoin-prometheus-exporter:v0.9.0 | collector: otel/opentelemetry-collector-contrib:0.165.0
+   splunk export: off
+   started 2026-12-04T16:46:14Z
+   network-node: Bitcoin Core /Satoshi:31.1.0/
+   my-node: Bitcoin Core /Satoshi:31.1.0/
+
+== SETUP: a wallet on network-node and 101 starting blocks (the first block reward needs 100 more to be spendable)
+   my-node height 101, peers 1, mempool 0 | network-node height 101, mempool 0
+
+== STEP 1 (healthy): 10 payments on network-node, then one new block
+   [healthy_start at 16:46:47]
+   [payments_sent at 16:46:49]
+   [payments_seen_by_my_node at 16:46:51]
+   my-node height 101, peers 1, mempool 10 | network-node height 101, mempool 10
+   [block_102_added at 16:47:02]
+   [block_102_seen_by_my_node at 16:47:02]
+   my-node height 102, peers 1, mempool 0 | network-node height 102, mempool 0
+
+== STEP 2 (the fault): my-node loses its network for 60 s while the network adds 12 blocks
+   [fault_start at 16:47:17]
+   my-node height 102, peers 0, mempool 0 | network-node height 114, mempool 0
+   what an 'is it up?' check sees on my-node, 60 s into the fault:
+     container status: running
+     getblockchaininfo exit code: 0
+     blocks=102 initialblockdownload=False verificationprogress=1.000000
+     getconnectioncount: 0
+
+== STEP 3 (recovery): my-node's network comes back
+   [recovery_start at 16:48:23]
+   [caught_up_by_rpc at 16:48:27]
+   my-node height 114, peers 1, mempool 0 | network-node height 114, mempool 0
+   [end at 16:48:53]
+
+== WHAT THE COLLECTOR RECORDED
+   scrape interval (median gap between my-node data points): 5.0 s; my-node data points kept: 28
+   healthy: my-node peers [1.0], most blocks behind 0
+   healthy: 10 payments sent on network-node -> Collector saw 10 in my-node's mempool after 2.7 s
+   fault: my-node blocks the Collector saw during the 60 s cut-off: [102]
+   fault: my-node verification progress during the cut-off: [1.0]
+   fault: first data point with my-node peers = 0: 4.9 s after the cut
+   fault: first data point with my-node behind the network: 14.9 s after the cut (2 block behind)
+   fault: most blocks behind: 12
+   recovery: first data point with my-node caught up and a peer back: 8.9 s after the network came back
+   recovery: my-node's own RPC showed it caught up 4.3 s after the network came back
+   CHECK PASSED
+
+== done 2026-12-04T16:48:53Z
