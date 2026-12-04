@@ -1,0 +1,61 @@
+name: lab-docker
+# Runs a Docker-only lab (no cloud, no Kubernetes) twice on two separate runners, then commits both runs' evidence
+# back to the lab branch so the article can link to it.
+on:
+  workflow_dispatch:
+    inputs:
+      lab:
+        description: folder under labs/
+        required: true
+        default: monitor-a-bitcoin-core-node-with-the-opentelemetry-collector
+  push:
+    branches: ["lab/**"]
+    paths:
+      - "labs/monitor-a-bitcoin-core-node-with-the-opentelemetry-collector/*.sh"
+      - "labs/monitor-a-bitcoin-core-node-with-the-opentelemetry-collector/*.py"
+      - ".github/workflows/lab-docker.yml"
+permissions: { contents: read }
+env:
+  LAB: ${{ inputs.lab || 'monitor-a-bitcoin-core-node-with-the-opentelemetry-collector' }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        attempt: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the lab exactly as a reader would
+        run: OUT=evidence/run${{ matrix.attempt }} bash labs/$LAB/check.sh
+      - name: Print evidence
+        if: always()
+        run: for f in labs/$LAB/evidence/run${{ matrix.attempt }}/*; do echo "===== FILE $(basename $f)"; head -c 20000 "$f"; echo; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-run${{ matrix.attempt }}
+          path: labs/${{ env.LAB }}/evidence/run${{ matrix.attempt }}/
+  commit:
+    needs: run
+    if: always() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - name: Commit both runs' evidence to the branch
+        run: |
+          for n in 1 2; do
+            rm -rf "labs/$LAB/evidence/run$n"; mkdir -p "labs/$LAB/evidence/run$n"
+            [ -d "dl/evidence-run$n" ] && cp -r dl/evidence-run$n/. "labs/$LAB/evidence/run$n/"
+          done
+          echo "run1=${{ needs.run.result }} sha=${{ github.sha }} run_id=${{ github.run_id }}" > "labs/$LAB/evidence/ci.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "labs/$LAB/evidence"
+          git commit -m "Lab evidence from run ${{ github.run_id }}" || exit 0
+          git push origin HEAD:${{ github.ref_name }}
