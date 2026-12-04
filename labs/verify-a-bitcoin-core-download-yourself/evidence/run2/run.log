@@ -1,0 +1,66 @@
+== versions
+   Bitcoin Core release: 31.1 | gpg (GnuPG) 2.2.40 | sha256sum (GNU coreutils) 9.1
+   started 2026-12-04T17:29:44Z
+
+== DOWNLOAD from https://bitcoincore.org/bin/bitcoin-core-31.1
+   bitcoin-31.1-x86_64-linux-gnu.tar.gz: 90293352 bytes
+   SHA256SUMS: 2956 bytes
+   SHA256SUMS.asc: 8687 bytes
+   lines in SHA256SUMS: 28
+   signatures in SHA256SUMS.asc: 11
+
+== THE BUILDERS' KEYS: github.com/bitcoin-core/guix.sigs, folder builder-keys
+   guix.sigs commit: 15aa366 (2026-12-02)
+   key files: 41
+   keys imported: 40
+
+== CASE 1: real file, real SHA256SUMS, real signatures
+   sha256sum --check: bitcoin-31.1-x86_64-linux-gnu.tar.gz: OK
+   gpg --verify: good 11 | good but key expired 0 | BAD 0 | key not known 0
+   good signatures from: Ava Chow;Michael Ford (bitcoin-otc);Hennadii Stepanov (GitHub key);Ben Carman;Oliver Gugger;marcofleon;Matthew Zipkin (GitHub Signing Key);Stephan Oeste (it);Will Clark;Sjors Provoost;sedited
+   gpg's own words for the first signature:
+     gpg: Signature made Tue Jul  7 00:09:57 2026 UTC
+     gpg:                using RSA key 152812300785C96444D3334D17565732E08E5E41
+     gpg:                issuer "me@achow101.com"
+     gpg: Good signature from "Ava Chow <me@achow101.com>" [unknown]
+     gpg:                 aka "Ava Chow <github@achow101.com>" [unknown]
+     gpg:                 aka "Ava Chow <achow101@pm.me>" [unknown]
+
+   (changed byte 45146676 of 90293352: 135 -> 136; cmp says: char 45146677, line 162799)
+
+== CASE 2: the file with one byte changed
+   sha256sum --check: bitcoin-31.1-x86_64-linux-gnu.tar.gz: FAILED
+   gpg --verify: good 11 | good but key expired 0 | BAD 0 | key not known 0
+   good signatures from: Ava Chow;Michael Ford (bitcoin-otc);Hennadii Stepanov (GitHub key);Ben Carman;Oliver Gugger;marcofleon;Matthew Zipkin (GitHub Signing Key);Stephan Oeste (it);Will Clark;Sjors Provoost;sedited
+
+   (SHA256SUMS.edited differs from SHA256SUMS in 1 line)
+
+== CASE 3: changed file + SHA256SUMS edited to match + the real signature file
+   sha256sum --check: bitcoin-31.1-x86_64-linux-gnu.tar.gz: OK
+   gpg --verify: good 0 | good but key expired 0 | BAD 1 | key not known 0
+gpg: checking the trustdb
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+gpg: depth: 0  valid:   1  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 1u
+
+   (fake key made in a separate keyring: "Bitcoin Core (release signing key)", fingerprint EAA709D1C8234A65600A0D642F80A77FB7B40228)
+
+== CASE 4: edited SHA256SUMS signed by a new fake key, not imported
+   sha256sum --check: bitcoin-31.1-x86_64-linux-gnu.tar.gz: OK
+   gpg --verify: good 0 | good but key expired 0 | BAD 0 | key not known 1
+
+== CASE 5: same, after importing the fake key from the same fake site
+   sha256sum --check: bitcoin-31.1-x86_64-linux-gnu.tar.gz: OK
+   gpg --verify: good 1 | good but key expired 0 | BAD 0 | key not known 0
+   good signatures from: Bitcoin Core (release signing key)
+   is EAA709D1C8234A65600A0D642F80A77FB7B40228 in guix.sigs/builder-keys? files containing it: 0
+   case 1 signing keys found in guix.sigs/builder-keys: 11 of 11
+
+== SUMMARY
+   case 1: hash OK     | good sigs 11 | bad  0 | unknown key  0 | real file, real SHA256SUMS, real signatures
+   case 2: hash FAILED | good sigs 11 | bad  0 | unknown key  0 | the file with one byte changed
+   case 3: hash OK     | good sigs  0 | bad  1 | unknown key  0 | changed file + SHA256SUMS edited to match + the real signature file
+   case 4: hash OK     | good sigs  0 | bad  0 | unknown key  1 | edited SHA256SUMS signed by a new fake key, not imported
+   case 5: hash OK     | good sigs  1 | bad  0 | unknown key  0 | same, after importing the fake key from the same fake site
+   CHECK PASSED
+
+== done 2026-12-04T17:29:50Z
