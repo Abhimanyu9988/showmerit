@@ -1,0 +1,42 @@
+== argocd app get after the first sync (v3.6.4-app-minready)
+Name:               argocd/web
+Project:            default
+Server:             https://kubernetes.default.svc
+Namespace:          web
+URL:                http://localhost:37355/applications/web
+Source:
+- Repo:             https://github.com/Abhimanyu9988/showmerit
+  Target:           lab/argocd-hpa-degraded
+  Path:             labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/app-minready
+SyncWindow:         Sync Allowed
+Sync Policy:        Manual
+Sync Status:        OutOfSync from lab/argocd-hpa-degraded (e524c70)
+Health Status:      Missing
+
+GROUP        KIND                     NAMESPACE  NAME  STATUS     HEALTH   HOOK  MESSAGE
+apps         Deployment               web        web   OutOfSync  Missing        
+autoscaling  HorizontalPodAutoscaler  web        web   OutOfSync  Missing        
+
+== Application status.sync, status.health, status.conditions
+{
+  "sync": {
+    "comparedTo": {
+      "destination": {
+        "namespace": "web",
+        "server": "https://kubernetes.default.svc"
+      },
+      "source": {
+        "path": "labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/app-minready",
+        "repoURL": "https://github.com/Abhimanyu9988/showmerit",
+        "targetRevision": "lab/argocd-hpa-degraded"
+      }
+    },
+    "revision": "e524c70aa98b9482531c6589eb2ee12e94aa3b30",
+    "status": "OutOfSync"
+  },
+  "health": {
+    "lastTransitionTime": "2026-12-04T19:20:03Z",
+    "status": "Missing"
+  },
+  "conditions": null
+}
