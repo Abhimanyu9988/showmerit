@@ -26,14 +26,16 @@ rec() {
   [ -z "$code" ] && echo "$5" | grep -qiE '501|not implemented' && code=NotImplemented
   printf '%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "$4" "${code:--}" "$3" >> "$OUT/results.tsv"
   echo; echo "== CASE $1: $2"; echo "   exit $4 | error ${code:--} | value: $3"
-  [ "$4" != 0 ] && echo "   said: $(echo "$5" | grep -v '^$' | tail -1 | cut -c1-220)"
+  [ "$4" != 0 ] && echo "   said: $( (echo "$5" | grep -m1 'An error occurred' || echo "$5" | grep -v '^$' | tail -1) | cut -c1-260)"
 }
 run() { out=$("$@" 2>&1); rc=$?; }
 
 # 1 S3 round trip
-run aws s3api create-bucket --bucket "$B"; aws s3api put-object --bucket "$B" --key hello.txt --body /etc/hostname >/dev/null 2>&1
-v=$(aws s3api list-objects-v2 --bucket "$B" --query 'KeyCount' --output text 2>/dev/null)
-rec 1 "S3: create bucket, put an object, list it" "objects=$v" $rc "$out"
+echo hello > /tmp/hello.txt
+run aws s3api create-bucket --bucket "$B"; cb=$rc
+aws s3api put-object --bucket "$B" --key hello.txt --body /tmp/hello.txt >/dev/null 2>&1; po=$?
+v=$(aws s3api list-objects-v2 --bucket "$B" --query 'length(Contents || `[]`)' --output text 2>&1)
+rec 1 "S3: create bucket, put an object, list it" "create=$cb put=$po objects=$v" $rc "$out"
 
 # 2 presigned URL that expired
 url=$(aws s3 presign "s3://$B/hello.txt" --expires-in 5 2>&1); sleep 10
@@ -45,8 +47,8 @@ run aws iam create-user --user-name "$U"
 aws iam put-user-policy --user-name "$U" --policy-name deny-s3 --policy-document '{"Version":"2012-10-17","Statement":[{"Effect":"Deny","Action":"s3:*","Resource":"*"}]}' >/dev/null 2>&1
 keys=$(aws iam create-access-key --user-name "$U" --query 'AccessKey.[AccessKeyId,SecretAccessKey]' --output text 2>/dev/null)
 sleep ${IAM_WAIT:-15}   # real IAM keys take a few seconds to work
-run env AWS_ACCESS_KEY_ID="${keys%%	*}" AWS_SECRET_ACCESS_KEY="${keys##*	}" AWS_SHARED_CREDENTIALS_FILE=/dev/null AWS_PROFILE= \
-  aws s3api put-object --bucket "$B" --key denied.txt --body /etc/hostname
+run env -u AWS_PROFILE AWS_ACCESS_KEY_ID="${keys%%	*}" AWS_SECRET_ACCESS_KEY="${keys##*	}" AWS_SHARED_CREDENTIALS_FILE=/dev/null \
+  aws s3api put-object --bucket "$B" --key denied.txt --body /tmp/hello.txt
 rec 3 "IAM: user whose only policy is Deny s3:*, puts an object" "put_exit=$rc" $rc "$out"
 
 # 4 SQS visibility timeout
