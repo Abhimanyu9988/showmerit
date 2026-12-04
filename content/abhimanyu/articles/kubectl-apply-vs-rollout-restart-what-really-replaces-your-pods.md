@@ -138,6 +138,8 @@ Before step 5, `kubectl diff -f steps/03-image-1.37.yaml` found one change in th
            value: -javaagent:/agent/agent.jar
 ```
 
+![The lab's run.log on GitHub: the kubectl diff preview, then step 5 with pods replaced: 3 of 3 and JAVA_TOOL_OPTIONS back to -Xmx256m while _JAVA_OPTIONS, the init container and the annotation stay](/abhimanyu/articles/kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods/run-log-step5.png)
+
 After the apply, this is what was left of the installer's work:
 
 | What the installer added | In the Git file? | After step 5 |

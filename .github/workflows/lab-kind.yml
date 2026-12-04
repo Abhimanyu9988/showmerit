@@ -28,14 +28,12 @@ jobs:
           sudo curl -sSLo /usr/local/bin/kind https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64
           sudo curl -sSLo /usr/local/bin/kubectl https://dl.k8s.io/release/v1.34.1/bin/linux/amd64/kubectl
           sudo chmod +x /usr/local/bin/kind /usr/local/bin/kubectl
-      - name: Create cluster
-        run: kind create cluster --name apply-lab --image kindest/node:v1.34.0 --config labs/$LAB/kind.yaml --wait 120s
-      - name: Run the lab
-        run: bash labs/$LAB/run.sh
+      - name: Run the lab exactly as a reader would (check.sh makes and deletes the cluster)
+        run: OUT=evidence bash labs/$LAB/check.sh
       - name: Print evidence
         if: always()
         run: |
-          for f in labs/$LAB/evidence/*; do echo "===== FILE $(basename $f)"; cat "$f"; done
+          for f in labs/$LAB/evidence/*.*; do echo "===== FILE $(basename $f)"; cat "$f"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
