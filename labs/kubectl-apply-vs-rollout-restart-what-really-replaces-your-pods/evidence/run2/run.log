@@ -1,0 +1,125 @@
+== versions
+   Client Version: v1.34.1
+   Kustomize Version: v5.7.1
+   Server Version: v1.34.0
+   kind v0.30.0 go1.24.6 linux/amd64
+   started 2026-12-04T16:01:04Z
+Error from server (NotFound): deployments.apps "orders-api" not found
+
+== STEP 0: first apply of the Git file (busybox 1.36.1)
+   command: k apply -f steps/01-start.yaml  (exit 0)
+   kubectl said: deployment.apps/orders-api created
+   pod template hash:  -> 6f45fb7485 | generation:  -> 1 | pods replaced: 0 of 3 | ReplicaSets with pods: 1
+   Deployment spec: JAVA_TOOL_OPTIONS="-Xmx256m" | _JAVA_OPTIONS="absent" | init containers: none | annotation example.com/agent-state: absent | template restartedAt: absent
+   running pod sees: JAVA_TOOL_OPTIONS=-Xmx256m | _JAVA_OPTIONS=absent | APP_COLOR=blue | /agent/agent.jar=absent
+   pods now: orders-api-6f45fb7485-ctk8k orders-api-6f45fb7485-m7xlx orders-api-6f45fb7485-zsfr6
+
+== STEP 1: same file again, nothing changed
+   command: k apply -f steps/01-start.yaml  (exit 0)
+   kubectl said: deployment.apps/orders-api unchanged
+   pod template hash: 6f45fb7485 -> 6f45fb7485 | generation: 1 -> 1 | pods replaced: 0 of 3 | ReplicaSets with pods: 1
+   Deployment spec: JAVA_TOOL_OPTIONS="-Xmx256m" | _JAVA_OPTIONS="absent" | init containers: none | annotation example.com/agent-state: absent | template restartedAt: absent
+   running pod sees: JAVA_TOOL_OPTIONS=-Xmx256m | _JAVA_OPTIONS=absent | APP_COLOR=blue | /agent/agent.jar=absent
+   pods now: orders-api-6f45fb7485-ctk8k orders-api-6f45fb7485-m7xlx orders-api-6f45fb7485-zsfr6
+
+== STEP 2: add an annotation to the Deployment's own metadata
+   command: k apply -f steps/02-team-annotation.yaml  (exit 0)
+   kubectl said: deployment.apps/orders-api configured
+   pod template hash: 6f45fb7485 -> 6f45fb7485 | generation: 1 -> 2 | pods replaced: 0 of 3 | ReplicaSets with pods: 1
+   Deployment spec: JAVA_TOOL_OPTIONS="-Xmx256m" | _JAVA_OPTIONS="absent" | init containers: none | annotation example.com/agent-state: absent | template restartedAt: absent
+   running pod sees: JAVA_TOOL_OPTIONS=-Xmx256m | _JAVA_OPTIONS=absent | APP_COLOR=blue | /agent/agent.jar=absent
+   pods now: orders-api-6f45fb7485-ctk8k orders-api-6f45fb7485-m7xlx orders-api-6f45fb7485-zsfr6
+
+== STEP 3: change the image to busybox 1.37.0
+   command: k apply -f steps/03-image-1.37.yaml  (exit 0)
+   kubectl said: deployment.apps/orders-api configured
+   pod template hash: 6f45fb7485 -> 5c79b6f849 | generation: 2 -> 3 | pods replaced: 3 of 3 | ReplicaSets with pods: 1
+   Deployment spec: JAVA_TOOL_OPTIONS="-Xmx256m" | _JAVA_OPTIONS="absent" | init containers: none | annotation example.com/agent-state: absent | template restartedAt: absent
+   running pod sees: JAVA_TOOL_OPTIONS=-Xmx256m | _JAVA_OPTIONS=absent | APP_COLOR=blue | /agent/agent.jar=absent
+   pods now: orders-api-5c79b6f849-g9bt4 orders-api-5c79b6f849-gqfjd orders-api-5c79b6f849-hc8ng
+
+== STEP 4: agent installer patches the Deployment in place
+   command: k patch deploy orders-api --type strategic --field-manager agent-injector --patch-file k8s/injector-patch.yaml  (exit 0)
+   kubectl said: deployment.apps/orders-api patched
+   pod template hash: 5c79b6f849 -> 7b858bfbbb | generation: 3 -> 4 | pods replaced: 3 of 3 | ReplicaSets with pods: 1
+   Deployment spec: JAVA_TOOL_OPTIONS="-Xmx256m -javaagent:/agent/agent.jar" | _JAVA_OPTIONS="-javaagent:/agent/agent.jar" | init containers: agent-init | annotation example.com/agent-state: instrumented | template restartedAt: absent
+   running pod sees: JAVA_TOOL_OPTIONS=-Xmx256m -javaagent:/agent/agent.jar | _JAVA_OPTIONS=-javaagent:/agent/agent.jar | APP_COLOR=blue | /agent/agent.jar=present
+   pods now: orders-api-7b858bfbbb-pmw79 orders-api-7b858bfbbb-z2pg4 orders-api-7b858bfbbb-znp5g
+
+== PREVIEW before re-applying the unchanged Git file: kubectl diff -f steps/03-image-1.37.yaml
+   kubectl diff exit code: 1 (1 means it found differences)
+   -          value: -Xmx256m -javaagent:/agent/agent.jar
+   +          value: -Xmx256m
+
+== STEP 5: re-apply the unchanged Git file (03)
+   command: k apply -f steps/03-image-1.37.yaml  (exit 0)
+   kubectl said: deployment.apps/orders-api configured
+   pod template hash: 7b858bfbbb -> 6cf8dcf695 | generation: 4 -> 5 | pods replaced: 3 of 3 | ReplicaSets with pods: 1
+   Deployment spec: JAVA_TOOL_OPTIONS="-Xmx256m" | _JAVA_OPTIONS="-javaagent:/agent/agent.jar" | init containers: agent-init | annotation example.com/agent-state: instrumented | template restartedAt: absent
+   running pod sees: JAVA_TOOL_OPTIONS=-Xmx256m | _JAVA_OPTIONS=-javaagent:/agent/agent.jar | APP_COLOR=blue | /agent/agent.jar=present
+   pods now: orders-api-6cf8dcf695-494wt orders-api-6cf8dcf695-wrhww orders-api-6cf8dcf695-ztng9
+
+== STEP 6: kubectl rollout restart
+   command: k rollout restart deploy/orders-api  (exit 0)
+   kubectl said: deployment.apps/orders-api restarted
+   pod template hash: 6cf8dcf695 -> 68f48d865b | generation: 5 -> 6 | pods replaced: 3 of 3 | ReplicaSets with pods: 1
+   Deployment spec: JAVA_TOOL_OPTIONS="-Xmx256m" | _JAVA_OPTIONS="-javaagent:/agent/agent.jar" | init containers: agent-init | annotation example.com/agent-state: instrumented | template restartedAt: 2026-12-04T16:01:58Z
+   running pod sees: JAVA_TOOL_OPTIONS=-Xmx256m | _JAVA_OPTIONS=-javaagent:/agent/agent.jar | APP_COLOR=blue | /agent/agent.jar=present
+   pods now: orders-api-68f48d865b-68zgf orders-api-68f48d865b-8jf6q orders-api-68f48d865b-j2n7q
+
+== STEP 7: re-apply the unchanged Git file (03) after the restart
+   command: k apply -f steps/03-image-1.37.yaml  (exit 0)
+   kubectl said: deployment.apps/orders-api configured
+   pod template hash: 68f48d865b -> 68f48d865b | generation: 6 -> 6 | pods replaced: 0 of 3 | ReplicaSets with pods: 1
+   Deployment spec: JAVA_TOOL_OPTIONS="-Xmx256m" | _JAVA_OPTIONS="-javaagent:/agent/agent.jar" | init containers: agent-init | annotation example.com/agent-state: instrumented | template restartedAt: 2026-12-04T16:01:58Z
+   running pod sees: JAVA_TOOL_OPTIONS=-Xmx256m | _JAVA_OPTIONS=-javaagent:/agent/agent.jar | APP_COLOR=blue | /agent/agent.jar=present
+   pods now: orders-api-68f48d865b-68zgf orders-api-68f48d865b-8jf6q orders-api-68f48d865b-j2n7q
+
+== STEP 8: change the ConfigMap the pods read (blue -> green)
+   command: k apply -f k8s/configmap-v2.yaml  (exit 0)
+   kubectl said: configmap/orders-config configured
+   pod template hash: 68f48d865b -> 68f48d865b | generation: 6 -> 6 | pods replaced: 0 of 3 | ReplicaSets with pods: 1
+   Deployment spec: JAVA_TOOL_OPTIONS="-Xmx256m" | _JAVA_OPTIONS="-javaagent:/agent/agent.jar" | init containers: agent-init | annotation example.com/agent-state: instrumented | template restartedAt: 2026-12-04T16:01:58Z
+   running pod sees: JAVA_TOOL_OPTIONS=-Xmx256m | _JAVA_OPTIONS=-javaagent:/agent/agent.jar | APP_COLOR=blue | /agent/agent.jar=present
+   pods now: orders-api-68f48d865b-68zgf orders-api-68f48d865b-8jf6q orders-api-68f48d865b-j2n7q
+
+== STEP 9: add checksum/config under spec.template.metadata
+   command: k apply -f steps/04-config-checksum.yaml  (exit 0)
+   kubectl said: deployment.apps/orders-api configured
+   pod template hash: 68f48d865b -> 5b4db578f5 | generation: 6 -> 7 | pods replaced: 3 of 3 | ReplicaSets with pods: 1
+   Deployment spec: JAVA_TOOL_OPTIONS="-Xmx256m" | _JAVA_OPTIONS="-javaagent:/agent/agent.jar" | init containers: agent-init | annotation example.com/agent-state: instrumented | template restartedAt: 2026-12-04T16:01:58Z
+   running pod sees: JAVA_TOOL_OPTIONS=-Xmx256m | _JAVA_OPTIONS=-javaagent:/agent/agent.jar | APP_COLOR=green | /agent/agent.jar=present
+   pods now: orders-api-5b4db578f5-dlzb6 orders-api-5b4db578f5-n7js5 orders-api-5b4db578f5-nrxx2
+
+== checksum in 04-config-checksum.yaml: f65509cc68719d10, sha256 of configmap-v2.yaml: f65509cc68719d10
+
+== SCALE: a file with no replicas field, kubectl scale, then apply again
+   after first apply: spec.replicas=1, pods: scale-demo-64f799968-zxmb9
+   kubectl scale: deployment.apps/scale-demo scaled
+   after scale: spec.replicas=3, pods: scale-demo-64f799968-b9c9r scale-demo-64f799968-knclj scale-demo-64f799968-zxmb9
+   re-apply said: deployment.apps/scale-demo unchanged
+   after re-apply: spec.replicas=3, pods: scale-demo-64f799968-b9c9r scale-demo-64f799968-knclj scale-demo-64f799968-zxmb9, first pod still running: yes
+
+== SERVER-SIDE APPLY: kubectl apply --server-side --field-manager gitops
+   first apply: deployment.apps/ssa-demo serverside-applied
+   patch: deployment.apps/ssa-demo patched
+   after patch: JAVA_TOOL_OPTIONS="-Xmx256m -javaagent:/agent/agent.jar" | _JAVA_OPTIONS="-javaagent:/agent/agent.jar" | init: agent-init
+   re-apply (no force), exit 1:
+     error: Apply failed with 1 conflict: conflict with "agent-injector" using apps/v1: .spec.template.spec.containers[name="app"].env[name="JAVA_TOOL_OPTIONS"].value
+     Please review the fields above--they currently have other managers. Here
+     are the ways you can resolve this warning:
+     * If you intend to manage all of these fields, please re-run the apply
+       command with the `--force-conflicts` flag.
+     * If you do not intend to manage all of the fields, please edit your
+       manifest to remove references to the fields that should keep their
+       current managers.
+     * You may co-own fields by updating your manifest to match the existing
+       value; in this case, you'll become the manager if the other manager(s)
+       stop managing the field (remove it from their configuration).
+     See https://kubernetes.io/docs/reference/using-api/server-side-apply/#conflicts
+   after re-apply: JAVA_TOOL_OPTIONS="-Xmx256m -javaagent:/agent/agent.jar" | _JAVA_OPTIONS="-javaagent:/agent/agent.jar"
+   re-apply --force-conflicts, exit 0: deployment.apps/ssa-demo serverside-applied
+   after force: JAVA_TOOL_OPTIONS="-Xmx256m" | _JAVA_OPTIONS="-javaagent:/agent/agent.jar" | init: agent-init | annotation example.com/agent-state: instrumented
+   running pod sees: JAVA_TOOL_OPTIONS=-Xmx256m | _JAVA_OPTIONS=-javaagent:/agent/agent.jar | APP_COLOR=absent | /agent/agent.jar=present
+
+== done 2026-12-04T16:02:57Z
