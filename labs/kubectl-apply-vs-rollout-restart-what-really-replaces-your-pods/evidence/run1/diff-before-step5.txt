@@ -1,0 +1,21 @@
+diff -u -N /tmp/LIVE-3794055061/apps.v1.Deployment.apply-lab.orders-api /tmp/MERGED-1742099874/apps.v1.Deployment.apply-lab.orders-api
+--- /tmp/LIVE-3794055061/apps.v1.Deployment.apply-lab.orders-api	2026-12-04 16:01:47.527552870 +0000
++++ /tmp/MERGED-1742099874/apps.v1.Deployment.apply-lab.orders-api	2026-12-04 16:01:47.527552870 +0000
+@@ -8,7 +8,7 @@
+       {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{"team":"payments"},"name":"orders-api","namespace":"apply-lab"},"spec":{"replicas":3,"selector":{"matchLabels":{"app":"orders-api"}},"template":{"metadata":{"labels":{"app":"orders-api"}},"spec":{"containers":[{"command":["sh","-c","sleep 36000"],"env":[{"name":"JAVA_TOOL_OPTIONS","value":"-Xmx256m"}],"envFrom":[{"configMapRef":{"name":"orders-config"}}],"image":"busybox:1.37.0","name":"app"}],"terminationGracePeriodSeconds":1}}}}
+     team: payments
+   creationTimestamp: "2026-12-04T16:01:10Z"
+-  generation: 4
++  generation: 5
+   name: orders-api
+   namespace: apply-lab
+   resourceVersion: "739"
+@@ -37,7 +37,7 @@
+         - sleep 36000
+         env:
+         - name: JAVA_TOOL_OPTIONS
+-          value: -Xmx256m -javaagent:/agent/agent.jar
++          value: -Xmx256m
+         - name: _JAVA_OPTIONS
+           value: -javaagent:/agent/agent.jar
+         envFrom:
