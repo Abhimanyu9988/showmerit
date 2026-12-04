@@ -1,0 +1,6 @@
+case	what	sha256sum_check	good_signatures	good_but_expired_key	bad_signatures	unknown_key_signatures	good_signers
+1	real file, real SHA256SUMS, real signatures	bitcoin-31.1-x86_64-linux-gnu.tar.gz: OK	11	0	0	0	Ava Chow;Michael Ford (bitcoin-otc);Hennadii Stepanov (GitHub key);Ben Carman;Oliver Gugger;marcofleon;Matthew Zipkin (GitHub Signing Key);Stephan Oeste (it);Will Clark;Sjors Provoost;sedited
+2	the file with one byte changed	bitcoin-31.1-x86_64-linux-gnu.tar.gz: FAILED	11	0	0	0	Ava Chow;Michael Ford (bitcoin-otc);Hennadii Stepanov (GitHub key);Ben Carman;Oliver Gugger;marcofleon;Matthew Zipkin (GitHub Signing Key);Stephan Oeste (it);Will Clark;Sjors Provoost;sedited
+3	changed file + SHA256SUMS edited to match + the real signature file	bitcoin-31.1-x86_64-linux-gnu.tar.gz: OK	0	0	1	0	
+4	edited SHA256SUMS signed by a new fake key, not imported	bitcoin-31.1-x86_64-linux-gnu.tar.gz: OK	0	0	0	1	
+5	same, after importing the fake key from the same fake site	bitcoin-31.1-x86_64-linux-gnu.tar.gz: OK	1	0	0	0	Bitcoin Core (release signing key)
