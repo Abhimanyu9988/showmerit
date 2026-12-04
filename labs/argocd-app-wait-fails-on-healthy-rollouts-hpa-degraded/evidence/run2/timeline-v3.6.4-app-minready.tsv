@@ -1,123 +1,122 @@
-t	app_health	hpa_health	hpa_scalingactive	deploy_ready
-1796407667.510	Missing	?		
-1796407669.636	Missing	?		
-1796407671.766	Missing	?		
-1796407673.895	Missing	?		
-1796407676.023	Missing	?		
-1796407678.166	Missing	?	?	/1
-1796407680.302	Progressing	?	?	1/1
-1796407682.428	Progressing	?	?	1/1
-1796407684.553	Progressing	?	?	1/1
-1796407686.677	Progressing	?	?	1/1
-1796407688.799	Progressing	?	?	1/1
-1796407690.920	Progressing	?	?	1/1
-1796407693.047	Progressing	?	?	1/1
-1796407695.174	Degraded	?	False/FailedGetResourceMetric	1/1
-1796407697.298	Degraded	?	False/FailedGetResourceMetric	1/1
-1796407699.424	Degraded	?	False/FailedGetResourceMetric	1/1
-1796407701.549	Degraded	?	False/FailedGetResourceMetric	1/1
-1796407703.677	Degraded	?	False/FailedGetResourceMetric	1/1
-1796407705.805	Degraded	?	False/FailedGetResourceMetric	1/1
-1796407707.932	Degraded	?	False/FailedGetResourceMetric	1/1
-1796407710.058	Progressing	?	True/ValidMetricFound	1/1
-1796407712.183	Progressing	?	True/ValidMetricFound	1/1
-1796407714.308	Progressing	?	True/ValidMetricFound	1/1
-1796407716.434	Progressing	?	True/ValidMetricFound	1/1
-1796407718.557	Progressing	?	True/ValidMetricFound	1/1
-1796407720.683	Progressing	?	True/ValidMetricFound	1/1
-1796407722.810	Progressing	?	True/ValidMetricFound	1/1
-1796407724.940	Progressing	?	True/ValidMetricFound	1/1
-1796407727.067	Progressing	?	True/ValidMetricFound	1/1
-1796407729.190	Progressing	?	True/ValidMetricFound	1/1
-1796407731.313	Progressing	?	True/ValidMetricFound	1/1
-1796407733.438	Progressing	?	True/ValidMetricFound	1/1
-1796407735.562	Progressing	?	True/ValidMetricFound	1/1
-1796407737.689	Progressing	?	True/ValidMetricFound	1/1
-1796407739.814	Healthy	?	True/ValidMetricFound	1/1
-1796407741.940	Healthy	?	True/ValidMetricFound	1/1
-1796407744.071	Healthy	?	True/ValidMetricFound	1/1
-1796407746.200	Healthy	?	True/ValidMetricFound	1/1
-1796407748.326	Healthy	?	True/ValidMetricFound	1/1
-1796407750.453	Healthy	?	True/ValidMetricFound	1/1
-1796407752.577	Healthy	?	True/ValidMetricFound	1/1
-1796407754.704	Healthy	?	True/ValidMetricFound	1/1
-1796407756.832	Healthy	?	True/ValidMetricFound	1/1
-1796407758.954	Healthy	?	True/ValidMetricFound	1/1
-1796407761.080	Healthy	?	True/ValidMetricFound	1/1
-1796407763.206	Healthy	?	True/ValidMetricFound	1/1
-1796407765.333	Healthy	?	True/ValidMetricFound	1/1
-1796407767.458	Healthy	?	True/ValidMetricFound	1/1
-1796407769.583	Healthy	?	True/ValidMetricFound	1/1
-1796407771.706	Healthy	?	True/ValidMetricFound	1/1
-1796407773.832	Healthy	?	True/ValidMetricFound	1/1
-1796407775.957	Healthy	?	True/ValidMetricFound	1/1
-1796407778.081	Healthy	?	True/ValidMetricFound	1/1
-1796407780.203	Healthy	?	True/ValidMetricFound	1/1
-1796407782.328	Healthy	?	True/ValidMetricFound	1/1
-1796407784.451	Healthy	?	True/ValidMetricFound	1/1
-1796407786.574	Healthy	?	True/ValidMetricFound	1/1
-1796407788.696	Healthy	?	True/ValidMetricFound	1/1
-1796407790.821	Healthy	?	True/ValidMetricFound	1/1
-1796407792.947	Healthy	?	True/ValidMetricFound	1/1
-1796407795.071	Healthy	?	True/ValidMetricFound	1/1
-1796407797.194	Healthy	?	True/ValidMetricFound	1/1
-1796407799.317	Healthy	?	True/ValidMetricFound	1/1
-1796407801.440	Healthy	?	True/ValidMetricFound	1/1
-1796407803.561	Healthy	?	True/ValidMetricFound	1/1
-1796407805.685	Healthy	?	True/ValidMetricFound	1/1
-1796407807.808	Healthy	?	True/ValidMetricFound	1/1
-1796407809.934	Healthy	?	True/ValidMetricFound	1/1
-1796407812.059	Healthy	?	True/ValidMetricFound	1/1
-1796407814.181	Healthy	?	True/ValidMetricFound	1/1
-1796407816.303	Healthy	?	True/ValidMetricFound	1/1
-1796407818.427	Healthy	?	True/ValidMetricFound	1/1
-1796407820.552	Healthy	?	True/ValidMetricFound	1/1
-1796407822.679	Healthy	?	True/ValidMetricFound	1/1
-1796407824.802	Healthy	?	True/ValidMetricFound	1/1
-1796407826.927	Healthy	?	True/ValidMetricFound	1/1
-1796407829.051	Healthy	?	True/ValidMetricFound	1/1
-1796407831.174	Healthy	?	True/ValidMetricFound	1/1
-1796407833.296	Healthy	?	True/ValidMetricFound	1/1
-1796407835.421	Healthy	?	True/ValidMetricFound	1/1
-1796407837.545	Healthy	?	True/ValidMetricFound	1/1
-1796407839.670	Healthy	?	True/ValidMetricFound	1/1
-1796407841.796	Healthy	?	True/ValidMetricFound	1/1
-1796407843.919	Healthy	?	True/ValidMetricFound	1/1
-1796407846.045	Healthy	?	True/ValidMetricFound	1/1
-1796407848.170	Healthy	?	True/ValidMetricFound	1/1
-1796407850.292	Healthy	?	True/ValidMetricFound	1/1
-1796407852.416	Healthy	?	True/ValidMetricFound	1/1
-1796407854.539	Healthy	?	True/ValidMetricFound	1/1
-1796407856.663	Healthy	?	True/ValidMetricFound	1/1
-1796407858.785	Healthy	?	True/ValidMetricFound	1/1
-1796407860.907	Healthy	?	True/ValidMetricFound	1/1
-1796407863.033	Healthy	?	True/ValidMetricFound	1/1
-1796407865.160	Healthy	?	True/ValidMetricFound	1/1
-1796407867.285	Healthy	?	True/ValidMetricFound	1/1
-1796407869.412	Healthy	?	True/ValidMetricFound	1/1
-1796407871.534	Healthy	?	True/ValidMetricFound	1/1
-1796407873.657	Healthy	?	True/ValidMetricFound	1/1
-1796407875.781	Healthy	?	True/ValidMetricFound	1/1
-1796407877.905	Healthy	?	True/ValidMetricFound	1/1
-1796407880.029	Healthy	?	True/ValidMetricFound	1/1
-1796407882.155	Healthy	?	True/ValidMetricFound	1/1
-1796407884.279	Healthy	?	True/ValidMetricFound	1/1
-1796407886.406	Healthy	?	True/ValidMetricFound	1/1
-1796407888.533	Healthy	?	True/ValidMetricFound	1/1
-1796407890.661	Healthy	?	True/ValidMetricFound	1/1
-1796407892.788	Healthy	?	True/ValidMetricFound	1/1
-1796407894.920	Healthy	?	True/ValidMetricFound	1/1
-1796407897.049	Healthy	?	True/ValidMetricFound	1/1
-1796407899.173	Healthy	?	True/ValidMetricFound	1/1
-1796407901.299	Healthy	?	True/ValidMetricFound	1/1
-1796407903.426	Healthy	?	True/ValidMetricFound	1/1
-1796407905.555	Healthy	?	True/ValidMetricFound	1/1
-1796407907.681	Healthy	?	True/ValidMetricFound	1/1
-1796407909.807	Healthy	?	True/ValidMetricFound	1/1
-1796407911.935	Healthy	?	True/ValidMetricFound	1/1
-1796407914.064	Healthy	?	True/ValidMetricFound	1/1
-1796407916.190	Healthy	?	True/ValidMetricFound	1/1
-1796407918.318	Healthy	?	True/ValidMetricFound	1/1
-1796407920.447	Healthy	?	True/ValidMetricFound	1/1
-1796407922.573	Healthy	?	True/ValidMetricFound	1/1
-1796407924.712	Healthy	?	True/ValidMetricFound	1/1
+t	app_health	hpa_scalingactive	deploy_ready
+1796410077.381	Missing		
+1796410079.499	Missing		
+1796410081.619	Missing		
+1796410083.737	Missing		
+1796410085.858	Missing		
+1796410088.013	Missing		
+1796410090.145	Progressing	?	1/1
+1796410092.260	Progressing	?	1/1
+1796410094.377	Progressing	?	1/1
+1796410096.494	Progressing	?	1/1
+1796410098.613	Progressing	?	1/1
+1796410100.729	Progressing	?	1/1
+1796410102.846	Progressing	?	1/1
+1796410104.963	Degraded	False/FailedGetResourceMetric	1/1
+1796410107.080	Degraded	False/FailedGetResourceMetric	1/1
+1796410109.198	Degraded	False/FailedGetResourceMetric	1/1
+1796410111.314	Degraded	False/FailedGetResourceMetric	1/1
+1796410113.431	Degraded	False/FailedGetResourceMetric	1/1
+1796410115.547	Degraded	False/FailedGetResourceMetric	1/1
+1796410117.661	Degraded	False/FailedGetResourceMetric	1/1
+1796410119.777	Degraded	False/FailedGetResourceMetric	1/1
+1796410121.893	Degraded	False/FailedGetResourceMetric	1/1
+1796410124.009	Degraded	False/FailedGetResourceMetric	1/1
+1796410126.125	Degraded	False/FailedGetResourceMetric	1/1
+1796410128.241	Degraded	False/FailedGetResourceMetric	1/1
+1796410130.355	Degraded	False/FailedGetResourceMetric	1/1
+1796410132.472	Degraded	False/FailedGetResourceMetric	1/1
+1796410134.589	Progressing	True/ValidMetricFound	1/1
+1796410136.707	Progressing	True/ValidMetricFound	1/1
+1796410138.825	Progressing	True/ValidMetricFound	1/1
+1796410140.941	Progressing	True/ValidMetricFound	1/1
+1796410143.057	Progressing	True/ValidMetricFound	1/1
+1796410145.173	Progressing	True/ValidMetricFound	1/1
+1796410147.293	Progressing	True/ValidMetricFound	1/1
+1796410149.409	Healthy	True/ValidMetricFound	1/1
+1796410151.526	Healthy	True/ValidMetricFound	1/1
+1796410153.643	Healthy	True/ValidMetricFound	1/1
+1796410155.757	Healthy	True/ValidMetricFound	1/1
+1796410157.874	Healthy	True/ValidMetricFound	1/1
+1796410159.993	Healthy	True/ValidMetricFound	1/1
+1796410162.111	Healthy	True/ValidMetricFound	1/1
+1796410164.225	Healthy	True/ValidMetricFound	1/1
+1796410166.339	Healthy	True/ValidMetricFound	1/1
+1796410168.456	Healthy	True/ValidMetricFound	1/1
+1796410170.572	Healthy	True/ValidMetricFound	1/1
+1796410172.687	Healthy	True/ValidMetricFound	1/1
+1796410174.804	Healthy	True/ValidMetricFound	1/1
+1796410176.918	Healthy	True/ValidMetricFound	1/1
+1796410179.044	Healthy	True/ValidMetricFound	1/1
+1796410181.187	Healthy	True/ValidMetricFound	1/1
+1796410183.306	Healthy	True/ValidMetricFound	1/1
+1796410185.421	Healthy	True/ValidMetricFound	1/1
+1796410187.537	Healthy	True/ValidMetricFound	1/1
+1796410189.654	Healthy	True/ValidMetricFound	1/1
+1796410191.771	Healthy	True/ValidMetricFound	1/1
+1796410193.886	Healthy	True/ValidMetricFound	1/1
+1796410196.005	Healthy	True/ValidMetricFound	1/1
+1796410198.124	Healthy	True/ValidMetricFound	1/1
+1796410200.241	Healthy	True/ValidMetricFound	1/1
+1796410202.357	Healthy	True/ValidMetricFound	1/1
+1796410204.474	Healthy	True/ValidMetricFound	1/1
+1796410206.590	Healthy	True/ValidMetricFound	1/1
+1796410208.705	Healthy	True/ValidMetricFound	1/1
+1796410210.821	Healthy	True/ValidMetricFound	1/1
+1796410212.938	Healthy	True/ValidMetricFound	1/1
+1796410215.055	Healthy	True/ValidMetricFound	1/1
+1796410217.173	Healthy	True/ValidMetricFound	1/1
+1796410219.288	Healthy	True/ValidMetricFound	1/1
+1796410221.407	Healthy	True/ValidMetricFound	1/1
+1796410223.524	Healthy	True/ValidMetricFound	1/1
+1796410225.642	Healthy	True/ValidMetricFound	1/1
+1796410227.758	Healthy	True/ValidMetricFound	1/1
+1796410229.876	Healthy	True/ValidMetricFound	1/1
+1796410231.994	Healthy	True/ValidMetricFound	1/1
+1796410234.113	Healthy	True/ValidMetricFound	1/1
+1796410236.232	Healthy	True/ValidMetricFound	1/1
+1796410238.351	Healthy	True/ValidMetricFound	1/1
+1796410240.467	Healthy	True/ValidMetricFound	1/1
+1796410242.586	Healthy	True/ValidMetricFound	1/1
+1796410244.705	Healthy	True/ValidMetricFound	1/1
+1796410246.822	Healthy	True/ValidMetricFound	1/1
+1796410248.941	Healthy	True/ValidMetricFound	1/1
+1796410251.057	Healthy	True/ValidMetricFound	1/1
+1796410253.179	Healthy	True/ValidMetricFound	1/1
+1796410255.296	Healthy	True/ValidMetricFound	1/1
+1796410257.426	Healthy	True/ValidMetricFound	1/1
+1796410259.547	Healthy	True/ValidMetricFound	1/1
+1796410261.663	Healthy	True/ValidMetricFound	1/1
+1796410263.780	Healthy	True/ValidMetricFound	1/1
+1796410265.897	Healthy	True/ValidMetricFound	1/1
+1796410268.017	Healthy	True/ValidMetricFound	1/1
+1796410270.135	Healthy	True/ValidMetricFound	1/1
+1796410272.255	Healthy	True/ValidMetricFound	1/1
+1796410274.374	Healthy	True/ValidMetricFound	1/1
+1796410276.494	Healthy	True/ValidMetricFound	1/1
+1796410278.611	Healthy	True/ValidMetricFound	1/1
+1796410280.729	Healthy	True/ValidMetricFound	1/1
+1796410282.847	Healthy	True/ValidMetricFound	1/1
+1796410284.962	Healthy	True/ValidMetricFound	1/1
+1796410287.081	Healthy	True/ValidMetricFound	1/1
+1796410289.200	Healthy	True/ValidMetricFound	1/1
+1796410291.320	Healthy	True/ValidMetricFound	1/1
+1796410293.438	Healthy	True/ValidMetricFound	1/1
+1796410295.559	Healthy	True/ValidMetricFound	1/1
+1796410297.676	Healthy	True/ValidMetricFound	1/1
+1796410299.797	Healthy	True/ValidMetricFound	1/1
+1796410301.914	Healthy	True/ValidMetricFound	1/1
+1796410304.033	Healthy	True/ValidMetricFound	1/1
+1796410306.150	Healthy	True/ValidMetricFound	1/1
+1796410308.268	Healthy	True/ValidMetricFound	1/1
+1796410310.387	Healthy	True/ValidMetricFound	1/1
+1796410312.504	Healthy	True/ValidMetricFound	1/1
+1796410314.623	Healthy	True/ValidMetricFound	1/1
+1796410316.743	Healthy	True/ValidMetricFound	1/1
+1796410318.861	Healthy	True/ValidMetricFound	1/1
+1796410320.979	Healthy	True/ValidMetricFound	1/1
+1796410323.100	Healthy	True/ValidMetricFound	1/1
+1796410325.225	Healthy	True/ValidMetricFound	1/1
+1796410327.344	Healthy	True/ValidMetricFound	1/1
+1796410329.463	Healthy	True/ValidMetricFound	1/1
+1796410331.584	Healthy	True/ValidMetricFound	1/1

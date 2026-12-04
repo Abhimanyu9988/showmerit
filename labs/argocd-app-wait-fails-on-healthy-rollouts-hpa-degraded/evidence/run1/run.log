@@ -4,37 +4,37 @@
    Server Version: v1.34.0
    metrics-server: registry.k8s.io/metrics-server/metrics-server:v0.9.1
    app source: https://github.com/Abhimanyu9988/showmerit @ lab/argocd-hpa-degraded, rollouts per config: 3
-   started 2026-12-04T17:34:45Z
+   started 2026-12-04T18:15:15Z
 
 == CONFIG v3.4.16-app: Argo CD v3.4.16, app from labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/app
 Warning: unrecognized format "int64"
    argocd: v3.4.16+49548d9
    first sync: autoscaling  HorizontalPodAutoscaler  web        web   Synced   Healthy        horizontalpodautoscaler.autoscaling/web created
    HPA before rollouts: AbleToScale=True/ReadyForNewScale ScalingActive=True/ValidMetricFound ScalingLimited=False/DesiredWithinRange 
-   rollout 1 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 4.0s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
-     watcher: app Degraded in 0 samples, HPA Degraded in 0, ScalingActive=False in 14 (first: False/FailedGetResourceMetric)
-   rollout 2 -> nginx:1.27.5-alpine | argocd app wait exit 0 after 3.0s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
-     watcher: app Degraded in 0 samples, HPA Degraded in 0, ScalingActive=False in 7 (first: False/FailedGetResourceMetric)
-   rollout 3 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 3.0s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
-     watcher: app Degraded in 0 samples, HPA Degraded in 0, ScalingActive=False in 6 (first: False/FailedGetResourceMetric)
+   rollout 1 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 3.4s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (36 samples, every 2 s): app Degraded in 0, HPA ScalingActive=False in 14 (first: False/FailedGetResourceMetric)
+   rollout 2 -> nginx:1.27.5-alpine | argocd app wait exit 0 after 2.7s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (36 samples, every 2 s): app Degraded in 0, HPA ScalingActive=False in 7 (first: False/FailedGetResourceMetric)
+   rollout 3 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 2.6s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (35 samples, every 2 s): app Degraded in 0, HPA ScalingActive=False in 7 (first: False/FailedGetResourceMetric)
 
 == CONFIG v3.5.10-app: Argo CD v3.5.10, app from labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/app
 Warning: unrecognized format "int64"
    argocd: v3.5.10+9f26424
-   first sync: {"level":"fatal","msg":"application 'web' health state has transitioned from Progressing to Degraded","time":"2026-12-04T17:41:06Z"}
+   first sync: {"level":"fatal","msg":"application 'web' health state has transitioned from Progressing to Degraded","time":"2026-12-04T18:21:33Z"}
    HPA before rollouts: AbleToScale=True/ReadyForNewScale ScalingActive=True/ValidMetricFound ScalingLimited=False/DesiredWithinRange 
-   rollout 1 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 2.9s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
-     watcher: app Degraded in 14 samples, HPA Degraded in 0, ScalingActive=False in 14 (first: False/FailedGetResourceMetric)
-   rollout 2 -> nginx:1.27.5-alpine | argocd app wait exit 0 after 2.9s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
-     watcher: app Degraded in 7 samples, HPA Degraded in 0, ScalingActive=False in 7 (first: False/FailedGetResourceMetric)
-   rollout 3 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 3.0s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
-     watcher: app Degraded in 13 samples, HPA Degraded in 0, ScalingActive=False in 13 (first: False/FailedGetResourceMetric)
+   rollout 1 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 2.1s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (35 samples, every 2 s): app Degraded in 14, HPA ScalingActive=False in 14 (first: False/FailedGetResourceMetric)
+   rollout 2 -> nginx:1.27.5-alpine | argocd app wait exit 0 after 2.6s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (35 samples, every 2 s): app Degraded in 14, HPA ScalingActive=False in 14 (first: False/FailedGetResourceMetric)
+   rollout 3 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 2.7s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (36 samples, every 2 s): app Degraded in 14, HPA ScalingActive=False in 13 (first: False/FailedGetResourceMetric)
 
 == CONFIG v3.6.4-app: Argo CD v3.6.4, app from labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/app
 Warning: unrecognized format "int64"
 Warning: spec.SessionAffinity is ignored for headless services
    argocd: v3.6.4+79451a9
-   first sync: {"level":"fatal","msg":"timed out (300s) waiting for app \"web\" match desired state","time":"2026-12-04T17:51:22Z"}
+   first sync: {"level":"fatal","msg":"timed out (300s) waiting for app \"web\" match desired state","time":"2026-12-04T18:31:45Z"}
 Error from server (NotFound): namespaces "web" not found
 Error from server (NotFound): namespaces "web" not found
 Error from server (NotFound): namespaces "web" not found
@@ -97,18 +97,18 @@ Error from server (NotFound): namespaces "web" not found
 Error from server (NotFound): namespaces "web" not found
 Error from server (NotFound): namespaces "web" not found
    HPA before rollouts: 
-   rollout 1 -> nginx:1.28.0-alpine | argocd app wait exit 20 after 15.9s: {"level":"fatal","msg":"application 'web' health state has transitioned from Progressing to Degraded","time":"2026-12-04T17:54:52Z"}
-     watcher: app Degraded in 7 samples, HPA Degraded in 0, ScalingActive=False in 7 (first: False/FailedGetResourceMetric)
-   rollout 2 -> nginx:1.27.5-alpine | argocd app wait exit 0 after 2.9s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
-     watcher: app Degraded in 20 samples, HPA Degraded in 0, ScalingActive=False in 20 (first: False/FailedGetResourceMetric)
-   rollout 3 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 2.9s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
-     watcher: app Degraded in 21 samples, HPA Degraded in 0, ScalingActive=False in 21 (first: False/FailedGetResourceMetric)
+   rollout 1 -> nginx:1.28.0-alpine | argocd app wait exit 20 after 15.8s: {"level":"fatal","msg":"application 'web' health state has transitioned from Progressing to Degraded","time":"2026-12-04T18:35:14Z"}
+     watcher (41 samples, every 2 s): app Degraded in 7, HPA ScalingActive=False in 7 (first: False/FailedGetResourceMetric)
+   rollout 2 -> nginx:1.27.5-alpine | argocd app wait exit 0 after 2.1s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (35 samples, every 2 s): app Degraded in 7, HPA ScalingActive=False in 6 (first: False/FailedGetResourceMetric)
+   rollout 3 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 3.3s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (35 samples, every 2 s): app Degraded in 7, HPA ScalingActive=False in 7 (first: False/FailedGetResourceMetric)
 
 == CONFIG v3.6.4-app-minready: Argo CD v3.6.4, app from labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/app-minready
 Warning: unrecognized format "int64"
 Warning: spec.SessionAffinity is ignored for headless services
    argocd: v3.6.4+79451a9
-   first sync: {"level":"fatal","msg":"timed out (300s) waiting for app \"web\" match desired state","time":"2026-12-04T18:04:17Z"}
+   first sync: {"level":"fatal","msg":"timed out (300s) waiting for app \"web\" match desired state","time":"2026-12-04T18:44:38Z"}
 Error from server (NotFound): namespaces "web" not found
 Error from server (NotFound): namespaces "web" not found
 Error from server (NotFound): namespaces "web" not found
@@ -171,17 +171,17 @@ Error from server (NotFound): namespaces "web" not found
 Error from server (NotFound): namespaces "web" not found
 Error from server (NotFound): namespaces "web" not found
    HPA before rollouts: 
-   rollout 1 -> nginx:1.28.0-alpine | argocd app wait exit 20 after 15.9s: {"level":"fatal","msg":"application 'web' health state has transitioned from Progressing to Degraded","time":"2026-12-04T18:07:46Z"}
-     watcher: app Degraded in 14 samples, HPA Degraded in 0, ScalingActive=False in 14 (first: False/FailedGetResourceMetric)
-   rollout 2 -> nginx:1.27.5-alpine | argocd app wait exit 0 after 2.9s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
-     watcher: app Degraded in 0 samples, HPA Degraded in 0, ScalingActive=False in 0 (first: -)
-   rollout 3 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 2.9s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
-     watcher: app Degraded in 0 samples, HPA Degraded in 0, ScalingActive=False in 0 (first: -)
+   rollout 1 -> nginx:1.28.0-alpine | argocd app wait exit 20 after 15.8s: {"level":"fatal","msg":"application 'web' health state has transitioned from Progressing to Degraded","time":"2026-12-04T18:48:07Z"}
+     watcher (41 samples, every 2 s): app Degraded in 14, HPA ScalingActive=False in 14 (first: False/FailedGetResourceMetric)
+   rollout 2 -> nginx:1.27.5-alpine | argocd app wait exit 0 after 2.0s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (35 samples, every 2 s): app Degraded in 0, HPA ScalingActive=False in 0 (first: -)
+   rollout 3 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 2.0s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (35 samples, every 2 s): app Degraded in 0, HPA ScalingActive=False in 0 (first: -)
 
 == SUMMARY (per config: rollouts where argocd app wait failed, and where the HPA went Degraded)
-   v3.4.16-app            app wait failed 0 of 3 | HPA Degraded during 0 of 3 rollouts
-   v3.5.10-app            app wait failed 0 of 3 | HPA Degraded during 0 of 3 rollouts
-   v3.6.4-app             app wait failed 1 of 3 | HPA Degraded during 0 of 3 rollouts
-   v3.6.4-app-minready    app wait failed 1 of 3 | HPA Degraded during 0 of 3 rollouts
+   v3.4.16-app            app wait failed 0 of 3 | app Degraded during 0 of 3 | HPA ScalingActive=False during 3 of 3
+   v3.5.10-app            app wait failed 0 of 3 | app Degraded during 3 of 3 | HPA ScalingActive=False during 3 of 3
+   v3.6.4-app             app wait failed 1 of 3 | app Degraded during 3 of 3 | HPA ScalingActive=False during 3 of 3
+   v3.6.4-app-minready    app wait failed 1 of 3 | app Degraded during 1 of 3 | HPA ScalingActive=False during 1 of 3
 
-== done 2026-12-04T18:11:51Z
+== done 2026-12-04T18:52:11Z
