@@ -1,7 +1,7 @@
 case	what	exit	error_code	value
-1	S3: create bucket, put an object, list it	0	-	objects=None
+1	S3: create bucket, put an object, list it	0	-	create=0 put=0 objects=1
 2	S3: presigned GET URL, 5 s expiry, fetched after 10 s	0	-	http=403 body_code=AccessDenied
-3	IAM: user whose only policy is Deny s3:*, puts an object	255	-	put_exit=255
+3	IAM: user whose only policy is Deny s3:*, puts an object	254	AccessDenied	put_exit=254
 4	SQS: receive with 5 s visibility, receive again at once, then after 7 s	0	-	first=1 at_once=0 after_7s_receive_count=2
 5	DynamoDB: the same conditional put twice (attribute_not_exists)	254	ConditionalCheckFailedException	first_exit=0 second_exit=254
 6	S3: create the same bucket name again, in eu-west-1	254	BucketAlreadyOwnedByYou	exit=254

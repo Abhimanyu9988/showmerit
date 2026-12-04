@@ -2,17 +2,17 @@
    target: emulator | region: us-east-1 | aws-cli/2.38.0 Python/3.9.25 Linux/7.0.0-1020-azure source/x86_64.amzn.2023
    Version: 1.0.1046
    account: 000000000000
-   started 2026-12-04T17:36:22Z
+   started 2026-12-04T17:38:52Z
 
 == CASE 1: S3: create bucket, put an object, list it
-   exit 0 | error - | value: objects=None
+   exit 0 | error - | value: create=0 put=0 objects=1
 
 == CASE 2: S3: presigned GET URL, 5 s expiry, fetched after 10 s
    exit 0 | error - | value: http=403 body_code=AccessDenied
 
 == CASE 3: IAM: user whose only policy is Deny s3:*, puts an object
-   exit 255 | error - | value: put_exit=255
-   said: aws: [ERROR]: The config profile () could not be found
+   exit 254 | error AccessDenied | value: put_exit=254
+   said: aws: [ERROR]: An error occurred (AccessDenied) when calling the PutObject operation: User: arn:aws:iam::000000000000:user/emu-lab-322d92fd is not authorized to perform: s3:PutObject on resource: "arn:aws:s3:::emu-lab-322d92fd/denied.txt" with an explicit deny 
 
 == CASE 4: SQS: receive with 5 s visibility, receive again at once, then after 7 s
    exit 0 | error - | value: first=1 at_once=0 after_7s_receive_count=2
@@ -27,19 +27,19 @@
 
 == CASE 7: Lambda: timeout 120 s, SQS trigger on a queue with the default 30 s visibility
    exit 254 | error InvalidParameterValueException | value: create_function_exit=0 mapping_exit=254
-   said: Type: User
+   said: aws: [ERROR]: An error occurred (InvalidParameterValueException) when calling the CreateEventSourceMapping operation: Queue visibility timeout: 30 seconds is less than Function timeout: 120 seconds
 
 == CLEANUP
    left over: bucket no, user no, role no
 
 == RESULTS
    case  what                                                                            exit  error_code                       value
-   1     S3: create bucket, put an object, list it                                       0     -                                objects=None
+   1     S3: create bucket, put an object, list it                                       0     -                                create=0 put=0 objects=1
    2     S3: presigned GET URL, 5 s expiry, fetched after 10 s                           0     -                                http=403 body_code=AccessDenied
-   3     IAM: user whose only policy is Deny s3:*, puts an object                        255   -                                put_exit=255
+   3     IAM: user whose only policy is Deny s3:*, puts an object                        254   AccessDenied                     put_exit=254
    4     SQS: receive with 5 s visibility, receive again at once, then after 7 s         0     -                                first=1 at_once=0 after_7s_receive_count=2
    5     DynamoDB: the same conditional put twice (attribute_not_exists)                 254   ConditionalCheckFailedException  first_exit=0 second_exit=254
    6     S3: create the same bucket name again, in eu-west-1                             254   BucketAlreadyOwnedByYou          exit=254
    7     Lambda: timeout 120 s, SQS trigger on a queue with the default 30 s visibility  254   InvalidParameterValueException   create_function_exit=0 mapping_exit=254
 
-== done 2026-12-04T17:36:57Z
+== done 2026-12-04T17:39:31Z
