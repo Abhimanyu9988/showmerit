@@ -1,0 +1,45 @@
+== versions
+   target: emulator | region: us-east-1 | aws-cli/2.38.0 Python/3.9.25 Linux/7.0.0-1020-azure source/x86_64.amzn.2023
+   Version: 1.0.1046
+   account: 000000000000
+   started 2026-12-04T17:36:22Z
+
+== CASE 1: S3: create bucket, put an object, list it
+   exit 0 | error - | value: objects=None
+
+== CASE 2: S3: presigned GET URL, 5 s expiry, fetched after 10 s
+   exit 0 | error - | value: http=403 body_code=AccessDenied
+
+== CASE 3: IAM: user whose only policy is Deny s3:*, puts an object
+   exit 255 | error - | value: put_exit=255
+   said: aws: [ERROR]: The config profile () could not be found
+
+== CASE 4: SQS: receive with 5 s visibility, receive again at once, then after 7 s
+   exit 0 | error - | value: first=1 at_once=0 after_7s_receive_count=2
+
+== CASE 5: DynamoDB: the same conditional put twice (attribute_not_exists)
+   exit 254 | error ConditionalCheckFailedException | value: first_exit=0 second_exit=254
+   said: aws: [ERROR]: An error occurred (ConditionalCheckFailedException) when calling the PutItem operation: The conditional request failed
+
+== CASE 6: S3: create the same bucket name again, in eu-west-1
+   exit 254 | error BucketAlreadyOwnedByYou | value: exit=254
+   said: aws: [ERROR]: An error occurred (BucketAlreadyOwnedByYou) when calling the CreateBucket operation: Your previous request to create the named bucket succeeded and you already own it.
+
+== CASE 7: Lambda: timeout 120 s, SQS trigger on a queue with the default 30 s visibility
+   exit 254 | error InvalidParameterValueException | value: create_function_exit=0 mapping_exit=254
+   said: Type: User
+
+== CLEANUP
+   left over: bucket no, user no, role no
+
+== RESULTS
+   case  what                                                                            exit  error_code                       value
+   1     S3: create bucket, put an object, list it                                       0     -                                objects=None
+   2     S3: presigned GET URL, 5 s expiry, fetched after 10 s                           0     -                                http=403 body_code=AccessDenied
+   3     IAM: user whose only policy is Deny s3:*, puts an object                        255   -                                put_exit=255
+   4     SQS: receive with 5 s visibility, receive again at once, then after 7 s         0     -                                first=1 at_once=0 after_7s_receive_count=2
+   5     DynamoDB: the same conditional put twice (attribute_not_exists)                 254   ConditionalCheckFailedException  first_exit=0 second_exit=254
+   6     S3: create the same bucket name again, in eu-west-1                             254   BucketAlreadyOwnedByYou          exit=254
+   7     Lambda: timeout 120 s, SQS trigger on a queue with the default 30 s visibility  254   InvalidParameterValueException   create_function_exit=0 mapping_exit=254
+
+== done 2026-12-04T17:36:57Z
