@@ -1,0 +1,233 @@
+---
+title: 'Terraform AWS Provider 6.23.0 on AWS Emulator: Why aws_s3_bucket Fails'
+description: One aws_s3_bucket, applied against AWS Emulator 1.0.1046 with the Terraform AWS provider 6.22.0, 6.23.0
+  and 6.75.0. 6.22.0 applied cleanly; 6.23.0 and 6.75.0 failed the apply and the destroy, and left the bucket behind.
+  Pointing only the S3 Control endpoint at the emulator, a test-only workaround, made 6.75.0 apply, plan and destroy
+  cleanly. 2 of 2 runs, identical results. No AWS account.
+date: '2026-12-08'
+linkedin_date: '2026-12-08'
+author: Abhimanyu Bajaj
+tags:
+- terraform
+- aws
+- aws-emulator
+lab_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23
+evidence_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/evidence
+keep_share_image: true
+laptop_text: Starts a throwaway Amazon Linux 2023 container, installs AWS Emulator, the AWS CLI and Terraform, applies
+  and destroys one S3 bucket with three Terraform AWS provider versions plus one workaround, and deletes the container.
+  Free, needs Docker, and took under 3 minutes on a GitHub runner. No AWS account.
+linkedin: 'My Terraform test made an S3 bucket. Then it failed anyway.
+
+
+  AWS Emulator runs AWS on your laptop, so tests cost nothing. I pointed Terraform at it with one S3 bucket and
+  changed only the AWS provider version. Two runs, same results:
+
+  → provider 6.22.0: apply OK, plan clean, destroy OK
+
+  → provider 6.23.0: apply failed, destroy failed, bucket left behind
+
+  → provider 6.75.0 (newest 6.x): same as 6.23.0
+
+
+  Why: since 6.23.0 the provider reads bucket tags through a different AWS API, S3 Control. The AWS SDK puts your
+  account ID in front of that API''s host name, so the call went to 000000000000.127.0.0.1, a name that doesn''t
+  exist. The bucket was made; reading its tags back failed. That''s why the apply failed with the bucket already there.
+
+
+  What worked in the lab:
+
+  1. Pin the provider below 6.23.0 for emulator tests.
+
+  2. Or, test-only: point just the S3 Control endpoint at localhost, map the account-ID name to 127.0.0.1, and turn
+  TLS checks off. 6.75.0 then applied, planned and destroyed cleanly.
+
+  3. After a failed apply, check for a leftover bucket. terraform destroy hit the same error.
+
+
+  Full lab, every log and the config:
+
+  https://showmerit.com/abhimanyu/articles/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/
+
+
+  Do you run Terraform tests against an emulator or real AWS?
+
+
+  I work at Splunk, part of Cisco. Views are my own.
+
+
+  #Terraform #AWS #DevOps #InfrastructureAsCode #showmerit'
+---
+
+You write a Terraform test, point it at an AWS emulator so it costs nothing, and run `terraform apply`. The S3 bucket
+gets created. Then the apply fails anyway, and `terraform destroy` fails with the same error, so the bucket stays.
+
+That's what happened in this lab with AWS Emulator, AWS's new local emulator, and the current Terraform AWS provider.
+I kept the config to one `aws_s3_bucket` and changed only the provider version. **6.22.0 worked. 6.23.0 and the newest
+6.x, 6.75.0, failed.** One small change to where the provider sends a single API call made 6.75.0 work again.
+
+**TL;DR**
+- Tested: AWS Emulator **1.0.1046**, Terraform **v1.17.3**, Terraform AWS provider (`hashicorp/aws`) **6.22.0**,
+  **6.23.0** and **6.75.0** (newest 6.x on the Terraform Registry on 6 Dec 2026), with the client settings from the
+  emulator's docs. Two runs on two separate GitHub runners, identical results.
+- **6.22.0:** apply exit 0, a second plan found no changes, destroy exit 0.
+- **6.23.0 and 6.75.0:** apply exit 1 with `listing tags for S3 (Simple Storage) Bucket ... S3 Control:
+  ListTagsForResource ... lookup 000000000000.127.0.0.1: no such host`. The bucket existed afterwards, `terraform
+  destroy` failed with the same error, and the bucket was still there.
+- **Workaround (test-only):** on 6.75.0, sending only the S3 Control endpoint to `https://localhost:9297`, mapping
+  `000000000000.localhost` to 127.0.0.1 and turning TLS verification off gave apply 0, no changes on a second plan,
+  destroy 0.
+- Not tested: real AWS. Issue 56's reporter says the provider works there; this lab didn't check it.
+
+## Why it matters
+
+AWS Emulator is new: its GitHub repo, [aws/aws-emulator](https://github.com/aws/aws-emulator), opened its first issue on
+11 Nov 2026 and had 10,488 stars on 6 Dec. The Terraform AWS provider,
+[hashicorp/terraform-provider-aws](https://github.com/hashicorp/terraform-provider-aws), had 11,170 stars the same day. [Issue 56](https://github.com/aws/aws-emulator/issues/56), "S3 Control:
+account-ID host prefix makes every Terraform aws_s3_bucket fail with AWS provider >= 6.23.0", had 23 reactions and 6
+comments on 6 Dec 2026. Its reporter used emulator 1.0.322. This lab checks the same question on 1.0.1046, the version
+the emulator's download link served on 6 Dec, and with the newest provider.
+
+## A few words first
+
+- **AWS Emulator** runs AWS services such as S3, SQS and DynamoDB on your own machine. Your code talks to
+  `https://127.0.0.1:9297` instead of AWS, with no account and no bill.
+- **The Terraform AWS provider** is the plugin that turns Terraform files into AWS API calls. Its version is set in
+  `required_providers`.
+- **S3 Control** is a separate AWS API for account-level S3 settings. Its requests put your account ID at the front of
+  the host name, for example `123456789012.s3-control.us-east-1.amazonaws.com`. The AWS SDK adds that part for you.
+
+## How the lab works
+
+[`check.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/check.sh)
+starts an Amazon Linux 2023 container, installs AWS Emulator from its RPM, the AWS CLI and Terraform, starts the emulator,
+and exports the client settings from the emulator's docs, the same ones issue 56 used: `AWS_ENDPOINT_URL`,
+`AWS_SHARED_CREDENTIALS_FILE`, `AWS_CONFIG_FILE`, `AWS_CA_BUNDLE`, `AWS_DISABLE_HOST_PREFIX_INJECTION=true` and
+`AWS_REGION=us-east-1`. It is built from the [AWS Emulator lab](https://github.com/Abhimanyu9988/showmerit/tree/lab/aws-emulator-vs-aws/labs/aws-emulator-vs-real-aws-same-script) that ran twice on 4 Dec.
+
+[`run.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/run.sh)
+then writes this config once per case, changing only the version:
+
+```hcl
+terraform {
+  required_providers {
+    aws = { source = "hashicorp/aws", version = "= 6.23.0" }
+  }
+}
+provider "aws" {
+  s3_use_path_style = true
+}
+resource "aws_s3_bucket" "b" {
+  bucket = "tf-emu-2-790ca2"
+}
+```
+
+For each case it records the `terraform init` and `terraform apply` exit codes, the first error, whether the bucket exists
+afterwards (`aws s3api head-bucket`), a second `terraform plan -detailed-exitcode` when the apply worked, and
+`terraform destroy`. Then it removes any leftover bucket with `aws s3 rb --force`.
+
+GitHub Actions ran it twice, on two separate runners ([run 47650370791](https://github.com/Abhimanyu9988/showmerit/actions/runs/47650370791)).
+
+## What the runs showed
+
+![results.tsv from run 1: case 1 provider 6.22.0 apply 0, plan again 0, destroy 0, nothing left; cases 2 and 3, 6.23.0 and 6.75.0, apply 1, bucket exists yes, destroy 1, left over yes; case 4, 6.75.0 with the S3 Control endpoint workaround, apply 0, plan again 0, destroy 0](/abhimanyu/articles/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/summary.png)
+
+| Case | Provider | Apply | Bucket exists after apply | Second plan | Destroy | Bucket left after destroy |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 6.22.0 | 0 | yes | 0 (no changes) | 0 | no |
+| 2 | 6.23.0 | 1 | yes | not run | 1 | yes |
+| 3 | 6.75.0 | 1 | yes | not run | 1 | yes |
+| 4 | 6.75.0 + S3 Control workaround | 0 | yes | 0 (no changes) | 0 | no |
+
+Run 2 gave the same values in every column ([run 1](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/evidence/run1/results.tsv),
+[run 2](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/evidence/run2/results.tsv)).
+
+Here is the end of the failed apply with 6.23.0:
+
+![case2-apply.log from run 1: aws_s3_bucket.b: Creating..., then Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-2-790ca2): operation error S3 Control: ListTagsForResource ... Get https://000000000000.127.0.0.1:9297/v20180820/tags/... dial tcp: lookup 000000000000.127.0.0.1: no such host](/abhimanyu/articles/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/error.png)
+
+## Why 6.23.0 is different
+
+The error names the call: **S3 Control `ListTagsForResource`**. The bucket itself was created, as `head-bucket` showed in
+both runs. The step that failed was reading the bucket's tags back.
+
+Issue 56 traces this to provider [PR 45251](https://github.com/hashicorp/terraform-provider-aws/pull/45251), released in
+6.23.0, which makes `aws_s3_bucket` read and update tags through the S3 Control tagging APIs instead of
+`GetBucketTagging`. S3 Control requests put the account ID at the front of the host name, so with the emulator's endpoint the request
+went to `000000000000.127.0.0.1:9297`. That name doesn't resolve, so the call never left the machine.
+
+`AWS_DISABLE_HOST_PREFIX_INJECTION=true` was set in every case and didn't stop it. The URL in the error still starts with
+`000000000000.`, as issue 56 also reports.
+
+The emulator's account ID is `000000000000` (`aws sts get-caller-identity` in the [run log](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/evidence/run1/run.log)).
+
+## The workaround that worked in this lab (test-only)
+
+Case 4 kept the newest provider and changed only where S3 Control calls go:
+
+```hcl
+provider "aws" {
+  s3_use_path_style = true
+  insecure = true            # test-only: the emulator's certificate doesn't cover the account-ID name
+  endpoints {
+    s3control = "https://localhost:9297"
+  }
+}
+```
+
+plus one line in the container's `/etc/hosts`:
+
+```text
+127.0.0.1 000000000000.localhost
+```
+
+The SDK still put the account ID in front, but now `000000000000.localhost` pointed at the emulator. The apply finished,
+a second plan found no changes, and the destroy removed the bucket, in both runs. The provider has to read the tags back
+for the apply to finish, so the emulator did answer the S3 Control tag call once the request could reach it.
+
+`insecure = true` turns off TLS certificate checks for every call the provider makes, because the emulator's
+certificate covers only `localhost`, `127.0.0.1` and `::1` ([issue 23](https://github.com/aws/aws-emulator/issues/23)).
+Keep it in a file or provider block you only use against the local emulator. Never use it against AWS.
+
+## What you can do now
+
+- **Pin the provider for emulator tests.** `version = "< 6.23.0"` is the workaround issue 56 gives. In this lab 6.22.0
+  applied, planned and destroyed cleanly in 2 of 2 runs.
+- **Or keep the newest provider with the test-only S3 Control setup above.** It worked on 6.75.0 in 2 of 2 runs.
+- **After a failed apply, look for a leftover bucket.** With 6.23.0 and 6.75.0 the bucket existed and `terraform
+  destroy` failed with the same error. `aws s3 rb s3://<bucket> --force` against the emulator removed it.
+- **Follow [issue 56](https://github.com/aws/aws-emulator/issues/56)** for a fix in the emulator itself.
+
+## Try it yourself
+
+```bash
+git clone https://github.com/Abhimanyu9988/showmerit
+cd showmerit/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23
+bash check.sh
+```
+
+Needs Docker. Your results land in `evidence/local/`: `run.log`, `results.tsv` and each case's apply log. To pin the
+versions: `TF_VERSION=1.17.3 AWS_LATEST=6.75.0 bash check.sh`.
+
+## What this lab didn't test
+
+- Real AWS. The lab account's permissions don't allow creating S3 buckets, so the provider's behaviour there is the
+  reporter's claim in issue 56, not a result of this lab.
+- Provider versions between 6.23.0 and 6.75.0, the 5.x line, or OpenTofu.
+- Buckets with tags, or other resources that use S3 Control (access points, for example).
+- Older emulator versions, and the emulator's Docker image or macOS package. This lab used the Linux x86_64 RPM.
+
+## Every file in this lab
+
+- [`README.md`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/README.md)
+- [`check.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/check.sh)
+- [`run.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/run.sh)
+- [`evidence/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/evidence): the raw output of both runs
+
+## Sources
+
+- [aws/aws-emulator issue 56: S3 Control account-ID host prefix and aws_s3_bucket on provider >= 6.23.0](https://github.com/aws/aws-emulator/issues/56)
+- [aws/aws-emulator issue 23: certificate covers only localhost and 127.0.0.1](https://github.com/aws/aws-emulator/issues/23)
+- [hashicorp/terraform-provider-aws PR 45251](https://github.com/hashicorp/terraform-provider-aws/pull/45251)
+- [Terraform AWS provider on the Terraform Registry](https://registry.terraform.io/providers/hashicorp/aws/latest)
+- [aws/aws-emulator on GitHub](https://github.com/aws/aws-emulator)
