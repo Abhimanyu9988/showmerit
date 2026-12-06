@@ -21,7 +21,7 @@ linkedin: 'My Terraform test made an S3 bucket. Then it failed anyway.
 
 
   AWS Emulator runs AWS services on your laptop, so tests cost nothing. I pointed Terraform at it with one S3 bucket and
-  changed only the AWS provider version. Two runs, same results:
+  changed the AWS provider version (and a unique bucket name per case). Two runs, same results:
 
   → provider 6.22.0: apply OK, plan clean, destroy OK
 
@@ -63,7 +63,7 @@ linkedin: 'My Terraform test made an S3 bucket. Then it failed anyway.
 You write a Terraform test, point it at an AWS emulator so it costs nothing, and run `terraform apply`. The S3 bucket
 gets created. Then the apply fails anyway, and `terraform destroy` fails with the same error, so the bucket stays.
 
-That's what happened in this lab with AWS Emulator, AWS's new local emulator, and the current Terraform AWS provider.
+That's what happened in this lab with AWS Emulator, AWS's new local emulator, and recent Terraform AWS provider versions.
 I kept the config to one `aws_s3_bucket` and changed only the provider version (plus a unique bucket name per case, so no
 case could trip over another's bucket). **6.22.0 worked. 6.23.0 and the newest
 6.x, 6.75.0, failed.** A test-only setup that lets one S3 Control call reach the emulator made 6.75.0 work again.
@@ -97,8 +97,8 @@ the lab's install step got on 6 Dec, and with the newest provider.
   `https://127.0.0.1:9297` instead of AWS, with no account and no bill.
 - **The Terraform AWS provider** is the plugin that turns Terraform files into AWS API calls. Its version is set in
   `required_providers`.
-- **S3 Control** is a separate AWS API for account-level S3 settings. Its requests put your account ID at the front of
-  the host name, for example `123456789012.s3-control.us-east-1.amazonaws.com`. The AWS SDK adds that part for you.
+- **S3 Control** is a separate S3 API, which the failing provider versions called to read the bucket's tags. In these
+  runs, and in issue 56, the AWS SDK put the account ID at the front of its host name.
 
 ## How the lab works
 
@@ -160,7 +160,7 @@ both runs. The step that failed was reading the bucket's tags back.
 
 Issue 56 traces this to provider [PR 45251](https://github.com/hashicorp/terraform-provider-aws/pull/45251), released in
 6.23.0, which makes `aws_s3_bucket` read and update tags through the S3 Control tagging APIs instead of
-`GetBucketTagging`. S3 Control requests put the account ID at the front of the host name, so with the emulator's endpoint the request
+`GetBucketTagging`. The SDK put the account ID at the front of the S3 Control host name, so with the emulator's endpoint the request
 went to `000000000000.127.0.0.1:9297`. That name doesn't resolve: the destroy error in the run log ends with
 `dial tcp: lookup 000000000000.127.0.0.1: no such host`, and the provider's debug log shows the request with no response.
 
@@ -196,9 +196,9 @@ log (`TF_LOG=DEBUG`, summarised in the run log) shows one S3 Control `ListTagsFo
 a second plan found no changes, and the destroy removed the bucket. With 6.23.0 and 6.75.0 unchanged (cases 2 and 3) the
 same log shows the request to `000000000000.127.0.0.1` and no response.
 
-`insecure = true` turns off TLS certificate checks for every call the provider makes, because the emulator's
-certificate covers only `localhost` and `127.0.0.1`, as the title of [issue 23](https://github.com/aws/aws-emulator/issues/23) says.
-Keep it in a file or provider block you only use against the local emulator. Never use it against AWS.
+`insecure = true` is there because the account-ID host name doesn't match the emulator's certificate, which covers only `localhost` and `127.0.0.1`, as the title of [issue 23](https://github.com/aws/aws-emulator/issues/23) says.
+It tells the provider to skip TLS certificate checks, so keep it in a file or provider block you only use against the
+local emulator, and never against AWS.
 
 ## What you can do now
 
@@ -226,7 +226,7 @@ versions: `TF_VERSION=1.17.3 AWS_LATEST=6.75.0 bash check.sh`.
 - Real AWS. This run didn't touch AWS, so the provider's behaviour there is the reporter's claim in issue 56, not a
   result of this lab.
 - Provider versions between 6.23.0 and 6.75.0, the 5.x line, or OpenTofu.
-- Buckets with tags, or other resources that use S3 Control (access points, for example).
+- Buckets with tags, or any other resource type.
 - Older emulator versions, and the emulator's Docker image or macOS package. This lab used the Linux x86_64 RPM.
 
 ## Every file in this lab
