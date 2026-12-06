@@ -64,7 +64,8 @@ You write a Terraform test, point it at an AWS emulator so it costs nothing, and
 gets created. Then the apply fails anyway, and `terraform destroy` fails with the same error, so the bucket stays.
 
 That's what happened in this lab with AWS Emulator, AWS's new local emulator, and the current Terraform AWS provider.
-I kept the config to one `aws_s3_bucket` and changed only the provider version. **6.22.0 worked. 6.23.0 and the newest
+I kept the config to one `aws_s3_bucket` and changed only the provider version (plus a unique bucket name per case, so no
+case could trip over another's bucket). **6.22.0 worked. 6.23.0 and the newest
 6.x, 6.75.0, failed.** One small change to where the provider sends a single API call made 6.75.0 work again.
 
 **TL;DR**
@@ -107,7 +108,7 @@ and exports the client settings from the emulator's docs, the same ones issue 56
 `AWS_REGION=us-east-1`. It is built from the [AWS Emulator lab](https://github.com/Abhimanyu9988/showmerit/tree/lab/aws-emulator-vs-aws/labs/aws-emulator-vs-real-aws-same-script) that ran twice on 4 Dec.
 
 [`run.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/run.sh)
-then writes this config once per case, changing only the version:
+then writes this config once per case. Only the version and the bucket name's case number change:
 
 ```hcl
 terraform {
@@ -119,15 +120,16 @@ provider "aws" {
   s3_use_path_style = true
 }
 resource "aws_s3_bucket" "b" {
-  bucket = "tf-emu-2-790ca2"
+  bucket = "tf-emu-2-7fc208"
 }
 ```
 
 For each case it records the `terraform init` and `terraform apply` exit codes, the first error, whether the bucket exists
 afterwards (`aws s3api head-bucket`), a second `terraform plan -detailed-exitcode` when the apply worked, and
-`terraform destroy`. Then it removes any leftover bucket with `aws s3 rb --force`.
+`terraform destroy`. Then it removes any leftover bucket with `aws s3 rb --force` and checks again that it's gone.
 
-GitHub Actions ran it twice, on two separate runners ([run 47650370791](https://github.com/Abhimanyu9988/showmerit/actions/runs/47650370791)).
+GitHub Actions ran it twice, on two separate runners ([run 47651609223](https://github.com/Abhimanyu9988/showmerit/actions/runs/47651609223);
+the run logs name runners 1000009113 and 1000009114). Each run log also prints the client settings it ran with.
 The GitHub numbers and issue text quoted here were read with the GitHub API on 6 Dec and saved in
 [`evidence/sources.log`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/evidence/sources.log).
 
@@ -147,7 +149,7 @@ Run 2 gave the same values in every column ([run 1](https://github.com/Abhimanyu
 
 Here is the end of the failed apply with 6.23.0:
 
-![case2-apply.log from run 1: aws_s3_bucket.b: Creating..., then Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-2-790ca2): operation error S3 Control: ListTagsForResource ... Get https://000000000000.127.0.0.1:9297/v20180820/tags/... dial tcp: lookup 000000000000.127.0.0.1: no such host](/abhimanyu/articles/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/error.png)
+![case2-apply.log from run 1: aws_s3_bucket.b: Creating..., then Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-2-7fc208): operation error S3 Control: ListTagsForResource ... Get https://000000000000.127.0.0.1:9297/v20180820/tags/... dial tcp: lookup 000000000000.127.0.0.1: no such host](/abhimanyu/articles/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/error.png)
 
 ## Why 6.23.0 is different
 
@@ -184,9 +186,11 @@ plus one line in the container's `/etc/hosts`:
 127.0.0.1 000000000000.localhost
 ```
 
-The SDK still put the account ID in front, but now `000000000000.localhost` pointed at the emulator. The apply finished,
-a second plan found no changes, and the destroy removed the bucket, in both runs. The provider has to read the tags back
-for the apply to finish, so the emulator did answer the S3 Control tag call once the request could reach it.
+The SDK still put the account ID in front, but now `000000000000.localhost` pointed at the emulator. The provider's debug
+log (`TF_LOG=DEBUG`, summarised in the run log) shows one S3 Control `ListTagsForResource` request to
+`https://000000000000.localhost:9297/v20180820/tags/...` and one response to it, in both runs. Then the apply finished,
+a second plan found no changes, and the destroy removed the bucket. With 6.23.0 and 6.75.0 unchanged (cases 2 and 3) the
+same log shows the request to `000000000000.127.0.0.1` and no response.
 
 `insecure = true` turns off TLS certificate checks for every call the provider makes, because the emulator's
 certificate covers only `localhost`, `127.0.0.1` and `::1` ([issue 23](https://github.com/aws/aws-emulator/issues/23)).
@@ -198,7 +202,8 @@ Keep it in a file or provider block you only use against the local emulator. Nev
   applied, planned and destroyed cleanly in 2 of 2 runs.
 - **Or keep the newest provider with the test-only S3 Control setup above.** It worked on 6.75.0 in 2 of 2 runs.
 - **After a failed apply, look for a leftover bucket.** With 6.23.0 and 6.75.0 the bucket existed and `terraform
-  destroy` failed with the same error. `aws s3 rb s3://<bucket> --force` against the emulator removed it.
+  destroy` failed with the same error. `aws s3 rb s3://<bucket> --force` against the emulator removed it, and
+  `head-bucket` found nothing afterwards, in both runs.
 - **Follow [issue 56](https://github.com/aws/aws-emulator/issues/56)** for a fix in the emulator itself.
 
 ## Try it yourself

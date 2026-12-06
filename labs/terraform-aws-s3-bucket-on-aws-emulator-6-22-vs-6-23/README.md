@@ -23,7 +23,7 @@ No AWS account and no cloud cost: everything runs in a throwaway Amazon Linux 20
 
 - `check.sh`: starts the container, installs AWS Emulator (RPM from downloads.aws.com), the AWS CLI and Terraform, starts the emulator, runs `run.sh`.
 - `run.sh`: the four cases. Writes `run.log`, `results.tsv` and each case's `apply.log`.
-- `evidence/run1`, `evidence/run2`: two runs on two separate GitHub runners (`lab-docker.yml`, run 47650370791). `run1-check.log` and `run2-check.log` are copies of each run's `run.log` at the top level, where the review panel reads them.
+- `evidence/run1`, `evidence/run2`: two runs on two separate GitHub runners (`lab-docker.yml`, run 47651609223). `run1-check.log` and `run2-check.log` are copies of each run's `run.log` at the top level, where the review panel reads them.
 - `evidence/sources.log`: the GitHub API answers (stars, issue 56 and 23 text and counts) the article quotes, read 6 Dec 2026.
 
 ## Results (2 of 2 runs identical)
