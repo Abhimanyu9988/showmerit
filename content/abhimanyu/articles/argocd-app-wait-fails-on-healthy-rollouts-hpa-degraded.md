@@ -22,7 +22,7 @@ linkedin: 'My deploy finished. Every pod was Ready.
   Then Argo CD turned the app red: "Degraded".
 
 
-  Nothing was broken. It stayed red for up to 43 seconds, then went green on its own.
+  Every pod stayed Ready. It stayed red for up to 43 seconds, then went green on its own.
 
 
   I rolled the same app three times on each of three Argo CD versions, in two separate runs. Both runs gave the same counts:
@@ -34,12 +34,12 @@ linkedin: 'My deploy finished. Every pod was Ready.
   → 3.6.4: Degraded in every rollout I could count
 
 
-  The reason is small. Right after a rollout, the autoscaler has no CPU reading for the new pod yet. Argo CD 3.4
+  The reason is small. Right after a rollout, the autoscaler briefly reports it can''t read CPU metrics. Argo CD 3.4
   ignored that. 3.5 started calling it "Degraded".
 
 
   Why it matters: anything that reacts to "Degraded" (an alert, a chat message, a second health check) sees a
-  problem that isn''t there. On a fresh install of 3.5.10, the standard "wait until healthy" check failed in 2 of 2 runs.
+  red app while every pod is Ready. On a fresh install of 3.5.10, the standard "wait until healthy" check failed in 2 of 2 runs.
 
 
   The fix was merged upstream on 2 Dec. It isn''t in a release yet. 3.5.10 and 3.6.4 came out a day earlier.
@@ -68,7 +68,8 @@ Argo CD versions, three rollouts each, two separate runs. **Argo CD 3.4.16 never
 every rollout, for 13 to 43 seconds.**
 
 That number is *not* downtime. The Deployment reported 1 of 1 pods ready in every Degraded sample. What turned red was
-Argo CD's opinion of the HPA, while the HPA waited for its first CPU reading from the new pod.
+Argo CD's opinion of the HPA, while the HPA briefly reported that it couldn't get its CPU metric
+(`FailedGetResourceMetric`).
 
 **TL;DR**
 - Tested: Argo CD **3.4.16**, **3.5.10** and **3.6.4** (all tagged 1 Dec 2026), Kubernetes 1.34.0 on kind,
@@ -86,9 +87,10 @@ If you're new to autoscaling, here's a short explainer first: **[What is autosca
 
 ## Why it matters
 
-Argo CD shows "Degraded" as red in the UI, and everything built on top of it treats it as a problem. If you send
-a notification when an app turns Degraded, or a pipeline checks health again after a deploy, a normal rollout of any
-app with a CPU HPA can trip it for half a minute. On 3.5.10 a fresh install also failed `argocd app wait --health`,
+Argo CD shows "Degraded" as red in the UI, and everything built on top of it treats it as a problem. In this lab, a normal
+rollout of a small app with a CPU HPA kept it Degraded for 13 to 43 seconds. Any app whose HPA briefly reports
+`FailedGetResourceMetric` after a rollout could do the same, and a notification on Degraded, or a pipeline that checks
+health again after a deploy, would see it. On 3.5.10 a fresh install also failed `argocd app wait --health`,
 which is the command many CI pipelines use as their "deploy succeeded" gate.
 
 I didn't test notifications or any specific CI tool. What I measured is the app's health status, about every 2 seconds.
@@ -122,7 +124,7 @@ GitHub Actions ran the whole thing twice, on two separate runners ([run 47402489
 | First install, `argocd app wait --health` | Healthy, 2 of 2 | failed: "Progressing to Degraded", 2 of 2 | didn't sync in 300 s, 2 of 2 |
 
 Here is one rollout on 3.5.10, row by row. The rollout itself is over in about 2 seconds (`Progressing`, `1/2`, then
-`Healthy`, `1/1`). Then the HPA loses its CPU reading for a moment, and Argo CD shows the app as Degraded for 14 samples in a row,
+`Healthy`, `1/1`). Then the HPA reports `FailedGetResourceMetric` for a moment, and Argo CD shows the app as Degraded for 14 samples in a row,
 while the Deployment says `1/1` the whole time:
 
 ![timeline-v3.5.10-app.tsv from run 1: Healthy, Progressing 1/2, Healthy, then 14 rows of Degraded with False/FailedGetResourceMetric and 1/1 ready, then Healthy again](/abhimanyu/articles/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/timeline.png)
@@ -131,13 +133,13 @@ On 3.4.16 the HPA did exactly the same thing, `False/FailedGetResourceMetric` fo
 app stayed Healthy throughout.
 
 `argocd app wait --health` passed on 3.5.10 because it returned at the moment the rollout finished and the app was
-briefly Healthy. The Degraded window came right after it. On a first install there's no such moment: the HPA has no
-CPU reading yet, so the wait sees Degraded and fails. The [first-sync file](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/evidence/run1/first-sync-v3.5.10-app.txt)
+briefly Healthy. The Degraded window came right after it. On a first install there's no such moment: the HPA starts out
+unable to read its CPU metric, so the wait sees Degraded and fails. The [first-sync file](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/evidence/run1/first-sync-v3.5.10-app.txt)
 shows it: Deployment Healthy, HorizontalPodAutoscaler Degraded.
 
 ## Why 3.5 is different: one loop became two
 
-The HPA reports its conditions in a list, in this order: `AbleToScale`, `ScalingActive`, `ScalingLimited`. Argo CD's
+In this lab, the HPA reported its conditions in this order: `AbleToScale`, `ScalingActive`, `ScalingLimited`. Argo CD's
 health check for an HPA ([`health_hpa.go`](https://github.com/argoproj/argo-cd/blob/v3.5.10/gitops-engine/pkg/health/health_hpa.go))
 walks that list.
 
@@ -149,7 +151,8 @@ walks that list.
   FailedGetResourceMetric` wins and it returns **Degraded**. [3.5.0](https://github.com/argoproj/argo-cd/blob/v3.5.0/gitops-engine/pkg/health/health_hpa.go) already has the two loops, and so does [3.6.4](https://github.com/argoproj/argo-cd/blob/v3.6.4/gitops-engine/pkg/health/health_hpa.go).
 
 `FailedGetResourceMetric` is a real problem when it lasts, for example when metrics-server is down. Right after a
-rollout it usually means the new pod is too new to have a CPU reading yet. 3.5 treats both the same.
+rollout it most likely means the new pod doesn't have a CPU reading yet (the lab didn't save the HPA's message, so this
+part isn't proven here). 3.5 treats both the same.
 
 ## The fix upstream
 
@@ -165,7 +168,7 @@ Argo CD 3.5.10 and 3.6.4 were tagged on 1 Dec, a day earlier, so neither has it.
 
 - **Upgrade when the fix ships.** Look for PR 31114 in the release notes, or its cherry-picks: PR 31435 for 3.5.x, PR 31434 for 3.6.x.
 - **If you alert on Degraded, give it time.** Only alert when an app stays Degraded for more than 2 minutes, the same
-  window the upstream fix uses. In this lab no Degraded window lasted longer than 43 seconds. (Not tested with Argo CD
+  window the upstream fix uses. In this lab no Degraded window lasted longer than 43 seconds, across all four configs (the longest outside 3.5.10 was 30.1 s). (Not tested with Argo CD
   Notifications here.)
 - **Know what your deploy gate sees.** `argocd app wait --health` passed after every 3.5.10 rollout but failed on every
   3.5.10 first install. A second health check run a few seconds after the first can land in the Degraded window.

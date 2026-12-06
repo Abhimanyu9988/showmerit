@@ -21,7 +21,7 @@ GitHub Actions workflow `lab-kind.yml` ran it twice on two separate runners: run
 | v3.4.16 app | 0 of 3, 0 of 3 | none | 3 of 3, 3 of 3 (run1 10.9, 13.0, 13.1 s; run2 42.9, 12.9, 12.9 s) | exit 0, 6 of 6 | Synced Healthy, 2 of 2 |
 | v3.5.10 app | 3 of 3, 3 of 3 | run1 28.3, 28.3, 13.1; run2 42.8, 12.9, 12.9 | 3 of 3, 3 of 3 (same windows) | exit 0, 6 of 6 | `argocd app wait` fatal "application 'web' health state has transitioned from Progressing to Degraded", 2 of 2; first-sync file: Deployment Healthy, HorizontalPodAutoscaler Degraded |
 | v3.6.4 app | 3 of 3, 3 of 3 (raw); rollouts 2-3: 2 of 2, 2 of 2 | rollout 1: 26.1 / 27.9; rollouts 2-3: run1 13.0, 28.3; run2 12.9, 27.9 | 3 of 3, 3 of 3 | rollout 1 exit 20 (Progressing to Degraded), rollouts 2-3 exit 0 | timed out (300s) waiting for app "web" match desired state, 2 of 2; app OutOfSync / Missing |
-| v3.6.4 app-minready | 1 of 3, 1 of 3 | rollout 1 only | rollout 1 only | rollout 1 exit 20, rollouts 2-3 exit 0 after 33.8 / 33.4 s | timed out (300s), 2 of 2 |
+| v3.6.4 app-minready | 1 of 3, 1 of 3 | rollout 1 only: run1 28.2, run2 30.1 | rollout 1 only | rollout 1 exit 20, rollouts 2-3 exit 0 after 33.8 / 33.4 s | timed out (300s), 2 of 2 |
 
 During every Degraded sample the Deployment showed readyReplicas/replicas = 1/1. The HPA condition order in this lab is
 AbleToScale, ScalingActive, ScalingLimited (run.log, "HPA before rollouts").
