@@ -15,8 +15,8 @@ lab_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/argocd-app-wa
 evidence_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/evidence
 keep_share_image: true
 laptop_text: Makes a throwaway kind cluster with metrics-server, installs Argo CD 3.4.16, 3.5.10 and 3.6.4 one after
-  another, rolls the same Deployment three times on each, and deletes the cluster. Free, needs Docker, kind, kubectl, jq
-  and Python 3, and took about 40 minutes on a GitHub runner. No cloud account.
+  another, rolls the same Deployment three times on each, and deletes the cluster. Free, needs Docker, kind, kubectl, jq,
+  curl and Python 3, and took about 40 minutes on a GitHub runner. No cloud account.
 linkedin: 'My deploy finished. Every pod was Ready.
 
   Then Argo CD turned the app red: "Degraded".
@@ -91,7 +91,7 @@ a notification when an app turns Degraded, or a pipeline checks health again aft
 app with a CPU HPA can trip it for half a minute. On 3.5.10 a fresh install also failed `argocd app wait --health`,
 which is the command many CI pipelines use as their "deploy succeeded" gate.
 
-I didn't test notifications or any specific CI tool. What I measured is the app's health status, every 2 seconds.
+I didn't test notifications or any specific CI tool. What I measured is the app's health status, about every 2 seconds.
 
 ## How the lab works
 
@@ -105,7 +105,7 @@ then does this for each Argo CD version:
 2. Sync it and run `argocd app wait --health --timeout 300`.
 3. Three rollouts, switching the image between `nginx:1.28.0-alpine` and `nginx:1.27.5-alpine`. Each one: sync, wait
    until Argo CD has seen the rollout start, run `argocd app wait --health --timeout 240`, then keep watching for 75 s.
-4. A watcher records the app's health, the HPA's `ScalingActive` condition and the Deployment's ready pods every 2 s.
+4. A watcher records the app's health, the HPA's `ScalingActive` condition and the Deployment's ready pods about every 2 s (2.2 s in practice).
 
 GitHub Actions ran the whole thing twice, on two separate runners ([run 47402489921](https://github.com/Abhimanyu9988/showmerit/actions/runs/47402489921)).
 
@@ -163,7 +163,7 @@ Argo CD 3.5.10 and 3.6.4 were tagged on 1 Dec, a day earlier, so neither has it.
 
 ## What you can do now
 
-- **Upgrade when the fix ships.** Look for PR 31114 or 31435 in the release notes of the next 3.5.x or 3.6.x.
+- **Upgrade when the fix ships.** Look for PR 31114 in the release notes, or its cherry-picks: PR 31435 for 3.5.x, PR 31434 for 3.6.x.
 - **If you alert on Degraded, give it time.** Only alert when an app stays Degraded for more than 2 minutes, the same
   window the upstream fix uses. In this lab no Degraded window lasted longer than 43 seconds. (Not tested with Argo CD
   Notifications here.)
@@ -179,7 +179,7 @@ cd showmerit/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded
 bash check.sh
 ```
 
-Needs Docker, kind, kubectl, jq and Python 3. Your results land in `evidence/local/`: `run.log`, `results.tsv` and one
+Needs Docker, kind, kubectl, jq, curl and Python 3. Your results land in `evidence/local/`: `run.log`, `results.tsv` and one
 `timeline-<config>.tsv` per version. To test only one version: `CONFIGS="v3.5.10:app" bash check.sh`.
 
 ## What I didn't get a clean answer on

@@ -30,6 +30,33 @@ Inconclusive: in `app-minready`, rollouts 2 and 3 never show replicas=2 (`x/2`) 
 60 s by minReadySeconds would show, so those rollouts most likely did not change the Deployment. On v3.6.4 the first sync
 didn't finish, so its rollout 1 was really the install; the article counts v3.6.4 on rollouts 2 and 3 only.
 
+## One rollout, row by row (evidence/run1/timeline-v3.5.10-app.tsv, rollout 1, verbatim)
+Progressing with 1/2 for one sample, Healthy, then 14 consecutive Degraded samples with the HPA at False/FailedGetResourceMetric while the Deployment stays 1/1, then Healthy again:
+```
+t	app_health	hpa_scalingactive	deploy_ready
+1796410892.561	Healthy	True/ValidMetricFound	1/1
+1796410894.732	Healthy	True/ValidMetricFound	1/1
+1796410896.922	Progressing	True/ValidMetricFound	1/2
+1796410899.102	Healthy	True/ValidMetricFound	1/1
+1796410901.277	Degraded	False/FailedGetResourceMetric	1/1
+1796410903.452	Degraded	False/FailedGetResourceMetric	1/1
+1796410905.629	Degraded	False/FailedGetResourceMetric	1/1
+1796410907.802	Degraded	False/FailedGetResourceMetric	1/1
+1796410909.975	Degraded	False/FailedGetResourceMetric	1/1
+1796410912.160	Degraded	False/FailedGetResourceMetric	1/1
+1796410914.340	Degraded	False/FailedGetResourceMetric	1/1
+1796410916.521	Degraded	False/FailedGetResourceMetric	1/1
+1796410918.696	Degraded	False/FailedGetResourceMetric	1/1
+1796410920.865	Degraded	False/FailedGetResourceMetric	1/1
+1796410923.039	Degraded	False/FailedGetResourceMetric	1/1
+1796410925.213	Degraded	False/FailedGetResourceMetric	1/1
+1796410927.392	Degraded	False/FailedGetResourceMetric	1/1
+1796410929.573	Degraded	False/FailedGetResourceMetric	1/1
+1796410931.749	Healthy	True/ValidMetricFound	1/1
+1796410933.923	Healthy	True/ValidMetricFound	1/1
+1796410936.098	Healthy	True/ValidMetricFound	1/1
+```
+
 ## Why: Argo CD's HPA health check (gitops-engine/pkg/health/health_hpa.go)
 v3.4.16 `checkConditions` (one loop: the first healthy condition returns Healthy):
 ```go
