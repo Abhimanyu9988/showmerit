@@ -2,8 +2,8 @@
 title: 'Terraform AWS Provider 6.23.0 on AWS Emulator: Why aws_s3_bucket Fails'
 description: One aws_s3_bucket, applied against AWS Emulator 1.0.1046 with the Terraform AWS provider 6.22.0, 6.23.0
   and 6.75.0. 6.22.0 applied cleanly; 6.23.0 and 6.75.0 failed the apply and the destroy, and left the bucket behind.
-  Pointing only the S3 Control endpoint at the emulator, a test-only workaround, made 6.75.0 apply, plan and destroy
-  cleanly. 2 of 2 runs, identical results. No AWS account.
+  A test-only workaround (S3 Control endpoint sent to localhost, 000000000000.localhost mapped to 127.0.0.1, TLS
+  verification off) made 6.75.0 apply, plan and destroy cleanly. 2 of 2 runs, identical results. No AWS account.
 date: '2026-12-08'
 linkedin_date: '2026-12-08'
 author: Abhimanyu Bajaj
@@ -109,7 +109,8 @@ and exports the client settings that issue 56 lists as the ones from the emulato
 `AWS_REGION=us-east-1` (each run log prints them).
 
 [`run.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/run.sh)
-then writes this config once per case. Only the version and the bucket name's case number change:
+then writes this config once per case. In cases 1 to 3 only the version and the bucket name's case number change; case 4
+changes the provider block and the container's hosts file, as shown further down:
 
 ```hcl
 terraform {
