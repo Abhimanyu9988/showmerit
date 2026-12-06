@@ -30,9 +30,10 @@ linkedin: 'My Terraform test made an S3 bucket. Then it failed anyway.
   → provider 6.75.0 (newest 6.x): same as 6.23.0
 
 
-  Why: since 6.23.0 the provider reads bucket tags through a different AWS API, S3 Control. The AWS SDK puts your
-  account ID in front of that API''s host name, so the call went to 000000000000.127.0.0.1, a name that doesn''t
-  exist. The bucket was made; reading its tags back failed. That''s why the apply failed with the bucket already there.
+  Why: in both failing versions the error came from reading the bucket''s tags back through a different AWS API,
+  S3 Control. The AWS SDK puts your account ID in front of that API''s host name, so the call went to
+  000000000000.127.0.0.1, a name that doesn''t exist. The bucket was made; the tag read failed. (The bug report traces
+  the switch to S3 Control to provider 6.23.0.)
 
 
   What worked in the lab:
@@ -82,7 +83,7 @@ I kept the config to one `aws_s3_bucket` and changed only the provider version. 
 ## Why it matters
 
 AWS Emulator is new: its GitHub repo, [aws/aws-emulator](https://github.com/aws/aws-emulator), opened its first issue on
-11 Nov 2026 and had 10,488 stars on 6 Dec. The Terraform AWS provider,
+11 Nov 2026 and had 10,490 stars on 6 Dec. The Terraform AWS provider,
 [hashicorp/terraform-provider-aws](https://github.com/hashicorp/terraform-provider-aws), had 11,170 stars the same day. [Issue 56](https://github.com/aws/aws-emulator/issues/56), "S3 Control:
 account-ID host prefix makes every Terraform aws_s3_bucket fail with AWS provider >= 6.23.0", had 23 reactions and 6
 comments on 6 Dec 2026. Its reporter used emulator 1.0.322. This lab checks the same question on 1.0.1046, the version
@@ -127,6 +128,8 @@ afterwards (`aws s3api head-bucket`), a second `terraform plan -detailed-exitcod
 `terraform destroy`. Then it removes any leftover bucket with `aws s3 rb --force`.
 
 GitHub Actions ran it twice, on two separate runners ([run 47650370791](https://github.com/Abhimanyu9988/showmerit/actions/runs/47650370791)).
+The GitHub numbers and issue text quoted here were read with the GitHub API on 6 Dec and saved in
+[`evidence/sources.log`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/evidence/sources.log).
 
 ## What the runs showed
 
@@ -211,8 +214,8 @@ versions: `TF_VERSION=1.17.3 AWS_LATEST=6.75.0 bash check.sh`.
 
 ## What this lab didn't test
 
-- Real AWS. The lab account's permissions don't allow creating S3 buckets, so the provider's behaviour there is the
-  reporter's claim in issue 56, not a result of this lab.
+- Real AWS. This run didn't touch AWS, so the provider's behaviour there is the reporter's claim in issue 56, not a
+  result of this lab.
 - Provider versions between 6.23.0 and 6.75.0, the 5.x line, or OpenTofu.
 - Buckets with tags, or other resources that use S3 Control (access points, for example).
 - Older emulator versions, and the emulator's Docker image or macOS package. This lab used the Linux x86_64 RPM.
