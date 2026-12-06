@@ -66,10 +66,15 @@ for line in open(sys.argv[1], errors="replace"):
     if not kind:
         continue
     f = lambda k: (re.search(k + r'=("[^"]*"|\S+)', line) or [None, "-"])[1].strip('"')
-    calls.append(f"{kind} {f('aws.operation')} url={f('http.url')} status={f('http.status_code')}")
+    op = (re.search(r'(?:aws\.operation|rpc\.method)="?([A-Za-z]+)', line) or [None, "-"])[1]
+    status = (re.search(r'status_code"?[=:]\s*"?(\d{3})', line) or [None, "-"])[1]
+    url = (re.search(r'(?:http\.url|url\.full)"?[=:]\s*"?(https?://[^\s"]+)', line) or [None, "-"])[1]
+    calls.append(f"{kind} {op} url={url} status={status}")
+    if kind == "response" and status == "-":     # unknown field names: keep the raw line, credentials masked
+        calls.append("raw " + re.sub(r"(?i)(authorization|credential|signature|token|secret)[^ ]*", "<redacted>", line.split(": ", 1)[-1].strip())[:400])
 print(f"   S3 Control calls in apply's debug log: {sum(c.startswith('request') for c in calls)} requests, {sum(c.startswith('response') for c in calls)} responses")
 for c in calls[:6]:
-    print("   S3 Control " + c[:260])
+    print("   S3 Control " + c[:420])
 if not calls:   # a log format this parser doesn't know: show the raw lines that name the call instead
     raw = [l for l in open(sys.argv[1], errors="replace") if "ListTagsForResource" in l]
     print(f"   lines naming ListTagsForResource in apply's debug log: {len(raw)}")
