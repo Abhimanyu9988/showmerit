@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Lab: labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23 (run by lab-docker.yml on push).
 # Runs inside the container check.sh starts, with AWS Emulator up on 127.0.0.1:9297 and the documented client settings
 # exported. One Terraform config, one aws_s3_bucket and nothing else; the only thing that changes per case is the
 # hashicorp/aws provider version (and, in case 4, one test-only workaround). Each case records init, apply, whether
