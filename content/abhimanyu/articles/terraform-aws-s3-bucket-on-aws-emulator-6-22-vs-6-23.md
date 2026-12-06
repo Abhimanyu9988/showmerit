@@ -54,9 +54,6 @@ linkedin: 'My Terraform test made an S3 bucket. Then it failed anyway.
   Do you run Terraform tests against an emulator or real AWS?
 
 
-  I work at Splunk, part of Cisco. Views are my own.
-
-
   #Terraform #AWS #DevOps #InfrastructureAsCode #showmerit'
 ---
 
@@ -106,7 +103,7 @@ the lab's install step got on 6 Dec, and with the newest provider.
 starts an Amazon Linux 2023 container, installs AWS Emulator from its RPM, the AWS CLI and Terraform, starts the emulator,
 and exports the client settings that issue 56 lists as the ones from the emulator's docs: `AWS_ENDPOINT_URL`,
 `AWS_SHARED_CREDENTIALS_FILE`, `AWS_CONFIG_FILE`, `AWS_CA_BUNDLE`, `AWS_DISABLE_HOST_PREFIX_INJECTION=true` and
-`AWS_REGION=us-east-1` (each run log prints them).
+`AWS_REGION=us-east-1`, plus `AWS_EC2_METADATA_DISABLED=true` (each run log prints all seven).
 
 [`run.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/run.sh)
 then writes this config once per case. In cases 1 to 3 only the version and the bucket name's case number change; case 4
@@ -128,7 +125,7 @@ resource "aws_s3_bucket" "b" {
 
 For each case it records the `terraform init` and `terraform apply` exit codes, the first error, whether the bucket exists
 afterwards (`aws s3api head-bucket`), a second `terraform plan -detailed-exitcode` when the apply worked, and
-`terraform destroy`. Then it removes any leftover bucket with `aws s3 rb --force` and checks again that it's gone.
+`terraform destroy`. Then it removes any leftover bucket with the AWS CLI (`aws s3 rb`) and checks again that it's gone.
 
 GitHub Actions ran it twice, on two separate runners ([run 47651609223](https://github.com/Abhimanyu9988/showmerit/actions/runs/47651609223);
 the run logs name runners 1000009113 and 1000009114). Each run log also prints the client settings it ran with.
@@ -206,7 +203,7 @@ local emulator, and never against AWS.
   applied, planned and destroyed cleanly in 2 of 2 runs.
 - **Or keep the newest provider with the test-only S3 Control setup above.** It worked on 6.75.0 in 2 of 2 runs.
 - **After a failed apply, look for a leftover bucket.** With 6.23.0 and 6.75.0 the bucket existed and `terraform
-  destroy` failed with the same error. `aws s3 rb s3://<bucket> --force` against the emulator removed it, and
+  destroy` failed with the same error. `aws s3 rb s3://<bucket>` against the emulator removed it, and
   `head-bucket` found nothing afterwards, in both runs.
 - **Follow [issue 56](https://github.com/aws/aws-emulator/issues/56)** for a fix in the emulator itself.
 
@@ -227,7 +224,7 @@ versions: `TF_VERSION=1.17.3 AWS_LATEST=6.75.0 bash check.sh`.
   result of this lab.
 - Provider versions between 6.23.0 and 6.75.0, the 5.x line, or OpenTofu.
 - Buckets with tags, or any other resource type.
-- Older emulator versions, and the emulator's Docker image or macOS package. This lab used the Linux x86_64 RPM.
+- Older emulator versions, and the emulator's Docker image or macOS package. This lab used the Linux RPM in an Amazon Linux 2023 container.
 
 ## Every file in this lab
 
