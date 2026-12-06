@@ -82,7 +82,7 @@ Argo CD's opinion of the HPA, while the HPA waited for its first CPU reading fro
 - Cause: a one-loop change in Argo CD's HPA health check in 3.5. Fix: [PR 31114](https://github.com/argoproj/argo-cd/pull/31114)
   (a 2-minute grace window), merged 2 Dec 2026 and cherry-picked to 3.5 and 3.6. It isn't in 3.5.10 or 3.6.4.
 
-If you're new to autoscaling, here's a short explainer first: **[What is autoscaling? (YouTube Short)](https://www.youtube.com/@showmeritlabs)**.
+If you're new to autoscaling, here's a short explainer first: **[What is autoscaling? (YouTube Short)](https://youtube.com/shorts/fuxcOpLgE70)**.
 
 ## Why it matters
 
