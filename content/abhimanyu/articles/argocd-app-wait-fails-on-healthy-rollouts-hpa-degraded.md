@@ -1,7 +1,7 @@
 ---
 title: '43 Seconds of "Degraded" on a Healthy Kubernetes Rollout: Argo CD 3.5.10 Shows It, Argo CD 3.4.16 Doesn''t'
 description: Same Deployment, same HorizontalPodAutoscaler, same image change. On Argo CD 3.4.16 the app went Degraded in
-  0 of 3 rollouts; on 3.5.10 it went Degraded in 3 of 3, for 13 to 43 seconds, while every pod was Ready.
+  0 of 3 rollouts; on 3.5.10 it went Degraded in 3 of 3, for 13 to 43 seconds, while the Deployment reported 1/1 ready.
   2 of 2 runs on kind. The cause is a one-loop change in Argo CD's HPA health check, fix merged upstream on 2 Dec 2026,
   not yet released.
 date: '2026-12-07'
@@ -17,12 +17,12 @@ keep_share_image: true
 laptop_text: Makes a throwaway kind cluster with metrics-server, installs Argo CD 3.4.16, 3.5.10 and 3.6.4 one after
   another, rolls the same Deployment three times on each, and deletes the cluster. Free, needs Docker, kind, kubectl, jq,
   curl and Python 3, and took about 40 minutes on a GitHub runner. No cloud account.
-linkedin: 'My deploy finished. Every pod was Ready.
+linkedin: 'My deploy finished. Kubernetes said 1 of 1 pods ready.
 
   Then Argo CD turned the app red: "Degraded".
 
 
-  Every pod stayed Ready. It stayed red for up to 43 seconds, then went green on its own.
+  Kubernetes still said 1 of 1 ready. It stayed red for up to 43 seconds, then went green on its own.
 
 
   I rolled the same app three times on each of three Argo CD versions, in two separate runs. Both runs gave the same counts:
@@ -39,10 +39,10 @@ linkedin: 'My deploy finished. Every pod was Ready.
 
 
   Why it matters: anything that reacts to "Degraded" (an alert, a chat message, a second health check) sees a
-  red app while every pod is Ready. On a fresh install of 3.5.10, the standard "wait until healthy" check failed in 2 of 2 runs.
+  red app while Kubernetes says the pods are ready. On a fresh install of 3.5.10, the "wait until healthy" check I used failed in 2 of 2 runs.
 
 
-  The fix was merged upstream on 2 Dec. It isn''t in a release yet. 3.5.10 and 3.6.4 came out a day earlier.
+  The fix was merged upstream on 2 Dec. 3.5.10 and 3.6.4 don''t include it yet.
 
 
   Lab, numbers and a short video on autoscaling basics:
@@ -59,8 +59,8 @@ linkedin: 'My deploy finished. Every pod was Ready.
   #Kubernetes #ArgoCD #GitOps #DevOps #showmerit'
 ---
 
-You change one line, an image tag, and push. Argo CD syncs, the new pod comes up, the old one goes away, and every pod
-is Ready. A few seconds later the app in Argo CD turns red: **Degraded**. Half a minute later it's green again, and
+You change one line, an image tag, and push. Argo CD syncs, the new pod comes up, the old one goes away, and the Deployment
+says 1 of 1 ready. A few seconds later the app in Argo CD turns red: **Degraded**. Half a minute later it's green again, and
 nobody touched anything.
 
 I counted how often that happens. Same Deployment, same HorizontalPodAutoscaler (HPA), same image change, on three
@@ -72,7 +72,7 @@ Argo CD's opinion of the HPA, while the HPA briefly reported that it couldn't ge
 (`FailedGetResourceMetric`).
 
 **TL;DR**
-- Tested: Argo CD **3.4.16**, **3.5.10** and **3.6.4** (all tagged 1 Dec 2026), Kubernetes 1.34.0 on kind,
+- Tested: Argo CD **3.4.16**, **3.5.10** and **3.6.4** (tag commits dated 1 Dec 2026), Kubernetes 1.34.0 on kind,
   metrics-server 0.9.1, a 1-replica nginx Deployment with a CPU HPA.
 - App went Degraded during a normal rollout: **0 of 3** on 3.4.16, **3 of 3** on 3.5.10, in **both runs**. On 3.6.4,
   in every rollout that could be counted (2 of 2, both runs; see below for the one that couldn't).
@@ -87,11 +87,10 @@ If you're new to autoscaling, here's a short explainer first: **[What is autosca
 
 ## Why it matters
 
-Argo CD shows "Degraded" as red in the UI, and everything built on top of it treats it as a problem. In this lab, a normal
+Degraded is a problem state in Argo CD, so alerting or pipeline logic set up to react to it would see it. In this lab, a normal
 rollout of a small app with a CPU HPA kept it Degraded for 13 to 43 seconds. Any app whose HPA briefly reports
 `FailedGetResourceMetric` after a rollout could do the same, and a notification on Degraded, or a pipeline that checks
-health again after a deploy, would see it. On 3.5.10 a fresh install also failed `argocd app wait --health`,
-which is the command many CI pipelines use as their "deploy succeeded" gate.
+health again after a deploy, would see it. On 3.5.10 a fresh install also failed `argocd app wait --health` in 2 of 2 runs.
 
 I didn't test notifications or any specific CI tool. What I measured is the app's health status, about every 2 seconds.
 
@@ -161,8 +160,8 @@ part isn't proven here). 3.5 treats both the same.
 `FailedGet…Metric` reason now shows **Progressing** for the first 2 minutes after the condition changed, and only then
 **Degraded**. It was cherry-picked to 3.6 (PR 31434) and to 3.5 (PR 31435).
 
-Argo CD 3.5.10 and 3.6.4 were tagged on 1 Dec, a day earlier, so neither has it. As of 6 Dec there is no newer 3.5 or
-3.6 release.
+The v3.5.10 and v3.6.4 tags point to commits dated 1 Dec, a day before the merge, so neither has it. As of 6 Dec there is
+no newer 3.5 or 3.6 tag.
 
 ## What you can do now
 
