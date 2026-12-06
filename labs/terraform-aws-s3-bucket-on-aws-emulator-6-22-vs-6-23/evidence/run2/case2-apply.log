@@ -10,7 +10,7 @@ Terraform will perform the following actions:
       + acceleration_status         = (known after apply)
       + acl                         = (known after apply)
       + arn                         = (known after apply)
-      + bucket                      = "tf-emu-2-28c445"
+      + bucket                      = "tf-emu-2-9a8d6f"
       + bucket_domain_name          = (known after apply)
       + bucket_prefix               = (known after apply)
       + bucket_region               = (known after apply)
@@ -48,7 +48,7 @@ Terraform will perform the following actions:
 Plan: 1 to add, 0 to change, 0 to destroy.
 aws_s3_bucket.b: Creating...
 
-Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-2-28c445): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-2-28c445": dial tcp: lookup 000000000000.127.0.0.1: no such host
+Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-2-9a8d6f): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-2-9a8d6f": dial tcp: lookup 000000000000.127.0.0.1: no such host
 
   with aws_s3_bucket.b,
   on main.tf line 10, in resource "aws_s3_bucket" "b":
