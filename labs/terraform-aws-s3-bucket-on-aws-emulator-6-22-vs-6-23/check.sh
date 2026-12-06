@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 command -v docker >/dev/null || { echo "missing: docker"; exit 1; }
 OUT=${OUT:-evidence/local}
 mkdir -p "$OUT"
-docker run --rm -v "$PWD:/lab" -w /lab -e OUT="$OUT" -e TF_VERSION="${TF_VERSION:-}" -e AWS_LATEST="${AWS_LATEST:-}" amazonlinux:2023 bash -c '
+docker run --rm -v "$PWD:/lab" -w /lab -e OUT="$OUT" -e TF_VERSION="${TF_VERSION:-}" -e AWS_LATEST="${AWS_LATEST:-}" -e GITHUB_RUN_ID="${GITHUB_RUN_ID:-}" -e RUNNER_NAME="${RUNNER_NAME:-}" amazonlinux:2023 bash -c '
   set -e
   PKG=https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/latest
   for i in 1 2 3; do dnf install -y -q awscli-2 python3 procps-ng util-linux unzip >/dev/null && break; sleep 5; done
