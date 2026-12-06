@@ -10,10 +10,10 @@
      AWS_DISABLE_HOST_PREFIX_INJECTION=true
      AWS_REGION=us-east-1
      AWS_EC2_METADATA_DISABLED=true
-   GitHub run: 47651287905 | runner: GitHub Actions 1000009109
-   started 2026-12-06T12:49:13Z
+   GitHub run: 47651609223 | runner: GitHub Actions 1000009114
+   started 2026-12-06T12:52:35Z
 
-== CASE 1: hashicorp/aws 6.22.0, bucket tf-emu-1-9a8d6f
+== CASE 1: hashicorp/aws 6.22.0, bucket tf-emu-1-6572d7
    | terraform {
    |   required_providers {
    |     aws = { source = "hashicorp/aws", version = "= 6.22.0" }
@@ -24,12 +24,12 @@
    | 
    | }
    | resource "aws_s3_bucket" "b" {
-   |   bucket = "tf-emu-1-9a8d6f"
+   |   bucket = "tf-emu-1-6572d7"
    | }
    init exit 0: - Installed hashicorp/aws v6.22.0 (signed by HashiCorp)
    apply exit 0
    > aws_s3_bucket.b: Creating...
-   > aws_s3_bucket.b: Creation complete after 0s [id=tf-emu-1-9a8d6f]
+   > aws_s3_bucket.b: Creation complete after 0s [id=tf-emu-1-6572d7]
    S3 Control calls in apply's debug log: 0 requests, 0 responses
    lines naming ListTagsForResource in apply's debug log: 0
    bucket exists after apply (aws s3api head-bucket): yes
@@ -38,7 +38,7 @@
    destroy exit 0: Destroy complete! Resources: 1 destroyed.
    bucket left after destroy: no
 
-== CASE 2: hashicorp/aws 6.23.0, bucket tf-emu-2-9a8d6f
+== CASE 2: hashicorp/aws 6.23.0, bucket tf-emu-2-6572d7
    | terraform {
    |   required_providers {
    |     aws = { source = "hashicorp/aws", version = "= 6.23.0" }
@@ -49,22 +49,22 @@
    | 
    | }
    | resource "aws_s3_bucket" "b" {
-   |   bucket = "tf-emu-2-9a8d6f"
+   |   bucket = "tf-emu-2-6572d7"
    | }
    init exit 0: - Installed hashicorp/aws v6.23.0 (signed by HashiCorp)
    apply exit 1
    > aws_s3_bucket.b: Creating...
-   apply error: Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-2-9a8d6f): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-2-9a8d6f": dial
+   apply error: Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-2-6572d7): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-2-6572d7": dial
    S3 Control calls in apply's debug log: 1 requests, 0 responses
-   S3 Control request  - url=https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-2-9a8d6f status=-
+   S3 Control request  ListTagsForResource url=https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-2-6572d7 status=-
    bucket exists after apply (aws s3api head-bucket): yes
    in Terraform state: aws_s3_bucket.b 
-   destroy exit 1: Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-2-9a8d6f): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-2-9a8d6f": dial tcp: lookup 000000000000.127.0.0.1: no such host
+   destroy exit 1: Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-2-6572d7): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-2-6572d7": dial tcp: lookup 000000000000.127.0.0.1: no such host
    bucket left after destroy: yes
-   aws s3 rb: remove_bucket: tf-emu-2-9a8d6f
+   aws s3 rb: remove_bucket: tf-emu-2-6572d7
    bucket exists after aws s3 rb: no
 
-== CASE 3: hashicorp/aws 6.75.0, bucket tf-emu-3-9a8d6f
+== CASE 3: hashicorp/aws 6.75.0, bucket tf-emu-3-6572d7
    | terraform {
    |   required_providers {
    |     aws = { source = "hashicorp/aws", version = "= 6.75.0" }
@@ -75,24 +75,24 @@
    | 
    | }
    | resource "aws_s3_bucket" "b" {
-   |   bucket = "tf-emu-3-9a8d6f"
+   |   bucket = "tf-emu-3-6572d7"
    | }
    init exit 0: - Installed hashicorp/aws v6.75.0 (signed by HashiCorp)
    apply exit 1
    > aws_s3_bucket.b: Creating...
-   apply error: Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-3-9a8d6f): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-3-9a8d6f": dial
+   apply error: Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-3-6572d7): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-3-6572d7": dial
    S3 Control calls in apply's debug log: 1 requests, 0 responses
-   S3 Control request  - url=https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-3-9a8d6f status=-
+   S3 Control request  S url=https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-3-6572d7 status=-
    bucket exists after apply (aws s3api head-bucket): yes
    in Terraform state: aws_s3_bucket.b 
-   destroy exit 1: Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-3-9a8d6f): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-3-9a8d6f": dial tcp: lookup 000000000000.127.0.0.1: no such host
+   destroy exit 1: Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-3-6572d7): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-3-6572d7": dial tcp: lookup 000000000000.127.0.0.1: no such host
    bucket left after destroy: yes
-   aws s3 rb: remove_bucket: tf-emu-3-9a8d6f
+   aws s3 rb: remove_bucket: tf-emu-3-6572d7
    bucket exists after aws s3 rb: no
 
 == /etc/hosts entry added for case 4: 127.0.0.1 000000000000.localhost
 
-== CASE 4: hashicorp/aws 6.75.0, bucket tf-emu-4-9a8d6f
+== CASE 4: hashicorp/aws 6.75.0, bucket tf-emu-4-6572d7
    | terraform {
    |   required_providers {
    |     aws = { source = "hashicorp/aws", version = "= 6.75.0" }
@@ -106,15 +106,16 @@
    |   }
    | }
    | resource "aws_s3_bucket" "b" {
-   |   bucket = "tf-emu-4-9a8d6f"
+   |   bucket = "tf-emu-4-6572d7"
    | }
    init exit 0: - Installed hashicorp/aws v6.75.0 (signed by HashiCorp)
    apply exit 0
    > aws_s3_bucket.b: Creating...
-   > aws_s3_bucket.b: Creation complete after 0s [id=tf-emu-4-9a8d6f]
+   > aws_s3_bucket.b: Creation complete after 0s [id=tf-emu-4-6572d7]
    S3 Control calls in apply's debug log: 1 requests, 1 responses
-   S3 Control request  - url=https://000000000000.localhost:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-4-9a8d6f status=-
-   S3 Control response - url=- status=-
+   S3 Control request  S url=https://000000000000.localhost:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-4-6572d7 status=-
+   S3 Control response S url=- status=-
+   S3 Control raw HTTP Response Received: aws.region=us-east-1 http.duration=1 http.response.header.date="Sun, 06 Dec 2026 12:53:22 GMT" rpc.method="S3 Control/ListTagsForResource" tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=da66e9b1-afeb-9f8d-d662-09a22a1a2291 tf_resource_type=aws_s3_bucket
    bucket exists after apply (aws s3api head-bucket): yes
    in Terraform state: aws_s3_bucket.b 
    second plan exit 0 (0 = no changes, 2 = changes, 1 = error): No changes. Your infrastructure matches the configuration.
@@ -124,8 +125,8 @@
 == RESULTS
    case  provider  init_exit  apply_exit  bucket_exists  plan_again_exit  destroy_exit  left_over  error
    1     6.22.0    0          0           yes            0                0             no         -
-   2     6.23.0    0          1           yes            -                1             yes        Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-2-9a8d6f): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-2-9a8d6f": dial
-   3     6.75.0    0          1           yes            -                1             yes        Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-3-9a8d6f): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-3-9a8d6f": dial
+   2     6.23.0    0          1           yes            -                1             yes        Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-2-6572d7): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-2-6572d7": dial
+   3     6.75.0    0          1           yes            -                1             yes        Error: listing tags for S3 (Simple Storage) Bucket (tf-emu-3-6572d7): operation error S3 Control: ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get "https://000000000000.127.0.0.1:9297/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Atf-emu-3-6572d7": dial
    4     6.75.0    0          0           yes            0                0             no         -
 
-== done 2026-12-06T12:50:22Z
+== done 2026-12-06T12:53:36Z

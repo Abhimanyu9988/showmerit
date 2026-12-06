@@ -10,7 +10,7 @@ Terraform will perform the following actions:
       + acceleration_status         = (known after apply)
       + acl                         = (known after apply)
       + arn                         = (known after apply)
-      + bucket                      = "tf-emu-1-04502f"
+      + bucket                      = "tf-emu-1-7fc208"
       + bucket_domain_name          = (known after apply)
       + bucket_prefix               = (known after apply)
       + bucket_region               = (known after apply)
@@ -47,6 +47,6 @@ Terraform will perform the following actions:
 
 Plan: 1 to add, 0 to change, 0 to destroy.
 aws_s3_bucket.b: Creating...
-aws_s3_bucket.b: Creation complete after 0s [id=tf-emu-1-04502f]
+aws_s3_bucket.b: Creation complete after 0s [id=tf-emu-1-7fc208]
 
 Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
