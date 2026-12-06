@@ -1,5 +1,7 @@
 name: lab-kind
-# Runs a no-cloud lab on a throwaway kind cluster, twice, on two separate runners.
+# Runs a no-cloud lab on a throwaway kind cluster, twice, on two separate runners, then commits both runs' evidence back
+# to the lab branch. On push, the lab is the folder whose run.sh or check.sh changed. REVISION is the branch, for labs
+# whose Argo CD Application reads its manifests from GitHub.
 on:
   workflow_dispatch:
     inputs:
@@ -9,18 +11,38 @@ on:
         default: kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods
   push:
     branches: ["lab/**"]
-    paths: ["labs/kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods/**", ".github/workflows/lab-kind.yml"]
+    paths:
+      - "labs/kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods/**"
+      - "labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/*.sh"
+      - ".github/workflows/lab-kind.yml"
 permissions: { contents: read }
 jobs:
-  run:
+  pick:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    outputs:
+      lab: ${{ steps.p.outputs.lab }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: p
+        run: |
+          if [ -n "${{ inputs.lab }}" ]; then lab="${{ inputs.lab }}"; else
+            lab=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} 2>/dev/null | grep -E '^labs/[^/]+/(run|check)\.sh$' | head -1 | cut -d/ -f2)
+            [ -n "$lab" ] || lab=$(git log -1 --name-only --format= | grep -E '^labs/[^/]+/' | head -1 | cut -d/ -f2)
+            [ -n "$lab" ] || lab=kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods
+          fi
+          echo "lab=$lab" >> "$GITHUB_OUTPUT"; echo "lab: $lab"
+  run:
+    needs: pick
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         attempt: [1, 2]
     env:
-      LAB: ${{ inputs.lab || 'kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods' }}
+      LAB: ${{ needs.pick.outputs.lab }}
+      REVISION: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v4
       - name: Install kind 0.30.0 and kubectl 1.34.1
@@ -29,13 +51,37 @@ jobs:
           sudo curl -sSLo /usr/local/bin/kubectl https://dl.k8s.io/release/v1.34.1/bin/linux/amd64/kubectl
           sudo chmod +x /usr/local/bin/kind /usr/local/bin/kubectl
       - name: Run the lab exactly as a reader would (check.sh makes and deletes the cluster)
-        run: OUT=evidence bash labs/$LAB/check.sh
+        run: OUT=evidence/run${{ matrix.attempt }} bash labs/$LAB/check.sh
       - name: Print evidence
         if: always()
         run: |
-          for f in labs/$LAB/evidence/*.*; do echo "===== FILE $(basename $f)"; cat "$f"; done
+          for f in labs/$LAB/evidence/run${{ matrix.attempt }}/*.*; do echo "===== FILE $(basename $f)"; head -c 30000 "$f"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: evidence-run${{ matrix.attempt }}
-          path: labs/${{ env.LAB }}/evidence/
+          path: labs/${{ env.LAB }}/evidence/run${{ matrix.attempt }}/
+  commit:
+    needs: [pick, run]
+    if: always() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    env:
+      LAB: ${{ needs.pick.outputs.lab }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - name: Commit both runs' evidence to the branch
+        run: |
+          for n in 1 2; do
+            rm -rf "labs/$LAB/evidence/run$n"; mkdir -p "labs/$LAB/evidence/run$n"
+            [ -d "dl/evidence-run$n" ] && cp -r dl/evidence-run$n/. "labs/$LAB/evidence/run$n/"
+          done
+          echo "result=${{ needs.run.result }} sha=${{ github.sha }} run_id=${{ github.run_id }}" > "labs/$LAB/evidence/ci.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "labs/$LAB/evidence"
+          git commit -m "Lab evidence from run ${{ github.run_id }}" || exit 0
+          git push origin HEAD:${{ github.ref_name }}
