@@ -47,7 +47,7 @@ linkedin: 'My deploy finished. Every pod was Ready.
 
   Lab, numbers and a short video on autoscaling basics:
 
-  https://showmerit.com/abhimanyu/articles/argo-cd-3-5-marks-healthy-kubernetes-rollouts-degraded-hpa/
+  https://showmerit.com/abhimanyu/articles/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/
 
 
   Have you seen a "Degraded" that fixed itself?
@@ -111,7 +111,7 @@ GitHub Actions ran the whole thing twice, on two separate runners ([run 47402489
 
 ## What the runs counted
 
-![The summary from run 1: v3.4.16 app Degraded during 0 of 3 rollouts, v3.5.10 3 of 3, v3.6.4 3 of 3; HPA ScalingActive=False during 3 of 3 on all three](/abhimanyu/articles/argo-cd-3-5-marks-healthy-kubernetes-rollouts-degraded-hpa/summary.png)
+![The summary from run 1: v3.4.16 app Degraded during 0 of 3 rollouts, v3.5.10 3 of 3. The raw summary counts v3.6.4 as 3 of 3 including its first rollout, which was really the unfinished install; the table below counts 2 of 2](/abhimanyu/articles/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/summary.png)
 
 | | 3.4.16 | 3.5.10 | 3.6.4 (rollouts 2 and 3) |
 | --- | --- | --- | --- |
@@ -125,7 +125,7 @@ Here is one rollout on 3.5.10, row by row. The rollout itself is over in about 2
 `Healthy`, `1/1`). Then the HPA loses its CPU reading for a moment, and Argo CD shows the app as Degraded for 14 samples in a row,
 while the Deployment says `1/1` the whole time:
 
-![timeline-v3.5.10-app.tsv from run 1: Healthy, Progressing 1/2, Healthy, then 14 rows of Degraded with False/FailedGetResourceMetric and 1/1 ready, then Healthy again](/abhimanyu/articles/argo-cd-3-5-marks-healthy-kubernetes-rollouts-degraded-hpa/timeline.png)
+![timeline-v3.5.10-app.tsv from run 1: Healthy, Progressing 1/2, Healthy, then 14 rows of Degraded with False/FailedGetResourceMetric and 1/1 ready, then Healthy again](/abhimanyu/articles/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/timeline.png)
 
 On 3.4.16 the HPA did exactly the same thing, `False/FailedGetResourceMetric` for 11 to 43 seconds per rollout, and the
 app stayed Healthy throughout.
@@ -141,12 +141,12 @@ The HPA reports its conditions in a list, in this order: `AbleToScale`, `Scaling
 health check for an HPA ([`health_hpa.go`](https://github.com/argoproj/argo-cd/blob/v3.5.10/gitops-engine/pkg/health/health_hpa.go))
 walks that list.
 
-![Argo CD v3.4.16 checkConditions returns Healthy at the first healthy condition inside the same loop; v3.5.10 first loops over every condition looking for a degraded one, then loops again for a healthy one](/abhimanyu/articles/argo-cd-3-5-marks-healthy-kubernetes-rollouts-degraded-hpa/code.png)
+![Argo CD v3.4.16 checkConditions returns Healthy at the first healthy condition inside the same loop; v3.5.10 first loops over every condition looking for a degraded one, then loops again for a healthy one](/abhimanyu/articles/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/code.png)
 
 - **3.4.16:** one loop. The first condition, `AbleToScale=True`, counts as healthy, so it returns **Healthy** and never
   looks at `ScalingActive`.
 - **3.5.10:** two loops. The first checks *every* condition for a degraded reason, so `ScalingActive=False /
-  FailedGetResourceMetric` wins and it returns **Degraded**. 3.5.0 already has the two loops, and so does 3.6.4.
+  FailedGetResourceMetric` wins and it returns **Degraded**. [3.5.0](https://github.com/argoproj/argo-cd/blob/v3.5.0/gitops-engine/pkg/health/health_hpa.go) already has the two loops, and so does [3.6.4](https://github.com/argoproj/argo-cd/blob/v3.6.4/gitops-engine/pkg/health/health_hpa.go).
 
 `FailedGetResourceMetric` is a real problem when it lasts, for example when metrics-server is down. Right after a
 rollout it usually means the new pod is too new to have a CPU reading yet. 3.5 treats both the same.
@@ -196,6 +196,7 @@ Needs Docker, kind, kubectl, jq and Python 3. Your results land in `evidence/loc
 
 ## Every file in this lab
 
+- [`README.md`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/README.md)
 - [`check.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/check.sh)
 - [`run.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/run.sh)
 - [`kind.yaml`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/kind.yaml)
