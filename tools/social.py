@@ -111,8 +111,9 @@ def mastodon():
         return
     base = os.environ.get("MASTODON_INSTANCE") or "https://mastodon.social"
     auth = {"Authorization": f"Bearer {token}"}
-    me = call(f"{base}/api/v1/accounts/verify_credentials", headers=auth)
-    statuses = call(f"{base}/api/v1/accounts/{me['id']}/statuses?limit=40&exclude_replies=true", headers=auth)
+    # The token only has write:statuses, so read the account's public posts without it.
+    me = call(f"{base}/api/v1/accounts/lookup?acct={os.environ.get('MASTODON_ACCOUNT') or 'showmerit'}")
+    statuses = call(f"{base}/api/v1/accounts/{me['id']}/statuses?limit=40&exclude_replies=true")
     posted = {a["url"] for a in articles() if any(a["url"] in s.get("content", "") for s in statuses)}
     for article in pick(articles(), posted):
         tail = "\n\n" + article["url"] + "\n\n" + hashtags(article)
