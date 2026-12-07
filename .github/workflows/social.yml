@@ -1,0 +1,27 @@
+name: social
+# Posts new articles (and one backlog article a day) to Bluesky and Mastodon after the site is live.
+# Skips any platform whose secrets aren't set. Never touches LinkedIn.
+on:
+  workflow_run:
+    workflows: [site]
+    types: [completed]
+    branches: [main]
+  schedule: [{ cron: "47 15 * * *" }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: social, cancel-in-progress: false }
+jobs:
+  post:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python tools/social.py
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
