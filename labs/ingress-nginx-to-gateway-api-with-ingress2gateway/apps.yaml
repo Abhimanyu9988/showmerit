@@ -1,0 +1,59 @@
+# Two echo backends (a and b). Each answers with the path it received and its own pod name, so a request shows
+# where it landed and what path the app saw. Plus a curl pod that sends every request from inside the cluster.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: echo-a, namespace: lab }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: echo-a } }
+  template:
+    metadata: { labels: { app: echo-a } }
+    spec:
+      containers:
+        - name: echo
+          image: mendhak/http-https-echo:31
+          ports: [{ containerPort: 8080 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8080 }, periodSeconds: 2 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: echo-a, namespace: lab }
+spec:
+  selector: { app: echo-a }
+  ports: [{ name: http, port: 80, targetPort: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: echo-b, namespace: lab }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: echo-b } }
+  template:
+    metadata: { labels: { app: echo-b } }
+    spec:
+      containers:
+        - name: echo
+          image: mendhak/http-https-echo:31
+          ports: [{ containerPort: 8080 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8080 }, periodSeconds: 2 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: echo-b, namespace: lab }
+spec:
+  selector: { app: echo-b }
+  ports: [{ name: http, port: 80, targetPort: 8080 }]
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: curl, namespace: lab }
+spec:
+  containers:
+    - name: curl
+      image: curlimages/curl:8.11.1
+      command: ["sleep", "7200"]
