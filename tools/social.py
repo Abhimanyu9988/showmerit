@@ -1,7 +1,8 @@
 """Post articles to Bluesky and Mastodon with no one in the loop.
 
-Each run posts every article due today (its LinkedIn day, or its date) that isn't on the account yet, plus ONE older
-article from the backlog, oldest first, so the back catalogue goes out a day at a time instead of all at once.
+Each run posts every article due today (its LinkedIn day, or its date) that isn't on the account yet, plus older
+articles from the backlog, oldest first: 2 a day on even dates, 1 on odd dates (Abhi, 7 Dec 2026). Backlog posts
+already made today count against that, so several runs in one day never post more.
 "Already posted" is read from the accounts themselves (a post that links the article's URL), so no state is stored.
 A platform whose secrets aren't set is skipped. LinkedIn is never touched: Abhi posts there himself.
 
@@ -47,11 +48,18 @@ def articles():
     return sorted(found, key=lambda a: a["due"])
 
 
-def pick(items, posted):
+def pick(items, posted, posted_today):
+    quota = 2 if int(TODAY[-2:]) % 2 == 0 else 1
+    done = sum(1 for a in items if a["url"] in posted_today and a["due"] < TODAY)
     todo = [a for a in items if a["url"] not in posted]
     today = [a for a in todo if a["due"] == TODAY]
-    backlog = [a for a in todo if a["due"] < TODAY][:1]
+    backlog = [a for a in todo if a["due"] < TODAY][:max(0, quota - done)]
     return today + backlog
+
+
+def brussels_day(stamp):
+    when = datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    return when.astimezone(datetime.timezone(datetime.timedelta(hours=1))).date().isoformat()
 
 
 def cut(text, limit):
@@ -73,12 +81,15 @@ def bluesky():
     session = call(f"{pds}/com.atproto.server.createSession", {"identifier": handle, "password": password})
     auth = {"Authorization": f"Bearer {session['accessJwt']}"}
     feed = call(f"{pds}/app.bsky.feed.getAuthorFeed?actor={session['did']}&limit=100", headers=auth)
-    posted = set()
+    posted, posted_today = set(), set()
     for item in feed.get("feed", []):
-        embed = item["post"].get("record", {}).get("embed", {})
-        if embed.get("external", {}).get("uri"):
-            posted.add(embed["external"]["uri"])
-    for article in pick(articles(), posted):
+        record = item["post"].get("record", {})
+        uri = record.get("embed", {}).get("external", {}).get("uri")
+        if uri:
+            posted.add(uri)
+            if brussels_day(record.get("createdAt", "1970-01-01T00:00:00Z")) == TODAY:
+                posted_today.add(uri)
+    for article in pick(articles(), posted, posted_today):
         text = cut(article["title"], 240) + "\n\n" + hashtags(article)
         external = {"uri": article["url"], "title": cut(article["title"], 300), "description": cut(article["description"], 300)}
         try:   # the article's own share picture as the card thumbnail
@@ -115,7 +126,9 @@ def mastodon():
     me = call(f"{base}/api/v1/accounts/lookup?acct={os.environ.get('MASTODON_ACCOUNT') or 'showmerit'}")
     statuses = call(f"{base}/api/v1/accounts/{me['id']}/statuses?limit=40&exclude_replies=true")
     posted = {a["url"] for a in articles() if any(a["url"] in s.get("content", "") for s in statuses)}
-    for article in pick(articles(), posted):
+    posted_today = {a["url"] for a in articles()
+                    if any(a["url"] in s.get("content", "") and brussels_day(s["created_at"]) == TODAY for s in statuses)}
+    for article in pick(articles(), posted, posted_today):
         tail = "\n\n" + article["url"] + "\n\n" + hashtags(article)
         text = cut(article["title"], 200) + "\n\n" + cut(article["description"], 480 - len(tail) - min(len(article["title"]), 200)) + tail
         if DRY:
