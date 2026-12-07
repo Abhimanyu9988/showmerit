@@ -1,0 +1,373 @@
+== versions
+   ingress-nginx: controller-v1.15.1 | Envoy Gateway: v1.10.0 | ingress2gateway: v1.2.0
+   Server Version: v1.34.0 | v4.3.2+g8346aaa | go version go1.26.11 linux/amd64
+   started 2026-12-07T19:13:35Z
+== install ingress2gateway v1.2.0
+go: downloading github.com/kubernetes-sigs/ingress2gateway v1.2.0
+go: downloading k8s.io/client-go v0.35.1
+go: downloading github.com/spf13/cobra v1.10.2
+go: downloading github.com/samber/lo v1.39.0
+go: downloading k8s.io/apimachinery v0.35.1
+go: downloading k8s.io/cli-runtime v0.34.1
+go: downloading sigs.k8s.io/gateway-api v1.5.0
+go: downloading k8s.io/utils v0.0.0-20260108192941-914a6e750570
+go: downloading github.com/envoyproxy/gateway v1.6.2
+go: downloading github.com/GoogleCloudPlatform/gke-gateway-api v1.3.0
+go: downloading github.com/kgateway-dev/kgateway/v2 v2.2.0
+go: downloading sigs.k8s.io/controller-runtime v0.22.4
+go: downloading k8s.io/api v0.35.1
+go: downloading k8s.io/ingress-gce v1.30.0
+go: downloading k8s.io/klog/v2 v2.130.1
+go: downloading istio.io/api v1.28.0
+go: downloading istio.io/client-go v1.28.0
+go: downloading github.com/kong/kubernetes-ingress-controller/v2 v2.12.3
+go: downloading github.com/getkin/kin-openapi v0.124.0
+go: downloading github.com/spf13/pflag v1.0.10
+go: downloading golang.org/x/exp v0.0.0-20251209150349-8475f28825e9
+go: downloading github.com/liggitt/tabwriter v0.0.0-20181228230101-89fcab3d43de
+go: downloading github.com/moby/term v0.5.2
+go: downloading sigs.k8s.io/yaml v1.6.0
+go: downloading sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730
+go: downloading golang.org/x/term v0.39.0
+go: downloading gopkg.in/inf.v0 v0.9.1
+go: downloading sigs.k8s.io/randfill v1.0.0
+go: downloading github.com/evanphx/json-patch/v5 v5.9.11
+go: downloading github.com/evanphx/json-patch v5.9.11+incompatible
+go: downloading k8s.io/apiextensions-apiserver v0.34.1
+go: downloading k8s.io/kube-openapi v0.0.0-20250910181357-589584f1c912
+go: downloading sigs.k8s.io/structured-merge-diff/v6 v6.3.2
+go: downloading github.com/go-logr/logr v1.4.3
+go: downloading github.com/golang/protobuf v1.5.4
+go: downloading google.golang.org/protobuf v1.36.11
+go: downloading github.com/go-openapi/jsonpointer v0.22.4
+go: downloading github.com/invopop/yaml v0.2.0
+go: downloading github.com/mohae/deepcopy v0.0.0-20170929034955-c48cc78d4826
+go: downloading github.com/perimeterx/marshmallow v1.1.5
+go: downloading golang.org/x/sys v0.40.0
+go: downloading go.yaml.in/yaml/v2 v2.4.3
+go: downloading go.yaml.in/yaml/v3 v3.0.4
+go: downloading golang.org/x/oauth2 v0.34.0
+go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+go: downloading golang.org/x/net v0.49.0
+go: downloading github.com/gogo/protobuf v1.3.2
+go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20251213004720-97cd9d5aeac2
+go: downloading github.com/json-iterator/go v1.1.12
+go: downloading github.com/emicklei/go-restful/v3 v3.13.0
+go: downloading github.com/go-openapi/jsonreference v0.21.4
+go: downloading github.com/go-openapi/swag v0.25.4
+go: downloading github.com/google/gnostic-models v0.7.0
+go: downloading github.com/go-openapi/swag/jsonname v0.25.4
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading github.com/mailru/easyjson v0.9.1
+go: downloading github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
+go: downloading github.com/fxamacker/cbor/v2 v2.9.0
+go: downloading golang.org/x/time v0.14.0
+go: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd
+go: downloading github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee
+go: downloading github.com/go-openapi/swag/cmdutils v0.25.4
+go: downloading github.com/go-openapi/swag/conv v0.25.4
+go: downloading github.com/go-openapi/swag/fileutils v0.25.4
+go: downloading github.com/go-openapi/swag/jsonutils v0.25.4
+go: downloading github.com/go-openapi/swag/loading v0.25.4
+go: downloading github.com/go-openapi/swag/mangling v0.25.4
+go: downloading github.com/go-openapi/swag/netutils v0.25.4
+go: downloading github.com/go-openapi/swag/stringutils v0.25.4
+go: downloading github.com/go-openapi/swag/typeutils v0.25.4
+go: downloading github.com/go-openapi/swag/yamlutils v0.25.4
+go: downloading github.com/josharian/intern v1.0.0
+go: downloading github.com/x448/float16 v0.8.4
+go: downloading golang.org/x/text v0.33.0
+go: downloading github.com/google/uuid v1.6.0
+== install ingress-nginx controller-v1.15.1
+job.batch/ingress-nginx-admission-create condition met
+job.batch/ingress-nginx-admission-patch condition met
+Waiting for deployment "ingress-nginx-controller" rollout to finish: 0 of 1 updated replicas are available...
+deployment "ingress-nginx-controller" successfully rolled out
+== install Envoy Gateway v1.10.0 (also installs the Gateway API CRDs)
+I1207 19:14:30.114061   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.144930   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.159257   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.159274   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.160653   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.160667   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.161201   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.161213   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.169799   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.169822   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.169854   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.169864   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.189003   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.189019   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.195551   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.195565   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.235216   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.235232   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.272043   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.272060   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.375095   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.375115   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.406279   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.406297   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.568953   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.568975   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.637811   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.637881   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.780405   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.780423   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:30.790977   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:30.790990   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:31.105940   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1207 19:14:31.105977   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:31.147441   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:31.428688   18068 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1207 19:14:31.428818   18068 warnings.go:107] "Warning: unrecognized format \"int64\""
+envoyproxy.gateway.envoyproxy.io/clusterip created
+gatewayclass.gateway.networking.k8s.io/nginx created
+== apps and the 8 Ingresses
+Waiting for deployment "echo-a" rollout to finish: 0 of 1 updated replicas are available...
+deployment "echo-a" successfully rolled out
+deployment "echo-b" successfully rolled out
+pod/curl condition met
+ingress.networking.k8s.io/basic created
+ingress.networking.k8s.io/rewrite created
+ingress.networking.k8s.io/fullpath created
+ingress.networking.k8s.io/redirect created
+ingress.networking.k8s.io/cors created
+ingress.networking.k8s.io/canary-main created
+ingress.networking.k8s.io/canary-b created
+ingress.networking.k8s.io/approot created
+ingress.networking.k8s.io/slash created
+NAME          CLASS   HOSTS          ADDRESS   PORTS   AGE
+approot       nginx   root.lab                 80      1s
+basic         nginx   basic.lab                80      1s
+canary-b      nginx   canary.lab               80      1s
+canary-main   nginx   canary.lab               80      1s
+cors          nginx   cors.lab                 80      1s
+fullpath      nginx   full.lab                 80      1s
+redirect      nginx   redirect.lab             80      1s
+rewrite       nginx   rewrite.lab              80      1s
+slash         nginx   docs.lab                 80      1s
+== convert with ingress2gateway (read from the cluster, default flags)
+   $ ingress2gateway print --providers=ingress-nginx -n lab
+   exit 0 | 9 objects:  1 kind: Gateway, 8 kind: HTTPRoute,
+   notes printed by the tool:
+   | [90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+   | [90m│[0m  Ingress NGINX serves TLS traffic for host "basic.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+   | [90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+   | [90m└─[0m
+   | [90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+   | [90m│[0m  Ingress NGINX serves TLS traffic for host "canary.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+   | [90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+   | [90m└─[0m
+   | [90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+   | [90m│[0m  Ingress NGINX serves TLS traffic for host "cors.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+   | [90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+   | [90m└─[0m
+   | [90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+   | [90m│[0m  Ingress NGINX serves TLS traffic for host "docs.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+   | [90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+   | [90m└─[0m
+   | [90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+   | [90m│[0m  Ingress NGINX serves TLS traffic for host "full.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+   | [90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+   | [90m└─[0m
+   | [90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+   | [90m│[0m  Ingress NGINX serves TLS traffic for host "redirect.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+   | [90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+   | [90m└─[0m
+   | [90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+   | [90m│[0m  Ingress NGINX serves TLS traffic for host "rewrite.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+   | [90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+   | [90m└─[0m
+   | [90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+   | [90m│[0m  Ingress NGINX serves TLS traffic for host "root.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+   | [90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+   | [90m└─[0m
+   | [90m┌─ [36mINFO [90m ────────────────────────────────────────[0m
+   | [90m│[0m  Using case-insensitive regex path matches. You may want to change this.
+   | [90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+   | [90m│[0m  [90mobject:[0m [92mHTTPRoute: lab/fullpath-full-lab[0m
+   | [90m└─[0m
+   | [90m┌─ [36mINFO [90m ────────────────────────────────────────[0m
+   | [90m│[0m  Using case-insensitive regex path matches. You may want to change this.
+   | [90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+   | [90m│[0m  [90mobject:[0m [92mHTTPRoute: lab/rewrite-rewrite-lab[0m
+   | [90m└─[0m
+   | [90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+   | [90m│[0m  Failed to apply metadata.annotations."nginx.ingress.kubernetes.io/rewrite-target" from rewrite-target from Ingress lab/rewrite: Path rewrites with capture group references are not supported
+   | [90m│[0m  [90msource:[0m [95mSTANDARD_EMITTER[0m
+   | [90m│[0m  [90mobject:[0m [92mHTTPRoute: lab/rewrite-rewrite-lab[0m
+   | [90m└─[0m
+   | [90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+   | [90m│[0m  Gateway API does not support configuring URL normalization (RFC 3986, Section 6). Please check if this matters for your use case and consult implementation-specific details.
+   | [90m│[0m  [90msource:[0m [95mSTANDARD_EMITTER[0m
+   | [90m└─[0m
+== apply the output, unchanged
+   gateway.gateway.networking.k8s.io/nginx created
+   httproute.gateway.networking.k8s.io/cors-cors-lab created
+   httproute.gateway.networking.k8s.io/fullpath-full-lab created
+   httproute.gateway.networking.k8s.io/approot-root-lab created
+   httproute.gateway.networking.k8s.io/canary-b-canary-lab created
+   httproute.gateway.networking.k8s.io/rewrite-rewrite-lab created
+   httproute.gateway.networking.k8s.io/basic-basic-lab created
+   httproute.gateway.networking.k8s.io/slash-docs-lab created
+   httproute.gateway.networking.k8s.io/redirect-redirect-lab created
+gateway.gateway.networking.k8s.io/nginx condition met
+   route approot-root-lab hosts=root.lab accepted=True
+   route basic-basic-lab hosts=basic.lab accepted=True
+   route canary-b-canary-lab hosts=canary.lab accepted=True
+   route cors-cors-lab hosts=cors.lab accepted=True
+   route fullpath-full-lab hosts=full.lab accepted=True
+   route redirect-redirect-lab hosts=redirect.lab accepted=True
+   route rewrite-rewrite-lab hosts=rewrite.lab accepted=True
+   route slash-docs-lab hosts=docs.lab accepted=True
+   ingress-nginx: http://ingress-nginx-controller.ingress-nginx.svc.cluster.local | gateway: http://envoy-lab-nginx-a5a087fd.envoy-gateway-system.svc.cluster.local
+
+== converted: basic GET / 
+   ingress-nginx: 200|-|-|echo-a|/
+   gateway:       200|-|-|echo-a|/   SAME
+HERO_MEASURE: same[converted:basic:GET /]=1
+
+== converted: basic GET /hello/world?x=1 
+   ingress-nginx: 200|-|-|echo-a|/hello/world?x=1
+   gateway:       200|-|-|echo-a|/hello/world?x=1   SAME
+HERO_MEASURE: same[converted:basic:GET /hello/world?x=1]=1
+
+== converted: rewrite GET /api/users 
+   ingress-nginx: 200|-|-|echo-a|/users
+   gateway:       200|-|-|echo-a|/api/users   DIFFERENT
+HERO_MEASURE: same[converted:rewrite:GET /api/users]=0
+
+== converted: rewrite GET /api 
+   ingress-nginx: 200|-|-|echo-a|/
+   gateway:       200|-|-|echo-a|/api   DIFFERENT
+HERO_MEASURE: same[converted:rewrite:GET /api]=0
+
+== converted: rewrite GET /api/users/7?x=1 
+   ingress-nginx: 200|-|-|echo-a|/users/7?x=1
+   gateway:       200|-|-|echo-a|/api/users/7?x=1   DIFFERENT
+HERO_MEASURE: same[converted:rewrite:GET /api/users/7?x=1]=0
+
+== converted: rewrite GET /apix 
+   ingress-nginx: 404|-|-|-|-
+   gateway:       404|-|-|-|-   SAME
+HERO_MEASURE: same[converted:rewrite:GET /apix]=1
+
+== converted: fullpath GET /old 
+   ingress-nginx: 200|-|-|echo-a|/
+   gateway:       200|-|-|echo-a|/   SAME
+HERO_MEASURE: same[converted:fullpath:GET /old]=1
+
+== converted: fullpath GET /old/page 
+   ingress-nginx: 200|-|-|echo-a|/
+   gateway:       200|-|-|echo-a|/   SAME
+HERO_MEASURE: same[converted:fullpath:GET /old/page]=1
+
+== converted: redirect GET /anything 
+   ingress-nginx: 301|https://example.com/new|-|-|-
+   gateway:       301|https://example.com/new|-|-|-   SAME
+HERO_MEASURE: same[converted:redirect:GET /anything]=1
+
+== converted: redirect GET /anything?ref=mail 
+   ingress-nginx: 301|https://example.com/new|-|-|-
+   gateway:       301|https://example.com/new?ref=mail|-|-|-   DIFFERENT
+HERO_MEASURE: same[converted:redirect:GET /anything?ref=mail]=0
+
+== converted: cors OPTIONS / Origin: https://app.example.com; Access-Control-Request-Method: GET
+   ingress-nginx: 204|-|https://app.example.com|-|-
+   gateway:       200|-|https://app.example.com|-|-   DIFFERENT
+HERO_MEASURE: same[converted:cors:OPTIONS / Origin: https://app.example.com; Access-Control-Request-Method: GET]=0
+
+== converted: cors GET / Origin: https://app.example.com
+   ingress-nginx: 200|-|https://app.example.com|echo-a|/
+   gateway:       200|-|https://app.example.com|echo-a|/   SAME
+HERO_MEASURE: same[converted:cors:GET / Origin: https://app.example.com]=1
+
+== converted: cors GET / Origin: https://other.example.com
+   ingress-nginx: 200|-|-|echo-a|/
+   gateway:       200|-|-|echo-a|/   SAME
+HERO_MEASURE: same[converted:cors:GET / Origin: https://other.example.com]=1
+
+== converted: canary GET / 
+   ingress-nginx: 200|-|-|echo-a|/
+   gateway:       200|-|-|echo-a|/   SAME
+HERO_MEASURE: same[converted:canary:GET /]=1
+
+== converted: canary GET / X-Canary: always
+   ingress-nginx: 200|-|-|echo-b|/
+   gateway:       200|-|-|echo-b|/   SAME
+HERO_MEASURE: same[converted:canary:GET / X-Canary: always]=1
+
+== converted: canary GET / X-Canary: never
+   ingress-nginx: 200|-|-|echo-a|/
+   gateway:       200|-|-|echo-a|/   SAME
+HERO_MEASURE: same[converted:canary:GET / X-Canary: never]=1
+
+== converted: canary GET / X-Canary: yes
+   ingress-nginx: 200|-|-|echo-a|/
+   gateway:       200|-|-|echo-a|/   SAME
+HERO_MEASURE: same[converted:canary:GET / X-Canary: yes]=1
+
+== converted: approot GET / 
+   ingress-nginx: 302|http://root.lab/app|-|-|-
+   gateway:       302|http://root.lab/app|-|-|-   SAME
+HERO_MEASURE: same[converted:approot:GET /]=1
+
+== converted: approot GET /?a=1 
+   ingress-nginx: 302|http://root.lab/app|-|-|-
+   gateway:       302|http://root.lab/app?a=1|-|-|-   DIFFERENT
+HERO_MEASURE: same[converted:approot:GET /?a=1]=0
+
+== converted: approot GET /app/x 
+   ingress-nginx: 200|-|-|echo-a|/app/x
+   gateway:       200|-|-|echo-a|/app/x   SAME
+HERO_MEASURE: same[converted:approot:GET /app/x]=1
+
+== converted: slash GET /docs 
+   ingress-nginx: 301|http://docs.lab/docs/|-|-|-
+   gateway:       301|http://docs.lab/docs/|-|-|-   SAME
+HERO_MEASURE: same[converted:slash:GET /docs]=1
+
+== converted: slash GET /docs/ 
+   ingress-nginx: 200|-|-|echo-a|/docs/
+   gateway:       200|-|-|echo-a|/docs/   SAME
+HERO_MEASURE: same[converted:slash:GET /docs/]=1
+
+== converted: slash GET /docs/intro 
+   ingress-nginx: 200|-|-|echo-a|/docs/intro
+   gateway:       200|-|-|echo-a|/docs/intro   SAME
+HERO_MEASURE: same[converted:slash:GET /docs/intro]=1
+
+== converted total: 17 of 23 requests came back the same (status|Location|CORS origin|app|path the app saw)
+HERO_MEASURE: same_total[converted]=17
+HERO_MEASURE: requests[converted]=23
+
+== the fix for the flagged rewrite: Gateway API PathPrefix /api + URLRewrite ReplacePrefixMatch /
+   rules: [{"backendRefs":[{"group":"","kind":"Service","name":"echo-a","port":80,"weight":1}],"matches":[{"path":{"type":"PathPrefix","value":"/api"}}],"filters":[{"type":"URLRewrite","urlRewrite":{"path":{"type":"ReplacePrefixMatch","replacePrefixMatch":"/"}}}]}]
+   httproute.gateway.networking.k8s.io/rewrite-rewrite-lab configured
+
+== fixed: rewrite GET /api/users 
+   ingress-nginx: 200|-|-|echo-a|/users
+   gateway:       200|-|-|echo-a|/users   SAME
+HERO_MEASURE: same[fixed:rewrite:GET /api/users]=1
+
+== fixed: rewrite GET /api 
+   ingress-nginx: 200|-|-|echo-a|/
+   gateway:       200|-|-|echo-a|/   SAME
+HERO_MEASURE: same[fixed:rewrite:GET /api]=1
+
+== fixed: rewrite GET /api/users/7?x=1 
+   ingress-nginx: 200|-|-|echo-a|/users/7?x=1
+   gateway:       200|-|-|echo-a|/users/7?x=1   SAME
+HERO_MEASURE: same[fixed:rewrite:GET /api/users/7?x=1]=1
+
+== fixed: rewrite GET /apix 
+   ingress-nginx: 404|-|-|-|-
+   gateway:       404|-|-|-|-   SAME
+HERO_MEASURE: same[fixed:rewrite:GET /apix]=1
+
+== fixed total: 4 of 4 requests came back the same (status|Location|CORS origin|app|path the app saw)
+HERO_MEASURE: same_total[fixed]=4
+HERO_MEASURE: requests[fixed]=4
+
+   finished 2026-12-07T19:15:08Z

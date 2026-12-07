@@ -1,0 +1,304 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-dev
+  name: nginx
+  namespace: lab
+spec:
+  gatewayClassName: nginx
+  listeners:
+  - hostname: basic.lab
+    name: basic-lab-http
+    port: 80
+    protocol: HTTP
+  - hostname: canary.lab
+    name: canary-lab-http
+    port: 80
+    protocol: HTTP
+  - hostname: cors.lab
+    name: cors-lab-http
+    port: 80
+    protocol: HTTP
+  - hostname: docs.lab
+    name: docs-lab-http
+    port: 80
+    protocol: HTTP
+  - hostname: full.lab
+    name: full-lab-http
+    port: 80
+    protocol: HTTP
+  - hostname: redirect.lab
+    name: redirect-lab-http
+    port: 80
+    protocol: HTTP
+  - hostname: rewrite.lab
+    name: rewrite-lab-http
+    port: 80
+    protocol: HTTP
+  - hostname: root.lab
+    name: root-lab-http
+    port: 80
+    protocol: HTTP
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-dev
+  name: slash-docs-lab
+  namespace: lab
+spec:
+  hostnames:
+  - docs.lab
+  parentRefs:
+  - name: nginx
+  rules:
+  - backendRefs:
+    - name: echo-a
+      port: 80
+    matches:
+    - path:
+        type: PathPrefix
+        value: /docs/
+  - filters:
+    - requestRedirect:
+        path:
+          replaceFullPath: /docs/
+          type: ReplaceFullPath
+        statusCode: 301
+      type: RequestRedirect
+    matches:
+    - path:
+        type: Exact
+        value: /docs
+status:
+  parents: []
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-dev
+  name: redirect-redirect-lab
+  namespace: lab
+spec:
+  hostnames:
+  - redirect.lab
+  parentRefs:
+  - name: nginx
+  rules:
+  - filters:
+    - requestRedirect:
+        hostname: example.com
+        path:
+          replaceFullPath: /new
+          type: ReplaceFullPath
+        scheme: https
+        statusCode: 301
+      type: RequestRedirect
+    matches:
+    - path:
+        type: PathPrefix
+        value: /
+status:
+  parents: []
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-dev
+  name: fullpath-full-lab
+  namespace: lab
+spec:
+  hostnames:
+  - full.lab
+  parentRefs:
+  - name: nginx
+  rules:
+  - backendRefs:
+    - name: echo-a
+      port: 80
+    filters:
+    - type: URLRewrite
+      urlRewrite:
+        path:
+          replaceFullPath: /
+          type: ReplaceFullPath
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/old.*
+status:
+  parents: []
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-dev
+  name: basic-basic-lab
+  namespace: lab
+spec:
+  hostnames:
+  - basic.lab
+  parentRefs:
+  - name: nginx
+  rules:
+  - backendRefs:
+    - name: echo-a
+      port: 80
+    matches:
+    - path:
+        type: PathPrefix
+        value: /
+status:
+  parents: []
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-dev
+  name: rewrite-rewrite-lab
+  namespace: lab
+spec:
+  hostnames:
+  - rewrite.lab
+  parentRefs:
+  - name: nginx
+  rules:
+  - backendRefs:
+    - name: echo-a
+      port: 80
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/api(/|$)(.*).*
+status:
+  parents: []
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-dev
+  name: canary-b-canary-lab
+  namespace: lab
+spec:
+  hostnames:
+  - canary.lab
+  parentRefs:
+  - name: nginx
+  rules:
+  - backendRefs:
+    - name: echo-a
+      port: 80
+    matches:
+    - path:
+        type: PathPrefix
+        value: /
+  - backendRefs:
+    - name: echo-b
+      port: 80
+    matches:
+    - headers:
+      - name: X-Canary
+        value: always
+      path:
+        type: PathPrefix
+        value: /
+  - backendRefs:
+    - name: echo-a
+      port: 80
+    matches:
+    - headers:
+      - name: X-Canary
+        value: never
+      path:
+        type: PathPrefix
+        value: /
+status:
+  parents: []
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-dev
+  name: approot-root-lab
+  namespace: lab
+spec:
+  hostnames:
+  - root.lab
+  parentRefs:
+  - name: nginx
+  rules:
+  - backendRefs:
+    - name: echo-a
+      port: 80
+    matches:
+    - path:
+        type: PathPrefix
+        value: /
+  - filters:
+    - requestRedirect:
+        path:
+          replaceFullPath: /app
+          type: ReplaceFullPath
+        statusCode: 302
+      type: RequestRedirect
+    matches:
+    - path:
+        type: Exact
+        value: /
+status:
+  parents: []
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-dev
+  name: cors-cors-lab
+  namespace: lab
+spec:
+  hostnames:
+  - cors.lab
+  parentRefs:
+  - name: nginx
+  rules:
+  - backendRefs:
+    - name: echo-a
+      port: 80
+    filters:
+    - cors:
+        allowCredentials: true
+        allowHeaders:
+        - DNT
+        - Keep-Alive
+        - User-Agent
+        - X-Requested-With
+        - If-Modified-Since
+        - Cache-Control
+        - Content-Type
+        - Range
+        - Authorization
+        allowMethods:
+        - GET
+        - PUT
+        - POST
+        - DELETE
+        - PATCH
+        - OPTIONS
+        allowOrigins:
+        - https://app.example.com
+        maxAge: 1728000
+      type: CORS
+    matches:
+    - path:
+        type: PathPrefix
+        value: /
+status:
+  parents: []
