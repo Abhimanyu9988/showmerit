@@ -7,8 +7,8 @@ description: The AWS CLI v2 developer-preview build (2.40.0-preview1) runs aws s
   1.18 s against 4.42 and 4.71 s. 9 of 12 parity commands matched byte for byte and a 10th apart from its
   transfer-rate figure; streaming to stdout and S3-to-S3 copy aren't on the Rust path yet and fell back to Python by
   default.
-date: '2026-12-10'
-linkedin_date: '2026-12-10'
+date: '2026-12-09'
+linkedin_date: '2026-12-09'
 author: Abhimanyu Bajaj
 tags:
 - aws-cli
