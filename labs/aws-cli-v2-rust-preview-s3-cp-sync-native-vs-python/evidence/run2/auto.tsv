@@ -1,0 +1,4 @@
+case	command	auto_exit	stdout_same_as_python	same_except_rate
+p6	aws s3 cp s3://rust-preview-8a1322/parity/a.txt -	0	yes	yes
+p11	aws s3 cp s3://rust-preview-8a1322/parity/a.txt s3://rust-preview-8a1322/parity-copy/a.txt	0	no	yes
+p12	aws s3 rm s3://rust-preview-8a1322/parity-copy/a.txt	0	yes	yes

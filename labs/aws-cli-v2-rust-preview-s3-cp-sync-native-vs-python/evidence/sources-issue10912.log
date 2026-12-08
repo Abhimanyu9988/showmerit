@@ -1,0 +1,25 @@
+Quoted from aws/aws-cli issue 10912 (https://github.com/aws/aws-cli/issues/10912), read with the GitHub API on 2026-12-08 12:46 UTC. Only the paragraphs the article relies on:
+
+We're making the AWS CLI faster. Starting with high-level S3 commands (`aws s3 ls`, `cp`, `mv`, `rm`, and `sync`), the AWS CLI will be incrementally rewritten in Rust. Commands and shared features (credential providers, config options, etc) that haven't been rewritten yet will continue to run on the AWS CLI's existing Python code.
+
+This is still AWS CLI v2. There's no new major version, and you won't need to change your commands, scripts, or configuration.
+
+The source code is available in [the native branch](https://github.com/aws/aws-cli/tree/native) and preview builds are available for [Linux x86-64](https://github.com/aws/aws-cli/actions/runs/44151768125/artifacts/14364507362) and [Linux ARM64](https://github.com/aws/aws-cli/actions/runs/44151768125/artifacts/14364407571), [macOS Apple Silicon](https://github.com/aws/aws-cli/actions/runs/44151768125/artifacts/14363574638), and [Windows x86](https://github.com/aws/aws-cli/actions/runs/44151768125/artifacts/14363409662). Try them with your usual `aws s3` workloads, especially downloading many objects. These builds are currently under active development and in [developer preview](https://docs.aws.amazon.com/sdkref/latest/guide/maint-policy.html#version-life-cycle), so **DO NOT** use them in production environments. Also note that these preview binaries are unsigned.
+
+To maximize performance improvements, explicitly configure the CRT transfer client:
+```
+aws configure set s3.preferred_transfer_client crt
+```
+
+The `AWS_CLI_NATIVE_ROUTER` environment variable forces commands to run in Python or Rust. `export AWS_CLI_NATIVE_ROUTER=native` forces the Rust path and will exit with status code 255 if a command isn't fully supported yet. Other options include `auto` (default - use Rust when available, otherwise fall back to Python) and `python` (always use Python). Please note that this environment variable will not be indefinitely supported so avoid using it in production.
+
+[Official installers, install scripts, and the ](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)`aws update`[ command](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) will begin distributing the incremental performance improvements in late December.
+
+The `awscli-2` RPM packages in Amazon Linux will be built with new Rust code in early 2027. You can get it into your Amazon Linux environment sooner by using the AWS CLI install script.
+
+No. This is an in-place, incremental rewrite of AWS CLI v2. It's designed to be a drop-in replacement with the same API contract. The following behave the same as in the current Python implementation:
+
+- commands, options and output formats
+- error messages and exit codes
+- configuration files, environment variables and profiles
+- credential providers

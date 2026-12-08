@@ -1,0 +1,25 @@
+### Excerpts of the lab scripts the runs used (labs/aws-cli-v2-rust-preview-s3-cp-sync-native-vs-python at commit 5f8e48d, the commit of run 48063090442), with line numbers
+--- check.sh
+22:  PKG=https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/latest
+24:  for i in 1 2 3; do dnf install -y -q "$PKG/aws-emulator-x86_64.rpm" >/dev/null && break; sleep 5; done
+28:  ART=14364507362
+33:      "https://api.github.com/repos/aws/aws-cli/actions/artifacts/$ART" > /tmp/art.json || true
+44:      -o /tmp/preview.zip "https://api.github.com/repos/aws/aws-cli/actions/artifacts/$ART/zip" \
+47:  unset GH_TOKEN   # the token is only for the download; the preview binary never sees it
+48:  echo "sha256: $(sha256sum /tmp/preview.zip | cut -d" " -f1)" >> "$OUT/preview.log"
+55:  if [ -n "$INST" ]; then bash "$INST" -i /opt/aws-preview -b /opt/aws-preview/bin >> "$OUT/preview.log" 2>&1; AWSBIN=/opt/aws-preview/bin/aws
+56:  else AWSBIN=$(find /tmp/p -type f -name aws | head -1); chmod +x "$AWSBIN" 2>/dev/null || true; fi
+64:  export AWS_ENDPOINT_URL=https://127.0.0.1:9297 AWS_SHARED_CREDENTIALS_FILE=~/.aws/emulator/9297/emulator_credentials
+65:  export AWS_CONFIG_FILE=~/.aws/emulator/9297/config AWS_EC2_METADATA_DISABLED=true AWS_DISABLE_HOST_PREFIX_INJECTION=true
+66:  export AWS_REGION=us-east-1 AWS_DEFAULT_REGION=us-east-1 AWS_CA_BUNDLE=~/.aws/emulator/9297/ca.pem
+67:  AWSBIN="$AWSBIN" bash run.sh
+--- run.sh
+17:SMALL_N=${SMALL_N:-2000}; LARGE_N=${LARGE_N:-3}; REPS=${REPS:-3}
+31:echo "   SMALL_N=$SMALL_N (1 KiB each) LARGE_N=$LARGE_N (50 MiB each) REPS=$REPS bucket=$B"
+40:    open(f"/tmp/data/small/f{i:05d}.bin", "wb").write(os.urandom(1024))
+42:    open(f"/tmp/data/large/big{i}.bin", "wb").write(os.urandom(50 * 1024 * 1024))
+46:sumdir() { (cd "$1" 2>/dev/null && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16); }
+60:norate() { sed -E 's#\([0-9.]+ ([KMGT]i?B|Bytes)/s\)#(RATE)#g' "$1"; }
+119:  if [ "$r" = auto ]; then env -u AWS_CLI_NATIVE_ROUTER "$AWS" "$@" > /tmp/timed.out 2> /tmp/timed.err; ex=$?
+120:  else AWS_CLI_NATIVE_ROUTER=$r "$AWS" "$@" > /tmp/timed.out 2> /tmp/timed.err; ex=$?; fi
+139:  case $((rd % 3)) in 1) order="python native auto";; 2) order="native auto python";; 0) order="auto python native";; esac
