@@ -608,8 +608,9 @@ def article_page(profile, article, others, rechecks=None, findings=None):
     content = f"""<main><section class="head"><div class="wrap">
 <div><h1>{e(article['title'])}</h1><p class="desc">{e(article['description'])}</p>{line}</div>
 <div class="ticket">{''.join(ticket)}</div></div></section>
-{found}{run_box(article)}
+{found}
 <article class="prose wrap">{article['body']}</article>
+{run_box(article)}
 <section class="next wrap"><h2>Read next</h2><ul class="ledger">{article_row(others[0])}</ul>
 <p class="more">{e(profile['lede'])} <a href="/{profile['slug']}/">See the proof</a></p>
 {follow(profile)}</section></main>"""
