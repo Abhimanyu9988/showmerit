@@ -1,1 +1,1 @@
-delete: s3://rust-preview-ef4644/parity-copy/a.txt
+delete: s3://rust-preview-8a1322/parity-copy/a.txt

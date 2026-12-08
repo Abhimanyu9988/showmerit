@@ -13,170 +13,170 @@
      AWS_REGION=us-east-1
      AWS_DISABLE_HOST_PREFIX_INJECTION=true
      AWS_EC2_METADATA_DISABLED=true
-   CPUs: 4 | AMD EPYC 9V74 80-Core Processor | GitHub run: 48062379934 | runner: GitHub Actions 1000009544
-   SMALL_N=2000 (1 KiB each) LARGE_N=3 (50 MiB each) REPS=3 bucket=rust-preview-ef4644
-   started 2026-12-08T12:43:32Z
-   source trees: small 2000 files sha=db92aee37a2c4dad | large 3 files sha=025a2da81e52a245
+   CPUs: 4 | AMD EPYC 7763 64-Core Processor | GitHub run: 48063090442 | runner: GitHub Actions 1000009550
+   SMALL_N=2000 (1 KiB each) LARGE_N=3 (50 MiB each) REPS=3 bucket=rust-preview-8a1322
+   started 2026-12-08T12:47:33Z
+   source trees: small 2000 files sha=6ecc051af3dcb219 | large 3 files sha=2f9f1006a509ace8
 
 == setup (python path)
-   make_bucket: rust-preview-ef4644
+   make_bucket: rust-preview-8a1322
    parity objects: 3
 
 == PARITY: same command, both paths (stdout/stderr/exit saved in parity/)
    [p1] aws s3 ls
-        exit python=0 native=0 | stdout same: yes | stderr same: yes
-   [p2] aws s3 ls s3://rust-preview-ef4644/parity/
-        exit python=0 native=0 | stdout same: yes | stderr same: yes
-   [p3] aws s3 ls s3://rust-preview-ef4644/parity/ --recursive
-        exit python=0 native=0 | stdout same: yes | stderr same: yes
-   [p4] aws s3 ls s3://rust-preview-ef4644/parity/ --recursive --human-readable --summarize
-        exit python=0 native=0 | stdout same: yes | stderr same: yes
-   [p5] aws s3 cp s3://rust-preview-ef4644/parity/a.txt got
-        exit python=0 native=0 | stdout same: no | stderr same: yes
+        exit python=0 native=0 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p2] aws s3 ls s3://rust-preview-8a1322/parity/
+        exit python=0 native=0 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p3] aws s3 ls s3://rust-preview-8a1322/parity/ --recursive
+        exit python=0 native=0 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p4] aws s3 ls s3://rust-preview-8a1322/parity/ --recursive --human-readable --summarize
+        exit python=0 native=0 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p5] aws s3 cp s3://rust-preview-8a1322/parity/a.txt got
+        exit python=0 native=0 | stdout same: no | same apart from the transfer-rate figure: yes | stderr same: yes
         stdout diff: 1c1
-        stdout diff: < Completed 6 Bytes/6 Bytes (1.7 KiB/s) with 1 file(s) remainingdownload: s3://rust-preview-ef4644/parity/a.txt to ./got      
+        stdout diff: < Completed 6 Bytes/6 Bytes (1.3 KiB/s) with 1 file(s) remainingdownload: s3://rust-preview-8a1322/parity/a.txt to ./got      
         stdout diff: ---
-        stdout diff: > Completed 6 Bytes/6 Bytes (7.0 KiB/s) with 1 file(s) remainingdownload: s3://rust-preview-ef4644/parity/a.txt to ./got      
-   [p6] aws s3 cp s3://rust-preview-ef4644/parity/a.txt -
-        exit python=0 native=255 | stdout same: no | stderr same: no
+        stdout diff: > Completed 6 Bytes/6 Bytes (5.7 KiB/s) with 1 file(s) remainingdownload: s3://rust-preview-8a1322/parity/a.txt to ./got      
+   [p6] aws s3 cp s3://rust-preview-8a1322/parity/a.txt -
+        exit python=0 native=255 | stdout same: no | same apart from the transfer-rate figure: no | stderr same: no
         stdout diff: 1d0
         stdout diff: < alpha
         native stderr: aws: AWS_CLI_NATIVE_ROUTER=native: native implementation unavailable (unsupported_operand); Python fallback disabled
-   [p7] aws s3 cp s3://rust-preview-ef4644/parity/missing.txt got
-        exit python=1 native=1 | stdout same: yes | stderr same: yes
-   [p8] aws s3 ls s3://no-such-bucket-ef4644/
-        exit python=254 native=254 | stdout same: yes | stderr same: yes
-   [p9] aws s3 cp /tmp/data/parity/nothing-here.txt s3://rust-preview-ef4644/x.txt
-        exit python=255 native=255 | stdout same: yes | stderr same: yes
-   [p10] aws s3 sync /tmp/data/parity s3://rust-preview-ef4644/parity-dry/ --dryrun
-        exit python=0 native=0 | stdout same: yes | stderr same: yes
-   [p11] aws s3 cp s3://rust-preview-ef4644/parity/a.txt s3://rust-preview-ef4644/parity-copy/a.txt
-        exit python=0 native=255 | stdout same: no | stderr same: no
+   [p7] aws s3 cp s3://rust-preview-8a1322/parity/missing.txt got
+        exit python=1 native=1 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p8] aws s3 ls s3://no-such-bucket-8a1322/
+        exit python=254 native=254 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p9] aws s3 cp /tmp/data/parity/nothing-here.txt s3://rust-preview-8a1322/x.txt
+        exit python=255 native=255 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p10] aws s3 sync /tmp/data/parity s3://rust-preview-8a1322/parity-dry/ --dryrun
+        exit python=0 native=0 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p11] aws s3 cp s3://rust-preview-8a1322/parity/a.txt s3://rust-preview-8a1322/parity-copy/a.txt
+        exit python=0 native=255 | stdout same: no | same apart from the transfer-rate figure: no | stderr same: no
         stdout diff: 1d0
-        stdout diff: < Completed 6 Bytes/6 Bytes (1.1 KiB/s) with 1 file(s) remainingcopy: s3://rust-preview-ef4644/parity/a.txt to s3://rust-preview-ef4644/parity-copy/a.txt
+        stdout diff: < Completed 6 Bytes/6 Bytes (951 Bytes/s) with 1 file(s) remainingcopy: s3://rust-preview-8a1322/parity/a.txt to s3://rust-preview-8a1322/parity-copy/a.txt
         native stderr: aws: AWS_CLI_NATIVE_ROUTER=native: native implementation unavailable (unsupported_operand); Python fallback disabled
-   [p12] aws s3 rm s3://rust-preview-ef4644/parity-copy/a.txt
-        exit python=0 native=0 | stdout same: yes | stderr same: yes
+   [p12] aws s3 rm s3://rust-preview-8a1322/parity-copy/a.txt
+        exit python=0 native=0 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
 
 == DEFAULT ROUTER: the commands above with AWS_CLI_NATIVE_ROUTER unset (auto: Rust when available, else Python)
-   [p6] aws s3 cp s3://rust-preview-ef4644/parity/a.txt - -> exit 0 | stdout same as python path: yes
-   [p11] aws s3 cp s3://rust-preview-ef4644/parity/a.txt s3://rust-preview-ef4644/parity-copy/a.txt -> exit 0 | stdout same as python path: no
-   [p12] aws s3 rm s3://rust-preview-ef4644/parity-copy/a.txt -> exit 0 | stdout same as python path: yes
+   [p6] aws s3 cp s3://rust-preview-8a1322/parity/a.txt - -> exit 0 | stdout same as python path: yes | same apart from the transfer-rate figure: yes
+   [p11] aws s3 cp s3://rust-preview-8a1322/parity/a.txt s3://rust-preview-8a1322/parity-copy/a.txt -> exit 0 | stdout same as python path: no | same apart from the transfer-rate figure: yes
+   [p12] aws s3 rm s3://rust-preview-8a1322/parity-copy/a.txt -> exit 0 | stdout same as python path: yes | same apart from the transfer-rate figure: yes
 
 == TIMING (seconds, wall clock of one command; downloads checked against the source by sha256)
-   round 1 python ls_tiny           0.24s exit 0 ok
-   round 1 python cp_up_small       2.70s exit 0 ok
-   round 1 python ls                0.42s exit 0 ok
-   round 1 python cp_down_small     3.17s exit 0 ok
-   round 1 python sync_down         3.19s exit 0 ok
-   round 1 python sync_again        0.59s exit 0 ok
-   round 1 python cp_up_large       0.74s exit 0 ok
-   round 1 python cp_down_large     0.52s exit 0 ok
-   round 1 python rm                2.35s exit 0 ok
+   round 1 python ls_tiny           0.34s exit 0 ok
+   round 1 python cp_up_small       3.68s exit 0 ok
+   round 1 python ls                0.65s exit 0 ok
+   round 1 python cp_down_small     4.56s exit 0 ok
+   round 1 python sync_down         4.71s exit 0 ok
+   round 1 python sync_again        0.81s exit 0 ok
+   round 1 python cp_up_large       0.97s exit 0 ok
+   round 1 python cp_down_large     0.71s exit 0 ok
+   round 1 python rm                3.19s exit 0 ok
    round 1 native ls_tiny           0.01s exit 0 ok
-   round 1 native cp_up_small       0.73s exit 0 ok
-   round 1 native ls                0.03s exit 0 ok
-   round 1 native cp_down_small     1.23s exit 0 ok
-   round 1 native sync_down         1.17s exit 0 ok
-   round 1 native sync_again        0.06s exit 0 ok
-   round 1 native cp_up_large       0.46s exit 0 ok
-   round 1 native cp_down_large     0.28s exit 0 ok
-   round 1 native rm                0.40s exit 0 ok
+   round 1 native cp_up_small       0.79s exit 0 ok
+   round 1 native ls                0.04s exit 0 ok
+   round 1 native cp_down_small     0.80s exit 0 ok
+   round 1 native sync_down         1.31s exit 0 ok
+   round 1 native sync_again        0.07s exit 0 ok
+   round 1 native cp_up_large       0.49s exit 0 ok
+   round 1 native cp_down_large     0.37s exit 0 ok
+   round 1 native rm                0.53s exit 0 ok
    round 1 auto   ls_tiny           0.01s exit 0 ok
-   round 1 auto   cp_up_small       0.58s exit 0 ok
-   round 1 auto   ls                0.03s exit 0 ok
-   round 1 auto   cp_down_small     0.59s exit 0 ok
-   round 1 auto   sync_down         0.58s exit 0 ok
-   round 1 auto   sync_again        0.06s exit 0 ok
-   round 1 auto   cp_up_large       0.39s exit 0 ok
-   round 1 auto   cp_down_large     0.24s exit 0 ok
-   round 1 auto   rm                0.40s exit 0 ok
-   round 2 native ls_tiny           0.08s exit 0 ok
-   round 2 native cp_up_small       0.58s exit 0 ok
-   round 2 native ls                0.03s exit 0 ok
-   round 2 native cp_down_small     0.59s exit 0 ok
-   round 2 native sync_down         0.58s exit 0 ok
-   round 2 native sync_again        0.06s exit 0 ok
-   round 2 native cp_up_large       0.44s exit 0 ok
-   round 2 native cp_down_large     0.23s exit 0 ok
-   round 2 native rm                0.38s exit 0 ok
-   round 2 auto   ls_tiny           0.01s exit 0 ok
-   round 2 auto   cp_up_small       0.58s exit 0 ok
-   round 2 auto   ls                0.03s exit 0 ok
-   round 2 auto   cp_down_small     0.64s exit 0 ok
-   round 2 auto   sync_down         0.77s exit 0 ok
-   round 2 auto   sync_again        0.06s exit 0 ok
-   round 2 auto   cp_up_large       0.45s exit 0 ok
-   round 2 auto   cp_down_large     0.29s exit 0 ok
-   round 2 auto   rm                0.50s exit 0 ok
-   round 2 python ls_tiny           0.32s exit 0 ok
-   round 2 python cp_up_small       2.89s exit 0 ok
-   round 2 python ls                0.42s exit 0 ok
-   round 2 python cp_down_small     3.35s exit 0 ok
-   round 2 python sync_down         3.49s exit 0 ok
-   round 2 python sync_again        0.58s exit 0 ok
-   round 2 python cp_up_large       0.69s exit 0 ok
-   round 2 python cp_down_large     0.58s exit 0 ok
-   round 2 python rm                2.54s exit 0 ok
+   round 1 auto   cp_up_small       0.79s exit 0 ok
+   round 1 auto   ls                0.04s exit 0 ok
+   round 1 auto   cp_down_small     0.82s exit 0 ok
+   round 1 auto   sync_down         1.23s exit 0 ok
+   round 1 auto   sync_again        0.07s exit 0 ok
+   round 1 auto   cp_up_large       0.72s exit 0 ok
+   round 1 auto   cp_down_large     0.36s exit 0 ok
+   round 1 auto   rm                0.52s exit 0 ok
+   round 2 native ls_tiny           0.01s exit 0 ok
+   round 2 native cp_up_small       0.84s exit 0 ok
+   round 2 native ls                0.04s exit 0 ok
+   round 2 native cp_down_small     1.18s exit 0 ok
+   round 2 native sync_down         1.18s exit 0 ok
+   round 2 native sync_again        0.08s exit 0 ok
+   round 2 native cp_up_large       0.65s exit 0 ok
+   round 2 native cp_down_large     0.46s exit 0 ok
+   round 2 native rm                0.67s exit 0 ok
+   round 2 auto   ls_tiny           0.02s exit 0 ok
+   round 2 auto   cp_up_small       1.23s exit 0 ok
+   round 2 auto   ls                0.06s exit 0 ok
+   round 2 auto   cp_down_small     1.31s exit 0 ok
+   round 2 auto   sync_down         1.26s exit 0 ok
+   round 2 auto   sync_again        0.07s exit 0 ok
+   round 2 auto   cp_up_large       0.57s exit 0 ok
+   round 2 auto   cp_down_large     0.46s exit 0 ok
+   round 2 auto   rm                0.68s exit 0 ok
+   round 2 python ls_tiny           0.33s exit 0 ok
+   round 2 python cp_up_small       3.96s exit 0 ok
+   round 2 python ls                0.62s exit 0 ok
+   round 2 python cp_down_small     4.63s exit 0 ok
+   round 2 python sync_down         4.85s exit 0 ok
+   round 2 python sync_again        0.80s exit 0 ok
+   round 2 python cp_up_large       1.00s exit 0 ok
+   round 2 python cp_down_large     0.82s exit 0 ok
+   round 2 python rm                3.43s exit 0 ok
    round 3 auto   ls_tiny           0.01s exit 0 ok
-   round 3 auto   cp_up_small       0.73s exit 0 ok
-   round 3 auto   ls                0.03s exit 0 ok
-   round 3 auto   cp_down_small     0.75s exit 0 ok
-   round 3 auto   sync_down         1.23s exit 0 ok
-   round 3 auto   sync_again        0.06s exit 0 ok
-   round 3 auto   cp_up_large       0.43s exit 0 ok
-   round 3 auto   cp_down_large     0.30s exit 0 ok
-   round 3 auto   rm                0.50s exit 0 ok
-   round 3 python ls_tiny           0.24s exit 0 ok
-   round 3 python cp_up_small       2.88s exit 0 ok
-   round 3 python ls                0.43s exit 0 ok
-   round 3 python cp_down_small     3.34s exit 0 ok
-   round 3 python sync_down         3.48s exit 0 ok
-   round 3 python sync_again        0.78s exit 0 ok
-   round 3 python cp_up_large       0.72s exit 0 ok
-   round 3 python cp_down_large     0.47s exit 0 ok
-   round 3 python rm                2.30s exit 0 ok
-   round 3 native ls_tiny           0.01s exit 0 ok
-   round 3 native cp_up_small       0.59s exit 0 ok
-   round 3 native ls                0.03s exit 0 ok
-   round 3 native cp_down_small     1.23s exit 0 ok
-   round 3 native sync_down         0.60s exit 0 ok
-   round 3 native sync_again        0.06s exit 0 ok
-   round 3 native cp_up_large       0.39s exit 0 ok
-   round 3 native cp_down_large     0.24s exit 0 ok
-   round 3 native rm                0.38s exit 0 ok
+   round 3 auto   cp_up_small       0.98s exit 0 ok
+   round 3 auto   ls                0.05s exit 0 ok
+   round 3 auto   cp_down_small     1.04s exit 0 ok
+   round 3 auto   sync_down         1.24s exit 0 ok
+   round 3 auto   sync_again        0.07s exit 0 ok
+   round 3 auto   cp_up_large       0.60s exit 0 ok
+   round 3 auto   cp_down_large     0.46s exit 0 ok
+   round 3 auto   rm                0.67s exit 0 ok
+   round 3 python ls_tiny           0.32s exit 0 ok
+   round 3 python cp_up_small       3.96s exit 0 ok
+   round 3 python ls                0.65s exit 0 ok
+   round 3 python cp_down_small     4.64s exit 0 ok
+   round 3 python sync_down         4.48s exit 0 ok
+   round 3 python sync_again        0.76s exit 0 ok
+   round 3 python cp_up_large       0.85s exit 0 ok
+   round 3 python cp_down_large     0.69s exit 0 ok
+   round 3 python rm                3.26s exit 0 ok
+   round 3 native ls_tiny           0.02s exit 0 ok
+   round 3 native cp_up_small       0.79s exit 0 ok
+   round 3 native ls                0.04s exit 0 ok
+   round 3 native cp_down_small     0.80s exit 0 ok
+   round 3 native sync_down         1.18s exit 0 ok
+   round 3 native sync_again        0.07s exit 0 ok
+   round 3 native cp_up_large       0.52s exit 0 ok
+   round 3 native cp_down_large     0.38s exit 0 ok
+   round 3 native rm                0.66s exit 0 ok
 
 == SUMMARY (median seconds over rounds with exit 0 and check ok)
    op               python   native     auto  python/native  rounds ok (py, nat, auto)  all rounds python | native | auto
-   ls_tiny            0.24     0.01     0.01         24.00x  3, 3, 3                   0.24 0.32 0.24 | 0.01 0.08 0.01 | 0.01 0.01 0.01
-   cp_up_small        2.88     0.59     0.58          4.88x  3, 3, 3                   2.70 2.89 2.88 | 0.73 0.58 0.59 | 0.58 0.58 0.73
-   ls                 0.42     0.03     0.03         14.00x  3, 3, 3                   0.42 0.42 0.43 | 0.03 0.03 0.03 | 0.03 0.03 0.03
-   cp_down_small      3.34     1.23     0.64          2.72x  3, 3, 3                   3.17 3.35 3.34 | 1.23 0.59 1.23 | 0.59 0.64 0.75
-   sync_down          3.48     0.60     0.77          5.80x  3, 3, 3                   3.19 3.49 3.48 | 1.17 0.58 0.60 | 0.58 0.77 1.23
-   sync_again         0.59     0.06     0.06          9.83x  3, 3, 3                   0.59 0.58 0.78 | 0.06 0.06 0.06 | 0.06 0.06 0.06
-   cp_up_large        0.72     0.44     0.43          1.64x  3, 3, 3                   0.74 0.69 0.72 | 0.46 0.44 0.39 | 0.39 0.45 0.43
-   cp_down_large      0.52     0.24     0.29          2.17x  3, 3, 3                   0.52 0.58 0.47 | 0.28 0.23 0.24 | 0.24 0.29 0.30
-   rm                 2.35     0.38     0.50          6.18x  3, 3, 3                   2.35 2.54 2.30 | 0.40 0.38 0.38 | 0.40 0.50 0.50
+   ls_tiny            0.33     0.01     0.01         33.00x  3, 3, 3                   0.34 0.33 0.32 | 0.01 0.01 0.02 | 0.01 0.02 0.01
+   cp_up_small        3.96     0.79     0.98          5.01x  3, 3, 3                   3.68 3.96 3.96 | 0.79 0.84 0.79 | 0.79 1.23 0.98
+   ls                 0.65     0.04     0.05         16.25x  3, 3, 3                   0.65 0.62 0.65 | 0.04 0.04 0.04 | 0.04 0.06 0.05
+   cp_down_small      4.63     0.80     1.04          5.79x  3, 3, 3                   4.56 4.63 4.64 | 0.80 1.18 0.80 | 0.82 1.31 1.04
+   sync_down          4.71     1.18     1.24          3.99x  3, 3, 3                   4.71 4.85 4.48 | 1.31 1.18 1.18 | 1.23 1.26 1.24
+   sync_again         0.80     0.07     0.07         11.43x  3, 3, 3                   0.81 0.80 0.76 | 0.07 0.08 0.07 | 0.07 0.07 0.07
+   cp_up_large        0.97     0.52     0.60          1.87x  3, 3, 3                   0.97 1.00 0.85 | 0.49 0.65 0.52 | 0.72 0.57 0.60
+   cp_down_large      0.71     0.38     0.46          1.87x  3, 3, 3                   0.71 0.82 0.69 | 0.37 0.46 0.38 | 0.36 0.46 0.46
+   rm                 3.26     0.66     0.67          4.94x  3, 3, 3                   3.19 3.43 3.26 | 0.53 0.67 0.66 | 0.52 0.68 0.67
    (* = non-zero exit or failed check, left out of the median)
 
 == PARITY TABLE
-   case  command                                                                                     python_exit  native_exit  stdout_same  stderr_same
-   p1    aws s3 ls                                                                                   0            0            yes          yes
-   p2    aws s3 ls s3://rust-preview-ef4644/parity/                                                  0            0            yes          yes
-   p3    aws s3 ls s3://rust-preview-ef4644/parity/ --recursive                                      0            0            yes          yes
-   p4    aws s3 ls s3://rust-preview-ef4644/parity/ --recursive --human-readable --summarize         0            0            yes          yes
-   p5    aws s3 cp s3://rust-preview-ef4644/parity/a.txt got                                         0            0            no           yes
-   p6    aws s3 cp s3://rust-preview-ef4644/parity/a.txt -                                           0            255          no           no
-   p7    aws s3 cp s3://rust-preview-ef4644/parity/missing.txt got                                   1            1            yes          yes
-   p8    aws s3 ls s3://no-such-bucket-ef4644/                                                       254          254          yes          yes
-   p9    aws s3 cp /tmp/data/parity/nothing-here.txt s3://rust-preview-ef4644/x.txt                  255          255          yes          yes
-   p10   aws s3 sync /tmp/data/parity s3://rust-preview-ef4644/parity-dry/ --dryrun                  0            0            yes          yes
-   p11   aws s3 cp s3://rust-preview-ef4644/parity/a.txt s3://rust-preview-ef4644/parity-copy/a.txt  0            255          no           no
-   p12   aws s3 rm s3://rust-preview-ef4644/parity-copy/a.txt                                        0            0            yes          yes
+   case  command                                                                                     python_exit  native_exit  stdout_same  stdout_same_except_rate  stderr_same
+   p1    aws s3 ls                                                                                   0            0            yes          yes                      yes
+   p2    aws s3 ls s3://rust-preview-8a1322/parity/                                                  0            0            yes          yes                      yes
+   p3    aws s3 ls s3://rust-preview-8a1322/parity/ --recursive                                      0            0            yes          yes                      yes
+   p4    aws s3 ls s3://rust-preview-8a1322/parity/ --recursive --human-readable --summarize         0            0            yes          yes                      yes
+   p5    aws s3 cp s3://rust-preview-8a1322/parity/a.txt got                                         0            0            no           yes                      yes
+   p6    aws s3 cp s3://rust-preview-8a1322/parity/a.txt -                                           0            255          no           no                       no
+   p7    aws s3 cp s3://rust-preview-8a1322/parity/missing.txt got                                   1            1            yes          yes                      yes
+   p8    aws s3 ls s3://no-such-bucket-8a1322/                                                       254          254          yes          yes                      yes
+   p9    aws s3 cp /tmp/data/parity/nothing-here.txt s3://rust-preview-8a1322/x.txt                  255          255          yes          yes                      yes
+   p10   aws s3 sync /tmp/data/parity s3://rust-preview-8a1322/parity-dry/ --dryrun                  0            0            yes          yes                      yes
+   p11   aws s3 cp s3://rust-preview-8a1322/parity/a.txt s3://rust-preview-8a1322/parity-copy/a.txt  0            255          no           no                       no
+   p12   aws s3 rm s3://rust-preview-8a1322/parity-copy/a.txt                                        0            0            yes          yes                      yes
 
 == cleanup
-   delete: s3://rust-preview-ef4644/parity/b.txt
-   remove_bucket: rust-preview-ef4644
+   delete: s3://rust-preview-8a1322/parity/a.txt
+   remove_bucket: rust-preview-8a1322
    bucket left: no
 
-== done 2026-12-08T12:44:54Z, 82 s
+== done 2026-12-08T12:49:22Z, 110 s

@@ -1,13 +1,13 @@
-case	command	python_exit	native_exit	stdout_same	stderr_same
-p1	aws s3 ls	0	0	yes	yes
-p2	aws s3 ls s3://rust-preview-ef4644/parity/	0	0	yes	yes
-p3	aws s3 ls s3://rust-preview-ef4644/parity/ --recursive	0	0	yes	yes
-p4	aws s3 ls s3://rust-preview-ef4644/parity/ --recursive --human-readable --summarize	0	0	yes	yes
-p5	aws s3 cp s3://rust-preview-ef4644/parity/a.txt got	0	0	no	yes
-p6	aws s3 cp s3://rust-preview-ef4644/parity/a.txt -	0	255	no	no
-p7	aws s3 cp s3://rust-preview-ef4644/parity/missing.txt got	1	1	yes	yes
-p8	aws s3 ls s3://no-such-bucket-ef4644/	254	254	yes	yes
-p9	aws s3 cp /tmp/data/parity/nothing-here.txt s3://rust-preview-ef4644/x.txt	255	255	yes	yes
-p10	aws s3 sync /tmp/data/parity s3://rust-preview-ef4644/parity-dry/ --dryrun	0	0	yes	yes
-p11	aws s3 cp s3://rust-preview-ef4644/parity/a.txt s3://rust-preview-ef4644/parity-copy/a.txt	0	255	no	no
-p12	aws s3 rm s3://rust-preview-ef4644/parity-copy/a.txt	0	0	yes	yes
+case	command	python_exit	native_exit	stdout_same	stdout_same_except_rate	stderr_same
+p1	aws s3 ls	0	0	yes	yes	yes
+p2	aws s3 ls s3://rust-preview-8a1322/parity/	0	0	yes	yes	yes
+p3	aws s3 ls s3://rust-preview-8a1322/parity/ --recursive	0	0	yes	yes	yes
+p4	aws s3 ls s3://rust-preview-8a1322/parity/ --recursive --human-readable --summarize	0	0	yes	yes	yes
+p5	aws s3 cp s3://rust-preview-8a1322/parity/a.txt got	0	0	no	yes	yes
+p6	aws s3 cp s3://rust-preview-8a1322/parity/a.txt -	0	255	no	no	no
+p7	aws s3 cp s3://rust-preview-8a1322/parity/missing.txt got	1	1	yes	yes	yes
+p8	aws s3 ls s3://no-such-bucket-8a1322/	254	254	yes	yes	yes
+p9	aws s3 cp /tmp/data/parity/nothing-here.txt s3://rust-preview-8a1322/x.txt	255	255	yes	yes	yes
+p10	aws s3 sync /tmp/data/parity s3://rust-preview-8a1322/parity-dry/ --dryrun	0	0	yes	yes	yes
+p11	aws s3 cp s3://rust-preview-8a1322/parity/a.txt s3://rust-preview-8a1322/parity-copy/a.txt	0	255	no	no	no
+p12	aws s3 rm s3://rust-preview-8a1322/parity-copy/a.txt	0	0	yes	yes	yes
