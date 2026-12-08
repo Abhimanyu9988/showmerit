@@ -14,6 +14,8 @@ on:
       - "labs/monitor-a-bitcoin-core-node-with-the-opentelemetry-collector/*.sh"
       - "labs/monitor-a-bitcoin-core-node-with-the-opentelemetry-collector/*.py"
       - "labs/verify-a-bitcoin-core-download-yourself/*.sh"
+      - "labs/aws-emulator-vs-real-aws-same-script/*.sh"
+      - "labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/*.sh"
       - ".github/workflows/lab-docker.yml"
 permissions: { contents: read }
 jobs:

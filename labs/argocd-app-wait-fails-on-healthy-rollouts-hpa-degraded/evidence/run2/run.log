@@ -1,0 +1,187 @@
+== versions
+   Client Version: v1.34.1
+   Kustomize Version: v5.7.1
+   Server Version: v1.34.0
+   metrics-server: registry.k8s.io/metrics-server/metrics-server:v0.9.1
+   app source: https://github.com/Abhimanyu9988/showmerit @ lab/argocd-hpa-degraded, rollouts per config: 3
+   started 2026-12-04T18:54:40Z
+
+== CONFIG v3.4.16-app: Argo CD v3.4.16, app from labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/app
+Warning: unrecognized format "int64"
+   argocd: v3.4.16+49548d9
+   first sync: autoscaling  HorizontalPodAutoscaler  web        web   Synced   Healthy        horizontalpodautoscaler.autoscaling/web created
+   HPA before rollouts: AbleToScale=True/ReadyForNewScale ScalingActive=True/ValidMetricFound ScalingLimited=False/DesiredWithinRange 
+   rollout 1 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 3.3s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (36 samples, every 2 s): app Degraded in 0, HPA ScalingActive=False in 21 (first: False/FailedGetResourceMetric)
+   rollout 2 -> nginx:1.27.5-alpine | argocd app wait exit 0 after 33.4s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (50 samples, every 2 s): app Degraded in 0, HPA ScalingActive=False in 7 (first: False/FailedGetResourceMetric)
+   rollout 3 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 2.0s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (35 samples, every 2 s): app Degraded in 0, HPA ScalingActive=False in 7 (first: False/FailedGetResourceMetric)
+
+== CONFIG v3.5.10-app: Argo CD v3.5.10, app from labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/app
+Warning: unrecognized format "int64"
+   argocd: v3.5.10+9f26424
+   first sync: {"level":"fatal","msg":"application 'web' health state has transitioned from Progressing to Degraded","time":"2026-12-04T19:01:28Z"}
+   HPA before rollouts: AbleToScale=True/ReadyForNewScale ScalingActive=True/ValidMetricFound ScalingLimited=False/DesiredWithinRange 
+   rollout 1 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 2.1s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (36 samples, every 2 s): app Degraded in 21, HPA ScalingActive=False in 21 (first: False/FailedGetResourceMetric)
+   rollout 2 -> nginx:1.27.5-alpine | argocd app wait exit 0 after 31.4s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (50 samples, every 2 s): app Degraded in 7, HPA ScalingActive=False in 7 (first: False/FailedGetResourceMetric)
+   rollout 3 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 2.1s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (35 samples, every 2 s): app Degraded in 7, HPA ScalingActive=False in 7 (first: False/FailedGetResourceMetric)
+
+== CONFIG v3.6.4-app: Argo CD v3.6.4, app from labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/app
+Warning: unrecognized format "int64"
+Warning: spec.SessionAffinity is ignored for headless services
+   argocd: v3.6.4+79451a9
+   first sync: {"level":"fatal","msg":"timed out (300s) waiting for app \"web\" match desired state","time":"2026-12-04T19:12:10Z"}
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+   HPA before rollouts: 
+   rollout 1 -> nginx:1.28.0-alpine | argocd app wait exit 20 after 15.8s: {"level":"fatal","msg":"application 'web' health state has transitioned from Progressing to Degraded","time":"2026-12-04T19:15:40Z"}
+     watcher (42 samples, every 2 s): app Degraded in 14, HPA ScalingActive=False in 14 (first: False/FailedGetResourceMetric)
+   rollout 2 -> nginx:1.27.5-alpine | argocd app wait exit 0 after 2.4s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (36 samples, every 2 s): app Degraded in 7, HPA ScalingActive=False in 7 (first: False/FailedGetResourceMetric)
+   rollout 3 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 2.0s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (36 samples, every 2 s): app Degraded in 14, HPA ScalingActive=False in 14 (first: False/FailedGetResourceMetric)
+
+== CONFIG v3.6.4-app-minready: Argo CD v3.6.4, app from labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/app-minready
+Warning: unrecognized format "int64"
+Warning: spec.SessionAffinity is ignored for headless services
+   argocd: v3.6.4+79451a9
+   first sync: {"level":"fatal","msg":"timed out (300s) waiting for app \"web\" match desired state","time":"2026-12-04T19:25:04Z"}
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+Error from server (NotFound): namespaces "web" not found
+   HPA before rollouts: 
+   rollout 1 -> nginx:1.28.0-alpine | argocd app wait exit 20 after 15.8s: {"level":"fatal","msg":"application 'web' health state has transitioned from Progressing to Degraded","time":"2026-12-04T19:28:33Z"}
+     watcher (42 samples, every 2 s): app Degraded in 15, HPA ScalingActive=False in 14 (first: False/FailedGetResourceMetric)
+   rollout 2 -> nginx:1.27.5-alpine | argocd app wait exit 0 after 33.4s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (50 samples, every 2 s): app Degraded in 0, HPA ScalingActive=False in 0 (first: -)
+   rollout 3 -> nginx:1.28.0-alpine | argocd app wait exit 0 after 33.4s: autoscaling  HorizontalPodAutoscaler  web        web   Synced  Healthy        horizontalpodautoscaler.autoscaling/web unchanged
+     watcher (51 samples, every 2 s): app Degraded in 0, HPA ScalingActive=False in 0 (first: -)
+
+== SUMMARY (per config: rollouts where argocd app wait failed, and where the HPA went Degraded)
+   v3.4.16-app            app wait failed 0 of 3 | app Degraded during 0 of 3 | HPA ScalingActive=False during 3 of 3
+   v3.5.10-app            app wait failed 0 of 3 | app Degraded during 3 of 3 | HPA ScalingActive=False during 3 of 3
+   v3.6.4-app             app wait failed 1 of 3 | app Degraded during 3 of 3 | HPA ScalingActive=False during 3 of 3
+   v3.6.4-app-minready    app wait failed 1 of 3 | app Degraded during 1 of 3 | HPA ScalingActive=False during 1 of 3
+
+== done 2026-12-04T19:33:39Z

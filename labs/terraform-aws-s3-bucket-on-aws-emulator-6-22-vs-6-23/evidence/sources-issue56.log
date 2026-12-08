@@ -1,0 +1,20 @@
+# Excerpts of aws/aws-emulator issue 56's body, word for word, from gh api search/issues on 2026-12-06T12:48:24Z.
+# https://github.com/aws/aws-emulator/issues/56
+
+## Summary (first sentence)
+Since Terraform AWS provider 6.23.0, `aws_s3_bucket` reads and updates bucket tags through the S3 Control API (`ListTagsForResource`, `TagResource`, `UntagResource`) instead of `GetBucketTagging`.
+
+## Environment
+- AWS Emulator 1.0.322 (release 2026.11.10, commit 7753983c6e495ec3612695b1336bf4936fc7b7fd), Docker image built from the documented Dockerfile (aarch64 RPM), macOS arm64
+- Terraform v1.16.6
+- hashicorp/aws provider: 6.22.0 works; 6.23.0 and 6.73.0 fail
+- Client env from the docs: `AWS_ENDPOINT_URL`, `AWS_SHARED_CREDENTIALS_FILE`, `AWS_CONFIG_FILE`, `AWS_CA_BUNDLE`, `AWS_DISABLE_HOST_PREFIX_INJECTION=true`, `AWS_REGION=us-east-1`
+
+## Notes (first bullet)
+- The provider change: hashicorp/terraform-provider-aws#45251 (CHANGELOG 6.23.0): "will now attempt to send tags in the create request and use the S3 Control tagging APIs `TagResource`, `UntagResource`, and `ListTagsForResource` for read and update operations".
+
+## Workaround
+Pin `hashicorp/aws` to `< 6.23.0` (tested: 6.22.0, 5.100.0).
+
+## Notes (second bullet, the sentence on real AWS)
+The provider behaves correctly against real AWS. It's the emulator that can't be addressed this way, so every S3 Control operation is unreachable from any SDK.

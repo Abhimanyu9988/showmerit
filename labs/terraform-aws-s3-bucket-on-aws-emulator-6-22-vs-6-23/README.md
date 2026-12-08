@@ -1,0 +1,43 @@
+# Terraform aws_s3_bucket on AWS Emulator: hashicorp/aws 6.22.0 vs 6.23.0
+
+One Terraform config with one `aws_s3_bucket`, applied against AWS Emulator with the client settings its docs give.
+The only thing that changes between cases is the `hashicorp/aws` provider version: 6.22.0, 6.23.0 (the release that
+moved bucket tag reads to the S3 Control API) and the newest 6.x. Case 4 tries one test-only workaround on the newest
+provider.
+
+Each case records: `terraform init` exit, `terraform apply` exit and its first error, whether the bucket exists
+afterwards (`aws s3api head-bucket`), a second `terraform plan -detailed-exitcode` when the apply worked, and
+`terraform destroy`.
+
+## Run it
+
+```bash
+git clone https://github.com/Abhimanyu9988/showmerit && cd showmerit/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23
+bash check.sh                          # needs Docker; results in evidence/local/results.tsv
+TF_VERSION=1.14.0 AWS_LATEST=6.30.0 bash check.sh   # optional: pin Terraform and the "newest" provider
+```
+
+No AWS account and no cloud cost: everything runs in a throwaway Amazon Linux 2023 container.
+
+## Files
+
+- `check.sh`: starts the container, installs AWS Emulator (RPM from downloads.aws.com), the AWS CLI and Terraform, starts the emulator, runs `run.sh`.
+- `run.sh`: the four cases. Writes `run.log`, `results.tsv` and each case's `apply.log`.
+- `evidence/run1`, `evidence/run2`: two runs on two separate GitHub runners (`lab-docker.yml`, run 47651609223). `run1-check.log` and `run2-check.log` are copies of each run's `run.log` at the top level, where the review panel reads them.
+- `evidence/sources.log`: the GitHub API answers (stars, issue 56 and 23 text and counts) the article quotes, read 6 Dec 2026.
+
+## Results (2 of 2 runs identical)
+
+| Case | Provider | Apply | Bucket after apply | Second plan | Destroy | Bucket left |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 6.22.0 | 0 | yes | 0 | 0 | no |
+| 2 | 6.23.0 | 1 | yes | - | 1 | yes |
+| 3 | 6.75.0 | 1 | yes | - | 1 | yes |
+| 4 | 6.75.0 + S3 Control endpoint workaround | 0 | yes | 0 | 0 | no |
+
+AWS Emulator 1.0.1046, Terraform v1.17.3. Cases 2 and 3 failed on `S3 Control: ListTagsForResource` to `https://000000000000.127.0.0.1:9297/...` (no such host).
+
+Case 4 turns TLS verification off (`insecure = true`) and adds an `/etc/hosts` entry inside the throwaway container. It
+is for a local emulator only; never use `insecure = true` against AWS.
+
+Related report: aws/aws-emulator issue 56.
