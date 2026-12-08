@@ -1,3 +1,3 @@
-(dryrun) upload: ../data/parity/a.txt to s3://rust-preview-a4d9f9/parity-dry/a.txt
-(dryrun) upload: ../data/parity/b.txt to s3://rust-preview-a4d9f9/parity-dry/b.txt
-(dryrun) upload: ../data/parity/sub/c.txt to s3://rust-preview-a4d9f9/parity-dry/sub/c.txt
+(dryrun) upload: ../data/parity/a.txt to s3://rust-preview-ef4644/parity-dry/a.txt
+(dryrun) upload: ../data/parity/b.txt to s3://rust-preview-ef4644/parity-dry/b.txt
+(dryrun) upload: ../data/parity/sub/c.txt to s3://rust-preview-ef4644/parity-dry/sub/c.txt
