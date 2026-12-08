@@ -20,7 +20,7 @@ docker run --rm -v "$PWD:/lab" -w /lab "${ZIPMOUNT[@]}" -e OUT="$OUT" -e GH_TOKE
   -e GITHUB_RUN_ID="${GITHUB_RUN_ID:-}" -e RUNNER_NAME="${RUNNER_NAME:-}" amazonlinux:2023 bash -c '
   set -e
   PKG=https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/latest
-  for i in 1 2 3; do dnf install -y -q python3 procps-ng util-linux unzip tar gzip findutils >/dev/null && break; sleep 5; done
+  for i in 1 2 3; do dnf install -y -q python3 procps-ng util-linux unzip tar gzip findutils diffutils >/dev/null && break; sleep 5; done
   for i in 1 2 3; do dnf install -y -q "$PKG/aws-emulator-x86_64.rpm" >/dev/null && break; sleep 5; done
   case "$OUT" in /*) ;; *) OUT=/lab/$OUT;; esac   # absolute, because the unpack step below changes directory
   mkdir -p "$OUT"
@@ -65,4 +65,5 @@ PY
   export AWS_CONFIG_FILE=~/.aws/emulator/9297/config AWS_EC2_METADATA_DISABLED=true AWS_DISABLE_HOST_PREFIX_INJECTION=true
   export AWS_REGION=us-east-1 AWS_DEFAULT_REGION=us-east-1 AWS_CA_BUNDLE=~/.aws/emulator/9297/ca.pem
   AWSBIN="$AWSBIN" bash run.sh
-  cp /tmp/emulator.log "$OUT/emulator.log" || true'
+  # the emulator logs a TLS warning per connection; keep the first 200 lines and a count of the rest
+  { head -200 /tmp/emulator.log; echo "... $(wc -l < /tmp/emulator.log) lines in total"; } > "$OUT/emulator.log" || true'

@@ -55,7 +55,7 @@ jobs:
         run: OUT=evidence/run${{ matrix.attempt }} bash labs/$LAB/check.sh
       - name: Print evidence
         if: always()
-        run: for f in labs/$LAB/evidence/run${{ matrix.attempt }}/*; do echo "===== FILE $(basename $f)"; head -c 20000 "$f"; echo; done
+        run: for f in labs/$LAB/evidence/run${{ matrix.attempt }}/*; do [ -f "$f" ] || continue; echo "===== FILE $(basename $f)"; head -c 20000 "$f"; echo; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
