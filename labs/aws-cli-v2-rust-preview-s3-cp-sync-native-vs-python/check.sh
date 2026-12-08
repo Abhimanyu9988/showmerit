@@ -22,6 +22,7 @@ docker run --rm -v "$PWD:/lab" -w /lab "${ZIPMOUNT[@]}" -e OUT="$OUT" -e GH_TOKE
   PKG=https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/latest
   for i in 1 2 3; do dnf install -y -q python3 procps-ng util-linux unzip tar gzip findutils >/dev/null && break; sleep 5; done
   for i in 1 2 3; do dnf install -y -q "$PKG/aws-emulator-x86_64.rpm" >/dev/null && break; sleep 5; done
+  case "$OUT" in /*) ;; *) OUT=/lab/$OUT;; esac   # absolute, because the unpack step below changes directory
   mkdir -p "$OUT"
   # The preview build: Linux x86-64 artifact 14364507362 of aws/aws-cli run 44151768125, the link in issue 10912
   ART=14364507362
