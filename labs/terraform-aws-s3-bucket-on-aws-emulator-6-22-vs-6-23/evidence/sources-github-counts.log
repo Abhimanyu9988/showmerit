@@ -1,0 +1,14 @@
+# GitHub numbers the article quotes, read with the GitHub REST API (gh api) on 2026-12-06T12:48:24Z.
+
+gh api search/repositories q=repo:aws/aws-emulator
+  full_name=aws/aws-emulator stargazers_count=10490 forks_count=545
+gh api search/repositories q=repo:hashicorp/terraform-provider-aws
+  full_name=hashicorp/terraform-provider-aws stargazers_count=11170
+gh api search/issues q=repo:aws/aws-emulator is:issue sort=created order=asc (the oldest issue)
+  number=1 created_at=2026-11-11T19:15:06Z
+gh api search/issues q=repo:aws/aws-emulator is:issue "S3 Control" in:title
+  number=56 state=open reactions_total=23 comments=6 created_at=2026-11-12T09:57:37Z
+  title=S3 Control: account-ID host prefix makes every Terraform aws_s3_bucket fail with AWS provider >= 6.23.0
+gh api search/issues q=repo:aws/aws-emulator is:issue certificate in:title
+  number=23 reactions_total=23 comments=10
+  title=Containers can't reach the emulator by service name: the TLS certificate covers only localhost and 127.0.0.1

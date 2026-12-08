@@ -1,30 +1,49 @@
 name: lab-docker
 # Runs a Docker-only lab (no cloud, no Kubernetes) twice on two separate runners, then commits both runs' evidence
-# back to the lab branch so the article can link to it.
+# back to the lab branch so the article can link to it. On push, the lab is the folder whose run.sh, check.sh or
+# analyze.py changed.
 on:
   workflow_dispatch:
     inputs:
       lab:
         description: folder under labs/
         required: true
-        default: monitor-a-bitcoin-core-node-with-the-opentelemetry-collector
   push:
     branches: ["lab/**"]
     paths:
       - "labs/monitor-a-bitcoin-core-node-with-the-opentelemetry-collector/*.sh"
       - "labs/monitor-a-bitcoin-core-node-with-the-opentelemetry-collector/*.py"
+      - "labs/verify-a-bitcoin-core-download-yourself/*.sh"
+      - "labs/aws-emulator-vs-real-aws-same-script/*.sh"
+      - "labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/*.sh"
       - ".github/workflows/lab-docker.yml"
 permissions: { contents: read }
-env:
-  LAB: ${{ inputs.lab || 'monitor-a-bitcoin-core-node-with-the-opentelemetry-collector' }}
 jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      lab: ${{ steps.p.outputs.lab }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: p
+        run: |
+          if [ -n "${{ inputs.lab }}" ]; then lab="${{ inputs.lab }}"; else
+            lab=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} 2>/dev/null | grep -E '^labs/[^/]+/(run|check)\.sh$|^labs/[^/]+/analyze\.py$' | head -1 | cut -d/ -f2)
+            [ -n "$lab" ] || lab=$(git log -1 --name-only --format= | grep -E '^labs/[^/]+/' | head -1 | cut -d/ -f2)
+          fi
+          echo "lab=$lab" >> "$GITHUB_OUTPUT"; echo "lab: $lab"
   run:
+    needs: pick
+    if: needs.pick.outputs.lab != ''
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         attempt: [1, 2]
+    env:
+      LAB: ${{ needs.pick.outputs.lab }}
     steps:
       - uses: actions/checkout@v4
       - name: Run the lab exactly as a reader would
@@ -38,10 +57,12 @@ jobs:
           name: evidence-run${{ matrix.attempt }}
           path: labs/${{ env.LAB }}/evidence/run${{ matrix.attempt }}/
   commit:
-    needs: run
-    if: always() && github.event_name == 'push'
+    needs: [pick, run]
+    if: always() && github.event_name == 'push' && needs.pick.outputs.lab != ''
     runs-on: ubuntu-latest
     permissions: { contents: write }
+    env:
+      LAB: ${{ needs.pick.outputs.lab }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -53,7 +74,7 @@ jobs:
             rm -rf "labs/$LAB/evidence/run$n"; mkdir -p "labs/$LAB/evidence/run$n"
             [ -d "dl/evidence-run$n" ] && cp -r dl/evidence-run$n/. "labs/$LAB/evidence/run$n/"
           done
-          echo "run1=${{ needs.run.result }} sha=${{ github.sha }} run_id=${{ github.run_id }}" > "labs/$LAB/evidence/ci.txt"
+          echo "result=${{ needs.run.result }} sha=${{ github.sha }} run_id=${{ github.run_id }}" > "labs/$LAB/evidence/ci.txt"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "labs/$LAB/evidence"
