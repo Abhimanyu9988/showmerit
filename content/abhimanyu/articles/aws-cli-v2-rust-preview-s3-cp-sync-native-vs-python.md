@@ -26,7 +26,7 @@ linkedin: |-
   Two commands don't move yet. Here's how to find them in your pipelines first.
 
   What's changing
-  AWS CLI v2 is rewriting its aws s3 commands (ls, cp, mv, rm, sync) in Rust. Same CLI, same commands, same config. AWS announced it on 17 Nov 2026; official installers start shipping it then.
+  AWS CLI v2 is rewriting its aws s3 commands (ls, cp, mv, rm, sync) in Rust. Same CLI, same commands, same config. AWS announced it on 17 Nov 2026.
 
   How I tested
   The developer preview holds both engines in one binary, and one env var picks which runs. Same commands on each, a local S3 emulator, 2 GitHub runners, 3 rounds, every download checked by sha256.
