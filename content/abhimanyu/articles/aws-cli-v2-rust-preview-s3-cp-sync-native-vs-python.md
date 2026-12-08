@@ -1,12 +1,9 @@
 ---
 title: 'AWS CLI v2 Rust Preview: aws s3 cp and sync, Native vs Python Path'
-description: The AWS CLI v2 developer-preview build (2.40.0-preview1) runs aws s3 on new Rust code or the existing
-  Python code, picked by AWS_CLI_NATIVE_ROUTER. Within each run, one binary, one AWS Emulator bucket and one set of
-  files for both paths; two runners. 2,000
-  small files went up in 0.80 and 0.79 s on the Rust path against 3.75 and 3.96 s on Python; sync down took 1.01 and
-  1.18 s against 4.42 and 4.71 s. 9 of 12 parity commands matched byte for byte and a 10th apart from its
-  transfer-rate figure; streaming to stdout and S3-to-S3 copy aren't on the Rust path yet and fell back to Python by
-  default.
+description: AWS CLI v2 is moving aws s3 to Rust, and installers start shipping it in late December. I ran the
+  developer preview (2.40.0-preview1) on both of its paths against AWS Emulator on two GitHub runners. With 2,000 small
+  files the Rust path was 4 to 6 times faster (upload 3.75 s to 0.80 s in run 1); 9 of 12 output checks matched byte for
+  byte, and two commands (cp to stdout, S3-to-S3 copy) stay on Python for now.
 date: '2026-12-09'
 linkedin_date: '2026-12-09'
 author: Abhimanyu Bajaj
@@ -23,57 +20,82 @@ laptop_text: Starts a throwaway Amazon Linux 2023 container, installs AWS Emulat
   the container. Free, no AWS account. Needs Docker plus a GitHub token in GH_TOKEN (or the preview zip in PREVIEW_ZIP,
   see the README); the lab part took under 2 minutes on a GitHub runner.
 linkedin: |-
-  AWS CLI v2 in Rust: 2,000-file upload, 3.75 s → 0.80 s.
-  Same binary, same files. One env var changed.
+  AWS is moving aws s3 to Rust later this month.
+  In my lab, 2,000 files uploaded in 0.80 s instead of 3.75 s.
 
-  AWS is rewriting aws s3 in Rust inside AWS CLI v2; installers start shipping it in late December. The preview holds both paths, and AWS_CLI_NATIVE_ROUTER picks one. Same commands on both, AWS Emulator on localhost, 3 rounds on 2 GitHub runners (medians, run 1 / run 2):
+  Two commands don't move yet. Here's how to find them in your pipelines first.
 
-  → cp up, 2,000 × 1 KiB: 3.75 / 3.96 s Python, 0.80 / 0.79 s Rust
-  → sync down, 2,000 files: 4.42 / 4.71 s vs 1.01 / 1.18 s
-  → rm, 2,003 objects: 3.18 / 3.26 s vs 0.54 / 0.66 s
-  → 3 × 50 MiB up: 0.86 / 0.97 s vs 0.51 / 0.52 s
+  What's changing
+  AWS CLI v2 is rewriting its aws s3 commands (ls, cp, mv, rm, sync) in Rust. Same CLI, same commands, same config. AWS says the installers start shipping it in late December.
 
-  Every download matched by sha256. Many small files gained most (4-6x vs about 2x for big files). Start-up also fell: a 3-entry ls took about 0.33 s on Python, 0.01 s on Rust.
+  How I tested
+  The developer preview holds both engines in one binary, and one env var picks which runs. Same commands on each, a local S3 emulator, 2 GitHub runners, 3 rounds, every download checked by sha256.
 
-  Output: 9 of 12 parity commands matched byte for byte, errors included; a 10th apart from its rate figure. cp to stdout and S3-to-S3 copy aren't on Rust yet: forced native, exit 255; by default they fell back to Python and worked.
+  What got faster (2,000 small files, Python → Rust, run 1 medians)
+  ↳ Upload: 3.75 s → 0.80 s
+  ↳ Sync down: 4.42 s → 1.01 s
+  ↳ Delete: 3.18 s → 0.54 s
+  ↳ A 3-item ls: 0.34 s → 0.01 s. That's start-up, paid on every call.
 
-  Try it first:
-  1. Run your aws s3 steps with AWS_CLI_NATIVE_ROUTER=native in a test job; look for exit 255.
-  2. Compare output, not just exit codes.
-  3. Keep the preview out of production.
+  Three 50 MiB files gained less: about 2x.
 
-  https://showmerit.com/abhimanyu/articles/aws-cli-v2-rust-preview-s3-cp-sync-native-vs-python/
+  What stayed the same
+  9 of 12 commands printed identical output, errors and exit codes included. A 10th differed only in its speed figure.
 
-  Which aws s3 step is slowest in your pipelines?
+  What to watch
+  2 commands aren't on Rust yet:
+  • aws s3 cp to stdout
+  • S3-to-S3 copy
+  By default they fall back to Python and work. Forced onto Rust, they exit 255.
 
-  #AWS #AWSCLI #Rust #DevOps #showmerit
+  Check yours before the update:
+  1. In a test job, run your aws s3 steps with AWS_CLI_NATIVE_ROUTER=native
+  2. Any exit 255 is a step that stays on Python (it still works by default)
+  3. Diff the output if a script parses it
+
+  Preview build, not for production. I didn't test real S3, so your gain may differ.
+
+  Where does aws s3 cost you the most time today: thousands of small files, or a few big ones?
+
+  Full lab, logs and raw output: https://showmerit.com/abhimanyu/articles/aws-cli-v2-rust-preview-s3-cp-sync-native-vs-python/
+
+  #AWS #DevOps #Rust #showmerit
 ---
+If a CI job of yours pushes build output to S3 or pulls test data back, it probably runs `aws s3 cp` or
+`aws s3 sync`. AWS announced on 17 Nov 2026 that those commands are being rewritten in Rust inside AWS CLI v2, and the
+official installers start shipping the change in late December. So the commands in your pipeline will change engines
+without anyone editing a script.
 
-Many CI jobs that push build output to S3, or pull a folder of test data back, use `aws s3 cp` and `aws s3 sync`.
-AWS announced on 17 Nov 2026 that those commands are being rewritten in Rust inside AWS CLI v2, and that the official
-installers start shipping the change in late December. The developer preview has both code paths in one binary, so I
-ran the same commands through each and timed them.
+I wanted to know two things before that happens: how much faster, and does anything break. The developer preview holds
+both engines in one binary, so I ran the same commands through each.
 
-**With 2,000 small files, the Rust path was about 4 to 6 times faster in every command that moved or deleted them.**
-Nine of twelve output checks matched byte for byte, and a tenth differed only in the transfer-rate figure of its
-progress line. The other two are commands that aren't on the Rust path yet, and by default they fell back to Python and
-worked.
+**With 2,000 small files, the Rust path was 4 to 6 times faster in every command that moved or deleted them. A 2,000-file
+upload took 0.80 s instead of 3.75 s.** Nine of twelve output checks matched byte for byte. Two commands, `cp` to stdout
+and S3-to-S3 copy, aren't on the Rust path yet; by default they fell back to Python and worked.
 
 **TL;DR**
-- Tested: AWS CLI **2.40.0-preview1** (the Linux x86-64 preview build linked from
-  [aws/aws-cli issue 10912](https://github.com/aws/aws-cli/issues/10912)), against **AWS Emulator 1.0.1111** on localhost
-  in an Amazon Linux 2023 container. Within each run, one binary, one bucket and one generated data set for both paths
-  (each runner made its own); only `AWS_CLI_NATIVE_ROUTER` changed. Default config. Two GitHub runners, 3 rounds each, every download checked against the source by sha256.
-- **2,000 × 1 KiB, `cp --recursive` up:** 3.75 and 3.96 s on Python, **0.80 and 0.79 s** on Rust (medians, run 1 and
-  run 2). Down: 4.56 and 4.63 s against 1.12 and 0.80 s. `sync` down: 4.42 and 4.71 s against 1.01 and 1.18 s.
-  `rm --recursive` of 2,003 objects: 3.18 and 3.26 s against 0.54 and 0.66 s.
-- **3 × 50 MiB:** up 0.86 and 0.97 s against 0.51 and 0.52 s; down 0.66 and 0.71 s against 0.30 and 0.38 s.
-- **Start-up:** an `aws s3 ls` of 3 entries took 0.34 and 0.33 s on Python, 0.01 s on Rust.
-- **Output:** 9 of 12 parity commands had the same exit code, stdout and stderr on both paths, byte for byte, including
-  three error cases. A 10th, a single-file download, matched apart from the transfer-rate figure in its progress line. `aws s3 cp ... -` (to stdout) and an
-  S3-to-S3 `cp` exited **255** when forced onto Rust; with the variable unset, the default, both exited 0 and printed
-  the same output as Python (the S3-to-S3 copy apart from the transfer-rate figure in its progress line).
-- Not tested: Amazon S3 itself, the CRT transfer client, the macOS, Windows and ARM64 builds, and `mv`.
+- **Small files gain most.** 2,000 × 1 KiB, Python → Rust, run 1 medians: upload 3.75 → 0.80 s, `sync` down
+  4.42 → 1.01 s, `rm` 3.18 → 0.54 s. Run 2 agreed (table below).
+- **Big files gain less.** 3 × 50 MiB: upload 0.86 → 0.51 s, download 0.66 → 0.30 s, about 2 times.
+- **Start-up nearly vanishes.** An `aws s3 ls` of 3 entries: 0.34 s → 0.01 s, paid on every call.
+- **Output stayed the same** for 9 of 12 commands, errors and exit codes included; a 10th differed only in its
+  transfer-rate figure. `cp ... -` and S3-to-S3 `cp` exit **255** if you force Rust, and work by default.
+- **Setup:** AWS CLI **2.40.0-preview1** (Linux x86-64, from [aws/aws-cli issue 10912](https://github.com/aws/aws-cli/issues/10912)),
+  **AWS Emulator 1.0.1111** on localhost in Amazon Linux 2023, default config, 2 GitHub runners × 3 rounds, every
+  download sha256-checked. Only `AWS_CLI_NATIVE_ROUTER` changed. Not tested: Amazon S3 itself, the CRT transfer
+  client, macOS, Windows and ARM64 builds, and `mv`.
+
+## Check your pipelines before the update
+
+- **Find your commands that aren't on Rust yet before the installers ship it.** Run your `aws s3` steps in a test job
+  with the preview and `AWS_CLI_NATIVE_ROUTER=native`; an exit 255 with `native implementation unavailable` names a
+  command that will stay on Python. With the default (`auto`) it still runs.
+- **Compare output as well as exit codes**, if a script parses `aws s3 ls` or `sync --dryrun`. In this lab those
+  matched, including the `--human-readable --summarize` totals.
+- **Expect the biggest change where there are many small objects:** artifact folders, test fixtures, static sites.
+  Here a few large files were about 2 times faster, the 2,000-file runs 4 to 6 times.
+- **Keep the preview out of production.** AWS says not to use these builds in production, and they are unsigned. The
+  same goes for `AWS_CLI_NATIVE_ROUTER`, which the issue says "will not be indefinitely supported".
 
 ## Why it matters
 
@@ -174,8 +196,7 @@ That includes the three error cases, word for word:
 
 The 10th, a single-file download (`aws s3 cp s3://BUCKET/parity/a.txt got`), prints a progress line with the measured
 transfer rate: `(1.3 KiB/s)` on Python in both runs, `(4.7 KiB/s)` and `(5.7 KiB/s)` on Rust. Masking only that figure,
-its stdout was the same, and the downloaded file had the same sha256. The raw output of every command is saved, so you
-can diff it yourself.
+its stdout was the same, and the downloaded file had the same sha256. The raw output of every command is saved, so you can diff it yourself.
 
 The two commands that differed aren't on the Rust path yet:
 
@@ -186,18 +207,6 @@ Forced onto Rust, both exited 255 with
 `aws: AWS_CLI_NATIVE_ROUTER=native: native implementation unavailable (unsupported_operand); Python fallback disabled`.
 That is the behaviour the issue describes. With the variable unset, both exited 0 and printed the same output as the
 Python path (apart from the rate figure). So scripts that use them keep working; they just don't get faster yet.
-
-## What you can do now
-
-- **Find your commands that aren't on Rust yet before the installers ship it.** Run your `aws s3` steps in a test job
-  with the preview and `AWS_CLI_NATIVE_ROUTER=native`; an exit 255 with `native implementation unavailable` names a
-  command that will stay on Python. With the default (`auto`) it still runs.
-- **Compare output as well as exit codes**, if a script parses `aws s3 ls` or `sync --dryrun`. In this lab those
-  matched, including the `--human-readable --summarize` totals.
-- **Expect the biggest change where there are many small objects:** artifact folders, test fixtures, static sites.
-  Here a few large files were about 2 times faster, the 2,000-file runs 4 to 6 times.
-- **Keep the preview out of production.** AWS says not to use these builds in production, and they are unsigned. The
-  same goes for `AWS_CLI_NATIVE_ROUTER`, which the issue says "will not be indefinitely supported".
 
 ## Try it yourself
 
