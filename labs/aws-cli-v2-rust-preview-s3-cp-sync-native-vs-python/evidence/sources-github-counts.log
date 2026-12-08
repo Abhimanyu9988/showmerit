@@ -1,0 +1,4 @@
+GitHub numbers quoted in the article, read with the GitHub API (gh api search/repositories and search/issues) on 2026-12-08 at 12:46 UTC:
+aws/aws-cli stars=17406 forks=4802 pushed=2026-12-07T23:37:42Z
+issue 10912 "Announcing performance improvements to the AWS CLI" | opened 2026-11-17T18:48:35Z | label: announcement | comments=1 | reactions total=38 (rocket=31, +1=7) | https://github.com/aws/aws-cli/issues/10912
+Preview artifact (GitHub API, inside the lab run, see run1-check.log): artifact 14364507362 "aws-linux-x86_64", 63110331 bytes, created 2026-11-17T19:59:36Z, expires 2027-02-15T18:48:17Z, from aws/aws-cli run 44151768125 on branch native, commit 1cc2b04825add1f3dfc2b8a44ef192433f8ffe05.

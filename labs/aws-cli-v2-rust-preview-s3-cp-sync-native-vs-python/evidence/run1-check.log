@@ -1,0 +1,112 @@
+### evidence/run1/preview.log (how the preview build was fetched)
+artifact: 14364507362 aws-linux-x86_64 63110331 bytes
+created: 2026-11-17T19:59:36Z | expires: 2027-02-15T18:48:17Z | expired: False
+from aws/aws-cli run: 44151768125 | branch: native | commit: 1cc2b04825add1f3dfc2b8a44ef192433f8ffe05
+sha256: 8f0b139d1a034ab28d0b38e7eed029aefed86955ef804de0633cf0dc6244572a
+artifact contents (first 40 files):
+./commit
+./aws
+aws binary: /tmp/p/aws
+
+### evidence/run1/run.log, with the 81 per-command timing lines left out (every value is in the SUMMARY's 'all rounds' columns and in run1/timing.tsv)
+== versions and settings
+   Version: 1.0.1111
+   AWSBIN=/tmp/p/aws
+   AWS_CLI_NATIVE_ROUTER=python aws --version: exit 0 | aws-cli/2.40.0-preview1 Python/3.14.8 Linux/7.0.0-1020-azure other/x86_64.amzn.2023
+   AWS_CLI_NATIVE_ROUTER=native aws --version: exit 255 | aws: AWS_CLI_NATIVE_ROUTER=native: native implementation unavailable (version_requested); Python fallback disabled
+   AWS_CLI_NATIVE_ROUTER unset (auto) aws --version: exit 0 | aws-cli/2.40.0-preview1 Python/3.14.8 Linux/7.0.0-1020-azure other/x86_64.amzn.2023
+   s3.preferred_transfer_client: '' (empty = default)
+   client settings exported by check.sh:
+     AWS_ENDPOINT_URL=https://127.0.0.1:9297
+     AWS_CA_BUNDLE=/root/.aws/emulator/9297/ca.pem
+     AWS_CONFIG_FILE=/root/.aws/emulator/9297/config
+     AWS_SHARED_CREDENTIALS_FILE=/root/.aws/emulator/9297/emulator_credentials
+     AWS_REGION=us-east-1
+     AWS_DISABLE_HOST_PREFIX_INJECTION=true
+     AWS_EC2_METADATA_DISABLED=true
+   CPUs: 4 | INTEL(R) XEON(R) PLATINUM 8573C | GitHub run: 48063090442 | runner: GitHub Actions 1000009549
+   SMALL_N=2000 (1 KiB each) LARGE_N=3 (50 MiB each) REPS=3 bucket=rust-preview-f2e234
+   started 2026-12-08T12:47:39Z
+   source trees: small 2000 files sha=a2a6b355262b5ab5 | large 3 files sha=721da71c8079ce48
+
+== setup (python path)
+   make_bucket: rust-preview-f2e234
+   parity objects: 3
+
+== PARITY: same command, both paths (stdout/stderr/exit saved in parity/)
+   [p1] aws s3 ls
+        exit python=0 native=0 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p2] aws s3 ls s3://rust-preview-f2e234/parity/
+        exit python=0 native=0 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p3] aws s3 ls s3://rust-preview-f2e234/parity/ --recursive
+        exit python=0 native=0 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p4] aws s3 ls s3://rust-preview-f2e234/parity/ --recursive --human-readable --summarize
+        exit python=0 native=0 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p5] aws s3 cp s3://rust-preview-f2e234/parity/a.txt got
+        exit python=0 native=0 | stdout same: no | same apart from the transfer-rate figure: yes | stderr same: yes
+        stdout diff: 1c1
+        stdout diff: < Completed 6 Bytes/6 Bytes (1.3 KiB/s) with 1 file(s) remainingdownload: s3://rust-preview-f2e234/parity/a.txt to ./got      
+        stdout diff: ---
+        stdout diff: > Completed 6 Bytes/6 Bytes (4.7 KiB/s) with 1 file(s) remainingdownload: s3://rust-preview-f2e234/parity/a.txt to ./got      
+   [p6] aws s3 cp s3://rust-preview-f2e234/parity/a.txt -
+        exit python=0 native=255 | stdout same: no | same apart from the transfer-rate figure: no | stderr same: no
+        stdout diff: 1d0
+        stdout diff: < alpha
+        native stderr: aws: AWS_CLI_NATIVE_ROUTER=native: native implementation unavailable (unsupported_operand); Python fallback disabled
+   [p7] aws s3 cp s3://rust-preview-f2e234/parity/missing.txt got
+        exit python=1 native=1 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p8] aws s3 ls s3://no-such-bucket-f2e234/
+        exit python=254 native=254 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p9] aws s3 cp /tmp/data/parity/nothing-here.txt s3://rust-preview-f2e234/x.txt
+        exit python=255 native=255 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p10] aws s3 sync /tmp/data/parity s3://rust-preview-f2e234/parity-dry/ --dryrun
+        exit python=0 native=0 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+   [p11] aws s3 cp s3://rust-preview-f2e234/parity/a.txt s3://rust-preview-f2e234/parity-copy/a.txt
+        exit python=0 native=255 | stdout same: no | same apart from the transfer-rate figure: no | stderr same: no
+        stdout diff: 1d0
+        stdout diff: < Completed 6 Bytes/6 Bytes (906 Bytes/s) with 1 file(s) remainingcopy: s3://rust-preview-f2e234/parity/a.txt to s3://rust-preview-f2e234/parity-copy/a.txt
+        native stderr: aws: AWS_CLI_NATIVE_ROUTER=native: native implementation unavailable (unsupported_operand); Python fallback disabled
+   [p12] aws s3 rm s3://rust-preview-f2e234/parity-copy/a.txt
+        exit python=0 native=0 | stdout same: yes | same apart from the transfer-rate figure: yes | stderr same: yes
+
+== DEFAULT ROUTER: the commands above with AWS_CLI_NATIVE_ROUTER unset (auto: Rust when available, else Python)
+   [p6] aws s3 cp s3://rust-preview-f2e234/parity/a.txt - -> exit 0 | stdout same as python path: yes | same apart from the transfer-rate figure: yes
+   [p11] aws s3 cp s3://rust-preview-f2e234/parity/a.txt s3://rust-preview-f2e234/parity-copy/a.txt -> exit 0 | stdout same as python path: no | same apart from the transfer-rate figure: yes
+   [p12] aws s3 rm s3://rust-preview-f2e234/parity-copy/a.txt -> exit 0 | stdout same as python path: yes | same apart from the transfer-rate figure: yes
+
+== TIMING (seconds, wall clock of one command; downloads checked against the source by sha256)
+
+== SUMMARY (median seconds over rounds with exit 0 and check ok)
+   op               python   native     auto  python/native  rounds ok (py, nat, auto)  all rounds python | native | auto
+   ls_tiny            0.34     0.01     0.02         34.00x  3, 3, 3                   0.35 0.34 0.34 | 0.01 0.01 0.01 | 0.05 0.02 0.02
+   cp_up_small        3.75     0.80     1.01          4.69x  3, 3, 3                   3.75 3.94 3.65 | 0.80 1.01 0.80 | 0.80 1.01 1.10
+   ls                 0.62     0.04     0.04         15.50x  3, 3, 3                   0.64 0.62 0.60 | 0.04 0.04 0.04 | 0.04 0.04 0.04
+   cp_down_small      4.56     1.12     1.18          4.07x  3, 3, 3                   4.58 4.56 4.23 | 1.12 1.00 1.16 | 1.13 1.18 1.20
+   sync_down          4.42     1.01     1.17          4.38x  3, 3, 3                   4.42 4.75 4.41 | 1.18 1.01 0.79 | 1.17 1.17 1.26
+   sync_again         0.72     0.06     0.06         12.00x  3, 3, 3                   0.72 0.75 0.72 | 0.06 0.06 0.06 | 0.06 0.06 0.06
+   cp_up_large        0.86     0.51     0.52          1.69x  3, 3, 3                   0.86 0.93 0.84 | 0.51 0.54 0.46 | 0.51 0.53 0.52
+   cp_down_large      0.66     0.30     0.37          2.20x  3, 3, 3                   0.66 0.76 0.65 | 0.30 0.35 0.28 | 0.36 0.38 0.37
+   rm                 3.18     0.54     0.66          5.89x  3, 3, 3                   3.18 3.41 3.13 | 0.54 0.66 0.52 | 0.66 0.67 0.66
+   (* = non-zero exit or failed check, left out of the median)
+
+== PARITY TABLE
+   case  command                                                                                     python_exit  native_exit  stdout_same  stdout_same_except_rate  stderr_same
+   p1    aws s3 ls                                                                                   0            0            yes          yes                      yes
+   p2    aws s3 ls s3://rust-preview-f2e234/parity/                                                  0            0            yes          yes                      yes
+   p3    aws s3 ls s3://rust-preview-f2e234/parity/ --recursive                                      0            0            yes          yes                      yes
+   p4    aws s3 ls s3://rust-preview-f2e234/parity/ --recursive --human-readable --summarize         0            0            yes          yes                      yes
+   p5    aws s3 cp s3://rust-preview-f2e234/parity/a.txt got                                         0            0            no           yes                      yes
+   p6    aws s3 cp s3://rust-preview-f2e234/parity/a.txt -                                           0            255          no           no                       no
+   p7    aws s3 cp s3://rust-preview-f2e234/parity/missing.txt got                                   1            1            yes          yes                      yes
+   p8    aws s3 ls s3://no-such-bucket-f2e234/                                                       254          254          yes          yes                      yes
+   p9    aws s3 cp /tmp/data/parity/nothing-here.txt s3://rust-preview-f2e234/x.txt                  255          255          yes          yes                      yes
+   p10   aws s3 sync /tmp/data/parity s3://rust-preview-f2e234/parity-dry/ --dryrun                  0            0            yes          yes                      yes
+   p11   aws s3 cp s3://rust-preview-f2e234/parity/a.txt s3://rust-preview-f2e234/parity-copy/a.txt  0            255          no           no                       no
+   p12   aws s3 rm s3://rust-preview-f2e234/parity-copy/a.txt                                        0            0            yes          yes                      yes
+
+== cleanup
+   delete: s3://rust-preview-f2e234/parity/sub/c.txt
+   remove_bucket: rust-preview-f2e234
+   bucket left: no
+
+== done 2026-12-08T12:49:24Z, 106 s
