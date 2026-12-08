@@ -20,13 +20,13 @@ laptop_text: Starts a throwaway Amazon Linux 2023 container, installs AWS Emulat
   the container. Free, no AWS account. Needs Docker plus a GitHub token in GH_TOKEN (or the preview zip in PREVIEW_ZIP,
   see the README); the lab part took under 2 minutes on a GitHub runner.
 linkedin: |-
-  AWS is moving aws s3 to Rust later this month.
+  AWS is moving aws s3 to Rust in late December.
   In my lab, 2,000 files uploaded in 0.80 s instead of 3.75 s.
 
   Two commands don't move yet. Here's how to find them in your pipelines first.
 
   What's changing
-  AWS CLI v2 is rewriting its aws s3 commands (ls, cp, mv, rm, sync) in Rust. Same CLI, same commands, same config. AWS says the installers start shipping it in late December.
+  AWS CLI v2 is rewriting its aws s3 commands (ls, cp, mv, rm, sync) in Rust. Same CLI, same commands, same config. AWS announced it on 17 Nov 2026; official installers start shipping it then.
 
   How I tested
   The developer preview holds both engines in one binary, and one env var picks which runs. Same commands on each, a local S3 emulator, 2 GitHub runners, 3 rounds, every download checked by sha256.
@@ -50,7 +50,7 @@ linkedin: |-
 
   Check yours before the update:
   1. In a test job, run your aws s3 steps with AWS_CLI_NATIVE_ROUTER=native
-  2. Any exit 255 is a step that stays on Python (it still works by default)
+  2. An exit 255 saying "native implementation unavailable" is a step that stays on Python (it still works by default)
   3. Diff the output if a script parses it
 
   Preview build, not for production. I didn't test real S3, so your gain may differ.
