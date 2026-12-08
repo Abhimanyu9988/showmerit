@@ -1,6 +1,6 @@
 ---
 title: 'Verify a Bitcoin Core Download Yourself: 3 Fakes, SHA256SUMS and GPG, and the Check That Caught Each One'
-description: I downloaded Bitcoin Core 31.1, verified it the official way, then made three fakes. A changed byte still
+description: I downloaded Bitcoin Core 31.1, checked its hash and signatures, then made three fakes. A changed byte still
   showed 11 good signatures; an edited checksum list passed the hash check; a fake key named "Bitcoin Core" got a Good
   signature. Each fake was caught by a different check.
 date: '2026-12-09'
@@ -24,7 +24,7 @@ linkedin: 'I changed one byte in a real Bitcoin Core download.
   That isn''t a bug. The signatures protect the checksum list, not the file. You need both checks, and one more.
 
 
-  I verified Bitcoin Core 31.1 the official way, then made three fakes:
+  I checked Bitcoin Core 31.1 with its SHA256SUMS file and the builders'' signatures, then made three fakes:
 
 
   → One byte changed: the hash check said FAILED. The signatures still said 11 good.

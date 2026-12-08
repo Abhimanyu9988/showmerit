@@ -1,1 +1,2 @@
 result=success sha=d529282d559ff5822e660ec7d05c9a98a8ee296c run_id=47387526635
+recheck 2026-12-09: run_id=48182883388 result=success, 2 of 2 identical to run1/run2 (results.tsv unchanged: 11 good signatures on the real release)
