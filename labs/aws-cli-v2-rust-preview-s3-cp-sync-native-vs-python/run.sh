@@ -55,7 +55,9 @@ echo "   parity objects: $(AWS_CLI_NATIVE_ROUTER=python "$AWS" s3 ls "s3://$B/pa
 # ---------- 1. parity ----------
 echo; echo "== PARITY: same command, both paths (stdout/stderr/exit saved in parity/)"
 mkdir -p "$OUT/parity"
-printf 'case\tcommand\tpython_exit\tnative_exit\tstdout_same\tstderr_same\n' > "$OUT/parity.tsv"
+printf 'case\tcommand\tpython_exit\tnative_exit\tstdout_same\tstdout_same_except_rate\tstderr_same\n' > "$OUT/parity.tsv"
+# the progress line carries the measured transfer rate, e.g. "(1.9 KiB/s)"; this masks only that figure
+norate() { sed -E 's#\([0-9.]+ ([KMGT]i?B|Bytes)/s\)#(RATE)#g' "$1"; }
 pcase() {
   local id=$1; shift
   local cmd="$*"
@@ -69,9 +71,10 @@ pcase() {
   pe=$(cat "$OUT/parity/$id.python.exit"); ne=$(cat "$OUT/parity/$id.native.exit")
   cmp -s "$OUT/parity/$id.python.out" "$OUT/parity/$id.native.out" && so=yes || so=no
   cmp -s "$OUT/parity/$id.python.err" "$OUT/parity/$id.native.err" && se=yes || se=no
-  printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "aws $cmd" "$pe" "$ne" "$so" "$se" >> "$OUT/parity.tsv"
+  local sr; [ "$(norate "$OUT/parity/$id.python.out")" = "$(norate "$OUT/parity/$id.native.out")" ] && sr=yes || sr=no
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "aws $cmd" "$pe" "$ne" "$so" "$sr" "$se" >> "$OUT/parity.tsv"
   echo "   [$id] aws $cmd"
-  echo "        exit python=$pe native=$ne | stdout same: $so | stderr same: $se"
+  echo "        exit python=$pe native=$ne | stdout same: $so | same apart from the transfer-rate figure: $sr | stderr same: $se"
   if [ "$so" = no ]; then diff "$OUT/parity/$id.python.out" "$OUT/parity/$id.native.out" | head -6 | sed 's/^/        stdout diff: /'; fi
   if [ "$se" = no ]; then
     head -c 300 "$OUT/parity/$id.python.err" | head -3 | sed 's/^/        python stderr: /'
@@ -92,14 +95,15 @@ pcase p11 "s3 cp s3://$B/parity/a.txt s3://$B/parity-copy/a.txt"
 pcase p12 "s3 rm s3://$B/parity-copy/a.txt"
 
 echo; echo "== DEFAULT ROUTER: the commands above with AWS_CLI_NATIVE_ROUTER unset (auto: Rust when available, else Python)"
-printf 'case\tcommand\tauto_exit\tstdout_same_as_python\n' > "$OUT/auto.tsv"
+printf 'case\tcommand\tauto_exit\tstdout_same_as_python\tsame_except_rate\n' > "$OUT/auto.tsv"
 acase() {
   local id=$1; shift
   rm -rf /tmp/pout; mkdir -p /tmp/pout
   (cd /tmp/pout && env -u AWS_CLI_NATIVE_ROUTER bash -c "\"$AWS\" $*" > "$OUT/parity/$id.auto.out" 2> "$OUT/parity/$id.auto.err"); local ex=$?
   local so; cmp -s "$OUT/parity/$id.python.out" "$OUT/parity/$id.auto.out" && so=yes || so=no
-  printf '%s\t%s\t%s\t%s\n' "$id" "aws $*" "$ex" "$so" >> "$OUT/auto.tsv"
-  echo "   [$id] aws $* -> exit $ex | stdout same as python path: $so"
+  local sr; [ "$(norate "$OUT/parity/$id.python.out")" = "$(norate "$OUT/parity/$id.auto.out")" ] && sr=yes || sr=no
+  printf '%s\t%s\t%s\t%s\t%s\n' "$id" "aws $*" "$ex" "$so" "$sr" >> "$OUT/auto.tsv"
+  echo "   [$id] aws $* -> exit $ex | stdout same as python path: $so | same apart from the transfer-rate figure: $sr"
 }
 acase p6 "s3 cp s3://$B/parity/a.txt -"
 acase p11 "s3 cp s3://$B/parity/a.txt s3://$B/parity-copy/a.txt"
