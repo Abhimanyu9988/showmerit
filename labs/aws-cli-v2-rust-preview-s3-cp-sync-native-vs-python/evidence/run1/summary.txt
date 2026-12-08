@@ -1,0 +1,10 @@
+   op               python   native  python/native  rounds ok (python, native)  all rounds python | native
+   cp_up_small        4.26     0.80          5.32x  3, 3                      3.73 4.30 4.26 | 0.78 0.80 0.81
+   ls                 0.67     0.04         16.75x  3, 3                      0.65 0.72 0.67 | 0.04 0.04 0.04
+   cp_down_small      4.80     1.20          4.00x  3, 3                      4.61 4.91 4.80 | 1.25 0.83 1.20
+   sync_down          4.95     0.89          5.56x  3, 3                      4.69 5.36 4.95 | 0.82 0.89 1.15
+   sync_again         0.86     0.07         12.29x  3, 3                      0.82 0.95 0.86 | 0.07 0.08 0.07
+   cp_up_large        1.03     0.57          1.81x  3, 3                      0.89 1.11 1.03 | 0.52 0.64 0.57
+   cp_down_large      0.78     0.38          2.05x  3, 3                      0.73 0.99 0.78 | 0.38 0.55 0.38
+   rm                 3.52     0.54          6.52x  3, 3                      3.25 3.73 3.52 | 0.54 0.68 0.54
+   (* = non-zero exit or failed check, left out of the median)

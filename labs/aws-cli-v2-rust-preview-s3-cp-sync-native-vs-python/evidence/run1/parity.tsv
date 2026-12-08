@@ -1,0 +1,13 @@
+case	command	python_exit	native_exit	stdout_same	stderr_same
+p1	aws s3 ls	0	0	no	no
+p2	aws s3 ls s3://rust-preview-58a029/parity/	0	0	no	no
+p3	aws s3 ls s3://rust-preview-58a029/parity/ --recursive	0	0	no	no
+p4	aws s3 ls s3://rust-preview-58a029/parity/ --recursive --human-readable --summarize	0	0	no	no
+p5	aws s3 cp s3://rust-preview-58a029/parity/a.txt got	0	0	no	no
+p6	aws s3 cp s3://rust-preview-58a029/parity/a.txt -	0	255	no	no
+p7	aws s3 cp s3://rust-preview-58a029/parity/missing.txt got	1	1	no	no
+p8	aws s3 ls s3://no-such-bucket-58a029/	254	254	no	no
+p9	aws s3 cp /tmp/data/parity/nothing-here.txt s3://rust-preview-58a029/x.txt	255	255	no	no
+p10	aws s3 sync /tmp/data/parity s3://rust-preview-58a029/parity-dry/ --dryrun	0	0	no	no
+p11	aws s3 cp s3://rust-preview-58a029/parity/a.txt s3://rust-preview-58a029/parity-copy/a.txt	0	255	no	no
+p12	aws s3 rm s3://rust-preview-58a029/parity-copy/a.txt	0	0	no	no

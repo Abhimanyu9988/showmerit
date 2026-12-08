@@ -1,0 +1,180 @@
+== versions and settings
+   Version: 1.0.1111
+   AWSBIN=/tmp/p/aws
+   AWS_CLI_NATIVE_ROUTER=python: aws-cli/2.40.0-preview1 Python/3.14.8 Linux/7.0.0-1020-azure other/x86_64.amzn.2023 (exit 0)
+   AWS_CLI_NATIVE_ROUTER=native: aws: AWS_CLI_NATIVE_ROUTER=native: native implementation unavailable (version_requested); Python fallback disabled (exit 0)
+   s3.preferred_transfer_client: '' (empty = default)
+   client settings exported by check.sh:
+     AWS_ENDPOINT_URL=https://127.0.0.1:9297
+     AWS_CA_BUNDLE=/root/.aws/emulator/9297/ca.pem
+     AWS_CONFIG_FILE=/root/.aws/emulator/9297/config
+     AWS_SHARED_CREDENTIALS_FILE=/root/.aws/emulator/9297/emulator_credentials
+     AWS_REGION=us-east-1
+     AWS_DISABLE_HOST_PREFIX_INJECTION=true
+     AWS_EC2_METADATA_DISABLED=true
+   CPUs: 4 | AMD EPYC 7763 64-Core Processor | GitHub run: 48061698612 | runner: GitHub Actions 1000009540
+   SMALL_N=2000 (1 KiB each) LARGE_N=3 (50 MiB each) REPS=3 bucket=rust-preview-58a029
+   started 2026-12-08T12:39:27Z
+   source trees: small 2000 files sha=5500b8a81ef046ba | large 3 files sha=186a41a9e48e7bcf
+
+== setup (python path)
+   make_bucket: rust-preview-58a029
+   parity objects: 3
+
+== PARITY: same command, both paths (stdout/stderr/exit saved in parity/)
+run.sh: line 68: cmp: command not found
+run.sh: line 69: cmp: command not found
+   [p1] aws s3 ls
+        exit python=0 native=0 | stdout same: no | stderr same: no
+run.sh: line 73: diff: command not found
+run.sh: line 68: cmp: command not found
+run.sh: line 69: cmp: command not found
+   [p2] aws s3 ls s3://rust-preview-58a029/parity/
+        exit python=0 native=0 | stdout same: no | stderr same: no
+run.sh: line 73: diff: command not found
+run.sh: line 68: cmp: command not found
+run.sh: line 69: cmp: command not found
+   [p3] aws s3 ls s3://rust-preview-58a029/parity/ --recursive
+        exit python=0 native=0 | stdout same: no | stderr same: no
+run.sh: line 73: diff: command not found
+run.sh: line 68: cmp: command not found
+run.sh: line 69: cmp: command not found
+   [p4] aws s3 ls s3://rust-preview-58a029/parity/ --recursive --human-readable --summarize
+        exit python=0 native=0 | stdout same: no | stderr same: no
+run.sh: line 73: diff: command not found
+run.sh: line 68: cmp: command not found
+run.sh: line 69: cmp: command not found
+   [p5] aws s3 cp s3://rust-preview-58a029/parity/a.txt got
+        exit python=0 native=0 | stdout same: no | stderr same: no
+run.sh: line 73: diff: command not found
+run.sh: line 68: cmp: command not found
+run.sh: line 69: cmp: command not found
+   [p6] aws s3 cp s3://rust-preview-58a029/parity/a.txt -
+        exit python=0 native=255 | stdout same: no | stderr same: no
+run.sh: line 73: diff: command not found
+        native stderr: aws: AWS_CLI_NATIVE_ROUTER=native: native implementation unavailable (unsupported_operand); Python fallback disabled
+run.sh: line 68: cmp: command not found
+run.sh: line 69: cmp: command not found
+   [p7] aws s3 cp s3://rust-preview-58a029/parity/missing.txt got
+        exit python=1 native=1 | stdout same: no | stderr same: no
+run.sh: line 73: diff: command not found
+        python stderr: fatal error: An error occurred (404) when calling the HeadObject operation: Key "parity/missing.txt" does not exist
+        native stderr: fatal error: An error occurred (404) when calling the HeadObject operation: Key "parity/missing.txt" does not exist
+run.sh: line 68: cmp: command not found
+run.sh: line 69: cmp: command not found
+   [p8] aws s3 ls s3://no-such-bucket-58a029/
+        exit python=254 native=254 | stdout same: no | stderr same: no
+run.sh: line 73: diff: command not found
+        python stderr: 
+        python stderr: aws: [ERROR]: An error occurred (NoSuchBucket) when calling the ListObjectsV2 operation: The specified bucket does not exist
+        native stderr: 
+        native stderr: aws: [ERROR]: An error occurred (NoSuchBucket) when calling the ListObjectsV2 operation: The specified bucket does not exist
+run.sh: line 68: cmp: command not found
+run.sh: line 69: cmp: command not found
+   [p9] aws s3 cp /tmp/data/parity/nothing-here.txt s3://rust-preview-58a029/x.txt
+        exit python=255 native=255 | stdout same: no | stderr same: no
+run.sh: line 73: diff: command not found
+        python stderr: 
+        python stderr: aws: [ERROR]: The user-provided path /tmp/data/parity/nothing-here.txt does not exist.
+        native stderr: 
+        native stderr: aws: [ERROR]: The user-provided path /tmp/data/parity/nothing-here.txt does not exist.
+run.sh: line 68: cmp: command not found
+run.sh: line 69: cmp: command not found
+   [p10] aws s3 sync /tmp/data/parity s3://rust-preview-58a029/parity-dry/ --dryrun
+        exit python=0 native=0 | stdout same: no | stderr same: no
+run.sh: line 73: diff: command not found
+run.sh: line 68: cmp: command not found
+run.sh: line 69: cmp: command not found
+   [p11] aws s3 cp s3://rust-preview-58a029/parity/a.txt s3://rust-preview-58a029/parity-copy/a.txt
+        exit python=0 native=255 | stdout same: no | stderr same: no
+run.sh: line 73: diff: command not found
+        native stderr: aws: AWS_CLI_NATIVE_ROUTER=native: native implementation unavailable (unsupported_operand); Python fallback disabled
+run.sh: line 68: cmp: command not found
+run.sh: line 69: cmp: command not found
+   [p12] aws s3 rm s3://rust-preview-58a029/parity-copy/a.txt
+        exit python=0 native=0 | stdout same: no | stderr same: no
+run.sh: line 73: diff: command not found
+
+== TIMING (seconds, wall clock of one command; downloads checked against the source by sha256)
+   round 1 python cp_up_small       3.73s exit 0 ok
+   round 1 python ls                0.65s exit 0 ok
+   round 1 python cp_down_small     4.61s exit 0 ok
+   round 1 python sync_down         4.69s exit 0 ok
+   round 1 python sync_again        0.82s exit 0 ok
+   round 1 python cp_up_large       0.89s exit 0 ok
+   round 1 python cp_down_large     0.73s exit 0 ok
+   round 1 python rm                3.25s exit 0 ok
+   round 1 native cp_up_small       0.78s exit 0 ok
+   round 1 native ls                0.04s exit 0 ok
+   round 1 native cp_down_small     1.25s exit 0 ok
+   round 1 native sync_down         0.82s exit 0 ok
+   round 1 native sync_again        0.07s exit 0 ok
+   round 1 native cp_up_large       0.52s exit 0 ok
+   round 1 native cp_down_large     0.38s exit 0 ok
+   round 1 native rm                0.54s exit 0 ok
+   round 2 native cp_up_small       0.80s exit 0 ok
+   round 2 native ls                0.04s exit 0 ok
+   round 2 native cp_down_small     0.83s exit 0 ok
+   round 2 native sync_down         0.89s exit 0 ok
+   round 2 native sync_again        0.08s exit 0 ok
+   round 2 native cp_up_large       0.64s exit 0 ok
+   round 2 native cp_down_large     0.55s exit 0 ok
+   round 2 native rm                0.68s exit 0 ok
+   round 2 python cp_up_small       4.30s exit 0 ok
+   round 2 python ls                0.72s exit 0 ok
+   round 2 python cp_down_small     4.91s exit 0 ok
+   round 2 python sync_down         5.36s exit 0 ok
+   round 2 python sync_again        0.95s exit 0 ok
+   round 2 python cp_up_large       1.11s exit 0 ok
+   round 2 python cp_down_large     0.99s exit 0 ok
+   round 2 python rm                3.73s exit 0 ok
+   round 3 python cp_up_small       4.26s exit 0 ok
+   round 3 python ls                0.67s exit 0 ok
+   round 3 python cp_down_small     4.80s exit 0 ok
+   round 3 python sync_down         4.95s exit 0 ok
+   round 3 python sync_again        0.86s exit 0 ok
+   round 3 python cp_up_large       1.03s exit 0 ok
+   round 3 python cp_down_large     0.78s exit 0 ok
+   round 3 python rm                3.52s exit 0 ok
+   round 3 native cp_up_small       0.81s exit 0 ok
+   round 3 native ls                0.04s exit 0 ok
+   round 3 native cp_down_small     1.20s exit 0 ok
+   round 3 native sync_down         1.15s exit 0 ok
+   round 3 native sync_again        0.07s exit 0 ok
+   round 3 native cp_up_large       0.57s exit 0 ok
+   round 3 native cp_down_large     0.38s exit 0 ok
+   round 3 native rm                0.54s exit 0 ok
+
+== SUMMARY (median seconds over rounds with exit 0 and check ok)
+   op               python   native  python/native  rounds ok (python, native)  all rounds python | native
+   cp_up_small        4.26     0.80          5.32x  3, 3                      3.73 4.30 4.26 | 0.78 0.80 0.81
+   ls                 0.67     0.04         16.75x  3, 3                      0.65 0.72 0.67 | 0.04 0.04 0.04
+   cp_down_small      4.80     1.20          4.00x  3, 3                      4.61 4.91 4.80 | 1.25 0.83 1.20
+   sync_down          4.95     0.89          5.56x  3, 3                      4.69 5.36 4.95 | 0.82 0.89 1.15
+   sync_again         0.86     0.07         12.29x  3, 3                      0.82 0.95 0.86 | 0.07 0.08 0.07
+   cp_up_large        1.03     0.57          1.81x  3, 3                      0.89 1.11 1.03 | 0.52 0.64 0.57
+   cp_down_large      0.78     0.38          2.05x  3, 3                      0.73 0.99 0.78 | 0.38 0.55 0.38
+   rm                 3.52     0.54          6.52x  3, 3                      3.25 3.73 3.52 | 0.54 0.68 0.54
+   (* = non-zero exit or failed check, left out of the median)
+
+== PARITY TABLE
+   case  command                                                                                     python_exit  native_exit  stdout_same  stderr_same
+   p1    aws s3 ls                                                                                   0            0            no           no
+   p2    aws s3 ls s3://rust-preview-58a029/parity/                                                  0            0            no           no
+   p3    aws s3 ls s3://rust-preview-58a029/parity/ --recursive                                      0            0            no           no
+   p4    aws s3 ls s3://rust-preview-58a029/parity/ --recursive --human-readable --summarize         0            0            no           no
+   p5    aws s3 cp s3://rust-preview-58a029/parity/a.txt got                                         0            0            no           no
+   p6    aws s3 cp s3://rust-preview-58a029/parity/a.txt -                                           0            255          no           no
+   p7    aws s3 cp s3://rust-preview-58a029/parity/missing.txt got                                   1            1            no           no
+   p8    aws s3 ls s3://no-such-bucket-58a029/                                                       254          254          no           no
+   p9    aws s3 cp /tmp/data/parity/nothing-here.txt s3://rust-preview-58a029/x.txt                  255          255          no           no
+   p10   aws s3 sync /tmp/data/parity s3://rust-preview-58a029/parity-dry/ --dryrun                  0            0            no           no
+   p11   aws s3 cp s3://rust-preview-58a029/parity/a.txt s3://rust-preview-58a029/parity-copy/a.txt  0            255          no           no
+   p12   aws s3 rm s3://rust-preview-58a029/parity-copy/a.txt                                        0            0            no           no
+
+== cleanup
+   
+   aws: [ERROR]: An error occurred (ParamValidation): Unknown options: --only-show-errors
+   bucket left: yes
+
+== done 2026-12-08T12:40:59Z, 92 s

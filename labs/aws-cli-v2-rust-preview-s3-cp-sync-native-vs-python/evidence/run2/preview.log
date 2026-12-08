@@ -2,3 +2,7 @@ artifact: 14364507362 aws-linux-x86_64 63110331 bytes
 created: 2026-11-17T19:59:36Z | expires: 2027-02-15T18:48:17Z | expired: False
 from aws/aws-cli run: 44151768125 | branch: native | commit: 1cc2b04825add1f3dfc2b8a44ef192433f8ffe05
 sha256: 8f0b139d1a034ab28d0b38e7eed029aefed86955ef804de0633cf0dc6244572a
+artifact contents (first 40 files):
+./commit
+./aws
+aws binary: /tmp/p/aws
