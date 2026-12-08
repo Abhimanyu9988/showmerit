@@ -1,7 +1,8 @@
 ---
 title: 'AWS CLI v2 Rust Preview: aws s3 cp and sync, Native vs Python Path'
 description: The AWS CLI v2 developer-preview build (2.40.0-preview1) runs aws s3 on new Rust code or the existing
-  Python code, picked by AWS_CLI_NATIVE_ROUTER. Same binary, same AWS Emulator bucket, same files, two runners. 2,000
+  Python code, picked by AWS_CLI_NATIVE_ROUTER. Within each run, one binary, one AWS Emulator bucket and one set of
+  files for both paths; two runners. 2,000
   small files went up in 0.80 and 0.79 s on the Rust path against 3.75 and 3.96 s on Python; sync down took 1.01 and
   1.18 s against 4.42 and 4.71 s. 9 of 12 parity commands matched byte for byte and a 10th apart from its
   transfer-rate figure; streaming to stdout and S3-to-S3 copy aren't on the Rust path yet and fell back to Python by
@@ -48,7 +49,7 @@ linkedin: |-
   #AWS #AWSCLI #Rust #DevOps #showmerit
 ---
 
-Every CI job that pushes build output to S3, or pulls a folder of test data back, waits on `aws s3 cp` and `aws s3 sync`.
+Many CI jobs that push build output to S3, or pull a folder of test data back, use `aws s3 cp` and `aws s3 sync`.
 AWS announced on 17 Nov 2026 that those commands are being rewritten in Rust inside AWS CLI v2, and that the official
 installers start shipping the change in late December. The developer preview has both code paths in one binary, so I
 ran the same commands through each and timed them.
@@ -61,8 +62,8 @@ worked.
 **TL;DR**
 - Tested: AWS CLI **2.40.0-preview1** (the Linux x86-64 preview build linked from
   [aws/aws-cli issue 10912](https://github.com/aws/aws-cli/issues/10912)), against **AWS Emulator 1.0.1111** on localhost
-  in an Amazon Linux 2023 container. One binary, one bucket, one data set; only `AWS_CLI_NATIVE_ROUTER` changed. Default
-  config. Two GitHub runners, 3 rounds each, every download checked against the source by sha256.
+  in an Amazon Linux 2023 container. Within each run, one binary, one bucket and one generated data set for both paths
+  (each runner made its own); only `AWS_CLI_NATIVE_ROUTER` changed. Default config. Two GitHub runners, 3 rounds each, every download checked against the source by sha256.
 - **2,000 × 1 KiB, `cp --recursive` up:** 3.75 and 3.96 s on Python, **0.80 and 0.79 s** on Rust (medians, run 1 and
   run 2). Down: 4.56 and 4.63 s against 1.12 and 0.80 s. `sync` down: 4.42 and 4.71 s against 1.01 and 1.18 s.
   `rm --recursive` of 2,003 objects: 3.18 and 3.26 s against 0.54 and 0.66 s.
@@ -70,8 +71,8 @@ worked.
 - **Start-up:** an `aws s3 ls` of 3 entries took 0.34 and 0.33 s on Python, 0.01 s on Rust.
 - **Output:** 9 of 12 parity commands had the same exit code, stdout and stderr on both paths, byte for byte, including
   three error cases. A 10th, a single-file download, matched apart from the transfer-rate figure in its progress line. `aws s3 cp ... -` (to stdout) and an
-  S3-to-S3 `cp` exited **255** when forced onto Rust; with the variable unset, the default, both ran and printed the same
-  output as Python.
+  S3-to-S3 `cp` exited **255** when forced onto Rust; with the variable unset, the default, both exited 0 and printed
+  the same output as Python (the S3-to-S3 copy apart from the transfer-rate figure in its progress line).
 - Not tested: Amazon S3 itself, the CRT transfer client, the macOS, Windows and ARM64 builds, and `mv`.
 
 ## Why it matters
@@ -216,8 +217,8 @@ change the number of files and rounds.
 
 - **Amazon S3 itself.** Every call went to AWS Emulator on localhost, so network distance, S3 request latency and
   throttling are not in these numbers. Against S3 the gap may be larger or smaller.
-- **The CRT transfer client and `s3.target_throughput`**, which the issue recommends for the best results. Both paths
-  ran with the default config.
+- **The CRT transfer client** (`aws configure set s3.preferred_transfer_client crt`), which the issue recommends "to
+  maximize performance improvements". Both paths ran with the default config.
 - **`aws s3 mv`**, uploads from stdin, and options beyond the ones shown.
 - The macOS, Windows and Linux ARM64 builds, and builds newer than this preview.
 - The released AWS CLI v2 from AWS's installers. Both paths here are inside the same preview binary.
