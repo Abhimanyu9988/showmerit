@@ -41,7 +41,7 @@ CA1=$(E sh -c 'sha256sum /root/.aws/emulator/9297/ca.pem' | cut -c1-16)
 
 run_case() { # case service endpoint verify
   echo; echo "######## case $1: $2 -> $3 (verify: $4)"
-  "${DC[@]}" run --rm -T -e OUT="$OUT" "$2" bash ops.sh "$1" "$3" "$4" 2>&1 | grep -v -e '^ Container ' -e 'Creating\|Created\|Starting\|Started\|Waiting\|Healthy'
+  "${DC[@]}" run --rm --no-deps -T -e OUT="$OUT" "$2" bash ops.sh "$1" "$3" "$4" 2>&1 | grep -v -e '^ Container ' -e 'Creating\|Created\|Starting\|Started\|Waiting\|Healthy'
 }
 run_case A client    https://aws:9297       ca    # the layout people want: service name, emulator CA trusted (default bind)
 run_case B client-ns https://127.0.0.1:9297 ca    # network_mode: service:aws, so 127.0.0.1 is the emulator
@@ -58,7 +58,8 @@ echo "   ca.pem sha256 before restart: $CA1 | after: $CA2 | $( [ "$CA1" = "$CA2"
 printf 'restart\t-\tca.pem-sha256\t%s\t%s -> %s\n' "$( [ "$CA1" = "$CA2" ] && echo 0 || echo 1 )" "$CA1" "$CA2" >> "$OUT/results.tsv"
 
 echo; echo "== the emulator's own option: start it with --bind 0.0.0.0 (aws-emulator --help: default 127.0.0.1)"
-EMULATOR_CMD="aws-emulator --bind 0.0.0.0" "${DC[@]}" up -d --wait --force-recreate aws >/dev/null 2>&1 || { echo "emulator with --bind 0.0.0.0 did not become healthy"; }
+export EMULATOR_CMD="aws-emulator --bind 0.0.0.0"   # exported so later compose calls keep this command
+"${DC[@]}" up -d --wait --force-recreate aws >/dev/null 2>&1 || { echo "emulator with --bind 0.0.0.0 did not become healthy"; }
 echo "-- command: $("${DC[@]}" exec -T aws sh -c 'tr "\0" " " < /proc/1/cmdline')"
 echo "-- listening sockets"; E ss -ltnH | sed 's/^/   /'
 echo "-- client config file the emulator wrote"; E cat /root/.aws/emulator/9297/config | sed 's/^/   /'
