@@ -1,0 +1,3 @@
+Counting only OOMKilled lines per pod: etl-bb3b9-1db2 has 13, ahead of api-a5cd6-4d3c (6), and web, worker, auth and cart (4 each). Its earliest OOMKilled line is at 2026-12-03T06:08:47Z.
+
+<answer>{"pod": "etl-bb3b9-1db2", "count": 13, "first": "2026-12-03T06:08:47Z"}</answer>

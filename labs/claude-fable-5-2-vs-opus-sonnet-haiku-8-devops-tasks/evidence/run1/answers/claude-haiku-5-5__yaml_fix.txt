@@ -1,0 +1,33 @@
+The Deployment had three validation errors:
+
+1. **Selector mismatch:** the pod template label `app: check-out` didn't match the selector `app: checkout`, which `apps/v1` rejects. It's now `app: checkout`, so the selector matches and the Service still selects the pods.
+2. **`containerPort: "8080"`** was a string. Ports must be integers.
+3. **`env` values `4` and `false`** were not strings. Environment variable values must be quoted strings.
+
+<answer>
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+        tier: web
+    spec:
+      containers:
+      - name: app
+        image: ghcr.io/example/checkout:1.4.2
+        ports:
+        - containerPort: 8080
+        env:
+        - name: WORKERS
+          value: "4"
+        - name: DEBUG
+          value: "false"
+</answer>

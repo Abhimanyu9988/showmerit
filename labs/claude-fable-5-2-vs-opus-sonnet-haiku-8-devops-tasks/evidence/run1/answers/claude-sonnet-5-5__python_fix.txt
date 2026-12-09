@@ -1,0 +1,20 @@
+The original had two bugs: `\d` matched only a single digit, so `"15s"` was read as `5s`, and nothing validated the whole string, so malformed input was silently ignored. The fix matches the entire string against one anchored pattern. That enforces the h, m, s order, allows each unit at most once, and rejects empty strings, stray characters, whitespace and non-string input with `ValueError`. I haven't run it.
+
+<answer>
+import re
+
+_PATTERN = re.compile(r"(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?")
+
+def parse_duration(s):
+    """'1h30m15s' -> 5415. Units h, m, s, each at most once, in that order. Raise ValueError on anything else."""
+    if not isinstance(s, str):
+        raise ValueError("duration must be a string")
+    match = _PATTERN.fullmatch(s)
+    if match is None or not any(g is not None for g in match.groups()):
+        raise ValueError("invalid duration: %r" % (s,))
+    total = 0
+    for group, factor in zip(match.groups(), (3600, 60, 1)):
+        if group is not None:
+            total += int(group) * factor
+    return total
+</answer>

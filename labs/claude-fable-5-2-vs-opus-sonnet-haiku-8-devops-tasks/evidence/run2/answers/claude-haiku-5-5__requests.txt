@@ -1,0 +1,10 @@
+The scheduler's effective pod request is, per resource, the larger of the sum of regular container requests and the largest init container request.
+
+- **Regular containers:** CPU 250m + 500m = 750m; memory 512Mi + 1Gi = 1536Mi.
+- **Init container:** CPU 1000m; memory 256Mi.
+- **Effective per pod:** CPU max(750m, 1000m) = 1000m; memory max(1536Mi, 256Mi) = 1536Mi.
+- **Across 3 replicas:** CPU 3 × 1000m = 3000m; memory 3 × 1536Mi = 4608Mi.
+
+No pod overhead is specified, so none is added.
+
+<answer>{"cpu_millicores": 3000, "memory_mib": 4608}</answer>

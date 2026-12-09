@@ -1,0 +1,34 @@
+The Deployment had four errors:
+
+1. The pod template label `app: check-out` didn't match the selector `app: checkout`. The apiserver rejects this, and the Service selects `app: checkout` too, so I changed the label to `checkout`.
+2. `containerPort` was the string `"8080"`. It must be an integer, so it is now `8080`.
+3. The env var `WORKERS` had the integer value `4`. Env values must be strings, so it is now `"4"`.
+4. The env var `DEBUG` had the boolean value `false`. It must also be a string, so it is now `"false"`.
+
+<answer>
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+        tier: web
+    spec:
+      containers:
+      - name: app
+        image: ghcr.io/example/checkout:1.4.2
+        ports:
+        - containerPort: 8080
+        env:
+        - name: WORKERS
+          value: "4"
+        - name: DEBUG
+          value: "false"
+</answer>

@@ -1,0 +1,18 @@
+model              correct    cost $ $ per correct out tokens median s
+claude-fable-5-2       8/8    0.2436        0.0305       2892      2.6
+claude-opus-5-5        8/8    0.1358        0.0170       3591      3.8
+claude-sonnet-5-5      8/8    0.0619        0.0077       2989      2.7
+claude-haiku-5-5       8/8    0.0037        0.0005       4138      2.2
+
+task grid (P = correct, F = wrong):
+task        fable  opus   sonnet haiku 
+cidr        P      P      P      P     
+jq          P      P      P      P     
+regex       P      P      P      P     
+cron        P      P      P      P     
+python_fix  P      P      P      P     
+logs        P      P      P      P     
+requests    P      P      P      P     
+yaml_fix    P      P      P      P     
+
+total cost this run: $0.4450 (list prices x the usage each response reported)

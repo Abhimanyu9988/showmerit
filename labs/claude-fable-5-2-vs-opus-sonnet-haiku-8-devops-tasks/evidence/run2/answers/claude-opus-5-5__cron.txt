@@ -1,0 +1,9 @@
+The job should fire at minutes 0, 15, 30 and 45 of every hour from 9 through 17, on weekdays.
+
+- **Minute:** `*/15` gives 0, 15, 30, 45.
+- **Hour:** `9-17` covers hours 09 through 17. Combined with the minutes, the last run is 17:45 and nothing runs at 18:00.
+- **Day of month:** `*` (any).
+- **Month:** `*` (any).
+- **Day of week:** `1-5` is Monday through Friday.
+
+<answer>*/15 9-17 * * 1-5</answer>

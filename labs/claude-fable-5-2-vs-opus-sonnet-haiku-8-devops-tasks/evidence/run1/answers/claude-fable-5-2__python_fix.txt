@@ -1,0 +1,29 @@
+<answer>
+import re
+
+_DURATION_RE = re.compile(r"(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?")
+
+def parse_duration(s):
+    """'1h30m15s' -> 5415. Units h, m, s, each at most once, in that order. Raise ValueError on anything else."""
+    if not isinstance(s, str):
+        raise ValueError("invalid duration: %r" % (s,))
+    match = _DURATION_RE.fullmatch(s)
+    if match is None or not any(g is not None for g in match.groups()):
+        raise ValueError("invalid duration: %r" % (s,))
+    hours, minutes, seconds = match.groups()
+    total = 0
+    if hours is not None:
+        total += int(hours) * 3600
+    if minutes is not None:
+        total += int(minutes) * 60
+    if seconds is not None:
+        total += int(seconds)
+    return total
+</answer>
+
+The original had two bugs: `(\d)` matched only a single digit, so `'1h30m15s'` gave 3615 instead of 5415, and `re.findall` silently skipped anything it didn't recognise instead of raising. I have not run the fixed version.
+
+What the fixed version does:
+- **Multi-digit values:** each unit now accepts one or more digits.
+- **Strict format:** the whole string must match optional `h`, then `m`, then `s` parts, so repeated units, wrong order, stray characters and whitespace all raise `ValueError`.
+- **Empty or non-string input:** these raise `ValueError` too. This is my reading of "anything else", since the docstring doesn't mention them explicitly.
