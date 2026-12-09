@@ -33,4 +33,6 @@ answer). The key is read from the environment and never written anywhere.
 
 - `check.sh`: installs PyYAML if missing and runs `run.py`.
 - `run.py`: the tasks, the checks, the API calls and the summary.
-- `evidence/run1`, `evidence/run2`: two runs on two separate GitHub runners.
+- `evidence/run1`, `evidence/run2`: two runs on two separate GitHub runners, rebuilt from the job log (check.sh prints the
+  evidence folder there on GitHub Actions). A first pair of runs (GitHub Actions run 48423240426) also scored 8 of 8 for every
+  model; its files couldn't be downloaded, which is why check.sh now prints them, so the evidence here is from the second pair.

@@ -20,3 +20,8 @@ fi
 OUT=${OUT:-evidence/local}
 mkdir -p "$OUT"
 python3 run.py "$OUT" 2>&1 | tee "$OUT/run.log"
+# On GitHub Actions, also print the whole evidence folder into the job log (gzip + base64 between two markers), so the
+# files can be rebuilt byte for byte from the log alone. It holds no key: run.py never writes one.
+if [ -n "${GITHUB_ACTIONS:-}" ]; then
+  echo "EVIDENCE_TGZ_BEGIN"; tar -czf - -C "$OUT" . | base64 -w0; echo; echo "EVIDENCE_TGZ_END"
+fi
