@@ -1,0 +1,24 @@
+case	host	method	path	header1	header2
+basic	basic.lab	GET	/	-	-
+basic	basic.lab	GET	/hello/world?x=1	-	-
+rewrite	rewrite.lab	GET	/api/users	-	-
+rewrite	rewrite.lab	GET	/api	-	-
+rewrite	rewrite.lab	GET	/api/users/7?x=1	-	-
+rewrite	rewrite.lab	GET	/apix	-	-
+fullpath	full.lab	GET	/old	-	-
+fullpath	full.lab	GET	/old/page	-	-
+redirect	redirect.lab	GET	/anything	-	-
+redirect	redirect.lab	GET	/anything?ref=mail	-	-
+cors	cors.lab	OPTIONS	/	Origin: https://app.example.com	Access-Control-Request-Method: GET
+cors	cors.lab	GET	/	Origin: https://app.example.com	-
+cors	cors.lab	GET	/	Origin: https://other.example.com	-
+canary	canary.lab	GET	/	-	-
+canary	canary.lab	GET	/	X-Canary: always	-
+canary	canary.lab	GET	/	X-Canary: never	-
+canary	canary.lab	GET	/	X-Canary: yes	-
+approot	root.lab	GET	/	-	-
+approot	root.lab	GET	/?a=1	-	-
+approot	root.lab	GET	/app/x	-	-
+slash	docs.lab	GET	/docs	-	-
+slash	docs.lab	GET	/docs/	-	-
+slash	docs.lab	GET	/docs/intro	-	-

@@ -79,7 +79,12 @@ def rechecks():
     found.refresh()
 
 
-for source in (github, credly, rechecks, upstream):
+def verified():
+    import verified as found          # the copied labs' check results, from this repo's showmerit-results branch
+    found.refresh()
+
+
+for source in (github, credly, rechecks, upstream, verified):
     try:
         source()
     except (OSError, ValueError, KeyError) as error:

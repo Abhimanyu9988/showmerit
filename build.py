@@ -112,6 +112,61 @@ def load_rechecks():
         return {}
 
 
+def load_verified():
+    """The copied labs' check results, refreshed by tools/verified.py. A missing or broken file shows the empty page."""
+    try:
+        return json.loads((ROOT / "data/verified.json").read_text()).get("labs") or {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def verified_line(rec):
+    """(status word, text, failed) for one lab, or None when it has no check yet. Every word comes from the run."""
+    if not rec.get("has_check"):
+        return None
+    p, n = rec["pinned"], rec["newest"]
+    if p["passed"] is None:
+        return "Not run", "The check didn't report a result on this run.", False
+    pinned = ("Works" if p["passed"] else "Broke") + " with its pinned versions" + (f" ({version_text(p['versions'])})" if p["versions"] else "")
+    if not p["passed"] and p["step"]:
+        pinned += f", at step: {p['step']}"
+    if n.get("same_as_pinned"):
+        newest, newest_failed = "Nothing it pins has a newer release.", False
+    elif n["passed"] is None:
+        newest, newest_failed = "The newest-versions run didn't report a result.", False
+    else:
+        newest_failed = not n["passed"]
+        newest = ("Works" if n["passed"] else "Broke") + f" with the newest ({version_text(n['versions'])})"
+        if newest_failed and n["step"]:
+            newest += f", at step: {n['step']}"
+    failed = not p["passed"] or newest_failed
+    return ("Broke" if failed else "Works"), f"{pinned}. {newest}", failed
+
+
+def verified_page(profile, labs):
+    """Test page: our labs copied into verified-labs/ and checked the way any user's repo would be."""
+    rows, waiting = [], []
+    for lab, rec in labs.items():
+        line = verified_line(rec)
+        if not line:
+            waiting.append(f'<li><div class="claim">{e(rec["title"])}<small>No check.sh yet, so nothing to run.</small></div></li>')
+            continue
+        word, text, failed = line
+        day = full(rec["date"])
+        how = "weekly run" if rec["trigger"] == "weekly" else (f"commit {rec['commit'][:7]}" if rec["commit"] else "commit")
+        rows.append(f'<li><div class="claim">{e(rec["title"])}<small>{e(text)}</small></div>'
+                    f'<a class="stub{" broke" if failed else ""}" href="{e(rec["run"])}" aria-label="Check run for {e(rec["title"])}, {day}, on GitHub">'
+                    f'<span>{word}</span><span>{day}, {e(how)}</span><span>View on GitHub</span></a></li>')
+    checked = f'<ul class="ledger verified">{"".join(rows)}</ul>' if rows else "<p>No check has run yet.</p>"
+    rest = f'<section class="wrap found-list"><h2>No check yet ({len(waiting)})</h2><ul class="ledger">{"".join(waiting)}</ul></section>' if waiting else ""
+    content = f"""<main><section class="person wrap"><h1>Verified labs</h1>
+<p>Each lab here lives in a GitHub repo and is checked by GitHub Actions on every commit that changes it, and every
+week against the newest releases of what it uses. The result on each line links to the run that produced it.</p></section>
+<section class="wrap found-list"><h2>Checked labs ({len(rows)})</h2>{checked}</section>{rest}</main>"""
+    return page(f"Verified labs by {profile['name']}", "Labs checked on every commit and every week against the newest versions, with the run as proof.",
+                f"/{profile['slug']}/verified/", content, image=f"/{profile['slug']}/share.png")
+
+
 FINDING_RUN = re.compile(r"https://github\.com/Abhimanyu9988/Abhimanyu9988\.github\.io/actions/runs/\d+")
 FINDING_LINK = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/(?:issues|pull)/\d+")
 
@@ -658,6 +713,7 @@ def main():
     write(f"/{slug}/", profile_page(profile, rows, articles, today, badges, goals, earned))
     write(f"/{slug}/articles/", articles_page(profile, articles))
     write(f"/{slug}/rechecks/", rechecks_page(profile, articles, rechecks, findings))
+    write(f"/{slug}/verified/", verified_page(profile, load_verified()))   # test page: not in the nav or sitemap yet
     for i, article in enumerate(articles):
         write(article["url"], article_page(profile, article, articles[(i + 1) % len(articles):] + articles, rechecks, findings))
         source = frontmatter.load(ROOT / "content" / slug / "articles" / f"{article['slug']}.md")

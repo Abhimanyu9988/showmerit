@@ -1,0 +1,76 @@
+"""Run: python tests/test_verified.py. The checker's plan and merge, the cleaning of its results, and the verified page."""
+import json
+import pathlib
+import sys
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "checker"))
+import build
+import showmerit_check as checker
+import verified
+
+RUN = "https://github.com/Abhimanyu9988/showmerit/actions/runs/7"
+failures = []
+
+
+def check(name, ok):
+    print(("PASS " if ok else "FAIL ") + name)
+    if not ok:
+        failures.append(name)
+
+
+# ---------- checker: plan only the labs a commit changed, and merge into the saved results ----------
+checker.newest = lambda found: ({"agent": {"old": "2.33.1", "new": "2.34.0"}} if found else {}, [])
+with tempfile.TemporaryDirectory() as d:
+    root = pathlib.Path(d) / "labs"
+    for lab, pin in (("a-lab", True), ("b-lab", False)):
+        (root / lab / "evidence").mkdir(parents=True)
+        (root / lab / "README.md").write_text(f"# The {lab} title\n")
+        (root / lab / "check.sh").write_text(
+            "curl -LO https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/download/v2.33.1/opentelemetry-javaagent.jar\n"
+            if pin else "echo ok\n")
+        (root / lab / "evidence" / "out.json").write_text("{}")
+    (root / "c-notes").mkdir()                           # not a lab: no check.sh and no README.md
+    planned = checker.plan(str(root))
+    check("checker: a lab is a folder with a check.sh or README.md", [a["lab"] for a in planned] == ["a-lab", "b-lab"])
+    check("checker: evidence is not part of a lab", all(f["path"] != "evidence/out.json" for f in checker.lab_files(str(root), "a-lab")))
+    check("checker: a newer release adds a newest run", checker.matrix(planned) == [
+        {"lab": "a-lab", "set": "pinned"}, {"lab": "a-lab", "set": "newest"}, {"lab": "b-lab", "set": "pinned"}])
+    check("checker: a commit runs only the labs it changed",
+          [a["lab"] for a in checker.plan(str(root), [f"{root}/b-lab/check.sh", "README.md"])] == ["b-lab"])
+    out = pathlib.Path(d) / "new"
+    checker.prepare(str(root), planned[0], "newest", out)
+    check("checker: the newest set rewrites the pinned version", "/download/v2.34.0/" in (out / "check.sh").read_text())
+
+results = [{"lab": "a-lab", "set": "pinned", "passed": True, "step": ""},
+           {"lab": "a-lab", "set": "newest", "passed": False, "step": "start the app"}]
+previous = {"labs": {"old-lab": {"title": "Old", "has_check": False, "date": "2026-12-01", "run": RUN, "commit": "", "trigger": "commit"}}}
+merged = checker.collect(planned[:1], results, previous, RUN, "abc1234", "commit", "2026-12-09")
+check("checker: labs not run this time keep their last result", "old-lab" in merged["labs"])
+check("checker: this run's result is saved with versions and the failing step",
+      merged["labs"]["a-lab"]["newest"] == {"versions": {"agent": "2.34.0"}, "passed": False, "step": "start the app"}
+      and merged["labs"]["a-lab"]["pinned"]["passed"] is True)
+check("checker: a failure keeps only the step heading, redacted",
+      checker.outcome("x", "pinned", False, "== deploy\npassword=hunter2 error\nCHECK FAILED")["step"] == "deploy")
+
+# ---------- cleaning what the page reads ----------
+good = merged["labs"]["a-lab"]
+bad_run = {**good, "run": "https://evil.example/actions/runs/1"}
+cleaned = verified.clean({"labs": {"a-lab": good, "b-lab": bad_run, "BAD LAB": good, "old-lab": previous["labs"]["old-lab"]}})["labs"]
+check("verified: a run link from anywhere else drops the lab", "b-lab" not in cleaned and "BAD LAB" not in cleaned)
+check("verified: good records are kept", set(cleaned) == {"a-lab", "old-lab"})
+check("verified: odd text in a step is stripped",
+      verified.result({"versions": {}, "passed": False, "step": "<script>x</script> boom"})["step"] == "scriptx/script boom")
+
+# ---------- the page ----------
+html = build.verified_page({"name": "Abhimanyu", "slug": "abhimanyu"}, cleaned)
+check("page: the checked count matches the list", "<h2>Checked labs (1)</h2>" in html and html.count('class="stub broke"') == 1)
+check("page: a newest-version break says which versions and where", "Broke with the newest (agent 2.34.0), at step: start the app" in html)
+check("page: a lab with no check is listed apart", "<h2>No check yet (1)</h2>" in html)
+check("page: every checked line links to its run", RUN in html)
+
+print(f"{len(failures)} failed" if failures else "ALL PASSED")
+sys.exit(1 if failures else 0)

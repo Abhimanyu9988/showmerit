@@ -1,0 +1,26 @@
+# The Deployment as it sits in Git. kubectl apply -f this file.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: orders-api
+  template:
+    metadata:
+      labels:
+        app: orders-api
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+      - name: app
+        image: busybox:1.36.1
+        command: ["sh", "-c", "sleep 36000"]
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xmx256m"
+        envFrom:
+        - configMapRef:
+            name: orders-config
