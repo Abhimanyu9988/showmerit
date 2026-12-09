@@ -2,7 +2,7 @@
 title: 'Claude Fable 5.2 vs Opus 5.5, Sonnet 5.5 and Haiku 5.5: 8 DevOps Tasks, All Correct, a 66x Price Gap'
 description: Anthropic's newest model, Claude Fable 5.2, costs 80 times Haiku 5.5 per token. I gave all four current Claude
   models the same 8 everyday DevOps tasks and checked every answer with code. All four got 8 of 8, in both runs. The 8 tasks
-  cost $0.2436 on Fable 5.2 and $0.0037 on Haiku 5.5 in run 1, 66 times less, and Haiku was also the fastest.
+  cost $0.2436 on Fable 5.2 and $0.0037 on Haiku 5.5 in run 1, 66 times less, and Haiku had the shortest median response time.
 date: '2026-12-10'
 linkedin_date: '2026-12-10'
 author: Abhimanyu Bajaj
@@ -68,8 +68,8 @@ So I gave all four current Claude models the same 8 everyday DevOps tasks, and l
   ($0.2600, $0.1336, $0.0645, $0.0037).
 - **Per 1,000 such tasks** (run 1 rate): about $30.45 on Fable, $16.97 on Opus, $7.73 on Sonnet, $0.46 on Haiku.
 - **Haiku wrote the most and still cost the least:** 4,138 output tokens in run 1, against 2,892 for Fable.
-- **Not tested:** long multi-step agent work, large codebases and hard open-ended problems, which is what Fable is pitched at.
-  One answer per model per task per run, default settings.
+- **Not tested:** long multi-step agent work and hard open-ended reasoning, which is what Fable is pitched at, or large
+  codebases. One answer per model per task per run, default settings.
 
 ## Check your own workload first
 
@@ -137,8 +137,8 @@ with the four models in parallel and each model's 8 tasks in order.
 
 Three things stand out.
 
-**The score didn't separate them.** Every model answered every task right, both times, including the two that trip people
-up: the init container rule (an init container's request counts when it's larger than the app containers' sum, so 3,000
+**The score didn't separate them.** Every model answered every task right, both times, including two easy-to-misread
+cases: the init container rule (an init container's request counts when it's larger than the app containers' sum, so 3,000
 millicores, not 2,250) and a regex that must accept a 63-character name and reject a 64-character one.
 
 **Input decided much of the price.** Each model received the same 15,994 input tokens for the 8 prompts. Those cost Fable
@@ -171,8 +171,8 @@ a check function; the summary picks it up.
 
 ## What this lab didn't test
 
-- **Long, multi-step agent work**, large codebases, or hard problems without a short checkable answer. That's what Fable 5.2
-  is pitched at, and these 8 tasks don't measure it.
+- **Long, multi-step agent work and demanding reasoning** without a short checkable answer. That's what Fable 5.2 is
+  pitched at, and these 8 tasks don't measure it. Large codebases weren't tested either.
 - **Harder versions of these tasks.** Every model scored 8 of 8, so this set can't rank them on accuracy. It only shows that
   for tasks this size, the cheapest model was enough.
 - **More samples.** One answer per model per task per run, two runs. A model that's right 9 times in 10 could pass both.
