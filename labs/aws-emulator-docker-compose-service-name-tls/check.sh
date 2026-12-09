@@ -43,20 +43,28 @@ run_case() { # case service endpoint verify
   echo; echo "######## case $1: $2 -> $3 (verify: $4)"
   "${DC[@]}" run --rm -T -e OUT="$OUT" "$2" bash ops.sh "$1" "$3" "$4" 2>&1 | grep -v -e '^ Container ' -e 'Creating\|Created\|Starting\|Started\|Waiting\|Healthy'
 }
-run_case A client    https://aws:9297       ca    # the layout people want: service name, emulator CA trusted
+run_case A client    https://aws:9297       ca    # the layout people want: service name, emulator CA trusted (default bind)
 run_case B client-ns https://127.0.0.1:9297 ca    # network_mode: service:aws, so 127.0.0.1 is the emulator
 echo; echo "== socat front (the workaround in #23): http://aws:4566 -> https://127.0.0.1:9297 inside the emulator container"
 "${DC[@]}" exec -d -T aws socat TCP-LISTEN:4566,fork,reuseaddr OPENSSL:127.0.0.1:9297,verify=0
 sleep 2; E ss -ltnH | sed 's/^/   /'
 run_case C client    http://aws:4566        ca
-run_case E client    https://aws:9297       off   # TLS verification off: works around the name check, not recommended
 
 echo; echo "== restart the emulator container (same volume): does the CA certificate change?"
 "${DC[@]}" restart aws >/dev/null 2>&1; "${DC[@]}" up -d --wait aws >/dev/null 2>&1
-san > "$OUT/san-start2.txt"
+san > "$OUT/san-restart.txt"
 CA2=$(E sh -c 'sha256sum /root/.aws/emulator/9297/ca.pem' | cut -c1-16)
 echo "   ca.pem sha256 before restart: $CA1 | after: $CA2 | $( [ "$CA1" = "$CA2" ] && echo same || echo changed )"
 printf 'restart\t-\tca.pem-sha256\t%s\t%s -> %s\n' "$( [ "$CA1" = "$CA2" ] && echo 0 || echo 1 )" "$CA1" "$CA2" >> "$OUT/results.tsv"
+
+echo; echo "== the emulator's own option: start it with --bind 0.0.0.0 (aws-emulator --help: default 127.0.0.1)"
+EMULATOR_CMD="aws-emulator --bind 0.0.0.0" "${DC[@]}" up -d --wait --force-recreate aws >/dev/null 2>&1 || { echo "emulator with --bind 0.0.0.0 did not become healthy"; }
+echo "-- command: $("${DC[@]}" exec -T aws sh -c 'tr "\0" " " < /proc/1/cmdline')"
+echo "-- listening sockets"; E ss -ltnH | sed 's/^/   /'
+echo "-- client config file the emulator wrote"; E cat /root/.aws/emulator/9297/config | sed 's/^/   /'
+echo "-- CA certificate: subject alternative names"; san | tee "$OUT/san-bind.txt" | sed 's/^/   /'
+run_case D client    https://aws:9297       ca    # --bind 0.0.0.0, service name, emulator CA trusted
+run_case E client    https://aws:9297       off   # --bind 0.0.0.0, TLS verification off: not recommended
 
 echo; echo "== results"; column -t -s $'\t' "$OUT/results.tsv" | cut -c1-200
 { "${DC[@]}" logs --no-color aws 2>/dev/null | grep -v 'Illegal SNI' | head -150; echo "... SNI warnings: $("${DC[@]}" logs --no-color aws 2>/dev/null | grep -c 'Illegal SNI')"; } > "$OUT/emulator.log"

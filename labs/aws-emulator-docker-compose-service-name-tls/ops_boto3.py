@@ -25,7 +25,7 @@ def err(e):
 
 s3 = boto3.client("s3", endpoint_url=ep, verify=v, config=cfg)
 sqs = boto3.client("sqs", endpoint_url=ep, verify=v, config=cfg)
-b, body = f"b-{case}-boto3", f"hello from case {case}".encode()
+b, body = f"b-{case.lower()}-boto3", f"hello from case {case}".encode()
 for call, fn in [
     ("s3.create-bucket", lambda: s3.create_bucket(Bucket=b)["ResponseMetadata"]["HTTPStatusCode"]),
     ("s3.put-object", lambda: s3.put_object(Bucket=b, Key="hello.txt", Body=body)["ETag"]),
@@ -44,7 +44,7 @@ except Exception as e:
     row("s3.presigned-get", 1, err(e))
 q = None
 try:
-    q = sqs.create_queue(QueueName=f"q-{case}-boto3")["QueueUrl"]
+    q = sqs.create_queue(QueueName=f"q-{case.lower()}-boto3")["QueueUrl"]
     row("sqs.create-queue", 0, q)
 except Exception as e:
     row("sqs.create-queue", 1, err(e))

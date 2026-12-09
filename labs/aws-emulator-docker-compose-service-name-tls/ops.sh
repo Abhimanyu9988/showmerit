@@ -21,14 +21,14 @@ if [ "$VERIFY" = ca ]; then export AWS_CA_BUNDLE=$D/ca.pem; else unset AWS_CA_BU
 row() { printf '%s\t%s\t%s\t%s\t%s\n' "$CASE" "$1" "$2" "$3" "$(echo "$4" | tr '\t\n' '  ' | cut -c1-260)" >> "$R"; }
 last() { grep -v -e '^\s*$' -e 'InsecureRequestWarning' -e 'warnings.warn' -e 'urllib3/connectionpool' | tail -1; }
 
-echo "== case $CASE: endpoint $EP, TLS verify: $VERIFY, container $(hostname), python $(python3 -c 'import boto3,botocore;print("boto3",boto3.__version__,"botocore",botocore.__version__)' 2>&1)"
+echo "== case $CASE: endpoint $EP, TLS verify: $VERIFY, container $(cat /etc/hostname), python $(python3 -c 'import boto3,botocore;print("boto3",boto3.__version__,"botocore",botocore.__version__)' 2>&1)"
 echo "   $(aws --version 2>&1)"
 echo "   name lookup of the endpoint host: $(getent hosts "$(echo "$EP" | sed -E 's#^[a-z]+://([^:/]+).*#\1#')" | head -1 || echo none)"
 
 out=$(curl -sS --max-time 10 "${CURLV[@]}" "$EP/__admin/health" 2>&1); rc=$?
 row curl health "$rc" "$(echo "$out" | head -c 200)"
 
-B="b-$CASE-cli"; echo "hello from case $CASE" > /tmp/hello.txt
+c=$(echo "$CASE" | tr "A-Z" "a-z"); B="b-$c-cli"; echo "hello from case $CASE" > /tmp/hello.txt
 out=$(aws "${CLIV[@]}" s3api create-bucket --bucket "$B" 2>&1); rc=$?; row cli s3.create-bucket "$rc" "$(echo "$out" | last)"
 out=$(aws "${CLIV[@]}" s3api put-object --bucket "$B" --key hello.txt --body /tmp/hello.txt --query ETag --output text 2>&1); rc=$?; row cli s3.put-object "$rc" "$(echo "$out" | last)"
 out=$(aws "${CLIV[@]}" s3api get-object --bucket "$B" --key hello.txt /tmp/got.txt --query ContentLength --output text 2>&1); rc=$?
@@ -38,7 +38,7 @@ url=$(aws "${CLIV[@]}" s3 presign "s3://$B/hello.txt" --expires-in 300 2>/dev/nu
 out=$(curl -sS --max-time 10 "${CURLV[@]}" "$url" 2>&1); rc=$?
 [ $rc = 0 ] && { [ "$out" = "$(cat /tmp/hello.txt)" ] && out="presigned GET bytes match (host $(echo "$url" | sed -E 's#^[a-z]+://([^/]+).*#\1#'))" || { out="presigned GET returned: $(echo "$out" | head -c 160)"; rc=99; }; }
 row curl s3.presigned-get "$rc" "$out"
-Q=$(aws "${CLIV[@]}" sqs create-queue --queue-name "q-$CASE-cli" --query QueueUrl --output text 2>&1); rc=$?; row cli sqs.create-queue "$rc" "$(echo "$Q" | last)"
+Q=$(aws "${CLIV[@]}" sqs create-queue --queue-name "q-$c-cli" --query QueueUrl --output text 2>&1); rc=$?; row cli sqs.create-queue "$rc" "$(echo "$Q" | last)"
 Q=$(echo "$Q" | last)
 out=$(aws "${CLIV[@]}" sqs send-message --queue-url "$Q" --message-body "msg-$CASE" --query MessageId --output text 2>&1); rc=$?; row cli sqs.send-message "$rc" "$(echo "$out" | last)"
 out=$(aws "${CLIV[@]}" sqs receive-message --queue-url "$Q" --wait-time-seconds 2 --query 'Messages[0].Body' --output text 2>&1); rc=$?
