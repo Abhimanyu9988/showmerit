@@ -126,14 +126,14 @@ def verified_line(rec):
         return None
     p, n = rec["pinned"], rec["newest"]
     if p["passed"] is None:
-        return "Not run", "The check didn't report a result on this run.", False
+        return "Not run", "The check didn't finish on this run, so there is no result.", False
     pinned = ("Works" if p["passed"] else "Broke") + " with its pinned versions" + (f" ({version_text(p['versions'])})" if p["versions"] else "")
     if not p["passed"] and p["step"]:
         pinned += f", at step: {p['step']}"
     if n.get("same_as_pinned"):
         newest, newest_failed = "Nothing it pins has a newer release.", False
     elif n["passed"] is None:
-        newest, newest_failed = "The newest-versions run didn't report a result.", False
+        newest, newest_failed = "The newest-versions run didn't finish, so there is no result for it.", False
     else:
         newest_failed = not n["passed"]
         newest = ("Works" if n["passed"] else "Broke") + f" with the newest ({version_text(n['versions'])})"

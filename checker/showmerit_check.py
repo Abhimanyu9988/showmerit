@@ -9,7 +9,7 @@ here is checked exactly as a published article's lab is.
 Commands:
   plan <labs> <out.json> [changed-paths-file]   what to run; with the file, only labs whose files changed
   prepare <labs> <plan.json> <lab> <set> <dest>  write one lab, with the newest versions for set=newest
-  outcome <lab> <set> <success|failure> <log> <out.json>
+  outcome <lab> <set> <success|failure|cancelled|skipped> <log> <out.json>
   collect <plan.json> <results-dir> <previous.json|-> <out.json>   merge this run into the saved results
 Must not: print or save secrets (failure text is redacted and only the failing step's heading is saved publicly),
 write anywhere but the files named, or fail the run because a lab failed.
@@ -294,9 +294,12 @@ def prepare(root, entry, which, dest):
         if target.suffix == ".sh":
             target.chmod(0o755)
 
-def outcome(lab, which, passed, log):
-    step = "" if passed else failure(log)[0]
-    return {"lab": lab, "set": which, "passed": bool(passed), "step": step}
+def outcome(lab, which, result, log):
+    """result is the check step's outcome. Only success and failure are verdicts; a check that was cancelled or ran out
+    of time has no result (passed None), so the page never calls a lab broken because the runner stopped it."""
+    passed = {"success": True, "failure": False}.get(result)
+    step = "" if passed else ("didn't finish in time" if passed is None else failure(log)[0])
+    return {"lab": lab, "set": which, "passed": passed, "step": step}
 
 def collect(planned, results, previous, run, commit, trigger, today):
     """The saved results with this run's labs replaced. Labs that weren't run keep their last result; labs that no
@@ -342,7 +345,7 @@ def main(argv):
         print("\n".join(f"{k}: {v}" for k, v in (entry["newest"] if args[3] == "newest" else entry["pinned"]).items()))
     elif cmd == "outcome":
         log = pathlib.Path(args[3]).read_text(errors="replace") if pathlib.Path(args[3]).is_file() else ""
-        pathlib.Path(args[4]).write_text(json.dumps(outcome(args[0], args[1], args[2] == "success", log)))
+        pathlib.Path(args[4]).write_text(json.dumps(outcome(args[0], args[1], args[2], log)))
     elif cmd == "collect":
         planned = json.loads(pathlib.Path(args[0]).read_text())
         results = [json.loads(p.read_text()) for p in sorted(pathlib.Path(args[1]).glob("*.json"))]

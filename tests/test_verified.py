@@ -54,7 +54,9 @@ check("checker: this run's result is saved with versions and the failing step",
       merged["labs"]["a-lab"]["newest"] == {"versions": {"agent": "2.34.0"}, "passed": False, "step": "start the app"}
       and merged["labs"]["a-lab"]["pinned"]["passed"] is True)
 check("checker: a failure keeps only the step heading, redacted",
-      checker.outcome("x", "pinned", False, "== deploy\npassword=hunter2 error\nCHECK FAILED")["step"] == "deploy")
+      checker.outcome("x", "pinned", "failure", "== deploy\npassword=hunter2 error\nCHECK FAILED")["step"] == "deploy")
+check("checker: a check stopped by the runner has no verdict, not a failure",
+      checker.outcome("x", "pinned", "cancelled", "")["passed"] is None and checker.outcome("x", "pinned", "success", "")["passed"] is True)
 
 # ---------- cleaning what the page reads ----------
 good = merged["labs"]["a-lab"]
@@ -71,6 +73,10 @@ check("page: the checked count matches the list", "<h2>Checked labs (1)</h2>" in
 check("page: a newest-version break says which versions and where", "Broke with the newest (agent 2.34.0), at step: start the app" in html)
 check("page: a lab with no check is listed apart", "<h2>No check yet (1)</h2>" in html)
 check("page: every checked line links to its run", RUN in html)
+stopped = {**good, "pinned": {"versions": {}, "passed": None, "step": "didn't finish in time"}}
+check("page: a check that didn't finish says so and isn't called broken",
+      "Not run" in build.verified_page({"name": "A", "slug": "abhimanyu"}, {"a-lab": stopped}) and
+      'class="stub broke"' not in build.verified_page({"name": "A", "slug": "abhimanyu"}, {"a-lab": stopped}))
 
 print(f"{len(failures)} failed" if failures else "ALL PASSED")
 sys.exit(1 if failures else 0)

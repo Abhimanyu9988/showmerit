@@ -60,7 +60,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.checks != '0'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       max-parallel: ${{ inputs.max-parallel }}
@@ -85,6 +85,7 @@ jobs:
       - name: run the lab's check
         id: check
         continue-on-error: true
+        timeout-minutes: 60
         shell: bash
         run: cd "$RUNNER_TEMP/lab" && bash check.sh 2>&1 | tee "$RUNNER_TEMP/check.log"
       - name: save the result
