@@ -1,0 +1,17 @@
+# Outside sources the article cites, with the facts taken from each (read 9 Dec 2026)
+https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/
+  Best-effort maintenance continues until March 2026; afterwards no further releases, no bugfixes and no updates to
+  resolve security vulnerabilities. SIG Network and the Security Response Committee recommend migrating to Gateway API
+  or another Ingress controller.
+https://kubernetes.io/blog/2026/01/29/ingress-nginx-statement/
+  Statement from the Kubernetes Steering and Security Response Committees: in March 2026 Kubernetes retires Ingress
+  NGINX, "a piece of critical infrastructure for about half of cloud native environments"; none of the available
+  alternatives are direct drop-in replacements; migration requires planning and engineering time; staying on it after
+  retirement leaves users vulnerable to attack.
+https://kubernetes.io/blog/2026/03/20/ingress2gateway-1-0-release/
+  20 March 2026, SIG Network announces Ingress2Gateway 1.0. Before 1.0 it supported three Ingress-NGINX annotations;
+  1.0 supports over 30 common annotations (CORS, backend TLS, regex matching, path rewrite). Described as a migration
+  assistant, not a one-shot replacement.
+https://fetch.spec.whatwg.org/#cors-preflight-fetch
+  A CORS preflight succeeds when the response is an "ok status" (any status in the range 200 to 299), so 200 and 204 are
+  both accepted.

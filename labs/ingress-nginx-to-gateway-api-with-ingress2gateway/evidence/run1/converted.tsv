@@ -1,0 +1,24 @@
+case	method	path	headers	nginx	gateway	same
+basic	GET	/	-	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+basic	GET	/hello/world?x=1	-	200|-|-|echo-a|/hello/world?x=1	200|-|-|echo-a|/hello/world?x=1	1
+rewrite	GET	/api/users	-	200|-|-|echo-a|/users	200|-|-|echo-a|/api/users	0
+rewrite	GET	/api	-	200|-|-|echo-a|/	200|-|-|echo-a|/api	0
+rewrite	GET	/api/users/7?x=1	-	200|-|-|echo-a|/users/7?x=1	200|-|-|echo-a|/api/users/7?x=1	0
+rewrite	GET	/apix	-	404|-|-|-|-	404|-|-|-|-	1
+fullpath	GET	/old	-	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+fullpath	GET	/old/page	-	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+redirect	GET	/anything	-	301|https://example.com/new|-|-|-	301|https://example.com/new|-|-|-	1
+redirect	GET	/anything?ref=mail	-	301|https://example.com/new|-|-|-	301|https://example.com/new?ref=mail|-|-|-	0
+cors	OPTIONS	/	Origin: https://app.example.com; Access-Control-Request-Method: GET	204|-|https://app.example.com|-|-	200|-|https://app.example.com|-|-	0
+cors	GET	/	Origin: https://app.example.com	200|-|https://app.example.com|echo-a|/	200|-|https://app.example.com|echo-a|/	1
+cors	GET	/	Origin: https://other.example.com	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+canary	GET	/	-	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+canary	GET	/	X-Canary: always	200|-|-|echo-b|/	200|-|-|echo-b|/	1
+canary	GET	/	X-Canary: never	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+canary	GET	/	X-Canary: yes	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+approot	GET	/	-	302|http://root.lab/app|-|-|-	302|http://root.lab/app|-|-|-	1
+approot	GET	/?a=1	-	302|http://root.lab/app|-|-|-	302|http://root.lab/app?a=1|-|-|-	0
+approot	GET	/app/x	-	200|-|-|echo-a|/app/x	200|-|-|echo-a|/app/x	1
+slash	GET	/docs	-	301|http://docs.lab/docs/|-|-|-	301|http://docs.lab/docs/|-|-|-	1
+slash	GET	/docs/	-	200|-|-|echo-a|/docs/	200|-|-|echo-a|/docs/	1
+slash	GET	/docs/intro	-	200|-|-|echo-a|/docs/intro	200|-|-|echo-a|/docs/intro	1

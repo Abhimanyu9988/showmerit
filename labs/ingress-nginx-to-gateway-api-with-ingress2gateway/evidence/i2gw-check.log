@@ -1,0 +1,69 @@
+# Summary of both GitHub Actions runs, copied from the files in run1/ and run2/ (no values typed by hand)
+== ci.txt
+result=success sha=557f22153251b1e152bd995150b8a5318103a68f run_id=47899553952 (evidence copied from the job logs' Print evidence step)
+== run1/run.log: versions
+== versions
+   ingress-nginx: controller-v1.15.1 | Envoy Gateway: v1.10.0 | ingress2gateway: v1.2.0
+   Server Version: v1.34.0 | v4.3.2+g8346aaa | go version go1.26.11 linux/amd64
+   started 2026-12-07T19:13:41Z
+== run2/run.log: versions
+== versions
+   ingress-nginx: controller-v1.15.1 | Envoy Gateway: v1.10.0 | ingress2gateway: v1.2.0
+   Server Version: v1.34.0 | v4.3.2+g8346aaa | go version go1.26.11 linux/amd64
+   started 2026-12-07T19:13:35Z
+== run1/converted.tsv (unchanged ingress2gateway output; same=1 means all five fields matched)
+case	method	path	headers	nginx	gateway	same
+basic	GET	/	-	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+basic	GET	/hello/world?x=1	-	200|-|-|echo-a|/hello/world?x=1	200|-|-|echo-a|/hello/world?x=1	1
+rewrite	GET	/api/users	-	200|-|-|echo-a|/users	200|-|-|echo-a|/api/users	0
+rewrite	GET	/api	-	200|-|-|echo-a|/	200|-|-|echo-a|/api	0
+rewrite	GET	/api/users/7?x=1	-	200|-|-|echo-a|/users/7?x=1	200|-|-|echo-a|/api/users/7?x=1	0
+rewrite	GET	/apix	-	404|-|-|-|-	404|-|-|-|-	1
+fullpath	GET	/old	-	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+fullpath	GET	/old/page	-	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+redirect	GET	/anything	-	301|https://example.com/new|-|-|-	301|https://example.com/new|-|-|-	1
+redirect	GET	/anything?ref=mail	-	301|https://example.com/new|-|-|-	301|https://example.com/new?ref=mail|-|-|-	0
+cors	OPTIONS	/	Origin: https://app.example.com; Access-Control-Request-Method: GET	204|-|https://app.example.com|-|-	200|-|https://app.example.com|-|-	0
+cors	GET	/	Origin: https://app.example.com	200|-|https://app.example.com|echo-a|/	200|-|https://app.example.com|echo-a|/	1
+cors	GET	/	Origin: https://other.example.com	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+canary	GET	/	-	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+canary	GET	/	X-Canary: always	200|-|-|echo-b|/	200|-|-|echo-b|/	1
+canary	GET	/	X-Canary: never	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+canary	GET	/	X-Canary: yes	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+approot	GET	/	-	302|http://root.lab/app|-|-|-	302|http://root.lab/app|-|-|-	1
+approot	GET	/?a=1	-	302|http://root.lab/app|-|-|-	302|http://root.lab/app?a=1|-|-|-	0
+approot	GET	/app/x	-	200|-|-|echo-a|/app/x	200|-|-|echo-a|/app/x	1
+slash	GET	/docs	-	301|http://docs.lab/docs/|-|-|-	301|http://docs.lab/docs/|-|-|-	1
+slash	GET	/docs/	-	200|-|-|echo-a|/docs/	200|-|-|echo-a|/docs/	1
+slash	GET	/docs/intro	-	200|-|-|echo-a|/docs/intro	200|-|-|echo-a|/docs/intro	1
+   matched: 17 of 23
+== run1/fixed.tsv (after the rewrite fix)
+case	method	path	headers	nginx	gateway	same
+rewrite	GET	/api/users	-	200|-|-|echo-a|/users	200|-|-|echo-a|/users	1
+rewrite	GET	/api	-	200|-|-|echo-a|/	200|-|-|echo-a|/	1
+rewrite	GET	/api/users/7?x=1	-	200|-|-|echo-a|/users/7?x=1	200|-|-|echo-a|/users/7?x=1	1
+rewrite	GET	/apix	-	404|-|-|-|-	404|-|-|-|-	1
+   matched: 4 of 4
+== run1/converted.tsv and run2/converted.tsv: identical
+== run1/fixed.tsv and run2/fixed.tsv: identical
+== run1/gateway-api.yaml and run2/gateway-api.yaml: same 9 objects, printed in a different order (compared as sorted, parsed YAML documents)
+== rewrite-fix.json rules (run1)
+[{"backendRefs": [{"group": "", "kind": "Service", "name": "echo-a", "port": 80, "weight": 1}], "matches": [{"path": {"type": "PathPrefix", "value": "/api"}}], "filters": [{"type": "URLRewrite", "urlRewrite": {"path": {"type": "ReplacePrefixMatch", "replacePrefixMatch": "/"}}}]}]
+== converted rewrite match (run1 gateway-api.yaml)
+131:        type: RegularExpression
+132-        value: (?i)/old.*
+--
+177:        type: RegularExpression
+178-        value: (?i)/api(/|$)(.*).*
+== ingress2gateway-notes.txt (run1), colour codes removed, one line per note
+      1 │  Failed to apply metadata.annotations."nginx.ingress.kubernetes.io/rewrite-target" from rewrite-target from Ingress lab/rewrite: Path rewrites with capture group references are not supported
+      1 │  Gateway API does not support configuring URL normalization (RFC 3986, Section 6). Please check if this matters for your use case and consult implementation-specific details.
+      1 │  Ingress NGINX serves TLS traffic for host "basic.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+      1 │  Ingress NGINX serves TLS traffic for host "canary.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+      1 │  Ingress NGINX serves TLS traffic for host "cors.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+      1 │  Ingress NGINX serves TLS traffic for host "docs.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+      1 │  Ingress NGINX serves TLS traffic for host "full.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+      1 │  Ingress NGINX serves TLS traffic for host "redirect.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+      1 │  Ingress NGINX serves TLS traffic for host "rewrite.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+      1 │  Ingress NGINX serves TLS traffic for host "root.lab" with a self-signed certificate. This behavior will not be translated and the host will not be accessible via HTTPS.
+      2 │  Using case-insensitive regex path matches. You may want to change this.
