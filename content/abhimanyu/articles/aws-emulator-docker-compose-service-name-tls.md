@@ -1,6 +1,7 @@
 ---
-title: 'AWS Emulator in Docker Compose: Calling https://aws:9297 by Service Name'
-description: Run AWS Emulator as its own Docker Compose service and a test container can't reach it at https://aws:9297.
+title: 'AWS Emulator in Docker Compose: Why https://aws:9297 Fails, What Works'
+description: Run AWS Emulator as its own Docker Compose service, and a test container can't call it at https://aws:9297
+  with certificate checks on.
   I ran five setups on AWS Emulator 1.0.1166, the same 15 checks in each (a health check, then S3 and SQS calls with AWS
   CLI v2 and again with boto3), on two GitHub runners.
   The default start listens on 127.0.0.1 only; --bind 0.0.0.0 gets past that but the certificate has no name for aws.
@@ -21,14 +22,14 @@ laptop_text: Builds two Amazon Linux 2023 images (AWS Emulator, and a client wit
   everything. Free, no AWS account. Needs Docker with Compose v2; about a minute once the images are built.
 linkedin: |-
   AWS Emulator in Docker Compose: https://aws:9297 fails.
-  0 of 15 checks by default, 0 of 15 with --bind 0.0.0.0. Two setups got 15 of 15.
+  With TLS checks on: 0 of 15 by default, 0 of 15 with --bind 0.0.0.0.
 
   The layout
-  AWS Emulator as one Compose service, aws. Tests in a second container call https://aws:9297, the emulator's CA shared through a volume. The same 15 checks every time: a health check, then S3 put and get, a presigned GET, SQS send and receive, with AWS CLI v2 and again with boto3.
+  AWS Emulator as one Compose service, aws. Tests in a second container call https://aws:9297, the emulator's CA shared through a volume. The same 15 checks every time: a health check, then with AWS CLI v2 and again with boto3, S3 create-bucket, put, get and a presigned GET, and SQS create-queue, send and receive.
 
   Why it fails twice
   ↳ By default the emulator listens on 127.0.0.1 only. From another container: "Could not connect".
-  ↳ Start it with --bind 0.0.0.0 and it's reachable, but its certificate only names localhost, 127.0.0.1 and ::1. Every call: "hostname 'aws' doesn't match".
+  ↳ With --bind 0.0.0.0 it's reachable, but the certificate only names localhost, 127.0.0.1 and ::1: "hostname 'aws' doesn't match".
 
   What worked
   1. network_mode: "service:aws" on the test container, endpoint https://127.0.0.1:9297. 15 of 15, certificate checks on.
@@ -54,7 +55,8 @@ its reporter says the workarounds this layout needs today are why their team has
 I wanted to know what actually happens in that layout on today's emulator, and which setups work without turning off
 certificate checks. So I ran the same 15 checks in five setups.
 
-**On AWS Emulator 1.0.1166, calling `https://aws:9297` from another container failed all 15 checks, for two different
+**On AWS Emulator 1.0.1166, with certificate checks on, calling `https://aws:9297` from another container failed all 15
+checks, for two different
 reasons in a row.** By default the emulator listens on 127.0.0.1 only, so nothing answers on `aws:9297`. Started with
 `--bind 0.0.0.0` it answers, but its certificate names only `localhost`, `127.0.0.1` and `::1`, so every call fails the
 hostname check. Putting the test container in the emulator's network namespace passed 15 of 15 with certificate checks
@@ -84,7 +86,7 @@ on. The socat front from the issue also passed 15 of 15, over plain HTTP between
   `http://aws:4566`. Traffic between the containers is then plain HTTP, and socat skips the check on its own loopback
   hop, so keep it to a private test network. It needs `socat` in the image.
 - **Share `ca.pem` at run time.** The certificate changed across a container restart in both runs, so a copy baked into
-  a test image goes stale. In case B the client read it from a named volume on `/root/.aws/emulator`.
+  a test image goes stale. In case B the client read it from the `emu` volume (the emulator's `/root/.aws/emulator`, mounted at `/emu`).
 - **Keep TLS verification on in test code.** `--no-verify-ssl` or `verify=False` made the calls pass, and would also
   hide a real certificate problem if the same code ever points somewhere else.
 
@@ -184,7 +186,7 @@ Address:0:0:0:0:0:0:0:1`.
 **Restart.** The `ca.pem` sha256 changed when the container restarted on the same volume, in both runs (for example
 `567d40488989f631` → `49529b916316120b` in run 1). The lab compared one restart per run.
 
-**One detail in SQS.** `create-queue` returned a queue URL on `https://127.0.0.1:9297/000000000000/...` in every case,
+**One detail in SQS.** `create-queue` returned a queue URL on `https://127.0.0.1:9297/000000000000/...` in every case where it ran (B, C and E),
 including through `aws:4566` and `aws:9297`. With AWS CLI 2.38.0 and boto3 1.42.97, send and receive still worked with
 that URL passed as `QueueUrl`, through the endpoint each case configured. If your code reads the host out of a queue
 URL, check it in this layout.
