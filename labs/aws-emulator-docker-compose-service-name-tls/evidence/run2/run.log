@@ -1,0 +1,239 @@
+== build (Amazon Linux 2023: emulator image with the AWS Emulator RPM; client image with AWS CLI v2 and boto3)
+ Image emu-lab-client-ns Building 
+ Image emu-lab-aws Building 
+ Image emu-lab-client Building 
+ Image emu-lab-client Built 
+ Image emu-lab-client-ns Built 
+ Image emu-lab-aws Built 
+ Network emu-lab_default Creating 
+ Network emu-lab_default Created 
+ Volume emu-lab_emu Creating 
+ Volume emu-lab_emu Created 
+ Container emu-lab-aws-1 Creating 
+ Container emu-lab-aws-1 Created 
+ Container emu-lab-aws-1 Starting 
+ Container emu-lab-aws-1 Started 
+ Container emu-lab-aws-1 Waiting 
+ Container emu-lab-aws-1 Healthy 
+== emulator facts
+   GitHub run: 48303302167 | runner: GitHub Actions 1000009795 | started 2026-12-09T12:38:20Z
+   Version: 1.0.1166
+   Release date: 2026.12.09
+   Commit: 2e7e466d433060585e16a01326de041d1f31e661
+-- aws-emulator --help
+   Usage: <emulator> [OPTIONS]
+     Starts an instance of the AWS Emulator.
+   
+   Global options:
+     -b, --bind <ip>            Address to bind. Default: 127.0.0.1 (EMULATOR_BIND_ADDRESS).
+     -p, --port <port>          Port to listen on; 0 picks a free one. Default: 9297
+                                (EMULATOR_DATA_PORT).
+     -h, --help                 Display this help.
+     -v, --version              Display the emulator version, release date and commit.
+     -t, --telemetry on|off     Usage telemetry for this run. Default: on; off always wins over
+                                EMULATOR_TELEMETRY and the config file, on cannot override them.
+     -a, --auth on|off          Require SigV4 signatures with this run's keys, written to
+                                <port>/emulator_credentials in its home folder. Default: on.
+     --idle-timeout <seconds>   Emulator exits after <seconds> without an API call.
+   
+   Admin routes:
+     GET /__admin/health
+         Return code of 200 indicates emulator working correctly.
+-- files the RPM installs (docs, config)
+   /opt/aws-emulator/THIRD_PARTY_LICENSES
+   /opt/aws-emulator/bin/aws-emulator
+   /usr/bin/aws-emulator
+-- listening sockets in the emulator container
+   LISTEN 0      4096   127.0.0.11:32887 0.0.0.0:*
+   LISTEN 0      128     127.0.0.1:9297  0.0.0.0:*
+-- emulator folder (shared with clients through the emu volume)
+   /root/.aws/emulator:
+   total 8
+   drwx------ 2 root root 4096 Dec  9 12:38 9297
+   drwxr-xr-x 2 root root 4096 Dec  9 12:38 telemetry
+   
+   /root/.aws/emulator/9297:
+   total 16
+   -rw------- 1 root root 566 Dec  9 12:38 ca.pem
+   -rw------- 1 root root 143 Dec  9 12:38 config
+   -rw------- 1 root root 116 Dec  9 12:38 emulator_credentials
+   -rw------- 1 root root 550 Dec  9 12:38 truststore.p12
+-- client config file the emulator wrote (/root/.aws/emulator/9297/config)
+   [default]
+   region = us-east-1
+   endpoint_url = https://127.0.0.1:9297
+   ca_bundle = /root/.aws/emulator/9297/ca.pem
+   s3 =
+     signature_version = s3v4
+-- emulator config.toml (if any)
+      (none)
+-- CA certificate: subject alternative names
+   X509v3 Subject Alternative Name: 
+       DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1
+   -- served certificate:
+   subject=CN=rcgen self signed cert
+   issuer=CN=rcgen self signed cert
+   sha256 Fingerprint=F6:EE:D2:73:A0:38:7F:8B:3D:3E:EB:0C:43:65:C3:17:9C:1A:62:1E:42:38:E3:34:3E:91:5E:09:D6:9D:51:A4
+   X509v3 Subject Alternative Name: 
+       DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1
+
+######## case A: client -> https://aws:9297 (verify: ca)
+ops.sh: line 24: hostname: command not found
+== case A: endpoint https://aws:9297, TLS verify: ca, container , python boto3 1.42.97 botocore 1.42.97
+   aws-cli/2.38.0 Python/3.9.25 Linux/7.0.0-1020-azure source/x86_64.amzn.2023
+   name lookup of the endpoint host: 172.18.0.2      aws
+   results:
+     A	curl	health	7	curl: (7) Failed to connect to aws:9297 after 10 ms: Could not connect to server 
+     A	cli	s3.create-bucket	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-A-cli" 
+     A	cli	s3.put-object	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-A-cli/hello.txt" 
+     A	cli	s3.get-object	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-A-cli/hello.txt" 
+     A	curl	s3.presigned-get	7	curl: (7) Failed to connect to aws:9297 after 5 ms: Could not connect to server 
+     A	cli	sqs.create-queue	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+     A	cli	sqs.send-message	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+     A	cli	sqs.receive-message	255	 aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+     A	boto3	s3.create-bucket	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-A-boto3"
+     A	boto3	s3.put-object	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-A-boto3/hello.txt"
+     A	boto3	s3.get-object	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-A-boto3/hello.txt"
+     A	boto3	s3.presigned-get	1	URLError: <urlopen error [Errno 111] Connection refused>
+     A	boto3	sqs.create-queue	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+     A	boto3	sqs.send-message	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+     A	boto3	sqs.receive-message	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+
+######## case B: client-ns -> https://127.0.0.1:9297 (verify: ca)
+ops.sh: line 24: hostname: command not found
+== case B: endpoint https://127.0.0.1:9297, TLS verify: ca, container , python boto3 1.42.97 botocore 1.42.97
+   aws-cli/2.38.0 Python/3.9.25 Linux/7.0.0-1020-azure source/x86_64.amzn.2023
+   name lookup of the endpoint host: 127.0.0.1       localhost
+   results:
+     B	curl	health	0	ok 
+     B	cli	s3.create-bucket	254	aws: [ERROR]: An error occurred (InvalidBucketName) when calling the CreateBucket operation: The specified bucket is not valid. 
+     B	cli	s3.put-object	254	aws: [ERROR]: An error occurred (NoSuchBucket) when calling the PutObject operation: The specified bucket does not exist 
+     B	cli	s3.get-object	254	aws: [ERROR]: An error occurred (NoSuchBucket) when calling the GetObject operation: The specified bucket does not exist 
+     B	curl	s3.presigned-get	99	presigned GET returned: <Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist</Message><BucketName>b-B-cli</BucketName><RequestId>00017UDEU8U4POOS</RequestId><Ho 
+     B	cli	sqs.create-queue	0	https://127.0.0.1:9297/000000000000/q-B-cli 
+     B	cli	sqs.send-message	0	96862928-c641-40c2-8d1f-035d4822f609 
+     B	cli	sqs.receive-message	0	body matches 
+     B	boto3	s3.create-bucket	1	ClientError: An error occurred (InvalidBucketName) when calling the CreateBucket operation: The specified bucket is not valid.
+     B	boto3	s3.put-object	1	NoSuchBucket: An error occurred (NoSuchBucket) when calling the PutObject operation: The specified bucket does not exist
+     B	boto3	s3.get-object	1	NoSuchBucket: An error occurred (NoSuchBucket) when calling the GetObject operation: The specified bucket does not exist
+     B	boto3	s3.presigned-get	1	HTTPError: HTTP Error 404: Not Found
+     B	boto3	sqs.create-queue	0	https://127.0.0.1:9297/000000000000/q-B-boto3
+     B	boto3	sqs.send-message	0	95198fbc-f4cf-4910-a8b6-51b47f9c4a50
+     B	boto3	sqs.receive-message	0	body matches
+
+== socat front (the workaround in #23): http://aws:4566 -> https://127.0.0.1:9297 inside the emulator container
+   LISTEN 0      4096   127.0.0.11:32887 0.0.0.0:*
+   LISTEN 0      128     127.0.0.1:9297  0.0.0.0:*
+   LISTEN 0      5         0.0.0.0:4566  0.0.0.0:*
+
+######## case C: client -> http://aws:4566 (verify: ca)
+ops.sh: line 24: hostname: command not found
+== case C: endpoint http://aws:4566, TLS verify: ca, container , python boto3 1.42.97 botocore 1.42.97
+   aws-cli/2.38.0 Python/3.9.25 Linux/7.0.0-1020-azure source/x86_64.amzn.2023
+   name lookup of the endpoint host: 172.18.0.2      aws
+   results:
+     C	curl	health	0	ok 
+     C	cli	s3.create-bucket	254	aws: [ERROR]: An error occurred (InvalidBucketName) when calling the CreateBucket operation: The specified bucket is not valid. 
+     C	cli	s3.put-object	254	aws: [ERROR]: An error occurred (NoSuchBucket) when calling the PutObject operation: The specified bucket does not exist 
+     C	cli	s3.get-object	254	aws: [ERROR]: An error occurred (NoSuchBucket) when calling the GetObject operation: The specified bucket does not exist 
+     C	curl	s3.presigned-get	99	presigned GET returned: <Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist</Message><BucketName>b-C-cli</BucketName><RequestId>00049GAXXUXGHWEQ</RequestId><Ho 
+     C	cli	sqs.create-queue	0	https://127.0.0.1:9297/000000000000/q-C-cli 
+     C	cli	sqs.send-message	0	10aa5bb3-eae8-44b8-b662-9e493bcff365 
+     C	cli	sqs.receive-message	0	body matches 
+     C	boto3	s3.create-bucket	1	ClientError: An error occurred (InvalidBucketName) when calling the CreateBucket operation: The specified bucket is not valid.
+     C	boto3	s3.put-object	1	NoSuchBucket: An error occurred (NoSuchBucket) when calling the PutObject operation: The specified bucket does not exist
+     C	boto3	s3.get-object	1	NoSuchBucket: An error occurred (NoSuchBucket) when calling the GetObject operation: The specified bucket does not exist
+     C	boto3	s3.presigned-get	1	HTTPError: HTTP Error 404: Not Found
+     C	boto3	sqs.create-queue	0	https://127.0.0.1:9297/000000000000/q-C-boto3
+     C	boto3	sqs.send-message	0	f4071568-a453-4ac7-89b7-17c7f1d20572
+     C	boto3	sqs.receive-message	0	body matches
+
+######## case E: client -> https://aws:9297 (verify: off)
+ops.sh: line 24: hostname: command not found
+== case E: endpoint https://aws:9297, TLS verify: off, container , python boto3 1.42.97 botocore 1.42.97
+   aws-cli/2.38.0 Python/3.9.25 Linux/7.0.0-1020-azure source/x86_64.amzn.2023
+   name lookup of the endpoint host: 172.18.0.2      aws
+   results:
+     E	curl	health	7	curl: (7) Failed to connect to aws:9297 after 2 ms: Could not connect to server 
+     E	cli	s3.create-bucket	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-E-cli" 
+     E	cli	s3.put-object	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-E-cli/hello.txt" 
+     E	cli	s3.get-object	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-E-cli/hello.txt" 
+     E	curl	s3.presigned-get	7	curl: (7) Failed to connect to aws:9297 after 4 ms: Could not connect to server 
+     E	cli	sqs.create-queue	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+     E	cli	sqs.send-message	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+     E	cli	sqs.receive-message	255	 aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+     E	boto3	s3.create-bucket	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-E-boto3"
+     E	boto3	s3.put-object	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-E-boto3/hello.txt"
+     E	boto3	s3.get-object	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-E-boto3/hello.txt"
+     E	boto3	s3.presigned-get	1	URLError: <urlopen error [Errno 111] Connection refused>
+     E	boto3	sqs.create-queue	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+     E	boto3	sqs.send-message	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+     E	boto3	sqs.receive-message	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+
+== restart the emulator container (same volume): does the CA certificate change?
+   ca.pem sha256 before restart: 3de140a25d104fe8 | after: f33c89d5023b1760 | changed
+
+== results
+case     tool   call                 exit  detail
+A        curl   health               7     curl: (7) Failed to connect to aws:9297 after 10 ms: Could not connect to server 
+A        cli    s3.create-bucket     255   aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-A-cli" 
+A        cli    s3.put-object        255   aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-A-cli/hello.txt" 
+A        cli    s3.get-object        255   aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-A-cli/hello.txt" 
+A        curl   s3.presigned-get     7     curl: (7) Failed to connect to aws:9297 after 5 ms: Could not connect to server 
+A        cli    sqs.create-queue     255   aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+A        cli    sqs.send-message     255   aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+A        cli    sqs.receive-message  255    aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+A        boto3  s3.create-bucket     1     EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-A-boto3"
+A        boto3  s3.put-object        1     EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-A-boto3/hello.txt"
+A        boto3  s3.get-object        1     EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-A-boto3/hello.txt"
+A        boto3  s3.presigned-get     1     URLError: <urlopen error [Errno 111] Connection refused>
+A        boto3  sqs.create-queue     1     EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+A        boto3  sqs.send-message     1     EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+A        boto3  sqs.receive-message  1     EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+B        curl   health               0     ok 
+B        cli    s3.create-bucket     254   aws: [ERROR]: An error occurred (InvalidBucketName) when calling the CreateBucket operation: The specified bucket is not valid. 
+B        cli    s3.put-object        254   aws: [ERROR]: An error occurred (NoSuchBucket) when calling the PutObject operation: The specified bucket does not exist 
+B        cli    s3.get-object        254   aws: [ERROR]: An error occurred (NoSuchBucket) when calling the GetObject operation: The specified bucket does not exist 
+B        curl   s3.presigned-get     99    presigned GET returned: <Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist</Message><BucketName>b-B-cli</BucketName><RequestId>0001
+B        cli    sqs.create-queue     0     https://127.0.0.1:9297/000000000000/q-B-cli 
+B        cli    sqs.send-message     0     96862928-c641-40c2-8d1f-035d4822f609 
+B        cli    sqs.receive-message  0     body matches 
+B        boto3  s3.create-bucket     1     ClientError: An error occurred (InvalidBucketName) when calling the CreateBucket operation: The specified bucket is not valid.
+B        boto3  s3.put-object        1     NoSuchBucket: An error occurred (NoSuchBucket) when calling the PutObject operation: The specified bucket does not exist
+B        boto3  s3.get-object        1     NoSuchBucket: An error occurred (NoSuchBucket) when calling the GetObject operation: The specified bucket does not exist
+B        boto3  s3.presigned-get     1     HTTPError: HTTP Error 404: Not Found
+B        boto3  sqs.create-queue     0     https://127.0.0.1:9297/000000000000/q-B-boto3
+B        boto3  sqs.send-message     0     95198fbc-f4cf-4910-a8b6-51b47f9c4a50
+B        boto3  sqs.receive-message  0     body matches
+C        curl   health               0     ok 
+C        cli    s3.create-bucket     254   aws: [ERROR]: An error occurred (InvalidBucketName) when calling the CreateBucket operation: The specified bucket is not valid. 
+C        cli    s3.put-object        254   aws: [ERROR]: An error occurred (NoSuchBucket) when calling the PutObject operation: The specified bucket does not exist 
+C        cli    s3.get-object        254   aws: [ERROR]: An error occurred (NoSuchBucket) when calling the GetObject operation: The specified bucket does not exist 
+C        curl   s3.presigned-get     99    presigned GET returned: <Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist</Message><BucketName>b-C-cli</BucketName><RequestId>0004
+C        cli    sqs.create-queue     0     https://127.0.0.1:9297/000000000000/q-C-cli 
+C        cli    sqs.send-message     0     10aa5bb3-eae8-44b8-b662-9e493bcff365 
+C        cli    sqs.receive-message  0     body matches 
+C        boto3  s3.create-bucket     1     ClientError: An error occurred (InvalidBucketName) when calling the CreateBucket operation: The specified bucket is not valid.
+C        boto3  s3.put-object        1     NoSuchBucket: An error occurred (NoSuchBucket) when calling the PutObject operation: The specified bucket does not exist
+C        boto3  s3.get-object        1     NoSuchBucket: An error occurred (NoSuchBucket) when calling the GetObject operation: The specified bucket does not exist
+C        boto3  s3.presigned-get     1     HTTPError: HTTP Error 404: Not Found
+C        boto3  sqs.create-queue     0     https://127.0.0.1:9297/000000000000/q-C-boto3
+C        boto3  sqs.send-message     0     f4071568-a453-4ac7-89b7-17c7f1d20572
+C        boto3  sqs.receive-message  0     body matches
+E        curl   health               7     curl: (7) Failed to connect to aws:9297 after 2 ms: Could not connect to server 
+E        cli    s3.create-bucket     255   aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-E-cli" 
+E        cli    s3.put-object        255   aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-E-cli/hello.txt" 
+E        cli    s3.get-object        255   aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-E-cli/hello.txt" 
+E        curl   s3.presigned-get     7     curl: (7) Failed to connect to aws:9297 after 4 ms: Could not connect to server 
+E        cli    sqs.create-queue     255   aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+E        cli    sqs.send-message     255   aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+E        cli    sqs.receive-message  255    aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+E        boto3  s3.create-bucket     1     EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-E-boto3"
+E        boto3  s3.put-object        1     EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-E-boto3/hello.txt"
+E        boto3  s3.get-object        1     EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-E-boto3/hello.txt"
+E        boto3  s3.presigned-get     1     URLError: <urlopen error [Errno 111] Connection refused>
+E        boto3  sqs.create-queue     1     EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+E        boto3  sqs.send-message     1     EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+E        boto3  sqs.receive-message  1     EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+restart  -      ca.pem-sha256        1     3de140a25d104fe8 -> f33c89d5023b1760
+finished 2026-12-09T12:39:14Z
