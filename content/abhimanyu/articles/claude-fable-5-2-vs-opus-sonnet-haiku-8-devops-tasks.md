@@ -145,8 +145,8 @@ millicores, not 2,250) and a regex that must accept a 63-character name and reje
 $0.128 before a single output token, just over half of its run 1 cost, and Haiku $0.0016. The 400 event lines alone were
 13,140 of those tokens, or $0.105 on Fable. If your prompts carry logs, input price matters as much as output price.
 
-**More words, smaller bill.** Haiku produced the most output tokens (4,138 in run 1, 4,219 in run 2), and Fable the fewest
-(2,892 and 3,300). The token counts are what the API's `usage` field reported. At an 80 times lower output price, writing
+**More words, smaller bill.** Haiku produced the most output tokens in both runs (4,138 in run 1, 4,219 in run 2). Fable
+wrote the fewest in run 1 (2,892); in run 2 Sonnet did (3,252, against Fable's 3,300). The token counts are what the API's `usage` field reported. At an 80 times lower output price, writing
 more still cost Haiku far less.
 
 The slowest single answer per model, run 1: Fable 7.9 s, Opus 9.3 s, Sonnet 5.2 s, Haiku 3.6 s. Those times are
