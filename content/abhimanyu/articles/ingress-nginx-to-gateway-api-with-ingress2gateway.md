@@ -17,7 +17,7 @@ laptop_text: Makes a throwaway kind cluster, installs Ingress NGINX, Envoy Gatew
   setups, sends the same 23 requests to both controllers, compares every answer, applies the rewrite fix, and deletes the
   cluster. Free, no cloud account. Needs Docker, kind, kubectl, helm, jq, curl and Go.
 ---
-Every request that reaches an app in Kubernetes walks through a front door first. For about half of cloud native
+Web traffic coming into a Kubernetes cluster usually walks through a front door first. For about half of cloud native
 environments, that door has been Ingress NGINX. In March 2026 the Kubernetes project retired it: no more releases, no
 bug fixes, no security patches. The Kubernetes Steering and Security Response Committees put it plainly: none of the
 alternatives is a drop-in replacement, and moving takes planning.
@@ -33,8 +33,9 @@ warned about itself, and one Gateway API rule made them match (4 of 4). Three sm
 so they're worth one test each before you cut over.
 
 **TL;DR**
-- **Matched out of the box:** a plain host, a full-path rewrite, a permanent redirect, CORS on real requests, a header
-  canary (all 4 requests, including the "never" and an unknown value), app-root and a trailing-slash redirect.
+- **Matched out of the box, every request:** a plain host, a full-path rewrite, CORS on real (non-preflight) requests,
+  a header canary (all 4 requests, including `never` and an unknown value) and a trailing-slash path. The permanent
+  redirect and app-root matched too, except when the request carried a query string.
 - **Flagged by the tool:** `rewrite-target: /$2` with a regex capture group. Unchanged output, the app saw `/api/users`
   instead of `/users` (3 requests). ingress2gateway printed `Path rewrites with capture group references are not supported`.
   **Fix:** PathPrefix `/api` + URLRewrite `ReplacePrefixMatch: /`, then 4 of 4 matched.
@@ -42,7 +43,7 @@ so they're worth one test each before you cut over.
   `https://example.com/new?ref=mail`, Ingress NGINX sent `https://example.com/new`; same for app-root), and the CORS
   preflight answered `200` instead of `204`, with the same allowed origin.
 - **Setup:** Ingress NGINX **controller-v1.15.1**, Envoy Gateway **v1.10.0**, ingress2gateway **v1.2.0** with default
-  flags, kind 0.30.0 (Kubernetes v1.34.0), 2 runs on separate GitHub runners, identical. Plain HTTP only.
+  flags, a kind cluster (Kubernetes v1.34.0), 2 runs with identical results. Plain HTTP only.
 
 ## Before you migrate: four checks from this lab
 
@@ -62,7 +63,7 @@ The [retirement announcement](https://kubernetes.io/blog/2025/11/11/ingress-ngin
 March 2026, no further releases, bug fixes or security updates. The January
 [statement from the Steering and Security Response Committees](https://kubernetes.io/blog/2026/01/29/ingress-nginx-statement/)
 calls Ingress NGINX critical infrastructure for about half of cloud native environments and says staying on it leaves
-users exposed. Existing installs keep running, which is exactly why many are still in place.
+users exposed.
 
 [Ingress2Gateway 1.0](https://kubernetes.io/blog/2026/03/20/ingress2gateway-1-0-release/), released by SIG Network on
 20 March 2026, went from 3 supported Ingress NGINX annotations to over 30, and describes itself as a migration assistant,
@@ -98,9 +99,9 @@ which:
    `Access-Control-Allow-Origin`, which app answered, and the path the app saw.
 5. Applies the fix for the flagged rewrite and sends those 4 requests again.
 
-GitHub Actions ran it twice on separate runners
+GitHub Actions ran it twice
 ([run 47899553952](https://github.com/Abhimanyu9988/showmerit/actions/runs/47899553952)); both runs produced the same
-results, row for row.
+results, row for row, and the same 9 Gateway API objects.
 
 ## What the requests showed
 
@@ -122,9 +123,9 @@ The full table, both runs, is in
 [`run1/converted.tsv`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/ingress-nginx-to-gateway-api-with-ingress2gateway/evidence/run1/converted.tsv)
 and [`run2/converted.tsv`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/ingress-nginx-to-gateway-api-with-ingress2gateway/evidence/run2/converted.tsv).
 
-The canary result is the one I expected to break, and it didn't. Ingress NGINX's `canary-by-header` sends traffic to
-the canary only for the value `always`; `never` and any other value go to the main app. The converted route did the
-same for all four requests: `echo-b` for `always`, `echo-a` for no header, `never` and `yes`.
+The canary result is the one I expected to break, and it didn't. With `canary-by-header`, Ingress NGINX sent the
+request to the canary for `X-Canary: always` and to the main app for no header, `never` and `yes`. The converted route
+did the same for all four: `echo-b` for `always`, `echo-a` for the other three.
 
 ## The rewrite, and the fix
 
