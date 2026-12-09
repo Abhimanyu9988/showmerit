@@ -52,7 +52,7 @@ linkedin: |-
   #Claude #DevOps #AI #showmerit
 ---
 Anthropic released **Claude Fable 5.2** on 9 Nov 2026 and pitches it at demanding reasoning and long-horizon agentic work.
-It's also the priciest model on Claude's API: $8 per million input tokens and $40 per million output tokens, against $0.10
+It's also the priciest of Claude's four current models: $8 per million input tokens and $40 per million output tokens, against $0.10
 and $0.50 for Haiku 5.5. If you use Claude for DevOps chores, the question is simple: **does paying for the bigger model
 get you more right answers on the tasks you actually do?**
 
@@ -141,9 +141,9 @@ Three things stand out.
 up: the init container rule (an init container's request counts when it's larger than the app containers' sum, so 3,000
 millicores, not 2,250) and a regex that must accept a 63-character name and reject a 64-character one.
 
-**Input decided much of the price.** Each model received the same 15,994 input tokens for the 8 prompts, and 13,140 of them
-were one task: the 400 event lines. On Fable that's $0.128 before a single output token, just over half of its run 1 cost.
-On Haiku the same input cost $0.0016. If your prompts carry logs, input price matters as much as output price.
+**Input decided much of the price.** Each model received the same 15,994 input tokens for the 8 prompts. Those cost Fable
+$0.128 before a single output token, just over half of its run 1 cost, and Haiku $0.0016. The 400 event lines alone were
+13,140 of those tokens, or $0.105 on Fable. If your prompts carry logs, input price matters as much as output price.
 
 **More words, smaller bill.** Haiku produced the most output tokens (4,138 in run 1, 4,219 in run 2), and Fable the fewest
 (2,892 and 3,300). The token counts are what the API's `usage` field reported. At an 80 times lower output price, writing

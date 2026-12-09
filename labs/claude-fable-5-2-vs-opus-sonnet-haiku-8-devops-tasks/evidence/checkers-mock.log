@@ -35,3 +35,7 @@ cidr        want=FAIL got=FAIL  '{"overlap": ["10.20.128.0/20","10.20.160.0/21"]
 yaml_fix    want=PASS got=PASS  'apiVersion: apps/v1'
 yaml_fix    want=FAIL got=FAIL  'apiVersion: apps/v1'
 unexpected verdicts: 0 of 15
+
+The names the regex check uses (run.py GOOD and BAD lists):
+  must match (7): 'a', 'web-1', '1abc', 'x-y-z9', 'a' x 63, '0', 'a--b'
+  must not match (9): '', '-web', 'web-', 'Web', 'web_1', 'a' x 64, 'web.1', 'we b', 'web\n'
