@@ -14,6 +14,7 @@ on:
     paths:
       - "labs/kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods/**"
       - "labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/*.sh"
+      - "labs/ingress-nginx-to-gateway-api-with-ingress2gateway/*.sh"
       - ".github/workflows/lab-kind.yml"
 permissions: { contents: read }
 jobs:
@@ -43,6 +44,8 @@ jobs:
     env:
       LAB: ${{ needs.pick.outputs.lab }}
       REVISION: ${{ github.ref_name }}
+      # Read-only token so a lab can look up release versions without the anonymous API limit.
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - name: Install kind 0.30.0 and kubectl 1.34.1

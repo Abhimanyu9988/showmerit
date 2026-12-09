@@ -1,0 +1,56 @@
+{
+  "apiVersion": "gateway.networking.k8s.io/v1",
+  "kind": "HTTPRoute",
+  "metadata": {
+    "annotations": {
+      "gateway.networking.k8s.io/generator": "ingress2gateway-dev",
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"gateway.networking.k8s.io/v1\",\"kind\":\"HTTPRoute\",\"metadata\":{\"annotations\":{\"gateway.networking.k8s.io/generator\":\"ingress2gateway-dev\"},\"name\":\"rewrite-rewrite-lab\",\"namespace\":\"lab\"},\"spec\":{\"hostnames\":[\"rewrite.lab\"],\"parentRefs\":[{\"name\":\"nginx\"}],\"rules\":[{\"backendRefs\":[{\"name\":\"echo-a\",\"port\":80}],\"matches\":[{\"path\":{\"type\":\"RegularExpression\",\"value\":\"(?i)/api(/|$)(.*).*\"}}]}]},\"status\":{\"parents\":[]}}\n"
+    },
+    "name": "rewrite-rewrite-lab",
+    "namespace": "lab"
+  },
+  "spec": {
+    "hostnames": [
+      "rewrite.lab"
+    ],
+    "parentRefs": [
+      {
+        "group": "gateway.networking.k8s.io",
+        "kind": "Gateway",
+        "name": "nginx"
+      }
+    ],
+    "rules": [
+      {
+        "backendRefs": [
+          {
+            "group": "",
+            "kind": "Service",
+            "name": "echo-a",
+            "port": 80,
+            "weight": 1
+          }
+        ],
+        "matches": [
+          {
+            "path": {
+              "type": "PathPrefix",
+              "value": "/api"
+            }
+          }
+        ],
+        "filters": [
+          {
+            "type": "URLRewrite",
+            "urlRewrite": {
+              "path": {
+                "type": "ReplacePrefixMatch",
+                "replacePrefixMatch": "/"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
