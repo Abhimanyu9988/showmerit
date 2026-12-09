@@ -3,6 +3,6 @@ X509v3 Subject Alternative Name:
 -- served certificate:
 subject=CN=rcgen self signed cert
 issuer=CN=rcgen self signed cert
-sha256 Fingerprint=12:08:A1:1A:F3:FA:58:EC:A5:DC:CF:CD:0B:A6:BE:10:D9:E0:6D:EE:8D:28:76:FD:B5:08:C5:53:39:AE:1B:80
+sha256 Fingerprint=07:FB:A2:F3:A3:B1:03:0D:CF:AB:37:89:AA:39:C6:5B:EB:FB:EA:35:C4:88:94:44:38:53:DD:14:F6:D7:6C:61
 X509v3 Subject Alternative Name: 
     DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1

@@ -1,10 +1,5 @@
-aws-1  | {"timestamp":"2026-12-09T12:38:18.125264Z","level":"INFO","fields":{"message":"aws-emulator emulator starting"},"target":"aws_emulator"}
+aws-1  | {"timestamp":"2026-12-09T12:43:28.942161Z","level":"INFO","fields":{"message":"aws-emulator emulator starting"},"target":"aws_emulator"}
 aws-1  | This emulator collects usage and error telemetry: enabled (on by default; opt out any time); disable with EMULATOR_TELEMETRY=off or [telemetry] enabled = false in /root/.aws/emulator/config.toml
-aws-1  | {"timestamp":"2026-12-09T12:38:18.196551Z","level":"INFO","fields":{"message":"request authentication enabled","credentials_file":"/root/.aws/emulator/9297/emulator_credentials"},"target":"aws_emulator_server"}
-aws-1  | {"timestamp":"2026-12-09T12:38:18.196702Z","level":"INFO","fields":{"message":"emulator server information","endpoint_url":"https://127.0.0.1:9297","health_check_url":"https://127.0.0.1:9297/__admin/health","config_file":"/root/.aws/emulator/9297/config","ca_file":"/root/.aws/emulator/9297/ca.pem","java_truststore_file":"/root/.aws/emulator/9297/truststore.p12"},"target":"aws_emulator_server"}
-aws-1  | {"timestamp":"2026-12-09T12:39:11.487795Z","level":"INFO","fields":{"message":"shutdown signal received; stopping emulator server"},"target":"aws_emulator_server"}
-aws-1  | {"timestamp":"2026-12-09T12:39:11.871064Z","level":"INFO","fields":{"message":"aws-emulator emulator starting"},"target":"aws_emulator"}
-aws-1  | This emulator collects usage and error telemetry: enabled (on by default; opt out any time); disable with EMULATOR_TELEMETRY=off or [telemetry] enabled = false in /root/.aws/emulator/config.toml
-aws-1  | {"timestamp":"2026-12-09T12:39:11.974669Z","level":"INFO","fields":{"message":"request authentication enabled","credentials_file":"/root/.aws/emulator/9297/emulator_credentials"},"target":"aws_emulator_server"}
-aws-1  | {"timestamp":"2026-12-09T12:39:11.974799Z","level":"INFO","fields":{"message":"emulator server information","endpoint_url":"https://127.0.0.1:9297","health_check_url":"https://127.0.0.1:9297/__admin/health","config_file":"/root/.aws/emulator/9297/config","ca_file":"/root/.aws/emulator/9297/ca.pem","java_truststore_file":"/root/.aws/emulator/9297/truststore.p12"},"target":"aws_emulator_server"}
-... SNI warnings: 11
+aws-1  | {"timestamp":"2026-12-09T12:43:29.129716Z","level":"INFO","fields":{"message":"request authentication enabled","credentials_file":"/root/.aws/emulator/9297/emulator_credentials"},"target":"aws_emulator_server"}
+aws-1  | {"timestamp":"2026-12-09T12:43:29.129817Z","level":"INFO","fields":{"message":"emulator server information","endpoint_url":"https://127.0.0.1:9297","health_check_url":"https://127.0.0.1:9297/__admin/health","config_file":"/root/.aws/emulator/9297/config","ca_file":"/root/.aws/emulator/9297/ca.pem","java_truststore_file":"/root/.aws/emulator/9297/truststore.p12"},"target":"aws_emulator_server"}
+... SNI warnings: 0
