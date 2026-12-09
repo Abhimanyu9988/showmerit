@@ -2,7 +2,7 @@
 title: 'Ingress NGINX to Gateway API with ingress2gateway 1.2: 17 of 23 Requests Matched, and a One-Rule Fix for Rewrites'
 description: Ingress NGINX is retired, and ingress2gateway converts its Ingress objects to Gateway API. I ran Ingress NGINX
   and Envoy Gateway side by side in a kind cluster, converted 8 everyday setups with ingress2gateway v1.2.0 and sent both
-  the same 23 requests. 17 came back the same. The tool flagged the regex rewrite itself, and one Gateway API rule fixed
+  the same 23 requests. 17 matched on all five things checked. The tool flagged the regex rewrite itself, and one Gateway API rule fixed
   it (4 of 4). Three small differences had no warning, and they're easy to test for.
 date: '2026-12-10'
 author: Abhimanyu Bajaj
@@ -28,7 +28,8 @@ answered is the one a team asks the night before the switch: **if I apply what i
 
 So I didn't compare YAML. I ran both front doors in one cluster and sent them the same requests.
 
-**17 of 23 requests came back exactly the same.** The 3 that changed the most, a regex rewrite, are the ones the tool
+**17 of 23 requests matched on all five things the lab checks:** status, `Location`, the CORS
+allow-origin header, which app answered and the path it saw. The 3 that changed the most, a regex rewrite, are the ones the tool
 warned about itself, and one Gateway API rule made them match (4 of 4). Three smaller differences came with no warning,
 so they're worth one test each before you cut over.
 
