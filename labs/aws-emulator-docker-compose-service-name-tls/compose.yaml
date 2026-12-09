@@ -1,0 +1,31 @@
+# AWS Emulator as its own Compose service, and test clients that call it the ways people do.
+# The emulator writes its CA certificate, credentials and client config to /root/.aws/emulator/9297/ at each start;
+# the named volume `emu` shares that folder read-only with the clients (the layout aws/aws-emulator#23 describes).
+name: emu-lab
+services:
+  aws:
+    build: { context: ., dockerfile: Dockerfile.emulator }
+    command: ${EMULATOR_CMD:-aws-emulator}
+    volumes: [ "emu:/root/.aws/emulator" ]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf --max-time 3 --cacert /root/.aws/emulator/9297/ca.pem https://127.0.0.1:9297/__admin/health"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+  # A separate test container on the Compose network: reaches the emulator by its service name, `aws`
+  client:
+    build: { context: ., dockerfile: Dockerfile.client }
+    profiles: ["client"]
+    volumes: [ "emu:/emu:ro", "./:/lab" ]
+    working_dir: /lab
+    depends_on: { aws: { condition: service_healthy } }
+  # The same test container inside the emulator's network namespace: 127.0.0.1 is the emulator
+  client-ns:
+    build: { context: ., dockerfile: Dockerfile.client }
+    profiles: ["client"]
+    network_mode: "service:aws"
+    volumes: [ "emu:/emu:ro", "./:/lab" ]
+    working_dir: /lab
+    depends_on: { aws: { condition: service_healthy } }
+volumes:
+  emu: {}
