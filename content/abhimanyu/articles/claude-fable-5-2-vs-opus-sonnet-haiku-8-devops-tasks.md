@@ -141,8 +141,9 @@ Three things stand out.
 up: the init container rule (an init container's request counts when it's larger than the app containers' sum, so 3,000
 millicores, not 2,250) and a regex that must accept a 63-character name and reject a 64-character one.
 
-**Input decided much of the price.** Each model received the same 15,994 input tokens for the 8 prompts. On Fable that's
-$0.128 before a single output token, just over half of its run 1 cost. On Haiku the same input cost $0.0016.
+**Input decided much of the price.** Each model received the same 15,994 input tokens for the 8 prompts, and 13,140 of them
+were one task: the 400 event lines. On Fable that's $0.128 before a single output token, just over half of its run 1 cost.
+On Haiku the same input cost $0.0016. If your prompts carry logs, input price matters as much as output price.
 
 **More words, smaller bill.** Haiku produced the most output tokens (4,138 in run 1, 4,219 in run 2), and Fable the fewest
 (2,892 and 3,300). The token counts are what the API's `usage` field reported. At an 80 times lower output price, writing

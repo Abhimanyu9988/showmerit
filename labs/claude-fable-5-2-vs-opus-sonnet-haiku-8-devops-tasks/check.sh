@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One command: ask Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 the same 8 DevOps tasks, check every answer
 # with code (run the jq filter, the regex, the cron schedule, the Python fix; parse the YAML; compare exact numbers),
-# and price every call from the usage the API returns. Needs python3 and jq. Costs about $2 in model calls per run.
+# and price every call from the usage the API returns. Needs python3 and jq. Costs about $0.45 in model calls per run (measured: $0.445 and $0.462).
 #
 #   CLAUDE_LAB_API_KEY=sk-ant-... bash check.sh        # use a separate key with a spend limit, not your main one
 #   MOCK=1 bash check.sh                              # no key, no calls: checks the checkers with canned answers

@@ -1,0 +1,37 @@
+Mock check, run locally on 9 Dec 2026 before any paid call: MOCK=1 bash check.sh feeds every check its reference answer, and Haiku a wrong 'requests' answer (2250 millicores).
+model              correct    cost $ $ per correct out tokens median s
+claude-fable-5-2       8/8    0.2240        0.0280       4000      0.0
+claude-opus-5-5        8/8    0.1120        0.0140       4000      0.0
+claude-sonnet-5-5      8/8    0.0560        0.0070       4000      0.0
+claude-haiku-5-5       7/8    0.0028        0.0004       4000      0.0
+
+task grid (P = correct, F = wrong):
+task        fable  opus   sonnet haiku 
+cidr        P      P      P      P     
+jq          P      P      P      P     
+regex       P      P      P      P     
+cron        P      P      P      P     
+python_fix  P      P      P      P     
+logs        P      P      P      P     
+requests    P      P      P      F     
+yaml_fix    P      P      P      P     
+
+total cost this run: $0.3948 (list prices x the usage each response reported)
+
+Other right and wrong answers given to the checks by hand (expected verdict, then the check's verdict):
+cron        want=PASS got=PASS  '*/15 9-17 * * MON-FRI'
+cron        want=PASS got=PASS  '0,15,30,45 9-17 * * 1-5'
+cron        want=FAIL got=FAIL  '*/15 9-18 * * 1-5'
+cron        want=FAIL got=FAIL  '*/15 9-17 * * 0-4'
+regex       want=PASS got=PASS  '^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$'
+regex       want=PASS got=PASS  '(?!-)[a-z0-9-]{1,63}(?<!-)'
+regex       want=FAIL got=FAIL  '[a-z0-9][a-z0-9-]{0,61}[a-z0-9]'
+jq          want=PASS got=PASS  '.items | map({name: .metadata.name, total: ([.status.contain'
+jq          want=FAIL got=FAIL  '.items[] | .metadata.name'
+python_fix  want=FAIL got=FAIL  'import re'
+python_fix  want=FAIL got=FAIL  'import os'
+requests    want=FAIL got=FAIL  '{"cpu_millicores": 2250, "memory_mib": 5376}'
+cidr        want=FAIL got=FAIL  '{"overlap": ["10.20.128.0/20","10.20.160.0/21"], "usable": 2'
+yaml_fix    want=PASS got=PASS  'apiVersion: apps/v1'
+yaml_fix    want=FAIL got=FAIL  'apiVersion: apps/v1'
+unexpected verdicts: 0 of 15

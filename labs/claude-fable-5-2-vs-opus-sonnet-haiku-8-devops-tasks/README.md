@@ -21,7 +21,7 @@ https://platform.claude.com/docs/en/about-claude/pricing). Every model runs with
 ## Run it
 
 ```bash
-CLAUDE_LAB_API_KEY=sk-ant-... bash check.sh   # a key with a spend limit; about $2 a run
+CLAUDE_LAB_API_KEY=sk-ant-... bash check.sh   # a key with a spend limit; about $0.45 a run (measured: $0.445 and $0.462)
 MOCK=1 bash check.sh                          # no key, no calls: proves the checkers with canned answers
 ```
 
