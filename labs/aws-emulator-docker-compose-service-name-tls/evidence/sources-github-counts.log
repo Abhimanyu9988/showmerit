@@ -1,0 +1,5 @@
+GitHub API answers quoted by the article, read 09 Dec 2026 12:49 UTC with gh api (search/issues and search/repositories).
+aws/aws-emulator: 10783 stars, 593 forks, pushed 2026-12-09T11:46:07Z
+#23 open opened 2026-11-11 reactions 23 (+1: 23) comments 10 labels feature request | Containers can't reach the emulator by service name: the TLS certificate covers only localhost and 127.0.0.1
+#14 open opened 2026-11-11 reactions 54 (+1: 54) comments 8 labels feature request | AWS Emulator: publish an official prebuilt container image (multi-arch) on ECR Public
+#723 open opened 2026-12-03 reactions 6 (+1: 6) comments 2 labels feature request | Feature request: official GitHub Action to install, verify and start the emulator in CI
