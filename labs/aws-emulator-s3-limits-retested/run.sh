@@ -73,6 +73,35 @@ aws --debug s3api put-object --bucket "$B67" --key 20m-debug --body /tmp/d/20m >
 grep -E "Response headers|status code|HTTP/1.1 [0-9]|413|Too Large|reset|Broken pipe|EOF|SSLError|ConnectionClosed|Exception" /tmp/debug.err \
   | grep -v -i -E "authorization|credential|signature|x-amz-security|token" | cut -c1-300 | head -40 > "$OUT/debug-20m.txt"
 rec 67 67 "put-object --debug $B67/20m-debug" "20 MiB" "$ex" "$(grep -c '' "$OUT/debug-20m.txt") debug lines saved to debug-20m.txt; 413 seen in them: $(grep -q 413 "$OUT/debug-20m.txt" && echo yes || echo no)"
+# Where exactly is the edge? AWS CLI 2.38 sends PutObject bodies with a CRC checksum in an aws-chunked trailer by
+# default (AWS_REQUEST_CHECKSUM_CALCULATION=when_supported), which adds framing bytes on the wire;
+# when_required sends the plain body. Headers of one stored upload in each mode (only these header names are kept):
+for mode in when_supported when_required; do
+  AWS_REQUEST_CHECKSUM_CALCULATION=$mode aws --debug s3api put-object --bucket "$B67" --key "hdr-$mode" --body /tmp/d/under16 > /dev/null 2> /tmp/hdr.err; ex=$?
+  h=$(grep -o -E "'(Content-Length|Content-Encoding|Transfer-Encoding|x-amz-decoded-content-length|x-amz-trailer|x-amz-sdk-checksum-algorithm|x-amz-content-sha256)': b?'[^']*'" /tmp/hdr.err | sort -u | tr '\n' ' ')
+  echo "checksum $mode: $h" >> "$OUT/headers-16773120.txt"
+  rec 67b 67 "put-object --debug, checksum $mode" "16,773,120 bytes" "$ex" "${h:-no headers found}"
+done
+# Both modes: 16 MiB - 1 and 16 MiB, then a binary search for the largest body stored (one attempt per call,
+# AWS_MAX_ATTEMPTS=1, so a refusal is not retried). Bodies are prefixes of the same random file.
+for mode in when_supported when_required; do
+  AWS_REQUEST_CHECKSUM_CALCULATION=$mode put 67b 67 "$B67" "m1-$mode" /tmp/d/16m-1 "16,777,215 bytes, checksum $mode"
+  AWS_REQUEST_CHECKSUM_CALCULATION=$mode put 67b 67 "$B67" "m0-$mode" /tmp/d/16m   "16,777,216 bytes, checksum $mode"
+  lo=16773120; hi=$((16*MiB+4096)); steps=0
+  head -c "$lo" /tmp/d/100m > /tmp/d/probe
+  AWS_MAX_ATTEMPTS=1 AWS_REQUEST_CHECKSUM_CALCULATION=$mode aws s3api put-object --bucket "$B67" --key probe --body /tmp/d/probe > /dev/null 2>&1; okl=$?
+  head -c "$hi" /tmp/d/100m > /tmp/d/probe
+  AWS_MAX_ATTEMPTS=1 AWS_REQUEST_CHECKSUM_CALCULATION=$mode aws s3api put-object --bucket "$B67" --key probe --body /tmp/d/probe > /dev/null 2>&1; okh=$?
+  if [ "$okl" = 0 ] && [ "$okh" != 0 ]; then
+    while [ $((hi-lo)) -gt 1 ]; do
+      mid=$(( (lo+hi)/2 )); steps=$((steps+1)); head -c "$mid" /tmp/d/100m > /tmp/d/probe
+      if AWS_MAX_ATTEMPTS=1 AWS_REQUEST_CHECKSUM_CALCULATION=$mode aws s3api put-object --bucket "$B67" --key probe --body /tmp/d/probe > /dev/null 2>&1; then lo=$mid; else hi=$mid; fi
+    done
+    rec 67b 67 "binary search, checksum $mode" "$steps steps" 0 "largest body stored $lo bytes; smallest refused $hi bytes (16 MiB = 16777216)"
+  else
+    rec 67b 67 "binary search, checksum $mode" "-" 1 "skipped: $lo bytes exit $okl, $hi bytes exit $okh (needs stored and refused)"
+  fi
+done
 # contrast: the high-level command splits the same 64 MiB file into multipart parts (8 MiB by default)
 aws s3 cp /tmp/d/64m "s3://$B67/cp64m" --only-show-errors > /dev/null 2> /tmp/cp.err; ex=$?
 rm -f /tmp/got; aws s3 cp "s3://$B67/cp64m" /tmp/got --only-show-errors > /dev/null 2>&1
@@ -87,9 +116,10 @@ for b in one two three; do aws s3api create-bucket --bucket "demo-$b-$SUF" > /de
 for n in 1 2 3 4 5; do put 73 73 "demo-one-$SUF" "obj$n" /tmp/d/f15 "15 MiB, bucket total $((n*15)) MiB"; done
 T=75
 for b in two three; do for n in 1 2 3 4; do T=$((T+15)); put 73 73 "demo-$b-$SUF" "obj$n" /tmp/d/f15 "15 MiB, all buckets ${T} MiB"; done; done
-# past the issue: keep adding 15 MiB objects to one more bucket, up to 34 objects (510 MiB in it), stop at a refusal
+# past the issue: keep adding 15 MiB objects to one more bucket, up to 60 objects (900 MiB in it, 1,095 MiB in all),
+# stop at a refusal
 BL="s73-ladder-$SUF"; aws s3api create-bucket --bucket "$BL" > /dev/null 2>&1; rec 73 73 "create-bucket $BL" - $? -
-for n in $(seq 1 34); do
+for n in $(seq 1 60); do
   T=$((T+15))
   put 73+ 73 "$BL" "obj$n" /tmp/d/f15 "bucket $((n*15)) MiB, all ${T} MiB" || break
   [ "$(elapsed)" -gt 900 ] && { echo "   stopping the ladder: 15 minutes used"; break; }
@@ -152,6 +182,25 @@ for i in $(seq 1 300); do
   [ "$i" = 101 ] && rec 74 74 "send-message-batch x101 (the issue's count)" "1,010 messages" 0 "batches 1-101 accepted"
 done
 rec 74 74 "send-message-batch, up to 300 batches" "$((ok*10)) messages sent" "$([ -z "$first" ] && echo 0 || echo 1)" "${first:-all $ok batches accepted, none refused}"
+# past that: batches 301 to 1,001 (to 10,010 messages), eight at a time to save time; each batch's result is kept
+if [ -z "$first" ]; then
+  mkdir -p /tmp/sb; export Q
+  seq 301 1001 | xargs -P 8 -I{} sh -c 'aws sqs send-message-batch --queue-url "$Q" --entries file:///tmp/entries.json --output json > /tmp/sb/{}.out 2> /tmp/sb/{}.err; echo $? > /tmp/sb/{}.exit'
+  okp=$(python3 - <<'PY'
+import json, glob
+ok = 0
+for f in glob.glob("/tmp/sb/*.out"):
+    try:
+        d = json.load(open(f)); ok += len(d.get("Successful", []))
+    except Exception:
+        pass
+print(ok)
+PY
+)
+  bad=$(grep -L '^0$' /tmp/sb/*.exit 2>/dev/null | wc -l); fe=$(cat /tmp/sb/*.err 2>/dev/null | grep -v '^[[:space:]]*$' | sort | uniq -c | sort -rn | head -1 | cut -c1-300)
+  nq=$(aws sqs get-queue-attributes --queue-url "$Q" --attribute-names ApproximateNumberOfMessages --query Attributes.ApproximateNumberOfMessages --output text 2>&1)
+  rec 74 74 "send-message-batch 301-1001, 8 in parallel" "$okp of 7,010 messages accepted" "$([ "$bad" = 0 ] && echo 0 || echo 1)" "$bad batches failed; ApproximateNumberOfMessages=$nq${fe:+; most common error: $fe}"
+fi
 n=$(aws sqs get-queue-attributes --queue-url "$Q" --attribute-names ApproximateNumberOfMessages --query Attributes.ApproximateNumberOfMessages --output text 2>&1)
 rec 74 74 "get-queue-attributes backlog" - $? "ApproximateNumberOfMessages=$n"
 m=$(aws sqs receive-message --queue-url "$Q" --max-number-of-messages 10 --query 'length(Messages)' --output text 2>&1)

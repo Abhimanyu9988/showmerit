@@ -1,0 +1,7 @@
+# read 2026-12-10T12:47:19Z with gh api search/issues and search/repositories
+#67 state=open reactions=12 comments=4 created=2026-11-12T11:04:20Z labels=fidelity: tracked S3: PutObject with a body of 16 MiB or more is refused with HTTP 413 Content Too Large https://github.com/aws/aws-emulator/issues/67
+#30 state=open reactions=9 comments=4 created=2026-11-12T01:32:41Z labels=fidelity: tracked s3: per-bucket limit of 1,000 objects prevents testing code that relies on S3's 1,000-item page and batch sizes https://github.com/aws/aws-emulator/issues/30
+#73 state=open reactions=8 comments=2 created=2026-11-12T13:24:26Z labels=fidelity: tracked S3: PutObject is refused once a bucket holds 64 MiB, or all buckets hold 128 MiB, of objects https://github.com/aws/aws-emulator/issues/73
+#74 state=open reactions=4 comments=2 created=2026-11-12T13:26:31Z labels=fidelity: partially tracked SQS: SendMessage is refused with OverLimit after 1,000 messages or 8 MiB in a queue https://github.com/aws/aws-emulator/issues/74
+#399 state=open reactions=8 comments=2 created=2026-11-13T21:10:35Z labels=feature request,documentation Document the emulator's own capacity limits in the User Guide, and make them configurable https://github.com/aws/aws-emulator/issues/399
+aws/aws-emulator stars=10836 forks=599 pushed=2026-12-10T02:01:30Z
