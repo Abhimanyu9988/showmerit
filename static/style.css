@@ -193,3 +193,34 @@ footer .wrap { padding-block: 16px 26px; display: flex; flex-wrap: wrap; justify
 .team { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .team li { border: 1px solid var(--line); padding: 6px 12px; }
 @media (max-width: 440px) { .bar nav { gap: 12px; font-size: 14px; } .bar .wrap { gap: 10px; } }
+
+/* Claude card: a contribution graph read from the person's own gist. */
+#cc-result { display: grid; gap: 18px; }
+#cc-result:empty { display: none; }
+.cc-card { border: 1px solid var(--line); padding: 20px; display: grid; gap: 14px; max-width: 900px; }
+.cc-who { display: flex; gap: 14px; align-items: center; }
+.cc-who img { border-radius: 50%; flex: none; }
+.cc-who b { display: block; font: 800 30px/1 var(--display); overflow-wrap: anywhere; }
+.cc-who small { color: var(--muted); font-size: 15px; }
+.cc-card .facts { margin: 0; }
+.cc-card .facts dd { font-size: clamp(32px, 6vw, 44px); }
+.cc-scroll { overflow-x: auto; padding-bottom: 4px; }
+.cc-heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 12px); grid-auto-columns: 12px; gap: 3px; width: max-content; }
+.cc-heat i, .cc-legend i { display: block; width: 12px; height: 12px; background: var(--stub); }
+.cc-heat i.pad { visibility: hidden; }
+.cc-heat i.l1, .cc-legend i.l1 { background: #c3cff5; }
+.cc-heat i.l2, .cc-legend i.l2 { background: #8199ea; }
+.cc-heat i.l3, .cc-legend i.l3 { background: #4264dc; }
+.cc-heat i.l4, .cc-legend i.l4 { background: var(--accent); }
+.cc-legend { display: flex; align-items: center; gap: 4px; margin: 0; }
+.cc-card p.note { margin: 0; }
+.cc-share { display: grid; gap: 10px; max-width: 900px; }
+.cc-share h3 { margin: 0; font: 800 26px/1.1 var(--display); }
+.cc-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; }
+.cc-copy small { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
+.cc-copy code { background: var(--stub); padding: 10px 12px; font: 400 14px/1.45 var(--mono); overflow-wrap: anywhere; }
+.cc-big { max-width: 900px; }
+.cc-big code { font-size: 16px; }
+.cc-paste { width: 100%; max-width: 900px; border: 2px solid var(--ink); font: 400 14px/1.45 var(--mono); padding: 10px; }
+code { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .cc-copy { grid-template-columns: 1fr; } }

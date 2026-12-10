@@ -1,0 +1,25 @@
+name: claude-card
+# Copies claude-card/ to the claude-card branch, which is what `npx -y github:Abhimanyu9988/showmerit#claude-card` runs.
+# A small branch keeps the download tiny instead of fetching the whole site repo.
+on:
+  push: { branches: [main], paths: ["claude-card/**", "tests/test_claude_card.mjs", ".github/workflows/claude-card.yml"] }
+  pull_request: { paths: ["claude-card/**", "tests/test_claude_card.mjs"] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: node tests/test_claude_card.mjs
+      - name: Publish the claude-card branch
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git subtree split --prefix claude-card -b claude-card-split
+          git push --force origin claude-card-split:claude-card
