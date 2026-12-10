@@ -36,6 +36,7 @@ echo "   started $(date -u +%FT%TZ), suffix $SUF"
 
 mkdir -p /tmp/d
 head -c $((16*MiB-4096)) /dev/urandom > /tmp/d/under16
+head -c $((16*MiB-1))    /dev/urandom > /tmp/d/16m-1
 head -c $((16*MiB))      /dev/urandom > /tmp/d/16m
 head -c $((20*MiB))      /dev/urandom > /tmp/d/20m
 head -c $((64*MiB))      /dev/urandom > /tmp/d/64m
@@ -58,10 +59,20 @@ put() {   # put <case> <issue> <bucket> <key> <file> <label>: one PutObject, the
 echo; echo "== #67 S3 PutObject body size (one request each; the issue: 16 MiB - 4,096 bytes stored, 16 MiB refused with 413)"
 B67="s67-$SUF"; aws s3api create-bucket --bucket "$B67" > /dev/null 2>&1; rec 67 67 "create-bucket $B67" - $? -
 put 67 67 "$B67" under16 /tmp/d/under16 "16,773,120 bytes"
-put 67 67 "$B67" 16m     /tmp/d/16m     "16,777,216 bytes (16 MiB)"
-put 67 67 "$B67" 20m     /tmp/d/20m     "20 MiB"
-put 67 67 "$B67" 64m     /tmp/d/64m     "64 MiB"
-put 67 67 "$B67" 100m    /tmp/d/100m    "100 MiB"
+put 67 67 "$B67" 16m-1   /tmp/d/16m-1   "16,777,215 bytes (16 MiB - 1)"
+# a refused body has come back two ways (HTTP 413, or a connection error reported as "SSL validation failed"), so
+# each size from 16 MiB up is tried three times and every try is recorded
+for t in 1 2 3; do
+  put 67 67 "$B67" 16m  /tmp/d/16m  "16,777,216 bytes (16 MiB) try $t"
+  put 67 67 "$B67" 20m  /tmp/d/20m  "20 MiB try $t"
+  put 67 67 "$B67" 64m  /tmp/d/64m  "64 MiB try $t"
+  put 67 67 "$B67" 100m /tmp/d/100m "100 MiB try $t"
+done
+# what the client saw on one refused 20 MiB PutObject: status lines and errors from --debug (no headers or keys)
+aws --debug s3api put-object --bucket "$B67" --key 20m-debug --body /tmp/d/20m > /dev/null 2> /tmp/debug.err; ex=$?
+grep -E "Response headers|status code|HTTP/1.1 [0-9]|413|Too Large|reset|Broken pipe|EOF|SSLError|ConnectionClosed|Exception" /tmp/debug.err \
+  | grep -v -i -E "authorization|credential|signature|x-amz-security|token" | cut -c1-300 | head -40 > "$OUT/debug-20m.txt"
+rec 67 67 "put-object --debug $B67/20m-debug" "20 MiB" "$ex" "$(grep -c '' "$OUT/debug-20m.txt") debug lines saved to debug-20m.txt; 413 seen in them: $(grep -q 413 "$OUT/debug-20m.txt" && echo yes || echo no)"
 # contrast: the high-level command splits the same 64 MiB file into multipart parts (8 MiB by default)
 aws s3 cp /tmp/d/64m "s3://$B67/cp64m" --only-show-errors > /dev/null 2> /tmp/cp.err; ex=$?
 rm -f /tmp/got; aws s3 cp "s3://$B67/cp64m" /tmp/got --only-show-errors > /dev/null 2>&1
@@ -147,8 +158,10 @@ m=$(aws sqs receive-message --queue-url "$Q" --max-number-of-messages 10 --query
 rec 74 74 "receive-message (max 10)" - $? "received $m"
 python3 -c "print('y' * 256000)" > /tmp/big.txt    # 256,001 bytes with the newline, as in the issue
 okb=0; firstb=""; NQ=0
-for qn in bigmsgs bigmsgs2 bigmsgs3 bigmsgs4; do
-  NQ=$((NQ+1))
+# five queues, so that 32 per queue (the issue's 8 MiB) would still pass the 32 MiB across queues in the source;
+# a refusal in one queue moves on to the next
+for qn in bigmsgs bigmsgs2 bigmsgs3 bigmsgs4 bigmsgs5; do
+  NQ=$((NQ+1)); firstb=""
   QB=$(aws sqs create-queue --queue-name "$qn-$SUF" --query QueueUrl --output text 2>/dev/null)
   okq=0
   for i in $(seq 1 40); do
@@ -157,7 +170,6 @@ for qn in bigmsgs bigmsgs2 bigmsgs3 bigmsgs4; do
   done
   nb=$(aws sqs get-queue-attributes --queue-url "$QB" --attribute-names ApproximateNumberOfMessages --query Attributes.ApproximateNumberOfMessages --output text 2>&1)
   rec 74 74 "send-message x40 into $qn" "$okq of 40 x 256,001 B" "$([ "$okq" = 40 ] && echo 0 || echo 1)" "ApproximateNumberOfMessages=$nb; all queues $(python3 -c "print(f'{$okb*256001/1048576:.1f}')") MiB${firstb:+; $firstb}"
-  [ -n "$firstb" ] && break
 done
 echo "   emulator memory (RSS) after #74: $(rss)"
 for u in $(aws sqs list-queues --query 'QueueUrls[]' --output text 2>/dev/null); do aws sqs delete-queue --queue-url "$u" > /dev/null 2>&1; done

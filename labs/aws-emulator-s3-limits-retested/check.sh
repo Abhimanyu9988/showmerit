@@ -29,4 +29,4 @@ docker run --rm -v "$PWD:/lab" -w /lab -e OUT="$OUT" \
   export AWS_REGION=us-east-1 AWS_DEFAULT_REGION=us-east-1 AWS_CA_BUNDLE=~/.aws/emulator/9297/ca.pem
   bash run.sh
   # the emulator logs a TLS warning per connection; keep the first 200 lines, any line naming a limit, and a count
-  { head -200 /tmp/emulator.log; echo "--- lines naming a limit or refusal:"; grep -i -E "limit|at most|keeps|past the|too large|413" /tmp/emulator.log | head -50; echo "... $(wc -l < /tmp/emulator.log) lines in total"; } > "$OUT/emulator.log" || true'
+  { head -200 /tmp/emulator.log; echo "--- lines naming a limit or refusal:"; grep -v "Illegal SNI" /tmp/emulator.log | grep -i -E "limit|at most|keeps|past the|too large|status.?413" | head -50; echo "... $(wc -l < /tmp/emulator.log) lines in total"; } > "$OUT/emulator.log" || true'
