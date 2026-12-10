@@ -1,0 +1,30 @@
+# aws/aws-emulator issue 74, read 2026-12-10T13:14:52Z with gh api search/issues: https://github.com/aws/aws-emulator/issues/74
+# state=open reactions=4 comments=2 created=2026-11-12T13:26:31Z
+# SQS: SendMessage is refused with OverLimit after 1,000 messages or 8 MiB in a queue
+
+## What happened (quoted)
+We sent small messages to one queue with SendMessageBatch, 10 at a time, and did not receive them. Batch 101 was refused:
+
+```
+An error occurred (OverLimit) when calling the SendMessageBatch operation: This emulator holds at most 1000 messages per queue; queue backlog cannot take 10 more. Delete messages from it first.
+```
+
+With 250 KB messages, message 33 to a new queue was refused:
+
+```
+An error occurred (OverLimit) when calling the SendMessage operation: This emulator holds at most 8388608 message bytes per queue; queue bigmsgs cannot take 256001 more.
+```
+
+The source also limits all queues together to 32 MiB (`MAX_MESSAGES_PER_QUEUE`, `MAX_RETAINED_MESSAGE_BYTES_PER_QUEUE` and `MAX_RETAINED_MESSAGE_BYTES` in the SQS crate's `src/state.rs`).
+
+## What you expected (quoted)
+The messages are accepted, as on SQS. The SQS Developer Guide says that the number of messages a queue can store is unlimited. Its quotas apply to in-flight messages (about 120,000 for a standard queue and 20,000 for a FIFO queue) and to the size of one message (256 KiB). On AWS, SendMessage does not return `OverLimit` for a backlog of this size.
+
+## Emulator version (quoted)
+```text
+Built from source at tag v1.0.322 (commit 7753983). aws-emulator -v prints 0.1.0-dev because the build is not stamped.
+```
+
+## Impact and workaround (quoted)
+Tests that enqueue a burst of work before a consumer starts, or that check how a backlog drains, fail on the emulator only. The only workaround is a patched build. A setting for these limits, or limits based on the SQS quotas above, would fix it.
+

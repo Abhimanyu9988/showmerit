@@ -3,8 +3,9 @@ title: 'AWS Emulator 1.0.1172 Limits Retested: 25,001 S3 Objects, 16 MiB PutObje
 description: Four open AWS Emulator issues say S3 and SQS refuse writes at sizes Amazon S3 and SQS accept. I reran each
   report's own commands on AWS Emulator 1.0.1172, then went past them, on two GitHub runners.
   The 1,000-object and 64 MiB-per-bucket S3 caps did not stop anything (25,001 objects; 1,020 MiB in total).
-  A single PutObject of 16 MiB still fails, mostly as a misleading SSL error. SQS now takes 10,000 messages per queue,
-  but still 8 MiB per queue and 32 MiB in total.
+  With the CLI's default checksum setting a single PutObject of 16 MiB still fails, mostly as a misleading SSL error,
+  and anything over 16 MiB failed with either setting. SQS took 10,000 messages per queue, but only 8 MiB per queue and
+  32 MiB in total.
 date: '2026-12-11'
 linkedin_date: '2026-12-11'
 author: Abhimanyu Bajaj
@@ -21,9 +22,11 @@ laptop_text: Starts a throwaway Amazon Linux 2023 container with AWS CLI v2 and 
   backlog), then deletes the container. Free, no AWS account. Needs Docker; about 8 minutes, and about 1 GiB of test files
   inside the container.
 linkedin: |-
-  AWS Emulator now holds 25,001 S3 objects. 16 MiB PUTs fail.
+  AWS Emulator holds 25,001 S3 objects. A 20 MiB PUT fails.
 
-  Four open issues, filed against version 1.0.322, say the emulator refuses S3 and SQS writes that AWS accepts. I reran each issue's own commands on 1.0.1172, then went past them. Two GitHub runners, same result on both.
+  I reran four open issues on version 1.0.1172.
+
+  The issues, filed against 1.0.322, say the emulator refuses S3 and SQS writes that AWS accepts. I ran each issue's own commands, then went past them. Two GitHub runners, same result on both.
 
   What no longer stopped anything
   ↳ 1,000 objects per bucket: 25,001 objects in three buckets, list pages of 1,000 + 1, one delete-objects of 1,000 keys.
@@ -31,8 +34,8 @@ linkedin: |-
   ↳ SQS 1,000 messages per queue: now 10,000. The batch past 10,000 got OverLimit.
 
   What still does
-  ↳ One PutObject of 16 MiB. 29 of 30 refusals came back as "SSL validation failed ... unknown error", not 413, after CLI retries.
-  ↳ With the CLI's default checksum framing, the largest body stored was 16,777,013 bytes. With AWS_REQUEST_CHECKSUM_CALCULATION=when_required, exactly 16 MiB.
+  ↳ One PutObject of 16 MiB at the CLI's default settings; over 16 MiB with any setting. 29 of 30 refusals came back as "SSL validation failed ... unknown error", not 413, after CLI retries.
+  ↳ With the default checksum framing, the largest body stored was 16,777,013 bytes. With AWS_REQUEST_CHECKSUM_CALCULATION=when_required, exactly 16 MiB.
   ↳ SQS: 8 MiB per queue (32 messages of 256,001 bytes) and 32 MiB across queues.
 
   The fix for big files: multipart. aws s3 cp stored 64 MiB and read it back intact.
@@ -53,10 +56,10 @@ exactly where. So I ran each issue's own sizes and commands on the newest releas
 
 **On AWS Emulator 1.0.1172, the 1,000-object, 64 MiB-per-bucket, 128 MiB-total and 1,000-message caps no longer
 stopped anything.** One bucket took 1,001 objects and three buckets 25,001, one bucket held 825 MiB, and an SQS queue
-took 10,000 messages. The emulator still has limits,
-just higher ones: S3 refused the write that would have taken it past 1,020 MiB in total, and SQS refused message 10,001
-in a queue. **A single PutObject of 16 MiB still fails.** It usually fails as an SSL error rather than the HTTP 413 in
-the issue, and the exact edge depends on the CLI's checksum setting.
+took 10,000 messages. The emulator still has limits, just higher ones: S3 refused the write that would have taken it
+from 1,020 to 1,035 MiB in total, and SQS refused the batch that would have taken a queue past 10,000 messages.
+**With the CLI's default settings, a single PutObject of 16 MiB still fails**, and anything over 16 MiB failed with
+either checksum setting. It usually fails as an SSL error rather than the HTTP 413 in the issue.
 
 **TL;DR**
 - **S3 objects per bucket ([#30](https://github.com/aws/aws-emulator/issues/30)):** 25,001 objects stored in three
@@ -65,22 +68,25 @@ the issue, and the exact edge depends on the CLI's checksum setting.
 - **S3 bytes per bucket and in total ([#73](https://github.com/aws/aws-emulator/issues/73)):** the issue's script
   passed (75 MiB in one bucket, 195 MiB in three). Then 55 more 15 MiB objects went into one bucket (825 MiB in it,
   1,020 MiB in all); the 56th, which would have made 1,035 MiB, got `ServiceUnavailable`.
-- **One PutObject of 16 MiB ([#67](https://github.com/aws/aws-emulator/issues/67)):** still refused. 29 of the 30
-  refused calls came back as `SSL validation failed ... [SYS] unknown error`, 1 as `413 Request Entity Too Large`.
+- **One PutObject of 16 MiB ([#67](https://github.com/aws/aws-emulator/issues/67)):** still refused at the CLI's
+  default settings, and over 16 MiB at any setting. Each runner made 15 refused calls at default settings; 29 of the 30
+  came back as `SSL validation failed ... [SYS] unknown error`, 1 as `413 Request Entity Too Large`.
   With the CLI's default checksum framing the largest body stored was 16,777,013 bytes; with
   `AWS_REQUEST_CHECKSUM_CALCULATION=when_required`, exactly 16,777,216 (16 MiB). `aws s3 cp` stored 64 MiB as multipart.
 - **SQS ([#74](https://github.com/aws/aws-emulator/issues/74)):** batch 101 of 10, refused in the issue, was accepted.
-  A queue took 10,000 messages and refused the next batch with `OverLimit` ("at most 10000 messages per queue"). Bytes
-  did not change: the 33rd message of 256,001 bytes was refused in each of four queues (8 MiB per queue), and a fifth
-  queue took 3 before "at most 33554432 message bytes in total" (32 MiB).
+  A queue took 10,000 messages and refused the next batch with `OverLimit` ("at most 10000 messages per queue"). The
+  8 MiB per queue from the issue did not change: the 33rd message of 256,001 bytes was refused in each of four queues.
+  A fifth queue took 3 before "at most 33554432 message bytes in total" (32 MiB, the total the issue found in the
+  source).
 - **Setup:** AWS Emulator **1.0.1172** (released 9 Dec 2026), AWS CLI **2.38.0** at default settings, Amazon Linux 2023
   container, two GitHub runners, the same results on both.
 
 ## What to plan for today
 
-- **Files of 16 MiB or more: upload them as multipart.** `aws s3 cp` (8 MiB parts by default) stored a 64 MiB file
-  that read back with the same sha256. SDK transfer helpers do the same when their multipart threshold is under
-  16 MiB. Code that sends one `PutObject` of 16 MiB or more fails on the emulator only.
+- **Files of 16 MiB or more: upload them as multipart.** `aws s3 cp`, which splits large files into parts, stored a
+  64 MiB file that read back with the same sha256. SDK upload helpers work the same way when their multipart threshold
+  is under 16 MiB. Code that sends one `PutObject` of 16 MiB at default CLI settings, or over 16 MiB at any setting,
+  fails on the emulator.
 - **An "SSL validation failed ... unknown error" on a large upload to the emulator is this size limit,** not a
   certificate problem. The same certificate served every smaller call in the run. The CLI also retried a refused
   upload twice (three attempts in `--debug`), so a test that hits it can send the body three times before failing.
@@ -88,7 +94,7 @@ the issue, and the exact edge depends on the CLI's checksum setting.
   framing with a `CRC64NVME` checksum, and the largest file that got through was 16,777,013 bytes. With
   `AWS_REQUEST_CHECKSUM_CALCULATION=when_required` the CLI sent a plain body with `Content-Length`, and exactly
   16,777,216 bytes got through. Both fit one 16 MiB cap on the request body, with 203 bytes of framing in the default
-  case; I measured the edges, not the emulator's code for this cap.
+  case; that is my reading of the two measured edges, not something I found in the emulator's code.
 - **Budget about 1 GiB of S3 data per emulator process.** `ServiceUnavailable` ("Service is unable to handle request")
   on a write means the store is full: delete objects or restart the emulator. Memory use (RSS) went from 383 MiB at
   start to about 1.7 GiB after this case, so give the container room.
@@ -119,11 +125,11 @@ or count option, so this lab measures where the limits are by hitting them.
 ## A few words first
 
 - **PutObject.** The S3 call that uploads a whole object in one request. Amazon S3 accepts up to 5 GB that way.
-- **Multipart upload.** Large files go up as several parts in separate requests, then S3 joins them. `aws s3 cp` switches
-  to it above 8 MiB by default.
-- **Checksum framing.** Newer AWS SDKs and CLIs add a checksum to uploads. By default AWS CLI 2.38.0 sends it as a
-  trailer after the body, using `aws-chunked` encoding, which adds a few bytes of framing to the request.
-  `AWS_REQUEST_CHECKSUM_CALCULATION=when_required` turns that off for calls where S3 doesn't require it.
+- **Multipart upload.** Large files go up as several parts in separate requests, then S3 joins them. `aws s3 cp` does
+  this for large files on its own.
+- **Checksum framing.** In this run, AWS CLI 2.38.0 at default settings sent each PutObject with a `CRC64NVME` checksum
+  in `aws-chunked` encoding, which wraps the body in a few bytes of framing. With
+  `AWS_REQUEST_CHECKSUM_CALCULATION=when_required` it sent the plain body with a `Content-Length` header instead.
 - **Backlog.** Messages waiting in an SQS queue that nobody has received yet.
 
 ## How the lab works
@@ -150,12 +156,11 @@ four cases. Each case starts with the buckets or queues of the case before remov
 
 Every call's exit code and first error line, or what was read back, goes into `results.tsv`. GitHub Actions ran it twice
 on two separate runners
-([run 48550867963](https://github.com/Abhimanyu9988/showmerit/actions/runs/48550867963)). Two earlier runs of the
-same lab with fewer cases, 48547479383 and 48549131592, gave the same answers for the cases they shared.
+([run 48550867963](https://github.com/Abhimanyu9988/showmerit/actions/runs/48550867963)).
 
 ## What the runs showed
 
-Both runs gave the same result for every case, apart from the form one refusal took (below).
+Both runners gave the same result for every case, apart from the form one refusal took (below).
 
 **#30, objects per bucket.** `aws s3 cp --recursive` stored 1,001 of 1,001, 9,000 of 9,000 and 15,000 of 15,000
 objects, with no failed uploads. The first `list-objects-v2` page of the 1,001-object bucket returned
@@ -171,23 +176,25 @@ got:
 An error occurred (ServiceUnavailable) when calling the PutObject operation (reached max retries: 2): Service is unable to handle request.
 ```
 
-The emulator's source on its main branch, read the same day, sets `MAX_RETAINED_BYTES_TOTAL` to 1 GiB across every
-bucket and says a write past it is refused with that code
+The emulator's source on its main branch, read the same day, sets `MAX_RETAINED_BYTES_TOTAL`, the bytes of object
+payload kept "across every bucket", to 1 GiB, and its stored-versions limit, described as the same kind of bound, is
+"refused with the code S3 answers a request it cannot handle with"
 ([state.rs](https://raw.githubusercontent.com/aws/aws-emulator/main/services/service-com-amazonaws-s3-amazons3/src/state.rs);
-lines saved in `evidence/sources-emulator-source.log`). The measured edge, between 1,020 and 1,035 MiB, matches.
+lines saved in `evidence/sources-emulator-source.log`). Main may be ahead of 1.0.1172, so this only corroborates; the
+measured edge, between 1,020 and 1,035 MiB, is consistent with it.
 
 **#67, one PutObject.** 16,773,120 bytes, the size the issue stored, was stored and read back. Every larger single
-PutObject with default settings was refused: 16 MiB - 1 byte, then 16, 20, 64 and 100 MiB three times each, in both
-runs. The error came in two forms:
+PutObject with default settings was refused on both runners: 16 MiB - 1 byte, then 16, 20, 64 and 100 MiB three times
+each (13 calls), and 16 MiB - 1 and 16 MiB once more in the checksum comparison below (2 calls). The error came in two forms:
 
 ```text
 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/<bucket>/20m [SYS] unknown error (_ssl.c:2509)
 aws: [ERROR]: An error occurred (413) when calling the PutObject operation: Request Entity Too Large
 ```
 
-Of the 30 refused calls across the two runners of run 48550867963, 29 were the first form and 1 the second (16 MiB - 1, run 1). In `--debug`, a refused 20 MiB call
-showed three attempts, each ending in `ssl.SSLError: [SYS] unknown error`, before the CLI gave up. The emulator's own
-log had no line about the refusals.
+Of those 30 refused calls, 15 per runner, 29 were the first form and 1 the second (16 MiB - 1 on runner 1). In
+`--debug`, a refused 20 MiB call logged "Exception received when sending HTTP request" three times, one per attempt,
+then ended with `botocore.exceptions.SSLError`.
 
 The request headers explained the odd edge. With the default checksum setting, the CLI sent the 16,773,120-byte file
 with `Content-Encoding: aws-chunked`, `Transfer-Encoding: chunked` and `x-amz-sdk-checksum-algorithm: CRC64NVME`; with
@@ -209,9 +216,10 @@ With `when_required`, 16 MiB - 1 and exactly 16 MiB were stored and read back wi
 An error occurred (OverLimit) when calling the SendMessageBatch operation: This emulator holds at most 10000 messages per queue; queue backlog-... cannot take 10 more. Delete messages from it first.
 ```
 
-The byte limits were the ones in the issue. Each of four queues took 32 messages of 256,001 bytes and refused the 33rd:
+The 8 MiB per queue was the limit in the issue. Each of four queues took 32 messages of 256,001 bytes and refused the 33rd:
 "This emulator holds at most 8388608 message bytes per queue". The fifth queue took 3, then: "This emulator holds at
-most 33554432 message bytes in total; it cannot take 256001 more." That was 131 messages, 32.0 MiB, across five queues.
+most 33554432 message bytes in total; it cannot take 256001 more." That was 131 messages, 32.0 MiB, across five queues;
+the issue had found this 32 MiB total in the source, and here it was hit.
 The emulator's SQS source on main has the same three numbers: 10,000 messages and 8 MiB per queue, 32 MiB in total.
 
 The emulator answered its health check at the end of both runs.

@@ -1,16 +1,19 @@
-# AWS Emulator source on the main branch of aws/aws-emulator, read 2026-12-10T12:57:07Z from raw.githubusercontent.com
-# (main may be ahead of the 1.0.1172 release the lab ran; the lab's own results are in run1/ and run2/)
+# AWS Emulator source on the main branch of aws/aws-emulator, read 2026-12-10T12:57:07Z from raw.githubusercontent.com.
+# main may be ahead of the 1.0.1172 release the lab ran; this only corroborates. The lab's measurements are in run1/ and run2/.
 
-## https://raw.githubusercontent.com/aws/aws-emulator/main/services/service-com-amazonaws-s3-amazons3/src/state.rs
-104:pub const MAX_BUCKETS_PER_ACCOUNT: usize = 10_000;
-216:pub const MAX_STORED_VERSIONS_TOTAL: usize = 250_000;
-229:pub const MAX_RETAINED_BYTES_TOTAL: usize = 1024 * 1024 * 1024;
-248:pub const MAX_STORED_BODY_BYTES: usize =
-249:    MAX_COPY_SOURCE_BYTES as usize + MIN_MULTIPART_PART_BYTES;
-689:pub const MIN_MULTIPART_PART_BYTES: usize = 5 * 1024 * 1024;
-(MAX_OBJECTS_PER_BUCKET, MAX_OBJECT_BYTES_PER_BUCKET, MAX_OBJECT_BYTES_TOTAL named in issues 30, 73, 399: 0 matches in this file)
+## services/service-com-amazonaws-s3-amazons3/src/state.rs (quoted lines, line numbers from the file)
+213: /// ([`MAX_RETAINED_BYTES_TOTAL`]) bounds what those versions carry. A write that would pass
+214: /// it is refused with the code S3 answers a request it cannot handle with
+215: /// ([`SERVICE_UNAVAILABLE_CODE`]), never with a quota the API announces.
+216: pub const MAX_STORED_VERSIONS_TOTAL: usize = 250_000;
+218: /// How many bytes of object payload this emulator's object store retains, across every
+219: /// bucket.
+220: ///
+221: /// The bytes half of [`MAX_STORED_VERSIONS_TOTAL`], and the same kind of bound: an object's
+229: pub const MAX_RETAINED_BYTES_TOTAL: usize = 1024 * 1024 * 1024;
+(MAX_OBJECTS_PER_BUCKET, MAX_OBJECT_BYTES_PER_BUCKET, MAX_OBJECT_BYTES_TOTAL, named in issues 30, 73 and 399: 0 matches in this file)
 
-## https://raw.githubusercontent.com/aws/aws-emulator/main/services/service-com-amazonaws-sqs-amazonsqs/src/state.rs
-784:pub const MAX_MESSAGES_PER_QUEUE: usize = 10_000;
-788:pub const MAX_RETAINED_MESSAGE_BYTES_PER_QUEUE: usize = 8 * 1024 * 1024;
-792:pub const MAX_RETAINED_MESSAGE_BYTES: usize = 32 * 1024 * 1024;
+## services/service-com-amazonaws-sqs-amazonsqs/src/state.rs
+784: pub const MAX_MESSAGES_PER_QUEUE: usize = 10_000;
+788: pub const MAX_RETAINED_MESSAGE_BYTES_PER_QUEUE: usize = 8 * 1024 * 1024;
+792: pub const MAX_RETAINED_MESSAGE_BYTES: usize = 32 * 1024 * 1024;
