@@ -38,6 +38,13 @@ for page in pages:
     for block in re.findall(r'<div class="finding">(.*?)</div>', text, re.S):   # a finding needs its run as proof
         if not re.search(r'<p class="proof"><a href="https://github\.com/Abhimanyu9988/Abhimanyu9988\.github\.io/actions/runs/\d+">', block):
             problems.append(f"{name}: recheck finding without its run link")
+    for block in re.findall(r'<ul class="ledger verified">(.*?)</ul>', text, re.S):   # a verified line needs its run
+        if block.count("<li>") != len(re.findall(r'<a class="stub[^"]*" href="https://github\.com/Abhimanyu9988/showmerit/actions/runs/\d+"', block)):
+            problems.append(f"{name}: verified line without its run link")
+    counted = re.search(r"<h2>Checked labs \((\d+)\)</h2>", text)
+    listed = re.search(r'<ul class="ledger verified">(.*?)</ul>', text, re.S)
+    if counted and int(counted.group(1)) != (listed.group(1).count("<li>") if listed else 0):
+        problems.append(f"{name}: checked labs count doesn't match the list")
     shown = re.search(r"<h2>What broke \((\d+)\)</h2>", text)
     if shown and int(shown.group(1)) != text.count('<div class="finding">'):
         problems.append(f"{name}: findings count doesn't match the list")

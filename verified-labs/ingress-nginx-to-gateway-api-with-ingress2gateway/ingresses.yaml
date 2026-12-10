@@ -1,0 +1,112 @@
+# Eight everyday ingress-nginx setups, one host each. These are what ingress2gateway converts.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: { name: basic, namespace: lab }
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: basic.lab
+      http: { paths: [{ path: /, pathType: Prefix, backend: { service: { name: echo-a, port: { number: 80 } } } }] }
+---
+# The common "strip the /api prefix" rewrite, with a regex capture group.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: rewrite
+  namespace: lab
+  annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: rewrite.lab
+      http: { paths: [{ path: /api(/|$)(.*), pathType: ImplementationSpecific, backend: { service: { name: echo-a, port: { number: 80 } } } }] }
+---
+# A rewrite to one fixed path, no capture group.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: fullpath
+  namespace: lab
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: full.lab
+      http: { paths: [{ path: /old, pathType: Prefix, backend: { service: { name: echo-a, port: { number: 80 } } } }] }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: redirect
+  namespace: lab
+  annotations:
+    nginx.ingress.kubernetes.io/permanent-redirect: https://example.com/new
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: redirect.lab
+      http: { paths: [{ path: /, pathType: Prefix, backend: { service: { name: echo-a, port: { number: 80 } } } }] }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cors
+  namespace: lab
+  annotations:
+    nginx.ingress.kubernetes.io/enable-cors: "true"
+    nginx.ingress.kubernetes.io/cors-allow-origin: https://app.example.com
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: cors.lab
+      http: { paths: [{ path: /, pathType: Prefix, backend: { service: { name: echo-a, port: { number: 80 } } } }] }
+---
+# Canary by header: the main Ingress goes to a, the canary Ingress sends X-Canary requests to b.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: { name: canary-main, namespace: lab }
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: canary.lab
+      http: { paths: [{ path: /, pathType: Prefix, backend: { service: { name: echo-a, port: { number: 80 } } } }] }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: canary-b
+  namespace: lab
+  annotations:
+    nginx.ingress.kubernetes.io/canary: "true"
+    nginx.ingress.kubernetes.io/canary-by-header: X-Canary
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: canary.lab
+      http: { paths: [{ path: /, pathType: Prefix, backend: { service: { name: echo-b, port: { number: 80 } } } }] }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: approot
+  namespace: lab
+  annotations:
+    nginx.ingress.kubernetes.io/app-root: /app
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: root.lab
+      http: { paths: [{ path: /, pathType: Prefix, backend: { service: { name: echo-a, port: { number: 80 } } } }] }
+---
+# A path written with a trailing slash.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: { name: slash, namespace: lab }
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: docs.lab
+      http: { paths: [{ path: /docs/, pathType: Prefix, backend: { service: { name: echo-a, port: { number: 80 } } } }] }

@@ -1,0 +1,25 @@
+name: verified-labs
+# Our own labs, copied into verified-labs/, checked the way any user's repo would be: on every commit that changes a
+# lab, and every Sunday against the newest releases. Results show on /abhimanyu/verified/.
+on:
+  push:
+    branches: [main]
+    paths: ["verified-labs/**", "checker/**", ".github/workflows/showmerit-check.yml", ".github/workflows/verified-labs.yml"]
+  pull_request:
+    paths: ["verified-labs/**", "checker/**", ".github/workflows/showmerit-check.yml", ".github/workflows/verified-labs.yml"]
+  schedule: [{ cron: "13 3 * * 0" }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  check:
+    uses: ./.github/workflows/showmerit-check.yml
+    permissions: { contents: write }
+    with: { labs-dir: verified-labs }
+  refresh-page:
+    needs: check
+    if: always() && github.event_name != 'pull_request' && needs.check.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions: { actions: write }
+    steps:
+      - run: gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env: { GH_TOKEN: "${{ github.token }}" }

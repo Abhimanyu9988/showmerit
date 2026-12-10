@@ -1,0 +1,134 @@
+name: showmerit-check
+# Reusable: any repo can call this to have its labs checked on every commit and every week, and shown on ShowMerit.
+#   jobs:
+#     check:
+#       uses: Abhimanyu9988/showmerit/.github/workflows/showmerit-check.yml@main
+#       permissions: { contents: write }
+#       with: { labs-dir: labs }
+# A lab is a folder under labs-dir with a check.sh. Each check runs twice when a newer release of something the lab
+# pins exists: once as pinned, once with the newest versions. A failed check is a normal result, never a failed run.
+# Results go to showmerit.json on the caller's showmerit-results branch (public: pass/fail, versions, the failing
+# step's heading and the run link; no logs). Pull requests run the checks but publish nothing.
+on:
+  workflow_call:
+    inputs:
+      labs-dir:
+        description: folder that holds one folder per lab
+        type: string
+        default: labs
+      max-parallel:
+        type: number
+        default: 6
+permissions: { contents: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      checks: ${{ steps.plan.outputs.checks }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 50, persist-credentials: false }
+      - uses: actions/checkout@v4
+        if: github.repository != 'Abhimanyu9988/showmerit'
+        with: { repository: Abhimanyu9988/showmerit, ref: main, path: .showmerit-tool, sparse-checkout: checker, persist-credentials: false }
+      - name: find which labs changed
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          from=""
+          if [ "$EVENT" = push ]; then from="$BEFORE"; elif [ "$EVENT" = pull_request ]; then from="$BASE"; fi
+          case "$from" in ""|0000000000000000000000000000000000000000) exit 0 ;; esac
+          git cat-file -e "$from" 2>/dev/null || git fetch -q --depth=1 origin "$from" || exit 0
+          git diff --name-only "$from" HEAD > changed.txt || rm -f changed.txt
+          # a change to the checker or a workflow can change every result, so then every lab runs
+          if [ -f changed.txt ] && grep -qE '^(checker/|\.github/workflows/)' changed.txt; then rm -f changed.txt; fi
+      - name: find each lab's versions and the newest releases
+        id: plan
+        env:
+          LABS: ${{ inputs.labs-dir }}
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          tool=checker; [ -d .showmerit-tool ] && tool=.showmerit-tool/checker
+          python3 -I "$tool/showmerit_check.py" plan "$LABS" plan.json changed.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: showmerit-plan, path: plan.json, retention-days: 30 }
+  check:
+    needs: plan
+    if: needs.plan.outputs.checks != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ inputs.max-parallel }}
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@v4
+        if: github.repository != 'Abhimanyu9988/showmerit'
+        with: { repository: Abhimanyu9988/showmerit, ref: main, path: .showmerit-tool, sparse-checkout: checker, persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: showmerit-plan }
+      - name: write ${{ matrix.lab }} with the ${{ matrix.set }} versions
+        env:
+          LABS: ${{ inputs.labs-dir }}
+          LAB: ${{ matrix.lab }}
+          SET: ${{ matrix.set }}
+        run: |
+          tool=checker; [ -d .showmerit-tool ] && tool=.showmerit-tool/checker
+          python3 -I "$tool/showmerit_check.py" prepare "$LABS" plan.json "$LAB" "$SET" "$RUNNER_TEMP/lab"
+      - name: run the lab's check
+        id: check
+        continue-on-error: true
+        timeout-minutes: 60
+        shell: bash
+        run: cd "$RUNNER_TEMP/lab" && bash check.sh 2>&1 | tee "$RUNNER_TEMP/check.log"
+      - name: save the result
+        if: always()
+        env:
+          LAB: ${{ matrix.lab }}
+          SET: ${{ matrix.set }}
+          OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          tool=checker; [ -d .showmerit-tool ] && tool=.showmerit-tool/checker
+          python3 -I "$tool/showmerit_check.py" outcome "$LAB" "$SET" "$OUTCOME" "$RUNNER_TEMP/check.log" "result-$LAB-$SET.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "showmerit-result-${{ matrix.lab }}-${{ matrix.set }}", path: "result-*.json", retention-days: 30 }
+  publish:
+    needs: [plan, check]
+    if: always() && needs.plan.result == 'success' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write }
+    concurrency: { group: "showmerit-results-${{ github.repository }}", cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: github.repository != 'Abhimanyu9988/showmerit'
+        with: { repository: Abhimanyu9988/showmerit, ref: main, path: .showmerit-tool, sparse-checkout: checker, persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: showmerit-plan }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "showmerit-result-*", merge-multiple: true, path: "${{ runner.temp }}/results" }
+        continue-on-error: true
+      - name: merge into showmerit.json and save it on the showmerit-results branch
+        run: |
+          tool=checker; [ -d .showmerit-tool ] && tool=.showmerit-tool/checker
+          mkdir -p "$RUNNER_TEMP/results"
+          if git fetch -q --depth=1 origin showmerit-results 2>/dev/null; then git show FETCH_HEAD:showmerit.json > "$RUNNER_TEMP/previous.json" || true; fi
+          python3 -I "$tool/showmerit_check.py" collect plan.json "$RUNNER_TEMP/results" "$RUNNER_TEMP/previous.json" "$RUNNER_TEMP/showmerit.json"
+          git worktree add -q --detach "$RUNNER_TEMP/out"
+          cd "$RUNNER_TEMP/out"
+          git checkout -q --orphan showmerit-results-new
+          git rm -rfq . && git clean -fdq
+          cp "$RUNNER_TEMP/showmerit.json" showmerit.json
+          git add showmerit.json
+          git -c user.name="showmerit-check" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "ShowMerit check results"
+          git push -qf origin HEAD:refs/heads/showmerit-results
+          echo "Saved $(python3 -c 'import json;print(len(json.load(open("showmerit.json"))["labs"]))') labs to showmerit-results/showmerit.json" >> "$GITHUB_STEP_SUMMARY"

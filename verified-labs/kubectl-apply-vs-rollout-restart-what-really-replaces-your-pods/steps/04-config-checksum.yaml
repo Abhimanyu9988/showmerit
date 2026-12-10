@@ -1,0 +1,30 @@
+# The Deployment as it sits in Git. kubectl apply -f this file.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  annotations:
+    team: payments        # Deployment-level metadata
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: orders-api
+  template:
+    metadata:
+      labels:
+        app: orders-api
+      annotations:
+        checksum/config: "f65509cc68719d10"   # sha256 of k8s/configmap-v2.yaml, first 16 chars
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+      - name: app
+        image: busybox:1.37.0
+        command: ["sh", "-c", "sleep 36000"]
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xmx256m"
+        envFrom:
+        - configMapRef:
+            name: orders-config

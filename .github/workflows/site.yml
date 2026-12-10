@@ -21,6 +21,7 @@ jobs:
       - run: python tools/check.py
       - run: python tests/test_dns_setup.py
       - run: python tests/test_rechecks.py
+      - run: python tests/test_verified.py
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with: { path: _site }
