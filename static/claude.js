@@ -21,31 +21,34 @@
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
   const since = () => iso(new Date(Date.now() - 364 * 864e5));
 
-  // The last `span` days, oldest first. Each day: Claude commits that day and laptop tokens that day.
+  // The last `span` days, oldest first. Each day: Claude commits, plus the laptop's Claude Code tokens and claude.ai messages.
   function year(commits, laptop, span = 365) {
-    const c = new Map(), t = new Map();
+    const c = new Map(), t = new Map(), h = new Map();
     for (const { date } of commits) c.set(date, (c.get(date) || 0) + 1);
     for (const d of Array.isArray(laptop) ? laptop : []) {
       const date = String(d && d.date || "").slice(0, 10), tokens = Math.round(Number(d && (d.tokens ?? d.totalTokens)) || 0);
-      if (/^\d{4}-\d{2}-\d{2}$/.test(date) && tokens > 0) t.set(date, (t.get(date) || 0) + tokens);
+      const chats = Math.round(Number(d && d.chats) || 0);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+      if (tokens > 0) t.set(date, (t.get(date) || 0) + tokens);
+      if (chats > 0) h.set(date, (h.get(date) || 0) + chats);
     }
     const now = new Date(), list = [];
     for (let i = span - 1; i >= 0; i--) {
       const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i), date = iso(day);
-      list.push({ day, date, commits: c.get(date) || 0, tokens: t.get(date) || 0 });
+      list.push({ day, date, commits: c.get(date) || 0, tokens: t.get(date) || 0, chats: h.get(date) || 0 });
     }
     return list;
   }
 
   function stats(list) {
-    const on = (d) => d.commits || d.tokens;
+    const on = (d) => d.commits || d.tokens || d.chats;
     let longest = 0, run = 0;
     for (const d of list) { run = on(d) ? run + 1 : 0; longest = Math.max(longest, run); }
     let current = 0;
     for (let i = on(list[list.length - 1]) ? list.length - 1 : list.length - 2; i >= 0 && on(list[i]); i--) current++;
     return {
       active: list.filter(on).length, longest, current,
-      commits: list.reduce((s, d) => s + d.commits, 0), tokens: list.reduce((s, d) => s + d.tokens, 0),
+      commits: list.reduce((s, d) => s + d.commits, 0), tokens: list.reduce((s, d) => s + d.tokens, 0), chats: list.reduce((s, d) => s + d.chats, 0),
     };
   }
 
@@ -53,13 +56,13 @@
     const box = el("div", list.length <= 120 ? "cc-heat wide" : "cc-heat");
     box.setAttribute("role", "img");
     box.setAttribute("aria-label", `Daily Claude activity from ${list[0].date} to ${list[list.length - 1].date}`);
-    const scoreOf = (d) => d.commits + (d.tokens ? 1 : 0);
+    const scoreOf = (d) => d.commits + d.chats + (d.tokens ? 1 : 0);
     const top = Math.max(1, ...list.map(scoreOf).filter(Boolean).sort((a, b) => a - b).slice(-Math.max(1, Math.ceil(list.length * 0.05))));
     for (let i = 0; i < list[0].day.getDay(); i++) box.append(el("i", "pad"));
     for (const d of list) {
       const s = scoreOf(d);
       const cell = el("i", "l" + (!s ? 0 : s < top * 0.25 ? 1 : s < top * 0.5 ? 2 : s < top * 0.8 ? 3 : 4));
-      const parts = [d.commits && plural(d.commits, "commit"), d.tokens && fmt(d.tokens) + " tokens"].filter(Boolean);
+      const parts = [d.commits && plural(d.commits, "commit"), d.chats && plural(d.chats, "message"), d.tokens && fmt(d.tokens) + " tokens"].filter(Boolean);
       cell.title = `${d.date}: ${parts.length ? parts.join(", ") : "no activity"}`;
       box.append(cell);
     }
@@ -144,7 +147,8 @@
     const facts = el("dl", "facts");
     facts.append(fact(String(s.active), "active days"), fact(s.longest + "d", "longest streak"), fact(s.current + "d", "current streak"));
     if (gh) facts.append(fact(String(s.commits), "commits with Claude"));
-    if (laptop) facts.append(fact(fmt(s.tokens), "Claude Code tokens"));
+    if (s.chats) facts.append(fact(s.chats.toLocaleString("en-US"), "messages to Claude"));
+    if (s.tokens) facts.append(fact(fmt(s.tokens), "Claude Code tokens"));
     const pr = merged && merged[span];
     if (pr) facts.append(fact(String(pr.count), "merged pull requests"));
     wrap.append(head, facts, grid(list));
@@ -161,8 +165,7 @@
       proof.append("Commits: public commits Claude co-wrote, from GitHub. ", link("See them", `https://github.com/search?type=commits&q=${encodeURIComponent(q)}`), ".");
       if (gh.capped && span === 365) proof.append(` The grid shows the latest ${gh.commits.length}.`);
     }
-    if (laptop && laptop.url) proof.append(" Tokens: self-reported from Claude Code's local logs. ", link("See the data", laptop.url), ".");
-    if (laptop && !laptop.url) proof.append(" Built in your browser from what you pasted. Nothing was saved.");
+    if (laptop && laptop.url) proof.append(" Messages and tokens: self-reported, counted on their own computer from Claude Code and the claude.ai export. ", link("See the data", laptop.url), ".");
     if (pr) proof.append(" Merged pull requests: ", link("see them on GitHub", pr.url), ".");
     wrap.append(proof);
     return wrap;
@@ -285,15 +288,4 @@
   const start = new URLSearchParams(location.search).get("u");
   if (start) { input.value = start; lookup(start); }
 
-  $("cc-paste-go").addEventListener("click", () => {
-    const note = $("cc-paste-note");
-    try {
-      const j = JSON.parse($("cc-paste").value);
-      const days = (Array.isArray(j) ? j : j.daily || j.days || []).map((d) => ({ date: d.date, tokens: d.totalTokens ?? d.tokens }));
-      if (!year([], days).some((d) => d.tokens)) throw new Error("empty");
-      out.replaceChildren(card({ who: "Your laptop (preview)", laptop: { days }, span: 365 }));
-      note.textContent = "";
-      out.scrollIntoView({ behavior: "smooth" });
-    } catch { note.textContent = "That didn't look like ccusage daily JSON with activity in the last 12 months."; }
-  });
 })();

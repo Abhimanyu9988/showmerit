@@ -1,0 +1,10 @@
+{
+  "name": "showmerit-card",
+  "version": "2.0.0",
+  "description": "Keeps your ShowMerit Claude card up to date: after each Claude Code session it counts the session's tokens and publishes daily counts to your public gist. Counts only, never content.",
+  "author": { "name": "ShowMerit", "url": "https://showmerit.com/claude/" },
+  "homepage": "https://showmerit.com/claude/",
+  "repository": "https://github.com/Abhimanyu9988/showmerit",
+  "license": "MIT",
+  "keywords": ["showmerit", "activity", "profile", "stats"]
+}
