@@ -1,0 +1,13 @@
+First pair of runs: GitHub Actions run 48423240426 (claude-lab.yml, ShowMerit commit 4e8ce3603269f19898a584ebd7d13ec66d0d2254). Its artifact files could not be downloaded from chat (storage host blocked), so check.sh now prints the evidence into the log. The summary each job printed, copied from the job logs:
+-- job 148729834655
+model              correct    cost $ $ per correct out tokens median s
+claude-fable-5-2       8/8    0.2572        0.0321       3231      2.8
+claude-opus-5-5        8/8    0.1391        0.0174       3756      4.4
+claude-sonnet-5-5      8/8    0.0660        0.0083       3405      3.0
+claude-haiku-5-5       8/8    0.0039        0.0005       4677      2.2
+-- job 148729834944
+model              correct    cost $ $ per correct out tokens median s
+claude-fable-5-2       8/8    0.2558        0.0320       3195      3.2
+claude-opus-5-5        8/8    0.1307        0.0163       3336      4.0
+claude-sonnet-5-5      8/8    0.0644        0.0081       3244      3.0
+claude-haiku-5-5       8/8    0.0038        0.0005       4482      2.5

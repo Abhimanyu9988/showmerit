@@ -1,0 +1,5 @@
+The pod with the most OOMKilled events is etl-bb3b9-1db2, with 13. The next highest is api-a5cd6-4d3c with 6. The other four pods have 4 each.
+
+etl-bb3b9-1db2's first OOMKilled event is at 2026-12-03T06:08:47Z.
+
+<answer>{"pod": "etl-bb3b9-1db2", "count": 13, "first": "2026-12-03T06:08:47Z"}</answer>

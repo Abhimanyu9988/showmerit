@@ -1,0 +1,35 @@
+There are three errors:
+
+1. **Selector mismatch.** `spec.selector.matchLabels` (`app: checkout`) must match the pod template labels, but the template had `app: check-out`. I changed it to `app: checkout`. This also keeps the Service, which selects `app: checkout`, routing to the pods.
+2. **`containerPort` type.** It must be an integer, not a string. `"8080"` becomes `8080`.
+3. **Env var values.** Every `env[].value` must be a string. `4` becomes `"4"` and `false` becomes `"false"`.
+
+The image (`ghcr.io/example/checkout:1.4.2`) and `replicas: 2` are unchanged.
+
+<answer>
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+        tier: web
+    spec:
+      containers:
+      - name: app
+        image: ghcr.io/example/checkout:1.4.2
+        ports:
+        - containerPort: 8080
+        env:
+        - name: WORKERS
+          value: "4"
+        - name: DEBUG
+          value: "false"
+</answer>

@@ -1,0 +1,36 @@
+Four things made the API server reject this Deployment:
+
+1. **Label mismatch:** the selector is `app: checkout` but the pod template label was `app: check-out`. I changed the template label to `app: checkout`, which also lets the Service find the pods.
+2. **`containerPort: "8080"`:** this must be an integer, so it is now `8080`.
+3. **`WORKERS` value `4`:** env values must be strings, so it is now `"4"`.
+4. **`DEBUG` value `false`:** this is parsed as a boolean, so it is now `"false"`.
+
+The image, the replica count and the `tier: web` label are unchanged. I have not run this against a cluster.
+
+<answer>
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+        tier: web
+    spec:
+      containers:
+      - name: app
+        image: ghcr.io/example/checkout:1.4.2
+        ports:
+        - containerPort: 8080
+        env:
+        - name: WORKERS
+          value: "4"
+        - name: DEBUG
+          value: "false"
+</answer>

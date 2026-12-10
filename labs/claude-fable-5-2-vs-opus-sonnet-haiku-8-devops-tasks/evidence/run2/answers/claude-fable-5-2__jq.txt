@@ -1,0 +1,1 @@
+<answer>.items | map({name: .metadata.name, total: ([.status.containerStatuses[]?.restartCount] | add // 0)}) | map(select(.total > 3)) | sort_by(-.total, .name) | .[].name</answer>

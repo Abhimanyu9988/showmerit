@@ -1,0 +1,13 @@
+10.20.128.0/18 covers 10.20.128.0 – 10.20.191.255.
+
+Checking each candidate against that range:
+- 10.20.96.0/19 covers 10.20.96.0 – 10.20.127.255. No overlap.
+- 10.20.128.0/20 covers 10.20.128.0 – 10.20.143.255. Overlaps.
+- 10.20.160.0/21 covers 10.20.160.0 – 10.20.167.255. Overlaps.
+- 10.20.192.0/24 covers 10.20.192.0 – 10.20.192.255. This is just past 191.255, so no overlap.
+- 10.20.191.0/26 covers 10.20.191.0 – 10.20.191.63. Overlaps.
+- 10.21.128.0/18 is in a different 10.21.x.x range. No overlap.
+
+The non-overlapping candidates are 10.20.96.0/19, 10.20.192.0/24 and 10.21.128.0/18. The smallest is 10.20.192.0/24, which has 256 addresses. AWS reserves 5 per subnet, leaving 251 usable.
+
+<answer>{"overlap": ["10.20.128.0/20", "10.20.160.0/21", "10.20.191.0/26"], "usable": 251}</answer>

@@ -1,0 +1,25 @@
+Pages read on 9 Dec 2026 (UTC) for the prices, dates and model positioning in the article. Not lab output.
+
+https://platform.claude.com/docs/en/about-claude/pricing
+Per-million-token prices, standard tier, as listed on that day:
+  claude-fable-5-2   input $8     output $40
+  claude-opus-5-5    input $4     output $20
+  claude-sonnet-5-5  input $2     output $10
+  claude-haiku-5-5   input $0.10  output $0.50 for prompts up to 100,000 tokens ($0.50 / $2.50 above 100k).
+  The page says each Haiku 5.5 request is priced on its own prompt length. Every prompt in this lab was far under 100,000
+  tokens: the largest, the logs task, was 13,140 input tokens (results.tsv, both runs).
+  The same prices are in run.py's PRICE table, which priced every call.
+
+https://platform.claude.com/docs/en/models/overview
+"Best for" column on that day:
+  Claude Fable 5.2: Demanding reasoning, long-horizon agentic work
+  Claude Haiku 5.5: High-volume, latency-sensitive tasks such as classification, extraction, and routing
+All four models are listed there as the current Claude models.
+
+https://www.anthropic.com/news/claude-fable-and-mythos-5-2
+Title "Introducing Claude Fable 5.2 and Claude Mythos 5.2", dated November 9, 2026. Anthropic's news page lists no newer
+Claude model launch up to 9 Dec 2026.
+
+The model creation dates in the article are not from these pages: they are the created_at values the Models API
+(GET https://api.anthropic.com/v1/models) returned during each run, saved in evidence/run1/models.json and
+evidence/run2/models.json and printed at the top of run1-check.log and run2-check.log.

@@ -1,0 +1,30 @@
+The original function has four problems:
+
+1. `(\d)` matches only one digit, so `"90m"` is read as `0m`.
+2. `re.findall` skips any text it can't match, so input like `"abc5s"` is silently accepted.
+3. Nothing checks the order of units or whether a unit repeats. Inputs like `"5s1h"` or `"1h1h"` are accepted.
+4. It never raises `ValueError`. An empty or invalid string just returns `0`.
+
+The fix uses `re.fullmatch` with a single anchored pattern. This requires the whole string to match, keeps the units in `h`, `m`, `s` order, and allows each unit at most once. A few edge cases are handled explicitly:
+
+- **At least one unit:** the empty string matches the pattern, so it is rejected separately.
+- **ASCII digits only:** the pattern uses `[0-9]` instead of `\d`. Otherwise Unicode digits such as Arabic-Indic numerals would be accepted.
+- **Trailing newline:** `fullmatch` does not let `"1h\n"` through, unlike a pattern ending in `$`.
+- **Non-string input:** this raises `ValueError`, as the docstring says, rather than `TypeError`.
+
+<answer>
+import re
+
+_DURATION_RE = re.compile(r"(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?")
+
+
+def parse_duration(s):
+    """'1h30m15s' -> 5415. Units h, m, s, each at most once, in that order. Raise ValueError on anything else."""
+    if not isinstance(s, str):
+        raise ValueError(f"invalid duration: {s!r}")
+    m = _DURATION_RE.fullmatch(s)
+    if m is None or not s or all(g is None for g in m.groups()):
+        raise ValueError(f"invalid duration: {s!r}")
+    hours, minutes, seconds = (int(g) if g is not None else 0 for g in m.groups())
+    return hours * 3600 + minutes * 60 + seconds
+</answer>

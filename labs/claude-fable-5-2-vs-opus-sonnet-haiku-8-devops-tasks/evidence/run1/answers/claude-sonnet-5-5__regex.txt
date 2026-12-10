@@ -1,0 +1,9 @@
+The pattern needs to enforce a maximum length of 63 characters, allow only lowercase letters, digits and '-', and require the first and last characters to be alphanumeric.
+
+A lookahead handles the length: `(?=.{1,63})` placed at the start. Under re.fullmatch the whole string must match, so I can use a lookahead of `(?=.{1,63}$)`. But `.` doesn't match a newline, and the character class already excludes newlines, so there is no problem there.
+
+Alternatively, avoid the lookahead and write it directly: `[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?`
+
+Length check: a single character matches through the first class alone. Otherwise the length is 1 + (0 to 61) + 1, giving 2 to 63 characters. This is correct.
+
+<answer>[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?</answer>

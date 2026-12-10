@@ -1,0 +1,30 @@
+<answer>
+import re
+
+_DURATION_RE = re.compile(r"(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?")
+
+
+def parse_duration(s):
+    """'1h30m15s' -> 5415. Units h, m, s, each at most once, in that order. Raise ValueError on anything else."""
+    if not isinstance(s, str):
+        raise ValueError("invalid duration: %r" % (s,))
+    match = _DURATION_RE.fullmatch(s)
+    if not s or match is None:
+        raise ValueError("invalid duration: %r" % (s,))
+    hours, minutes, seconds = match.groups()
+    total = 0
+    if hours is not None:
+        total += int(hours) * 3600
+    if minutes is not None:
+        total += int(minutes) * 60
+    if seconds is not None:
+        total += int(seconds)
+    return total
+</answer>
+
+The original had two bugs, both fixed above:
+
+- **Multi-digit values were misread.** The pattern matched only a single digit, so `'1h30m15s'` gave 3605 instead of 5415. It now accepts one or more digits.
+- **Invalid input was silently accepted.** Stray characters, repeated units and out-of-order units were skipped or summed rather than rejected. The whole string must now match optional `h`, then `m`, then `s` parts, each at most once, or `ValueError` is raised.
+
+I also treated the empty string and non-string input as invalid, since the docstring says to raise on "anything else". Values are not range-limited, so `'90m'` returns 5400.
