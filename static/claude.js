@@ -1,7 +1,10 @@
-// Claude card: reads a person's public gist (showmerit-claude.json) and their merged work straight from GitHub,
-// in the visitor's browser. ShowMerit stores nothing. Every number is worked out from the days shown on the grid.
+// Claude card, built in the visitor's browser from public GitHub data. ShowMerit stores nothing and needs no login.
+// Main source: commits Claude helped write (Claude Code adds a "Co-Authored-By: Claude" line), each one a public proof.
+// Optional extra: the person's own gist (showmerit-claude.json) with token totals from their laptop, marked self-reported.
+// Every number is worked out from the days drawn on the grid.
 (() => {
   const FILE = "showmerit-claude.json";
+  const PAGES = 5;                       // up to 500 commits; unauthenticated GitHub search allows 10 calls a minute
   const $ = (id) => document.getElementById(id);
   const form = $("cc-form"), input = $("cc-user"), out = $("cc-result");
   const el = (tag, cls, text) => {
@@ -10,46 +13,56 @@
     if (text != null) node.textContent = text;
     return node;
   };
+  const link = (text, href) => { const a = el("a", "", text); a.href = href; return a; };
   const say = (text) => out.replaceChildren(el("p", "note", text));
   const iso = (t) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
   const fmt = (n) => n >= 1e9 ? (n / 1e9).toFixed(1) + "B" : n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n);
   const api = (path) => fetch("https://api.github.com/" + path, { headers: { Accept: "application/vnd.github+json" } });
+  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const since = () => iso(new Date(Date.now() - 364 * 864e5));
 
-  // The last 365 days, oldest first, with each day's tokens (0 if none).
-  function year(days) {
-    const map = new Map();
-    for (const d of Array.isArray(days) ? days : []) {
-      const date = String(d && d.date || "").slice(0, 10), tokens = Math.round(Number(d && d.tokens) || 0);
-      if (/^\d{4}-\d{2}-\d{2}$/.test(date) && tokens > 0) map.set(date, (map.get(date) || 0) + tokens);
+  // The last 365 days, oldest first. Each day: Claude commits that day and laptop tokens that day.
+  function year(commits, laptop) {
+    const c = new Map(), t = new Map();
+    for (const date of commits) c.set(date, (c.get(date) || 0) + 1);
+    for (const d of Array.isArray(laptop) ? laptop : []) {
+      const date = String(d && d.date || "").slice(0, 10), tokens = Math.round(Number(d && (d.tokens ?? d.totalTokens)) || 0);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(date) && tokens > 0) t.set(date, (t.get(date) || 0) + tokens);
     }
     const now = new Date(), list = [];
     for (let i = 364; i >= 0; i--) {
-      const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-      list.push({ t, date: iso(t), tokens: map.get(iso(t)) || 0 });
+      const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i), date = iso(day);
+      list.push({ day, date, commits: c.get(date) || 0, tokens: t.get(date) || 0 });
     }
     return list;
   }
 
   function stats(list) {
+    const on = (d) => d.commits || d.tokens;
     let longest = 0, run = 0;
-    for (const d of list) { run = d.tokens ? run + 1 : 0; longest = Math.max(longest, run); }
+    for (const d of list) { run = on(d) ? run + 1 : 0; longest = Math.max(longest, run); }
     let current = 0;
-    for (let i = list[list.length - 1].tokens ? list.length - 1 : list.length - 2; i >= 0 && list[i].tokens; i--) current++;
-    return { active: list.filter((d) => d.tokens).length, longest, current, tokens: list.reduce((s, d) => s + d.tokens, 0) };
+    for (let i = on(list[list.length - 1]) ? list.length - 1 : list.length - 2; i >= 0 && on(list[i]); i--) current++;
+    return {
+      active: list.filter(on).length, longest, current,
+      commits: list.reduce((s, d) => s + d.commits, 0), tokens: list.reduce((s, d) => s + d.tokens, 0),
+    };
   }
 
   function grid(list) {
     const box = el("div", "cc-heat");
     box.setAttribute("role", "img");
-    const top = Math.max(1, ...list.map((d) => d.tokens).filter(Boolean).sort((a, b) => a - b).slice(-Math.max(1, Math.ceil(list.length * 0.05))));
-    for (let i = 0; i < list[0].t.getDay(); i++) box.append(el("i", "pad"));
+    box.setAttribute("aria-label", `Daily Claude activity from ${list[0].date} to ${list[list.length - 1].date}`);
+    const scoreOf = (d) => d.commits + (d.tokens ? 1 : 0);
+    const top = Math.max(1, ...list.map(scoreOf).filter(Boolean).sort((a, b) => a - b).slice(-Math.max(1, Math.ceil(list.length * 0.05))));
+    for (let i = 0; i < list[0].day.getDay(); i++) box.append(el("i", "pad"));
     for (const d of list) {
-      const level = !d.tokens ? 0 : d.tokens < top * 0.25 ? 1 : d.tokens < top * 0.5 ? 2 : d.tokens < top * 0.8 ? 3 : 4;
-      const cell = el("i", "l" + level);
-      cell.title = `${d.date}: ${d.tokens ? fmt(d.tokens) + " tokens" : "no activity"}`;
+      const s = scoreOf(d);
+      const cell = el("i", "l" + (!s ? 0 : s < top * 0.25 ? 1 : s < top * 0.5 ? 2 : s < top * 0.8 ? 3 : 4));
+      const parts = [d.commits && plural(d.commits, "commit"), d.tokens && fmt(d.tokens) + " tokens"].filter(Boolean);
+      cell.title = `${d.date}: ${parts.length ? parts.join(", ") : "no activity"}`;
       box.append(cell);
     }
-    box.setAttribute("aria-label", `Daily Claude Code activity from ${list[0].date} to ${list[list.length - 1].date}`);
     const scroll = el("div", "cc-scroll");
     scroll.append(box);
     requestAnimationFrame(() => { scroll.scrollLeft = scroll.scrollWidth; });
@@ -62,17 +75,18 @@
     return div;
   }
 
-  function card({ who, avatar, days, proof, merged }) {
-    const list = year(days), s = stats(list);
+  function card({ who, avatar, gh, laptop, merged }) {
+    const list = year(gh ? gh.dates : [], laptop ? laptop.days : []), s = stats(list);
     const wrap = el("div", "cc-card");
     const head = el("div", "cc-who");
     if (avatar) { const img = el("img"); img.src = avatar; img.alt = ""; img.width = 52; img.height = 52; head.append(img); }
     const name = el("div");
-    name.append(el("b", "", who), el("small", "", "Claude Code, last 12 months"));
+    name.append(el("b", "", who), el("small", "", "Building with Claude, last 12 months"));
     head.append(name);
     const facts = el("dl", "facts");
-    facts.append(fact(String(s.active), "active days"), fact(s.longest + "d", "longest streak"),
-                 fact(s.current + "d", "current streak"), fact(fmt(s.tokens), "tokens"));
+    facts.append(fact(String(s.active), "active days"), fact(s.longest + "d", "longest streak"), fact(s.current + "d", "current streak"));
+    if (gh) facts.append(fact(String(s.commits), "commits with Claude"));
+    if (laptop) facts.append(fact(fmt(s.tokens), "Claude Code tokens"));
     if (merged) facts.append(fact(String(merged.count), "merged pull requests"));
     wrap.append(head, facts, grid(list));
     const legend = el("p", "cc-legend note");
@@ -80,49 +94,85 @@
     for (let i = 0; i < 5; i++) legend.append(el("i", "l" + i));
     legend.append(" More");
     wrap.append(legend);
-    const src = el("p", "note");
-    if (proof) {
-      src.append("Self-reported from Claude Code's local logs. ");
-      const a = el("a", "", "See the data");
-      a.href = proof;
-      src.append(a);
-      if (merged) {
-        src.append(". Merged pull requests come from GitHub: ");
-        const m = el("a", "", "see them");
-        m.href = merged.url;
-        src.append(m);
-      }
-      src.append(".");
-    } else src.append("Built in your browser from what you pasted. Nothing was saved.");
-    wrap.append(src);
+
+    const proof = el("p", "note");
+    if (gh) {
+      proof.append(`Commits: public commits Claude co-wrote${gh.repos ? " in " + plural(gh.repos, "repo") : ""}, from GitHub. `, link("See them", gh.url), ".");
+      if (gh.capped) proof.append(` The grid shows the latest ${gh.dates.length}.`);
+    }
+    if (laptop && laptop.url) proof.append(" Tokens: self-reported from Claude Code's local logs. ", link("See the data", laptop.url), ".");
+    if (laptop && !laptop.url) proof.append(" Built in your browser from what you pasted. Nothing was saved.");
+    if (merged) proof.append(" Merged pull requests: ", link("see them on GitHub", merged.url), ".");
+    wrap.append(proof);
     return wrap;
+  }
+
+  function wire(button) {
+    button.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(button.dataset.copy); button.textContent = "Copied"; } catch { button.textContent = "Select and copy"; }
+      setTimeout(() => { button.textContent = "Copy"; }, 1800);
+    });
   }
 
   function share(login, gistId) {
     const page = `https://showmerit.com/claude/?u=${login}`;
-    const raw = `https://gist.githubusercontent.com/${login}/${gistId}/raw/${FILE}`;
-    const badge = `https://img.shields.io/badge/dynamic/json?url=${encodeURIComponent(raw)}&query=%24.summary.activeDays&label=Claude%20Code%20active%20days&color=1a3fd0`;
-    const md = `[![Claude Code active days](${badge})](${page})`;
+    const rows = [["Link", page]];
+    if (gistId) {
+      const raw = `https://gist.githubusercontent.com/${login}/${gistId}/raw/${FILE}`;
+      const badge = `https://img.shields.io/badge/dynamic/json?url=${encodeURIComponent(raw)}&query=%24.summary.activeDays&label=Claude%20Code%20active%20days&color=1a3fd0`;
+      rows.push(["Badge for your GitHub README", `[![Claude Code active days](${badge})](${page})`]);
+    } else {
+      rows.push(["Badge for your GitHub README", `[![Built with Claude on ShowMerit](https://img.shields.io/badge/Built%20with%20Claude-ShowMerit-1a3fd0)](${page})`]);
+    }
     const box = el("div", "cc-share");
     box.append(el("h3", "", "Share your card"));
-    for (const [label, text] of [["Link", page], ["Badge for your GitHub README", md]]) {
+    for (const [label, text] of rows) {
       const row = el("div", "cc-copy");
-      const code = el("code", "", text);
       const button = el("button", "button", "Copy");
       button.type = "button";
-      button.addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; } catch { button.textContent = "Select and copy"; }
-        setTimeout(() => { button.textContent = "Copy"; }, 1800);
-      });
-      row.append(el("small", "", label), code, button);
+      button.dataset.copy = text;
+      wire(button);
+      row.append(el("small", "", label), el("code", "", text), button);
       box.append(row);
     }
     return box;
   }
 
+  // Public commits with a "Co-Authored-By: Claude" line, newest first.
+  async function claudeCommits(login) {
+    const q = `author:${login} "Co-Authored-By: Claude" author-date:>=${since()}`;
+    const dates = [], repos = new Set();
+    let total = 0;
+    for (let page = 1; page <= PAGES; page++) {
+      const r = await api(`search/commits?q=${encodeURIComponent(q)}&sort=author-date&order=desc&per_page=100&page=${page}`);
+      if (r.status === 403 || r.status === 429) { if (page === 1) throw new Error("rate"); break; }
+      if (!r.ok) { if (page === 1) return null; break; }
+      const j = await r.json();
+      total = Number(j.total_count) || 0;
+      const items = j.items || [];
+      for (const item of items) {
+        const date = String(item.commit && item.commit.author && item.commit.author.date || "").slice(0, 10);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(date)) { dates.push(date); repos.add(item.repository && item.repository.full_name); }
+      }
+      if (dates.length >= total || !items.length) break;
+    }
+    return { dates, repos: repos.size, capped: total > dates.length,
+             url: `https://github.com/search?type=commits&q=${encodeURIComponent(q)}` };
+  }
+
+  async function laptopGist(login) {
+    try {
+      const r = await api(`users/${login}/gists?per_page=100`);
+      if (!r.ok) return null;
+      const g = (await r.json()).find((x) => x.files && x.files[FILE]);
+      if (!g) return null;
+      const full = await (await api(`gists/${g.id}`)).json();
+      return { id: full.id, url: full.html_url, days: JSON.parse(full.files[FILE].content || "{}").days || [] };
+    } catch { return null; }
+  }
+
   async function merged(login) {
-    const since = iso(new Date(Date.now() - 365 * 864e5));
-    const q = `author:${login} is:pr is:merged merged:>=${since} -user:${login}`;
+    const q = `author:${login} is:pr is:merged merged:>=${since()} -user:${login}`;
     try {
       const r = await api(`search/issues?q=${encodeURIComponent(q)}&per_page=1`);
       if (!r.ok) return null;
@@ -134,29 +184,29 @@
   async function lookup(user) {
     if (!/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(user)) { say("Enter a GitHub username, such as torvalds."); return; }
     window.goatcounter?.count?.({ path: "claude-card", title: "Claude card looked up", event: true });
-    say("Looking for the card on GitHub...");
+    say("Finding the work Claude helped with on GitHub...");
     try {
-      const r = await api(`users/${user}/gists?per_page=100`);
+      const r = await api(`users/${user}`);
       if (r.status === 404) { say(`There's no GitHub user called ${user}.`); return; }
       if (r.status === 403 || r.status === 429) { say("GitHub needs a short pause. Try again in a minute."); return; }
-      const gist = (await r.json()).find((g) => g.files && g.files[FILE]);
-      if (!gist) { say(`${user} has no Claude card yet. Steps to make one are below.`); return; }
-      const full = await (await api(`gists/${gist.id}`)).json();
-      const data = JSON.parse(full.files[FILE].content || "{}");
-      const login = full.owner.login;
-      out.replaceChildren(card({ who: login, avatar: full.owner.avatar_url, days: data.days, proof: full.html_url, merged: await merged(login) }),
-                          share(login, full.id));
+      if (!r.ok) { say("Couldn't reach GitHub just now. Try again in a minute."); return; }
+      const person = await r.json();
+      const login = /^[a-z\d-]{1,39}$/i.test(person.login || "") ? person.login : user;
+      const [gh, laptop, pr] = await Promise.all([claudeCommits(login), laptopGist(login), merged(login)]);
+      const hasCommits = gh && gh.dates.length > 0, hasLaptop = laptop && laptop.days.length > 0;
+      if (!hasCommits && !hasLaptop) {
+        say(`No public commits co-written with Claude for ${login} in the last 12 months yet. Claude Code adds a "Co-Authored-By: Claude" line to commits it helps with, so the card fills in as you push them.`);
+        return;
+      }
+      out.replaceChildren(card({ who: login, avatar: person.avatar_url, gh: hasCommits ? gh : null, laptop: hasLaptop ? laptop : null, merged: pr }),
+                          share(login, hasLaptop ? laptop.id : null));
       history.replaceState(null, "", `?u=${encodeURIComponent(login)}`);
-    } catch { say("Couldn't read that card. If you just published it, wait a minute and try again."); }
+    } catch (err) {
+      say(err && err.message === "rate" ? "GitHub needs a short pause. Try again in a minute." : "Couldn't reach GitHub just now. Try again in a minute.");
+    }
   }
 
-  for (const button of document.querySelectorAll("[data-copy]")) {
-    button.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(button.dataset.copy); button.textContent = "Copied"; } catch { button.textContent = "Select and copy"; }
-      setTimeout(() => { button.textContent = "Copy"; }, 1800);
-    });
-  }
-
+  for (const button of document.querySelectorAll("[data-copy]")) wire(button);
   form.addEventListener("submit", (event) => { event.preventDefault(); lookup(input.value.trim().replace(/^@/, "")); });
   const start = new URLSearchParams(location.search).get("u");
   if (start) { input.value = start; lookup(start); }
@@ -165,10 +215,9 @@
     const note = $("cc-paste-note");
     try {
       const j = JSON.parse($("cc-paste").value);
-      const rows = Array.isArray(j) ? j : j.daily || j.days || [];
-      const days = rows.map((d) => ({ date: d.date, tokens: d.totalTokens ?? d.tokens }));
-      if (!year(days).some((d) => d.tokens)) throw new Error("empty");
-      out.replaceChildren(card({ who: "Your card (preview)", days }));
+      const days = (Array.isArray(j) ? j : j.daily || j.days || []).map((d) => ({ date: d.date, tokens: d.totalTokens ?? d.tokens }));
+      if (!year([], days).some((d) => d.tokens)) throw new Error("empty");
+      out.replaceChildren(card({ who: "Your laptop (preview)", laptop: { days } }));
       note.textContent = "";
       out.scrollIntoView({ behavior: "smooth" });
     } catch { note.textContent = "That didn't look like ccusage daily JSON with activity in the last 12 months."; }
