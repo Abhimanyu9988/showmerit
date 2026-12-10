@@ -70,6 +70,7 @@ jobs:
           echo "SES: $state"
           case "$state" in
             True*|*PENDING*|*GRANTED*) echo "Already granted or under review." ;;
+            *DENIED*) echo "::warning title=SES::AWS denied production access. Asking again from here fails (ConflictException); appeal through an AWS Support case. Until then, confirm emails reach only verified addresses." ;;
             *) aws sesv2 put-account-details --production-access-enabled --mail-type MARKETING \
                  --website-url https://showmerit.com --contact-language EN \
                  --use-case-description "ShowMerit (showmerit.com) emails people who join its team on https://showmerit.com/join/. Every sign-up confirms by email first (double opt-in). Members get a welcome email and rare alerts when a lab behind one of our technical articles stops working on a newer software version. Every email has a one-click leave link and List-Unsubscribe headers. Expected volume is under 1,000 emails a month." ;;
