@@ -340,7 +340,7 @@ def page(title, description, path, content, image="/share.png", kind="website", 
 <script data-goatcounter="{GOATCOUNTER}" async src="https://gc.zgo.at/count.js"></script>
 </head><body>
 <header class="bar"><div class="wrap"><a class="brand" href="/">ShowMerit</a>
-<nav><a href="/abhimanyu/articles/">Articles</a><a href="/abhimanyu/rechecks/">Rechecks</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
+<nav><a href="/abhimanyu/articles/">Articles</a><a href="/abhimanyu/rechecks/">Rechecks</a><a href="/claude/">Claude</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
 {content}
 <footer><div class="wrap"><span>ShowMerit. Every line links to its proof.</span><span>Free for now.</span></div></footer>
 </body></html>
@@ -524,6 +524,49 @@ def join_page():
 <script src="/join.js" defer></script>"""
     return page("Join the ShowMerit team", "We test real tech, catch what breaks and tell everyone. Join the team: shape what we test next and hear first when something breaks.",
                 "/join/", content)
+
+
+CLAUDE_CMD = "npx -y github:Abhimanyu9988/showmerit#claude-card"
+
+
+def claude_page():
+    """Claude card: a contribution graph for Claude Code, read from the person's own public gist in the visitor's browser."""
+    ask = f"Run {CLAUDE_CMD} --yes and give me my ShowMerit card link"
+    content = f"""<main>
+<section class="hero"><div class="wrap">
+<h1>Show what you build with <span class="mark">Claude</span>.</h1>
+<p>A contribution graph for Claude Code: active days, streaks and merged work, each linked to its proof. Free.</p>
+<form id="cc-form" class="try" autocomplete="off"><label for="cc-user">GitHub username</label>
+<div><input id="cc-user" name="user" type="text" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="your-username" required>
+<button class="button" type="submit">See the card</button></div></form>
+<p class="note">No sign-up. Your browser reads GitHub directly, and ShowMerit saves nothing.</p>
+<div id="cc-result" aria-live="polite"></div>
+</div></section>
+<section class="block wrap">
+<h2>Get your card in one step</h2>
+<p class="lead">On the computer where you use Claude Code, ask Claude Code to make it for you:</p>
+<div class="cc-copy cc-big"><code>{e(ask)}</code><button class="button" type="button" data-copy="{e(ask)}">Copy</button></div>
+<p class="note">Or run it yourself in a terminal: <code>{e(CLAUDE_CMD)}</code></p>
+<ol class="steps">
+<li><b>It reads your logs</b>Claude Code keeps logs on your computer. <a href="https://github.com/ryoppippi/ccusage">ccusage</a> adds them up by day.</li>
+<li><b>It publishes one small file</b>A public gist named showmerit-claude.json on your GitHub, through the GitHub CLI.</li>
+<li><b>You share the card</b>Your card lives at showmerit.com/claude/?u=your-username, with a badge for your README. Run it again to update.</li>
+</ol>
+</section>
+<section class="block wrap">
+<h2>What gets shared</h2>
+<p class="lead">Daily token totals and model names. Never your prompts, code, file names or project names.</p>
+<p>The numbers are self-reported, so every card links to its gist. Merged pull requests come straight from GitHub. <a href="https://github.com/Abhimanyu9988/showmerit/blob/main/claude-card/card.mjs">Read the code</a>.</p>
+<details><summary>No GitHub CLI? Preview your card from ccusage output</summary>
+<p class="note">Run <code>npx -y ccusage@20 claude daily --json</code> and paste the output. It stays in this page.</p>
+<textarea id="cc-paste" class="cc-paste" rows="5" placeholder='{{"daily":[{{"date":"2026-12-01","totalTokens":182000}}]}}'></textarea>
+<p><button class="button" type="button" id="cc-paste-go">Preview my card</button> <span id="cc-paste-note" class="note"></span></p>
+</details>
+</section>
+</main>
+<script src="/claude.js" defer></script>"""
+    return page("Claude card: show what you build with Claude Code", "A contribution graph for Claude Code. Active days, streaks and merged work, each linked to its proof. One command, no sign-up.",
+                "/claude/", content)
 
 
 def home(profile, rows, articles):
@@ -725,6 +768,7 @@ def main():
     write("/404.html", page("Page not found", "This page isn't on ShowMerit.", "/404.html",
                             '<main><section class="person wrap"><h1>Not here</h1><p>This page isn\'t on ShowMerit. '
                             f'<a href="/{slug}/articles/">See the articles</a>.</p></section></main>'))
+    write("/claude/", claude_page())
     if JOIN:
         write("/join/", join_page())
     write("/llms.txt", llms(profile, articles))
@@ -732,6 +776,7 @@ def main():
     urls = [("/", today.isoformat()), (f"/{slug}/articles/", articles[0]["date"]),
             (f"/{slug}/rechecks/", max([f["date"] for f in findings] + [articles[0]["date"]]))]
     urls += [(a["url"], a["date"]) for a in articles]
+    urls += [("/claude/", today.isoformat())]
     urls += [("/join/", today.isoformat())] if JOIN else []
     sitemap = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sitemap}</urlset>\n')

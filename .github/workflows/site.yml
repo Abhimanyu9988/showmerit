@@ -22,6 +22,7 @@ jobs:
       - run: python tests/test_dns_setup.py
       - run: python tests/test_rechecks.py
       - run: python tests/test_verified.py
+      - run: node tests/test_claude_card.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with: { path: _site }
