@@ -64,8 +64,11 @@ for page in (SITE / "abhimanyu/articles").glob("*/index.html"):
         problems.append(f"{page.parent.name}: no article.md")
 
 profile = SITE / "abhimanyu/index.html"
-if profile.is_file():
-    text = profile.read_text()
+text = profile.read_text() if profile.is_file() else ""
+if 'name="robots" content="noindex"' in text:     # profile page taken down: must stay a forward to the articles
+    if "url=/abhimanyu/articles/" not in text:
+        problems.append("profile: taken-down page doesn't forward to the articles")
+elif text:
     facts = dict((k, int(v)) for k, v in re.findall(r"<dt>([^<]+)</dt><dd>(\d+)</dd>", text))
     groups = [int(n) for n in re.findall(r"<h2>(?:Code owner|Standards|Fixes and docs) \((\d+)\)</h2>", text)]
     if sum(groups) != facts.get("merged pull requests"):

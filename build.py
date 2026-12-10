@@ -340,7 +340,7 @@ def page(title, description, path, content, image="/share.png", kind="website", 
 <script data-goatcounter="{GOATCOUNTER}" async src="https://gc.zgo.at/count.js"></script>
 </head><body>
 <header class="bar"><div class="wrap"><a class="brand" href="/">ShowMerit</a>
-<nav><a href="/abhimanyu/">Profile</a><a href="/abhimanyu/articles/">Articles</a><a href="/abhimanyu/rechecks/">Rechecks</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
+<nav><a href="/abhimanyu/articles/">Articles</a><a href="/abhimanyu/rechecks/">Rechecks</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
 {content}
 <footer><div class="wrap"><span>ShowMerit. Every line links to its proof.</span><span>Free for now.</span></div></footer>
 </body></html>
@@ -456,12 +456,12 @@ def facts(rows, articles, badges):
 
 def person(profile):
     return {"@context": "https://schema.org", "@type": "Person", "name": profile["name"], "description": profile["lede"],
-            "url": f"{SITE}/{profile['slug']}/", "sameAs": [link["url"] for link in profile["links"]]}
+            "url": f"{SITE}/{profile['slug']}/articles/", "sameAs": [link["url"] for link in profile["links"]]}
 
 
 def llms(profile, articles):
     lines = ["# ShowMerit", "", "> Professional profiles where every claim links to its proof.", "",
-             f"## {profile['name']}", "", profile["lede"], "", f"- [Profile]({SITE}/{profile['slug']}/)", f"- [Rechecks: labs rerun with the newest versions]({SITE}/{profile['slug']}/rechecks/)", "", "## Articles", ""]
+             f"## {profile['name']}", "", profile["lede"], "", f"- [Rechecks: labs rerun with the newest versions]({SITE}/{profile['slug']}/rechecks/)", "", "## Articles", ""]
     lines += [f"- [{a['title']}]({SITE}{a['url']}article.md): {a['description']}" for a in articles]
     return "\n".join(lines) + "\n"
 
@@ -535,11 +535,11 @@ def home(profile, rows, articles):
 <form id="try-form" class="try" autocomplete="off"><label for="try-user">GitHub username</label>
 <div><input id="try-user" name="user" type="text" inputmode="text" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="your-username" required>
 <button class="button" type="submit">See my proof</button></div></form>
-<p class="note">No sign-up. Nothing is saved. Or <a href="/{profile['slug']}/">see a real profile</a>.</p>
+<p class="note">No sign-up. Nothing is saved. Or <a href="/{profile['slug']}/articles/">read the lab-tested articles</a>.</p>
 <div id="try-result" aria-live="polite"></div>
 </div></section>
 <section class="block wrap">
-<h2>From the founder's profile</h2>
+<h2>Recent open source work</h2>
 <p class="lead">{e(profile['name'])}'s recent work. Each item opens the record on GitHub.</p>
 <ul class="ledger">{''.join(row(r) for r in picks)}</ul>
 </section>
@@ -555,7 +555,7 @@ def home(profile, rows, articles):
 <h2>Latest articles</h2>
 <ul class="ledger" style="margin-top:16px">{''.join(article_row(a) for a in articles[:3])}</ul>
 </section>
-<section class="closing"><div class="wrap"><h2>See how a profile reads.</h2><a class="button" href="/{profile['slug']}/">See a real profile</a></div></section>
+<section class="closing"><div class="wrap"><h2>See what we tested.</h2><a class="button" href="/{profile['slug']}/articles/">Read the articles</a></div></section>
 </main>
 <script src="/try.js" defer></script>"""
     return page("ShowMerit: a profile where every claim links to its proof",
@@ -587,7 +587,7 @@ def profile_page(profile, rows, articles, today, badges, goals, earned):
 
 def articles_page(profile, articles):
     content = f"""<main><section class="person wrap"><h1>Articles</h1>
-<p>By <a href="/{profile['slug']}/">{e(profile['name'])}</a>. Lab-tested guides and open source notes.</p></section>
+<p>By {e(profile['name'])}. Lab-tested guides and open source notes.</p></section>
 <section class="wrap"><ul class="ledger">{''.join(article_row(a) for a in articles)}</ul></section></main>"""
     return page(f"Articles by {profile['name']}", f"Articles by {profile['name']} on ShowMerit.",
                 f"/{profile['slug']}/articles/", content, image=f"/{profile['slug']}/share.png")
@@ -646,7 +646,7 @@ def follow(profile):
 
 
 def article_page(profile, article, others, rechecks=None, findings=None):
-    ticket = [f'<b><a href="/{profile["slug"]}/">{e(profile["name"])}</a></b>', f'<span>Published {full(article["date"])}</span>',
+    ticket = [f'<b><a href="/{profile["slug"]}/articles/">{e(profile["name"])}</a></b>', f'<span>Published {full(article["date"])}</span>',
               f'<span>{article["minutes"]} min read</span>']
     if article.get("region"):
         ticket.append(f'<span>Tested in {e(article["region"])}</span>')
@@ -667,7 +667,7 @@ def article_page(profile, article, others, rechecks=None, findings=None):
 <article class="prose wrap">{article['body']}</article>
 {run_box(article)}
 <section class="next wrap"><h2>Read next</h2><ul class="ledger">{article_row(others[0])}</ul>
-<p class="more">{e(profile['lede'])} <a href="/{profile['slug']}/">See the proof</a></p>
+<p class="more"><a href="/{profile['slug']}/articles/">All articles</a></p>
 {follow(profile)}</section></main>"""
     schema = {"@context": "https://schema.org", "@type": "TechArticle", "headline": article["title"],
               "description": article["description"], "datePublished": article["date"], "image": SITE + article["share"],
@@ -710,7 +710,10 @@ def main():
     badges = load_badges()
     goals, earned = load_goals(profile, badges)
     print(f"Goals: {[(g['title'], g['done'], g['total']) for g in goals]}. Earned: {[g['title'] for g in earned]}")
-    write(f"/{slug}/", profile_page(profile, rows, articles, today, badges, goals, earned))
+    # Profile page taken down (Abhi, 10 Dec 2026): the old address forwards to the articles and stays out of search.
+    write(f"/{slug}/", f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                       f'<link rel="canonical" href="{SITE}/{slug}/articles/"><meta http-equiv="refresh" content="0; url=/{slug}/articles/">'
+                       f'<title>Moved</title></head><body><a href="/{slug}/articles/">Articles</a></body></html>')
     write(f"/{slug}/articles/", articles_page(profile, articles))
     write(f"/{slug}/rechecks/", rechecks_page(profile, articles, rechecks, findings))
     write(f"/{slug}/verified/", verified_page(profile, load_verified()))   # test page: not in the nav or sitemap yet
@@ -721,12 +724,12 @@ def main():
               f"Published {article['date']}. Page: {SITE}{article['url']}\n\n{source.content}")
     write("/404.html", page("Page not found", "This page isn't on ShowMerit.", "/404.html",
                             '<main><section class="person wrap"><h1>Not here</h1><p>This page isn\'t on ShowMerit. '
-                            f'<a href="/{slug}/">See a real profile</a>.</p></section></main>'))
+                            f'<a href="/{slug}/articles/">See the articles</a>.</p></section></main>'))
     if JOIN:
         write("/join/", join_page())
     write("/llms.txt", llms(profile, articles))
     write("/feed.xml", feed(profile, articles))
-    urls = [("/", today.isoformat()), (f"/{slug}/", today.isoformat()), (f"/{slug}/articles/", articles[0]["date"]),
+    urls = [("/", today.isoformat()), (f"/{slug}/articles/", articles[0]["date"]),
             (f"/{slug}/rechecks/", max([f["date"] for f in findings] + [articles[0]["date"]]))]
     urls += [(a["url"], a["date"]) for a in articles]
     urls += [("/join/", today.isoformat())] if JOIN else []
