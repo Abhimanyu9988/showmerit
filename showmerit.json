@@ -1,0 +1,551 @@
+{
+ "updated": "2026-12-10",
+ "labs": {
+  "argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded": {
+   "title": "Argo CD app health vs a CPU HPA during normal rollouts: 3.4.16, 3.5.10, 3.6.4",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {},
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "same_as_pinned": true
+   }
+  },
+  "aws-cli-v2-rust-preview-s3-cp-sync-native-vs-python": {
+   "title": "AWS CLI v2 Rust preview: aws s3 on the native and Python paths",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {},
+    "passed": false,
+    "step": "unknown"
+   },
+   "newest": {
+    "same_as_pinned": true
+   }
+  },
+  "batch-processor-deprecated-size-sending-queue-in-items": {
+   "title": "Batch processor deprecated? Move batching to sendingqueue, measured through a 30 s outage",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "splunk-otel-collector chart": "0.163.1",
+     "opentelemetry-collector-contrib": "0.165.0",
+     "python": "3.12-slim"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "splunk-otel-collector chart": "0.166.0",
+     "opentelemetry-collector-contrib": "0.166.0",
+     "python": "3.15-slim"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "count-every-order-once-with-prometheus-and-opentelemetry": {
+   "title": "Prometheus and OpenTelemetry side by side, each order counted once in Splunk",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "python": "3.12-slim"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "python": "3.15-slim"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "count-flink-restarts-in-splunk-with-opentelemetry-3-pod": {
+   "title": "Flink job restarts in Splunk Observability Cloud, with the OpenTelemetry Flink receiver",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "splunk-otel-collector chart": "0.163.1",
+     "flink": "1.20-java17",
+     "python": "3.12-slim",
+     "opentelemetry-collector-contrib": "0.165.0"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "splunk-otel-collector chart": "0.166.0",
+     "flink": "1.20-java17",
+     "python": "3.15-slim",
+     "opentelemetry-collector-contrib": "0.166.0"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "eks-app-slow-cpu-fine-scale-on-splunk-latency-with-keda": {
+   "title": "Scale an EKS app on request latency from Splunk, not CPU, with KEDA",
+   "has_check": false,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit"
+  },
+  "eks-canary-releases-alb": {
+   "title": "Weighted canary and instant rollback on an ALB (EKS + AWS Load Balancer Controller)",
+   "has_check": false,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit"
+  },
+  "follow-sqs-messages-through-splunk-apm-with-the-otel-java": {
+   "title": "Follow SQS messages through Splunk APM with the OTel Java agent and zero code",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "agent": "2.33.1",
+     "splunk-otel-collector chart": "0.163.1",
+     "python": "3.12-slim",
+     "maven": "3.9.9-eclipse-temurin-21",
+     "elasticmq-native": "1.7.1"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "agent": "2.34.0",
+     "splunk-otel-collector chart": "0.166.0",
+     "python": "3.15-slim",
+     "maven": "3.10.2-eclipse-temurin-21",
+     "elasticmq-native": "1.7.1"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "from-broken-ingress-to-healthy-alb-an-eks-and-splunk-hands": {
+   "title": "Put an EKS app behind an ALB and watch ingress health",
+   "has_check": false,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit"
+  },
+  "ingress-nginx-to-gateway-api-with-ingress2gateway": {
+   "title": "Ingress NGINX to Gateway API with ingress2gateway, compared request by request",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "http-https-echo": "31",
+     "curl": "8.11.1"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "http-https-echo": "31",
+     "curl": "8.24.0"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods": {
+   "title": "kubectl apply vs kubectl rollout restart: which changes replace your pods",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "busybox": "1.37.0"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "busybox": "1.38.0"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "mask-tokens-and-drop-health-check-spans-with-ottl-before": {
+   "title": "Tokens and health checks in traces, handled in the Collector with OTTL",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "splunk-otel-collector chart": "0.163.1",
+     "python": "3.12-slim",
+     "opentelemetry-collector-contrib": "0.165.0"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "splunk-otel-collector chart": "0.166.0",
+     "python": "3.15-slim",
+     "opentelemetry-collector-contrib": "0.166.0"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "monitor-a-bitcoin-core-node-with-the-opentelemetry-collector": {
+   "title": "A Bitcoin Core node that is \"up\" but has stopped following the chain",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {},
+    "passed": false,
+    "step": "WHAT THE COLLECTOR RECORDED"
+   },
+   "newest": {
+    "same_as_pinned": true
+   }
+  },
+  "one-helm-value-puts-running-java-services-on-eks-onto-the": {
+   "title": "One Helm value puts running Java services on EKS onto the Splunk APM map",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "splunk-otel-collector chart": "0.163.1",
+     "maven": "3.9.9-eclipse-temurin-21",
+     "postgres": "16.4-alpine",
+     "python": "3.12-slim"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "splunk-otel-collector chart": "0.166.0",
+     "maven": "3.10.2-eclipse-temurin-21",
+     "postgres": "16.16-alpine",
+     "python": "3.15-slim"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "one-otel-java-agent-variable-puts-per-statement-postgres": {
+   "title": "One OTel Java Agent Variable Puts Per-Statement Postgres Metrics in Splunk (db.client.operation.duration)",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "agent": "2.33.1",
+     "splunk-otel-collector chart": "0.163.1",
+     "python": "3.12-slim",
+     "maven": "3.9.9-eclipse-temurin-21",
+     "postgres": "16.4-alpine"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "agent": "2.34.0",
+     "splunk-otel-collector chart": "0.166.0",
+     "python": "3.15-slim",
+     "maven": "3.10.2-eclipse-temurin-21",
+     "postgres": "16.16-alpine"
+    },
+    "passed": false,
+    "step": "Fetching the agent and building the jar"
+   }
+  },
+  "opentelemetry-collector-restarts-mid-outage-file-storage": {
+   "title": "A Collector restart in the middle of an outage: the sending queue in memory, then on disk",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "splunk-otel-collector chart": "0.163.1",
+     "busybox": "1.36",
+     "opentelemetry-collector-contrib": "0.165.0",
+     "python": "3.12-slim"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "splunk-otel-collector chart": "0.166.0",
+     "busybox": "1.38",
+     "opentelemetry-collector-contrib": "0.166.0",
+     "python": "3.15-slim"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "opentelemetry-java-agent-in-splunk-apm-one-env-var-zero-code": {
+   "title": "Every signal the OTel Java agent gives you in Splunk, with zero code",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "agent": "2.33.1",
+     "splunk-otel-collector chart": "0.163.1",
+     "python": "3.12-slim",
+     "maven": "3.9.9-eclipse-temurin-21",
+     "postgres": "16.4-alpine"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "agent": "2.34.0",
+     "splunk-otel-collector chart": "0.166.0",
+     "python": "3.15-slim",
+     "maven": "3.10.2-eclipse-temurin-21",
+     "postgres": "16.16-alpine"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "presigned-s3-urls-in-splunk-apm-what-opentelemetry-python-0": {
+   "title": "What Splunk APM stores for an S3 presigned URL: OpenTelemetry Python 0.66b2 vs 0.66b3",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "splunk-otel-collector chart": "0.163.1",
+     "python": "3.12-slim"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "splunk-otel-collector chart": "0.166.0",
+     "python": "3.15-slim"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "preview-otel-java-agent-3-0-in-splunk-with-one-flag": {
+   "title": "Preview OTel Java agent 3.0 in Splunk with one flag",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "agent": "2.33.1",
+     "splunk-otel-collector chart": "0.163.1",
+     "python": "3.12-slim",
+     "maven": "3.9.9-eclipse-temurin-21",
+     "postgres": "16.4-alpine"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "agent": "2.34.0",
+     "splunk-otel-collector chart": "0.166.0",
+     "python": "3.15-slim",
+     "maven": "3.10.2-eclipse-temurin-21",
+     "postgres": "16.16-alpine"
+    },
+    "passed": false,
+    "step": "The agent with its defaults"
+   }
+  },
+  "scale-to-zero-sqs-workers-on-ecs-fargate": {
+   "title": "Scale-to-zero SQS workers on ECS Fargate with target tracking",
+   "has_check": false,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit"
+  },
+  "see-grok-s-reasoning-tokens-and-billed-cost-on-each-trace-in": {
+   "title": "What each Grok call costs: reasoning tokens and billed cost on OpenTelemetry traces in Splunk APM",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "splunk-otel-collector chart": "0.163.1",
+     "python": "3.13-slim"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "splunk-otel-collector chart": "0.166.0",
+     "python": "3.15-slim"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "see-where-an-ai-agent-s-tokens-go-every-grok-step-in-one": {
+   "title": "Why AI agents burn tokens: every step of a Grok agent and the task's total cost in Splunk APM",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "splunk-otel-collector chart": "0.163.1",
+     "python": "3.13-slim"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "splunk-otel-collector chart": "0.166.0",
+     "python": "3.15-slim"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "service-still-down-after-the-dependency-recovered-retry-storm-in-splunk": {
+   "title": "Retry storm after a slowdown, seen in Splunk APM",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "splunk-otel-collector chart": "0.163.1",
+     "python": "3.12-slim"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "splunk-otel-collector chart": "0.166.0",
+     "python": "3.15-slim"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "splunk-otel-collector-0-165-keep-disk-ops-total-charts-same": {
+   "title": "Keep your diskops.total charts on Splunk OTel Collector 0.165: 0.164 and 0.165 side by side on one EKS node",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {
+     "python": "3.12-slim"
+    },
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "versions": {
+     "python": "3.15-slim"
+    },
+    "passed": true,
+    "step": ""
+   }
+  },
+  "terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23": {
+   "title": "Terraform awss3bucket on AWS Emulator: hashicorp/aws 6.22.0 vs 6.23.0",
+   "has_check": true,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit",
+   "pinned": {
+    "versions": {},
+    "passed": true,
+    "step": ""
+   },
+   "newest": {
+    "same_as_pinned": true
+   }
+  },
+  "trace-a-java-service-on-eks-with-one-annotation-zero-code": {
+   "title": "Trace a Java service on EKS with zero code changes",
+   "has_check": false,
+   "date": "2026-12-10",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/48494284396",
+   "commit": "1e036b8c4c78",
+   "trigger": "commit"
+  }
+ }
+}
