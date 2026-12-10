@@ -88,16 +88,18 @@ either checksum setting. It usually fails as an SSL error rather than the HTTP 4
   64 MiB file that read back with the same sha256. The issue's own workaround is to force multipart with parts under
   16 MiB; this lab verified only `aws s3 cp` with a 64 MiB file, not SDK transfer managers or part sizes. Code that sends one `PutObject` of 16 MiB at default CLI settings, or over 16 MiB at any setting,
   fails on the emulator.
-- **An "SSL validation failed ... unknown error" on a large upload to the emulator is this size limit,** not a
-  certificate problem. The same certificate served every smaller call in the run. The CLI also retried a refused
+- **Expect an "SSL validation failed ... unknown error" rather than a 413.** In this run, 29 of the 30 refused
+  PutObject tries above the edge surfaced that way, while the same certificate served every smaller call. If you see it
+  on a large single upload to the emulator, check the body size before the certificate. The CLI also retried a refused
   upload twice (three attempts in `--debug`) before failing.
-- **The edge is the request as sent, not the file.** By default AWS CLI 2.38.0 sends a PutObject body in `aws-chunked`
-  framing with a `CRC64NVME` checksum, and the largest file that got through was 16,777,013 bytes. With
-  `AWS_REQUEST_CHECKSUM_CALCULATION=when_required` the CLI sent a plain body with `Content-Length`, and exactly
-  16,777,216 bytes got through. Both fit one 16 MiB cap on the request body, with 203 bytes of framing in the default
+- **The edge depends on the CLI's checksum setting.** For the captured 16,773,120-byte PutObject, the default setting
+  used `aws-chunked` framing with a `CRC64NVME` checksum, and the largest file that got through at that setting was
+  16,777,013 bytes. With `AWS_REQUEST_CHECKSUM_CALCULATION=when_required` the captured call used a plain body with
+  `Content-Length`, and exactly 16,777,216 bytes got through. Both fit one 16 MiB cap on the request body, with 203 bytes of framing in the default
   case; that is my reading of the two measured edges, not something I found in the emulator's code.
 - **Budget about 1 GiB of S3 data per emulator process.** `ServiceUnavailable` ("Service is unable to handle request")
-  on a write means the store is full: delete objects or restart the emulator. Memory use (RSS) went from 383 MiB at
+  at the 1,020 to 1,035 MiB edge matched the emulator's retained-bytes limit in this lab; if you hit it there, keep
+  less test data in the emulator or restart it (this run did not test deleting objects as a way back). Memory use (RSS) went from 383 MiB at
   start to about 1.7 GiB after this case, so give the container room.
 - **SQS backlogs: count is fine to 10,000 per queue, bytes are the tighter limit.** With messages of about 256 KB,
   8 MiB per queue is 32 messages, and 32 MiB across all queues was 131 messages in this run. Keep test bodies small, or
@@ -128,15 +130,15 @@ or count option, so this lab measures where the limits are by hitting them.
 - **PutObject.** The S3 call that uploads a whole object in one request. Amazon S3 accepts up to 5 GB that way.
 - **Multipart upload.** Large files go up as several parts in separate requests, then S3 joins them. `aws s3 cp` does
   this for large files on its own.
-- **Checksum framing.** In this run, AWS CLI 2.38.0 at default settings sent each PutObject with a `CRC64NVME` checksum
-  in `aws-chunked` encoding, which wraps the body in a few bytes of framing. With
+- **Checksum framing.** In the captured PutObject, AWS CLI 2.38.0 at default settings sent a `CRC64NVME` checksum in
+  `aws-chunked` encoding, which wraps the body in a few bytes of framing. With
   `AWS_REQUEST_CHECKSUM_CALCULATION=when_required` it sent the plain body with a `Content-Length` header instead.
 - **Backlog.** Messages waiting in an SQS queue that nobody has received yet.
 
 ## How the lab works
 
 [`check.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/aws-emulator-s3-limits-retested/check.sh)
-starts an Amazon Linux 2023 container, installs AWS CLI v2 and the AWS Emulator RPM from its LTS latest link (1.0.1172, released 9 Dec 2026, in
+starts an Amazon Linux 2023 container, installs AWS CLI v2 and the AWS Emulator RPM from its latest-release link (1.0.1172, released 9 Dec 2026, in
 both runs), starts the emulator with default options and points the CLI at it with the settings the emulator writes to
 its home folder. Then
 [`run.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/aws-emulator-s3-limits-retested/run.sh) runs the
