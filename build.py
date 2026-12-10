@@ -535,7 +535,7 @@ def claude_page():
     content = f"""<main>
 <section class="hero"><div class="wrap">
 <h1>Show what you build with <span class="mark">Claude</span>.</h1>
-<p>Type your GitHub username. Your card fills in from the commits Claude helped you write, each one linked to its proof. No install, no login.</p>
+<p>Type your GitHub username. Your card shows what Claude helped you build in the last 3 months, from your commits, each one linked to its proof. No install, no login.</p>
 <form id="cc-form" class="try" autocomplete="off"><label for="cc-user">GitHub username</label>
 <div><input id="cc-user" name="user" type="text" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="your-username" required>
 <button class="button" type="submit">See the card</button></div></form>
