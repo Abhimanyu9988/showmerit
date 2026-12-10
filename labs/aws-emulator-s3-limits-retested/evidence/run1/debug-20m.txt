@@ -1,20 +1,20 @@
-2026-12-10 12:48:27,350 - MainThread - botocore.endpoint - DEBUG - Exception received when sending HTTP request.
+2026-12-10 12:58:11,523 - MainThread - botocore.endpoint - DEBUG - Exception received when sending HTTP request.
 ssl.SSLError: [SYS] unknown error (_ssl.c:2509)
 urllib3.exceptions.SSLError: [SYS] unknown error (_ssl.c:2509)
     raise SSLError(endpoint_url=request.url, error=e)
-botocore.exceptions.SSLError: SSL validation failed for https://127.0.0.1:9297/s67-d3c4d3/20m-debug [SYS] unknown error (_ssl.c:2509)
-2026-12-10 12:48:27,927 - MainThread - botocore.endpoint - DEBUG - Exception received when sending HTTP request.
+botocore.exceptions.SSLError: SSL validation failed for https://127.0.0.1:9297/s67-d58695/20m-debug [SYS] unknown error (_ssl.c:2509)
+2026-12-10 12:58:12,152 - MainThread - botocore.endpoint - DEBUG - Exception received when sending HTTP request.
 ssl.SSLError: [SYS] unknown error (_ssl.c:2509)
 urllib3.exceptions.SSLError: [SYS] unknown error (_ssl.c:2509)
     raise SSLError(endpoint_url=request.url, error=e)
-botocore.exceptions.SSLError: SSL validation failed for https://127.0.0.1:9297/s67-d3c4d3/20m-debug [SYS] unknown error (_ssl.c:2509)
-2026-12-10 12:48:29,233 - MainThread - botocore.endpoint - DEBUG - Exception received when sending HTTP request.
+botocore.exceptions.SSLError: SSL validation failed for https://127.0.0.1:9297/s67-d58695/20m-debug [SYS] unknown error (_ssl.c:2509)
+2026-12-10 12:58:13,782 - MainThread - botocore.endpoint - DEBUG - Exception received when sending HTTP request.
 ssl.SSLError: [SYS] unknown error (_ssl.c:2509)
 urllib3.exceptions.SSLError: [SYS] unknown error (_ssl.c:2509)
     raise SSLError(endpoint_url=request.url, error=e)
-botocore.exceptions.SSLError: SSL validation failed for https://127.0.0.1:9297/s67-d3c4d3/20m-debug [SYS] unknown error (_ssl.c:2509)
-2026-12-10 12:48:29,234 - MainThread - awscli.clidriver - DEBUG - Exception caught in main()
+botocore.exceptions.SSLError: SSL validation failed for https://127.0.0.1:9297/s67-d58695/20m-debug [SYS] unknown error (_ssl.c:2509)
+2026-12-10 12:58:13,783 - MainThread - awscli.clidriver - DEBUG - Exception caught in main()
 ssl.SSLError: [SYS] unknown error (_ssl.c:2509)
 urllib3.exceptions.SSLError: [SYS] unknown error (_ssl.c:2509)
     raise SSLError(endpoint_url=request.url, error=e)
-botocore.exceptions.SSLError: SSL validation failed for https://127.0.0.1:9297/s67-d3c4d3/20m-debug [SYS] unknown error (_ssl.c:2509)
+botocore.exceptions.SSLError: SSL validation failed for https://127.0.0.1:9297/s67-d58695/20m-debug [SYS] unknown error (_ssl.c:2509)
