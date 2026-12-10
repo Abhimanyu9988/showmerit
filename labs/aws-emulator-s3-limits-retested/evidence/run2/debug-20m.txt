@@ -1,0 +1,20 @@
+2026-12-10 12:48:16,334 - MainThread - botocore.endpoint - DEBUG - Exception received when sending HTTP request.
+ssl.SSLError: [SYS] unknown error (_ssl.c:2509)
+urllib3.exceptions.SSLError: [SYS] unknown error (_ssl.c:2509)
+    raise SSLError(endpoint_url=request.url, error=e)
+botocore.exceptions.SSLError: SSL validation failed for https://127.0.0.1:9297/s67-f70fe5/20m-debug [SYS] unknown error (_ssl.c:2509)
+2026-12-10 12:48:16,701 - MainThread - botocore.endpoint - DEBUG - Exception received when sending HTTP request.
+ssl.SSLError: [SYS] unknown error (_ssl.c:2509)
+urllib3.exceptions.SSLError: [SYS] unknown error (_ssl.c:2509)
+    raise SSLError(endpoint_url=request.url, error=e)
+botocore.exceptions.SSLError: SSL validation failed for https://127.0.0.1:9297/s67-f70fe5/20m-debug [SYS] unknown error (_ssl.c:2509)
+2026-12-10 12:48:18,447 - MainThread - botocore.endpoint - DEBUG - Exception received when sending HTTP request.
+ssl.SSLError: [SYS] unknown error (_ssl.c:2509)
+urllib3.exceptions.SSLError: [SYS] unknown error (_ssl.c:2509)
+    raise SSLError(endpoint_url=request.url, error=e)
+botocore.exceptions.SSLError: SSL validation failed for https://127.0.0.1:9297/s67-f70fe5/20m-debug [SYS] unknown error (_ssl.c:2509)
+2026-12-10 12:48:18,447 - MainThread - awscli.clidriver - DEBUG - Exception caught in main()
+ssl.SSLError: [SYS] unknown error (_ssl.c:2509)
+urllib3.exceptions.SSLError: [SYS] unknown error (_ssl.c:2509)
+    raise SSLError(endpoint_url=request.url, error=e)
+botocore.exceptions.SSLError: SSL validation failed for https://127.0.0.1:9297/s67-f70fe5/20m-debug [SYS] unknown error (_ssl.c:2509)
