@@ -1,7 +1,7 @@
 # AWS Emulator S3 and SQS limits, retested
 
 Four open reports say AWS Emulator refuses writes at a size or count that Amazon S3 and SQS accept. All four were filed
-on 12 Nov 2026 against emulator 1.0.322. This lab runs each report's own sizes and commands on the newest emulator, then
+on 12 Nov 2026 against emulator 1.0.322. This lab runs each report's own sizes and commands on the emulator its latest-release RPM link installs (1.0.1172 on 10 Dec 2026), then
 goes past them, with AWS CLI v2 at default settings, inside a throwaway Amazon Linux 2023 container.
 
 | Case | Report | What runs |

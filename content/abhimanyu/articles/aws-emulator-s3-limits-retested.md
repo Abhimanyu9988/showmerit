@@ -17,7 +17,7 @@ tags:
 - testing
 lab_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/aws-emulator-s3-limits-retested
 evidence_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/aws-emulator-s3-limits-retested/evidence
-laptop_text: Starts a throwaway Amazon Linux 2023 container with AWS CLI v2 and the newest AWS Emulator, runs the size
+laptop_text: Starts a throwaway Amazon Linux 2023 container with AWS CLI v2 and AWS Emulator from its latest-release RPM link, runs the size
   and count cases from four emulator issues (S3 PutObject sizes, bytes per bucket and in total, object counts, SQS
   backlog), then deletes the container. Free, no AWS account. Needs Docker; about 8 minutes, and about 1 GiB of test files
   inside the container.
@@ -34,7 +34,7 @@ linkedin: |-
   ↳ SQS 1,000 messages per queue: now 10,000. The batch past 10,000 got OverLimit.
 
   What still does
-  ↳ One PutObject of 16 MiB at the CLI's default settings; over 16 MiB with any setting. 29 of 30 refusals came back as "SSL validation failed ... unknown error", not 413, after CLI retries.
+  ↳ One PutObject of 16 MiB at the CLI's default settings; over 16 MiB with any setting. 29 of the 30 named size tries came back as "SSL validation failed ... unknown error", not 413, after CLI retries.
   ↳ With the default checksum framing, the largest body stored was 16,777,013 bytes. With AWS_REQUEST_CHECKSUM_CALCULATION=when_required, exactly 16 MiB.
   ↳ SQS: 8 MiB per queue (32 messages of 256,001 bytes) and 32 MiB across queues.
 
@@ -52,7 +52,7 @@ problem: S3 or SQS refuses a write at a size or count that Amazon S3 and SQS acc
 12 comments, and all four were still open on 10 Dec.
 
 The emulator has shipped many releases since. I wanted to know which of those limits still stop a test today, and
-exactly where. So I ran each issue's own sizes and commands on the newest release, then went past them.
+exactly where. So I ran each issue's own sizes and commands on 1.0.1172, released 9 Dec 2026, then went past them.
 
 **On AWS Emulator 1.0.1172, the 1,000-object, 64 MiB-per-bucket, 128 MiB-total and 1,000-message caps no longer
 stopped anything.** One bucket took 1,001 objects and three buckets 25,001, one bucket held 825 MiB, and an SQS queue
@@ -69,8 +69,9 @@ either checksum setting. It usually fails as an SSL error rather than the HTTP 4
   passed (75 MiB in one bucket, 195 MiB in three). Then 55 more 15 MiB objects went into one bucket (825 MiB in it,
   1,020 MiB in all); the 56th, which would have made 1,035 MiB, got `ServiceUnavailable`.
 - **One PutObject of 16 MiB ([#67](https://github.com/aws/aws-emulator/issues/67)):** still refused at the CLI's
-  default settings, and over 16 MiB at any setting. Each runner made 15 refused calls at default settings; 29 of the 30
-  came back as `SSL validation failed ... [SYS] unknown error`, 1 as `413 Request Entity Too Large`.
+  default settings, and over 16 MiB at any setting. Of the 30 refused tries in the size list and the
+  checksum comparison (15 per runner; the `--debug` call and binary-search probes not counted), 29 came back as
+  `SSL validation failed ... [SYS] unknown error`, 1 as `413 Request Entity Too Large`.
   With the CLI's default checksum framing the largest body stored was 16,777,013 bytes; with
   `AWS_REQUEST_CHECKSUM_CALCULATION=when_required`, exactly 16,777,216 (16 MiB). `aws s3 cp` stored 64 MiB as multipart.
 - **SQS ([#74](https://github.com/aws/aws-emulator/issues/74)):** batch 101 of 10, refused in the issue, was accepted.
@@ -84,12 +85,12 @@ either checksum setting. It usually fails as an SSL error rather than the HTTP 4
 ## What to plan for today
 
 - **Files of 16 MiB or more: upload them as multipart.** `aws s3 cp`, which splits large files into parts, stored a
-  64 MiB file that read back with the same sha256. SDK upload helpers work the same way when their multipart threshold
-  is under 16 MiB. Code that sends one `PutObject` of 16 MiB at default CLI settings, or over 16 MiB at any setting,
+  64 MiB file that read back with the same sha256. The issue's own workaround is to force multipart with parts under
+  16 MiB; this lab verified only `aws s3 cp` with a 64 MiB file, not SDK transfer managers or part sizes. Code that sends one `PutObject` of 16 MiB at default CLI settings, or over 16 MiB at any setting,
   fails on the emulator.
 - **An "SSL validation failed ... unknown error" on a large upload to the emulator is this size limit,** not a
   certificate problem. The same certificate served every smaller call in the run. The CLI also retried a refused
-  upload twice (three attempts in `--debug`), so a test that hits it can send the body three times before failing.
+  upload twice (three attempts in `--debug`) before failing.
 - **The edge is the request as sent, not the file.** By default AWS CLI 2.38.0 sends a PutObject body in `aws-chunked`
   framing with a `CRC64NVME` checksum, and the largest file that got through was 16,777,013 bytes. With
   `AWS_REQUEST_CHECKSUM_CALCULATION=when_required` the CLI sent a plain body with `Content-Length`, and exactly
@@ -135,7 +136,7 @@ or count option, so this lab measures where the limits are by hitting them.
 ## How the lab works
 
 [`check.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/aws-emulator-s3-limits-retested/check.sh)
-starts an Amazon Linux 2023 container, installs AWS CLI v2 and the AWS Emulator RPM (the newest release, 1.0.1172 in
+starts an Amazon Linux 2023 container, installs AWS CLI v2 and the AWS Emulator RPM from its LTS latest link (1.0.1172, released 9 Dec 2026, in
 both runs), starts the emulator with default options and points the CLI at it with the settings the emulator writes to
 its home folder. Then
 [`run.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/aws-emulator-s3-limits-retested/run.sh) runs the
@@ -192,7 +193,7 @@ aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/<bucket>/20m [SYS
 aws: [ERROR]: An error occurred (413) when calling the PutObject operation: Request Entity Too Large
 ```
 
-Of those 30 refused calls, 15 per runner, 29 were the first form and 1 the second (16 MiB - 1 on runner 1). In
+Of those 30 refused tries, 15 per runner (the `--debug` call and the binary-search probes are not counted), 29 were the first form and 1 the second (16 MiB - 1 on runner 1). In
 `--debug`, a refused 20 MiB call logged "Exception received when sending HTTP request" three times, one per attempt,
 then ended with `botocore.exceptions.SSLError`.
 
@@ -243,7 +244,8 @@ aws s3api create-bucket --bucket edge-test
 aws s3api put-object --bucket edge-test --key a --body 16m.bin            # refused on 1.0.1172
 AWS_REQUEST_CHECKSUM_CALCULATION=when_required \
   aws s3api put-object --bucket edge-test --key b --body 16m.bin          # stored on 1.0.1172
-aws s3 cp 16m.bin s3://edge-test/c                                        # multipart: stored
+head -c 67108864 /dev/urandom > 64m.bin
+aws s3 cp 64m.bin s3://edge-test/c                                        # multipart: stored on 1.0.1172
 ```
 
 ## What this lab didn't test
