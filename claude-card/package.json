@@ -1,11 +1,21 @@
 {
   "name": "showmerit-claude",
-  "version": "1.0.0",
-  "description": "Publish your Claude Code activity card for showmerit.com/claude/",
+  "version": "2.0.0",
+  "description": "Publish your Claude activity card for showmerit.com/claude/",
   "type": "module",
-  "bin": { "showmerit-claude": "card.mjs" },
-  "files": ["card.mjs", "README.md"],
-  "engines": { "node": ">=18" },
+  "bin": {
+    "showmerit-claude": "card.mjs"
+  },
+  "files": [
+    "card.mjs",
+    "README.md",
+    ".claude-plugin/",
+    "hooks/",
+    "commands/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "license": "MIT",
   "repository": "github:Abhimanyu9988/showmerit"
 }

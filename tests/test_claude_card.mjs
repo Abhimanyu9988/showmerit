@@ -1,36 +1,83 @@
-// Tests for claude-card/card.mjs: streaks, totals and what gets shared. Run: node tests/test_claude_card.mjs
+// Tests for claude-card/card.mjs: transcript counting, the permanent ledger, the claude.ai export and what gets shared.
+// Run: node tests/test_claude_card.mjs
 import assert from "node:assert/strict";
-import { summarize } from "../claude-card/card.mjs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { deflateRawSync } from "node:zlib";
 
-const today = new Date(2026, 11, 10);   // 10 Dec 2026, local time
-const usage = { daily: [
-  { date: "2026-12-01", totalTokens: 100, modelsUsed: ["claude-opus-4-5-20251101"], inputTokens: 1, modelBreakdowns: [{ cost: 1 }] },
-  { date: "2026-12-02", totalTokens: 200, modelsUsed: ["claude-sonnet-4-5"] },
-  { date: "2026-12-03", totalTokens: 300 },
-  { date: "2026-12-09", totalTokens: 50 },
-  { date: "2026-12-10", totalTokens: 50 },
-  { date: "2026-12-11", totalTokens: 0 },
-  { date: "not-a-date", totalTokens: 999 },
-] };
+const work = mkdtempSync(join(tmpdir(), "smcard-"));
+process.env.CLAUDE_CONFIG_DIR = join(work, "claude");
+process.env.SHOWMERIT_HOME = join(work, "home");
+const { buildCard, loadLedger, readExport, scan, tallyChats, tallyTranscript, findExport } = await import("../claude-card/card.mjs");
 
-const card = summarize(usage, today);
-assert.equal(card.summary.activeDays, 5);
-assert.equal(card.summary.longestStreak, 3);
+const at = (y, m, d, h = 12) => new Date(y, m - 1, d, h).toISOString();
+const line = (ts, id, req, usage) => JSON.stringify({ type: "assistant", timestamp: ts, requestId: req, message: { id, model: "claude-x", usage, content: [{ type: "text", text: "secret reply" }] } });
+const u = { input_tokens: 100, output_tokens: 50, cache_creation_input_tokens: 0, cache_read_input_tokens: 850 };
+
+// One reply written as two lines (two content blocks) counts once; a user line has no usage.
+const t1 = [line(at(2026, 12, 1), "m1", "r1", u), line(at(2026, 12, 1), "m1", "r1", u), line(at(2026, 12, 2), "m2", "r2", u),
+            JSON.stringify({ type: "user", timestamp: at(2026, 12, 2), message: { content: "my secret prompt" } }), "not json"].join("\n");
+assert.deepEqual(tallyTranscript(t1), { "2026-12-01": 1000, "2026-12-02": 1000 });
+
+// Scan real files, then delete one: the ledger keeps it (Claude Code removes logs after 30 days).
+const proj = join(process.env.CLAUDE_CONFIG_DIR, "projects", "-repo");
+mkdirSync(join(proj, "s1", "subagents"), { recursive: true });
+writeFileSync(join(proj, "s1.jsonl"), t1);
+writeFileSync(join(proj, "s1", "subagents", "a.jsonl"), line(at(2026, 12, 2), "m9", "r9", u));
+const ledger = loadLedger();
+assert.equal(scan(ledger), 2);
+assert.equal(scan(ledger), 0, "unchanged files are not read again");
+rmSync(join(proj, "s1.jsonl"));
+scan(ledger);
+let card = buildCard(ledger, new Date(2026, 11, 3));
+assert.equal(card.summary.tokens, 3000);
+assert.equal(card.summary.sessions, 1, "subagent files are not extra sessions");
+assert.equal(card.summary.activeDays, 2);
 assert.equal(card.summary.currentStreak, 2);
-assert.equal(card.summary.tokens, 700);
-assert.equal(card.summary.firstDay, "2026-12-01");
+
+// claude.ai export: only human messages, counted by day.
+const conversations = [
+  { uuid: "c1", name: "Private title", chat_messages: [
+    { sender: "human", created_at: at(2026, 12, 2), text: "hello" }, { sender: "assistant", created_at: at(2026, 12, 2), text: "hi" },
+    { sender: "human", created_at: at(2026, 11, 20), text: "older" }] },
+  { uuid: "c2", chat_messages: [{ sender: "human", created_at: "bad date" }] },
+];
+assert.deepEqual(tallyChats(conversations), { "2026-12-02": 1, "2026-11-20": 1 });
+
+// A real zip, built here: deflated conversations.json plus another file.
+function zip(files) {
+  const locals = [], centrals = [];
+  let offset = 0;
+  for (const [name, text] of Object.entries(files)) {
+    const data = deflateRawSync(Buffer.from(text)), n = Buffer.from(name);
+    const lh = Buffer.alloc(30); lh.writeUInt32LE(0x04034b50, 0); lh.writeUInt16LE(8, 8); lh.writeUInt32LE(data.length, 18); lh.writeUInt16LE(n.length, 26);
+    const ch = Buffer.alloc(46); ch.writeUInt32LE(0x02014b50, 0); ch.writeUInt16LE(8, 10); ch.writeUInt32LE(data.length, 20); ch.writeUInt16LE(n.length, 28); ch.writeUInt32LE(offset, 42);
+    locals.push(lh, n, data); centrals.push(ch, n); offset += 30 + n.length + data.length;
+  }
+  const cd = Buffer.concat(centrals), end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(Object.keys(files).length, 10); end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(offset, 16);
+  return Buffer.concat([...locals, cd, end]);
+}
+const downloads = join(work, "Downloads");
+mkdirSync(downloads);
+writeFileSync(join(downloads, "photos.zip"), zip({ "a.txt": "x" }));
+writeFileSync(join(downloads, "data-2026-12-11.zip"), zip({ "users.json": "[]", "conversations.json": JSON.stringify(conversations) }));
+assert.equal(findExport(downloads), join(downloads, "data-2026-12-11.zip"));
+assert.deepEqual(readExport(join(downloads, "data-2026-12-11.zip")), { "2026-12-02": 1, "2026-11-20": 1 });
+assert.throws(() => readExport(join(downloads, "photos.zip")), /isn't a Claude data export/);
+
+ledger.chats = readExport(join(downloads, "data-2026-12-11.zip"));
+card = buildCard(ledger, new Date(2026, 11, 3));
+assert.equal(card.summary.chats, 2);
+assert.equal(card.summary.activeDays, 3);
+assert.deepEqual(card.days.find((d) => d.date === "2026-12-02"), { date: "2026-12-02", tokens: 2000, sessions: 1, chats: 1 });
+assert.deepEqual(card.days.find((d) => d.date === "2026-12-01"), { date: "2026-12-01", tokens: 1000, sessions: 1, chats: 0 });
+
+// Nothing private reaches the published card.
+const shared = JSON.stringify(card);
+for (const word of ["secret", "prompt", "hello", "Private title", "-repo", "claude-x"]) assert.ok(!shared.includes(word), `card leaks "${word}"`);
 assert.equal(card.selfReported, true);
-assert.deepEqual(card.days[0], { date: "2026-12-01", tokens: 100, models: ["claude-opus-4-5"] });
-assert.deepEqual(Object.keys(card.days[0]).sort(), ["date", "models", "tokens"], "only date, tokens and models are shared");
-assert.ok(!JSON.stringify(card).includes("cost"), "costs are not shared");
 
-// A streak that ended yesterday still counts as current; one that ended two days ago doesn't.
-assert.equal(summarize({ daily: [{ date: "2026-12-09", totalTokens: 1 }] }, today).summary.currentStreak, 1);
-assert.equal(summarize({ daily: [{ date: "2026-12-08", totalTokens: 1 }] }, today).summary.currentStreak, 0);
-// Streaks run across month ends.
-assert.equal(summarize({ daily: [{ date: "2026-11-30", totalTokens: 1 }, { date: "2026-12-01", totalTokens: 1 }] }, today).summary.longestStreak, 2);
-// Odd model names are dropped, not shared.
-assert.deepEqual(summarize({ daily: [{ date: "2026-12-01", totalTokens: 1, modelsUsed: ["<b>x</b>", "claude-haiku-4-5"] }] }, today).days[0].models, ["claude-haiku-4-5"]);
-assert.equal(summarize({}, today).summary.activeDays, 0);
-
+rmSync(work, { recursive: true, force: true });
 console.log("claude card tests passed");

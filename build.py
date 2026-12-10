@@ -527,6 +527,7 @@ def join_page():
 
 
 CLAUDE_CMD = "npx -y github:Abhimanyu9988/showmerit#claude-card"
+PLUGIN_CMD = "/plugin install showmerit-card --marketplace Abhimanyu9988/showmerit"
 
 
 def claude_page():
@@ -551,14 +552,17 @@ def claude_page():
 </ol>
 </section>
 <section class="block wrap">
-<h2>Add your laptop, if you like</h2>
-<p class="lead">Optional: add token totals from Claude Code on your laptop, including work you never pushed. Ask Claude Code on that laptop:</p>
+<h2>Count everything you do with Claude</h2>
+<p class="lead">GitHub shows what you shipped. Add the rest in Claude Code. The plugin alone keeps your card complete from now on.</p>
+<ol class="steps">
+<li><b>Your commits: nothing to do</b>Read from GitHub by your username, as above.</li>
+<li><b>Claude Code: install the plugin once</b>In Claude Code, type:<div class="cc-copy"><code>{e(PLUGIN_CMD)}</code><button class="button" type="button" data-copy="{e(PLUGIN_CMD)}">Copy</button></div>After every session it counts that session and updates your card. It keeps its own tally, so your history stays even after Claude Code deletes old logs.</li>
+<li><b>Your claude.ai chats: add them once</b>In claude.ai on the web or Claude Desktop, open Settings, then Privacy, then Export data, and download the zip from the email. Then in Claude Code, type:<div class="cc-copy"><code>/showmerit-card:card export</code><button class="button" type="button" data-copy="/showmerit-card:card export">Copy</button></div>It counts the messages you sent each day and adds your whole history.</li>
+</ol>
+<p class="note">Only dates and counts are published, to a public gist on your own GitHub, through the GitHub CLI (<code>gh auth login</code> once). Never your prompts, replies, code or project names. ShowMerit never sees a token. These numbers are self-reported, and the card says so. No dependencies, open source: <a href="https://github.com/Abhimanyu9988/showmerit/blob/main/claude-card/card.mjs">read the code</a>.</p>
+<details><summary>No plugin? Ask Claude Code instead</summary>
 <div class="cc-copy cc-big"><code>{e(ask)}</code><button class="button" type="button" data-copy="{e(ask)}">Copy</button></div>
-<p class="note">It reads the local logs with <a href="https://github.com/ryoppippi/ccusage">ccusage</a> and publishes daily token totals and model names to a public gist on your GitHub. Never your prompts, code or project names. These numbers are self-reported, and the card says so. <a href="https://github.com/Abhimanyu9988/showmerit/blob/main/claude-card/card.mjs">Read the code</a>.</p>
-<details><summary>Preview without publishing</summary>
-<p class="note">Run <code>npx -y ccusage@20 claude daily --json</code> and paste the output. It stays in this page.</p>
-<textarea id="cc-paste" class="cc-paste" rows="5" placeholder='{{"daily":[{{"date":"2026-12-01","totalTokens":182000}}]}}'></textarea>
-<p><button class="button" type="button" id="cc-paste-go">Preview</button> <span id="cc-paste-note" class="note"></span></p>
+<p class="note">This updates the card once. Run it again to refresh, or install the plugin to keep it current.</p>
 </details>
 </section>
 </main>

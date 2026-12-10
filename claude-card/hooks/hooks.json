@@ -1,0 +1,8 @@
+{
+  "description": "After each session, count it and update the ShowMerit card in the background.",
+  "hooks": {
+    "SessionEnd": [
+      { "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/card.mjs\" --hook", "timeout": 30 } ] }
+    ]
+  }
+}
