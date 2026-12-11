@@ -1,0 +1,281 @@
+== versions and settings
+   Version: 1.0.1172
+   Release date: 2026.12.09
+   Commit: 19b91fa0864f0e69d26d5ff03b73a3c9c2f3d644
+   aws-cli/2.38.0 Python/3.9.25 Linux/7.0.0-1020-azure source/x86_64.amzn.2023
+   CPUs: 4 | memory: 15983 MiB | GitHub run: 48550867963 | runner: GitHub Actions 1000010179
+   emulator options (aws-emulator --help; is there any size or count setting?):
+       -b, --bind <ip>            Address to bind. Default: 127.0.0.1 (EMULATOR_BIND_ADDRESS).
+       -p, --port <port>          Port to listen on; 0 picks a free one. Default: 9297
+       -h, --help                 Display this help.
+       -v, --version              Display the emulator version, release date and commit.
+       -t, --telemetry on|off     Usage telemetry for this run. Default: on; off always wins over
+       -a, --auth on|off          Require SigV4 signatures with this run's keys, written to
+       --idle-timeout <seconds>   Emulator exits after <seconds> without an API call.
+   options naming a limit, size or count: 0
+   emulator memory (RSS) at start: 383 MiB
+   started 2026-12-10T12:57:48Z, suffix d58695
+
+== #67 S3 PutObject body size (one request each; the issue: 16 MiB - 4,096 bytes stored, 16 MiB refused with 413)
+   67    67   create-bucket s67-d58695                     -                      exit 0   -
+   67    67   put-object s67-d58695/under16                16,773,120 bytes       exit 0   stored; read back 16773120 bytes, sha256 matches
+   67    67   put-object s67-d58695/16m-1                  16,777,215 bytes (16 MiB - 1) exit 254 aws: [ERROR]: An error occurred (413) when calling the PutObject operation: Request Entity Too Large
+   67    67   put-object s67-d58695/16m                    16,777,216 bytes (16 MiB) try 1 exit 255 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/16m [SYS] unknown error (_ssl.c:2509)
+   67    67   put-object s67-d58695/20m                    20 MiB try 1           exit 255 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/20m [SYS] unknown error (_ssl.c:2509)
+   67    67   put-object s67-d58695/64m                    64 MiB try 1           exit 255 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/64m [SYS] unknown error (_ssl.c:2509)
+   67    67   put-object s67-d58695/100m                   100 MiB try 1          exit 255 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/100m [SYS] unknown error (_ssl.c:2509)
+   67    67   put-object s67-d58695/16m                    16,777,216 bytes (16 MiB) try 2 exit 255 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/16m [SYS] unknown error (_ssl.c:2509)
+   67    67   put-object s67-d58695/20m                    20 MiB try 2           exit 255 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/20m [SYS] unknown error (_ssl.c:2509)
+   67    67   put-object s67-d58695/64m                    64 MiB try 2           exit 255 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/64m [SYS] unknown error (_ssl.c:2509)
+   67    67   put-object s67-d58695/100m                   100 MiB try 2          exit 255 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/100m [SYS] unknown error (_ssl.c:2509)
+   67    67   put-object s67-d58695/16m                    16,777,216 bytes (16 MiB) try 3 exit 255 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/16m [SYS] unknown error (_ssl.c:2509)
+   67    67   put-object s67-d58695/20m                    20 MiB try 3           exit 255 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/20m [SYS] unknown error (_ssl.c:2509)
+   67    67   put-object s67-d58695/64m                    64 MiB try 3           exit 255 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/64m [SYS] unknown error (_ssl.c:2509)
+   67    67   put-object s67-d58695/100m                   100 MiB try 3          exit 255 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/100m [SYS] unknown error (_ssl.c:2509)
+   67    67   put-object --debug s67-d58695/20m-debug      20 MiB                 exit 255 20 debug lines saved to debug-20m.txt; 413 seen in them: no
+   67b   67   put-object --debug, checksum when_supported  16,773,120 bytes       exit 0   'Content-Encoding': 'aws-chunked' 'Content-Encoding': b'aws-chunked' 'Transfer-Encoding': 'chunked' 'Transfer-Encoding': b'chunked' 'x-amz-sdk-checksum-algorithm': 'CRC64NVME' 'x-amz-sdk-checksum-algorithm': b'CRC64NVME' 
+   67b   67   put-object --debug, checksum when_required   16,773,120 bytes       exit 0   'Content-Length': '16773120' 
+   67b   67   put-object s67-d58695/m1-when_supported      16,777,215 bytes, checksum when_supported exit 255 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/m1-when_supported [SYS] unknown error (_ssl.c:2509)
+   67b   67   put-object s67-d58695/m0-when_supported      16,777,216 bytes, checksum when_supported exit 255 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/m0-when_supported [SYS] unknown error (_ssl.c:2509)
+   67b   67   binary search, checksum when_supported       13 steps               exit 0   largest body stored 16777013 bytes; smallest refused 16777014 bytes (16 MiB = 16777216)
+   67b   67   put-object s67-d58695/m1-when_required       16,777,215 bytes, checksum when_required exit 0   stored; read back 16777215 bytes, sha256 matches
+   67b   67   put-object s67-d58695/m0-when_required       16,777,216 bytes, checksum when_required exit 0   stored; read back 16777216 bytes, sha256 matches
+   67b   67   binary search, checksum when_required        13 steps               exit 0   largest body stored 16777216 bytes; smallest refused 16777217 bytes (16 MiB = 16777216)
+   67    67   s3 cp s67-d58695/cp64m (multipart)           64 MiB                 exit 0   stored as multipart; read back, sha256 matches
+   emulator memory (RSS) after #67: 872 MiB
+   67    67   rb --force s67-d58695                        -                      exit 0   -
+
+== #73 S3 bytes per bucket and in total (the issue: the 5th 15 MiB object in one bucket refused past 64 MiB; then demo-three/obj1 refused past 128 MiB in total)
+   73    73   create-bucket demo-one-d58695                -                      exit 0   -
+   73    73   create-bucket demo-two-d58695                -                      exit 0   -
+   73    73   create-bucket demo-three-d58695              -                      exit 0   -
+   73    73   put-object demo-one-d58695/obj1              15 MiB, bucket total 15 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73    73   put-object demo-one-d58695/obj2              15 MiB, bucket total 30 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73    73   put-object demo-one-d58695/obj3              15 MiB, bucket total 45 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73    73   put-object demo-one-d58695/obj4              15 MiB, bucket total 60 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73    73   put-object demo-one-d58695/obj5              15 MiB, bucket total 75 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73    73   put-object demo-two-d58695/obj1              15 MiB, all buckets 90 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73    73   put-object demo-two-d58695/obj2              15 MiB, all buckets 105 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73    73   put-object demo-two-d58695/obj3              15 MiB, all buckets 120 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73    73   put-object demo-two-d58695/obj4              15 MiB, all buckets 135 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73    73   put-object demo-three-d58695/obj1            15 MiB, all buckets 150 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73    73   put-object demo-three-d58695/obj2            15 MiB, all buckets 165 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73    73   put-object demo-three-d58695/obj3            15 MiB, all buckets 180 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73    73   put-object demo-three-d58695/obj4            15 MiB, all buckets 195 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73    73   create-bucket s73-ladder-d58695              -                      exit 0   -
+   73+   73   put-object s73-ladder-d58695/obj1            bucket 15 MiB, all 210 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj2            bucket 30 MiB, all 225 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj3            bucket 45 MiB, all 240 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj4            bucket 60 MiB, all 255 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj5            bucket 75 MiB, all 270 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj6            bucket 90 MiB, all 285 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj7            bucket 105 MiB, all 300 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj8            bucket 120 MiB, all 315 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj9            bucket 135 MiB, all 330 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj10           bucket 150 MiB, all 345 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj11           bucket 165 MiB, all 360 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj12           bucket 180 MiB, all 375 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj13           bucket 195 MiB, all 390 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj14           bucket 210 MiB, all 405 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj15           bucket 225 MiB, all 420 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj16           bucket 240 MiB, all 435 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj17           bucket 255 MiB, all 450 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj18           bucket 270 MiB, all 465 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj19           bucket 285 MiB, all 480 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj20           bucket 300 MiB, all 495 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj21           bucket 315 MiB, all 510 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj22           bucket 330 MiB, all 525 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj23           bucket 345 MiB, all 540 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj24           bucket 360 MiB, all 555 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj25           bucket 375 MiB, all 570 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj26           bucket 390 MiB, all 585 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj27           bucket 405 MiB, all 600 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj28           bucket 420 MiB, all 615 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj29           bucket 435 MiB, all 630 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj30           bucket 450 MiB, all 645 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj31           bucket 465 MiB, all 660 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj32           bucket 480 MiB, all 675 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj33           bucket 495 MiB, all 690 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj34           bucket 510 MiB, all 705 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj35           bucket 525 MiB, all 720 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj36           bucket 540 MiB, all 735 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj37           bucket 555 MiB, all 750 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj38           bucket 570 MiB, all 765 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj39           bucket 585 MiB, all 780 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj40           bucket 600 MiB, all 795 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj41           bucket 615 MiB, all 810 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj42           bucket 630 MiB, all 825 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj43           bucket 645 MiB, all 840 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj44           bucket 660 MiB, all 855 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj45           bucket 675 MiB, all 870 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj46           bucket 690 MiB, all 885 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj47           bucket 705 MiB, all 900 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj48           bucket 720 MiB, all 915 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj49           bucket 735 MiB, all 930 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj50           bucket 750 MiB, all 945 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj51           bucket 765 MiB, all 960 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj52           bucket 780 MiB, all 975 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj53           bucket 795 MiB, all 990 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj54           bucket 810 MiB, all 1005 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj55           bucket 825 MiB, all 1020 MiB exit 0   stored; read back 15728640 bytes, sha256 matches
+   73+   73   put-object s73-ladder-d58695/obj56           bucket 840 MiB, all 1035 MiB exit 254 aws: [ERROR]: An error occurred (ServiceUnavailable) when calling the PutObject operation (reached max retries: 2): Service is unable to handle request.
+   73    73   s3 ls --summarize demo-one-d58695            -                      exit 0   5 objects, 78643200 bytes
+   73    73   s3 ls --summarize demo-two-d58695            -                      exit 0   4 objects, 62914560 bytes
+   73    73   s3 ls --summarize demo-three-d58695          -                      exit 0   4 objects, 62914560 bytes
+   73    73   s3 ls --summarize s73-ladder-d58695          -                      exit 0   55 objects, 865075200 bytes
+   emulator memory (RSS) after #73: 1772 MiB
+   73    73   rb --force (4 buckets)                       -                      exit 0   -
+
+== #30 S3 object count (the issue: write 1,001 refused once a bucket holds 1,000; S3 pages and batches are 1,000 items)
+   30    30   s3 cp --recursive into s30-a-d58695          1001 objects (all 1001) exit 0   1001 of 1001 stored; 0 uploads failed; 1.3 s
+   30    30   s3 cp --recursive into s30-b-d58695          9000 objects (all 10001) exit 0   9000 of 9000 stored; 0 uploads failed; 9.9 s
+   30    30   s3 cp --recursive into s30-c-d58695          15000 objects (all 25001) exit 0   15000 of 15000 stored; 0 uploads failed; 32.5 s
+   30    30   list-objects-v2 page 1 (s30-a-d58695)        1,001 in bucket        exit 0   KeyCount=1000 IsTruncated=True NextContinuationToken=present
+   30    30   list-objects-v2 page 2 (continuation token)  -                      exit 0   KeyCount=1 IsTruncated=False
+   30    30   delete-objects (one request)                 1000 keys              exit 0   Deleted=1000 Errors=0; 1 left in bucket
+   emulator memory (RSS) after #30: 1653 MiB
+   30    30   rb --force (3 buckets)                       -                      exit 0   -
+
+== #74 SQS messages kept in a queue (the issue: batch 101 of 10 refused with OverLimit; message 33 of 256,001 bytes refused past 8 MiB; 32 MiB across queues in the source)
+   74    74   create-queue backlog-d58695                  -                      exit 0   https://127.0.0.1:9297/000000000000/backlog-d58695
+   74    74   send-message-batch x101 (the issue's count)  1,010 messages         exit 0   batches 1-101 accepted
+   74    74   send-message-batch, up to 300 batches        3000 messages sent     exit 0   all 300 batches accepted, none refused
+   74    74   send-message-batch 301-1001, 8 in parallel   7000 of 7,010 messages accepted exit 1   1 batches failed; ApproximateNumberOfMessages=10000; most common error:       1 aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessageBatch operation: This emulator holds at most 10000 messages per queue; queue backlog-d58695 cannot take 10 more. Delete messages from it first.
+   74    74   get-queue-attributes backlog                 -                      exit 0   ApproximateNumberOfMessages=10000
+   74    74   receive-message (max 10)                     -                      exit 0   received 10
+   74    74   send-message x40 into bigmsgs                32 of 40 x 256,001 B   exit 1   ApproximateNumberOfMessages=32; all queues 7.8 MiB; bigmsgs message 33: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operation: This emulator holds at most 8388608 message bytes per queue; queue bigmsgs-d58695 cannot take 256001 more.
+   74    74   send-message x40 into bigmsgs2               32 of 40 x 256,001 B   exit 1   ApproximateNumberOfMessages=32; all queues 15.6 MiB; bigmsgs2 message 33: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operation: This emulator holds at most 8388608 message bytes per queue; queue bigmsgs2-d58695 cannot take 256001 more.
+   74    74   send-message x40 into bigmsgs3               32 of 40 x 256,001 B   exit 1   ApproximateNumberOfMessages=32; all queues 23.4 MiB; bigmsgs3 message 33: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operation: This emulator holds at most 8388608 message bytes per queue; queue bigmsgs3-d58695 cannot take 256001 more.
+   74    74   send-message x40 into bigmsgs4               32 of 40 x 256,001 B   exit 1   ApproximateNumberOfMessages=32; all queues 31.3 MiB; bigmsgs4 message 33: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operation: This emulator holds at most 8388608 message bytes per queue; queue bigmsgs4-d58695 cannot take 256001 more.
+   74    74   send-message x40 into bigmsgs5               3 of 40 x 256,001 B    exit 1   ApproximateNumberOfMessages=3; all queues 32.0 MiB; bigmsgs5 message 4: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operation: This emulator holds at most 33554432 message bytes in total; it cannot take 256001 more.
+   emulator memory (RSS) after #74: 1660 MiB
+   74    74   delete-queue (all)                           -                      exit 0   -
+
+== RESULTS
+   case  issue  call                                         amount                                     exit  detail
+   67    67     create-bucket s67-d58695                     -                                          0     -
+   67    67     put-object s67-d58695/under16                16,773,120 bytes                           0     stored; read back 16773120 bytes, sha256 matches
+   67    67     put-object s67-d58695/16m-1                  16,777,215 bytes (16 MiB - 1)              254   aws: [ERROR]: An error occurred (413) when calling the PutObject operation: Request Entity Too Large
+   67    67     put-object s67-d58695/16m                    16,777,216 bytes (16 MiB) try 1            255   aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/16m [SYS] unknown error (_ssl.c:2509)
+   67    67     put-object s67-d58695/20m                    20 MiB try 1                               255   aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/20m [SYS] unknown error (_ssl.c:2509)
+   67    67     put-object s67-d58695/64m                    64 MiB try 1                               255   aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/64m [SYS] unknown error (_ssl.c:2509)
+   67    67     put-object s67-d58695/100m                   100 MiB try 1                              255   aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/100m [SYS] unknown error (_ssl.c:2509)
+   67    67     put-object s67-d58695/16m                    16,777,216 bytes (16 MiB) try 2            255   aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/16m [SYS] unknown error (_ssl.c:2509)
+   67    67     put-object s67-d58695/20m                    20 MiB try 2                               255   aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/20m [SYS] unknown error (_ssl.c:2509)
+   67    67     put-object s67-d58695/64m                    64 MiB try 2                               255   aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/64m [SYS] unknown error (_ssl.c:2509)
+   67    67     put-object s67-d58695/100m                   100 MiB try 2                              255   aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/100m [SYS] unknown error (_ssl.c:2509)
+   67    67     put-object s67-d58695/16m                    16,777,216 bytes (16 MiB) try 3            255   aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/16m [SYS] unknown error (_ssl.c:2509)
+   67    67     put-object s67-d58695/20m                    20 MiB try 3                               255   aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/20m [SYS] unknown error (_ssl.c:2509)
+   67    67     put-object s67-d58695/64m                    64 MiB try 3                               255   aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/64m [SYS] unknown error (_ssl.c:2509)
+   67    67     put-object s67-d58695/100m                   100 MiB try 3                              255   aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/100m [SYS] unknown error (_ssl.c:2509)
+   67    67     put-object --debug s67-d58695/20m-debug      20 MiB                                     255   20 debug lines saved to debug-20m.txt; 413 seen in them: no
+   67b   67     put-object --debug, checksum when_supported  16,773,120 bytes                           0     'Content-Encoding': 'aws-chunked' 'Content-Encoding': b'aws-chunked' 'Transfer-Encoding': 'chunked' 'Transfer-Encoding': b'chunked' 'x-amz-sdk-checksum-a
+   67b   67     put-object --debug, checksum when_required   16,773,120 bytes                           0     'Content-Length': '16773120' 
+   67b   67     put-object s67-d58695/m1-when_supported      16,777,215 bytes, checksum when_supported  255   aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/m1-when_supported [SYS] unknown error (_ssl.c:2509)
+   67b   67     put-object s67-d58695/m0-when_supported      16,777,216 bytes, checksum when_supported  255   aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67-d58695/m0-when_supported [SYS] unknown error (_ssl.c:2509)
+   67b   67     binary search, checksum when_supported       13 steps                                   0     largest body stored 16777013 bytes; smallest refused 16777014 bytes (16 MiB = 16777216)
+   67b   67     put-object s67-d58695/m1-when_required       16,777,215 bytes, checksum when_required   0     stored; read back 16777215 bytes, sha256 matches
+   67b   67     put-object s67-d58695/m0-when_required       16,777,216 bytes, checksum when_required   0     stored; read back 16777216 bytes, sha256 matches
+   67b   67     binary search, checksum when_required        13 steps                                   0     largest body stored 16777216 bytes; smallest refused 16777217 bytes (16 MiB = 16777216)
+   67    67     s3 cp s67-d58695/cp64m (multipart)           64 MiB                                     0     stored as multipart; read back, sha256 matches
+   67    67     rb --force s67-d58695                        -                                          0     -
+   73    73     create-bucket demo-one-d58695                -                                          0     -
+   73    73     create-bucket demo-two-d58695                -                                          0     -
+   73    73     create-bucket demo-three-d58695              -                                          0     -
+   73    73     put-object demo-one-d58695/obj1              15 MiB, bucket total 15 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73    73     put-object demo-one-d58695/obj2              15 MiB, bucket total 30 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73    73     put-object demo-one-d58695/obj3              15 MiB, bucket total 45 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73    73     put-object demo-one-d58695/obj4              15 MiB, bucket total 60 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73    73     put-object demo-one-d58695/obj5              15 MiB, bucket total 75 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73    73     put-object demo-two-d58695/obj1              15 MiB, all buckets 90 MiB                 0     stored; read back 15728640 bytes, sha256 matches
+   73    73     put-object demo-two-d58695/obj2              15 MiB, all buckets 105 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73    73     put-object demo-two-d58695/obj3              15 MiB, all buckets 120 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73    73     put-object demo-two-d58695/obj4              15 MiB, all buckets 135 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73    73     put-object demo-three-d58695/obj1            15 MiB, all buckets 150 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73    73     put-object demo-three-d58695/obj2            15 MiB, all buckets 165 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73    73     put-object demo-three-d58695/obj3            15 MiB, all buckets 180 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73    73     put-object demo-three-d58695/obj4            15 MiB, all buckets 195 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73    73     create-bucket s73-ladder-d58695              -                                          0     -
+   73+   73     put-object s73-ladder-d58695/obj1            bucket 15 MiB, all 210 MiB                 0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj2            bucket 30 MiB, all 225 MiB                 0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj3            bucket 45 MiB, all 240 MiB                 0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj4            bucket 60 MiB, all 255 MiB                 0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj5            bucket 75 MiB, all 270 MiB                 0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj6            bucket 90 MiB, all 285 MiB                 0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj7            bucket 105 MiB, all 300 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj8            bucket 120 MiB, all 315 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj9            bucket 135 MiB, all 330 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj10           bucket 150 MiB, all 345 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj11           bucket 165 MiB, all 360 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj12           bucket 180 MiB, all 375 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj13           bucket 195 MiB, all 390 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj14           bucket 210 MiB, all 405 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj15           bucket 225 MiB, all 420 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj16           bucket 240 MiB, all 435 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj17           bucket 255 MiB, all 450 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj18           bucket 270 MiB, all 465 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj19           bucket 285 MiB, all 480 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj20           bucket 300 MiB, all 495 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj21           bucket 315 MiB, all 510 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj22           bucket 330 MiB, all 525 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj23           bucket 345 MiB, all 540 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj24           bucket 360 MiB, all 555 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj25           bucket 375 MiB, all 570 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj26           bucket 390 MiB, all 585 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj27           bucket 405 MiB, all 600 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj28           bucket 420 MiB, all 615 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj29           bucket 435 MiB, all 630 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj30           bucket 450 MiB, all 645 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj31           bucket 465 MiB, all 660 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj32           bucket 480 MiB, all 675 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj33           bucket 495 MiB, all 690 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj34           bucket 510 MiB, all 705 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj35           bucket 525 MiB, all 720 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj36           bucket 540 MiB, all 735 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj37           bucket 555 MiB, all 750 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj38           bucket 570 MiB, all 765 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj39           bucket 585 MiB, all 780 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj40           bucket 600 MiB, all 795 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj41           bucket 615 MiB, all 810 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj42           bucket 630 MiB, all 825 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj43           bucket 645 MiB, all 840 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj44           bucket 660 MiB, all 855 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj45           bucket 675 MiB, all 870 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj46           bucket 690 MiB, all 885 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj47           bucket 705 MiB, all 900 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj48           bucket 720 MiB, all 915 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj49           bucket 735 MiB, all 930 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj50           bucket 750 MiB, all 945 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj51           bucket 765 MiB, all 960 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj52           bucket 780 MiB, all 975 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj53           bucket 795 MiB, all 990 MiB                0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj54           bucket 810 MiB, all 1005 MiB               0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj55           bucket 825 MiB, all 1020 MiB               0     stored; read back 15728640 bytes, sha256 matches
+   73+   73     put-object s73-ladder-d58695/obj56           bucket 840 MiB, all 1035 MiB               254   aws: [ERROR]: An error occurred (ServiceUnavailable) when calling the PutObject operation (reached max retries: 2): Service is unable to handle request.
+   73    73     s3 ls --summarize demo-one-d58695            -                                          0     5 objects, 78643200 bytes
+   73    73     s3 ls --summarize demo-two-d58695            -                                          0     4 objects, 62914560 bytes
+   73    73     s3 ls --summarize demo-three-d58695          -                                          0     4 objects, 62914560 bytes
+   73    73     s3 ls --summarize s73-ladder-d58695          -                                          0     55 objects, 865075200 bytes
+   73    73     rb --force (4 buckets)                       -                                          0     -
+   30    30     s3 cp --recursive into s30-a-d58695          1001 objects (all 1001)                    0     1001 of 1001 stored; 0 uploads failed; 1.3 s
+   30    30     s3 cp --recursive into s30-b-d58695          9000 objects (all 10001)                   0     9000 of 9000 stored; 0 uploads failed; 9.9 s
+   30    30     s3 cp --recursive into s30-c-d58695          15000 objects (all 25001)                  0     15000 of 15000 stored; 0 uploads failed; 32.5 s
+   30    30     list-objects-v2 page 1 (s30-a-d58695)        1,001 in bucket                            0     KeyCount=1000 IsTruncated=True NextContinuationToken=present
+   30    30     list-objects-v2 page 2 (continuation token)  -                                          0     KeyCount=1 IsTruncated=False
+   30    30     delete-objects (one request)                 1000 keys                                  0     Deleted=1000 Errors=0; 1 left in bucket
+   30    30     rb --force (3 buckets)                       -                                          0     -
+   74    74     create-queue backlog-d58695                  -                                          0     https://127.0.0.1:9297/000000000000/backlog-d58695
+   74    74     send-message-batch x101 (the issue's count)  1,010 messages                             0     batches 1-101 accepted
+   74    74     send-message-batch, up to 300 batches        3000 messages sent                         0     all 300 batches accepted, none refused
+   74    74     send-message-batch 301-1001, 8 in parallel   7000 of 7,010 messages accepted            1     1 batches failed; ApproximateNumberOfMessages=10000; most common error:       1 aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessageB
+   74    74     get-queue-attributes backlog                 -                                          0     ApproximateNumberOfMessages=10000
+   74    74     receive-message (max 10)                     -                                          0     received 10
+   74    74     send-message x40 into bigmsgs                32 of 40 x 256,001 B                       1     ApproximateNumberOfMessages=32; all queues 7.8 MiB; bigmsgs message 33: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operatio
+   74    74     send-message x40 into bigmsgs2               32 of 40 x 256,001 B                       1     ApproximateNumberOfMessages=32; all queues 15.6 MiB; bigmsgs2 message 33: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operat
+   74    74     send-message x40 into bigmsgs3               32 of 40 x 256,001 B                       1     ApproximateNumberOfMessages=32; all queues 23.4 MiB; bigmsgs3 message 33: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operat
+   74    74     send-message x40 into bigmsgs4               32 of 40 x 256,001 B                       1     ApproximateNumberOfMessages=32; all queues 31.3 MiB; bigmsgs4 message 33: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operat
+   74    74     send-message x40 into bigmsgs5               3 of 40 x 256,001 B                        1     ApproximateNumberOfMessages=3; all queues 32.0 MiB; bigmsgs5 message 4: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operatio
+   74    74     delete-queue (all)                           -                                          0     -
+
+== emulator still healthy at the end: 200
+== done 2026-12-10T13:04:52Z, 425 s

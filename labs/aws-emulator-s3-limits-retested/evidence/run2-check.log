@@ -1,0 +1,105 @@
+# Review excerpt of GitHub Actions run 48550867963, runner 2 of 2 (https://github.com/Abhimanyu9988/showmerit/actions/runs/48550867963).
+# Made from evidence/run2/run.log, results.tsv, headers-16773120.txt and debug-20m.txt; the 15 MiB ladder rows obj2-obj54 are
+# shortened to one line (each is exit 0 in results.tsv); create-bucket/rb/delete-queue rows dropped; the bucket-name suffix
+#  removed. Full files: evidence/run2/.
+
+== versions and settings
+   Version: 1.0.1172
+   Release date: 2026.12.09
+   Commit: 19b91fa0864f0e69d26d5ff03b73a3c9c2f3d644
+   aws-cli/2.38.0 Python/3.9.25 Linux/7.0.0-1020-azure source/x86_64.amzn.2023
+   CPUs: 4 | memory: 15983 MiB | GitHub run: 48550867963 | runner: GitHub Actions 1000010180
+   emulator options (aws-emulator --help; is there any size or count setting?):
+       -b, --bind <ip>            Address to bind. Default: 127.0.0.1 (EMULATOR_BIND_ADDRESS).
+       -p, --port <port>          Port to listen on; 0 picks a free one. Default: 9297
+       -h, --help                 Display this help.
+       -v, --version              Display the emulator version, release date and commit.
+       -t, --telemetry on|off     Usage telemetry for this run. Default: on; off always wins over
+       -a, --auth on|off          Require SigV4 signatures with this run's keys, written to
+       --idle-timeout <seconds>   Emulator exits after <seconds> without an API call.
+   options naming a limit, size or count: 0
+   emulator memory (RSS) at start: 383 MiB
+   started 2026-12-10T12:57:55Z, suffix b86bc2
+
+== results (case | call | amount | exit | detail), one line per call, from results.tsv
+67 | put-object s67/under16 | 16,773,120 bytes | 0 | stored; read back 16773120 bytes, sha256 matches
+67 | put-object s67/16m-1 | 16,777,215 bytes (16 MiB - 1) | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/16m-1 [SYS] unknown error (_ssl.c:2509)
+67 | put-object s67/16m | 16,777,216 bytes (16 MiB) try 1 | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/16m [SYS] unknown error (_ssl.c:2509)
+67 | put-object s67/20m | 20 MiB try 1 | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/20m [SYS] unknown error (_ssl.c:2509)
+67 | put-object s67/64m | 64 MiB try 1 | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/64m [SYS] unknown error (_ssl.c:2509)
+67 | put-object s67/100m | 100 MiB try 1 | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/100m [SYS] unknown error (_ssl.c:2509)
+67 | put-object s67/16m | 16,777,216 bytes (16 MiB) try 2 | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/16m [SYS] unknown error (_ssl.c:2509)
+67 | put-object s67/20m | 20 MiB try 2 | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/20m [SYS] unknown error (_ssl.c:2509)
+67 | put-object s67/64m | 64 MiB try 2 | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/64m [SYS] unknown error (_ssl.c:2509)
+67 | put-object s67/100m | 100 MiB try 2 | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/100m [SYS] unknown error (_ssl.c:2509)
+67 | put-object s67/16m | 16,777,216 bytes (16 MiB) try 3 | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/16m [SYS] unknown error (_ssl.c:2509)
+67 | put-object s67/20m | 20 MiB try 3 | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/20m [SYS] unknown error (_ssl.c:2509)
+67 | put-object s67/64m | 64 MiB try 3 | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/64m [SYS] unknown error (_ssl.c:2509)
+67 | put-object s67/100m | 100 MiB try 3 | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/100m [SYS] unknown error (_ssl.c:2509)
+67 | put-object --debug s67/20m-debug | 20 MiB | 255 | 24 debug lines saved to debug-20m.txt; 413 seen in them: yes
+67b | put-object --debug, checksum when_supported | 16,773,120 bytes | 0 | 'Content-Encoding': 'aws-chunked' 'Content-Encoding': b'aws-chunked' 'Transfer-Encoding': 'chunked' 'Transfer-Encoding': b'chunked' 'x-amz-sdk-checksum-algorithm': 'CRC64NVME' 'x-amz-sdk-checksum-algorithm': b'CRC64NVME' 
+67b | put-object --debug, checksum when_required | 16,773,120 bytes | 0 | 'Content-Length': '16773120' 
+67b | put-object s67/m1-when_supported | 16,777,215 bytes, checksum when_supported | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/m1-when_supported [SYS] unknown error (_ssl.c:2509)
+67b | put-object s67/m0-when_supported | 16,777,216 bytes, checksum when_supported | 255 | aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/s67/m0-when_supported [SYS] unknown error (_ssl.c:2509)
+67b | binary search, checksum when_supported | 13 steps | 0 | largest body stored 16777013 bytes; smallest refused 16777014 bytes (16 MiB = 16777216)
+67b | put-object s67/m1-when_required | 16,777,215 bytes, checksum when_required | 0 | stored; read back 16777215 bytes, sha256 matches
+67b | put-object s67/m0-when_required | 16,777,216 bytes, checksum when_required | 0 | stored; read back 16777216 bytes, sha256 matches
+67b | binary search, checksum when_required | 13 steps | 0 | largest body stored 16777216 bytes; smallest refused 16777217 bytes (16 MiB = 16777216)
+67 | s3 cp s67/cp64m (multipart) | 64 MiB | 0 | stored as multipart; read back, sha256 matches
+73 | put-object demo-one/obj1 | 15 MiB, bucket total 15 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73 | put-object demo-one/obj2 | 15 MiB, bucket total 30 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73 | put-object demo-one/obj3 | 15 MiB, bucket total 45 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73 | put-object demo-one/obj4 | 15 MiB, bucket total 60 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73 | put-object demo-one/obj5 | 15 MiB, bucket total 75 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73 | put-object demo-two/obj1 | 15 MiB, all buckets 90 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73 | put-object demo-two/obj2 | 15 MiB, all buckets 105 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73 | put-object demo-two/obj3 | 15 MiB, all buckets 120 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73 | put-object demo-two/obj4 | 15 MiB, all buckets 135 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73 | put-object demo-three/obj1 | 15 MiB, all buckets 150 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73 | put-object demo-three/obj2 | 15 MiB, all buckets 165 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73 | put-object demo-three/obj3 | 15 MiB, all buckets 180 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73 | put-object demo-three/obj4 | 15 MiB, all buckets 195 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73+ | put-object s73-ladder/obj1 | bucket 15 MiB, all 210 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73+ | put-object ladder/obj2 .. obj54 (53 calls) | bucket 30..810 MiB, all 225..1005 MiB | all 0 | stored; read back 15728640 bytes, sha256 matches (every one)
+73+ | put-object s73-ladder/obj55 | bucket 825 MiB, all 1020 MiB | 0 | stored; read back 15728640 bytes, sha256 matches
+73+ | put-object s73-ladder/obj56 | bucket 840 MiB, all 1035 MiB | 254 | aws: [ERROR]: An error occurred (ServiceUnavailable) when calling the PutObject operation (reached max retries: 2): Service is unable to handle request.
+73 | s3 ls --summarize demo-one | - | 0 | 5 objects, 78643200 bytes
+73 | s3 ls --summarize demo-two | - | 0 | 4 objects, 62914560 bytes
+73 | s3 ls --summarize demo-three | - | 0 | 4 objects, 62914560 bytes
+73 | s3 ls --summarize s73-ladder | - | 0 | 55 objects, 865075200 bytes
+30 | s3 cp --recursive into s30-a | 1001 objects (all 1001) | 0 | 1001 of 1001 stored; 0 uploads failed; 1.7 s
+30 | s3 cp --recursive into s30-b | 9000 objects (all 10001) | 0 | 9000 of 9000 stored; 0 uploads failed; 12.7 s
+30 | s3 cp --recursive into s30-c | 15000 objects (all 25001) | 0 | 15000 of 15000 stored; 0 uploads failed; 50.4 s
+30 | list-objects-v2 page 1 (s30-a) | 1,001 in bucket | 0 | KeyCount=1000 IsTruncated=True NextContinuationToken=present
+30 | list-objects-v2 page 2 (continuation token) | - | 0 | KeyCount=1 IsTruncated=False
+30 | delete-objects (one request) | 1000 keys | 0 | Deleted=1000 Errors=0; 1 left in bucket
+74 | create-queue backlog | - | 0 | https://127.0.0.1:9297/000000000000/backlog
+74 | send-message-batch x101 (the issue's count) | 1,010 messages | 0 | batches 1-101 accepted
+74 | send-message-batch, up to 300 batches | 3000 messages sent | 0 | all 300 batches accepted, none refused
+74 | send-message-batch 301-1001, 8 in parallel | 7000 of 7,010 messages accepted | 1 | 1 batches failed; ApproximateNumberOfMessages=10000; most common error:       1 aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessageBatch operation: This emulator holds at most 10000 messages per queue; queue backlog cannot take 10 more. Delete messages from it first.
+74 | get-queue-attributes backlog | - | 0 | ApproximateNumberOfMessages=10000
+74 | receive-message (max 10) | - | 0 | received 10
+74 | send-message x40 into bigmsgs | 32 of 40 x 256,001 B | 1 | ApproximateNumberOfMessages=32; all queues 7.8 MiB; bigmsgs message 33: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operation: This emulator holds at most 8388608 message bytes per queue; queue bigmsgs cannot take 256001 more.
+74 | send-message x40 into bigmsgs2 | 32 of 40 x 256,001 B | 1 | ApproximateNumberOfMessages=32; all queues 15.6 MiB; bigmsgs2 message 33: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operation: This emulator holds at most 8388608 message bytes per queue; queue bigmsgs2 cannot take 256001 more.
+74 | send-message x40 into bigmsgs3 | 32 of 40 x 256,001 B | 1 | ApproximateNumberOfMessages=32; all queues 23.4 MiB; bigmsgs3 message 33: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operation: This emulator holds at most 8388608 message bytes per queue; queue bigmsgs3 cannot take 256001 more.
+74 | send-message x40 into bigmsgs4 | 32 of 40 x 256,001 B | 1 | ApproximateNumberOfMessages=32; all queues 31.3 MiB; bigmsgs4 message 33: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operation: This emulator holds at most 8388608 message bytes per queue; queue bigmsgs4 cannot take 256001 more.
+74 | send-message x40 into bigmsgs5 | 3 of 40 x 256,001 B | 1 | ApproximateNumberOfMessages=3; all queues 32.0 MiB; bigmsgs5 message 4: aws: [ERROR]: An error occurred (OverLimit) when calling the SendMessage operation: This emulator holds at most 33554432 message bytes in total; it cannot take 256001 more.
+emulator memory (RSS) after #67: 866 MiB
+emulator memory (RSS) after #73: 1721 MiB
+emulator memory (RSS) after #30: 1442 MiB
+emulator memory (RSS) after #74: 1449 MiB
+
+== headers-16773120.txt (request headers of one stored 16,773,120-byte PutObject per checksum mode)
+checksum when_supported: 'Content-Encoding': 'aws-chunked' 'Content-Encoding': b'aws-chunked' 'Transfer-Encoding': 'chunked' 'Transfer-Encoding': b'chunked' 'x-amz-sdk-checksum-algorithm': 'CRC64NVME' 'x-amz-sdk-checksum-algorithm': b'CRC64NVME'
+checksum when_required: 'Content-Length': '16773120'
+
+== debug-20m.txt (aws --debug of one refused 20 MiB PutObject; only these lines kept here)
+'Exception received when sending HTTP request' lines (one per attempt): 3
+2026-12-10 12:58:27,556 - MainThread - botocore.endpoint - DEBUG - Exception received when sending HTTP request.
+2026-12-10 12:58:28,283 - MainThread - botocore.endpoint - DEBUG - Exception received when sending HTTP request.
+2026-12-10 12:58:29,058 - MainThread - botocore.endpoint - DEBUG - Exception received when sending HTTP request.
+error after the last attempt: botocore.exceptions.SSLError: SSL validation failed for https://127.0.0.1:9297/s67/20m-debug [SYS] unknown error (_ssl.c:2509)
+'413' in the debug excerpt: yes
+
+== emulator still healthy at the end: 200
+== done 2026-12-10T13:06:10Z, 495 s

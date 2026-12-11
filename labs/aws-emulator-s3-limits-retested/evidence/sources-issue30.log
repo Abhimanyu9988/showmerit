@@ -1,0 +1,36 @@
+# aws/aws-emulator issue 30, read 2026-12-10T13:14:52Z with gh api search/issues: https://github.com/aws/aws-emulator/issues/30
+# state=open reactions=9 comments=4 created=2026-11-12T01:32:41Z
+# s3: per-bucket limit of 1,000 objects prevents testing code that relies on S3's 1,000-item page and batch sizes
+
+## What happened (quoted)
+`PutObject` is refused once a bucket holds 1,000 objects. The first 1,000 objects are stored and the next write fails. With the AWS CLI the error is:
+
+```text
+An error occurred (ValidationException) when calling the PutObject operation:
+the bucket "repro-bucket" already holds the maximum of 1000 objects this emulator
+keeps per bucket; delete an object before writing "prefix/query1000"
+```
+
+With the AWS SDK for Java 2.x the same refusal arrives as `S3Exception ... Status Code: 400`.
+
+Which request is refused depends on arrival order, because the reproduction sends requests in parallel; here it was `query1000`. Exactly one request fails, and the bucket ends with 1,000 objects.
+
+The limit is the constant `MAX_OBJECTS_PER_BUCKET` in `services/service-com-amazonaws-s3-amazons3/src/state.rs`, documented there as "NOT a fidelity claim". It counts stored versions, including noncurrent versions and delete markers, and also applies to `CopyObject` and `CompleteMultipartUpload`. I found no startup option, `config.toml` setting or environment variable to change it.
+
+## What you expected (quoted)
+All writes succeed. Amazon S3 has no limit on the number of objects in a bucket ("There is no max bucket size or limit to the number of objects that you can store in a bucket"): https://docs.aws.amazon.com/AmazonS3/latest/userguide/BucketRestrictions.html
+
+There are two different "1,000" values here, and only one of them is AWS behavior. The page size of `ListObjectsV2` is 1,000: it returns "up to 1,000" objects "with each request", and by default "the response might contain fewer keys but will never contain more" (https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html). The limit of 1,000 objects per bucket is specific to this emulator.
+
+With more than 1,000 objects, `ListObjectsV2` returns 1,000 keys with `IsTruncated=true` and a `NextContinuationToken`, and a second request returns the remaining keys. I have not run this against AWS. The expectation comes from the documentation above.
+
+## Emulator version (quoted)
+```text
+Version: 1.0.322
+Release date: 2026.11.10
+Commit: 7753983c6e495ec3612695b1336bf4936fc7b7fd
+```
+
+## Impact and workaround (quoted)
+Several S3 operations work in units of 1,000: `ListObjectsV2` returns at most 1,000 keys per page by default, and `DeleteObjects` accepts up to 1,000 keys per request (https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html). With at most 1,000 objects in a bucket, code that uses the default page size or splits work into batches of 1,000 never reaches its second page or batch. Examples are a `listObjectsV2Paginator` call without [...]
+

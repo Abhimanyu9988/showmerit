@@ -1,0 +1,4 @@
+files the RPM installs:
+/opt/aws-emulator/THIRD_PARTY_LICENSES
+/opt/aws-emulator/bin/aws-emulator
+/usr/bin/aws-emulator

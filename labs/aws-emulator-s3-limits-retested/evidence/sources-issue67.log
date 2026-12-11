@@ -1,0 +1,24 @@
+# aws/aws-emulator issue 67, read 2026-12-10T13:14:52Z with gh api search/issues: https://github.com/aws/aws-emulator/issues/67
+# state=open reactions=12 comments=4 created=2026-11-12T11:04:20Z
+# S3: PutObject with a body of 16 MiB or more is refused with HTTP 413 Content Too Large
+
+## What happened (quoted)
+`s3:PutObject` with a body of 16,777,216 bytes (16 MiB) or more is refused with HTTP 413. A body of 16,773,120 bytes is stored. The bucket and the emulator were otherwise empty, so this is not the per-bucket or total byte limit.
+
+```text
+An error occurred (413) when calling the PutObject operation: Content Too Large
+```
+
+## What you expected (quoted)
+The object is stored and `PutObject` returns its ETag. Amazon S3 accepts up to 5 GB in a single `PutObject`: https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html
+
+## Emulator version (quoted)
+```text
+Version: 1.0.322
+Release date: 2026.11.10
+Commit: 7753983c6e495ec3612695b1336bf4936fc7b7fd
+```
+
+## Impact and workaround (quoted)
+Any code path that uploads a file of 16 MiB or more in one request fails, which includes SDK upload helpers configured with a multipart threshold above 16 MiB. Workaround: force multipart uploads with parts under 16 MiB.
+
