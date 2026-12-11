@@ -6,8 +6,8 @@ description: Four open AWS Emulator issues say S3 and SQS refuse writes at sizes
   With the CLI's default checksum setting a single PutObject of 16 MiB still fails, mostly as a misleading SSL error,
   and anything over 16 MiB failed with either setting. SQS took 10,000 messages per queue, but only 8 MiB per queue and
   32 MiB in total.
-date: '2026-12-11'
-linkedin_date: '2026-12-11'
+date: '2026-12-16'
+linkedin_date: '2026-12-16'
 author: Abhimanyu Bajaj
 tags:
 - aws
