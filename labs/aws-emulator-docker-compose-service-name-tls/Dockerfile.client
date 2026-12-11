@@ -1,0 +1,5 @@
+# A test container: AWS CLI v2 and boto3 (the Python SDK), nothing emulator-specific baked in.
+FROM amazonlinux:2023
+RUN for i in 1 2 3; do dnf install -y -q awscli-2 python3-pip openssl diffutils && break; sleep 5; done \
+ && pip3 install -q boto3 \
+ && dnf clean all

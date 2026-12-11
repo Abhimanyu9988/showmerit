@@ -1,0 +1,34 @@
+Script lines the article describes, copied from the lab files on branch lab/aws-emulator-compose-service-name.
+-- compose.yaml:
+8:    command: ${EMULATOR_CMD:-aws-emulator}
+9:    volumes: [ "emu:/root/.aws/emulator" ]
+10:    healthcheck:
+11:      test: ["CMD-SHELL", "curl -sf --max-time 3 --cacert /root/.aws/emulator/9297/ca.pem https://127.0.0.1:9297/__admin/health"]
+19:    volumes: [ "emu:/emu:ro", "./:/lab" ]
+26:    network_mode: "service:aws"
+27:    volumes: [ "emu:/emu:ro", "./:/lab" ]
+-- check.sh:
+42:run_case() { # case service endpoint verify
+44:  "${DC[@]}" run --rm --no-deps -T -e OUT="$OUT" "$2" bash ops.sh "$1" "$3" "$4" 2>&1 | grep -v -e '^ Container ' -e 'Creating\|Created\|Starting\|Started\|Waiting\|Healthy'
+46:run_case A client    https://aws:9297       ca    # the layout people want: service name, emulator CA trusted (default bind)
+47:run_case B client-ns https://127.0.0.1:9297 ca    # network_mode: service:aws, so 127.0.0.1 is the emulator
+49:"${DC[@]}" exec -d -T aws socat TCP-LISTEN:4566,fork,reuseaddr OPENSSL:127.0.0.1:9297,verify=0
+51:run_case C client    http://aws:4566        ca
+54:"${DC[@]}" restart aws >/dev/null 2>&1; "${DC[@]}" up -d --wait aws >/dev/null 2>&1
+61:export EMULATOR_CMD="aws-emulator --bind 0.0.0.0"   # exported so later compose calls keep this command
+67:run_case D client    https://aws:9297       ca    # --bind 0.0.0.0, service name, emulator CA trusted
+68:run_case E client    https://aws:9297       off   # --bind 0.0.0.0, TLS verification off: not recommended
+-- ops.sh (client settings and calls):
+15:export AWS_CONFIG_FILE=/tmp/config AWS_SHARED_CREDENTIALS_FILE=$D/emulator_credentials
+16:export AWS_EC2_METADATA_DISABLED=true AWS_DISABLE_HOST_PREFIX_INJECTION=true AWS_REGION=us-east-1 AWS_DEFAULT_REGION=us-east-1
+17:export AWS_ENDPOINT_URL=$EP AWS_PAGER=""
+18:[ -n "$(aws configure get default.s3.addressing_style 2>/dev/null)" ] || aws configure set default.s3.addressing_style path
+20:if [ "$VERIFY" = ca ]; then export AWS_CA_BUNDLE=$D/ca.pem; else unset AWS_CA_BUNDLE; CLIV=(--no-verify-ssl); CURLV=(-k); fi
+32:out=$(aws "${CLIV[@]}" s3api create-bucket --bucket "$B" 2>&1); rc=$?; row cli s3.create-bucket "$rc" "$(echo "$out" | last)"
+37:url=$(aws "${CLIV[@]}" s3 presign "s3://$B/hello.txt" --expires-in 300 2>/dev/null | last)
+43:out=$(aws "${CLIV[@]}" sqs send-message --queue-url "$Q" --message-body "msg-$CASE" --query MessageId --output text 2>&1); rc=$?; row cli sqs.send-message "$rc" "$(echo "$out" | last)"
+-- ops_boto3.py:
+13:case, ep, verify = sys.argv[1], sys.argv[2], sys.argv[3]
+14:v = os.environ.get("AWS_CA_BUNDLE") if verify == "ca" else False
+26:s3 = boto3.client("s3", endpoint_url=ep, verify=v, config=cfg)
+27:sqs = boto3.client("sqs", endpoint_url=ep, verify=v, config=cfg)
