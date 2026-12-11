@@ -71,6 +71,8 @@ So I gave all four current Claude models the same 8 everyday DevOps tasks, and l
 - **Not tested:** long multi-step agent work and hard open-ended reasoning, which is what Fable is pitched at, or large
   codebases. One answer per model per task per run, default settings.
 
+New to this? Here's a one-minute explainer first: **[Is a more expensive AI model better? (YouTube Short)](https://youtube.com/shorts/zIB1166zZcA)**.
+
 ## Check your own workload first
 
 - **Collect 10 real tasks with a checkable answer** from your week: a filter, a schedule, a config fix, a count from logs.
