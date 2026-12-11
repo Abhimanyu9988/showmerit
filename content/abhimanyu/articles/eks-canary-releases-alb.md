@@ -27,6 +27,8 @@ Here's how it works, and how to build it yourself.
 > - **The proof:** 90/10, then 50/50, then a rollback to 100/0 in 16 seconds, with 0 pod restarts.
 > - **Time and cost:** my run took 25 minutes end to end in a throwaway AWS account; the lab budgets about 45 minutes and under 1 USD.
 
+New to this? Here's a one-minute explainer first: **[What is a canary deployment? (YouTube Short)](https://youtube.com/shorts/yp1B2BoHFIg)**.
+
 ## Why a normal Kubernetes Service can't give you a 10% canary
 
 A Service spreads requests across whatever pods match its selector. Put 3 v1 pods and 1 v2 pod behind one Service, and v2 gets "about a quarter, depending on luck". That's what my lab showed before the build:

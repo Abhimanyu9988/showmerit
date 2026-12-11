@@ -82,6 +82,8 @@ the apply.
 - `kubectl rollout restart` replaces every pod with the same spec. It fixed nothing here.
 - A ConfigMap change never rolled pods; a checksum annotation in the pod template did.
 
+New to this? Here's a one-minute explainer first: **[When does kubectl apply restart pods? (YouTube Short)](https://youtube.com/shorts/cOX0hNDJz7k)**.
+
 ## How the lab works
 
 One kind cluster (Kubernetes 1.34.0, kubectl 1.34.1), one Deployment `orders-api` with 3 replicas, run by
