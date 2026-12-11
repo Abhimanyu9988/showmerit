@@ -6,8 +6,8 @@ description: Run AWS Emulator as its own Docker Compose service, and a test cont
   CLI v2 and again with boto3), on two GitHub runners.
   The default start listens on 127.0.0.1 only; --bind 0.0.0.0 gets past that but the certificate has no name for aws.
   network_mode service:aws passed 15 of 15 with certificate checks on; a socat front passed 15 of 15 over plain HTTP.
-date: '2026-12-10'
-linkedin_date: '2026-12-10'
+date: '2026-12-15'
+linkedin_date: '2026-12-15'
 author: Abhimanyu Bajaj
 tags:
 - aws
