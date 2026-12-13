@@ -17,7 +17,7 @@ After every session, a `SessionEnd` hook counts that session's tokens and update
 claude.ai has no way for an app to read your chats, so the official data export is the only route.
 
 1. In claude.ai (web or Claude Desktop): Settings > Privacy > Export data.
-2. Download the zip from the email and leave it in Downloads.
+2. Download the zip from the email within 24 hours (the link expires) and leave it in Downloads.
 3. First time only, in Claude Code: `/showmerit-card:card export` (or `npx -y github:Abhimanyu9988/showmerit#claude-card --export`).
 
 After that first time there's nothing to run. At the end of your next Claude Code session, the plugin finds any export zip in Downloads that is newer than the last one it read and adds it. It never opens Downloads before you ran `--export` once, and it reads only each message's sender and time.
