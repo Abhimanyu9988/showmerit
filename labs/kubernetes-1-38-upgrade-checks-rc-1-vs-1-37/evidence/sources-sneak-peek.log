@@ -8,7 +8,8 @@ URL:  https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/   (read
   After removal kubectl tries WebSockets first and falls back to SPDY when needed; setting either variable has no effect.
 - kuberc (KEP-3104): in kubectl.config.k8s.io/v1beta1 an allowlist entry may use `name` as an alias for `command`
   (deprecated since v1.36). The new kubectl.config.k8s.io/v1 API does not include `name`. kuberc is listed under
-  featured enhancements as graduating to stable.
+  featured enhancements as graduating to stable; it is described there as kubectl's separate user-preferences file
+  holding aliases, default options and the credential plugin policy.
 - Container runtimes must report the cgroup driver (KEP-4033, kubernetes/kubernetes#136731): the v1.38 kubelet defaults
   to disallowing the legacy configuration; the cgroupDriver field in the kubelet config is deprecated and rejected
   unless the temporary LegacyCgroupDriverFallback gate is enabled; kubeadm no longer sets cgroupDriver to systemd.
@@ -18,3 +19,6 @@ URL:  https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/   (read
 
 Upstream tag check (git ls-remote https://github.com/kubernetes/kubernetes, 13 Dec 2026): v1.38.0-rc.1 exists;
 newest 1.37 patch tag v1.37.4.
+
+Author disclosure (house rule for every post that names Splunk or Cisco): the author, Abhimanyu Bajaj, works at
+Splunk, part of Cisco; views are his own. Public profile: https://www.linkedin.com/in/theabhibajaj
