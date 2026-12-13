@@ -1,0 +1,236 @@
+Creating cluster "g138" ...
+ • Ensuring node image (showmerit/kind-node:v1.38.0-rc.1) 🖼️  ...
+ ✓ Ensuring node image (showmerit/kind-node:v1.38.0-rc.1) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✗ Starting control-plane 🕹️
+ERROR: failed to create cluster: failed to init node with kubeadm: command "docker exec --privileged g138-control-plane kubeadm init --config=/kind/kubeadm.conf --skip-token-print --v=6" failed with error: exit status 1
+
+Command Output: I1213 11:34:06.860950     197 initconfiguration.go:262] loading configuration from "/kind/kubeadm.conf"
+W1213 11:34:06.862065     197 initconfiguration.go:363] [config] WARNING: Ignored configuration document with GroupVersionKind kubeadm.k8s.io/v1beta4, Kind=JoinConfiguration
+I1213 11:34:06.862692     197 common.go:150] WARNING: tolerating control plane version v1.38.0-rc.1 as a pre-release version
+[init] Using Kubernetes version: v1.38.0-rc.1
+[certs] Using certificateDir folder "/etc/kubernetes/pki"
+I1213 11:34:06.863023     197 certs.go:111] creating a new certificate authority for ca
+[certs] Generating "ca" certificate and key
+I1213 11:34:06.941292     197 certs.go:472] validating certificate period for ca certificate
+[certs] Generating "apiserver" certificate and key
+[certs] apiserver serving cert is signed for DNS names [g138-control-plane kubernetes kubernetes.default kubernetes.default.svc kubernetes.default.svc.cluster.local localhost] and IPs [10.96.0.1 172.18.0.2 127.0.0.1]
+[certs] Generating "apiserver-kubelet-client" certificate and key
+I1213 11:34:06.982433     197 certs.go:111] creating a new certificate authority for front-proxy-ca
+[certs] Generating "front-proxy-ca" certificate and key
+I1213 11:34:07.065975     197 certs.go:472] validating certificate period for front-proxy-ca certificate
+[certs] Generating "front-proxy-client" certificate and key
+I1213 11:34:07.109589     197 certs.go:111] creating a new certificate authority for etcd-ca
+[certs] Generating "etcd/ca" certificate and key
+I1213 11:34:07.179062     197 certs.go:472] validating certificate period for etcd/ca certificate
+[certs] Generating "etcd/server" certificate and key
+[certs] etcd/server serving cert is signed for DNS names [g138-control-plane localhost] and IPs [172.18.0.2 127.0.0.1 ::1]
+[certs] Generating "etcd/peer" certificate and key
+[certs] etcd/peer serving cert is signed for DNS names [g138-control-plane localhost] and IPs [172.18.0.2 127.0.0.1 ::1]
+[certs] Generating "etcd/healthcheck-client" certificate and key
+[certs] Generating "apiserver-etcd-client" certificate and key
+I1213 11:34:07.359309     197 certs.go:77] creating new public/private key files for signing service account users
+[certs] Generating "sa" key and public key
+[kubeconfig] Using kubeconfig folder "/etc/kubernetes"
+I1213 11:34:07.390544     197 kubeconfig.go:111] creating kubeconfig file for admin.conf
+[kubeconfig] Writing "admin.conf" kubeconfig file
+I1213 11:34:07.411843     197 kubeconfig.go:111] creating kubeconfig file for super-admin.conf
+[kubeconfig] Writing "super-admin.conf" kubeconfig file
+I1213 11:34:07.431270     197 kubeconfig.go:111] creating kubeconfig file for kubelet.conf
+[kubeconfig] Writing "kubelet.conf" kubeconfig file
+I1213 11:34:07.443202     197 kubeconfig.go:111] creating kubeconfig file for controller-manager.conf
+[kubeconfig] Writing "controller-manager.conf" kubeconfig file
+I1213 11:34:07.483187     197 kubeconfig.go:111] creating kubeconfig file for scheduler.conf
+[kubeconfig] Writing "scheduler.conf" kubeconfig file
+[etcd] Creating static Pod manifest for local etcd in "/etc/kubernetes/manifests"
+I1213 11:34:07.558037     197 images.go:92] WARNING: could not find officially supported version of etcd for Kubernetes v1.38.0-rc.1, falling back to the nearest etcd version (3.7.3-0)
+[control-plane] Using manifest folder "/etc/kubernetes/manifests"
+[control-plane] Creating static Pod manifest for "kube-apiserver"
+I1213 11:34:07.559075     197 local.go:66] [etcd] wrote Static Pod manifest for a local etcd member to "/etc/kubernetes/manifests/etcd.yaml"
+I1213 11:34:07.559101     197 manifests.go:125] [control-plane] getting StaticPodSpecs
+I1213 11:34:07.559293     197 certs.go:472] validating certificate period for CA certificate
+I1213 11:34:07.559339     197 manifests.go:151] [control-plane] adding volume "ca-certs" for component "kube-apiserver"
+I1213 11:34:07.559343     197 manifests.go:151] [control-plane] adding volume "etc-ca-certificates" for component "kube-apiserver"
+I1213 11:34:07.559347     197 manifests.go:151] [control-plane] adding volume "k8s-certs" for component "kube-apiserver"
+I1213 11:34:07.559349     197 manifests.go:151] [control-plane] adding volume "usr-local-share-ca-certificates" for component "kube-apiserver"
+I1213 11:34:07.559351     197 manifests.go:151] [control-plane] adding volume "usr-share-ca-certificates" for component "kube-apiserver"
+[control-plane] Creating static Pod manifest for "kube-controller-manager"
+I1213 11:34:07.559742     197 manifests.go:178] [control-plane] wrote static Pod manifest for component "kube-apiserver" to "/etc/kubernetes/manifests/kube-apiserver.yaml"
+I1213 11:34:07.559754     197 manifests.go:125] [control-plane] getting StaticPodSpecs
+I1213 11:34:07.559864     197 manifests.go:151] [control-plane] adding volume "ca-certs" for component "kube-controller-manager"
+I1213 11:34:07.559870     197 manifests.go:151] [control-plane] adding volume "etc-ca-certificates" for component "kube-controller-manager"
+I1213 11:34:07.559872     197 manifests.go:151] [control-plane] adding volume "k8s-certs" for component "kube-controller-manager"
+I1213 11:34:07.559874     197 manifests.go:151] [control-plane] adding volume "kubeconfig" for component "kube-controller-manager"
+I1213 11:34:07.559876     197 manifests.go:151] [control-plane] adding volume "usr-local-share-ca-certificates" for component "kube-controller-manager"
+I1213 11:34:07.559880     197 manifests.go:151] [control-plane] adding volume "usr-share-ca-certificates" for component "kube-controller-manager"
+I1213 11:34:07.560239     197 manifests.go:178] [control-plane] wrote static Pod manifest for component "kube-controller-manager" to "/etc/kubernetes/manifests/kube-controller-manager.yaml"
+I1213 11:34:07.560247     197 manifests.go:125] [control-plane] getting StaticPodSpecs
+[control-plane] Creating static Pod manifest for "kube-scheduler"
+I1213 11:34:07.560362     197 manifests.go:151] [control-plane] adding volume "kubeconfig" for component "kube-scheduler"
+I1213 11:34:07.560635     197 manifests.go:178] [control-plane] wrote static Pod manifest for component "kube-scheduler" to "/etc/kubernetes/manifests/kube-scheduler.yaml"
+I1213 11:34:07.560643     197 kubelet.go:68] Stopping the kubelet
+[kubelet-start] Writing kubelet environment file with flags to file "/var/lib/kubelet/kubeadm-flags.env"
+[kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/instance-config.yaml"
+[patches] Applied patch of type "application/strategic-merge-patch+json" to target "kubeletconfiguration"
+[kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
+[kubelet-start] Starting the kubelet
+I1213 11:34:07.684030     197 loader.go:408] Config loaded from file:  /etc/kubernetes/admin.conf
+I1213 11:34:07.684149     197 envvar.go:195] "Feature gate default state" feature="ManagedFieldsOptOutClient" enabled=false
+I1213 11:34:07.684166     197 envvar.go:195] "Feature gate default state" feature="WatchListClientConcurrentDecoding" enabled=true
+I1213 11:34:07.684172     197 envvar.go:195] "Feature gate default state" feature="InformerResourceVersion" enabled=true
+I1213 11:34:07.684177     197 envvar.go:195] "Feature gate default state" feature="UnlockWhileProcessingFIFO" enabled=true
+I1213 11:34:07.684182     197 envvar.go:195] "Feature gate default state" feature="ClientsAllowConnectionPool" enabled=true
+I1213 11:34:07.684186     197 envvar.go:195] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+I1213 11:34:07.684189     197 envvar.go:195] "Feature gate default state" feature="ClientsAllowCARotation" enabled=true
+I1213 11:34:07.684192     197 envvar.go:195] "Feature gate default state" feature="ClientsAllowConnectionPoolFailureAvoidance" enabled=true
+I1213 11:34:07.684195     197 envvar.go:195] "Feature gate default state" feature="InOrderInformers" enabled=true
+I1213 11:34:07.684200     197 envvar.go:195] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+I1213 11:34:07.684204     197 envvar.go:195] "Feature gate default state" feature="ClientsAllowTLSCacheGC" enabled=true
+I1213 11:34:07.684207     197 envvar.go:195] "Feature gate default state" feature="WatchListClient" enabled=true
+I1213 11:34:07.684210     197 envvar.go:195] "Feature gate default state" feature="AtomicFIFO" enabled=true
+I1213 11:34:07.684214     197 envvar.go:195] "Feature gate default state" feature="InOrderInformersBatchProcess" enabled=true
+I1213 11:34:07.685396     197 loader.go:408] Config loaded from file:  /etc/kubernetes/super-admin.conf
+I1213 11:34:07.686021     197 kubeconfig.go:667] ensuring that the ClusterRoleBinding for the kubeadm:cluster-admins Group exists
+I1213 11:34:07.686394     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:08.187571     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:08.686711     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:09.186810     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:09.686880     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:10.186957     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:10.687045     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:11.187199     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:11.687286     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:12.187471     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:12.686602     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:13.186609     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:13.687640     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:14.186885     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:14.686933     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:15.187113     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:15.687176     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:16.187349     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:16.687482     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:17.186579     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:17.686719     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:18.186580     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:18.686540     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:19.186606     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:19.686620     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:20.186562     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:20.686647     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:21.186773     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:21.686835     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:22.186605     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:22.686660     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:23.186771     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:23.686504     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:24.186612     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:24.686727     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:25.186788     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:25.686654     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:26.186776     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:26.686867     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:27.186674     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:27.686827     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:28.186626     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:28.686827     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:29.186638     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:29.686599     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:30.186751     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:30.686608     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:31.186615     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:31.686691     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:32.186602     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:32.686659     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:33.186751     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:33.686797     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:34.186595     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:34.686646     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:35.186580     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:35.686651     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:36.186610     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:36.686701     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:37.186788     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:37.686836     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:38.186890     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:38.686946     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:39.187102     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:39.687168     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:40.187312     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:40.687466     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:41.186542     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:41.686631     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:42.186737     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:42.686799     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:43.186886     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:43.686705     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:44.186830     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:44.686898     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:45.187052     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:45.687114     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:46.187251     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:46.687353     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:47.186541     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:47.686617     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:48.186729     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:48.686812     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:49.186918     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:49.687001     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:50.187148     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:50.687484     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:51.186625     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:51.686753     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:52.187091     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:52.686663     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:53.186809     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:53.686894     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:54.186601     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:54.686656     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:55.186613     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:55.686633     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:56.186561     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:56.686630     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:57.186724     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:57.686605     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:58.186679     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:58.686762     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:59.186597     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:34:59.686652     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:00.186606     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:00.686728     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:01.186866     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:01.686656     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:02.186716     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:02.686781     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:03.186625     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:03.686735     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:04.186775     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:04.686585     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:05.186644     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:05.686759     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:06.186825     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:06.686616     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+I1213 11:35:07.186680     197 round_trippers.go:632] "Response" verb="POST" url="https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s" status="" milliseconds=0
+error: error execution phase wait-control-plane: cannot obtain client without bootstrap: could not bootstrap the admin user in file admin.conf: unable to create ClusterRoleBinding: Post "https://172.18.0.2:6443/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?timeout=10s": dial tcp 172.18.0.2:6443: connect: connection refused
+k8s.io/kubernetes/cmd/kubeadm/app/cmd/phases/workflow.(*Runner).Run
+	k8s.io/kubernetes/cmd/kubeadm/app/cmd/phases/workflow/runner.go:261
+k8s.io/kubernetes/cmd/kubeadm/app/cmd.newCmdInit.func1
+	k8s.io/kubernetes/cmd/kubeadm/app/cmd/init.go:134
+github.com/spf13/cobra.(*Command).execute
+	github.com/spf13/cobra@v1.10.2/command.go:1015
+github.com/spf13/cobra.(*Command).ExecuteC
+	github.com/spf13/cobra@v1.10.2/command.go:1148
+github.com/spf13/cobra.(*Command).Execute
+	github.com/spf13/cobra@v1.10.2/command.go:1071
+k8s.io/kubernetes/cmd/kubeadm/app.Run
+	k8s.io/kubernetes/cmd/kubeadm/app/kubeadm.go:48
+main.main
+	k8s.io/kubernetes/cmd/kubeadm/kubeadm.go:25
+runtime.main
+	runtime/proc.go:302
+runtime.goexit
+	runtime/asm_amd64.s:1264

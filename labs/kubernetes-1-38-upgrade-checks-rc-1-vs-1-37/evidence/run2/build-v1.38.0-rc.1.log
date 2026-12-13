@@ -1,0 +1,39 @@
+Building using release "v1.38.0-rc.1" artifacts
+Starting to build Kubernetes
+Downloading "https://dl.k8s.io/v1.38.0-rc.1/kubernetes-server-linux-amd64.tar.gz"
+Finished building Kubernetes
+Building node image ...
+Building in container: kind-build-1797161481-2031473315
+import 2026 12 13@sha256:fa1122d679e7aa8	saved	
+application/vnd.oci.image.index.v1+json sha256:fa1122d679e7aa848aa092fc66ec09634c0a969c0c7dd422e159ad8fe8d7ea62
+Importing	elapsed: 1.0 s	total:   0.0 B	(0.0 B/s)	
+import 2026 12 13@sha256:fa1122d679e7aa8	saved	
+registry.k8s.io/kube proxy amd64:v1.38.0	saved	
+application/vnd.oci.image.index.v1+json sha256:fa1122d679e7aa848aa092fc66ec09634c0a969c0c7dd422e159ad8fe8d7ea62
+application/vnd.docker.distribution.manifest.v2+json sha256:1ee675e6286595e857bd0a6405710b20ba1c4781f3a9a602c6a2ad1121ecb9bb
+Importing	elapsed: 1.0 s	total:   0.0 B	(0.0 B/s)	
+import 2026 12 13@sha256:3df0df494023391	saved	
+application/vnd.oci.image.index.v1+json sha256:3df0df494023391a3e611db0f51845766cb1514d6300e7f3bc4f154f221c8228
+Importing	elapsed: 2.7 s	total:   0.0 B	(0.0 B/s)	
+import 2026 12 13@sha256:3df0df494023391	saved	
+registry.k8s.io/kube scheduler amd64:v1.	saved	
+application/vnd.oci.image.index.v1+json sha256:3df0df494023391a3e611db0f51845766cb1514d6300e7f3bc4f154f221c8228
+application/vnd.docker.distribution.manifest.v2+json sha256:64b535846c2d9ce4b2f420ccde6bf92a8c9c51b9db06ffa2b101bb343aebbbb5
+Importing	elapsed: 2.7 s	total:   0.0 B	(0.0 B/s)	
+import 2026 12 13@sha256:7b0c8e0d968f407	saved	
+application/vnd.oci.image.index.v1+json sha256:7b0c8e0d968f407981d455d1c334e63525413fc53515cddc538cbf8b3e06c782
+Importing	elapsed: 2.7 s	total:   0.0 B	(0.0 B/s)	
+import 2026 12 13@sha256:7b0c8e0d968f407	saved	
+registry.k8s.io/kube controller manager 	saved	
+application/vnd.oci.image.index.v1+json sha256:7b0c8e0d968f407981d455d1c334e63525413fc53515cddc538cbf8b3e06c782
+application/vnd.docker.distribution.manifest.v2+json sha256:5176d5fb3a6f7d1786c52cd44f864d1be9159835d19294949c0fbb638d43a1a4
+Importing	elapsed: 2.7 s	total:   0.0 B	(0.0 B/s)	
+import 2026 12 13@sha256:b242e2e53427080	saved	
+application/vnd.oci.image.index.v1+json sha256:b242e2e53427080b87531b3dcac8024a765b4f89cbe67daf1d23554023e9708b
+Importing	elapsed: 2.7 s	total:   0.0 B	(0.0 B/s)	
+import 2026 12 13@sha256:b242e2e53427080	saved	
+registry.k8s.io/kube apiserver amd64:v1.	saved	
+application/vnd.oci.image.index.v1+json sha256:b242e2e53427080b87531b3dcac8024a765b4f89cbe67daf1d23554023e9708b
+application/vnd.docker.distribution.manifest.v2+json sha256:002afd44c249405ead3d2780ed748a8e453790c6d326cf1ca28cdd423ac29996
+Importing	elapsed: 2.7 s	total:   0.0 B	(0.0 B/s)	
+Image "showmerit/kind-node:v1.38.0-rc.1" build completed.
