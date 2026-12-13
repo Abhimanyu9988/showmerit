@@ -104,6 +104,36 @@ def load_articles(profile):
     return sorted(articles, key=lambda a: a["date"], reverse=True)
 
 
+VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
+
+
+def load_explained():
+    """Plain-language "What is X?" pages, one per Explained Simply video (content/explained/<slug>.md)."""
+    pages = []
+    for path in sorted((ROOT / "content" / "explained").glob("*.md")):
+        post = frontmatter.load(path)
+        if not VIDEO_ID.fullmatch(str(post.get("video", ""))):
+            raise SystemExit(f"{path.name}: video must be a YouTube video id")
+        body = markdown.markdown(post.content, extensions=["sane_lists", "toc"])
+        pages.append({**post.metadata, "slug": path.stem, "body": body, "source": post.content, "date": str(post["date"]),
+                      "video_date": str(post["video_date"]), "url": f"/explained/{path.stem}/"})
+    return sorted(pages, key=lambda x: x["question"].lower())
+
+
+def video_html(vid, title):
+    """A click-to-play YouTube player: only a thumbnail until the reader clicks, then a youtube-nocookie player."""
+    return (f'<figure class="video"><a class="play" href="https://www.youtube.com/shorts/{vid}" data-video="{vid}" '
+            f'aria-label="Play the video: {e(title)}"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" '
+            f'width="480" height="360" loading="lazy"><span>Play the video</span></a>'
+            f'<figcaption>{e(title)} (ShowMerit Labs on YouTube)</figcaption></figure>')
+
+
+def video_schema(vid, title, description, uploaded):
+    return {"@type": "VideoObject", "name": title, "description": description,
+            "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "uploadDate": uploaded,
+            "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "url": f"https://www.youtube.com/shorts/{vid}",
+            "publisher": {"@id": f"{SITE}/#org"}}
+
 def load_rechecks():
     """Lab recheck results, refreshed by tools/rechecks.py. A missing or broken file shows no lines."""
     try:
@@ -404,7 +434,7 @@ def page(title, description, path, content, image="/share.png", kind="website", 
 <script data-goatcounter="{GOATCOUNTER}" async src="https://gc.zgo.at/count.js"></script>
 </head><body>
 <header class="bar"><div class="wrap"><a class="brand" href="/">ShowMerit</a>
-<nav><a href="/abhimanyu/articles/">Articles</a><a href="/abhimanyu/rechecks/">Rechecks</a><a href="/claude/">Claude</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
+<nav><a href="/explained/">Explained</a><a href="/abhimanyu/articles/">Articles</a><a href="/abhimanyu/rechecks/">Rechecks</a><a href="/claude/">Claude</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
 {content}
 <footer><div class="wrap"><span>ShowMerit. Every line links to its proof.</span><span>Free for now.</span></div></footer>
 </body></html>
@@ -541,10 +571,13 @@ def faq(body):
     return {"@type": "FAQPage", "mainEntity": pairs} if len(pairs) >= 2 else None
 
 
-def llms(profile, articles):
+def llms(profile, articles, explained=()):
     lines = ["# ShowMerit", "", "> Professional profiles where every claim links to its proof.", "",
              f"## {profile['name']}", "", profile["lede"], "", f"- [Rechecks: labs rerun with the newest versions]({SITE}/{profile['slug']}/rechecks/)", "", "## Articles", ""]
     lines += [f"- [{a['title']}]({SITE}{a['url']}article.md): {a['description']}" for a in articles]
+    if explained:
+        lines += ["", "## Explained simply", ""]
+        lines += [f"- [{x['question']}]({SITE}{x['url']}explained.md): {x['answer']}" for x in explained]
     return "\n".join(lines) + "\n"
 
 
@@ -652,7 +685,15 @@ def claude_page():
     return page("Claude card: show what you build with Claude", "A contribution graph of the work Claude helped you build, from your public GitHub commits. Type a username: no install, no login.",
                 "/claude/", content)
 
-def home(profile, rows, articles):
+def explained_home(explained):
+    if not explained:
+        return ""
+    return (f'<section class="block wrap"><h2>Explained simply</h2><p class="lead">Short answers with a one-minute video.</p>'
+            f'<ul class="ledger">{"".join(explained_row(x) for x in explained[:4])}</ul>'
+            f'<p class="more"><a href="/explained/">All explained</a></p></section>\n')
+
+
+def home(profile, rows, articles, explained=()):
     picks = sorted(rows, key=lambda r: (r["date"], r["number"]), reverse=True)[:4]   # newest merged work first
     content = f"""<main>
 <section class="hero"><div class="wrap">
@@ -677,7 +718,7 @@ def home(profile, rows, articles):
 <li><b>Every line keeps its proof</b>Readers can open the source behind any claim.</li>
 </ol>
 </section>
-{JOIN_HOME if JOIN else ""}<section class="block wrap">
+{JOIN_HOME if JOIN else ""}{explained_home(explained)}<section class="block wrap">
 <h2>Latest articles</h2>
 <ul class="ledger" style="margin-top:16px">{''.join(article_row(a) for a in articles[:3])}</ul>
 </section>
@@ -774,6 +815,45 @@ def follow(profile):
     return f'<p class="follow">Get the next lab-tested article: {" · ".join(ways)}</p>{join}'
 
 
+def explained_row(x):
+    return (f'<li><div class="claim"><a href="{x["url"]}">{e(x["question"])}</a><small>{e(x["answer"])}</small></div>'
+            f'<a class="stub" href="{x["url"]}" aria-label="Read: {e(x["question"])}"><span>Explained</span><span>Video + answer</span></a></li>')
+
+
+def explained_index(explained):
+    content = f"""<main><section class="person wrap"><h1>Explained simply</h1>
+<p>Short answers to tech questions, each with a one-minute video. Where we ran a lab on the topic, the page links it.</p></section>
+<section class="wrap"><ul class="ledger">{''.join(explained_row(x) for x in explained)}</ul></section></main>"""
+    return page("Tech explained simply: short answers with a one-minute video", "Short answers to tech questions like "
+                + ", ".join(x["question"] for x in explained[:3]) + " Each comes with a one-minute video and its sources.",
+                "/explained/", content, schema={"@context": "https://schema.org", "@type": "CollectionPage", "name": "Explained simply",
+                "url": SITE + "/explained/", "publisher": ORG,
+                "hasPart": [{"@type": "WebPage", "name": x["question"], "url": SITE + x["url"]} for x in explained]})
+
+
+def explained_page(profile, x, by_slug):
+    related = [by_slug[s] for s in x.get("related", []) if s in by_slug]
+    labs = (f'<section class="next wrap"><h2>Tested in our labs</h2><ul class="ledger">{"".join(article_row(a) for a in related)}</ul></section>'
+            if related else "")
+    sources = "".join(f'<li><a href="{e(s["url"])}">{e(s["title"])}</a></li>' for s in x.get("sources", []))
+    content = f"""<main><section class="head"><div class="wrap">
+<div><h1>{e(x['question'])}</h1><p class="desc answer">{e(x['answer'])}</p></div>
+<div class="ticket"><b><a href="/explained/">Explained simply</a></b><span>Updated {full(x['date'])}</span></div></div></section>
+<article class="prose wrap">{video_html(x['video'], x['video_title'])}{x['body']}
+<h2>Sources</h2><ul class="sources">{sources}</ul></article>
+{labs}<section class="next wrap"><p class="more"><a href="/explained/">More tech explained simply</a></p>{follow(profile)}</section></main>
+<script src="/video.js" defer></script>"""
+    web = {"@type": "WebPage", "@id": SITE + x["url"], "name": x["title"], "description": x["description"], "url": SITE + x["url"],
+           "datePublished": x["date"], "dateModified": x["date"], "inLanguage": "en", "isAccessibleForFree": True, "publisher": ORG,
+           "about": x["question"], "citation": [s["url"] for s in x.get("sources", [])]}
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "ShowMerit", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Explained", "item": SITE + "/explained/"},
+        {"@type": "ListItem", "position": 3, "name": x["question"], "item": SITE + x["url"]}]}
+    video = video_schema(x["video"], x["video_title"], x["answer"], x["video_date"])
+    graph = [web, crumbs, video] + ([faq(x["body"])] if faq(x["body"]) else [])
+    return page(x["title"], x["description"], x["url"], content, schema={"@context": "https://schema.org", "@graph": graph})
+
 def article_page(profile, article, others, rechecks=None, findings=None):
     ticket = [f'<b><a href="/{profile["slug"]}/articles/">{e(profile["name"])}</a></b>', f'<span>Published {full(article["date"])}</span>',
               f'<span>{article["minutes"]} min read</span>']
@@ -841,7 +921,8 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "static", OUT)
     slug = profile["slug"]
-    write("/", home(profile, rows, articles))
+    explained = load_explained()
+    write("/", home(profile, rows, articles, explained))
     badges = load_badges()
     goals, earned = load_goals(profile, badges)
     print(f"Goals: {[(g['title'], g['done'], g['total']) for g in goals]}. Earned: {[g['title'] for g in earned]}")
@@ -860,14 +941,23 @@ def main():
     write("/404.html", page("Page not found", "This page isn't on ShowMerit.", "/404.html",
                             '<main><section class="person wrap"><h1>Not here</h1><p>This page isn\'t on ShowMerit. '
                             f'<a href="/{slug}/articles/">See the articles</a>.</p></section></main>'))
+    by_slug = {a["slug"]: a for a in articles}
+    write("/explained/", explained_index(explained))
+    for x in explained:
+        write(x["url"], explained_page(profile, x, by_slug))
+        write(x["url"] + "explained.md", f"# {x['question']}\n\n{x['answer']}\n\nShowMerit. Updated {x['date']}. Page: {SITE}{x['url']}\n"
+              f"Video: https://www.youtube.com/shorts/{x['video']}\n\n{x['source']}\n\n## Sources\n\n"
+              + "".join(f"- [{src['title']}]({src['url']})\n" for src in x.get("sources", [])))
     write("/claude/", claude_page())
     if JOIN:
         write("/join/", join_page())
-    write("/llms.txt", llms(profile, articles))
+    write("/llms.txt", llms(profile, articles, explained))
     write("/feed.xml", feed(profile, articles))
     urls = [("/", today.isoformat()), (f"/{slug}/articles/", articles[0]["date"]),
             (f"/{slug}/rechecks/", max([f["date"] for f in findings] + [articles[0]["date"]]))]
     urls += [(a["url"], a["date"]) for a in articles]
+    urls += [("/explained/", max(x["date"] for x in explained))] if explained else []
+    urls += [(x["url"], x["date"]) for x in explained]
     urls += [("/claude/", today.isoformat())]
     urls += [("/join/", today.isoformat())] if JOIN else []
     sitemap = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)

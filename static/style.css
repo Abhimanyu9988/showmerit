@@ -26,7 +26,7 @@ h2 { font-size: clamp(32px, 5vw, 44px); }
 .bar { border-bottom: 1px solid var(--line); }
 .bar .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 14px; }
 .brand { font: 800 26px/1 var(--display); text-decoration: none; }
-.bar nav { display: flex; gap: 20px; font-size: 15px; }
+.bar nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 20px; font-size: 15px; }
 
 .hero .wrap { padding-block: 40px 56px; display: grid; gap: 22px; }
 .hero h1 { font-size: clamp(56px, 11.5vw, 124px); line-height: .96; max-width: 11em; }
@@ -238,3 +238,14 @@ code { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
 .cc-built .stub { white-space: nowrap; }
 .cc-built .note { margin: 0; }
 @media (max-width: 560px) { .cc-tabs { margin-left: 0; } .cc-built .ledger li { grid-template-columns: minmax(0, 1fr) 104px; } }
+/* Explained pages: click-to-play video (vertical Short) and sources */
+.video { margin: 0 auto 24px; width: 220px; }
+@media (min-width: 720px) { .prose .video { float: right; margin: 6px 0 20px 32px; width: 240px; } }
+.video .play { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: var(--ink); }
+.video .play img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .85; }
+.video .play span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--accent); color: #fff; font-weight: 700; padding: 10px 16px; white-space: nowrap; }
+.video .play:hover span { background: var(--ink); }
+.video .player { width: 100%; aspect-ratio: 9 / 16; border: 0; display: block; }
+.video figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.head .answer { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; color: var(--ink); }
+.sources { font-size: 15px; }
