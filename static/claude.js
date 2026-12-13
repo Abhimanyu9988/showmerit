@@ -25,7 +25,7 @@
   };
   const pause = () => {
     const at = resetAt > Date.now() ? new Date(resetAt) : null;
-    return at ? `GitHub limits lookups from one connection. Try again after ${String(at.getHours()).padStart(2, "0")}:${String(at.getMinutes()).padStart(2, "0")}.`
+    return at ? `GitHub is limiting lookups right now. Try again after ${String(at.getHours()).padStart(2, "0")}:${String(at.getMinutes()).padStart(2, "0")}.`
               : "GitHub needs a short pause. Try again in a minute.";
   };
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
