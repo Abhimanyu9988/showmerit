@@ -79,8 +79,10 @@ setting one after that wasn't ignored. It was an error.
 
 That's easy to miss, because the setting has done nothing visible for a long time. Among the 31 gates removed in
 1.38.0-rc.1 are `InPlacePodVerticalScaling`, `NodeSwap`, `NFTablesProxyMode`, `DynamicResourceAllocation`,
-`SupplementalGroupsPolicy` and `ServiceAccountTokenJTI`. All six were GA and on by default in 1.37.4. If one of them is
-still in your node or control plane config from the day you tried the feature, the lab shows what 1.38.0-rc.1 does with it.
+`SupplementalGroupsPolicy` and `ServiceAccountTokenJTI`. All six were GA and on by default in 1.37.4. The lab set one
+removed gate (`AggregatedDiscoveryRemoveBetaType`, deprecated on 1.37.4), and the 1.38.0-rc.1 kubelet panicked on the
+unknown name. These six weren't tried one by one, but none of them is in rc.1's gate list either, so the
+`find-removed-gates.sh` check below looks for all 31.
 
 ## How the lab works
 
