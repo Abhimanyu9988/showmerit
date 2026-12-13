@@ -814,7 +814,7 @@ def run_box(article):
     return f'<section class="run wrap" aria-labelledby="run-title"><h2 id="run-title">Run this yourself</h2><div class="options">{options}</div></section>'
 
 
-YOUTUBE_SUB = "https://www.youtube.com/@showmeritlabs?sub_confirmation=1"
+YOUTUBE_SUB = "https://www.youtube.com/channel/UCu1z1Cm4dTZP9reSdwWHb5Q?sub_confirmation=1"
 
 
 def follow(profile):
