@@ -333,7 +333,7 @@ def page(title, description, path, content, image="/share.png", kind="website", 
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{canonical}"><meta property="og:image" content="{SITE}{image}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{extra}
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}{image}"><meta property="og:locale" content="en_US">
 <script>if (location.protocol === "http:" && location.hostname.endsWith("showmerit.com")) location.replace("https://showmerit.com" + location.pathname + location.search + location.hash);</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
@@ -454,9 +454,27 @@ def facts(rows, articles, badges):
     return '<dl class="facts">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for v, k in items) + "</dl>"
 
 
+ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "ShowMerit", "url": SITE + "/",
+       "logo": SITE + "/favicon.svg", "description": "Lab-tested tech articles and simple explainers. Every claim links to its proof.",
+       "sameAs": ["https://www.youtube.com/@showmeritlabs", "https://bsky.app/profile/showmerit.bsky.social",
+                  "https://mastodon.social/@showmerit", "https://github.com/Abhimanyu9988/showmerit"]}
+
+
 def person(profile):
-    return {"@context": "https://schema.org", "@type": "Person", "name": profile["name"], "description": profile["lede"],
-            "url": f"{SITE}/{profile['slug']}/articles/", "sameAs": [link["url"] for link in profile["links"]]}
+    same = [link["url"] for link in profile["links"]] + ([profile["linkedin_url"]] if profile.get("linkedin_url") else [])
+    same += [u for u in profile.get("same_as", []) if u not in same]
+    return {"@context": "https://schema.org", "@type": "Person", "@id": f"{SITE}/{profile['slug']}/#person", "name": profile["name"],
+            "description": profile["lede"], "url": f"{SITE}/{profile['slug']}/articles/", "sameAs": same}
+
+
+def faq(body):
+    """FAQPage entries from question headings (an <h2> ending in "?") and the paragraph right after each. Two or more, or none."""
+    pairs = []
+    for q, a in re.findall(r'<h2[^>]*>(.*?\?)</h2>\s*<p>(.*?)</p>', body, re.S):
+        q, a = re.sub(r"<[^>]+>", "", q).strip(), re.sub(r"<[^>]+>", "", a).strip()
+        if q and a:
+            pairs.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}})
+    return {"@type": "FAQPage", "mainEntity": pairs} if len(pairs) >= 2 else None
 
 
 def llms(profile, articles):
@@ -604,7 +622,8 @@ def home(profile, rows, articles):
 <script src="/try.js" defer></script>"""
     return page("ShowMerit: a profile where every claim links to its proof",
                 "Add your public links and ShowMerit builds your professional profile, with proof behind every line.",
-                "/", content)
+                "/", content, schema={"@context": "https://schema.org", "@graph": [
+                    ORG, {"@type": "WebSite", "@id": f"{SITE}/#site", "name": "ShowMerit", "url": SITE + "/", "publisher": {"@id": f"{SITE}/#org"}}]})
 
 
 def profile_page(profile, rows, articles, today, badges, goals, earned):
@@ -686,7 +705,9 @@ def follow(profile):
     """The end-of-article line that turns a one-time reader into a follower. LinkedIn shows only when its address is in data/profile.json."""
     ways = [f'<a href="{e(profile["linkedin_url"])}">Follow {e(profile["name"].split()[0])} on LinkedIn</a>'] if profile.get("linkedin_url") else []
     ways.append('<a href="/feed.xml">RSS feed</a>')
-    return f'<p class="follow">Get the next lab-tested article: {" · ".join(ways)}</p>'
+    join = (f'<p class="follow join-cta"><b>Join the team:</b> hear first when a lab we proved breaks on a newer version, and tell us what to test next. '
+            f'<a class="button" href="/join/">Join the team</a></p>') if JOIN else ""
+    return f'<p class="follow">Get the next lab-tested article: {" · ".join(ways)}</p>{join}'
 
 
 def article_page(profile, article, others, rechecks=None, findings=None):
@@ -713,10 +734,16 @@ def article_page(profile, article, others, rechecks=None, findings=None):
 <section class="next wrap"><h2>Read next</h2><ul class="ledger">{article_row(others[0])}</ul>
 <p class="more"><a href="/{profile['slug']}/articles/">All articles</a></p>
 {follow(profile)}</section></main>"""
-    schema = {"@context": "https://schema.org", "@type": "TechArticle", "headline": article["title"],
-              "description": article["description"], "datePublished": article["date"], "image": SITE + article["share"],
-              "url": SITE + article["url"], "mainEntityOfPage": SITE + article["url"], "author": person(profile),
-              "keywords": ", ".join(article.get("tags", []))}
+    modified = recheck_date((rechecks or {}).get(article["slug"]) or {}) or article["date"]
+    tech = {"@type": "TechArticle", "headline": article["title"], "description": article["description"],
+            "datePublished": article["date"], "dateModified": max(modified, article["date"]), "image": SITE + article["share"],
+            "url": SITE + article["url"], "mainEntityOfPage": SITE + article["url"], "author": person(profile),
+            "publisher": ORG, "inLanguage": "en", "isAccessibleForFree": True, "keywords": ", ".join(article.get("tags", []))}
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "ShowMerit", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Articles", "item": f"{SITE}/{profile['slug']}/articles/"},
+        {"@type": "ListItem", "position": 3, "name": article["title"], "item": SITE + article["url"]}]}
+    schema = {"@context": "https://schema.org", "@graph": [tech, crumbs] + ([faq(article["body"])] if faq(article["body"]) else [])}
     return page(article["title"], article["description"], article["url"], content, image=article["share"], kind="article", schema=schema,
                 author=profile["name"], published=article["date"])
 
