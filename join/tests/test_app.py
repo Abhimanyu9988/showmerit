@@ -146,6 +146,35 @@ def test_send_once_per_id():
     assert app.handler({"action": "other"})["ok"] is False
 
 
+def test_resend_when_key_set():
+    t, m = fresh()
+    calls = []
+
+    class Response:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b'{"id": "e1"}'
+
+    def fake_urlopen(request, timeout=None):
+        calls.append((request.full_url, request.get_header("Authorization"), json.loads(request.data)))
+        return Response()
+
+    real = app.urllib.request.urlopen
+    app.urllib.request.urlopen = fake_urlopen
+    os.environ["RESEND_API_KEY"] = "re_test"
+    try:
+        http("POST", "/join", {"email": "r@example.com"})
+    finally:
+        os.environ.pop("RESEND_API_KEY")
+        app.urllib.request.urlopen = real
+    assert len(m.sent) == 0 and len(calls) == 1                              # SES untouched
+    url, auth, body = calls[0]
+    assert url == "https://api.resend.com/emails" and auth == "Bearer re_test"
+    assert body["to"] == ["r@example.com"] and body["from"] == "Team <team@example.com>"
+    assert "/confirm?t=" in body["text"] and "Leave anytime:" in body["text"]
+    assert body["headers"]["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
+
+
 if __name__ == "__main__":
     for name, test in list(globals().items()):
         if name.startswith("test_"):
