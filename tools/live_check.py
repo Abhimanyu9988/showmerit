@@ -26,7 +26,7 @@ try:
 except OSError as error:
     problems.append(f"HTTPS certificate: {error}")
 
-for url in (f"https://{HOST}/", f"https://{HOST}/abhimanyu/", f"https://www.{HOST}/", f"http://{HOST}/"):
+for url in (f"https://{HOST}/", f"https://{HOST}/abhimanyu/articles/", f"https://www.{HOST}/", f"http://{HOST}/"):
     try:
         status, final, page = fetch(url)
         print(f"{url} -> {status} {final} analytics={'data-goatcounter' in page}")
