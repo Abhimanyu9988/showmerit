@@ -5,7 +5,7 @@ description: Kubernetes 1.38 is planned for 16 December. I ran the release candi
   cluster config made the 1.38 kubelet panic while the same config came up fine on 1.37.4. The kubectl WebSocket
   opt-out is ignored by kubectl 1.38.0-rc.1, kubectl 1.37.4 rejects a v1 kuberc file, and a one-command check finds
   removed gates in your files.
-date: '2026-12-14'
+date: '2026-12-13'
 linkedin_date: '2026-12-14'
 author: Abhimanyu Bajaj
 tags:
