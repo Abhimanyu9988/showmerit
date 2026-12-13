@@ -1,0 +1,2 @@
+Warning: webhooks[0].rules[0]: subjectaccessreviews.authorization.k8s.io is excluded from admission webhooks; this rule will have no effect
+validatingwebhookconfiguration.admissionregistration.k8s.io/showmerit-sar-check created

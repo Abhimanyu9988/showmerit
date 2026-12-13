@@ -1,0 +1,20 @@
+I1213 11:33:39.872346       1 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.96.0.0/16
+I1213 11:33:39.873663       1 controller.go:667] quota admission added evaluator for: leases.coordination.k8s.io
+I1213 11:33:40.763811       1 storage_scheduling.go:189] created PriorityClass system-node-critical with value 2000001000
+I1213 11:33:40.766069       1 storage_scheduling.go:189] created PriorityClass system-cluster-critical with value 2000000000
+I1213 11:33:40.766081       1 storage_scheduling.go:205] all system priority classes are created successfully or already exist.
+I1213 11:33:41.130015       1 controller.go:667] quota admission added evaluator for: roles.rbac.authorization.k8s.io
+I1213 11:33:41.155480       1 controller.go:667] quota admission added evaluator for: rolebindings.rbac.authorization.k8s.io
+I1213 11:33:41.269895       1 alloc.go:329] "allocated clusterIPs" service="default/kubernetes" clusterIPs={"IPv4":"10.96.0.1"}
+W1213 11:33:41.273456       1 lease.go:270] Resetting endpoints for master service "kubernetes" to [172.18.0.2]
+I1213 11:33:41.274314       1 controller.go:667] quota admission added evaluator for: endpoints
+I1213 11:33:41.276954       1 controller.go:667] quota admission added evaluator for: endpointslices.discovery.k8s.io
+I1213 11:33:42.202998       1 controller.go:667] quota admission added evaluator for: serviceaccounts
+I1213 11:33:42.207438       1 controller.go:667] quota admission added evaluator for: deployments.apps
+I1213 11:33:42.214590       1 alloc.go:329] "allocated clusterIPs" service="kube-system/kube-dns" clusterIPs={"IPv4":"10.96.0.10"}
+I1213 11:33:42.223842       1 controller.go:667] quota admission added evaluator for: daemonsets.apps
+I1213 11:33:48.607688       1 controller.go:667] quota admission added evaluator for: controllerrevisions.apps
+I1213 11:33:48.660287       1 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.96.0.0/16
+I1213 11:33:48.665610       1 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.96.0.0/16
+I1213 11:33:49.158102       1 controller.go:667] quota admission added evaluator for: replicasets.apps
+I1213 11:33:49.158144       1 controller.go:667] quota admission added evaluator for: replicasets.apps

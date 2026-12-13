@@ -1,0 +1,6 @@
+kind: kind v0.33.0 go1.26.7 linux/amd64
+kubectl-v1.37.4: Client Version: v1.37.4
+kubectl-v1.38.0-rc.1: Client Version: v1.38.0-rc.1
+docker server 29.4.2
+7.0.0-1020-azure
+cgroup fs: cgroup2fs
