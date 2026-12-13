@@ -657,11 +657,11 @@ def claude_page():
     content = f"""<main>
 <section class="hero"><div class="wrap">
 <h1>Show what you build with <span class="mark">Claude</span>.</h1>
-<p>Type your GitHub username. Your card shows what Claude helped you build, from your commits, with awards for your milestones and every number linked to its proof. No install, no login.</p>
+<p>Type your GitHub username. Your card shows what Claude helped you build, from your commits, with awards for your milestones and links to the proof on GitHub. No install, no login.</p>
 <form id="cc-form" class="try" autocomplete="off"><label for="cc-user">GitHub username</label>
 <div><input id="cc-user" name="user" type="text" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="your-username" required>
 <button class="button" type="submit">See the card</button></div></form>
-<p class="note">Your browser reads public GitHub data directly. ShowMerit saves nothing and never asks for a password or token. ShowMerit is independent: not made by or affiliated with Anthropic.</p>
+<p class="note">For username lookups, your browser reads public GitHub data directly. ShowMerit never asks for a password or token. ShowMerit is independent and is not an Anthropic product.</p>
 <div id="cc-result" aria-live="polite"></div>
 </div></section>
 <section class="block wrap">

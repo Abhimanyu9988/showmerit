@@ -102,7 +102,7 @@
       { n: s.chats, at: [100, 1000, 10000], what: (t) => `${t.toLocaleString("en-US")}+ messages to Claude`, src: "self-reported", proof: state.laptop && state.laptop.url },
     ];
     const box = el("div", "cc-awards");
-    box.append(el("h3", "", "Awards, last 12 months"));
+    box.append(el("h3", "", "Awards, last 365 days"));
     const earned = el("ul", "cc-medals"), next = [];
     for (const r of rows) {
       let tier = -1;
@@ -202,7 +202,7 @@
     if (s.chats) facts.append(fact(s.chats.toLocaleString("en-US"), "messages to Claude"));
     if (s.tokens) facts.append(fact(fmt(s.tokens), "Claude Code tokens, incl. cached"));
     const pr = merged && merged[span];
-    if (pr) facts.append(fact(String(pr.count), "pull requests merged into other projects"));
+    if (pr) facts.append(fact(String(pr.count), "pull requests merged into repos you don't own"));
     wrap.append(head, awards(state), facts, grid(list));
     const legend = el("p", "cc-legend note");
     legend.append("Less ");
@@ -218,7 +218,7 @@
       if (gh.capped && span === 365) proof.append(` The grid shows the latest ${gh.commits.length}.`);
     }
     if (laptop && laptop.url) proof.append(" Messages and tokens: self-reported, counted on their own computer from Claude Code and the claude.ai export. ", link("See the data", laptop.url), ".");
-    if (pr) proof.append(" Pull requests merged into other people's projects (all of them, with or without Claude): ", link("see them on GitHub", pr.url), ".");
+    if (pr) proof.append(" Pull requests merged into repos you don't own, with or without Claude: ", link("see them on GitHub", pr.url), ".");
     wrap.append(proof);
     return wrap;
   }
