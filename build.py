@@ -673,7 +673,7 @@ def claude_page():
 <p class="lead">GitHub shows what you shipped. Add the rest in Claude Code. The plugin keeps your Claude Code work current by itself. For your claude.ai chats, we suggest a fresh export every 2 weeks.</p>
 <ol class="steps">
 <li><b>Your commits: nothing to do</b>Read from GitHub by your username, as above.</li>
-<li><b>Claude Code: install the plugin once</b>In Claude Code, type:<div class="cc-copy"><code>{e(PLUGIN_CMD)}</code><button class="button" type="button" data-copy="{e(PLUGIN_CMD)}">Copy</button></div>After every session it counts that session and updates your card. It keeps its own tally, so your history stays even after Claude Code deletes old logs.</li>
+<li><b>Claude Code: install the plugin once</b>Before you start, you need Node.js 18 or later and the GitHub CLI, signed in once. On a Mac, in Terminal:<div class="cc-copy"><code>brew install node gh</code><button class="button" type="button" data-copy="brew install node gh">Copy</button></div><div class="cc-copy"><code>gh auth login</code><button class="button" type="button" data-copy="gh auth login">Copy</button></div>Then in Claude Code, type:<div class="cc-copy"><code>{e(PLUGIN_CMD)}</code><button class="button" type="button" data-copy="{e(PLUGIN_CMD)}">Copy</button></div>After every session it counts that session and updates your card. It keeps its own tally, so your history stays even after Claude Code deletes old logs.</li>
 <li><b>Your claude.ai chats: a fresh export every 2 weeks</b>claude.ai has no way for an app to read your chats, so the official data export is the only route. It takes a few clicks and one download:
 <ol class="cc-sub">
 <li>In claude.ai on the web or Claude Desktop, open Settings, then Privacy, then Export data.</li>
