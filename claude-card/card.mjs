@@ -5,6 +5,7 @@
 //   node card.mjs              count Claude Code sessions, ask, then publish
 //   node card.mjs --export     also add your claude.ai chat history from the official data export (.zip)
 //   node card.mjs --hook       used by the Claude Code plugin after each session: update quietly in the background
+//                              (after your first --export, it also adds any newer export zip it finds in Downloads)
 //
 // No dependencies. Publishing goes through the GitHub CLI (gh), so this never sees a token.
 import { execFileSync, spawn } from "node:child_process";
@@ -142,6 +143,29 @@ export function findExport(dir = join(homedir(), "Downloads")) {
   return null;
 }
 
+// After the first --export, newer export zips in Downloads are added on their own. Only zips newer than the last one
+// read are opened, so most runs only list the folder.
+export function addExport(ledger, path) {
+  const chats = readExport(path);
+  ledger.chats = ledger.chats || {};
+  for (const [d, n] of Object.entries(chats)) ledger.chats[d] = Math.max(ledger.chats[d] || 0, n);
+  ledger.exportAuto = true;
+  try { ledger.exportSeen = Math.max(ledger.exportSeen || 0, statSync(path).mtimeMs); } catch { /* keep the old mark */ }
+  return chats;
+}
+
+export function newerExport(ledger, dir = join(homedir(), "Downloads")) {
+  if (!ledger.exportAuto) return null;
+  let zips = [];
+  try { zips = readdirSync(dir).filter((f) => f.toLowerCase().endsWith(".zip")).map((f) => join(dir, f)); } catch { return null; }
+  const fresh = zips.map((z) => { try { return { z, t: statSync(z).mtimeMs, size: statSync(z).size }; } catch { return null; } })
+    .filter((x) => x && x.t > (ledger.exportSeen || 0) && x.size < 2e9).sort((a, b) => b.t - a.t);
+  for (const { z } of fresh.slice(0, 10)) {
+    try { if (unzipEntries(readFileSync(z), isConversations).length) return z; } catch { /* not a readable zip */ }
+  }
+  return null;
+}
+
 // ---------- the card ----------
 
 export function buildCard(ledger, today = new Date()) {
@@ -228,6 +252,8 @@ function hook() {
 
 function publishQuiet() {
   const ledger = loadLedger();
+  const fresh = newerExport(ledger);
+  if (fresh) { try { addExport(ledger, fresh); saveLedger(ledger); } catch { /* a broken zip never stops the card */ } }
   const card = buildCard(ledger);
   if (!card.summary.activeDays || !ghReady()) return;
   publish(card, ledger);
@@ -247,10 +273,12 @@ async function main() {
       say("download the zip from the email, then run this again with --export.");
     } else {
       say(`Reading ${basename(path)} (dates only, never what was said)...`);
-      const chats = readExport(path);
-      ledger.chats = ledger.chats || {};
-      for (const [d, n] of Object.entries(chats)) ledger.chats[d] = Math.max(ledger.chats[d] || 0, n);
+      addExport(ledger, path);
+      say("From now on, the plugin adds each newer export in Downloads by itself after your next Claude Code session.");
     }
+  } else {
+    const fresh = newerExport(ledger);
+    if (fresh) { say(`Adding your newer claude.ai export ${basename(fresh)}...`); addExport(ledger, fresh); }
   }
   saveLedger(ledger);
   const card = buildCard(ledger), s = card.summary;
