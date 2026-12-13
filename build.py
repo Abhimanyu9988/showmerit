@@ -183,6 +183,7 @@ def load_findings():
         upstream = upstream if isinstance(upstream, dict) else {}
     except (OSError, ValueError):
         upstream = {}
+    fixes, rechecks = clean_fixes(), load_rechecks()  # the pipeline's fix watch, and the recheck results
     out = []
     for f in found:
         if not isinstance(f, dict) or not all(isinstance(f.get(k), str) and f[k] for k in ("article", "date", "run", "what")):
@@ -195,16 +196,77 @@ def load_findings():
         if len(issues) != len(f.get("issues") or []):
             continue
         status = f.get("status") if f.get("status") in ("open", "fixed") else "open"
-        if any(upstream.get(i["url"], {}).get("done") is True for i in issues):   # merged or closed as completed upstream
-            status = "fixed"
-        out.append({**f, "issues": issues, "status": status})
+        fix = fixes.get(f["article"]) if isinstance(fixes.get(f["article"]), dict) else {}
+        if status != "fixed":
+            if passed_after(rechecks.get(f["article"]), f["date"]):
+                status = "fixed"                    # a recheck passed after the finding: the lab works again
+            elif fix.get("released_in"):
+                status = "released"
+            elif fix.get("merged") is True or any(upstream.get(i["url"], {}).get("done") is True for i in issues):
+                status = "merged"                   # merged or closed as completed upstream, in no release yet
+        out.append({**f, "issues": issues, "status": status, "fix": fix})
     return sorted(out, key=lambda f: f["date"], reverse=True)
+
+
+STATUS = {"open": "Open", "merged": "Fixed upstream, not in a release yet", "released": "Fix released, recheck pending",
+          "fixed": "Recheck passed"}
+VERSION = re.compile(r"\d+\.\d+\.\d+")
+
+
+def clean_fixes():
+    """data/fixes.json, copied by tools/rechecks.py from the pipeline's fix watch. Only version-shaped values and dates are
+    kept, so nothing else from that file can reach a page. Missing or broken means no fix line."""
+    try:
+        data = json.loads((ROOT / "data/fixes.json").read_text())
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for slug, r in (data if isinstance(data, dict) else {}).items():
+        if not isinstance(r, dict):
+            continue
+        keep = {"merged": r.get("merged") is True}
+        for k in ("released_in", "agent"):
+            if isinstance(r.get(k), str) and VERSION.fullmatch(r[k]):
+                keep[k] = r[k]
+        for k in ("merged_on", "recheck_started"):
+            if isinstance(r.get(k), str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r[k]):
+                keep[k] = r[k]
+        out[slug] = keep
+    return out
+
+
+def passed_after(record, day):
+    """Whether the paid recheck, or the free one with the newest versions, passed after `day`."""
+    record = record or {}
+    aws, free = record.get("aws") or {}, record.get("free") or {}
+    if aws.get("passed") is True and aws.get("date", "") > day:
+        return True
+    return free.get("date", "") > day and any(r.get("set") == "newest" and r.get("passed") for r in free.get("results") or [])
+
+
+def fix_text(f):
+    """Where the upstream fix is: released, waiting for the lab's newest versions, or the recheck started."""
+    fix = f.get("fix") or {}
+    if f["status"] == "fixed":
+        return "A recheck after the fix passed. The lab works again with the newest versions."
+    if f["status"] == "released":
+        text = f"Released in {fix['released_in']}."
+        if fix.get("recheck_started"):
+            return text + f" The lab's recheck started on {full(fix['recheck_started'])}, and its result shows here."
+        if fix.get("agent"):
+            return text + (f" The newest OpenTelemetry Operator still injects {fix['agent']}, so the lab is rechecked "
+                           "automatically once it ships the fix.")
+        return text + " The lab is rechecked automatically."
+    if f["status"] == "merged":
+        return ("Merged upstream" + (f" on {full(fix['merged_on'])}" if fix.get("merged_on") else "") +
+                ", and no release has it yet. The lab is rechecked automatically once a release reaches it.")
+    return ""
 
 
 def finding_html(f, article=None):
     """One finding: the date, what broke, why, the workaround, and the proof links."""
     where = f' in <a href="{article["url"]}">{e(article["title"])}</a>' if article else ""
-    parts = [f'<p class="when">{full(f["date"])}{where}. <span class="status">{"Open" if f["status"] == "open" else "Fixed upstream"}</span></p>',
+    parts = [f'<p class="when">{full(f["date"])}{where}. <span class="status">{STATUS.get(f["status"], "Open")}</span></p>',
              f'<p>{e(f["what"])}</p>']
     if f.get("versions"):
         parts.append(f'<p><b>Tested with</b> {e(f["versions"])}</p>')
@@ -212,6 +274,8 @@ def finding_html(f, article=None):
         parts.append(f'<p><b>Why</b> {e(f["cause"])}</p>')
     if f.get("workaround"):
         parts.append(f'<p><b>Workaround</b> {e(f["workaround"])}</p>')
+    if fix_text(f):
+        parts.append(f'<p><b>Fix</b> {e(fix_text(f))}</p>')
     links = [f'<a href="{e(f["run"])}">The recheck run</a>'] + [f'<a href="{e(i["url"])}">{e(i["label"])}</a>' for i in f["issues"]]
     parts.append(f'<p class="proof">{" · ".join(links)}</p>')
     return f'<div class="finding">{"".join(parts)}</div>'

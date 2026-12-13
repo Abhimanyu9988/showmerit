@@ -1,0 +1,7 @@
+{
+ "trace-a-java-service-on-eks-with-one-annotation-zero-code": {
+  "agent": "2.34.0",
+  "merged": true,
+  "merged_on": "2026-11-26"
+ }
+}
