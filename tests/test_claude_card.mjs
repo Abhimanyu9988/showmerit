@@ -1,7 +1,7 @@
 // Tests for claude-card/card.mjs: transcript counting, the permanent ledger, the claude.ai export and what gets shared.
 // Run: node tests/test_claude_card.mjs
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { deflateRawSync } from "node:zlib";
@@ -9,7 +9,7 @@ import { deflateRawSync } from "node:zlib";
 const work = mkdtempSync(join(tmpdir(), "smcard-"));
 process.env.CLAUDE_CONFIG_DIR = join(work, "claude");
 process.env.SHOWMERIT_HOME = join(work, "home");
-const { buildCard, loadLedger, readExport, scan, tallyChats, tallyTranscript, findExport } = await import("../claude-card/card.mjs");
+const { addExport, buildCard, loadLedger, newerExport, readExport, scan, tallyChats, tallyTranscript, findExport } = await import("../claude-card/card.mjs");
 
 const at = (y, m, d, h = 12) => new Date(y, m - 1, d, h).toISOString();
 const line = (ts, id, req, usage) => JSON.stringify({ type: "assistant", timestamp: ts, requestId: req, message: { id, model: "claude-x", usage, content: [{ type: "text", text: "secret reply" }] } });
@@ -73,6 +73,23 @@ assert.equal(card.summary.chats, 2);
 assert.equal(card.summary.activeDays, 3);
 assert.deepEqual(card.days.find((d) => d.date === "2026-12-02"), { date: "2026-12-02", tokens: 2000, sessions: 1, chats: 1 });
 assert.deepEqual(card.days.find((d) => d.date === "2026-12-01"), { date: "2026-12-01", tokens: 1000, sessions: 1, chats: 0 });
+
+// Newer exports are picked up on their own, but only after the person ran --export once.
+
+const auto = { version: 1, files: {}, chats: {} };
+assert.equal(newerExport(auto, downloads), null, "never reads Downloads before the first --export");
+addExport(auto, join(downloads, "data-2026-12-11.zip"));
+assert.equal(auto.exportAuto, true);
+assert.equal(newerExport(auto, downloads), null, "the zip already read is not read again");
+const later = join(downloads, "data-2026-12-25.zip");
+writeFileSync(later, zip({ "conversations.json": JSON.stringify([...conversations, { uuid: "c3", chat_messages: [{ sender: "human", created_at: at(2026, 12, 24) }] }]) }));
+const soon = new Date(Date.now() + 60000);
+utimesSync(later, soon, soon);
+writeFileSync(join(downloads, "holiday.zip"), zip({ "a.txt": "x" }));
+assert.equal(newerExport(auto, downloads), later);
+addExport(auto, later);
+assert.equal(auto.chats["2026-12-24"], 1);
+assert.equal(newerExport(auto, downloads), null);
 
 // Nothing private reaches the published card.
 const shared = JSON.stringify(card);

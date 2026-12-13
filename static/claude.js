@@ -254,9 +254,12 @@
     return a || b ? { [SPANS[0][0]]: a, [SPANS[1][0]]: b } : null;
   }
 
-  async function lookup(user) {
+  // With no ?u= in the address, the page opens on the pinned card (the person who built ShowMerit).
+  const PINNED = "Abhimanyu9988";
+
+  async function lookup(user, pinned = false) {
     if (!/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(user)) { say("Enter a GitHub username, such as torvalds."); return; }
-    window.goatcounter?.count?.({ path: "claude-card", title: "Claude card looked up", event: true });
+    if (!pinned) window.goatcounter?.count?.({ path: "claude-card", title: "Claude card looked up", event: true });
     say("Finding the work Claude helped with on GitHub...");
     try {
       const r = await api(`users/${user}`);
@@ -275,9 +278,10 @@
       const recent = year([], [], SPANS[0][0])[0].date;     // start on 3 months, or 12 if nothing happened lately
       if (!(gh && gh.commits.some((c) => c.date >= recent)) && !(laptop && laptop.days.some((d) => String(d.date) >= recent))) state.span = SPANS[1][0];
       const sharing = share(login, hasLaptop ? laptop.id : null);
-      state.rerender = (days) => { state.span = days; out.replaceChildren(card(state), sharing); };
+      const pin = pinned ? el("p", "cc-pin", "Pinned: the card of the person who built ShowMerit. Type your GitHub username above to see yours.") : null;
+      state.rerender = (days) => { state.span = days; out.replaceChildren(...(pin ? [pin, card(state)] : [card(state), sharing])); };
       state.rerender(state.span);
-      history.replaceState(null, "", `?u=${encodeURIComponent(login)}`);
+      if (!pinned) history.replaceState(null, "", `?u=${encodeURIComponent(login)}`);
     } catch (err) {
       say(err && err.message === "rate" ? "GitHub needs a short pause. Try again in a minute." : "Couldn't reach GitHub just now. Try again in a minute.");
     }
@@ -286,6 +290,6 @@
   for (const button of document.querySelectorAll("[data-copy]")) wire(button);
   form.addEventListener("submit", (event) => { event.preventDefault(); lookup(input.value.trim().replace(/^@/, "")); });
   const start = new URLSearchParams(location.search).get("u");
-  if (start) { input.value = start; lookup(start); }
+  if (start) { input.value = start; lookup(start); } else lookup(PINNED, true);
 
 })();
