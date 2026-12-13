@@ -63,3 +63,12 @@ Emails, names and notes stay in your DynamoDB table, encrypted at rest. You're r
 store and why, and for local rules such as the GDPR. The join form should say it plainly.
 
 MIT licensed.
+
+
+## Sending through Resend instead of SES
+
+Amazon SES starts in a sandbox and AWS can deny production access. To skip that, create a Resend API key and pass it as
+`resend_api_key` (ShowMerit's workflow reads the `RESEND_API_KEY` repository secret). With a key set, the Lambda sends
+every email through Resend's HTTPS API with the same text and one-click unsubscribe headers, and ShowMerit's
+`tools/join_resend.py` adds showmerit.com to Resend, creates the DNS records it asks for at Porkbun, and asks Resend to
+verify. Without a key nothing changes.

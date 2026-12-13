@@ -25,6 +25,7 @@ module "join" {
   error_url            = "https://showmerit.com/join/?link=expired"
   leave_page           = "https://showmerit.com/join/?leave="
   permissions_boundary = var.boundary
+  resend_api_key       = var.resend_api_key
   welcome              = <<-EOT
     You're on the ShowMerit team.
 
@@ -36,6 +37,11 @@ module "join" {
 }
 
 variable "boundary" { description = "The permissions boundary the deploy role requires on the function's role." }
+variable "resend_api_key" {
+  description = "Resend API key from the RESEND_API_KEY repo secret (TF_VAR_resend_api_key). Empty keeps SES."
+  default     = ""
+  sensitive   = true
+}
 
 output "endpoint" { value = module.join.endpoint }
 output "function_name" { value = module.join.function_name }

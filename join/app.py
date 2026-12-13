@@ -1,4 +1,5 @@
-"""Joinbox: a free, self-hosted "join the team" list. One AWS Lambda, one DynamoDB table, Amazon SES for email.
+"""Joinbox: a free, self-hosted "join the team" list. One AWS Lambda, one DynamoDB table, and email through Amazon SES
+or, when RESEND_API_KEY is set, through Resend's HTTPS API (no SES production access needed).
 
 Public, through the Lambda function URL:
   POST /join      {"email", "name"?, "show_name"?, "note"?, "website"?}   store a pending member, email a confirm link;
@@ -26,6 +27,7 @@ import re
 import secrets
 import time
 import urllib.parse
+import urllib.request
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+'-]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}")
 DAY = 24 * 3600
@@ -102,14 +104,26 @@ def link(base, path, token):
 
 def mail(to, subject, text, leave_url):
     """One plain-text email, with a one-click unsubscribe header so mail apps show an Unsubscribe button."""
+    body = f"{text}\n\n--\nLeave anytime: {leave_url}\n"
+    headers = {"List-Unsubscribe": f"<{leave_url}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}
+    if env("RESEND_API_KEY"):
+        return resend_send({"from": env("FROM"), "to": [to], "subject": subject, "text": body, "headers": headers})
     ses().send_email(
         FromEmailAddress=env("FROM"),
         Destination={"ToAddresses": [to]},
         Content={"Simple": {
             "Subject": {"Data": subject, "Charset": "UTF-8"},
-            "Body": {"Text": {"Data": f"{text}\n\n--\nLeave anytime: {leave_url}\n", "Charset": "UTF-8"}},
-            "Headers": [{"Name": "List-Unsubscribe", "Value": f"<{leave_url}>"},
-                        {"Name": "List-Unsubscribe-Post", "Value": "List-Unsubscribe=One-Click"}]}})
+            "Body": {"Text": {"Data": body, "Charset": "UTF-8"}},
+            "Headers": [{"Name": k, "Value": v} for k, v in headers.items()]}})
+
+
+def resend_send(payload):
+    """Send one email through Resend (https://resend.com/docs/api-reference/emails/send-email). Raises on failure."""
+    request = urllib.request.Request("https://api.resend.com/emails", data=json.dumps(payload).encode(), method="POST",
+                                     headers={"Authorization": f"Bearer {env('RESEND_API_KEY')}",
+                                              "Content-Type": "application/json", "User-Agent": "joinbox"})
+    with urllib.request.urlopen(request, timeout=20) as response:
+        return json.load(response)
 
 
 def under_hourly_cap():

@@ -49,7 +49,17 @@ jobs:
         uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd  # v3.1.2
         with: { terraform_wrapper: false }
       - if: steps.ready.outputs.go == 'true'
+        name: Resend domain and DNS (only when the RESEND_API_KEY secret is set)
+        run: |
+          if [ -z "$RESEND_API_KEY" ]; then echo "::notice::No RESEND_API_KEY secret: email stays on SES."; exit 0; fi
+          python tools/join_resend.py
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          PORKBUN_API_KEY: ${{ secrets.PORKBUN_API_KEY }}
+          PORKBUN_SECRET_KEY: ${{ secrets.PORKBUN_SECRET_KEY }}
+      - if: steps.ready.outputs.go == 'true'
         name: Apply
+        env: { TF_VAR_resend_api_key: "${{ secrets.RESEND_API_KEY }}" }
         run: |
           acct=$(aws sts get-caller-identity --query Account --output text)
           cd deploy/join
@@ -65,7 +75,9 @@ jobs:
           PORKBUN_SECRET_KEY: ${{ secrets.PORKBUN_SECRET_KEY }}
       - if: steps.ready.outputs.go == 'true'
         name: Ask AWS to let SES email anyone (once; AWS reviews it)
+        env: { RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}" }
         run: |
+          if [ -n "$RESEND_API_KEY" ]; then echo "Email goes through Resend; SES production access isn't needed."; exit 0; fi
           state=$(aws sesv2 get-account --query '[ProductionAccessEnabled, Details.ReviewDetails.Status]' --output text)
           echo "SES: $state"
           case "$state" in
