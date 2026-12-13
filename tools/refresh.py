@@ -119,7 +119,11 @@ def _claude_pinned():
     if not commits:
         raise ValueError("no Claude commits found")
     laptop = None
-    for gist in fetch_gh(f"https://api.github.com/users/{login}/gists?per_page=100", headers):
+    gid = profile.get("claude_gist")              # known gist: read its raw file, which needs no API call at all
+    if gid:
+        card = fetch(f"https://gist.githubusercontent.com/{login}/{gid}/raw/showmerit-claude.json")
+        laptop = {"id": gid, "url": f"https://gist.github.com/{login}/{gid}", "days": card.get("days") or []}
+    for gist in ([] if laptop else fetch_gh(f"https://api.github.com/users/{login}/gists?per_page=100", headers)):
         if "showmerit-claude.json" in (gist.get("files") or {}):
             full = fetch_gh(f"https://api.github.com/gists/{gist['id']}", headers)
             days = json.loads(full["files"]["showmerit-claude.json"]["content"] or "{}").get("days") or []
