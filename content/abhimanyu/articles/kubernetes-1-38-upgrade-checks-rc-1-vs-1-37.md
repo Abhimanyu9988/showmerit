@@ -48,8 +48,8 @@ linkedin: |-
 
 Kubernetes 1.38 is [planned](https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/) for Wednesday, 16 December. The release candidate, **1.38.0-rc.1**, is already out, so I ran
 it next to **1.37.4** and checked the changes the release team flagged in its
-[v1.38 Sneak Peek](https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/). Same checks on both versions, on
-throwaway kind clusters, twice, on two separate GitHub runners. Both runs gave the same results.
+[v1.38 Sneak Peek](https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/). The same checks on both versions
+(port-forward only against the 1.38.0-rc.1 cluster), on throwaway kind clusters, twice, on two separate GitHub runners. Both runs gave the same results.
 
 The one that can stop an upgrade: **1.38.0-rc.1 no longer knows 31 feature gates that 1.37.4 knows.** I left one of them
 in the cluster config. On 1.37.4 the cluster came up in 28 seconds. On 1.38.0-rc.1 the kubelet panicked on every start
@@ -135,7 +135,9 @@ bash find-removed-gates.sh path/to/your/configs
 ```
 
 It prints every line that names a removed gate (in a `featureGates:` block or a `--feature-gates=` flag) and exits 1
-if it finds one. Removing the line is the whole fix: those features are on by default anyway, or gone.
+if it finds one. 1.38.0-rc.1 doesn't report any of those names, so review each line it finds and remove it before
+the upgrade. For the 26 that were GA, the feature was already on by default in 1.37.4. Only
+`AggregatedDiscoveryRemoveBetaType` was tested here as a leftover that stops the kubelet.
 
 ### The kubectl WebSocket opt-out no longer does anything
 
@@ -184,7 +186,7 @@ in rc.1's gate list. If your nodes run an older container runtime, the final rel
 ### Already behaving the same on both
 
 - **Pod-level resources** went from beta to GA. A two-container Pod with `spec.resources` (CPU and memory for the whole
-  Pod) was accepted and ran on both versions, limits kept, QoS class Burstable.
+  Pod) was accepted and ran on both versions, memory limit kept (64Mi), QoS class Burstable.
 - **Webhooks on authorization reviews:** a webhook rule naming `subjectaccessreviews` got the same warning on both, "is
   excluded from admission webhooks; this rule will have no effect". It already behaves this way on 1.37.4; nothing
   changes for it in 1.38.0-rc.1.

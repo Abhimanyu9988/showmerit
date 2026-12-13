@@ -28,6 +28,7 @@ block() {
   for f in $r/kuberc-v1-*-kubectl-*.log; do echo "  $(basename $f): $(head -c 400 $f | sed -E 's#/home/runner[^ ]*/##g' | tr '\n' ' ')"; done
   echo "== webhook rule naming subjectaccessreviews"; grep -E '^webhook' $r/results.tsv | cut -f1-4
   echo "== pod-level resources"; grep -E '^pod-level' $r/results.tsv | cut -f1-4
+  echo "-- the Pod applied on both clusters ($r/pod-level.yaml):"; sed 's/^/  /' $r/pod-level.yaml
 }
 block run1 > /tmp/b1.$$; block run2 > /tmp/b2.$$
 {
