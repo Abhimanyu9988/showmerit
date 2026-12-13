@@ -1,9 +1,10 @@
 ---
-title: 'Kubernetes 1.38 Removes 31 Feature Gates. One Leftover Line Stopped the Kubelet on 1.38.0-rc.1'
+title: 'Kubernetes 1.38.0-rc.1 Drops 31 Feature Gates. One Leftover Line Stopped Its Kubelet'
 description: Kubernetes 1.38 is planned for 16 December. I ran the release candidate, 1.38.0-rc.1, next to 1.37.4 on kind,
   twice, on two GitHub runners. 31 feature gates are gone (26 of them GA on 1.37.4), and one leftover gate in the
   cluster config made the 1.38 kubelet panic while the same config came up fine on 1.37.4. The kubectl WebSocket
-  opt-out is now ignored, a v1 kuberc file breaks kubectl 1.37, and a one-command check finds removed gates in your files.
+  opt-out is ignored by kubectl 1.38.0-rc.1, kubectl 1.37.4 rejects a v1 kuberc file, and a one-command check finds
+  removed gates in your files.
 date: '2026-12-14'
 linkedin_date: '2026-12-14'
 author: Abhimanyu Bajaj
@@ -19,9 +20,10 @@ laptop_text: Builds kind node images for Kubernetes 1.37.4 and 1.38.0-rc.1 from 
   resources, a leftover gate) and deletes the clusters. Free, no cloud account. Needs Docker, curl and jq; took 282 s on
   a GitHub runner.
 linkedin: |-
-  Kubernetes 1.38 lands Wednesday. In the release candidate, 31 feature gates are gone.
+  Kubernetes 1.38 RC: 31 feature gates are gone.
+  I left one in a cluster config. The kubelet wouldn't start.
 
-  I left one of them in a cluster config on the release candidate. The kubelet wouldn't start.
+  1.38 is planned for Wednesday, 16 Dec. I ran the release candidate, 1.38.0-rc.1, next to 1.37.4.
 
   Same config on 1.37.4: cluster up in 28 seconds.
   On 1.38.0-rc.1: "unrecognized feature gate", and the node never came up.
@@ -30,7 +32,7 @@ linkedin: |-
 
   What else I measured, 2 runs on 2 runners, same results:
   → KUBECTL_REMOTE_COMMAND_WEBSOCKETS=false is now ignored. kubectl 1.38.0-rc.1 used WebSockets anyway, and exec still worked.
-  → A kuberc file written for the new v1 API makes kubectl 1.37 fail every command.
+  → kubectl 1.37.4 rejects a kuberc file written for the new v1 API and exits 1.
   → Pod-level resources are GA in the release candidate. A Pod with pod-wide CPU and memory ran the same on both versions.
 
   The lab has a one-command check that searches your configs for the 31 gate names before you upgrade.
@@ -44,7 +46,7 @@ linkedin: |-
   #Kubernetes #DevOps #CloudNative #PlatformEngineering #showmerit
 ---
 
-Kubernetes 1.38 is planned for Wednesday, 16 December. The release candidate, **1.38.0-rc.1**, is already out, so I ran
+Kubernetes 1.38 is [planned](https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/) for Wednesday, 16 December. The release candidate, **1.38.0-rc.1**, is already out, so I ran
 it next to **1.37.4** and checked the changes the release team flagged in its
 [v1.38 Sneak Peek](https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/). Same checks on both versions, on
 throwaway kind clusters, twice, on two separate GitHub runners. Both runs gave the same results.
@@ -64,7 +66,7 @@ The good news: it's a name you can search for before you upgrade, and the lab ha
   panic and a failed cluster creation after 64 s on 1.38.0-rc.1.
 - **`KUBECTL_REMOTE_COMMAND_WEBSOCKETS=false` is ignored by kubectl 1.38.0-rc.1.** It used WebSockets anyway. Exec worked
   in all 8 combinations I ran, and port-forward opened its listener in all 4.
-- **kuberc `v1` is new.** kubectl 1.38.0-rc.1 reads it; kubectl 1.37.4 rejects the whole file and every command exits 1.
+- **kuberc `v1` is new.** kubectl 1.38.0-rc.1 reads it; kubectl 1.37.4 rejected the whole file and `kubectl get` exited 1.
 - **The kubelet still started with `cgroupDriver: systemd` in its config** on the kind node; it took the driver from
   containerd.
 
@@ -72,7 +74,8 @@ The good news: it's a name you can search for before you upgrade, and the lab ha
 
 Feature gates are the switches you flip to turn on a new Kubernetes feature early: `--feature-gates=NodeSwap=true` on
 a kubelet, a `featureGates:` block in a kubelet config, kubeadm or kind file. When a feature graduates, its gate stays
-around for a few releases, locked on, and then it's deleted. Setting it after that isn't ignored. It's an error.
+around for a while, locked on, and then it's deleted: 26 of the 31 removed here were GA on 1.37.4. In this lab,
+setting one after that wasn't ignored. It was an error.
 
 That's easy to miss, because the setting has done nothing visible for a long time. Among the 31 gates removed in
 1.38.0-rc.1 are `InPlacePodVerticalScaling`, `NodeSwap`, `NFTablesProxyMode`, `DynamicResourceAllocation`,
@@ -89,8 +92,8 @@ release files, and runs
 1. A cluster with kind's defaults on each version.
 2. The feature gate list of each version, read from `kubernetes_feature_enabled` on kube-apiserver's `/metrics` and on
    the kubelet's, compared by name and stage.
-3. `kubectl exec` and `kubectl port-forward` with the WebSocket opt-out variables unset and set to `false`, each kubectl
-   against each cluster, logging the request headers.
+3. `kubectl exec` with the WebSocket opt-out variable unset and set to `false`, each kubectl against each cluster, and
+   `kubectl port-forward` the same way with both kubectls against the 1.38.0-rc.1 cluster, logging the request headers.
 4. Four kuberc files (`v1beta1` and `v1`, allowlist entries with `name` and with `command`) passed to both kubectl versions.
 5. A webhook rule naming `subjectaccessreviews`, and a Pod with pod-level CPU and memory, on both clusters.
 6. One gate from the removed list, set to its 1.37.4 value in kind's `featureGates`, on a new cluster of each version.
@@ -134,9 +137,10 @@ if it finds one. Removing the line is the whole fix: those features are on by de
 
 ### The kubectl WebSocket opt-out no longer does anything
 
-Since 1.30, `kubectl exec` talks WebSocket by default, and `KUBECTL_REMOTE_COMMAND_WEBSOCKETS=false` switched it back to
-SPDY (`KUBECTL_PORT_FORWARD_WEBSOCKETS=false` did the same for port-forward). The Sneak Peek says 1.38 removes both
-variables. The request headers show what each client asked for:
+According to the [Sneak Peek](https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/), WebSocket has been
+kubectl's default for exec since 1.30 and for port-forward since 1.31, `KUBECTL_REMOTE_COMMAND_WEBSOCKETS=false` and
+`KUBECTL_PORT_FORWARD_WEBSOCKETS=false` were the way back to SPDY, and 1.38 removes both variables. With the variables
+unset, both kubectls used WebSocket in this lab. Set to `false`, the request headers show what each client asked for:
 
 | kubectl, variable set to `false` | Against 1.37.4 | Against 1.38.0-rc.1 |
 | --- | --- | --- |
@@ -152,9 +156,9 @@ it needs to; I didn't test a proxy that blocks WebSocket.
 
 ### A kuberc file written for v1 stops kubectl 1.37
 
-kuberc is kubectl's own preferences file (aliases, default flags, which credential plugins may run), and it's
-[graduating to stable](https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/) with a new
-`kubectl.config.k8s.io/v1` API. Same four files, both kubectls, `kubectl get ns kube-system`:
+kuberc is kubectl's own preferences file (aliases, default flags, which credential plugins may run). The
+[Sneak Peek](https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/) says it's graduating to stable with a
+new `kubectl.config.k8s.io/v1` API, without the `name` alias. Same four files, both kubectls, `kubectl get ns kube-system`:
 
 | kuberc file | kubectl 1.37.4 | kubectl 1.38.0-rc.1 |
 | --- | --- | --- |
@@ -164,8 +168,8 @@ kuberc is kubectl's own preferences file (aliases, default flags, which credenti
 | `v1`, allowlist entry with `name` | **exit 1** | **exit 1**: unknown field `name` |
 
 So two things. Change `name:` to `command:` in the allowlist, which works on both API versions. And keep the file on
-`v1beta1` until every kubectl that reads it (laptops, CI images) is on 1.38, because kubectl 1.37.4 doesn't skip a
-`v1` file, it fails on it.
+`v1beta1` until every kubectl that reads it (laptops, CI images) is on 1.38, because kubectl 1.37.4 didn't skip the
+`v1` files in this lab: it rejected them and exited 1 without running `kubectl get`.
 
 ### The cgroup driver change didn't stop this node
 
@@ -180,7 +184,8 @@ in rc.1's gate list. If your nodes run an older container runtime, the final rel
 - **Pod-level resources** went from beta to GA. A two-container Pod with `spec.resources` (CPU and memory for the whole
   Pod) was accepted and ran on both versions, limits kept, QoS class Burstable.
 - **Webhooks on authorization reviews:** a webhook rule naming `subjectaccessreviews` got the same warning on both, "is
-  excluded from admission webhooks; this rule will have no effect". That changed in 1.37, not 1.38.
+  excluded from admission webhooks; this rule will have no effect". It already behaves this way on 1.37.4; nothing
+  changes for it in 1.38.0-rc.1.
 
 ## A five-minute pre-upgrade list
 
