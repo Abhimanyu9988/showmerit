@@ -677,7 +677,7 @@ def claude_page():
 <li><b>Your claude.ai chats: download the export every 2 weeks</b>claude.ai has no way for an app to read your chats, so the official data export is the only route. It takes two clicks and one download:
 <ol class="cc-sub">
 <li>In claude.ai on the web or Claude Desktop, open Settings, then Privacy, then Export data.</li>
-<li>Open the email from Anthropic (it can take a few minutes) and download the zip. Leave it in your Downloads folder.</li>
+<li>Open the email from Anthropic and download the zip within 24 hours, while signed in to claude.ai (the link then expires). Leave it in your Downloads folder.</li>
 <li>First time only, in Claude Code, type:<div class="cc-copy"><code>/showmerit-card:card export</code><button class="button" type="button" data-copy="/showmerit-card:card export">Copy</button></div></li>
 </ol>
 After that first time, there is no command to run: at the end of your next Claude Code session, the plugin finds the newer zip in Downloads and adds it to your card by itself. It reads only when each message was sent, never what was said.</li>
