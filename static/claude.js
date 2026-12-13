@@ -85,7 +85,7 @@
   // Awards: milestones reached in the last 12 months. Tiers are fixed thresholds, not a ranking against anyone.
   const TIERS = ["Bronze", "Silver", "Gold"];
   function awards(state) {
-    const commits = state.gh ? state.gh.commits : [];
+    const commits = (state.gh ? state.gh.commits : []).filter((c) => c.date >= since());
     const list = year(commits, state.laptop ? state.laptop.days : [], 365), s = stats(list);
     const login = state.login, from = since();
     const repos = new Set(commits.map((c) => c.repo));
@@ -97,8 +97,8 @@
       { n: commits.length, at: [10, 100, 500], what: (t) => `${t}+ commits with Claude`, src: "GitHub", proof: search(mine) },
       { n: repos.size, at: [3, 5, 10], what: (t) => `${t}+ projects built with Claude`, src: "GitHub", proof: search(mine) },
       { n: others.length, at: [1, 10, 50], what: (t) => t === 1 ? "Helped another project with Claude" : `${t}+ commits with Claude to other projects`, src: "GitHub", proof: search(`${mine} -user:${login}`) },
-      { n: s.longest, at: [7, 30, 100], what: (t) => `${t}-day streak`, src: days },
-      { n: s.active, at: [30, 100, 250], what: (t) => `${t} active days`, src: days },
+      { n: s.longest, at: [7, 30, 100], what: (t) => `${t}-day streak`, src: days, proof: state.laptop ? state.laptop.url : search(mine) },
+      { n: s.active, at: [30, 100, 250], what: (t) => `${t} active days`, src: days, proof: state.laptop ? state.laptop.url : search(mine) },
       { n: s.chats, at: [100, 1000, 10000], what: (t) => `${t.toLocaleString("en-US")}+ messages to Claude`, src: "self-reported", proof: state.laptop && state.laptop.url },
     ];
     const box = el("div", "cc-awards");
@@ -323,9 +323,10 @@
     if (!r.ok) throw new Error("down");
     const person = await r.json();
     const login = /^[a-z\d-]{1,39}$/i.test(person.login || "") ? person.login : user;
+    const before = resetAt;
     const [gh, laptop, pr] = await Promise.all([claudeCommits(login), laptopGist(login), merged(login)]);
     const data = { login, avatar: person.avatar_url, gh, laptop, merged: pr };
-    try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch { /* fine without it */ }
+    if (resetAt === before && gh) try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch { /* fine without it */ }
     return data;
   }
 

@@ -1,7 +1,7 @@
 // Tests for claude-card/card.mjs: transcript counting, the permanent ledger, the claude.ai export and what gets shared.
 // Run: node tests/test_claude_card.mjs
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { deflateRawSync } from "node:zlib";
@@ -100,6 +100,17 @@ writeFileSync(other, zip({ "a.txt": "x" }));
 const t2 = new Date(Date.now() + 120000); utimesSync(other, t2, t2);
 assert.equal(newerExport(auto, downloads), null);
 assert.ok(Math.abs(auto.zipsChecked[other] - t2.getTime()) < 2);
+
+// A zip that lists conversations.json but can't be read is skipped once, not re-read every session.
+const broken = join(downloads, "data-broken.zip");
+const good = zip({ "conversations.json": "[]" });
+const bad = Buffer.from(good); bad.fill(0xff, 48, 50);                 // spoil the compressed data, keep the file list
+writeFileSync(broken, bad);
+const t3 = new Date(Date.now() + 180000); utimesSync(broken, t3, t3);
+assert.equal(newerExport(auto, downloads), broken);
+assert.throws(() => addExport(auto, broken));
+auto.zipsChecked[broken] = statSync(broken).mtimeMs;
+assert.equal(newerExport(auto, downloads), null);
 
 // The background run counts and saves, but publishes only after a first publish by hand.
 const sent = [];

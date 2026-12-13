@@ -283,7 +283,14 @@ export function publishQuiet({ publishTo = publish, ready = ghReady } = {}) {
   const ledger = loadLedger();
   scan(ledger);
   const fresh = newerExport(ledger);
-  if (fresh) { try { addExport(ledger, fresh); } catch { /* a broken zip never stops the card */ } }
+  if (fresh) {
+    try { addExport(ledger, fresh); }
+    catch { try { ledger.zipsChecked[fresh] = statSync(fresh).mtimeMs; } catch { /* gone */ } }   // a broken zip is skipped, once
+  }
+  // Another run may have published meanwhile; keep what it recorded.
+  const now = loadLedger();
+  for (const k of ["gistId", "lastPublish", "login"]) if (now[k] && !ledger[k]) ledger[k] = now[k];
+  if (now.lastPublish > (ledger.lastPublish || 0)) ledger.lastPublish = now.lastPublish;
   saveLedger(ledger);
   // Publishing starts only after you published once yourself (/showmerit-card:card), never on its own the first time.
   if (!ledger.gistId) return "not yet";
@@ -308,12 +315,17 @@ async function main() {
       say("download the zip from the email, then run this again with --export.");
     } else {
       say(`Reading ${basename(path)} (dates only, never what was said)...`);
-      addExport(ledger, path);
-      say("From now on, the plugin adds each newer export in Downloads by itself after your next Claude Code session.");
+      try { addExport(ledger, path); }
+      catch (err) { say(`Couldn't read it: ${String(err.message).split("\n")[0]}. Counting the rest.`); }
+      if (ledger.exportAuto) say("From now on, the plugin adds each newer export in Downloads by itself after your next Claude Code session.");
     }
   } else {
     const fresh = newerExport(ledger);
-    if (fresh) { say(`Adding your newer claude.ai export ${basename(fresh)}...`); addExport(ledger, fresh); }
+    if (fresh) {
+      say(`Adding your newer claude.ai export ${basename(fresh)}...`);
+      try { addExport(ledger, fresh); }
+      catch (err) { ledger.zipsChecked[fresh] = statSync(fresh).mtimeMs; say(`Skipped it: ${String(err.message).split("\n")[0]}`); }
+    }
   }
   saveLedger(ledger);
   const card = buildCard(ledger), s = card.summary;

@@ -75,6 +75,13 @@ def upstream():
 
 
 def claude_pinned():
+    try:
+        _claude_pinned()
+    except (TypeError, AttributeError) as error:      # odd data from a source: keep the build going
+        raise ValueError(f"unexpected data: {error}") from error
+
+
+def _claude_pinned():
     """The pinned card on /claude/ (the site owner's), built here once a day so visitors spend no GitHub lookups on it.
     Same shape as the card the page builds in the browser: commits Claude co-wrote, the self-reported gist, merged PRs."""
     import datetime
