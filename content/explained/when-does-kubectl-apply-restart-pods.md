@@ -37,4 +37,4 @@ Run kubectl diff first. It shows exactly what will change in the cluster before 
 
 ## What surprised us?
 
-Re-applying an unchanged Git file still replaced all three pods. Another tool had patched the Deployment in place, so applying the file changed the pod template back and undid one setting that tool had added. kubectl diff showed that line first. Every step is in the full lab linked below.
+Re-applying an unchanged Git file still replaced all three pods. Another tool had patched the Deployment in place, so applying the file changed the pod template back and undid one setting that tool had added. kubectl diff showed that line first. Every step is in the full lab: [kubectl apply vs kubectl rollout restart, 9 steps on one Kubernetes Deployment](/abhimanyu/articles/kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods/).

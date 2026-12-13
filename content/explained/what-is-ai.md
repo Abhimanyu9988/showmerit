@@ -1,7 +1,7 @@
 ---
 title: 'What Is AI? Artificial Intelligence Explained Simply'
 question: What is AI?
-answer: AI (artificial intelligence) means a computer doing jobs that usually need a smart brain. It learns from lots of examples, then uses what it learned on new things.
+answer: AI (artificial intelligence) means a computer doing jobs that usually need a smart brain. Many AI systems learn from lots of examples, then use what they learned on new things.
 description: 'What is AI? A computer doing jobs that usually need a smart brain. How it learns from examples, three Google products where Google says it uses AI, how chatbots guess the next word, and why you should still double-check.'
 date: '2026-12-13'
 video: 1fbGZGWB9Rg
@@ -20,7 +20,7 @@ related:
 
 ## How does AI learn?
 
-Not the way people do. An AI system learns from lots of examples, then uses what it learned on new things it hasn't seen before.
+Not the way people do. Many AI systems learn from lots of examples, then use what they learned on new things they haven't seen before.
 
 ## Have I already used AI today?
 
@@ -28,7 +28,7 @@ Probably. Google says AI powers the spam filter in Gmail, traffic updates in Goo
 
 ## How do AI chatbots work?
 
-They play a guessing game: predict the next word, then the next one, again and again. "Mary had a little..." Most people guess "lamb". A chatbot does the same kind of guess, just very fast and many times in a row.
+Today's popular chatbots are built on large language models, which play a guessing game: predict the next word, then the next one, again and again. "Mary had a little..." Most people guess "lamb". The model makes the same kind of guess, just very fast and many times in a row.
 
 ## Is AI always right?
 

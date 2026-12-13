@@ -29,4 +29,4 @@ It needs readings from the app's copies, such as how busy their CPU is. Right af
 
 ## What did our lab find?
 
-On Argo CD 3.5.10 the app showed "Degraded" in 3 of 3 rollouts, for 13 to 43 seconds, while the Deployment reported 1/1 ready. Argo CD 3.4.16 showed it in 0 of 3. Both lab runs gave the same counts, and a fix is merged upstream. The full lab is linked below.
+On Argo CD 3.5.10 the app showed "Degraded" in 3 of 3 rollouts, for 13 to 43 seconds, while the Deployment reported 1/1 ready. Argo CD 3.4.16 showed it in 0 of 3. Both lab runs gave the same counts. A fix was merged upstream on 2 Dec 2026 and was not yet in a release when we published the lab. Full lab: [43 seconds of "Degraded" on a healthy Kubernetes rollout](/abhimanyu/articles/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/).
