@@ -74,6 +74,51 @@ def upstream():
     print(f"Upstream: {sum(s['done'] for s in state.values())} of {len(state)} linked items done")
 
 
+def claude_pinned():
+    """The pinned card on /claude/ (the site owner's), built here once a day so visitors spend no GitHub lookups on it.
+    Same shape as the card the page builds in the browser: commits Claude co-wrote, the self-reported gist, merged PRs."""
+    import datetime
+    user = profile["github"]
+    headers = {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"}
+    today = datetime.date.today()
+    since = (today - datetime.timedelta(days=364)).isoformat()
+    person = fetch(f"https://api.github.com/users/{user}", headers)
+    login = person["login"]
+    q = urllib.parse.quote(f'author:{login} "Co-Authored-By: Claude" author-date:>={since}')
+    commits, total = [], 0
+    for page in range(1, 6):
+        found = fetch(f"https://api.github.com/search/commits?q={q}&sort=author-date&order=desc&per_page=100&page={page}", headers)
+        total = int(found.get("total_count") or 0)
+        for item in found.get("items") or []:
+            date = str(item["commit"]["author"]["date"])[:10]
+            url = item.get("html_url") or ""
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) and url.startswith("https://github.com/"):
+                commits.append({"date": date, "repo": item["repository"]["full_name"], "url": url,
+                                "title": (item["commit"]["message"] or "").split("\n")[0][:120]})
+        if len(commits) >= total or not found.get("items"):
+            break
+    if not commits:
+        raise ValueError("no Claude commits found")
+    laptop = None
+    for gist in fetch(f"https://api.github.com/users/{login}/gists?per_page=100", headers):
+        if "showmerit-claude.json" in (gist.get("files") or {}):
+            full = fetch(f"https://api.github.com/gists/{gist['id']}", headers)
+            days = json.loads(full["files"]["showmerit-claude.json"]["content"] or "{}").get("days") or []
+            laptop = {"id": full["id"], "url": full["html_url"], "days": days}
+            break
+    merged = {}
+    for days in (91, 365):
+        start = (today - datetime.timedelta(days=days - 1)).isoformat()
+        mq = f"author:{login} is:pr is:merged merged:>={start} -user:{login}"
+        found = fetch(f"https://api.github.com/search/issues?q={urllib.parse.quote(mq)}&per_page=1", headers)
+        merged[str(days)] = {"count": int(found["total_count"]),
+                             "url": "https://github.com/search?type=pullrequests&q=" + urllib.parse.quote(mq)}
+    data = {"login": login, "avatar": person.get("avatar_url"), "built": today.isoformat(),
+            "gh": {"commits": commits, "capped": total > len(commits)}, "laptop": laptop, "merged": merged}
+    (ROOT / "data/claude-pinned.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+    print(f"Claude card: {len(commits)} commits, {len(laptop['days']) if laptop else 0} self-reported days")
+
+
 def rechecks():
     import rechecks as found          # the lab recheck results, from the pipeline repo's public analytics branch
     found.refresh()
@@ -84,7 +129,7 @@ def verified():
     found.refresh()
 
 
-for source in (github, credly, rechecks, upstream, verified):
+for source in (github, credly, claude_pinned, rechecks, upstream, verified):
     try:
         source()
     except (OSError, ValueError, KeyError) as error:
