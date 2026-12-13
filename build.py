@@ -669,18 +669,18 @@ def claude_page():
 </ol>
 </section>
 <section class="block wrap">
-<h2>Count everything you do with Claude</h2>
-<p class="lead">GitHub shows what you shipped. Add the rest in Claude Code. The plugin keeps your Claude Code work current by itself; your claude.ai chats need one download every 2 weeks.</p>
+<h2>Add your Claude Code and claude.ai activity</h2>
+<p class="lead">GitHub shows what you shipped. Add the rest in Claude Code. The plugin keeps your Claude Code work current by itself. For your claude.ai chats, we suggest a fresh export every 2 weeks.</p>
 <ol class="steps">
 <li><b>Your commits: nothing to do</b>Read from GitHub by your username, as above.</li>
 <li><b>Claude Code: install the plugin once</b>In Claude Code, type:<div class="cc-copy"><code>{e(PLUGIN_CMD)}</code><button class="button" type="button" data-copy="{e(PLUGIN_CMD)}">Copy</button></div>After every session it counts that session and updates your card. It keeps its own tally, so your history stays even after Claude Code deletes old logs.</li>
-<li><b>Your claude.ai chats: download the export every 2 weeks</b>claude.ai has no way for an app to read your chats, so the official data export is the only route. It takes two clicks and one download:
+<li><b>Your claude.ai chats: a fresh export every 2 weeks</b>claude.ai has no way for an app to read your chats, so the official data export is the only route. It takes a few clicks and one download:
 <ol class="cc-sub">
 <li>In claude.ai on the web or Claude Desktop, open Settings, then Privacy, then Export data.</li>
 <li>Open the email from Anthropic and download the zip within 24 hours, while signed in to claude.ai (the link then expires). Leave it in your Downloads folder.</li>
 <li>First time only, in Claude Code, type:<div class="cc-copy"><code>/showmerit-card:card export</code><button class="button" type="button" data-copy="/showmerit-card:card export">Copy</button></div></li>
 </ol>
-After that first time, there is no command to run: at the end of your next Claude Code session, the plugin finds the newer zip in Downloads and adds it to your card by itself. It reads only when each message was sent, never what was said.</li>
+After that first time, there is no command to run: at the end of your next Claude Code session, the plugin finds the newer zip in Downloads and adds it to your card by itself. It reads only who sent each message and when, never what was said.</li>
 </ol>
 <p class="note">Only dates and counts are published, to a public gist on your own GitHub, through the GitHub CLI (<code>gh auth login</code> once). Never your prompts, replies, code or project names. ShowMerit never sees a token. These numbers are self-reported, and the card says so. No dependencies, open source: <a href="https://github.com/Abhimanyu9988/showmerit/blob/main/claude-card/card.mjs">read the code</a>.</p>
 <details><summary>No plugin? Ask Claude Code instead</summary>
