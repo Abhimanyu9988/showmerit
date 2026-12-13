@@ -814,13 +814,18 @@ def run_box(article):
     return f'<section class="run wrap" aria-labelledby="run-title"><h2 id="run-title">Run this yourself</h2><div class="options">{options}</div></section>'
 
 
+YOUTUBE_SUB = "https://www.youtube.com/@showmeritlabs?sub_confirmation=1"
+
+
 def follow(profile):
     """The end-of-article line that turns a one-time reader into a follower. LinkedIn shows only when its address is in data/profile.json."""
     ways = [f'<a href="{e(profile["linkedin_url"])}">Follow {e(profile["name"].split()[0])} on LinkedIn</a>'] if profile.get("linkedin_url") else []
     ways.append('<a href="/feed.xml">RSS feed</a>')
     join = (f'<p class="follow join-cta"><b>Join the team:</b> hear first when a lab we proved breaks on a newer version, and tell us what to test next. '
             f'<a class="button" href="/join/">Join the team</a></p>') if JOIN else ""
-    return f'<p class="follow">Get the next lab-tested article: {" · ".join(ways)}</p>{join}'
+    youtube = (f'<p class="follow yt-cta"><b>New tech, explained simply:</b> short videos with Cherry, Aru and Tanu. '
+               f'<a class="button" href="{YOUTUBE_SUB}">Subscribe on YouTube</a></p>')
+    return f'<p class="follow">Get the next lab-tested article: {" · ".join(ways)}</p>{youtube}{join}'
 
 
 def explained_row(x):
@@ -831,7 +836,8 @@ def explained_row(x):
 def explained_index(explained):
     content = f"""<main><section class="person wrap"><h1>Explained simply</h1>
 <p>Short answers to tech questions, each with a one-minute video. Where we ran a lab on the topic, the page links it.</p></section>
-<section class="wrap"><ul class="ledger">{''.join(explained_row(x) for x in explained)}</ul></section></main>"""
+<section class="wrap"><ul class="ledger">{''.join(explained_row(x) for x in explained)}</ul>
+<p class="follow yt-cta"><b>Watch them all on YouTube:</b> <a class="button" href="{YOUTUBE_SUB}">Subscribe on YouTube</a></p></section></main>"""
     return page("Tech explained simply: short answers with a one-minute video", "Short answers to tech questions like "
                 + " ".join(x["question"] for x in explained[:3]) + " Each comes with a one-minute video and its sources.",
                 "/explained/", content, schema={"@context": "https://schema.org", "@type": "CollectionPage", "name": "Explained simply",
