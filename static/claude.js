@@ -17,7 +17,17 @@
   const say = (text) => out.replaceChildren(el("p", "note", text));
   const iso = (t) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
   const fmt = (n) => n >= 1e9 ? (n / 1e9).toFixed(1) + "B" : n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n);
-  const api = (path) => fetch("https://api.github.com/" + path, { headers: { Accept: "application/vnd.github+json" } });
+  let resetAt = 0;                       // when GitHub's limit for this visitor resets, from its own reply
+  const api = async (path) => {
+    const r = await fetch("https://api.github.com/" + path, { headers: { Accept: "application/vnd.github+json" } });
+    if (r.status === 403 || r.status === 429) resetAt = Math.max(resetAt, Number(r.headers.get("x-ratelimit-reset") || 0) * 1000);
+    return r;
+  };
+  const pause = () => {
+    const at = resetAt > Date.now() ? new Date(resetAt) : null;
+    return at ? `GitHub is limiting lookups right now. Try again after ${String(at.getHours()).padStart(2, "0")}:${String(at.getMinutes()).padStart(2, "0")}.`
+              : "GitHub needs a short pause. Try again in a minute.";
+  };
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
   const since = () => iso(new Date(Date.now() - 364 * 864e5));
 
@@ -70,6 +80,48 @@
     scroll.append(box);
     requestAnimationFrame(() => { scroll.scrollLeft = scroll.scrollWidth; });
     return scroll;
+  }
+
+  // Awards: milestones reached in the last 12 months. Tiers are fixed thresholds, not a ranking against anyone.
+  const TIERS = ["Bronze", "Silver", "Gold"];
+  function awards(state) {
+    const commits = (state.gh ? state.gh.commits : []).filter((c) => c.date >= since());
+    const list = year(commits, state.laptop ? state.laptop.days : [], 365), s = stats(list);
+    const login = state.login, from = since();
+    const repos = new Set(commits.map((c) => c.repo));
+    const others = commits.filter((c) => c.repo.split("/")[0].toLowerCase() !== login.toLowerCase());
+    const search = (q) => `https://github.com/search?type=commits&q=${encodeURIComponent(q)}`;
+    const mine = `author:${login} "Co-Authored-By: Claude" author-date:>=${from}`;
+    const days = state.laptop ? "GitHub and self-reported days" : "GitHub";
+    const rows = [
+      { n: commits.length, at: [10, 100, 500], what: (t) => `${t}+ commits with Claude`, src: "GitHub", proof: search(mine) },
+      { n: repos.size, at: [3, 5, 10], what: (t) => `${t}+ projects built with Claude`, src: "GitHub", proof: search(mine) },
+      { n: others.length, at: [1, 10, 50], what: (t) => t === 1 ? "Helped another project with Claude" : `${t}+ commits with Claude to other projects`, src: "GitHub", proof: search(`${mine} -user:${login}`) },
+      { n: s.longest, at: [7, 30, 100], what: (t) => `${t}-day streak`, src: days, proof: state.laptop ? state.laptop.url : search(mine) },
+      { n: s.active, at: [30, 100, 250], what: (t) => `${t} active days`, src: days, proof: state.laptop ? state.laptop.url : search(mine) },
+      { n: s.chats, at: [100, 1000, 10000], what: (t) => `${t.toLocaleString("en-US")}+ messages to Claude`, src: "self-reported", proof: state.laptop && state.laptop.url },
+    ];
+    const box = el("div", "cc-awards");
+    box.append(el("h3", "", "Awards, last 365 days"));
+    const earned = el("ul", "cc-medals"), next = [];
+    for (const r of rows) {
+      let tier = -1;
+      r.at.forEach((t, i) => { if (r.n >= t) tier = i; });
+      if (tier >= 0) {
+        const li = el("li", "m" + tier);
+        li.append(el("span", "medal", TIERS[tier]), el("b", "", r.what(r.at[tier])));
+        const src = el("small", "", r.src);
+        if (r.proof) src.append(" · ", link("proof", r.proof));
+        li.append(src);
+        earned.append(li);
+      }
+      if (tier < 2 && r.n > 0) next.push({ text: r.what(r.at[tier + 1]), left: r.at[tier + 1] - r.n, share: r.n / r.at[tier + 1] });
+    }
+    if (earned.children.length) box.append(earned);
+    else box.append(el("p", "note", "No awards yet. The first ones come at 10 commits with Claude, a 7-day streak or 30 active days."));
+    next.sort((a, b) => b.share - a.share);
+    if (next.length) box.append(el("p", "note", "Next: " + next.slice(0, 2).map((x) => `${x.text} (${x.left.toLocaleString("en-US")} to go)`).join(", ") + "."));
+    return box;
   }
 
   function fact(n, label) {
@@ -148,10 +200,10 @@
     facts.append(fact(String(s.active), "active days"), fact(s.longest + "d", "longest streak"), fact(s.current + "d", "current streak"));
     if (gh) facts.append(fact(String(s.commits), "commits with Claude"));
     if (s.chats) facts.append(fact(s.chats.toLocaleString("en-US"), "messages to Claude"));
-    if (s.tokens) facts.append(fact(fmt(s.tokens), "Claude Code tokens"));
+    if (s.tokens) facts.append(fact(fmt(s.tokens), "Claude Code tokens, incl. cached"));
     const pr = merged && merged[span];
-    if (pr) facts.append(fact(String(pr.count), "merged pull requests"));
-    wrap.append(head, facts, grid(list));
+    if (pr) facts.append(fact(String(pr.count), "pull requests merged into repos you don't own"));
+    wrap.append(head, awards(state), facts, grid(list));
     const legend = el("p", "cc-legend note");
     legend.append("Less ");
     for (let i = 0; i < 5; i++) legend.append(el("i", "l" + i));
@@ -166,7 +218,7 @@
       if (gh.capped && span === 365) proof.append(` The grid shows the latest ${gh.commits.length}.`);
     }
     if (laptop && laptop.url) proof.append(" Messages and tokens: self-reported, counted on their own computer from Claude Code and the claude.ai export. ", link("See the data", laptop.url), ".");
-    if (pr) proof.append(" Merged pull requests: ", link("see them on GitHub", pr.url), ".");
+    if (pr) proof.append(" Pull requests merged into repos you don't own, with or without Claude: ", link("see them on GitHub", pr.url), ".");
     wrap.append(proof);
     return wrap;
   }
@@ -254,27 +306,52 @@
     return a || b ? { [SPANS[0][0]]: a, [SPANS[1][0]]: b } : null;
   }
 
-  // With no ?u= in the address, the page opens on the pinned card (the person who built ShowMerit).
+  // With no ?u= in the address, the page opens on the pinned card (the person who built ShowMerit). Its data is
+  // fetched once a day when the site is built (/claude/pinned.json), so showing it costs visitors no GitHub lookups.
   const PINNED = "Abhimanyu9988";
+  const KEEP = 10 * 60e3;                // a looked-up card is kept in this tab for 10 minutes
+
+  async function gather(user) {
+    const key = "cc:" + user.toLowerCase();
+    try {
+      const kept = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (kept && Date.now() - kept.at < KEEP) return kept.data;
+    } catch { /* storage can be off; then just ask GitHub */ }
+    const r = await api(`users/${user}`);
+    if (r.status === 404) return { missing: true };
+    if (r.status === 403 || r.status === 429) throw new Error("rate");
+    if (!r.ok) throw new Error("down");
+    const person = await r.json();
+    const login = /^[a-z\d-]{1,39}$/i.test(person.login || "") ? person.login : user;
+    const before = resetAt;
+    const [gh, laptop, pr] = await Promise.all([claudeCommits(login), laptopGist(login), merged(login)]);
+    const data = { login, avatar: person.avatar_url, gh, laptop, merged: pr };
+    if (resetAt === before && gh) try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch { /* fine without it */ }
+    return data;
+  }
+
+  async function pinnedData() {
+    try {
+      const r = await fetch("/claude/pinned.json", { cache: "no-cache" });
+      if (r.ok) { const d = await r.json(); if (d && d.login && d.gh) return d; }
+    } catch { /* not built yet: look it up like any other card */ }
+    return gather(PINNED);
+  }
 
   async function lookup(user, pinned = false) {
     if (!/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(user)) { say("Enter a GitHub username, such as torvalds."); return; }
     if (!pinned) window.goatcounter?.count?.({ path: "claude-card", title: "Claude card looked up", event: true });
     say("Finding the work Claude helped with on GitHub...");
     try {
-      const r = await api(`users/${user}`);
-      if (r.status === 404) { say(`There's no GitHub user called ${user}.`); return; }
-      if (r.status === 403 || r.status === 429) { say("GitHub needs a short pause. Try again in a minute."); return; }
-      if (!r.ok) { say("Couldn't reach GitHub just now. Try again in a minute."); return; }
-      const person = await r.json();
-      const login = /^[a-z\d-]{1,39}$/i.test(person.login || "") ? person.login : user;
-      const [gh, laptop, pr] = await Promise.all([claudeCommits(login), laptopGist(login), merged(login)]);
+      const data = pinned ? await pinnedData() : await gather(user);
+      if (data.missing) { say(`There's no GitHub user called ${user}.`); return; }
+      const { login, avatar, gh, laptop, merged: pr } = data;
       const hasCommits = gh && gh.commits.length > 0, hasLaptop = laptop && laptop.days.length > 0;
       if (!hasCommits && !hasLaptop) {
         say(`No public commits co-written with Claude for ${login} in the last 12 months yet. Claude Code adds a "Co-Authored-By: Claude" line to commits it helps with, so the card fills in as you push them.`);
         return;
       }
-      const state = { who: login, login, avatar: person.avatar_url, gh: hasCommits ? gh : null, laptop: hasLaptop ? laptop : null, merged: pr, span: SPANS[0][0] };
+      const state = { who: login, login, avatar, gh: hasCommits ? gh : null, laptop: hasLaptop ? laptop : null, merged: pr, span: SPANS[0][0] };
       const recent = year([], [], SPANS[0][0])[0].date;     // start on 3 months, or 12 if nothing happened lately
       if (!(gh && gh.commits.some((c) => c.date >= recent)) && !(laptop && laptop.days.some((d) => String(d.date) >= recent))) state.span = SPANS[1][0];
       const sharing = share(login, hasLaptop ? laptop.id : null);
@@ -283,7 +360,7 @@
       state.rerender(state.span);
       if (!pinned) history.replaceState(null, "", `?u=${encodeURIComponent(login)}`);
     } catch (err) {
-      say(err && err.message === "rate" ? "GitHub needs a short pause. Try again in a minute." : "Couldn't reach GitHub just now. Try again in a minute.");
+      say(err && err.message === "rate" ? pause() : "Couldn't reach GitHub just now. Try again in a minute.");
     }
   }
 

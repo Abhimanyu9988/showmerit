@@ -253,3 +253,19 @@ code { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
 .video figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
 .head .answer { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; color: var(--ink); }
 .sources { font-size: 15px; }
+.cc-awards { display: grid; gap: 8px; }
+.cc-awards h3 { margin: 0; font: 800 24px/1.1 var(--display); }
+.cc-medals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.cc-medals li { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; border: 1px solid var(--line); padding: 10px 12px; }
+.cc-medals .medal { grid-row: 1 / 3; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 800 11px/1 var(--body); letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+.cc-medals .m0 .medal { background: #9a5b34; box-shadow: inset 0 0 0 4px #c4855c; }
+.cc-medals .m1 .medal { background: #6f7c89; box-shadow: inset 0 0 0 4px #aab4be; }
+.cc-medals .m2 .medal { background: #9c7414; box-shadow: inset 0 0 0 4px #d4ad4a; }
+.cc-medals b { font-size: 16px; line-height: 1.25; }
+.cc-medals small { color: var(--muted); font-size: 13px; }
+@media (max-width: 560px) {
+  .cc-medals { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cc-medals li { grid-template-columns: 1fr; grid-template-rows: auto; row-gap: 6px; padding: 10px; }
+  .cc-medals .medal { grid-row: auto; width: 44px; height: 44px; font-size: 9px; }
+  .cc-medals b { font-size: 14px; }
+}

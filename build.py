@@ -650,14 +650,18 @@ PLUGIN_CMD = "/plugin install showmerit-card --marketplace Abhimanyu9988/showmer
 def claude_page():
     """Claude card: a contribution graph of work built with Claude, from public GitHub data read in the visitor's browser."""
     ask = f"Run {CLAUDE_CMD} --yes and give me my ShowMerit card link"
+    setup = ("Set up my ShowMerit Claude card. 1) Check that Node.js 18 or later and the GitHub CLI (gh) are installed; "
+             "if not, tell me the install command for my computer. 2) Run gh auth status; if I'm not signed in, ask me to run "
+             f"gh auth login myself. 3) Run: claude plugin install showmerit-card --marketplace Abhimanyu9988/showmerit "
+             f"4) Run: {CLAUDE_CMD} --yes --export and give me my card link. If it finds no claude.ai export, tell me how to get one.")
     content = f"""<main>
 <section class="hero"><div class="wrap">
 <h1>Show what you build with <span class="mark">Claude</span>.</h1>
-<p>Type your GitHub username. Your card shows what Claude helped you build in the last 3 months, from your commits, each one linked to its proof. No install, no login.</p>
+<p>Type your GitHub username. Your card shows what Claude helped you build, from your commits, with awards for your milestones and links to the proof on GitHub. No install, no login.</p>
 <form id="cc-form" class="try" autocomplete="off"><label for="cc-user">GitHub username</label>
 <div><input id="cc-user" name="user" type="text" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="your-username" required>
 <button class="button" type="submit">See the card</button></div></form>
-<p class="note">Your browser reads public GitHub data directly. ShowMerit saves nothing and never asks for a password or token.</p>
+<p class="note">For username lookups, your browser reads public GitHub data directly. ShowMerit never asks for a password or token. ShowMerit is independent and is not an Anthropic product.</p>
 <div id="cc-result" aria-live="polite"></div>
 </div></section>
 <section class="block wrap">
@@ -665,15 +669,18 @@ def claude_page():
 <ol class="steps">
 <li><b>Claude signs its work</b>Claude Code adds a "Co-Authored-By: Claude" line to commits it helps with.</li>
 <li><b>GitHub keeps the record</b>The card finds those public commits by your username and draws them day by day.</li>
-<li><b>Anyone can check it</b>Every number links to the commits on GitHub. Nothing to install, nothing to trust.</li>
+<li><b>You earn awards</b>Bronze, silver and gold for milestones: commits with Claude, projects, streaks, active days. Fixed thresholds, not a ranking, each linked to its proof.</li>
 </ol>
 </section>
 <section class="block wrap">
 <h2>Add your Claude Code and claude.ai activity</h2>
-<p class="lead">GitHub shows what you shipped. Add the rest in Claude Code. The plugin keeps your Claude Code work current by itself. For your claude.ai chats, we suggest a fresh export every 2 weeks.</p>
+<p class="lead">GitHub shows what you shipped. Add the rest in Claude Code: more active days, longer streaks, more awards. The plugin keeps your Claude Code work current by itself. For your claude.ai chats, we suggest a fresh export every 2 weeks.</p>
+<p><b>Easiest: paste this into Claude Code.</b> It checks what you need, installs the plugin, adds your claude.ai export if you have one and gives you your card link. Needs Claude Code v2.1.292 or later.</p>
+<div class="cc-copy cc-big"><code>{e(setup)}</code><button class="button" type="button" data-copy="{e(setup)}">Copy</button></div>
+<p class="note">Or step by step:</p>
 <ol class="steps">
 <li><b>Your commits: nothing to do</b>Read from GitHub by your username, as above.</li>
-<li><b>Claude Code: install the plugin once</b>Before you start, you need Claude Code v2.1.275 or later, Node.js 18 or later and the GitHub CLI, signed in once. On a Mac, in Terminal:<div class="cc-copy"><code>brew install node gh</code><button class="button" type="button" data-copy="brew install node gh">Copy</button></div><div class="cc-copy"><code>gh auth login</code><button class="button" type="button" data-copy="gh auth login">Copy</button></div>Then in Claude Code, type:<div class="cc-copy"><code>{e(PLUGIN_CMD)}</code><button class="button" type="button" data-copy="{e(PLUGIN_CMD)}">Copy</button></div>After every session it counts that session and updates your card. It keeps its own tally, so your history stays even after Claude Code deletes old logs.</li>
+<li><b>Claude Code: install the plugin once</b>Before you start, you need Claude Code v2.1.275 or later, Node.js 18 or later and the GitHub CLI, signed in once. On a Mac with Homebrew, in Terminal:<div class="cc-copy"><code>brew install node gh</code><button class="button" type="button" data-copy="brew install node gh">Copy</button></div><div class="cc-copy"><code>gh auth login</code><button class="button" type="button" data-copy="gh auth login">Copy</button></div>Then in Claude Code, type:<div class="cc-copy"><code>{e(PLUGIN_CMD)}</code><button class="button" type="button" data-copy="{e(PLUGIN_CMD)}">Copy</button></div>Then publish your card once (the paste above already does this):<div class="cc-copy"><code>/showmerit-card:card</code><button class="button" type="button" data-copy="/showmerit-card:card">Copy</button></div>After that, it counts each session in the background when the session ends and updates your card. It keeps its own tally, so your history stays even after Claude Code deletes old logs.</li>
 <li><b>Your claude.ai chats: a fresh export every 2 weeks</b>claude.ai has no way for an app to read your chats, so the official data export is the only route. It takes a few clicks and one download:
 <ol class="cc-sub">
 <li>In claude.ai on the web or Claude Desktop, open Settings, then Privacy, then Export data.</li>
@@ -966,6 +973,9 @@ def main():
               f"Video: https://www.youtube.com/shorts/{x['video']}\n\n{x['source']}\n\n## Sources\n\n"
               + "".join(f"- [{src['title']}]({src['url']})\n" for src in x.get("sources", [])))
     write("/claude/", claude_page())
+    pinned = ROOT / "data/claude-pinned.json"
+    if pinned.exists():                     # the pinned card's data, refreshed daily by tools/refresh.py
+        (OUT / "claude/pinned.json").write_text(pinned.read_text())
     if JOIN:
         write("/join/", join_page())
     write("/llms.txt", llms(profile, articles, explained))

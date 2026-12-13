@@ -4,12 +4,13 @@
 //
 //   node card.mjs              count Claude Code sessions, ask, then publish
 //   node card.mjs --export     also add your claude.ai chat history from the official data export (.zip)
-//   node card.mjs --hook       used by the Claude Code plugin after each session: update quietly in the background
+//   node card.mjs --hook       used by the Claude Code plugin after each session: count and update quietly in the background
+//                              (it publishes only after you published once yourself)
 //                              (after your first --export, it also adds any newer export zip it finds in Downloads)
 //
 // No dependencies. Publishing goes through the GitHub CLI (gh), so this never sees a token.
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, realpathSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -102,12 +103,34 @@ function unzipEntries(buf, wanted) {
     if (!wanted(name)) continue;
     const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
     const raw = buf.subarray(start, start + size);
-    out.push({ name, data: method === 0 ? raw : method === 8 ? inflateRawSync(raw) : null });
+    out.push({ name, data: method === 0 ? raw : method === 8 ? inflateRawSync(raw, { maxOutputLength: 1 << 30 }) : null });
   }
   return out.filter((e) => e.data);
 }
 
 const isConversations = (name) => /(^|\/)conversations(-\d+)?\.json$/.test(name);
+
+// Whether a zip holds conversations.json, reading only its end (the file list), never the whole file.
+export function hasConversations(path) {
+  const fd = openSync(path, "r");
+  try {
+    const size = statSync(path).size, tail = Math.min(size, 65557), buf = Buffer.alloc(tail);
+    readSync(fd, buf, 0, tail, size - tail);
+    let eocd = -1;
+    for (let i = tail - 22; i >= 0; i--) if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+    if (eocd < 0) return false;
+    const cdSize = buf.readUInt32LE(eocd + 12), cdAt = buf.readUInt32LE(eocd + 16);
+    if (cdSize > 64e6 || cdAt + cdSize > size) return false;
+    const cd = Buffer.alloc(cdSize);
+    readSync(fd, cd, 0, cdSize, cdAt);
+    for (let p = 0; p + 46 <= cdSize && cd.readUInt32LE(p) === 0x02014b50;) {
+      const n = cd.readUInt16LE(p + 28), extra = cd.readUInt16LE(p + 30), comment = cd.readUInt16LE(p + 32);
+      if (isConversations(cd.toString("utf8", p + 46, p + 46 + n))) return true;
+      p += 46 + n + extra + comment;
+    }
+    return false;
+  } finally { closeSync(fd); }
+}
 
 // Messages you sent to Claude per local day. Reads only each message's sender and time.
 export function tallyChats(conversations) {
@@ -160,8 +183,11 @@ export function newerExport(ledger, dir = join(homedir(), "Downloads")) {
   try { zips = readdirSync(dir).filter((f) => f.toLowerCase().endsWith(".zip")).map((f) => join(dir, f)); } catch { return null; }
   const fresh = zips.map((z) => { try { return { z, t: statSync(z).mtimeMs, size: statSync(z).size }; } catch { return null; } })
     .filter((x) => x && x.t > (ledger.exportSeen || 0) && x.size < 2e9).sort((a, b) => b.t - a.t);
-  for (const { z } of fresh.slice(0, 10)) {
-    try { if (unzipEntries(readFileSync(z), isConversations).length) return z; } catch { /* not a readable zip */ }
+  ledger.zipsChecked = ledger.zipsChecked || {};
+  for (const { z, t } of fresh.slice(0, 10)) {
+    if (ledger.zipsChecked[z] === t) continue;           // looked at before and it wasn't an export
+    try { if (hasConversations(z)) return z; } catch { /* not a readable zip */ }
+    ledger.zipsChecked[z] = t;
   }
   return null;
 }
@@ -187,7 +213,7 @@ export function buildCard(ledger, today = new Date()) {
     schema: "showmerit.claude-activity/v2",
     source: "Claude Code session logs and the claude.ai data export, counted on the owner's computer",
     selfReported: true,
-    updated: new Date().toISOString(),
+    updated: iso(new Date()),                // the day only, not the time you last worked
     summary: { activeDays: days.length, longestStreak: longest, currentStreak: current, tokens: sum("tokens"),
                sessions: Object.values(ledger.files || {}).filter((f) => !f.sub && Object.keys(f.days || {}).length).length,
                chats: sum("chats"), firstDay: days[0] ? days[0].date : null, lastDay: days.length ? days[days.length - 1].date : null },
@@ -201,7 +227,9 @@ export function loadLedger() {
 
 function saveLedger(ledger) {
   mkdirSync(HOME(), { recursive: true });
-  writeFileSync(LEDGER(), JSON.stringify(ledger));
+  const tmp = `${LEDGER()}.${process.pid}.tmp`;     // write then rename, so a stopped run never leaves half a file
+  writeFileSync(tmp, JSON.stringify(ledger));
+  renameSync(tmp, LEDGER());
 }
 
 // ---------- publishing ----------
@@ -218,8 +246,12 @@ function publish(card, ledger) {
   const login = gh(["api", "user", "--jq", ".login"]).trim();
   let id = ledger.gistId;
   if (!id) {
-    const found = JSON.parse(gh(["api", "gists?per_page=100"])).find((g) => g.files && g.files[FILE]);
-    id = found && found.id;
+    for (let page = 1; page <= 10 && !id; page++) {
+      const list = JSON.parse(gh(["api", `gists?per_page=100&page=${page}`]));
+      const found = list.find((g) => g.files && g.files[FILE]);
+      id = found && found.id;
+      if (list.length < 100) break;
+    }
   }
   const body = JSON.stringify({ description: "My Claude activity, for showmerit.com/claude/", public: true,
     files: { [FILE]: { content: JSON.stringify(card, null, 2) + "\n" } } });
@@ -241,23 +273,33 @@ async function confirm(question) {
 // ---------- modes ----------
 
 function hook() {
-  // Called by the plugin at the end of each Claude Code session. Prints nothing and never blocks Claude Code.
-  const ledger = loadLedger();
-  scan(ledger);
-  saveLedger(ledger);
-  if (ledger.lastPublish && Date.now() - ledger.lastPublish < 120000) return;
+  // Called by the plugin at the end of each Claude Code session. Claude Code gives these hooks about a second and a
+  // half, so this only starts a background run and returns; the counting happens there, with no time limit.
   const child = spawn(process.execPath, [fileURLToPath(import.meta.url), "--publish-quiet"], { detached: true, stdio: "ignore" });
   child.unref();
 }
 
-function publishQuiet() {
+export function publishQuiet({ publishTo = publish, ready = ghReady } = {}) {
   const ledger = loadLedger();
+  scan(ledger);
   const fresh = newerExport(ledger);
-  if (fresh) { try { addExport(ledger, fresh); saveLedger(ledger); } catch { /* a broken zip never stops the card */ } }
-  const card = buildCard(ledger);
-  if (!card.summary.activeDays || !ghReady()) return;
-  publish(card, ledger);
+  if (fresh) {
+    try { addExport(ledger, fresh); }
+    catch { try { ledger.zipsChecked[fresh] = statSync(fresh).mtimeMs; } catch { /* gone */ } }   // a broken zip is skipped, once
+  }
+  // Another run may have published meanwhile; keep what it recorded.
+  const now = loadLedger();
+  for (const k of ["gistId", "lastPublish", "login"]) if (now[k] && !ledger[k]) ledger[k] = now[k];
+  if (now.lastPublish > (ledger.lastPublish || 0)) ledger.lastPublish = now.lastPublish;
   saveLedger(ledger);
+  // Publishing starts only after you published once yourself (/showmerit-card:card), never on its own the first time.
+  if (!ledger.gistId) return "not yet";
+  if (ledger.lastPublish && Date.now() - ledger.lastPublish < 120000) return "recent";
+  const card = buildCard(ledger);
+  if (!card.summary.activeDays || !ready()) return "nothing";
+  publishTo(card, ledger);
+  saveLedger(ledger);
+  return "published";
 }
 
 async function main() {
@@ -273,12 +315,17 @@ async function main() {
       say("download the zip from the email, then run this again with --export.");
     } else {
       say(`Reading ${basename(path)} (dates only, never what was said)...`);
-      addExport(ledger, path);
-      say("From now on, the plugin adds each newer export in Downloads by itself after your next Claude Code session.");
+      try { addExport(ledger, path); }
+      catch (err) { say(`Couldn't read it: ${String(err.message).split("\n")[0]}. Counting the rest.`); }
+      if (ledger.exportAuto) say("From now on, the plugin adds each newer export in Downloads by itself after your next Claude Code session.");
     }
   } else {
     const fresh = newerExport(ledger);
-    if (fresh) { say(`Adding your newer claude.ai export ${basename(fresh)}...`); addExport(ledger, fresh); }
+    if (fresh) {
+      say(`Adding your newer claude.ai export ${basename(fresh)}...`);
+      try { addExport(ledger, fresh); }
+      catch (err) { ledger.zipsChecked[fresh] = statSync(fresh).mtimeMs; say(`Skipped it: ${String(err.message).split("\n")[0]}`); }
+    }
   }
   saveLedger(ledger);
   const card = buildCard(ledger), s = card.summary;

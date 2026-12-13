@@ -1,7 +1,7 @@
 // Tests for claude-card/card.mjs: transcript counting, the permanent ledger, the claude.ai export and what gets shared.
 // Run: node tests/test_claude_card.mjs
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { deflateRawSync } from "node:zlib";
@@ -9,7 +9,7 @@ import { deflateRawSync } from "node:zlib";
 const work = mkdtempSync(join(tmpdir(), "smcard-"));
 process.env.CLAUDE_CONFIG_DIR = join(work, "claude");
 process.env.SHOWMERIT_HOME = join(work, "home");
-const { addExport, buildCard, loadLedger, newerExport, readExport, scan, tallyChats, tallyTranscript, findExport } = await import("../claude-card/card.mjs");
+const { addExport, buildCard, hasConversations, loadLedger, newerExport, publishQuiet, readExport, scan, tallyChats, tallyTranscript, findExport } = await import("../claude-card/card.mjs");
 
 const at = (y, m, d, h = 12) => new Date(y, m - 1, d, h).toISOString();
 const line = (ts, id, req, usage) => JSON.stringify({ type: "assistant", timestamp: ts, requestId: req, message: { id, model: "claude-x", usage, content: [{ type: "text", text: "secret reply" }] } });
@@ -90,6 +90,39 @@ assert.equal(newerExport(auto, downloads), later);
 addExport(auto, later);
 assert.equal(auto.chats["2026-12-24"], 1);
 assert.equal(newerExport(auto, downloads), null);
+
+// The cheap check reads only the zip's file list.
+assert.equal(hasConversations(later), true);
+assert.equal(hasConversations(join(downloads, "photos.zip")), false);
+// A zip that isn't an export is looked at once, not after every session.
+const other = join(downloads, "photos-later.zip");
+writeFileSync(other, zip({ "a.txt": "x" }));
+const t2 = new Date(Date.now() + 120000); utimesSync(other, t2, t2);
+assert.equal(newerExport(auto, downloads), null);
+assert.ok(Math.abs(auto.zipsChecked[other] - t2.getTime()) < 2);
+
+// A zip that lists conversations.json but can't be read is skipped once, not re-read every session.
+const broken = join(downloads, "data-broken.zip");
+const good = zip({ "conversations.json": "[]" });
+const bad = Buffer.from(good); bad.fill(0xff, 48, 50);                 // spoil the compressed data, keep the file list
+writeFileSync(broken, bad);
+const t3 = new Date(Date.now() + 180000); utimesSync(broken, t3, t3);
+assert.equal(newerExport(auto, downloads), broken);
+assert.throws(() => addExport(auto, broken));
+auto.zipsChecked[broken] = statSync(broken).mtimeMs;
+assert.equal(newerExport(auto, downloads), null);
+
+// The background run counts and saves, but publishes only after a first publish by hand.
+const sent = [];
+const fake = (c, l) => { sent.push(c); l.gistId = l.gistId || "g1"; l.lastPublish = Date.now(); };
+assert.equal(publishQuiet({ publishTo: fake, ready: () => true }), "not yet");
+assert.equal(sent.length, 0);
+const saved = loadLedger(); saved.gistId = "g1";
+writeFileSync(join(process.env.SHOWMERIT_HOME, "claude-ledger.json"), JSON.stringify(saved));
+assert.equal(publishQuiet({ publishTo: fake, ready: () => true }), "published");
+assert.equal(sent.length, 1);
+assert.match(sent[0].updated, /^\d{4}-\d{2}-\d{2}$/, "only the day is shared, not the time");
+assert.equal(publishQuiet({ publishTo: fake, ready: () => true }), "recent");
 
 // Nothing private reaches the published card.
 const shared = JSON.stringify(card);
