@@ -12,6 +12,8 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = "https://api.github.com/repos/Abhimanyu9988/Abhimanyu9988.github.io/contents/analytics/rechecks.json?ref=analytics"
+FIXES = "https://api.github.com/repos/Abhimanyu9988/Abhimanyu9988.github.io/contents/analytics/fix-watch.json?ref=analytics"
+VERSION = re.compile(r"\d+\.\d+\.\d+")
 RUN = re.compile(r"https://github\.com/Abhimanyu9988/Abhimanyu9988\.github\.io/actions/runs/\d+")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 SLUG = re.compile(r"[a-z0-9-]{1,120}")
@@ -57,6 +59,26 @@ def clean(data):
     return {"articles": out}
 
 
+def clean_fixes(data):
+    """The fix watch's state per article: merged, the release with the fix, the agent the newest Operator injects and
+    when the recheck started. Only those fields, in their expected form, so nothing else reaches the page."""
+    out = {}
+    for slug, r in (data if isinstance(data, dict) else {}).items():
+        if not SLUG.fullmatch(str(slug)) or not isinstance(r, dict):
+            continue
+        keep = {"merged": r.get("merged") is True}
+        if isinstance(r.get("released_in"), str) and VERSION.fullmatch(r["released_in"]):
+            keep["released_in"] = r["released_in"]
+        agent = (r.get("newest") or {}).get("agent") if isinstance(r.get("newest"), dict) else None
+        if isinstance(agent, str) and VERSION.fullmatch(agent):
+            keep["agent"] = agent
+        for k in ("merged_on", "recheck_started"):
+            if isinstance(r.get(k), str) and DATE.fullmatch(r[k]):
+                keep[k] = r[k]
+        out[slug] = keep
+    return out
+
+
 def refresh():
     headers = {"User-Agent": "showmerit", "Accept": "application/vnd.github.raw+json"}
     if os.environ.get("GITHUB_TOKEN"):
@@ -65,3 +87,7 @@ def refresh():
         found = clean(json.load(response))
     (ROOT / "data/rechecks.json").write_text(json.dumps(found, indent=1, sort_keys=True) + "\n")
     print(f"Rechecks: {len(found['articles'])} articles")
+    with urllib.request.urlopen(urllib.request.Request(FIXES, headers=headers), timeout=30) as response:
+        fixes = clean_fixes(json.load(response))
+    (ROOT / "data/fixes.json").write_text(json.dumps(fixes, indent=1, sort_keys=True) + "\n")
+    print(f"Fixes watched: {len(fixes)} articles")

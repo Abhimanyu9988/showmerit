@@ -93,6 +93,21 @@ finally:
     (ROOT / "data/recheck-findings.json").write_text(_saved)
 print("findings: ok")
 
+# The fix line follows the upstream fix: merged, released, then a recheck that passed after the finding.
+f = {"date": "2026-11-25", "status": "merged", "fix": {"merged": True, "merged_on": "2026-11-26", "agent": "2.34.0"}}
+assert "Merged upstream on 26 Nov 2026" in build.fix_text(f) and build.STATUS["merged"].startswith("Fixed upstream, not")
+f = {**f, "status": "released", "fix": {**f["fix"], "released_in": "2.35.0"}}
+assert "Released in 2.35.0" in build.fix_text(f) and "still injects 2.34.0" in build.fix_text(f), build.fix_text(f)
+assert "recheck started" in build.fix_text({**f, "fix": {**f["fix"], "recheck_started": "2026-12-20"}})
+assert build.passed_after({"aws": {"date": "2026-12-20", "passed": True}}, "2026-11-25")
+assert not build.passed_after({"aws": {"date": "2026-11-25", "passed": True}}, "2026-11-25")
+assert not build.passed_after({"aws": {"date": "2026-12-20", "passed": False}}, "2026-11-25")
+import rechecks as _rc
+assert _rc.clean_fixes({"a-lab": {"merged": True, "released_in": "2.35.0<b>", "newest": {"agent": "2.35.0"},
+                                  "recheck_started": "2026-12-20", "pr": "https://evil.example"}, "Bad Slug": {}}) == \
+    {"a-lab": {"merged": True, "agent": "2.35.0", "recheck_started": "2026-12-20"}}
+print("fix status: ok")
+
 # The rechecks page shows the date of the run it links to.
 assert build.recheck_date(aws) == "2026-11-20"
 assert build.recheck_date({}) is None
