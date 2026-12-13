@@ -12,15 +12,15 @@ In Claude Code:
 
 After every session, a `SessionEnd` hook counts that session's tokens and updates your card in the background. It keeps a tally in `~/.showmerit/claude-ledger.json`, so your history stays even after Claude Code deletes transcripts older than `cleanupPeriodDays` (30 days by default). The first run also counts every transcript already on the computer.
 
-## Your claude.ai chats
+## Your claude.ai chats (every 2 weeks)
 
-Export your data from claude.ai (web or Claude Desktop): Settings > Privacy > Export data, then download the zip from the email. Then in Claude Code run `/showmerit-card:card export`, or:
+claude.ai has no way for an app to read your chats, so the official data export is the only route.
 
-```
-npx -y github:Abhimanyu9988/showmerit#claude-card --export
-```
+1. In claude.ai (web or Claude Desktop): Settings > Privacy > Export data.
+2. Download the zip from the email and leave it in Downloads.
+3. First time only, in Claude Code: `/showmerit-card:card export` (or `npx -y github:Abhimanyu9988/showmerit#claude-card --export`).
 
-It finds the newest export zip in Downloads (or pass its path after `--export`) and counts the messages you sent each day. It reads only each message's sender and time.
+After that first time there's nothing to run. At the end of your next Claude Code session, the plugin finds any export zip in Downloads that is newer than the last one it read and adds it. It never opens Downloads before you ran `--export` once, and it reads only each message's sender and time.
 
 ## Without the plugin
 
