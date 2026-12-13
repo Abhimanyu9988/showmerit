@@ -1,4 +1,4 @@
-// Click-to-play: nothing loads from YouTube until the reader clicks; then a youtube-nocookie player replaces the thumbnail.
+// Click-to-play: only the thumbnail image shows until the reader clicks (no player, no YouTube script); then a youtube-nocookie player replaces the thumbnail.
 document.querySelectorAll("a.play[data-video]").forEach(function (link) {
   link.addEventListener("click", function (event) {
     var id = link.getAttribute("data-video");

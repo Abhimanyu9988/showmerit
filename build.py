@@ -114,6 +114,8 @@ def load_explained():
         post = frontmatter.load(path)
         if not VIDEO_ID.fullmatch(str(post.get("video", ""))):
             raise SystemExit(f"{path.name}: video must be a YouTube video id")
+        if any(not str(src.get("url", "")).startswith("https://") for src in post.get("sources", [])):
+            raise SystemExit(f"{path.name}: every source needs an https:// link")
         body = markdown.markdown(post.content, extensions=["sane_lists", "toc"])
         pages.append({**post.metadata, "slug": path.stem, "body": body, "source": post.content, "date": str(post["date"]),
                       "video_date": str(post["video_date"]), "url": f"/explained/{path.stem}/"})
@@ -121,10 +123,10 @@ def load_explained():
 
 
 def video_html(vid, title):
-    """A click-to-play YouTube player: only a thumbnail until the reader clicks, then a youtube-nocookie player."""
+    """A click-to-play YouTube player: only a thumbnail image (sent without a referrer) until the reader clicks, then a youtube-nocookie player."""
     return (f'<figure class="video"><a class="play" href="https://www.youtube.com/shorts/{vid}" data-video="{vid}" '
             f'aria-label="Play the video: {e(title)}"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" '
-            f'width="480" height="360" loading="lazy"><span>Play the video</span></a>'
+            f'width="480" height="360" loading="lazy" referrerpolicy="no-referrer"><span>Play the video</span></a>'
             f'<figcaption>{e(title)} (ShowMerit Labs on YouTube)</figcaption></figure>')
 
 
@@ -825,7 +827,7 @@ def explained_index(explained):
 <p>Short answers to tech questions, each with a one-minute video. Where we ran a lab on the topic, the page links it.</p></section>
 <section class="wrap"><ul class="ledger">{''.join(explained_row(x) for x in explained)}</ul></section></main>"""
     return page("Tech explained simply: short answers with a one-minute video", "Short answers to tech questions like "
-                + ", ".join(x["question"] for x in explained[:3]) + " Each comes with a one-minute video and its sources.",
+                + " ".join(x["question"] for x in explained[:3]) + " Each comes with a one-minute video and its sources.",
                 "/explained/", content, schema={"@context": "https://schema.org", "@type": "CollectionPage", "name": "Explained simply",
                 "url": SITE + "/explained/", "publisher": ORG,
                 "hasPart": [{"@type": "WebPage", "name": x["question"], "url": SITE + x["url"]} for x in explained]})
@@ -942,6 +944,9 @@ def main():
                             '<main><section class="person wrap"><h1>Not here</h1><p>This page isn\'t on ShowMerit. '
                             f'<a href="/{slug}/articles/">See the articles</a>.</p></section></main>'))
     by_slug = {a["slug"]: a for a in articles}
+    missing = [(x["slug"], r) for x in explained for r in x.get("related", []) if r not in by_slug]
+    if missing:
+        raise SystemExit(f"explained pages link articles that don't exist: {missing}")
     write("/explained/", explained_index(explained))
     for x in explained:
         write(x["url"], explained_page(profile, x, by_slug))
