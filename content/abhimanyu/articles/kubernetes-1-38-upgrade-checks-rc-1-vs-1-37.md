@@ -70,6 +70,8 @@ The good news: it's a name you can search for before you upgrade, and the lab ha
 - **The kubelet still started with `cgroupDriver: systemd` in its config** on the kind node; it took the driver from
   containerd.
 
+New to this? Here's a one-minute explainer first: **[What is a Kubernetes feature gate? (YouTube Short)](https://youtube.com/shorts/VNFA1e0NnKo)**.
+
 ## Why it matters
 
 Feature gates are the switches you flip to turn on a new Kubernetes feature early: `--feature-gates=NodeSwap=true` on
