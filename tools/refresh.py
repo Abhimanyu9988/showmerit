@@ -85,16 +85,28 @@ def _claude_pinned():
     """The pinned card on /claude/ (the site owner's), built here once a day so visitors spend no GitHub lookups on it.
     Same shape as the card the page builds in the browser: commits Claude co-wrote, the self-reported gist, merged PRs."""
     import datetime
+    import urllib.error
     user = profile["github"]
-    headers = {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"}
+    auth = {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"}
+
+    def fetch_gh(url, _headers=None):
+        # The Actions token is refused by some public endpoints (403); those answer without a token.
+        try:
+            return fetch(url, auth)
+        except urllib.error.HTTPError as error:
+            if error.code != 403:
+                raise
+            print(f"  403 with the Actions token, retrying without it: {url.split('?')[0]}")
+            return fetch(url, {"Accept": "application/vnd.github+json"})
+    headers = None
     today = datetime.date.today()
     since = (today - datetime.timedelta(days=364)).isoformat()
-    person = fetch(f"https://api.github.com/users/{user}", headers)
+    person = fetch_gh(f"https://api.github.com/users/{user}", headers)
     login = person["login"]
     q = urllib.parse.quote(f'author:{login} "Co-Authored-By: Claude" author-date:>={since}')
     commits, total = [], 0
     for page in range(1, 6):
-        found = fetch(f"https://api.github.com/search/commits?q={q}&sort=author-date&order=desc&per_page=100&page={page}", headers)
+        found = fetch_gh(f"https://api.github.com/search/commits?q={q}&sort=author-date&order=desc&per_page=100&page={page}", headers)
         total = int(found.get("total_count") or 0)
         for item in found.get("items") or []:
             date = str(item["commit"]["author"]["date"])[:10]
@@ -107,9 +119,13 @@ def _claude_pinned():
     if not commits:
         raise ValueError("no Claude commits found")
     laptop = None
-    for gist in fetch(f"https://api.github.com/users/{login}/gists?per_page=100", headers):
+    gid = profile.get("claude_gist")              # known gist: read its raw file, which needs no API call at all
+    if gid:
+        card = fetch(f"https://gist.githubusercontent.com/{login}/{gid}/raw/showmerit-claude.json")
+        laptop = {"id": gid, "url": f"https://gist.github.com/{login}/{gid}", "days": card.get("days") or []}
+    for gist in ([] if laptop else fetch_gh(f"https://api.github.com/users/{login}/gists?per_page=100", headers)):
         if "showmerit-claude.json" in (gist.get("files") or {}):
-            full = fetch(f"https://api.github.com/gists/{gist['id']}", headers)
+            full = fetch_gh(f"https://api.github.com/gists/{gist['id']}", headers)
             days = json.loads(full["files"]["showmerit-claude.json"]["content"] or "{}").get("days") or []
             laptop = {"id": full["id"], "url": full["html_url"], "days": days}
             break
@@ -117,7 +133,7 @@ def _claude_pinned():
     for days in (91, 365):
         start = (today - datetime.timedelta(days=days - 1)).isoformat()
         mq = f"author:{login} is:pr is:merged merged:>={start} -user:{login}"
-        found = fetch(f"https://api.github.com/search/issues?q={urllib.parse.quote(mq)}&per_page=1", headers)
+        found = fetch_gh(f"https://api.github.com/search/issues?q={urllib.parse.quote(mq)}&per_page=1", headers)
         merged[str(days)] = {"count": int(found["total_count"]),
                              "url": "https://github.com/search?type=pullrequests&q=" + urllib.parse.quote(mq)}
     data = {"login": login, "avatar": person.get("avatar_url"), "built": today.isoformat(),
