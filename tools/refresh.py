@@ -83,7 +83,8 @@ def claude_pinned():
 
 def _claude_pinned():
     """The pinned card on /claude/ (the site owner's), built here once a day so visitors spend no GitHub lookups on it.
-    Same shape as the card the page builds in the browser: commits Claude co-wrote, the self-reported gist, merged PRs."""
+    Same shape as the card the page builds in the browser: commits Claude co-wrote and the self-reported gist.
+    Commit titles are not kept: the card never shows them."""
     import datetime
     import urllib.error
     user = profile["github"]
@@ -112,8 +113,7 @@ def _claude_pinned():
             date = str(item["commit"]["author"]["date"])[:10]
             url = item.get("html_url") or ""
             if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) and url.startswith("https://github.com/"):
-                commits.append({"date": date, "repo": item["repository"]["full_name"], "url": url,
-                                "title": (item["commit"]["message"] or "").split("\n")[0][:120]})
+                commits.append({"date": date, "repo": item["repository"]["full_name"], "url": url})
         if len(commits) >= total or not found.get("items"):
             break
     if not commits:
@@ -129,15 +129,8 @@ def _claude_pinned():
             days = json.loads(full["files"]["showmerit-claude.json"]["content"] or "{}").get("days") or []
             laptop = {"id": full["id"], "url": full["html_url"], "days": days}
             break
-    merged = {}
-    for days in (91, 365):
-        start = (today - datetime.timedelta(days=days - 1)).isoformat()
-        mq = f"author:{login} is:pr is:merged merged:>={start} -user:{login}"
-        found = fetch_gh(f"https://api.github.com/search/issues?q={urllib.parse.quote(mq)}&per_page=1", headers)
-        merged[str(days)] = {"count": int(found["total_count"]),
-                             "url": "https://github.com/search?type=pullrequests&q=" + urllib.parse.quote(mq)}
     data = {"login": login, "avatar": person.get("avatar_url"), "built": today.isoformat(),
-            "gh": {"commits": commits, "capped": total > len(commits)}, "laptop": laptop, "merged": merged}
+            "gh": {"commits": commits, "capped": total > len(commits)}, "laptop": laptop}
     (ROOT / "data/claude-pinned.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
     print(f"Claude card: {len(commits)} commits, {len(laptop['days']) if laptop else 0} self-reported days")
 

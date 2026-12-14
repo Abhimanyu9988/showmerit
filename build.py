@@ -657,7 +657,7 @@ def claude_page():
     content = f"""<main>
 <section class="hero"><div class="wrap">
 <h1>Show what you build with <span class="mark">Claude</span>.</h1>
-<p>Type your GitHub username. Your card shows what Claude helped you build, from your commits, with awards for your milestones and links to the proof on GitHub. No install, no login.</p>
+<p>Type your GitHub username. Your card shows what you built with Claude, from your commits, with awards for your milestones and links to the proof on GitHub. No install, no login.</p>
 <form id="cc-form" class="try" autocomplete="off"><label for="cc-user">GitHub username</label>
 <div><input id="cc-user" name="user" type="text" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="your-username" required>
 <button class="button" type="submit">See the card</button></div></form>
@@ -669,7 +669,7 @@ def claude_page():
 <ol class="steps">
 <li><b>Claude signs its work</b>Claude Code adds a "Co-Authored-By: Claude" line to commits it helps with.</li>
 <li><b>GitHub keeps the record</b>The card finds those public commits by your username and draws them day by day.</li>
-<li><b>You earn awards</b>Bronze, silver and gold for milestones: commits with Claude, projects, streaks, active days. Fixed thresholds, not a ranking, each linked to its proof.</li>
+<li><b>You earn awards</b>Bronze, silver and gold for milestones: commits co-authored by Claude, repos, streaks, active days. Fixed thresholds, not a ranking, each linked to its proof.</li>
 </ol>
 </section>
 <section class="block wrap">

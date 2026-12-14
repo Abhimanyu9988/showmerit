@@ -89,20 +89,18 @@
     const list = year(commits, state.laptop ? state.laptop.days : [], 365), s = stats(list);
     const login = state.login, from = since();
     const repos = new Set(commits.map((c) => c.repo));
-    const others = commits.filter((c) => c.repo.split("/")[0].toLowerCase() !== login.toLowerCase());
     const search = (q) => `https://github.com/search?type=commits&q=${encodeURIComponent(q)}`;
     const mine = `author:${login} "Co-Authored-By: Claude" author-date:>=${from}`;
     const days = state.laptop ? "GitHub and self-reported days" : "GitHub";
     const rows = [
-      { n: commits.length, at: [10, 100, 500], what: (t) => `${t}+ commits with Claude`, src: "GitHub", proof: search(mine) },
-      { n: repos.size, at: [3, 5, 10], what: (t) => `${t}+ projects built with Claude`, src: "GitHub", proof: search(mine) },
-      { n: others.length, at: [1, 10, 50], what: (t) => t === 1 ? "Helped another project with Claude" : `${t}+ commits with Claude to other projects`, src: "GitHub", proof: search(`${mine} -user:${login}`) },
+      { n: commits.length, at: [10, 100, 500], what: (t) => `${t}+ commits co-authored by Claude`, src: "GitHub, incl. automated", proof: search(mine) },
+      { n: repos.size, at: [3, 5, 10], what: (t) => `${t}+ repos with Claude commits`, src: "GitHub", proof: search(mine) },
       { n: s.longest, at: [7, 30, 100], what: (t) => `${t}-day streak`, src: days, proof: state.laptop ? state.laptop.url : search(mine) },
       { n: s.active, at: [30, 100, 250], what: (t) => `${t} active days`, src: days, proof: state.laptop ? state.laptop.url : search(mine) },
-      { n: s.chats, at: [100, 1000, 10000], what: (t) => `${t.toLocaleString("en-US")}+ messages to Claude`, src: "self-reported", proof: state.laptop && state.laptop.url },
+      { n: s.chats, at: [100, 1000, 10000], what: (t) => `${t.toLocaleString("en-US")}+ claude.ai messages`, src: "self-reported", proof: state.laptop && state.laptop.url },
     ];
     const box = el("div", "cc-awards");
-    box.append(el("h3", "", "Awards, last 365 days"));
+    box.append(el("h3", "", "Awards, last 12 months"));
     const earned = el("ul", "cc-medals"), next = [];
     for (const r of rows) {
       let tier = -1;
@@ -118,7 +116,7 @@
       if (tier < 2 && r.n > 0) next.push({ text: r.what(r.at[tier + 1]), left: r.at[tier + 1] - r.n, share: r.n / r.at[tier + 1] });
     }
     if (earned.children.length) box.append(earned);
-    else box.append(el("p", "note", "No awards yet. The first ones come at 10 commits with Claude, a 7-day streak or 30 active days."));
+    else box.append(el("p", "note", "No awards yet. The first ones come at 10 commits co-authored by Claude, a 7-day streak or 30 active days."));
     next.sort((a, b) => b.share - a.share);
     if (next.length) box.append(el("p", "note", "Next: " + next.slice(0, 2).map((x) => `${x.text} (${x.left.toLocaleString("en-US")} to go)`).join(", ") + "."));
     return box;
@@ -131,21 +129,21 @@
   }
 
   const SPANS = [[91, "3 months"], [365, "12 months"]];
-  const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 
-  // What Claude helped build in the range: busiest repos and the latest commits, each linked to GitHub.
+  // What the person built with Claude in the range: their own busiest repos, each linked to GitHub. Repos owned by
+  // other people or organisations (upstream projects, employers) are left out: those projects decide how AI use is shown.
   function built(commits, login) {
+    const own = commits.filter((c) => c.repo.split("/")[0].toLowerCase() === login.toLowerCase());
+    if (!own.length) return null;
     const box = el("div", "cc-built");
     const byRepo = new Map();
-    for (const c of commits) byRepo.set(c.repo, (byRepo.get(c.repo) || 0) + 1);
+    for (const c of own) byRepo.set(c.repo, (byRepo.get(c.repo) || 0) + 1);
     const repos = [...byRepo].sort((a, b) => b[1] - a[1]);
-    box.append(el("h3", "", "What Claude helped build"));
+    box.append(el("h3", "", "What I built with Claude"));
     const ul = el("ul", "ledger");
     for (const [repo, n] of repos.slice(0, 5)) {
       const li = el("li");
-      const [owner, name] = repo.split("/");
-      const claim = el("div", "claim", name);
-      if (owner.toLowerCase() !== login.toLowerCase()) claim.append(el("small", "", repo));
+      const claim = el("div", "claim", repo.split("/")[1]);
       const q = `repo:${repo} author:${login} "Co-Authored-By: Claude"`;
       const stub = link("", `https://github.com/search?type=commits&q=${encodeURIComponent(q)}`);
       stub.className = "stub";
@@ -155,24 +153,12 @@
     }
     box.append(ul);
     if (repos.length > 5) box.append(el("p", "note", `And ${plural(repos.length - 5, "more repo")}.`));
-    box.append(el("h3", "", "Latest"));
-    const latest = el("ul", "ledger");
-    for (const c of commits.slice(0, 3)) {
-      const li = el("li");
-      const claim = el("div", "claim", c.title);
-      claim.append(el("small", "", c.repo.split("/")[0].toLowerCase() === login.toLowerCase() ? c.repo.split("/")[1] : c.repo));
-      const stub = link("", c.url);
-      stub.className = "stub";
-      stub.append(el("span", "", MONTHS[Number(c.date.slice(5, 7)) - 1] + " " + Number(c.date.slice(8, 10))));
-      li.append(claim, stub);
-      latest.append(li);
-    }
-    box.append(latest);
+    box.append(el("p", "note", "Only repos this person owns are listed here. Repos owned by other people or organisations count in the totals but aren't named."));
     return box;
   }
 
   function card(state) {
-    const { who, avatar, gh, laptop, merged, span, login } = state;
+    const { who, avatar, gh, laptop, span, login } = state;
     const first = year([], [], span)[0].date;
     const commits = gh ? gh.commits.filter((c) => c.date >= first) : [];
     const list = year(commits, laptop ? laptop.days : [], span), s = stats(list);
@@ -181,7 +167,7 @@
     const head = el("div", "cc-who");
     if (avatar) { const img = el("img"); img.src = avatar; img.alt = ""; img.width = 52; img.height = 52; head.append(img); }
     const name = el("div");
-    name.append(el("b", "", who), el("small", "", `Building with Claude, last ${label}`));
+    name.append(el("b", "", who), el("small", "", `Building with Claude · stats: last ${label} · awards: last 12 months`));
     head.append(name);
     if (state.rerender) {
       const tabs = el("div", "cc-tabs");
@@ -198,27 +184,24 @@
     }
     const facts = el("dl", "facts");
     facts.append(fact(String(s.active), "active days"), fact(s.longest + "d", "longest streak"), fact(s.current + "d", "current streak"));
-    if (gh) facts.append(fact(String(s.commits), "commits with Claude"));
-    if (s.chats) facts.append(fact(s.chats.toLocaleString("en-US"), "messages to Claude"));
-    if (s.tokens) facts.append(fact(fmt(s.tokens), "Claude Code tokens, incl. cached"));
-    const pr = merged && merged[span];
-    if (pr) facts.append(fact(String(pr.count), "pull requests merged into repos you don't own"));
+    if (gh) facts.append(fact(String(s.commits), "commits co-authored by Claude (incl. automated)"));
+    if (s.chats) facts.append(fact(s.chats.toLocaleString("en-US"), "claude.ai messages (self-reported)"));
     wrap.append(head, awards(state), facts, grid(list));
     const legend = el("p", "cc-legend note");
     legend.append("Less ");
     for (let i = 0; i < 5; i++) legend.append(el("i", "l" + i));
     legend.append(" More");
     wrap.append(legend);
-    if (commits.length) wrap.append(built(commits, login));
+    const mine = commits.length ? built(commits, login) : null;
+    if (mine) wrap.append(mine);
 
     const proof = el("p", "note");
     if (gh) {
       const q = `author:${login} "Co-Authored-By: Claude" author-date:>=${first}`;
-      proof.append("Commits: public commits Claude co-wrote, from GitHub. ", link("See them", `https://github.com/search?type=commits&q=${encodeURIComponent(q)}`), ".");
+      proof.append("Commits: public commits with a \"Co-Authored-By: Claude\" line, from GitHub, including ones made by the person's own automated Claude runs. ", link("See them", `https://github.com/search?type=commits&q=${encodeURIComponent(q)}`), ".");
       if (gh.capped && span === 365) proof.append(` The grid shows the latest ${gh.commits.length}.`);
     }
-    if (laptop && laptop.url) proof.append(" Messages and tokens: self-reported, counted on their own computer from Claude Code and the claude.ai export. ", link("See the data", laptop.url), ".");
-    if (pr) proof.append(" Pull requests merged into repos you don't own, with or without Claude: ", link("see them on GitHub", pr.url), ".");
+    if (laptop && laptop.url) proof.append(" Messages: self-reported, counted on their own computer from the claude.ai export. ", link("See the data", laptop.url), ".");
     wrap.append(proof);
     return wrap;
   }
@@ -271,7 +254,7 @@
         const repo = String(item.repository && item.repository.full_name || "");
         const url = String(item.html_url || "");
         if (/^\d{4}-\d{2}-\d{2}$/.test(date) && repo && url.startsWith("https://github.com/")) {
-          commits.push({ date, repo, url, title: String(item.commit.message || "").split("\n")[0].slice(0, 120) });
+          commits.push({ date, repo, url });
         }
       }
       if (commits.length >= total || !items.length) break;
@@ -288,22 +271,6 @@
       const full = await (await api(`gists/${g.id}`)).json();
       return { id: full.id, url: full.html_url, days: JSON.parse(full.files[FILE].content || "{}").days || [] };
     } catch { return null; }
-  }
-
-  async function mergedFor(login, days) {
-    const from = iso(new Date(Date.now() - (days - 1) * 864e5));
-    const q = `author:${login} is:pr is:merged merged:>=${from} -user:${login}`;
-    try {
-      const r = await api(`search/issues?q=${encodeURIComponent(q)}&per_page=1`);
-      if (!r.ok) return null;
-      const n = Number((await r.json()).total_count);
-      return Number.isFinite(n) ? { count: n, url: `https://github.com/search?type=pullrequests&q=${encodeURIComponent(q)}` } : null;
-    } catch { return null; }
-  }
-
-  async function merged(login) {
-    const [a, b] = await Promise.all(SPANS.map(([days]) => mergedFor(login, days)));
-    return a || b ? { [SPANS[0][0]]: a, [SPANS[1][0]]: b } : null;
   }
 
   // With no ?u= in the address, the page opens on the pinned card (the person who built ShowMerit). Its data is
@@ -324,8 +291,8 @@
     const person = await r.json();
     const login = /^[a-z\d-]{1,39}$/i.test(person.login || "") ? person.login : user;
     const before = resetAt;
-    const [gh, laptop, pr] = await Promise.all([claudeCommits(login), laptopGist(login), merged(login)]);
-    const data = { login, avatar: person.avatar_url, gh, laptop, merged: pr };
+    const [gh, laptop] = await Promise.all([claudeCommits(login), laptopGist(login)]);
+    const data = { login, avatar: person.avatar_url, gh, laptop };
     if (resetAt === before && gh) try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch { /* fine without it */ }
     return data;
   }
@@ -345,13 +312,13 @@
     try {
       const data = pinned ? await pinnedData() : await gather(user);
       if (data.missing) { say(`There's no GitHub user called ${user}.`); return; }
-      const { login, avatar, gh, laptop, merged: pr } = data;
+      const { login, avatar, gh, laptop } = data;
       const hasCommits = gh && gh.commits.length > 0, hasLaptop = laptop && laptop.days.length > 0;
       if (!hasCommits && !hasLaptop) {
         say(`No public commits co-written with Claude for ${login} in the last 12 months yet. Claude Code adds a "Co-Authored-By: Claude" line to commits it helps with, so the card fills in as you push them.`);
         return;
       }
-      const state = { who: login, login, avatar, gh: hasCommits ? gh : null, laptop: hasLaptop ? laptop : null, merged: pr, span: SPANS[0][0] };
+      const state = { who: login, login, avatar, gh: hasCommits ? gh : null, laptop: hasLaptop ? laptop : null, span: SPANS[0][0] };
       const recent = year([], [], SPANS[0][0])[0].date;     // start on 3 months, or 12 if nothing happened lately
       if (!(gh && gh.commits.some((c) => c.date >= recent)) && !(laptop && laptop.days.some((d) => String(d.date) >= recent))) state.span = SPANS[1][0];
       const sharing = share(login, hasLaptop ? laptop.id : null);
