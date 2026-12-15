@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "global": { "type": "object" },
+    "replicas": { "type": "integer", "minimum": 1 },
+    "logLevel": { "$ref": "app-values.json#/$defs/logLevel" },
+    "port": { "$ref": "app-values.json#/$defs/port" }
+  }
+}

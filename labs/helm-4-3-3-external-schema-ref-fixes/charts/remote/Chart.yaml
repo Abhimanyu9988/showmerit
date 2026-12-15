@@ -1,0 +1,5 @@
+apiVersion: v2
+name: web
+description: A small nginx chart whose values are checked by values.schema.json
+type: application
+version: 0.1.0

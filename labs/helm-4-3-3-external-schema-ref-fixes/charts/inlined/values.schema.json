@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "global": {
+      "type": "object"
+    },
+    "replicas": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "logLevel": {
+      "$ref": "#/$defs/app-values.logLevel"
+    },
+    "port": {
+      "$ref": "#/$defs/app-values.port"
+    }
+  },
+  "$defs": {
+    "app-values.logLevel": {
+      "type": "string",
+      "enum": [
+        "debug",
+        "info",
+        "warn",
+        "error"
+      ]
+    },
+    "app-values.port": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    }
+  }
+}
