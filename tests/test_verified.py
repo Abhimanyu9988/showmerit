@@ -65,6 +65,10 @@ check("checker: a failure keeps only the step heading, redacted",
 check("checker: a check that can't start on the runner has no verdict, not a failure",
       checker.outcome("x", "pinned", "failure", "pulling image\ncannot run here: set GH_TOKEN\n")["passed"] is None
       and checker.outcome("x", "pinned", "failure", "cannot run here: set GH_TOKEN\nCHECK FAILED")["passed"] is False)
+check("checker: a refused download has no verdict, a missing file or a failed check is a failure",
+      checker.outcome("x", "pinned", "failure", "[FATAL] Could not transfer artifact a:b:pom:1 from central")["passed"] is None
+      and checker.outcome("x", "pinned", "failure", "Could not find artifact a:b:pom:1 in central")["passed"] is False
+      and checker.outcome("x", "pinned", "failure", "429 Too Many Requests\nCHECK FAILED: no spans")["passed"] is False)
 check("checker: a check stopped by the runner has no verdict, not a failure",
       checker.outcome("x", "pinned", "cancelled", "")["passed"] is None and checker.outcome("x", "pinned", "success", "")["passed"] is True)
 

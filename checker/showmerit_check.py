@@ -23,6 +23,8 @@ VERSION_ARG = re.compile(r"--version[ =]\"?(\$\{?\w+\}?|\d+\.\d+\.\d+)\"?")
 IMAGE_RX = re.compile(r"(?:\bimage:\s*|\bimage\s*=\s*|--image[= ])[\"']?((?:[a-z0-9.-]+\.[a-z]{2,}/)?[a-z0-9][a-z0-9._/-]*):(\d[\w.-]*)")
 TAG_RX = re.compile(r"(\d+(?:[._]\d+)*)((?:-[a-z0-9.]+)*)")
 FAILED_LINE = re.compile(r"CHECK FAILED|HERO_RESULT: not_|error|fail|refused|denied|timed out|not found|exception", re.I)
+# A server that refused or dropped a download, as shared runners often see. A file that no longer exists isn't one of these.
+NO_DOWNLOAD = re.compile(r"Could not transfer artifact|toomanyrequests|429 Too Many Requests", re.I)
 SAFE = re.compile(r"(?:(?:k8s|steps)/)?[a-z0-9][a-z0-9_.-]{0,60}\.(?:tf|sh|ya?ml|json|tpl|md|py|txt|tsv|conf|env)", re.I)
 
 def fetch(url, headers=None, method="GET", timeout=30):
@@ -307,9 +309,12 @@ def prepare(root, entry, which, dest):
 def outcome(lab, which, result, log):
     """result is the check step's outcome. Only success and failure are verdicts; a check that was cancelled or ran out
     of time has no result (passed None), so the page never calls a lab broken because the runner stopped it. Nor does a
-    check that says it can't start here: its last line is "cannot run here: <what it needs>"."""
+    check that says it can't start here (its last line is "cannot run here: <what it needs>") or one that a download server
+    turned away. The workflow runs a failed check twice, so a failure here is the second in a row."""
     passed = {"success": True, "failure": False}.get(result)
     last = (log.strip().splitlines() or [""])[-1]
+    if passed is False and "CHECK FAILED" not in log and NO_DOWNLOAD.search(log):
+        return {"lab": lab, "set": which, "passed": None, "step": "a download server refused the runner"}
     if passed is False and last.startswith("cannot run here: "):
         return {"lab": lab, "set": which, "passed": None, "step": "couldn't start on this runner"}
     step = "" if passed else ("didn't finish in time" if passed is None else failure(log)[0])
