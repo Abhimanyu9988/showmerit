@@ -1,0 +1,19 @@
+step	app	sync	health	log_level_in_cluster	ready	condition
+1-old-argo	remote	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+1-old-argo	inlined	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+1-old-argo	bundled	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+2-upgraded	remote	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+2-upgraded	inlined	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+2-upgraded	bundled	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+3-hard-refresh	remote	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+3-hard-refresh	inlined	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+3-hard-refresh	bundled	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+4-skip-on-remote	remote	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+4-skip-on-remote	inlined	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+4-skip-on-remote	bundled	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+5-typo	remote	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+5-typo	inlined	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+5-typo	bundled	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+6-fixed-value	remote	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+6-fixed-value	inlined	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+6-fixed-value	bundled	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 

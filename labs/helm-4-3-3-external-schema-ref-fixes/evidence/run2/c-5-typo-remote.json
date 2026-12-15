@@ -1,0 +1,23 @@
+{
+  "sync": "Unknown",
+  "health": {
+    "lastTransitionTime": "2026-12-15T12:52:03Z",
+    "status": "Unknown"
+  },
+  "conditions": [
+    {
+      "lastTransitionTime": "2026-12-15T12:52:03Z",
+      "message": "Application referencing project default which does not exist",
+      "type": "InvalidSpecError"
+    }
+  ],
+  "helm": {
+    "parameters": [
+      {
+        "name": "logLevel",
+        "value": "verbos"
+      }
+    ],
+    "skipSchemaValidation": true
+  }
+}

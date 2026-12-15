@@ -1,0 +1,108 @@
+$ helm-v4.3.2 template app immich --set immich.persistence.library.existingClaim=library   (released)
+exit 0
+
+$ helm-v4.3.2 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2   (released)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+immich:
+- at '/server/controllers/main/replicaz': false schema
+
+
+$ helm-v4.3.2 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2 --skip-schema-validation   (released)
+exit 0
+
+$ helm-v4.3.3 template app immich --set immich.persistence.library.existingClaim=library   (released)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+immich:
+failing loading "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json
+
+$ helm-v4.3.3 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2   (released)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+immich:
+failing loading "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json
+
+$ helm-v4.3.3 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2 --skip-schema-validation   (released)
+exit 0
+
+$ helm-v3.22.1 template app immich --set immich.persistence.library.existingClaim=library   (released)
+exit 0
+
+$ helm-v3.22.1 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2   (released)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+immich:
+- at '/server/controllers/main/replicaz': false schema
+
+
+$ helm-v3.22.1 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2 --skip-schema-validation   (released)
+exit 0
+
+$ helm-v3.22.2 template app immich --set immich.persistence.library.existingClaim=library   (released)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+immich:
+failing loading "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json
+
+$ helm-v3.22.2 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2   (released)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+immich:
+failing loading "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json
+
+$ helm-v3.22.2 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2 --skip-schema-validation   (released)
+exit 0
+
+$ helm-v4.3.2 template app immich --set immich.persistence.library.existingClaim=library   (fixed)
+exit 0
+
+$ helm-v4.3.2 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2   (fixed)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+immich:
+- at '/server/controllers/main/replicaz': false schema
+
+
+$ helm-v4.3.2 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2 --skip-schema-validation   (fixed)
+exit 0
+
+$ helm-v4.3.3 template app immich --set immich.persistence.library.existingClaim=library   (fixed)
+exit 0
+
+$ helm-v4.3.3 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2   (fixed)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+immich:
+- at '/server/controllers/main/replicaz': false schema
+
+
+$ helm-v4.3.3 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2 --skip-schema-validation   (fixed)
+exit 0
+
+$ helm-v3.22.1 template app immich --set immich.persistence.library.existingClaim=library   (fixed)
+exit 0
+
+$ helm-v3.22.1 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2   (fixed)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+immich:
+- at '/server/controllers/main/replicaz': false schema
+
+
+$ helm-v3.22.1 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2 --skip-schema-validation   (fixed)
+exit 0
+
+$ helm-v3.22.2 template app immich --set immich.persistence.library.existingClaim=library   (fixed)
+exit 0
+
+$ helm-v3.22.2 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2   (fixed)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+immich:
+- at '/server/controllers/main/replicaz': false schema
+
+
+$ helm-v3.22.2 template app immich --set immich.persistence.library.existingClaim=library --set server.controllers.main.replicaz=2 --skip-schema-validation   (fixed)
+exit 0
+

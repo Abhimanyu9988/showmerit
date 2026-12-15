@@ -1,0 +1,298 @@
+== versions
+   v4.3.2 (8346aaa55e7161f7c547212d0a87f01367976727)
+   v4.3.3 (cd79a8946f4c14b5c153fe988f14d0b2fe32f11c)
+   v3.22.1 (d6c1a0e4027caa6abc7892e7ea9f0cda7447baa3)
+   v3.22.2 (408a02119ceab973b89c93f17bd2b00400dc9ae5)
+   Python 3.14.4, Linux 7.0.0-1020-azure, started 2026-12-15T12:51:12Z
+
+== A. one small chart, five ways to write the same schema (helm template)
+   downloading https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+work/inlined-again/values.schema.json: 2 external $refs, 2 definitions copied, 642 -> 650 bytes
+v4.3.2	remote	good	0	LOG_LEVEL, value: "info"
+v4.3.2	remote	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v4.3.2	remote	typo+skip	0	LOG_LEVEL, value: "verbos"
+v4.3.2	sibling	good	1	failing loading "file:///app-values.json": open /app-values.json: no such file or directory
+v4.3.2	sibling	typo	1	failing loading "file:///app-values.json": open /app-values.json: no such file or directory
+v4.3.2	sibling	typo+skip	0	LOG_LEVEL, value: "verbos"
+v4.3.2	inlined	good	0	LOG_LEVEL, value: "info"
+v4.3.2	inlined	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v4.3.2	inlined	typo+skip	0	LOG_LEVEL, value: "verbos"
+v4.3.2	bundled	good	0	LOG_LEVEL, value: "info"
+v4.3.2	bundled	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v4.3.2	bundled	typo+skip	0	LOG_LEVEL, value: "verbos"
+v4.3.2	bundled-other-id	good	0	LOG_LEVEL, value: "info"
+v4.3.2	bundled-other-id	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v4.3.2	bundled-other-id	typo+skip	0	LOG_LEVEL, value: "verbos"
+v4.3.3	remote	good	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v4.3.3	remote	typo	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v4.3.3	remote	typo+skip	0	LOG_LEVEL, value: "verbos"
+v4.3.3	sibling	good	1	failing loading "file:///app-values.json": external schema $ref resolution is not supported: file:///app-values.json
+v4.3.3	sibling	typo	1	failing loading "file:///app-values.json": external schema $ref resolution is not supported: file:///app-values.json
+v4.3.3	sibling	typo+skip	0	LOG_LEVEL, value: "verbos"
+v4.3.3	inlined	good	0	LOG_LEVEL, value: "info"
+v4.3.3	inlined	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v4.3.3	inlined	typo+skip	0	LOG_LEVEL, value: "verbos"
+v4.3.3	bundled	good	0	LOG_LEVEL, value: "info"
+v4.3.3	bundled	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v4.3.3	bundled	typo+skip	0	LOG_LEVEL, value: "verbos"
+v4.3.3	bundled-other-id	good	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v4.3.3	bundled-other-id	typo	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v4.3.3	bundled-other-id	typo+skip	0	LOG_LEVEL, value: "verbos"
+v3.22.1	remote	good	0	LOG_LEVEL, value: "info"
+v3.22.1	remote	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.22.1	remote	typo+skip	0	LOG_LEVEL, value: "verbos"
+v3.22.1	sibling	good	1	failing loading "file:///app-values.json": open /app-values.json: no such file or directory
+v3.22.1	sibling	typo	1	failing loading "file:///app-values.json": open /app-values.json: no such file or directory
+v3.22.1	sibling	typo+skip	0	LOG_LEVEL, value: "verbos"
+v3.22.1	inlined	good	0	LOG_LEVEL, value: "info"
+v3.22.1	inlined	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.22.1	inlined	typo+skip	0	LOG_LEVEL, value: "verbos"
+v3.22.1	bundled	good	0	LOG_LEVEL, value: "info"
+v3.22.1	bundled	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.22.1	bundled	typo+skip	0	LOG_LEVEL, value: "verbos"
+v3.22.1	bundled-other-id	good	0	LOG_LEVEL, value: "info"
+v3.22.1	bundled-other-id	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.22.1	bundled-other-id	typo+skip	0	LOG_LEVEL, value: "verbos"
+v3.22.2	remote	good	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v3.22.2	remote	typo	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v3.22.2	remote	typo+skip	0	LOG_LEVEL, value: "verbos"
+v3.22.2	sibling	good	1	failing loading "file:///app-values.json": external schema $ref resolution is not supported: file:///app-values.json
+v3.22.2	sibling	typo	1	failing loading "file:///app-values.json": external schema $ref resolution is not supported: file:///app-values.json
+v3.22.2	sibling	typo+skip	0	LOG_LEVEL, value: "verbos"
+v3.22.2	inlined	good	0	LOG_LEVEL, value: "info"
+v3.22.2	inlined	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.22.2	inlined	typo+skip	0	LOG_LEVEL, value: "verbos"
+v3.22.2	bundled	good	0	LOG_LEVEL, value: "info"
+v3.22.2	bundled	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.22.2	bundled	typo+skip	0	LOG_LEVEL, value: "verbos"
+v3.22.2	bundled-other-id	good	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v3.22.2	bundled-other-id	typo	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v3.22.2	bundled-other-id	typo+skip	0	LOG_LEVEL, value: "verbos"
+-- helm lint on the chart with the remote $ref
+   v4.3.2 lint exit 0: 
+   v4.3.3 lint exit 1: [ERROR] values.yaml: failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.jso
+   v3.22.1 lint exit 0: 
+   v3.22.2 lint exit 1: [ERROR] values.yaml: failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.jso
+
+== B. three published charts
+a7743d433fe99d23503c7ba7a749799dd97e32cb517d14b5976fc23e2e901f2b  immich-0.13.4.tgz
+df65cfeab39768fdc0d2ad7492389a95f1fb48296f3a7d94c3768e72e8d0cb3b  authelia-0.11.23.tgz
+e31f0d3de51ac47db5d992386499ce4842b43f6470c2fadfb24fe2d32f2c0d0c  dagster-user-deployments-1.13.31.tgz
+-- helm-schema-refs.py list, on the downloaded archives
+   immich: exit 1, 1 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
+      immich/values.schema.json: 1 x https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json
+      1 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
+   authelia: exit 1, 7 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
+      authelia/values.schema.json: 7 x https://charts.authelia.com/definitions.json
+      7 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
+   dagster-user-deployments: exit 1, 18 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
+      dagster-user-deployments/values.schema.json: 18 x https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json
+      18 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
+-- helm-schema-refs.py inline, on a copy
+   immich: 25 files downloaded once
+      work/fixed/immich/values.schema.json: 1 external $refs, 134 definitions copied, 2952 -> 283743 bytes
+      after: 0 external $refs
+CHECK FAILED: inline authelia
+   authelia: 1 files downloaded once
+      Traceback (most recent call last):
+        File "/home/runner/work/showmerit/showmerit/labs/helm-4-3-3-external-schema-ref-fixes/helm-schema-refs.py", line 197, in <module>
+          main()
+          ~~~~^^
+        File "/home/runner/work/showmerit/showmerit/labs/helm-4-3-3-external-schema-ref-fixes/helm-schema-refs.py", line 188, in main
+          n = inline(schema)
+        File "/home/runner/work/showmerit/showmerit/labs/helm-4-3-3-external-schema-ref-fixes/helm-schema-refs.py", line 125, in inline
+          s["$ref"] = "#/$defs/" + name_for(target)
+                                   ~~~~~~~~^^^^^^^^
+        File "/home/runner/work/showmerit/showmerit/labs/helm-4-3-3-external-schema-ref-fixes/helm-schema-refs.py", line 101, in name_for
+          node, start = point(load(url), fragment, url)
+                              ~~~~^^^^^
+        File "/home/runner/work/showmerit/showmerit/labs/helm-4-3-3-external-schema-ref-fixes/helm-schema-refs.py", line 63, in load
+          with urllib.request.urlopen(url, timeout=30) as r:
+               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+        File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+          return opener.open(url, data, timeout)
+                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+        File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+          response = meth(req, response)
+        File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+          response = self.parent.error(
+              'http', request, response, code, msg, hdrs)
+        File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+          return self._call_chain(*args)
+                 ~~~~~~~~~~~~~~~~^^^^^^^
+        File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+          result = func(*args)
+        File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+          raise HTTPError(req.full_url, code, msg, hdrs, fp)
+      urllib.error.HTTPError: HTTP Error 403: Forbidden
+      after: 7 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
+   dagster-user-deployments: 1 files downloaded once
+      work/fixed/dagster-user-deployments/values.schema.json: 18 external $refs, 94 definitions copied, 25359 -> 157286 bytes
+      after: 0 external $refs
+immich	released	v4.3.2	good	0	285	
+immich	released	v4.3.2	bad	1	0	- at '/server/controllers/main/replicaz': false schema
+immich	released	v4.3.2	bad+skip	0	285	
+immich	released	v4.3.3	good	1	0	failing loading "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json
+immich	released	v4.3.3	bad	1	0	failing loading "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json
+immich	released	v4.3.3	bad+skip	0	285	
+immich	released	v3.22.1	good	0	247	
+immich	released	v3.22.1	bad	1	0	- at '/server/controllers/main/replicaz': false schema
+immich	released	v3.22.1	bad+skip	0	247	
+immich	released	v3.22.2	good	1	0	failing loading "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json
+immich	released	v3.22.2	bad	1	0	failing loading "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json
+immich	released	v3.22.2	bad+skip	0	247	
+immich	fixed	v4.3.2	good	0	285	
+immich	fixed	v4.3.2	bad	1	0	- at '/server/controllers/main/replicaz': false schema
+immich	fixed	v4.3.2	bad+skip	0	285	
+immich	fixed	v4.3.3	good	0	285	
+immich	fixed	v4.3.3	bad	1	0	- at '/server/controllers/main/replicaz': false schema
+immich	fixed	v4.3.3	bad+skip	0	285	
+immich	fixed	v3.22.1	good	0	247	
+immich	fixed	v3.22.1	bad	1	0	- at '/server/controllers/main/replicaz': false schema
+immich	fixed	v3.22.1	bad+skip	0	247	
+immich	fixed	v3.22.2	good	0	247	
+immich	fixed	v3.22.2	bad	1	0	- at '/server/controllers/main/replicaz': false schema
+immich	fixed	v3.22.2	bad+skip	0	247	
+authelia	released	v4.3.2	good	0	344	
+authelia	released	v4.3.2	bad	1	0	- at '/pod/autoscaling/behavior': got string, want object
+authelia	released	v4.3.2	bad+skip	0	344	
+authelia	released	v4.3.3	good	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+authelia	released	v4.3.3	bad	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+authelia	released	v4.3.3	bad+skip	0	344	
+authelia	released	v3.22.1	good	0	341	
+authelia	released	v3.22.1	bad	1	0	- at '/pod/autoscaling/behavior': got string, want object
+authelia	released	v3.22.1	bad+skip	0	341	
+authelia	released	v3.22.2	good	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+authelia	released	v3.22.2	bad	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+authelia	released	v3.22.2	bad+skip	0	341	
+authelia	fixed	v4.3.2	good	0	344	
+authelia	fixed	v4.3.2	bad	1	0	- at '/pod/autoscaling/behavior': got string, want object
+authelia	fixed	v4.3.2	bad+skip	0	344	
+authelia	fixed	v4.3.3	good	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+authelia	fixed	v4.3.3	bad	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+authelia	fixed	v4.3.3	bad+skip	0	344	
+authelia	fixed	v3.22.1	good	0	341	
+authelia	fixed	v3.22.1	bad	1	0	- at '/pod/autoscaling/behavior': got string, want object
+authelia	fixed	v3.22.1	bad+skip	0	341	
+authelia	fixed	v3.22.2	good	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+authelia	fixed	v3.22.2	bad	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+authelia	fixed	v3.22.2	bad+skip	0	341	
+dagster-user-deployments	released	v4.3.2	good	0	216	
+dagster-user-deployments	released	v4.3.2	bad	1	0	- at '/imagePullSecrets/0/name': got number, want string
+dagster-user-deployments	released	v4.3.2	bad+skip	0	216	
+dagster-user-deployments	released	v4.3.3	good	1	0	failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json
+dagster-user-deployments	released	v4.3.3	bad	1	0	failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json
+dagster-user-deployments	released	v4.3.3	bad+skip	0	216	
+dagster-user-deployments	released	v3.22.1	good	0	211	
+dagster-user-deployments	released	v3.22.1	bad	1	0	- at '/imagePullSecrets/0/name': got number, want string
+dagster-user-deployments	released	v3.22.1	bad+skip	0	211	
+dagster-user-deployments	released	v3.22.2	good	1	0	failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json
+dagster-user-deployments	released	v3.22.2	bad	1	0	failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json
+dagster-user-deployments	released	v3.22.2	bad+skip	0	211	
+dagster-user-deployments	fixed	v4.3.2	good	0	216	
+dagster-user-deployments	fixed	v4.3.2	bad	1	0	- at '/imagePullSecrets/0/name': got number, want string
+dagster-user-deployments	fixed	v4.3.2	bad+skip	0	216	
+dagster-user-deployments	fixed	v4.3.3	good	0	216	
+dagster-user-deployments	fixed	v4.3.3	bad	1	0	- at '/imagePullSecrets/0/name': got number, want string
+dagster-user-deployments	fixed	v4.3.3	bad+skip	0	216	
+dagster-user-deployments	fixed	v3.22.1	good	0	211	
+dagster-user-deployments	fixed	v3.22.1	bad	1	0	- at '/imagePullSecrets/0/name': got number, want string
+dagster-user-deployments	fixed	v3.22.1	bad+skip	0	211	
+dagster-user-deployments	fixed	v3.22.2	good	0	211	
+dagster-user-deployments	fixed	v3.22.2	bad	1	0	- at '/imagePullSecrets/0/name': got number, want string
+dagster-user-deployments	fixed	v3.22.2	bad+skip	0	211	
+-- same manifests? released chart on the old Helm vs fixed chart on the new one
+   immich: v4.3.2 released = v4.3.3 fixed, 285 lines
+   immich: v3.22.1 released = v3.22.2 fixed, 247 lines
+CHECK FAILED: authelia: v4.3.2 and v4.3.3 manifests differ
+CHECK FAILED: authelia: v3.22.1 and v3.22.2 manifests differ
+   dagster-user-deployments: v4.3.2 released = v4.3.3 fixed, 216 lines
+   dagster-user-deployments: v3.22.1 released = v3.22.2 fixed, 211 lines
+-- the immich typo, replicaz=2 for replicas=2, on 4.3.3 with --skip-schema-validation
+   plain: 248 lines, replicas:  replicas: 1  replicas: 1 
+   typo: 248 lines, replicas:  replicas: 1  replicas: 1 
+   right: 248 lines, replicas:  replicas: 1  replicas: 2 
+   typo and plain are the same manifest: the typo was dropped without a word
+-- no network at all (docker run --network none)
+   immich released v4.3.2: exit 1 failing loading "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": HTTP request failed for https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json: Get "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": dial tcp: lookup raw.githubuserconte
+   immich fixed v4.3.3: exit 0 285 lines
+   authelia released v4.3.2: exit 1 failing loading "https://charts.authelia.com/definitions.json": HTTP request failed for https://charts.authelia.com/definitions.json: Get "https://charts.authelia.com/definitions.json": dial tcp: lookup charts.authelia.com on 168.63.129.16:53: dial udp 168.63.129.16:53: connect: network is unreachable
+   authelia fixed v4.3.3: exit 1 failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+   dagster-user-deployments released v4.3.2: exit 1 failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": HTTP request failed for https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json: Get "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": dial tcp: lookup raw.githubusercontent.com on 168.63.129.16:53: dial udp 168.63.1
+   dagster-user-deployments fixed v4.3.3: exit 0 216 lines
+-- seconds for helm template, 10 renders each
+   immich	v4.3.2	released	0.29	0.26	0.31
+   immich	v4.3.3	fixed	0.21	0.20	0.21
+   authelia	v4.3.2	released	0.12	0.11	0.15
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bin/helm-v4.3.3', 'template', 'app', 'work/fixed/authelia', '--kube-version', '1.34.0']' returned non-zero exit status 1.
+
+== C. Argo CD v3.6.4 -> v3.6.6, three Applications from https://github.com/Abhimanyu9988/showmerit @ lab/helm-4-3-3-schema-ref
+Warning: unrecognized format "int64"
+Warning: spec.SessionAffinity is ignored for headless services
+   Argo CD image quay.io/argoproj/argocd:v3.6.4, its Helm: v4.3.2+g8346aaa
+-- 1. on v3.6.4
+1-old-argo	remote	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+1-old-argo	inlined	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+1-old-argo	bundled	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+Warning: spec.SessionAffinity is ignored for headless services
+   Argo CD image quay.io/argoproj/argocd:v3.6.6, its Helm: v4.3.3+gcd79a89
+-- 2. upgraded to v3.6.6, 30 s later, nothing else touched
+2-upgraded	remote	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+2-upgraded	inlined	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+2-upgraded	bundled	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+-- 3. after a hard refresh
+3-hard-refresh	remote	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+3-hard-refresh	inlined	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+3-hard-refresh	bundled	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+-- 4. skipSchemaValidation: true on the app with the remote $ref
+4-skip-on-remote	remote	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+4-skip-on-remote	inlined	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+4-skip-on-remote	bundled	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+-- 5. somebody sets logLevel to verbos on all three
+5-typo	remote	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+5-typo	inlined	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+5-typo	bundled	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+-- 6. the typo fixed: warn
+6-fixed-value	remote	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+6-fixed-value	inlined	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+6-fixed-value	bundled	Unknown	Unknown			InvalidSpecError: Application referencing project default which does not exist 
+
+== the results the README and article rest on
+   ok    v4.3.2: remote $ref renders, and the typo is refused
+   ok    v3.22.1: remote $ref renders, and the typo is refused
+   ok    v4.3.3: remote $ref refused
+   ok    v4.3.3: inlined renders, and the typo is refused
+   ok    v4.3.3: bundled renders, and the typo is refused
+   ok    v4.3.3: skip renders the typo
+   ok    v4.3.3: sibling file and bundled copy with another $id refused
+   ok    v3.22.2: remote $ref refused
+   ok    v3.22.2: inlined renders, and the typo is refused
+   ok    v3.22.2: bundled renders, and the typo is refused
+   ok    v3.22.2: skip renders the typo
+   ok    v3.22.2: sibling file and bundled copy with another $id refused
+   ok    v4.3.2: sibling file refused too
+   ok    v3.22.1: sibling file refused too
+   ok    immich: released renders on v4.3.2, refused on v4.3.3; fixed renders on v4.3.3
+   ok    immich: bad value refused with the same words on v4.3.2 released and v4.3.3 fixed: - at '/server/controllers/main/replicaz': false schema
+   ok    immich: released renders on v3.22.1, refused on v3.22.2; fixed renders on v3.22.2
+   ok    immich: bad value refused with the same words on v3.22.1 released and v3.22.2 fixed: - at '/server/controllers/main/replicaz': false schema
+   WRONG authelia: released renders on v4.3.2, refused on v4.3.3; fixed renders on v4.3.3
+   WRONG authelia: bad value refused with the same words on v4.3.2 released and v4.3.3 fixed: failing loading "https://charts.authelia.com/definitions.json": external schema $ref resol
+   WRONG authelia: released renders on v3.22.1, refused on v3.22.2; fixed renders on v3.22.2
+   WRONG authelia: bad value refused with the same words on v3.22.1 released and v3.22.2 fixed: failing loading "https://charts.authelia.com/definitions.json": external schema $ref resol
+   ok    dagster-user-deployments: released renders on v4.3.2, refused on v4.3.3; fixed renders on v4.3.3
+   ok    dagster-user-deployments: bad value refused with the same words on v4.3.2 released and v4.3.3 fixed: - at '/imagePullSecrets/0/name': got number, want string
+   ok    dagster-user-deployments: released renders on v3.22.1, refused on v3.22.2; fixed renders on v3.22.2
+   ok    dagster-user-deployments: bad value refused with the same words on v3.22.1 released and v3.22.2 fixed: - at '/imagePullSecrets/0/name': got number, want string
+   WRONG Argo CD: all three Synced and Healthy before the upgrade
+   WRONG Argo CD: after the refresh only the remote one can't be compared
+   WRONG Argo CD: skipSchemaValidation brings it back
+   WRONG Argo CD: the typo is deployed with skip, held back by the other two
+   WRONG Argo CD: all three run warn at the end
+
+CHECK FAILED, see above

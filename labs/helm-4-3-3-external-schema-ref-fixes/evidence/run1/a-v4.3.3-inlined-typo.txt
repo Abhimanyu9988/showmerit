@@ -1,0 +1,6 @@
+$ helm-v4.3.3 template web inlined --set logLevel=verbos
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+web:
+- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+

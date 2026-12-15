@@ -1,0 +1,2 @@
+dagster-user-deployments/values.schema.json: 18 x https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json
+18 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
