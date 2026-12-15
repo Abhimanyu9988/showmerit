@@ -3,7 +3,7 @@
    v4.3.3 (cd79a8946f4c14b5c153fe988f14d0b2fe32f11c)
    v3.22.1 (d6c1a0e4027caa6abc7892e7ea9f0cda7447baa3)
    v3.22.2 (408a02119ceab973b89c93f17bd2b00400dc9ae5)
-   Python 3.14.4, Linux 7.0.0-1020-azure, started 2026-12-15T13:28:23Z
+   Python 3.14.4, Linux 7.0.0-1020-azure, started 2026-12-15T13:39:39Z
 
 == A. one small chart, five ways to write the same schema (helm template)
    downloading https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
@@ -73,11 +73,35 @@ v3.22.2	bundled-other-id	typo+skip	0	LOG_LEVEL, value: "verbos"
    v4.3.3 lint exit 1: [ERROR] values.yaml: failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.jso
    v3.22.1 lint exit 0: 
    v3.22.2 lint exit 1: [ERROR] values.yaml: failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.jso
+-- helm-schema-refs.py on the file next to the schema, and on a subchart packed as charts/web-0.1.0.tgz
+   work/sibling-fixed/values.schema.json: 2 external $refs, 2 definitions copied, 346 -> 650 bytes
+   parent holds: web-0.1.0.tgz
+   list: charts/web/values.schema.json: 2 x https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+   list: 2 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
+   work/parent-fixed/charts/web/values.schema.json: 2 external $refs, 2 definitions copied, 642 -> 650 bytes
+v4.3.3	sibling-fixed	good	0	LOG_LEVEL, value: "info"
+v4.3.3	sibling-fixed	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v4.3.3	parent	good	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v4.3.3	parent	typo	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v4.3.3	parent-fixed	good	0	LOG_LEVEL, value: "info"
+v4.3.3	parent-fixed	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.22.2	sibling-fixed	good	0	LOG_LEVEL, value: "info"
+v3.22.2	sibling-fixed	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.22.2	parent	good	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v3.22.2	parent	typo	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v3.22.2	parent-fixed	good	0	LOG_LEVEL, value: "info"
+v3.22.2	parent-fixed	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
 
 == B. three published charts
+   $ helm pull oci://ghcr.io/immich-app/immich-charts/immich --version 0.13.4
 a7743d433fe99d23503c7ba7a749799dd97e32cb517d14b5976fc23e2e901f2b  immich-0.13.4.tgz
+   $ helm pull authelia --repo https://charts.authelia.com --version 0.11.23
 df65cfeab39768fdc0d2ad7492389a95f1fb48296f3a7d94c3768e72e8d0cb3b  authelia-0.11.23.tgz
+   $ helm pull dagster-user-deployments --repo https://dagster-io.github.io/helm --version 1.13.31
 e31f0d3de51ac47db5d992386499ce4842b43f6470c2fadfb24fe2d32f2c0d0c  dagster-user-deployments-1.13.31.tgz
+   immich is rendered with: --set immich.persistence.library.existingClaim=library; its wrong value: server.controllers.main.replicaz=2
+   authelia is rendered with: its default values; its wrong value: pod.autoscaling.behavior=fast
+   dagster-user-deployments is rendered with: its default values; its wrong value: imagePullSecrets[0].name=5
 -- helm-schema-refs.py list, on the downloaded archives
    immich: exit 1, 1 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
       immich/values.schema.json: 1 x https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json
@@ -190,12 +214,12 @@ dagster-user-deployments	fixed	v3.22.2	bad+skip	0	211
    dagster-user-deployments released v4.3.2: exit 1 failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": HTTP request failed for https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json: Get "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": dial tcp: lookup raw.githubusercontent.com on 168.63.129.16:53: dial udp 168.63.1
    dagster-user-deployments fixed v4.3.3: exit 0 216 lines
 -- seconds for helm template, 10 renders each
-   immich	v4.3.2	released	0.53	0.44	0.59
-   immich	v4.3.3	fixed	0.16	0.16	0.17
-   authelia	v4.3.2	released	0.13	0.11	0.15
-   authelia	v4.3.3	fixed	0.06	0.06	0.06
-   dagster-user-deployments	v4.3.2	released	0.16	0.13	0.17
-   dagster-user-deployments	v4.3.3	fixed	0.04	0.04	0.05
+   immich	v4.3.2	released	0.37	0.31	0.39
+   immich	v4.3.3	fixed	0.22	0.21	0.23
+   authelia	v4.3.2	released	0.15	0.13	0.18
+   authelia	v4.3.3	fixed	0.10	0.09	0.11
+   dagster-user-deployments	v4.3.2	released	0.14	0.13	0.16
+   dagster-user-deployments	v4.3.3	fixed	0.06	0.06	0.06
 
 == C. Argo CD v3.6.4 -> v3.6.6, three Applications from https://github.com/Abhimanyu9988/showmerit @ lab/helm-4-3-3-schema-ref
    Argo CD image quay.io/argoproj/argocd:v3.6.4, its Helm: v4.3.2+g8346aaa
@@ -240,6 +264,8 @@ dagster-user-deployments	fixed	v3.22.2	bad+skip	0	211
    ok    v3.22.2: sibling file and bundled copy with another $id refused
    ok    v4.3.2: sibling file refused too
    ok    v3.22.1: sibling file refused too
+   ok    v4.3.3: after inline, the sibling file and the packed subchart render and refuse the typo; the subchart as it was is refused
+   ok    v3.22.2: after inline, the sibling file and the packed subchart render and refuse the typo; the subchart as it was is refused
    ok    immich: released renders on v4.3.2, refused on v4.3.3; fixed renders on v4.3.3
    ok    immich: bad value refused with the same words on v4.3.2 released and v4.3.3 fixed: - at '/server/controllers/main/replicaz': false schema
    ok    immich: released renders on v3.22.1, refused on v3.22.2; fixed renders on v3.22.2
@@ -258,4 +284,4 @@ dagster-user-deployments	fixed	v3.22.2	bad+skip	0	211
    ok    Argo CD: the typo is deployed with skip, held back by the other two
    ok    Argo CD: all three run warn at the end
 
-ALL CHECKS PASSED in 289s
+ALL CHECKS PASSED in 286s

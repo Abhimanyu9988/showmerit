@@ -1,0 +1,13 @@
+helm	chart	values	exit	last_line
+v4.3.3	sibling-fixed	good	0	LOG_LEVEL, value: "info"
+v4.3.3	sibling-fixed	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v4.3.3	parent	good	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v4.3.3	parent	typo	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v4.3.3	parent-fixed	good	0	LOG_LEVEL, value: "info"
+v4.3.3	parent-fixed	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.22.2	sibling-fixed	good	0	LOG_LEVEL, value: "info"
+v3.22.2	sibling-fixed	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.22.2	parent	good	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v3.22.2	parent	typo	1	failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
+v3.22.2	parent-fixed	good	0	LOG_LEVEL, value: "info"
+v3.22.2	parent-fixed	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
