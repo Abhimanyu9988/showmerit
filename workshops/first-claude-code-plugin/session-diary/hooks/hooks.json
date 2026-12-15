@@ -1,0 +1,8 @@
+{
+  "description": "When a session ends, add it to the diary.",
+  "hooks": {
+    "SessionEnd": [
+      { "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/diary.mjs\" save" } ] }
+    ]
+  }
+}
