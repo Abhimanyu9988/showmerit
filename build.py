@@ -413,7 +413,7 @@ def person(profile):
     same = [link["url"] for link in profile["links"]] + ([profile["linkedin_url"]] if profile.get("linkedin_url") else [])
     same += [u for u in profile.get("same_as", []) if u not in same]
     return {"@context": "https://schema.org", "@type": "Person", "@id": f"{SITE}/{profile['slug']}/#person", "name": profile["name"],
-            "description": profile["lede"], "url": f"{SITE}/{profile['slug']}/articles/", "sameAs": same}
+            "url": f"{SITE}/{profile['slug']}/articles/", "sameAs": same}
 
 
 def faq(body):
@@ -428,7 +428,7 @@ def faq(body):
 
 def llms(profile, articles, explained=()):
     lines = ["# ShowMerit", "", "> Enough with outdated docs. ShowMerit runs its guides in a real lab and links the run.", "",
-             f"## {profile['name']}", "", profile["lede"], "", f"- [Rechecks: labs rerun with the newest versions]({SITE}/{profile['slug']}/rechecks/)", "", "## Articles", ""]
+             f"- [Rechecks: labs rerun with the newest versions]({SITE}/{profile['slug']}/rechecks/)", "", "## Articles", ""]
     lines += [f"- [{a['title']}]({SITE}{a['url']}article.md): {a['description']}" for a in articles]
     if explained:
         lines += ["", "## Explained simply", ""]
