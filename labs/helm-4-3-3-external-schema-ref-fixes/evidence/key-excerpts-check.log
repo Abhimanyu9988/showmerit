@@ -111,11 +111,11 @@ dagster-user-deployments	fixed	v4.3.3	bad+skip	0	216
    dagster-user-deployments fixed v4.3.3: exit 0 216 lines
 -- seconds for helm template, 10 renders each
 chart	helm	copy	median_s	min_s	max_s
-immich	v4.3.2	released	0.28	0.26	0.31
-immich	v4.3.3	fixed	0.16	0.16	0.16
-authelia	v4.3.2	released	0.12	0.10	0.15
-authelia	v4.3.3	fixed	0.06	0.06	0.06
-dagster-user-deployments	v4.3.2	released	0.10	0.10	0.11
+immich	v4.3.2	released	0.31	0.29	0.40
+immich	v4.3.3	fixed	0.18	0.18	0.18
+authelia	v4.3.2	released	0.14	0.12	0.16
+authelia	v4.3.3	fixed	0.07	0.07	0.07
+dagster-user-deployments	v4.3.2	released	0.12	0.11	0.13
 dagster-user-deployments	v4.3.3	fixed	0.05	0.05	0.05
 == C. Argo CD: step, app, sync, health, LOG_LEVEL in the cluster, ready pods, condition
    Argo CD image quay.io/argoproj/argocd:v3.6.4, its Helm: v4.3.2+g8346aaa
@@ -139,16 +139,16 @@ step	app	sync	health	log_level_in_cluster	ready	condition
 6-fixed-value	remote	Synced	Healthy	warn	1	 
 6-fixed-value	inlined	Synced	Healthy	warn	1	 
 6-fixed-value	bundled	Synced	Healthy	warn	1	 
-ALL CHECKS PASSED in 250s
+ALL CHECKS PASSED in 297s
 
 ################ run 2 against run 1 (seconds left out)
 every line above is the same in run 2
 run 2 seconds:
 chart	helm	copy	median_s	min_s	max_s
-immich	v4.3.2	released	0.25	0.22	0.28
-immich	v4.3.3	fixed	0.14	0.14	0.15
-authelia	v4.3.2	released	0.11	0.10	0.14
-authelia	v4.3.3	fixed	0.05	0.05	0.06
-dagster-user-deployments	v4.3.2	released	0.09	0.09	0.10
-dagster-user-deployments	v4.3.3	fixed	0.04	0.04	0.04
-ALL CHECKS PASSED in 197s
+immich	v4.3.2	released	0.53	0.44	0.59
+immich	v4.3.3	fixed	0.16	0.16	0.17
+authelia	v4.3.2	released	0.13	0.11	0.15
+authelia	v4.3.3	fixed	0.06	0.06	0.06
+dagster-user-deployments	v4.3.2	released	0.16	0.13	0.17
+dagster-user-deployments	v4.3.3	fixed	0.04	0.04	0.05
+ALL CHECKS PASSED in 289s
