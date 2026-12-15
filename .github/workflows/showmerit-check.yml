@@ -60,7 +60,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.checks != '0'
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 115
     strategy:
       fail-fast: false
       max-parallel: ${{ inputs.max-parallel }}
@@ -82,12 +82,26 @@ jobs:
         run: |
           tool=checker; [ -d .showmerit-tool ] && tool=.showmerit-tool/checker
           python3 -I "$tool/showmerit_check.py" prepare "$LABS" plan.json "$LAB" "$SET" "$RUNNER_TEMP/lab"
-      - name: run the lab's check
+          cp -r "$RUNNER_TEMP/lab" "$RUNNER_TEMP/lab-again"
+      - name: run the lab's check, and once more from a clean start if it fails
         id: check
         continue-on-error: true
-        timeout-minutes: 60
+        timeout-minutes: 100
         shell: bash
-        run: cd "$RUNNER_TEMP/lab" && bash check.sh 2>&1 | tee "$RUNNER_TEMP/check.log"
+        # One failed run can be a busy download server or a slow machine, so a lab is only called broken after two.
+        run: |
+          cd "$RUNNER_TEMP/lab"
+          if bash check.sh 2>&1 | tee "$RUNNER_TEMP/check.log"; then exit 0; fi
+          if tail -n 1 "$RUNNER_TEMP/check.log" | grep -q '^cannot run here: '; then exit 1; fi
+          echo "::warning title=first try failed::$LAB ($SET) failed once, trying again from a clean start"
+          command -v kind >/dev/null && kind delete clusters --all || true
+          docker ps -aq | xargs -r docker rm -f >/dev/null || true
+          sleep 180
+          cd "$RUNNER_TEMP/lab-again"
+          bash check.sh 2>&1 | tee "$RUNNER_TEMP/check.log"
+        env:
+          LAB: ${{ matrix.lab }}
+          SET: ${{ matrix.set }}
       - name: save the result
         if: always()
         env:
