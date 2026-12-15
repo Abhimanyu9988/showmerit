@@ -85,6 +85,10 @@ if tally:                                           # the counts must match the 
     if int(tally[1]) != len(listed) or said != real:
         problems.append(f"main page: says {tally[1]} {said}, the checks page lists {len(listed)} {real}")
 
+for path in SITE.rglob("*.html"):                   # an old saved style.css on a new page looks broken (15 Dec 2026)
+    for url in re.findall(r'(?:href|src)="(/[a-z-]+\.(?:css|js))"', path.read_text()):
+        problems.append(f"{path.relative_to(SITE)}: {url} has no version, so browsers may use an old copy")
+
 for problem in problems:
     print(problem)
 print(f"{len(pages)} pages checked, {len(problems)} problems")
