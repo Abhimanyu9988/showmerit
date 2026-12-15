@@ -13,6 +13,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = "https://api.github.com/repos/Abhimanyu9988/showmerit/contents/showmerit.json?ref=showmerit-results"
 RUN = re.compile(r"https://github\.com/Abhimanyu9988/showmerit/actions/runs/\d+")
+SINCE = "2026-12-15"     # older results could say Broke or Works for a check that never really ran, so they aren't shown
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 LAB = re.compile(r"[a-z0-9][a-z0-9._-]{0,100}")
 WORD = re.compile(r"[A-Za-z0-9][\w .+-]{0,59}")
@@ -49,6 +50,8 @@ def clean(data):
             continue
         if not (isinstance(rec.get("date"), str) and DATE.fullmatch(rec["date"]) and isinstance(rec.get("run"), str)
                 and RUN.fullmatch(rec["run"]) and isinstance(rec.get("has_check"), bool)):
+            continue
+        if rec["date"] < SINCE:
             continue
         title = rec.get("title") if isinstance(rec.get("title"), str) else lab
         kept = {"title": re.sub(r"[<>\"]", "", title)[:160], "date": rec["date"], "run": rec["run"],

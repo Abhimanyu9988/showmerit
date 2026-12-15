@@ -34,6 +34,13 @@ with tempfile.TemporaryDirectory() as d:
             if pin else "echo ok\n")
         (root / lab / "evidence" / "out.json").write_text("{}")
     (root / "c-notes").mkdir()                           # not a lab: no check.sh and no README.md
+    (root / "a-lab" / "steps").mkdir()
+    (root / "a-lab" / "steps" / "01.yaml").write_text("kind: Deployment\n")
+    (root / "a-lab" / "requests.tsv").write_text("case\n")
+    (root / "a-lab" / "odd").mkdir()
+    (root / "a-lab" / "odd" / "input.bin").write_text("x")
+    check("checker: a check gets its steps/ and .tsv files", {"steps/01.yaml", "requests.tsv"} <= {f["path"] for f in checker.lab_files(str(root), "a-lab")})
+    check("checker: files a check won't get are named", checker.left_out(str(root), "a-lab") == ["odd/input.bin"])
     planned = checker.plan(str(root))
     check("checker: a lab is a folder with a check.sh or README.md", [a["lab"] for a in planned] == ["a-lab", "b-lab"])
     check("checker: evidence is not part of a lab", all(f["path"] != "evidence/out.json" for f in checker.lab_files(str(root), "a-lab")))
@@ -47,14 +54,21 @@ with tempfile.TemporaryDirectory() as d:
 
 results = [{"lab": "a-lab", "set": "pinned", "passed": True, "step": ""},
            {"lab": "a-lab", "set": "newest", "passed": False, "step": "start the app"}]
-previous = {"labs": {"old-lab": {"title": "Old", "has_check": False, "date": "2026-12-01", "run": RUN, "commit": "", "trigger": "commit"}}}
-merged = checker.collect(planned[:1], results, previous, RUN, "abc1234", "commit", "2026-12-09")
+previous = {"labs": {"old-lab": {"title": "Old", "has_check": False, "date": "2026-12-15", "run": RUN, "commit": "", "trigger": "commit"}}}
+merged = checker.collect(planned[:1], results, previous, RUN, "abc1234", "commit", "2026-12-16")
 check("checker: labs not run this time keep their last result", "old-lab" in merged["labs"])
 check("checker: this run's result is saved with versions and the failing step",
       merged["labs"]["a-lab"]["newest"] == {"versions": {"agent": "2.34.0"}, "passed": False, "step": "start the app"}
       and merged["labs"]["a-lab"]["pinned"]["passed"] is True)
 check("checker: a failure keeps only the step heading, redacted",
       checker.outcome("x", "pinned", "failure", "== deploy\npassword=hunter2 error\nCHECK FAILED")["step"] == "deploy")
+check("checker: a check that can't start on the runner has no verdict, not a failure",
+      checker.outcome("x", "pinned", "failure", "pulling image\ncannot run here: set GH_TOKEN\n")["passed"] is None
+      and checker.outcome("x", "pinned", "failure", "cannot run here: set GH_TOKEN\nCHECK FAILED")["passed"] is False)
+check("checker: a refused download has no verdict, a missing file or a failed check is a failure",
+      checker.outcome("x", "pinned", "failure", "[FATAL] Could not transfer artifact a:b:pom:1 from central")["passed"] is None
+      and checker.outcome("x", "pinned", "failure", "Could not find artifact a:b:pom:1 in central")["passed"] is False
+      and checker.outcome("x", "pinned", "failure", "429 Too Many Requests\nCHECK FAILED: no spans")["passed"] is False)
 check("checker: a check stopped by the runner has no verdict, not a failure",
       checker.outcome("x", "pinned", "cancelled", "")["passed"] is None and checker.outcome("x", "pinned", "success", "")["passed"] is True)
 
@@ -64,6 +78,7 @@ bad_run = {**good, "run": "https://evil.example/actions/runs/1"}
 cleaned = verified.clean({"labs": {"a-lab": good, "b-lab": bad_run, "BAD LAB": good, "old-lab": previous["labs"]["old-lab"]}})["labs"]
 check("verified: a run link from anywhere else drops the lab", "b-lab" not in cleaned and "BAD LAB" not in cleaned)
 check("verified: good records are kept", set(cleaned) == {"a-lab", "old-lab"})
+check("verified: results from before the checks were fixed are dropped", verified.clean({"labs": {"a-lab": {**good, "date": "2026-12-13"}}})["labs"] == {})
 check("verified: odd text in a step is stripped",
       verified.result({"versions": {}, "passed": False, "step": "<script>x</script> boom"})["step"] == "scriptx/script boom")
 
