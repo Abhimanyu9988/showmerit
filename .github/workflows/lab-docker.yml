@@ -17,6 +17,8 @@ on:
       - "labs/aws-emulator-vs-real-aws-same-script/*.sh"
       - "labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/*.sh"
       - "labs/aws-cli-v2-rust-preview-s3-cp-sync-native-vs-python/*.sh"
+      - "labs/aws-emulator-docker-compose-service-name-tls/*.sh"
+      - "labs/aws-emulator-docker-compose-service-name-tls/*.py"
       - ".github/workflows/lab-docker.yml"
 permissions: { contents: read }
 jobs:

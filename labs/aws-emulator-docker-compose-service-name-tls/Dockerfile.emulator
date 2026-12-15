@@ -1,0 +1,9 @@
+# AWS Emulator in Amazon Linux 2023, installed from the RPM AWS publishes (the same install as the other emulator labs).
+# socat is only for the TLS-to-HTTP front that aws/aws-emulator#23 reports as a workaround; openssl and iproute only to
+# read the certificate and the listening sockets for the evidence.
+FROM amazonlinux:2023
+RUN for i in 1 2 3; do dnf install -y -q procps-ng iproute openssl socat findutils && break; sleep 5; done \
+ && for i in 1 2 3; do dnf install -y -q https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/latest/aws-emulator-x86_64.rpm && break; sleep 5; done \
+ && dnf clean all
+EXPOSE 9297
+CMD ["aws-emulator"]

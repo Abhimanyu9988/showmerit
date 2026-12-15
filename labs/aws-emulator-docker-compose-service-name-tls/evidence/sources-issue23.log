@@ -1,0 +1,13 @@
+aws/aws-emulator issue 23, quoted from the GitHub API (search/issues, body field), read 9 Dec 2026. https://github.com/aws/aws-emulator/issues/23
+Title: Containers can't reach the emulator by service name: the TLS certificate covers only localhost and 127.0.0.1
+Excerpts (verbatim):
+> We run integration tests with Docker Compose. The test container and the emulator are separate services on one Compose network, and the test container reaches the emulator by its service name, for example `https://aws:9297`. This is the usual sidecar layout in CI: GitHub Actions service containers, Compose, Kubernetes sidecars and Testcontainers all work this way.
+> The emulator serves HTTPS only. The certificate it generates at each start has only these subject alternative names:
+> DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1
+> So even when the test container trusts `ca.pem` (shared through a volume, as the Docker guide describes), every SDK call to `https://<service-name>:9297` fails hostname verification. Today the only ways around it are to turn off TLS verification in the SDK, or to put the test container in the emulator's network namespace (`network_mode: service:<emulator>`) so that it can use `127.0.0.1`. The certificate also changes on every start, so it can't be baked into a test image's trust store.
+> 1. An option to add host names or IP addresses to the generated certificate, for example a repeatable `--tls-san aws`.
+> 2. An option to load the certificate and key from files, so a fixed CA can be baked into the test image.
+> 3. An option to also serve plain HTTP on the bound address, for container-to-container traffic on a private network.
+> Option 1 alone covers our case.
+> Workaround we verified: in a custom image, run the emulator on `127.0.0.1:9297` and put `socat TCP-LISTEN:4566,fork,reuseaddr OPENSSL:127.0.0.1:9297,verify=0` in front of it. Clients then use `http://<service-name>:4566`, and KMS, S3 (including presigned GET), SNS and SQS all work through it. The extra package and custom entrypoint, together with having to build and host the image ourselves (#14), are why we haven't adopted the emulator yet.
+> Version: 1.0.322

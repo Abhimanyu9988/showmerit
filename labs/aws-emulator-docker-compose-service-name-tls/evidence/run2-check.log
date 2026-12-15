@@ -1,0 +1,186 @@
+Copy of evidence/run2/run.log (lab-docker.yml run 48304834867), minus file listings and the closing table that repeats each case; plus the --bind 0.0.0.0 warning from emulator.log.
+== build (Amazon Linux 2023: emulator image with the AWS Emulator RPM; client image with AWS CLI v2 and boto3)
+== emulator facts
+   GitHub run: 48304834867 | runner: GitHub Actions 1000009804 | started 2026-12-09T12:47:02Z
+   Version: 1.0.1166
+   Release date: 2026.12.09
+   Commit: 2e7e466d433060585e16a01326de041d1f31e661
+-- aws-emulator --help
+   Usage: <emulator> [OPTIONS]
+     Starts an instance of the AWS Emulator.
+   
+   Global options:
+     -b, --bind <ip>            Address to bind. Default: 127.0.0.1 (EMULATOR_BIND_ADDRESS).
+     -p, --port <port>          Port to listen on; 0 picks a free one. Default: 9297
+                                (EMULATOR_DATA_PORT).
+     -h, --help                 Display this help.
+     -v, --version              Display the emulator version, release date and commit.
+     -t, --telemetry on|off     Usage telemetry for this run. Default: on; off always wins over
+                                EMULATOR_TELEMETRY and the config file, on cannot override them.
+     -a, --auth on|off          Require SigV4 signatures with this run's keys, written to
+                                <port>/emulator_credentials in its home folder. Default: on.
+     --idle-timeout <seconds>   Emulator exits after <seconds> without an API call.
+   
+   Admin routes:
+     GET /__admin/health
+         Return code of 200 indicates emulator working correctly.
+-- listening sockets in the emulator container
+   LISTEN 0      4096   127.0.0.11:34025 0.0.0.0:*
+   LISTEN 0      128     127.0.0.1:9297  0.0.0.0:*
+-- client config file the emulator wrote (/root/.aws/emulator/9297/config)
+   [default]
+   region = us-east-1
+   endpoint_url = https://127.0.0.1:9297
+   ca_bundle = /root/.aws/emulator/9297/ca.pem
+   s3 =
+     signature_version = s3v4
+-- emulator config.toml (if any)
+      (none)
+-- CA certificate: subject alternative names
+   X509v3 Subject Alternative Name: 
+       DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1
+   -- served certificate:
+   subject=CN=rcgen self signed cert
+   issuer=CN=rcgen self signed cert
+   sha256 Fingerprint=13:D1:41:19:FF:0A:2D:5D:90:DE:F4:99:C3:86:74:EA:F3:AA:C5:66:5C:FC:F2:2B:80:F1:D5:31:79:22:CF:D2
+   X509v3 Subject Alternative Name: 
+       DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1
+
+######## case A: client -> https://aws:9297 (verify: ca)
+== case A: endpoint https://aws:9297, TLS verify: ca, container fa55f382c844, python boto3 1.42.97 botocore 1.42.97
+   aws-cli/2.38.0 Python/3.9.25 Linux/7.0.0-1020-azure source/x86_64.amzn.2023
+   name lookup of the endpoint host: 172.18.0.2      aws
+   results:
+     A	curl	health	7	curl: (7) Failed to connect to aws:9297 after 3 ms: Could not connect to server 
+     A	cli	s3.create-bucket	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-a-cli" 
+     A	cli	s3.put-object	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-a-cli/hello.txt" 
+     A	cli	s3.get-object	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/b-a-cli/hello.txt" 
+     A	curl	s3.presigned-get	7	curl: (7) Failed to connect to aws:9297 after 7 ms: Could not connect to server 
+     A	cli	sqs.create-queue	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+     A	cli	sqs.send-message	255	aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+     A	cli	sqs.receive-message	255	 aws: [ERROR]: Could not connect to the endpoint URL: "https://aws:9297/" 
+     A	boto3	s3.create-bucket	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-a-boto3"
+     A	boto3	s3.put-object	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-a-boto3/hello.txt"
+     A	boto3	s3.get-object	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/b-a-boto3/hello.txt"
+     A	boto3	s3.presigned-get	1	URLError: <urlopen error [Errno 111] Connection refused>
+     A	boto3	sqs.create-queue	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+     A	boto3	sqs.send-message	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+     A	boto3	sqs.receive-message	1	EndpointConnectionError: Could not connect to the endpoint URL: "https://aws:9297/"
+
+######## case B: client-ns -> https://127.0.0.1:9297 (verify: ca)
+== case B: endpoint https://127.0.0.1:9297, TLS verify: ca, container b7dc5fc96615, python boto3 1.42.97 botocore 1.42.97
+   aws-cli/2.38.0 Python/3.9.25 Linux/7.0.0-1020-azure source/x86_64.amzn.2023
+   name lookup of the endpoint host: 127.0.0.1       localhost
+   results:
+     B	curl	health	0	ok 
+     B	cli	s3.create-bucket	0	} 
+     B	cli	s3.put-object	0	"bf05832f27577e6fafd4641f857a0b48" 
+     B	cli	s3.get-object	0	bytes match 
+     B	curl	s3.presigned-get	0	presigned GET bytes match (host 127.0.0.1:9297) 
+     B	cli	sqs.create-queue	0	https://127.0.0.1:9297/000000000000/q-b-cli 
+     B	cli	sqs.send-message	0	143f9742-ac50-492e-9e8a-24760cf98cf0 
+     B	cli	sqs.receive-message	0	body matches 
+     B	boto3	s3.create-bucket	0	200
+     B	boto3	s3.put-object	0	"95a779d958a72766a99d159f259f43b5"
+     B	boto3	s3.get-object	0	bytes match
+     B	boto3	s3.presigned-get	0	presigned GET bytes match
+     B	boto3	sqs.create-queue	0	https://127.0.0.1:9297/000000000000/q-b-boto3
+     B	boto3	sqs.send-message	0	5b381ca5-e2ff-42d3-a2aa-94105087a06c
+     B	boto3	sqs.receive-message	0	body matches
+
+== socat front (the workaround in #23): http://aws:4566 -> https://127.0.0.1:9297 inside the emulator container
+   LISTEN 0      5         0.0.0.0:4566  0.0.0.0:*
+   LISTEN 0      4096   127.0.0.11:34025 0.0.0.0:*
+   LISTEN 0      128     127.0.0.1:9297  0.0.0.0:*
+
+######## case C: client -> http://aws:4566 (verify: ca)
+== case C: endpoint http://aws:4566, TLS verify: ca, container d4775515bda1, python boto3 1.42.97 botocore 1.42.97
+   aws-cli/2.38.0 Python/3.9.25 Linux/7.0.0-1020-azure source/x86_64.amzn.2023
+   name lookup of the endpoint host: 172.18.0.2      aws
+   results:
+     C	curl	health	0	ok 
+     C	cli	s3.create-bucket	0	} 
+     C	cli	s3.put-object	0	"db47a6140ff509057564adaf1326b701" 
+     C	cli	s3.get-object	0	bytes match 
+     C	curl	s3.presigned-get	0	presigned GET bytes match (host aws:4566) 
+     C	cli	sqs.create-queue	0	https://127.0.0.1:9297/000000000000/q-c-cli 
+     C	cli	sqs.send-message	0	e995dd2e-177c-4c31-81fc-c69e1da162c9 
+     C	cli	sqs.receive-message	0	body matches 
+     C	boto3	s3.create-bucket	0	200
+     C	boto3	s3.put-object	0	"09dad0553bcfd4602027883937bfdbae"
+     C	boto3	s3.get-object	0	bytes match
+     C	boto3	s3.presigned-get	0	presigned GET bytes match
+     C	boto3	sqs.create-queue	0	https://127.0.0.1:9297/000000000000/q-c-boto3
+     C	boto3	sqs.send-message	0	146944af-5222-4254-adf1-2120695078ff
+     C	boto3	sqs.receive-message	0	body matches
+
+== restart the emulator container (same volume): does the CA certificate change?
+   ca.pem sha256 before restart: 59f97d0d13283850 | after: c85358c042e62fda | changed
+
+== the emulator's own option: start it with --bind 0.0.0.0 (aws-emulator --help: default 127.0.0.1)
+-- command: aws-emulator --bind 0.0.0.0 
+-- listening sockets
+   LISTEN 0      4096   127.0.0.11:42657 0.0.0.0:*
+   LISTEN 0      128       0.0.0.0:9297  0.0.0.0:*
+-- client config file the emulator wrote
+   [default]
+   region = us-east-1
+   endpoint_url = https://127.0.0.1:9297
+   ca_bundle = /root/.aws/emulator/9297/ca.pem
+   s3 =
+     signature_version = s3v4
+-- CA certificate: subject alternative names
+   X509v3 Subject Alternative Name: 
+       DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1
+   -- served certificate:
+   subject=CN=rcgen self signed cert
+   issuer=CN=rcgen self signed cert
+   sha256 Fingerprint=01:55:02:79:89:4F:F2:5E:8D:15:F0:05:47:FD:38:12:DB:1C:C6:51:59:E6:87:EF:2B:3F:BD:D8:E1:C3:D1:6C
+   X509v3 Subject Alternative Name: 
+       DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1
+
+######## case D: client -> https://aws:9297 (verify: ca)
+== case D: endpoint https://aws:9297, TLS verify: ca, container be74a5279d99, python boto3 1.42.97 botocore 1.42.97
+   aws-cli/2.38.0 Python/3.9.25 Linux/7.0.0-1020-azure source/x86_64.amzn.2023
+   name lookup of the endpoint host: 172.18.0.2      aws
+   results:
+     D	curl	health	60	curl: (60) SSL: no alternative certificate subject name matches target hostname 'aws' More details here: https://curl.se/docs/sslcerts.html  curl failed to verify the legitimacy of the server and ther 
+     D	cli	s3.create-bucket	255	aws: [ERROR]: SSL validation failed for https://aws:9297/b-d-cli ("hostname 'aws' doesn't match either of 'localhost', '127.0.0.1', '0:0:0:0:0:0:0:1'",) 
+     D	cli	s3.put-object	255	aws: [ERROR]: SSL validation failed for https://aws:9297/b-d-cli/hello.txt ("hostname 'aws' doesn't match either of 'localhost', '127.0.0.1', '0:0:0:0:0:0:0:1'",) 
+     D	cli	s3.get-object	255	aws: [ERROR]: SSL validation failed for https://aws:9297/b-d-cli/hello.txt ("hostname 'aws' doesn't match either of 'localhost', '127.0.0.1', '0:0:0:0:0:0:0:1'",) 
+     D	curl	s3.presigned-get	60	curl: (60) SSL: no alternative certificate subject name matches target hostname 'aws' More details here: https://curl.se/docs/sslcerts.html  curl failed to verify the legitimacy of the server and therefore could not establish a secure connection to it. To lear
+     D	cli	sqs.create-queue	255	aws: [ERROR]: SSL validation failed for https://aws:9297/ ("hostname 'aws' doesn't match either of 'localhost', '127.0.0.1', '0:0:0:0:0:0:0:1'",) 
+     D	cli	sqs.send-message	255	aws: [ERROR]: SSL validation failed for https://aws:9297/ ("hostname 'aws' doesn't match either of 'localhost', '127.0.0.1', '0:0:0:0:0:0:0:1'",) 
+     D	cli	sqs.receive-message	255	 aws: [ERROR]: SSL validation failed for https://aws:9297/ ("hostname 'aws' doesn't match either of 'localhost', '127.0.0.1', '0:0:0:0:0:0:0:1'",) 
+     D	boto3	s3.create-bucket	1	SSLError: SSL validation failed for https://aws:9297/b-d-boto3 ("hostname 'aws' doesn't match either of 'localhost', '127.0.0.1', '0:0:0:0:0:0:0:1'",)
+     D	boto3	s3.put-object	1	SSLError: SSL validation failed for https://aws:9297/b-d-boto3/hello.txt ("hostname 'aws' doesn't match either of 'localhost', '127.0.0.1', '0:0:0:0:0:0:0:1'",)
+     D	boto3	s3.get-object	1	SSLError: SSL validation failed for https://aws:9297/b-d-boto3/hello.txt ("hostname 'aws' doesn't match either of 'localhost', '127.0.0.1', '0:0:0:0:0:0:0:1'",)
+     D	boto3	s3.presigned-get	1	URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'aws'. (_ssl.c:1152)>
+     D	boto3	sqs.create-queue	1	SSLError: SSL validation failed for https://aws:9297/ ("hostname 'aws' doesn't match either of 'localhost', '127.0.0.1', '0:0:0:0:0:0:0:1'",)
+     D	boto3	sqs.send-message	1	SSLError: SSL validation failed for https://aws:9297/ ("hostname 'aws' doesn't match either of 'localhost', '127.0.0.1', '0:0:0:0:0:0:0:1'",)
+     D	boto3	sqs.receive-message	1	SSLError: SSL validation failed for https://aws:9297/ ("hostname 'aws' doesn't match either of 'localhost', '127.0.0.1', '0:0:0:0:0:0:0:1'",)
+
+######## case E: client -> https://aws:9297 (verify: off)
+== case E: endpoint https://aws:9297, TLS verify: off, container 35bf86b12c76, python boto3 1.42.97 botocore 1.42.97
+   aws-cli/2.38.0 Python/3.9.25 Linux/7.0.0-1020-azure source/x86_64.amzn.2023
+   name lookup of the endpoint host: 172.18.0.2      aws
+   results:
+     E	curl	health	0	ok 
+     E	cli	s3.create-bucket	0	} 
+     E	cli	s3.put-object	0	"db70de261f58a89a5558496b2aa119ab" 
+     E	cli	s3.get-object	0	bytes match 
+     E	curl	s3.presigned-get	0	presigned GET bytes match (host aws:9297) 
+     E	cli	sqs.create-queue	0	https://127.0.0.1:9297/000000000000/q-e-cli 
+     E	cli	sqs.send-message	0	528c0456-7496-4a7f-b576-84e0918a16b2 
+     E	cli	sqs.receive-message	0	body matches 
+     E	boto3	s3.create-bucket	0	200
+     E	boto3	s3.put-object	0	"ff745aca9abaaa26af3ebe4ef3d6c9c4"
+     E	boto3	s3.get-object	0	bytes match
+     E	boto3	s3.presigned-get	0	presigned GET bytes match
+     E	boto3	sqs.create-queue	0	https://127.0.0.1:9297/000000000000/q-e-boto3
+     E	boto3	sqs.send-message	0	5e92b9f9-9dc4-4d31-b353-e3d34fc103a5
+     E	boto3	sqs.receive-message	0	body matches
+
+-- emulator.log, --bind 0.0.0.0 start:
+"message":"the emulator listens on 0.0.0.0, port 9297, so other machines on your network can reach it, and the ports it opens for resource endpoints, which check no request signature. This is expected in a container. Otherwise, bind 127.0.0.1 (-b 127.0.0.1) unless other machines should reach it"
+finished 2026-12-09T12:48:02Z
