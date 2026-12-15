@@ -158,7 +158,7 @@ def verified_page(profile, labs):
     rest = f'<section class="wrap found-list"><h2>No check yet ({len(waiting)})</h2><ul class="ledger">{"".join(waiting)}</ul></section>' if waiting else ""
     content = f"""<main><section class="person wrap"><h1>Verified labs</h1>
 <p>Each lab here lives in a GitHub repo and is checked by GitHub Actions on every commit that changes it, and every
-week against the newest releases of what it uses. The result on each line links to the run that produced it.</p></section>
+week against the newest releases of what it uses. A failed check runs a second time from a clean start, so "Broke" means it failed twice in a row. Each line links to the run that produced it.</p></section>
 <section class="wrap found-list"><h2>Checked labs ({len(rows)})</h2>{checked}</section>{rest}</main>"""
     return page(f"Verified labs by {profile['name']}", "Labs checked on every commit and every week against the newest versions, with the run as proof.",
                 f"/{profile['slug']}/verified/", content, image=f"/{profile['slug']}/share.png")
