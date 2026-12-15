@@ -250,3 +250,127 @@ $ helm-v3.22.2 template app authelia --set pod.autoscaling.behavior=fast --skip-
 exit 0
 coalesce.go:316: warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])
 
+$ helm-v4.3.2 template app authelia    (released)
+exit 0
+
+$ helm-v4.3.2 template app authelia --set pod.autoscaling.behavior=fast   (released)
+exit 1
+level=INFO msg="warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])"
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+authelia:
+- at '/pod/autoscaling/behavior': got string, want object
+
+
+$ helm-v4.3.2 template app authelia --set pod.autoscaling.behavior=fast --skip-schema-validation   (released)
+exit 0
+level=INFO msg="warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])"
+
+$ helm-v4.3.3 template app authelia    (released)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+authelia:
+failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+
+$ helm-v4.3.3 template app authelia --set pod.autoscaling.behavior=fast   (released)
+exit 1
+level=INFO msg="warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])"
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+authelia:
+failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+
+$ helm-v4.3.3 template app authelia --set pod.autoscaling.behavior=fast --skip-schema-validation   (released)
+exit 0
+level=INFO msg="warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])"
+
+$ helm-v3.22.1 template app authelia    (released)
+exit 0
+
+$ helm-v3.22.1 template app authelia --set pod.autoscaling.behavior=fast   (released)
+exit 1
+coalesce.go:316: warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+authelia:
+- at '/pod/autoscaling/behavior': got string, want object
+
+
+$ helm-v3.22.1 template app authelia --set pod.autoscaling.behavior=fast --skip-schema-validation   (released)
+exit 0
+coalesce.go:316: warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])
+
+$ helm-v3.22.2 template app authelia    (released)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+authelia:
+failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+
+$ helm-v3.22.2 template app authelia --set pod.autoscaling.behavior=fast   (released)
+exit 1
+coalesce.go:316: warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+authelia:
+failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+
+$ helm-v3.22.2 template app authelia --set pod.autoscaling.behavior=fast --skip-schema-validation   (released)
+exit 0
+coalesce.go:316: warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])
+
+$ helm-v4.3.2 template app authelia    (fixed)
+exit 0
+
+$ helm-v4.3.2 template app authelia --set pod.autoscaling.behavior=fast   (fixed)
+exit 1
+level=INFO msg="warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])"
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+authelia:
+- at '/pod/autoscaling/behavior': got string, want object
+
+
+$ helm-v4.3.2 template app authelia --set pod.autoscaling.behavior=fast --skip-schema-validation   (fixed)
+exit 0
+level=INFO msg="warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])"
+
+$ helm-v4.3.3 template app authelia    (fixed)
+exit 0
+
+$ helm-v4.3.3 template app authelia --set pod.autoscaling.behavior=fast   (fixed)
+exit 1
+level=INFO msg="warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])"
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+authelia:
+- at '/pod/autoscaling/behavior': got string, want object
+
+
+$ helm-v4.3.3 template app authelia --set pod.autoscaling.behavior=fast --skip-schema-validation   (fixed)
+exit 0
+level=INFO msg="warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])"
+
+$ helm-v3.22.1 template app authelia    (fixed)
+exit 0
+
+$ helm-v3.22.1 template app authelia --set pod.autoscaling.behavior=fast   (fixed)
+exit 1
+coalesce.go:316: warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+authelia:
+- at '/pod/autoscaling/behavior': got string, want object
+
+
+$ helm-v3.22.1 template app authelia --set pod.autoscaling.behavior=fast --skip-schema-validation   (fixed)
+exit 0
+coalesce.go:316: warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])
+
+$ helm-v3.22.2 template app authelia    (fixed)
+exit 0
+
+$ helm-v3.22.2 template app authelia --set pod.autoscaling.behavior=fast   (fixed)
+exit 1
+coalesce.go:316: warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+authelia:
+- at '/pod/autoscaling/behavior': got string, want object
+
+
+$ helm-v3.22.2 template app authelia --set pod.autoscaling.behavior=fast --skip-schema-validation   (fixed)
+exit 0
+coalesce.go:316: warning: cannot overwrite table with non table for authelia.pod.autoscaling.behavior (map[])
+

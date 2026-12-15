@@ -3,7 +3,7 @@
    v4.3.3 (cd79a8946f4c14b5c153fe988f14d0b2fe32f11c)
    v3.22.1 (d6c1a0e4027caa6abc7892e7ea9f0cda7447baa3)
    v3.22.2 (408a02119ceab973b89c93f17bd2b00400dc9ae5)
-   Python 3.14.4, Linux 7.0.0-1018-aws, started 2026-12-15T13:17:30Z
+   Python 3.14.4, Linux 7.0.0-1020-azure, started 2026-12-15T13:28:23Z
 
 == A. one small chart, five ways to write the same schema (helm template)
    downloading https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json
@@ -185,17 +185,17 @@ dagster-user-deployments	fixed	v3.22.2	bad+skip	0	211
 -- no network at all (docker run --network none)
    immich released v4.3.2: exit 1 failing loading "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": HTTP request failed for https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json: Get "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": dial tcp: lookup raw.githubuserconte
    immich fixed v4.3.3: exit 0 285 lines
-   authelia released v4.3.2: exit 1 failing loading "https://charts.authelia.com/definitions.json": HTTP request failed for https://charts.authelia.com/definitions.json: Get "https://charts.authelia.com/definitions.json": dial tcp: lookup charts.authelia.com on 10.0.0.2:53: dial udp 10.0.0.2:53: connect: network is unreachable
+   authelia released v4.3.2: exit 1 failing loading "https://charts.authelia.com/definitions.json": HTTP request failed for https://charts.authelia.com/definitions.json: Get "https://charts.authelia.com/definitions.json": dial tcp: lookup charts.authelia.com on 168.63.129.16:53: dial udp 168.63.129.16:53: connect: network is unreachable
    authelia fixed v4.3.3: exit 0 344 lines
-   dagster-user-deployments released v4.3.2: exit 1 failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": HTTP request failed for https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json: Get "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": dial tcp: lookup raw.githubusercontent.com on 10.0.0.2:53: dial udp 10.0.0.2:53: 
+   dagster-user-deployments released v4.3.2: exit 1 failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": HTTP request failed for https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json: Get "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": dial tcp: lookup raw.githubusercontent.com on 168.63.129.16:53: dial udp 168.63.1
    dagster-user-deployments fixed v4.3.3: exit 0 216 lines
 -- seconds for helm template, 10 renders each
-   immich	v4.3.2	released	0.25	0.22	0.28
-   immich	v4.3.3	fixed	0.14	0.14	0.15
-   authelia	v4.3.2	released	0.11	0.10	0.14
-   authelia	v4.3.3	fixed	0.05	0.05	0.06
-   dagster-user-deployments	v4.3.2	released	0.09	0.09	0.10
-   dagster-user-deployments	v4.3.3	fixed	0.04	0.04	0.04
+   immich	v4.3.2	released	0.53	0.44	0.59
+   immich	v4.3.3	fixed	0.16	0.16	0.17
+   authelia	v4.3.2	released	0.13	0.11	0.15
+   authelia	v4.3.3	fixed	0.06	0.06	0.06
+   dagster-user-deployments	v4.3.2	released	0.16	0.13	0.17
+   dagster-user-deployments	v4.3.3	fixed	0.04	0.04	0.05
 
 == C. Argo CD v3.6.4 -> v3.6.6, three Applications from https://github.com/Abhimanyu9988/showmerit @ lab/helm-4-3-3-schema-ref
    Argo CD image quay.io/argoproj/argocd:v3.6.4, its Helm: v4.3.2+g8346aaa
@@ -258,4 +258,4 @@ dagster-user-deployments	fixed	v3.22.2	bad+skip	0	211
    ok    Argo CD: the typo is deployed with skip, held back by the other two
    ok    Argo CD: all three run warn at the end
 
-ALL CHECKS PASSED in 197s
+ALL CHECKS PASSED in 289s

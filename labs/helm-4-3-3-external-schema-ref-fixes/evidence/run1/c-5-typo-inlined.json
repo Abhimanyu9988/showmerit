@@ -1,12 +1,12 @@
 {
   "sync": "Unknown",
   "health": {
-    "lastTransitionTime": "2026-12-15T13:19:32Z",
+    "lastTransitionTime": "2026-12-15T13:29:42Z",
     "status": "Healthy"
   },
   "conditions": [
     {
-      "lastTransitionTime": "2026-12-15T13:20:52Z",
+      "lastTransitionTime": "2026-12-15T13:31:38Z",
       "message": "Failed to load target state: failed to generate manifest for source 1 of 1: rpc error: code = Unknown desc = failed to execute helm template command: failed running helm: `helm template inlined . --namespace inlined --kube-version 1.34.0 --set logLevel=verbos <api versions removed> --include-crds` failed exit status 1: Error: values don't meet the specifications of the schema(s) in the following chart(s):\nweb:\n- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'",
       "type": "ComparisonError"
     }
