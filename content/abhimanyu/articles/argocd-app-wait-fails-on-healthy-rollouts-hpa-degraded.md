@@ -1,9 +1,6 @@
 ---
 title: '43 Seconds of "Degraded" on a Healthy Kubernetes Rollout: Argo CD 3.5.10 Shows It, Argo CD 3.4.16 Doesn''t'
-description: Same Deployment, same HorizontalPodAutoscaler, same image change. On Argo CD 3.4.16 the app went Degraded in
-  0 of 3 rollouts; on 3.5.10 it went Degraded in 3 of 3, for 13 to 43 seconds, while the Deployment reported 1/1 ready.
-  2 of 2 runs on kind. The cause is a one-loop change in Argo CD's HPA health check, fix merged upstream on 2 Dec 2026,
-  not yet released.
+description: 'Argo CD shows Degraded after a healthy rollout? On 3.5.10 its HPA check did that in 3 of 3 rollouts, for 13 to 43 seconds. On 3.4.16 it was 0 of 3.'
 date: '2026-12-07'
 linkedin_date: '2026-12-07'
 author: Abhimanyu Bajaj
@@ -172,6 +169,18 @@ no newer 3.5 or 3.6 tag.
 - **Know what your deploy gate sees.** `argocd app wait --health` passed after every 3.5.10 rollout but failed on every
   3.5.10 first install. A second health check run a few seconds after the first can land in the Degraded window.
 - **3.4.16 didn't show it** in 6 of 6 rollouts, if you're deciding when to move to 3.5.
+
+## Why does Argo CD show Degraded after a healthy rollout?
+
+In this lab it was the HPA. Right after a rollout the HPA reported `ScalingActive=False / FailedGetResourceMetric` for a moment. Argo CD 3.5.10 turned that into Degraded for 13 to 43 seconds while the Deployment said 1 of 1 pods ready. Argo CD 3.4.16 saw the same HPA report and stayed Healthy.
+
+## How long should an Argo CD app stay Degraded before I alert on it?
+
+More than 2 minutes, the same window the upstream fix uses. No Degraded window in this lab lasted longer than 43 seconds. I didn't test that with Argo CD Notifications.
+
+## Does argocd app wait fail because of a Degraded HPA?
+
+It depends on when it runs. On 3.5.10, `argocd app wait --health` passed after 6 of 6 rollouts, and on a fresh install it failed in 2 of 2 runs with "transitioned from Progressing to Degraded".
 
 ## Try it yourself
 

@@ -1,8 +1,6 @@
 ---
 title: Mask Tokens and Drop Health Check Spans With OTTL Before They Reach Splunk
-description: On EKS, one OTTL statement in a gateway Collector masked a customer token in all 60 spans of 20 sample
-  traces in Splunk APM, and a filter took health-check spans out of APM while metrics kept counting them. Naming
-  url.query and url.full alone left it in http.target and http.url.
+description: 'Mask tokens in OpenTelemetry traces with OTTL: one replace_all_patterns line in the OpenTelemetry Collector took spans with the raw token from 60 to 0.'
 date: '2026-11-18'
 linkedin_date: '2026-11-20'
 author: Abhimanyu Bajaj
@@ -144,6 +142,18 @@ The gateway's own counters, read right before each load and again after the flus
 - **Cost:** `replace_all_patterns` runs the pattern on every attribute value of every span. I didn't measure CPU here, so try it at your own volume.
 - **The filter's attribute:** it matches `url.path`. Services that only emit the older names need `http.target` instead.
 - **A slow health check** won't show up in a trace any more. Its count stays in the services' HTTP metric.
+
+## How do I mask a token in OpenTelemetry traces with OTTL?
+
+Put one `replace_all_patterns` statement on the span attributes in the OpenTelemetry Collector's transform processor; the exact line is in the OTTL section above. In this lab it left 0 spans with the raw token in the 20 sample traces, in both runs.
+
+## Why is the token still in my traces after I masked url.query and url.full?
+
+Check the older attribute names. My services sent both the old and the new HTTP attributes, so `http.target` and `http.url` carried the same token. With only `url.query` and `url.full` masked, all 60 spans still held it there.
+
+## How do I drop health check spans in the OpenTelemetry Collector?
+
+Add a filter processor with a trace condition that matches your health check path in `url.path`, which is `/healthz` here. The health check spans were gone from the traces, and the services' own HTTP metric kept counting the checks.
 
 ## Run it in your own account in 3 steps
 
