@@ -55,10 +55,16 @@ def external_refs(schema):
     return found
 
 
-def load(url):
+def load(url, folder):
+    """The document at an address. file:///x.json is how Helm reads a relative $ref, so that's x.json next to the schema."""
+    if url.startswith("file:///"):
+        path = (folder / urllib.parse.unquote(url[len("file:///"):])).resolve()
+        if not path.is_relative_to(folder.resolve()) or not path.is_file():
+            sys.exit(f"cannot copy {url}: no such file next to {folder}/values.schema.json")
+        return json.loads(path.read_text())
     if url not in docs:
-        if not url.startswith("https://") and not url.startswith("http://"):
-            sys.exit(f"cannot copy {url}: only http and https addresses are downloaded; copy this one by hand")
+        if not url.startswith(("https://", "http://")):
+            sys.exit(f"cannot copy {url}: only http, https and files next to the schema can be copied")
         print(f"   downloading {url}")
         ask = urllib.request.Request(url, headers={"User-Agent": "helm-schema-refs.py"})   # some hosts refuse Python's default
         with urllib.request.urlopen(ask, timeout=30) as r:
@@ -81,7 +87,7 @@ def point(doc, fragment, url):
     return node, base
 
 
-def inline(schema):
+def inline(schema, folder):
     """Copy every external definition this schema reaches into $defs and point the $refs at the copies."""
     names, used = {}, set(schema.get("$defs", {}))
     own = {ROOT_URI, urllib.parse.urljoin(ROOT_URI, schema.get("$id", ""))}
@@ -99,7 +105,7 @@ def inline(schema):
                 name, n = f"{base}-{n}", n + 1
             used.add(name)
             names[target] = name
-            node, start = point(load(url), fragment, url)
+            node, start = point(load(url, folder), fragment, url)
             node = json.loads(json.dumps(node))       # our own copy
             copies[name] = node
             rewrite(node, start, inside_copy=True)
@@ -186,7 +192,7 @@ def main():
         if not refs:
             continue
         before = path.stat().st_size
-        n = inline(schema)
+        n = inline(schema, path.parent)
         path.write_text(json.dumps(schema, indent=2) + "\n")
         print(f"{path}: {len(refs)} external $refs, {n} definitions copied, {before} -> {path.stat().st_size} bytes")
     left = count(source)

@@ -65,10 +65,29 @@ done
 echo "-- helm lint on the chart with the remote \$ref"
 for v in "${HELMS[@]}"; do helm "$v" lint charts/remote > "$OUT/a-lint-$v.txt" 2>&1; echo "   $v lint exit $?: $(grep -m1 -i 'ERROR' "$OUT/a-lint-$v.txt" | cut -c1-200)"; done
 
+echo "-- helm-schema-refs.py on the file next to the schema, and on a subchart packed as charts/web-0.1.0.tgz"
+cp -r charts/sibling work/sibling-fixed
+python3 helm-schema-refs.py inline work/sibling-fixed | sed 's/^/   /'
+mkdir -p work/parent/charts
+printf 'apiVersion: v2\nname: parent\nversion: 0.1.0\ndependencies: [{ name: web, version: 0.1.0 }]\n' > work/parent/Chart.yaml
+helm v4.3.3 package charts/remote -d work/parent/charts >/dev/null
+echo "   parent holds: $(ls work/parent/charts)"
+python3 helm-schema-refs.py list work/parent | sed 's/^/   list: /'
+cp -r work/parent work/parent-fixed; python3 helm-schema-refs.py inline work/parent-fixed | grep -v downloading | sed 's/^/   /'
+printf 'helm\tchart\tvalues\texit\tlast_line\n' > "$OUT/a-script.tsv"
+for v in v4.3.3 v3.22.2; do for c in sibling-fixed parent parent-fixed; do for case in good typo; do
+  key=logLevel; [[ $c == parent* ]] && key=web.logLevel
+  args=(); [ $case = typo ] && args=(--set $key=verbos)
+  helm "$v" template web work/$c --kube-version $KUBE "${args[@]}" > work/o 2> work/e; rc=$?
+  said=$([ $rc = 0 ] && grep -o 'LOG_LEVEL, value: "[a-z]*"' work/o || short work/e)
+  printf '%s\t%s\t%s\t%s\t%s\n' "$v" "$c" "$case" "$rc" "$said" | tee -a "$OUT/a-script.tsv"
+done; done; done
+
 # ---------------------------------------------------------------------------------------------------------------- B
 echo; echo "== B. three published charts"
 pull() { # <name> <helm pull args...>
   local n=$1; shift
+  echo "   \$ helm pull $*"
   mkdir -p "work/dl"; helm v4.3.3 pull "$@" -d work/dl > "$OUT/b-pull-$n.txt" 2>&1 || { cat "$OUT/b-pull-$n.txt"; fail "could not pull $n"; return 1; }
   mkdir -p "work/released" "work/fixed"
   tar -xzf work/dl/"$n"-*.tgz -C work/released && cp -r "work/released/$n" "work/fixed/$n"
@@ -81,6 +100,7 @@ declare -A OKV=([immich]="--set immich.persistence.library.existingClaim=library
 declare -A BADV=([immich]="server.controllers.main.replicaz=2" [authelia]="pod.autoscaling.behavior=fast" [dagster-user-deployments]="imagePullSecrets[0].name=5")
 CHARTS="immich authelia dagster-user-deployments"
 
+for c in $CHARTS; do echo "   $c is rendered with: ${OKV[$c]:-its default values}; its wrong value: ${BADV[$c]}"; done
 echo "-- helm-schema-refs.py list, on the downloaded archives"
 for c in $CHARTS; do python3 helm-schema-refs.py list work/dl/$c-*.tgz > "$OUT/b-list-$c.txt"; echo "   $c: exit $?, $(tail -1 "$OUT/b-list-$c.txt")"; sed 's/^/      /' "$OUT/b-list-$c.txt" | head -4; done
 echo "-- helm-schema-refs.py inline, on a copy"
@@ -226,6 +246,10 @@ for v in new:
     check(f"{v}: skip renders the typo", "verbos" in A[v, "remote", "typo+skip"]["last_line"])
     check(f"{v}: sibling file and bundled copy with another $id refused", all(A[v, c, "good"]["exit"] == "1" for c in ("sibling", "bundled-other-id")))
 for v in old: check(f"{v}: sibling file refused too", A[v, "sibling", "good"]["exit"] == "1")
+S = {(r["helm"], r["chart"], r["values"]): r for r in rows("a-script.tsv")}
+for v in new:
+    check(f"{v}: after inline, the sibling file and the packed subchart render and refuse the typo; the subchart as it was is refused",
+          all(S[v, c, "good"]["exit"] == "0" and "must be one of" in S[v, c, "typo"]["last_line"] for c in ("sibling-fixed", "parent-fixed")) and "not supported" in S[v, "parent", "good"]["last_line"])
 B = {(r["chart"], r["copy"], r["helm"], r["values"]): r for r in rows("b-cases.tsv")}
 for c in ("immich", "authelia", "dagster-user-deployments"):
     for o, n in (("v4.3.2", "v4.3.3"), ("v3.22.1", "v3.22.2")):

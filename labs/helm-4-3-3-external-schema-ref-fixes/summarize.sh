@@ -14,7 +14,8 @@ block() {
   echo "-- 3.22.1 gives the same exit codes as 4.3.2, and 3.22.2 the same as 4.3.3:"
   for p in "v3.22.1 v4.3.2" "v3.22.2 v4.3.3"; do read -r a b <<< "$p"; diff <(awk -F'\t' -v v=$a '$1==v{print $2,$3,$4}' $r/a-cases.tsv) <(awk -F'\t' -v v=$b '$1==v{print $2,$3,$4}' $r/a-cases.tsv) >/dev/null && echo "   $a = $b: yes" || echo "   $a = $b: NO"; done
   grep -E '^   v[0-9.]+ lint exit' $r/run.log | cut -c1-110
-  echo "== B. published charts"
+  echo "-- helm-schema-refs.py on the sibling file and on a packed subchart"; sed -n '/^-- helm-schema-refs.py on the file/,/^$/p' $r/run.log | sed 1d
+  echo "== B. published charts"; grep -E '^   (\$ helm pull|.* is rendered with)' $r/run.log
   sed -n '/^-- helm-schema-refs.py list/,/^immich/p' $r/run.log | grep -v '^immich' | grep -vE '^      (1|7|18) external'
   echo "-- chart, copy, helm, values, exit, lines, last line (Helm 4; Helm 3 gives the same exit codes)"
   awk -F'\t' 'NR==1 || $3 ~ /^v4/' $r/b-cases.tsv

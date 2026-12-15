@@ -124,10 +124,12 @@ I took these from the GitHub issues about this error:
 | dagster-user-deployments 1.13.31 | 18, all in 1 file | 94 | 25 KB → 157 KB | renders |
 
 Each fixed chart on 4.3.3 gave me **the same manifests** as the released chart on 4.3.2. (authelia makes new random keys on every render, so I
-masked those before comparing.) Each one also refused a wrong value with the same message as before:
+masked those before comparing.) Each one also refused a wrong value again, with the message that chart gave on 4.3.2:
 
 ```text
-- at '/pod/autoscaling/behavior': got string, want object
+immich:    - at '/server/controllers/main/replicaz': false schema
+authelia:  - at '/pod/autoscaling/behavior': got string, want object
+dagster:   - at '/imagePullSecrets/0/name': got number, want string
 ```
 
 They also render with no network now. I ran them in a container with networking off: the released charts failed on
@@ -172,7 +174,7 @@ The script is one Python file with nothing to install (Python 3.12 or newer):
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/Abhimanyu9988/showmerit/main/labs/helm-4-3-3-external-schema-ref-fixes/helm-schema-refs.py
 
-# is this chart affected? (subcharts are checked too; exit 1 means yes)
+# is this chart affected? (exit 1 means yes; packed subcharts are checked too)
 helm pull oci://ghcr.io/immich-app/immich-charts/immich --version 0.13.4
 python3 helm-schema-refs.py list immich-0.13.4.tgz
 
@@ -187,6 +189,9 @@ helm template immich immich/ --set immich.persistence.library.existingClaim=libr
 `inline` downloads the addresses the chart names, once, on your machine. That's the download Helm now won't do by itself, so
 run it on charts you trust and read the diff before you commit it. From then on the rules are a copy: when the shared
 file changes, run it again on the original chart.
+
+It also copies from a file next to the schema, which is how I fixed the `sibling` chart. If a schema uses `$anchor` or
+`$dynamicRef`, it stops and tells you instead of guessing.
 
 **Can't change the chart?** Skip validation for that one app and leave yourself a note:
 

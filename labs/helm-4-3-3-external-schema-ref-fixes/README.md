@@ -20,8 +20,9 @@ helm template test mychart/                            # renders on 4.3.3 and 3.
 ```
 
 `inline` downloads every address the chart's schemas name, once, on your machine. That's the download Helm now refuses to
-do by itself, so run it on charts you trust and read the diff. It stops with an error on schemas it can't copy safely
-(`$anchor`, `$dynamicRef`, file addresses).
+do by itself, so run it on charts you trust and read the diff. A `$ref` to a file next to
+the schema is copied too. It stops with an error on schemas it can't copy safely (`$anchor`, `$dynamicRef`, a file it can't
+find). Both commands also read subcharts, as folders or as `charts/*.tgz`; `inline` unpacks those archives into folders.
 
 ## Run the lab
 
@@ -39,7 +40,7 @@ GitHub repository.
 | Part | What |
 | --- | --- |
 | A | One small nginx chart whose schema takes two rules (`logLevel`, `port`) from another file, written five ways: `remote` (https `$ref`), `sibling` (a file next to the schema), `inlined` (copied under `$defs`, what the script writes), `bundled` (whole file under `$defs` with its `$id` equal to the address in the `$ref`), `bundled-other-id` (same, but the `$id` is a different address). Each on Helm 4.3.2, 4.3.3, 3.22.1 and 3.22.2, with good values, with a typo (`logLevel=verbos`), and with the typo plus `--skip-schema-validation` |
-| B | Three published charts named in GitHub issues: immich 0.13.4, authelia 0.11.23, dagster-user-deployments 1.13.31. As released and after `inline`, on the same four Helms, with good values, one wrong value, and the wrong value plus the skip flag. Then: are the manifests the same, does it render with no network, how long does it take |
+| B | Three published charts named in GitHub issues: immich 0.13.4 (`oci://ghcr.io/immich-app/immich-charts/immich`, rendered with `--set immich.persistence.library.existingClaim=library`), authelia 0.11.23 (`https://charts.authelia.com`), dagster-user-deployments 1.13.31 (`https://dagster-io.github.io/helm`). As released and after `inline`, on the same four Helms, with good values, one wrong value, and the wrong value plus the skip flag. Then: are the manifests the same, does it render with no network, how long does it take |
 | C | `remote`, `inlined` and `bundled` as three Argo CD Applications with automated sync. Argo CD 3.6.4 (bundles Helm 4.3.2) is upgraded to 3.6.6 (Helm 4.3.3), then hard-refreshed, then `skipSchemaValidation: true` goes on `remote`, then all three get the typo, then a good value |
 
 ## Results (2 runs on 2 runners, the same in both)
@@ -57,6 +58,9 @@ GitHub Actions run [49550980502](https://github.com/Abhimanyu9988/showmerit/acti
 | `inlined` | yes | yes | yes |
 | `bundled` | yes | yes | yes |
 | `bundled-other-id` | yes (it downloads the address) | no | no |
+
+The script fixed `sibling` too, and a parent chart holding `remote` as the packed subchart `charts/web-0.1.0.tgz`: `list`
+found the subchart's `$ref`s, Helm 4.3.3 and 3.22.2 refused the parent, and after `inline` both rendered it and refused the typo.
 
 **B. The published charts**
 
