@@ -11,6 +11,6 @@ Enough with outdated docs: tech guides run in a lab before they're published, an
 - `tools/share_images.py` makes the LinkedIn images when an article is added.
 - `join/` is Joinbox, the open-source Join the team service (its own README and MIT license). `deploy/join/` is ShowMerit's copy, applied by `.github/workflows/join.yml`, which also emails members when a recheck finds a broken lab (`tools/join_alerts.py`). The page stays hidden until `data/join.json` holds the live API address.
 
-Fonts are Zilla Slab, Shantell Sans, Libre Franklin and IBM Plex Mono, under the SIL Open Font License.
+Fonts are Libre Franklin and IBM Plex Mono, under the SIL Open Font License.
 
 To build locally: `pip install -r requirements.txt && python build.py && python tools/check.py`

@@ -218,10 +218,10 @@
     const rows = [["Link", page]];
     if (gistId) {
       const raw = `https://gist.githubusercontent.com/${login}/${gistId}/raw/${FILE}`;
-      const badge = `https://img.shields.io/badge/dynamic/json?url=${encodeURIComponent(raw)}&query=%24.summary.activeDays&label=Claude%20Code%20active%20days&color=1f6a43`;
+      const badge = `https://img.shields.io/badge/dynamic/json?url=${encodeURIComponent(raw)}&query=%24.summary.activeDays&label=Claude%20Code%20active%20days&color=161616`;
       rows.push(["Badge for your GitHub README", `[![Claude Code active days](${badge})](${page})`]);
     } else {
-      rows.push(["Badge for your GitHub README", `[![Built with Claude on ShowMerit](https://img.shields.io/badge/Built%20with%20Claude-ShowMerit-1f6a43)](${page})`]);
+      rows.push(["Badge for your GitHub README", `[![Built with Claude on ShowMerit](https://img.shields.io/badge/Built%20with%20Claude-ShowMerit-161616)](${page})`]);
     }
     const box = el("div", "cc-share");
     box.append(el("h3", "", "Share your card"));

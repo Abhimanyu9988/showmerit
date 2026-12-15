@@ -378,7 +378,7 @@ def page(title, description, path, content, image="/share.png", kind="website", 
 def article_row(a):
     return (f'<li><div class="claim"><a href="{a["url"]}">{e(a["title"])}</a></div>'
             f'<a class="stub" href="{a["url"]}" aria-label="Read: {e(a["title"])}">'
-            f'<span>{short(a["date"])}</span><span>{a["minutes"]} min read</span></a></li>')
+            f'<span>{short(a["date"])}, {a["minutes"]} min read</span></a></li>')
 
 
 ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "ShowMerit", "url": SITE + "/",
@@ -531,14 +531,10 @@ def explained_home(explained):
             f'<p class="more"><a href="/explained/">All explained</a></p></section>\n')
 
 
-TICK = '<svg class="pen" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 22c3 2.500 6 6.500 8.500 11C19 22 26 12.500 36 5"/></svg>'
-CROSS = '<svg class="pen" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 7c7 8 15 16.500 24.500 26"/><path d="M32 6C24 14 15.500 23.500 7 34"/></svg>'
-
-
 def mark_row(title, url, note, run, day, works):
-    """One claim on the tester's sheet: the printed title, the pen mark and note, and the run it came from."""
-    return (f'<li class="{"works" if works else "broke"}">{TICK if works else CROSS}<div><a class="said" href="{url}">{e(title)}</a>'
-            f'<p class="hand">{e(note)}</p></div><a class="run-link" href="{e(run)}" aria-label="See the run from {day}: {e(title)}">See the run</a></li>')
+    """One guide on the main page: its title, what happened when its lab ran again, and the run."""
+    return (f'<li class="{"works" if works else "broke"}"><a href="{url}">{e(title)}</a>'
+            f'<p>{e(note)} <a class="run-link" href="{e(run)}" aria-label="See the run from {day}: {e(title)}">See the run</a></p></li>')
 
 
 def sheet(profile, articles, verified, findings):
@@ -568,31 +564,18 @@ def sheet(profile, articles, verified, findings):
                                                (sum(w == "Not run" for w, _ in words), "gave no result")) if n]
         count = (f'<p class="tally">{len(words)} labs have a Sunday check. Latest results, {full(max(d for _, d in words))}: {", ".join(parts)}. '
                  f'<a href="/{profile["slug"]}/verified/">See every check</a></p>')
-    return f'<section class="sheet" aria-labelledby="sheet-title"><h2 id="sheet-title">What we claimed, and what happened</h2><ol>{"".join(rows)}</ol>{count}</section>'
+    return f'<section class="block wrap results"><h2>What happened when we ran them again</h2><ul>{"".join(rows)}</ul>{count}</section>\n'
 
 
 def home(profile, articles, explained, verified, findings):
-    ask = ('<section class="block wrap ask"><h2>Which doc let you down?</h2><p class="lead">Tell us the guide that wasted your evening and it may be the next one we test. '
-           'Join and you also hear first when a guide we tested breaks.</p><a class="button" href="/join/">Join and tell us</a></section>\n') if JOIN else ""
+    ask = ('<section class="block wrap"><h2>Which doc let you down?</h2><p>Tell us the guide that wasted your evening and it may be the next one we test. '
+           'You also hear first when a guide we tested breaks. <a href="/join/">Join and tell us</a></p></section>\n') if JOIN else ""
     content = f"""<main>
-<section class="hero"><div class="wrap">
-<div class="say"><h1>Enough with outdated docs.</h1>
-<p>A step is missing. A command broke two versions ago. And nobody updated the page.</p>
-<p>We run our Kubernetes, AWS and OpenTelemetry guides in a real lab and show you the run. If one breaks later, we say so here.</p>
-<p class="cta"><a class="button" href="/{profile['slug']}/articles/">Read the tested guides</a> <a href="/{profile['slug']}/rechecks/">See what broke</a></p></div>
-{sheet(profile, articles, verified, findings)}
-</div></section>
-<section class="block wrap">
-<h2>How a claim gets on this site</h2>
-<ol class="steps">
-<li><b>We run it</b>Each guide starts as a lab on real software. The results you read come from our runs.</li>
-<li><b>We show the run</b>The lab code and its output are public, so you can check us or run it yourself.</li>
-<li><b>We run it again</b>Every Sunday, labs with an automatic check run again on GitHub, with no cloud account, and on newer versions when the check finds them.</li>
-</ol>
-</section>
-<section class="block wrap">
-<h2>Latest tested guides</h2>
-<ul class="ledger">{''.join(article_row(a) for a in [a for a in articles if a.get("lab_url")][:4])}</ul>
+<section class="hero wrap"><h1>Enough with outdated docs.</h1>
+<p>We run our Kubernetes, AWS and OpenTelemetry guides in a real lab before we publish them, and most of the labs run again every Sunday. The code and the output are public. If something breaks, we say so here.</p></section>
+{sheet(profile, articles, verified, findings)}<section class="block wrap">
+<h2>Latest guides</h2>
+<ul class="ledger">{''.join(article_row(a) for a in [a for a in articles if a.get("lab_url")][:6])}</ul>
 <p class="more"><a href="/{profile['slug']}/articles/">All articles</a></p>
 </section>
 {explained_home(explained)}{ask}</main>"""
@@ -671,8 +654,7 @@ def follow(profile):
 
 
 def explained_row(x):
-    return (f'<li><div class="claim"><a href="{x["url"]}">{e(x["question"])}</a><small>{e(x["answer"])}</small></div>'
-            f'<a class="stub" href="{x["url"]}" aria-label="Read: {e(x["question"])}"><span>Explained</span><span>Video + answer</span></a></li>')
+    return (f'<li class="plain"><div class="claim"><a href="{x["url"]}">{e(x["question"])}</a><small>{e(x["answer"])}</small></div></li>')
 
 
 def explained_index(explained):
