@@ -48,6 +48,8 @@ jobs:
       REVISION: ${{ github.ref_name }}
       # Read-only token so a lab can look up release versions without the anonymous API limit.
       GITHUB_TOKEN: ${{ github.token }}
+      # Labs that can take screenshots of their own throwaway web page do so here.
+      SCREENSHOTS: "1"
     steps:
       - uses: actions/checkout@v4
       - name: Install kind 0.30.0 and kubectl 1.34.1

@@ -145,8 +145,8 @@ PY
 echo; echo "== C. Argo CD $ARGO_OLD -> $ARGO_NEW, three Applications from $REPO @ $REVISION"
 K="kubectl -n argocd"
 argo_install() {
-  kubectl apply -n argocd --server-side --force-conflicts -f "https://raw.githubusercontent.com/argoproj/argo-cd/$1/manifests/core-install.yaml" >/dev/null 2>&1 || return 1
-  for d in deploy/argocd-redis deploy/argocd-repo-server statefulset/argocd-application-controller; do $K rollout status $d --timeout=300s >/dev/null || return 1; done
+  kubectl apply -n argocd --server-side --force-conflicts -f "https://raw.githubusercontent.com/argoproj/argo-cd/$1/manifests/install.yaml" >/dev/null 2>&1 || return 1
+  for d in deploy/argocd-redis deploy/argocd-repo-server deploy/argocd-server statefulset/argocd-application-controller; do $K rollout status $d --timeout=300s >/dev/null || return 1; done
   echo "   Argo CD image $($K get deploy argocd-repo-server -o jsonpath='{.spec.template.spec.containers[0].image}'), its Helm: $($K exec deploy/argocd-repo-server -c argocd-repo-server -- helm version --short 2>/dev/null)"
 }
 APPS="remote inlined bundled"
@@ -169,16 +169,18 @@ refresh() { # hard refresh, then wait until Argo CD has compared again
 settle() { for a in "$@"; do for _ in $(seq 1 60); do [ "$($K get application $a -o jsonpath='{.status.sync.status}/{.status.health.status}')" = Synced/Healthy ] && break; sleep 3; done; done; }
 kubectl create namespace argocd >/dev/null
 argo_install $ARGO_OLD || { echo "CHECK FAILED: Argo CD $ARGO_OLD didn't install"; exit 1; }
-# core-install has no API server, and that's what normally creates the default project
-kubectl apply -f - >/dev/null <<YAML
-apiVersion: argoproj.io/v1alpha1
-kind: AppProject
-metadata: { name: default, namespace: argocd }
-spec:
-  sourceRepos: ["*"]
-  destinations: [{ namespace: "*", server: "*" }]
-  clusterResourceWhitelist: [{ group: "*", kind: "*" }]
-YAML
+if [ "${SCREENSHOTS:-0}" = 1 ]; then   # let a browser read this throwaway Argo CD without signing in
+  $K patch cm argocd-cm --type merge -p '{"data":{"users.anonymous.enabled":"true"}}' >/dev/null
+  $K patch cm argocd-rbac-cm --type merge -p '{"data":{"policy.default":"role:readonly"}}' >/dev/null
+  python3 -m venv work/venv && work/venv/bin/pip install -q playwright==1.55.0 || echo "   no playwright, so no screenshots"
+fi
+shoot() { # <step> [app]; a missing screenshot never fails the lab
+  [ "${SCREENSHOTS:-0}" = 1 ] || return 0
+  $K port-forward svc/argocd-server 18443:443 >/dev/null 2>&1 & local pf=$!
+  sleep 4; timeout 120 work/venv/bin/python screenshots.py https://127.0.0.1:18443 "$OUT" "$@" 2>&1 | tail -3
+  kill $pf; wait $pf 2>/dev/null; return 0
+}
+for _ in $(seq 1 30); do $K get appproject default >/dev/null 2>&1 && break; sleep 2; done
 for a in $APPS; do kubectl apply -f - >/dev/null <<YAML
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -196,12 +198,12 @@ echo "-- 1. on $ARGO_OLD"; state 1-old-argo
 argo_install $ARGO_NEW || { echo "CHECK FAILED: Argo CD $ARGO_NEW didn't install"; exit 1; }
 sleep 30
 echo "-- 2. upgraded to $ARGO_NEW, 30 s later, nothing else touched"; state 2-upgraded
-refresh; echo "-- 3. after a hard refresh"; state 3-hard-refresh
+refresh; echo "-- 3. after a hard refresh"; state 3-hard-refresh; shoot 3 remote
 $K patch application remote --type merge -p '{"spec":{"source":{"helm":{"skipSchemaValidation":true}}}}' >/dev/null
 settle remote; echo "-- 4. skipSchemaValidation: true on the app with the remote \$ref"; state 4-skip-on-remote
 for a in $APPS; do $K patch application $a --type merge -p '{"spec":{"source":{"helm":{"parameters":[{"name":"logLevel","value":"verbos"}]}}}}' >/dev/null; done
 refresh; sleep 40
-echo "-- 5. somebody sets logLevel to verbos on all three"; state 5-typo
+echo "-- 5. somebody sets logLevel to verbos on all three"; state 5-typo; shoot 5 inlined
 for a in $APPS; do $K patch application $a --type merge -p '{"spec":{"source":{"helm":{"parameters":[{"name":"logLevel","value":"warn"}]}}}}' >/dev/null; done
 refresh; settle $APPS; sleep 15
 echo "-- 6. the typo fixed: warn"; state 6-fixed-value
