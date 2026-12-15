@@ -55,6 +55,9 @@ check("checker: this run's result is saved with versions and the failing step",
       and merged["labs"]["a-lab"]["pinned"]["passed"] is True)
 check("checker: a failure keeps only the step heading, redacted",
       checker.outcome("x", "pinned", "failure", "== deploy\npassword=hunter2 error\nCHECK FAILED")["step"] == "deploy")
+check("checker: a check that can't start on the runner has no verdict, not a failure",
+      checker.outcome("x", "pinned", "failure", "pulling image\ncannot run here: set GH_TOKEN\n")["passed"] is None
+      and checker.outcome("x", "pinned", "failure", "cannot run here: set GH_TOKEN\nCHECK FAILED")["passed"] is False)
 check("checker: a check stopped by the runner has no verdict, not a failure",
       checker.outcome("x", "pinned", "cancelled", "")["passed"] is None and checker.outcome("x", "pinned", "success", "")["passed"] is True)
 

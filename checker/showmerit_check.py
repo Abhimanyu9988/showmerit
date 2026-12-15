@@ -296,8 +296,12 @@ def prepare(root, entry, which, dest):
 
 def outcome(lab, which, result, log):
     """result is the check step's outcome. Only success and failure are verdicts; a check that was cancelled or ran out
-    of time has no result (passed None), so the page never calls a lab broken because the runner stopped it."""
+    of time has no result (passed None), so the page never calls a lab broken because the runner stopped it. Nor does a
+    check that says it can't start here: its last line is "cannot run here: <what it needs>"."""
     passed = {"success": True, "failure": False}.get(result)
+    last = (log.strip().splitlines() or [""])[-1]
+    if passed is False and last.startswith("cannot run here: "):
+        return {"lab": lab, "set": which, "passed": None, "step": "couldn't start on this runner"}
     step = "" if passed else ("didn't finish in time" if passed is None else failure(log)[0])
     return {"lab": lab, "set": which, "passed": passed, "step": step}
 
