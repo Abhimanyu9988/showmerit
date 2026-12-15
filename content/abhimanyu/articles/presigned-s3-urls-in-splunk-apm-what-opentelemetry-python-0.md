@@ -1,8 +1,6 @@
 ---
 title: 'Presigned S3 URLs in Splunk APM: What OpenTelemetry Python 0.66b3 Redacts'
-description: On EKS, a zero-code Flask service under gunicorn on OpenTelemetry Python 0.66b3 sent REDACTED for X-Amz-Signature,
-  X-Amz-Credential and X-Amz-Security-Token in all four URL attributes of every download that reached S3; 0.66b2 sent all
-  three in clear in url.full.
+description: 'OpenTelemetry Python 0.66b2 put S3 presigned URL signatures in traces in plain text. On 0.66b3, X-Amz-Signature read REDACTED in all 10 S3 downloads.'
 date: '2026-12-03'
 linkedin_date: '2026-12-03'
 author: Abhimanyu Bajaj
@@ -146,6 +144,18 @@ The second runs, b2-2 and b3-2, listed the same fields. Where a signed value sat
 | client: `otel.status_description` | yes | yes |
 
 I didn't test a way to mask these fields. What you can do today is check: read a failed request's trace by ID from Splunk APM's trace API (`/v2/apm/trace/{id}`; the lab's `splunk.sh` reads its `latest` segment and each other segment), and look in `exception.message`, `exception.stacktrace` and `otel.status_description` for `X-Amz-Signature=`, `X-Amz-Credential=` or `X-Amz-Security-Token=` followed by anything other than `REDACTED`.
+
+## Do OpenTelemetry traces expose S3 presigned URL signatures?
+
+On OpenTelemetry Python contrib 0.66b2 they did in this lab: in all 10 download traces, `url.full` held `X-Amz-Signature`, `X-Amz-Credential` and `X-Amz-Security-Token` in clear. On 0.66b3, all three read `REDACTED` in the URL attributes of every download that reached S3. A request that failed to connect still recorded a signed value in its exception message and stack trace on 0.66b3.
+
+## Which OpenTelemetry Python version redacts X-Amz-Signature?
+
+Contrib 0.66b3, which goes with version 1.45.3 of the API, SDK and exporter. Move every OpenTelemetry package together, then check pip inside the running container.
+
+## Does upgrading clean up signatures in traces already stored?
+
+No. Read again after the 0.66b3 runs, each 0.66b2 run still had 10 spans with a signed value.
 
 ## Try it yourself
 

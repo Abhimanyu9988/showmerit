@@ -176,7 +176,7 @@ terraform destroy -auto-approve
 
 - **Tokens elsewhere:** in headers, request bodies, span events or logs. Each needs its own statement.
 - **CPU and latency** of the processors, and more than one load level or gateway.
-- **Redacting in the instrumentation** instead of the Collector, and services that only emit the older names.
+- **Redacting in the instrumentation** instead of the Collector, and services that only emit the older names. For S3 links I tested the first one separately: [S3 presigned URL signatures in OpenTelemetry Python traces](https://showmerit.com/abhimanyu/articles/presigned-s3-urls-in-splunk-apm-what-opentelemetry-python-0/).
 
 ## Sources
 

@@ -1,7 +1,6 @@
 ---
 title: Follow SQS Messages Through Splunk APM With the OTel Java Agent, Zero Code
-description: One environment variable put 400 of 400 SQS messages in one trace on
-  EKS, with both services in Splunk APM. No code change, and here's how to build it.
+description: 'Trace SQS messages with the OpenTelemetry Java agent: 400 of 400 had producer and consumer in one trace on EKS, from one environment variable, no code.'
 date: '2026-11-06'
 author: Abhimanyu Bajaj
 tags:
@@ -213,6 +212,18 @@ Keep the default to see a whole order end to end. Try this setting when you want
 
 - **Start with one pair of services.** If they use `SqsTemplate` and single-message `@SqsListener` methods, try the variable before asking anyone for code.
 - **Know the other carrier.** `otel.instrumentation.aws-sdk.experimental-use-propagator-for-messaging` [defaults to `false`](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/instrumentation/aws-sdk/README.md). Turning it on moves context into message attributes with your configured propagator. The maintainer says it changes how context travels, not whether spans share a trace, and suggests it for a stand-in that doesn't keep `AWSTraceHeader`.
+
+## Does the OpenTelemetry Java agent trace SQS messages automatically?
+
+It did in this lab. With agent 2.33.1 attached to two Spring Boot 3.5.6 services, 400 of 400 messages had their producer and consumer spans in one trace, with no tracing code and no SQS setting. My listener takes one message at a time.
+
+## How does the trace context get through an SQS queue?
+
+The Java agent writes it into the message's `AWSTraceHeader` system attribute, in the AWS X-Ray format. On the waiting message I read, the trace ID in that header was the same as the one on the producer span.
+
+## Why is my SQS consumer in a different trace from the producer?
+
+One setting that does it is `otel.instrumentation.common.messaging.experimental.receive-telemetry.enabled=true`. With it on, all 100 messages were processed in a trace of their own, linked back to the producer. With the defaults, all 400 shared the producer's trace.
 
 ## Clean up (about 3 minutes, and the cluster costs money until it's done)
 
