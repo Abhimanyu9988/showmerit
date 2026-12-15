@@ -4,7 +4,6 @@
   "github": "Abhimanyu9988",
   "claude_gist": "0c32ee219de8b47ba2a040ddba2da81f",
   "lede": "OpenTelemetry code owner for two Collector components. Writes hands-on AWS container guides, each tested in a lab.",
-  "share_line": "OpenTelemetry code owner",
   "links": [
     {
       "label": "GitHub",
@@ -15,19 +14,6 @@
       "url": "https://orcid.org/0009-0005-1179-009X"
     }
   ],
-  "hide": [
-    "cncf/people#855",
-    "dharam-jakhar/cloudbox#3"
-  ],
-  "projects": {
-    "open-telemetry/opentelemetry-collector-contrib": "Collector Contrib",
-    "open-telemetry/semantic-conventions": "Semantic Conventions",
-    "open-telemetry/opentelemetry-helm-charts": "Helm Charts",
-    "Appdynamics/datapower-monitoring-extension": "DataPower Extension"
-  },
-  "credly": "abhimanyu-bajaj",
-  "goals": [],
-  "custom_goals": [],
   "linkedin_url": "https://www.linkedin.com/in/theabhibajaj/",
   "same_as": [
     "https://www.linkedin.com/in/theabhibajaj/",
