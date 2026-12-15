@@ -1,5 +1,6 @@
 """Build the ShowMerit site from data/ and content/ into _site/. Links are root-absolute unless --preview is set."""
 import datetime
+import hashlib
 import html
 import json
 import pathlib
@@ -388,7 +389,7 @@ def picture(a, big=False):
     if a.get("keep_share_image"):
         return f'<img src="{a["share"]}" alt="" width="1200" height="630"{"" if big else ' loading="lazy"'}>'
     found = [LOGOS[logo] for tag, logo in TAG_LOGOS.items() if tag in a.get("tags", [])][:2]
-    return '<span class="logos">' + "".join(f'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="{x["color"]}" d="{x["path"]}"/></svg>' for x in found) + "</span>"
+    return '<span class="logos">' + "".join(f'<svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true"><path fill="{x["color"]}" d="{x["path"]}"/></svg>' for x in found) + "</span>"
 
 
 def card(a, kind="card"):
@@ -820,10 +821,19 @@ def article_page(profile, article, others, rechecks=None, findings=None):
                 author=profile["name"], published=article["date"])
 
 
+def versioned(text):
+    """Give our own style and script files a new address whenever they change (/style.css?v=1a2b3c4d), so a browser never
+    puts the copy it kept from an older visit on a newer page."""
+    def stamp(match):
+        file = ROOT / "static" / match[2]
+        return f'{match[1]}/{match[2]}?v={hashlib.sha1(file.read_bytes()).hexdigest()[:8]}"' if file.is_file() else match[0]
+    return re.sub(r'((?:href|src)=")/([a-z-]+\.(?:css|js))"', stamp, text)
+
+
 def write(path, text):
     target = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text)
+    target.write_text(versioned(text))
 
 
 def relative(text, depth):
