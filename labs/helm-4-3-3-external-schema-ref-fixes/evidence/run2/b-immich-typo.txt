@@ -1,4 +1,4 @@
-plain: 248 lines, replicas:  replicas: 1  replicas: 1 
-typo: 248 lines, replicas:  replicas: 1  replicas: 1 
-right: 248 lines, replicas:  replicas: 1  replicas: 2 
+plain: 285 lines, replicas:  replicas: 1  replicas: 1 
+typo: 285 lines, replicas:  replicas: 1  replicas: 1 
+right: 285 lines, replicas:  replicas: 1  replicas: 2 
 typo and plain are the same manifest: the typo was dropped without a word

@@ -106,3 +106,111 @@ dagster-user-deployments:
 $ helm-v3.22.2 template app dagster-user-deployments --set imagePullSecrets[0].name=5 --skip-schema-validation   (fixed)
 exit 0
 
+$ helm-v4.3.2 template app dagster-user-deployments    (released)
+exit 0
+
+$ helm-v4.3.2 template app dagster-user-deployments --set imagePullSecrets[0].name=5   (released)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+dagster-user-deployments:
+- at '/imagePullSecrets/0/name': got number, want string
+
+
+$ helm-v4.3.2 template app dagster-user-deployments --set imagePullSecrets[0].name=5 --skip-schema-validation   (released)
+exit 0
+
+$ helm-v4.3.3 template app dagster-user-deployments    (released)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+dagster-user-deployments:
+failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json
+
+$ helm-v4.3.3 template app dagster-user-deployments --set imagePullSecrets[0].name=5   (released)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+dagster-user-deployments:
+failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json
+
+$ helm-v4.3.3 template app dagster-user-deployments --set imagePullSecrets[0].name=5 --skip-schema-validation   (released)
+exit 0
+
+$ helm-v3.22.1 template app dagster-user-deployments    (released)
+exit 0
+
+$ helm-v3.22.1 template app dagster-user-deployments --set imagePullSecrets[0].name=5   (released)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+dagster-user-deployments:
+- at '/imagePullSecrets/0/name': got number, want string
+
+
+$ helm-v3.22.1 template app dagster-user-deployments --set imagePullSecrets[0].name=5 --skip-schema-validation   (released)
+exit 0
+
+$ helm-v3.22.2 template app dagster-user-deployments    (released)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+dagster-user-deployments:
+failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json
+
+$ helm-v3.22.2 template app dagster-user-deployments --set imagePullSecrets[0].name=5   (released)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+dagster-user-deployments:
+failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json
+
+$ helm-v3.22.2 template app dagster-user-deployments --set imagePullSecrets[0].name=5 --skip-schema-validation   (released)
+exit 0
+
+$ helm-v4.3.2 template app dagster-user-deployments    (fixed)
+exit 0
+
+$ helm-v4.3.2 template app dagster-user-deployments --set imagePullSecrets[0].name=5   (fixed)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+dagster-user-deployments:
+- at '/imagePullSecrets/0/name': got number, want string
+
+
+$ helm-v4.3.2 template app dagster-user-deployments --set imagePullSecrets[0].name=5 --skip-schema-validation   (fixed)
+exit 0
+
+$ helm-v4.3.3 template app dagster-user-deployments    (fixed)
+exit 0
+
+$ helm-v4.3.3 template app dagster-user-deployments --set imagePullSecrets[0].name=5   (fixed)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+dagster-user-deployments:
+- at '/imagePullSecrets/0/name': got number, want string
+
+
+$ helm-v4.3.3 template app dagster-user-deployments --set imagePullSecrets[0].name=5 --skip-schema-validation   (fixed)
+exit 0
+
+$ helm-v3.22.1 template app dagster-user-deployments    (fixed)
+exit 0
+
+$ helm-v3.22.1 template app dagster-user-deployments --set imagePullSecrets[0].name=5   (fixed)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+dagster-user-deployments:
+- at '/imagePullSecrets/0/name': got number, want string
+
+
+$ helm-v3.22.1 template app dagster-user-deployments --set imagePullSecrets[0].name=5 --skip-schema-validation   (fixed)
+exit 0
+
+$ helm-v3.22.2 template app dagster-user-deployments    (fixed)
+exit 0
+
+$ helm-v3.22.2 template app dagster-user-deployments --set imagePullSecrets[0].name=5   (fixed)
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+dagster-user-deployments:
+- at '/imagePullSecrets/0/name': got number, want string
+
+
+$ helm-v3.22.2 template app dagster-user-deployments --set imagePullSecrets[0].name=5 --skip-schema-validation   (fixed)
+exit 0
+

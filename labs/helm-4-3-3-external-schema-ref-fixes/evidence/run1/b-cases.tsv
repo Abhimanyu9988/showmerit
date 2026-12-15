@@ -38,14 +38,14 @@ authelia	released	v3.22.2	bad+skip	0	341
 authelia	fixed	v4.3.2	good	0	344	
 authelia	fixed	v4.3.2	bad	1	0	- at '/pod/autoscaling/behavior': got string, want object
 authelia	fixed	v4.3.2	bad+skip	0	344	
-authelia	fixed	v4.3.3	good	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
-authelia	fixed	v4.3.3	bad	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+authelia	fixed	v4.3.3	good	0	344	
+authelia	fixed	v4.3.3	bad	1	0	- at '/pod/autoscaling/behavior': got string, want object
 authelia	fixed	v4.3.3	bad+skip	0	344	
 authelia	fixed	v3.22.1	good	0	341	
 authelia	fixed	v3.22.1	bad	1	0	- at '/pod/autoscaling/behavior': got string, want object
 authelia	fixed	v3.22.1	bad+skip	0	341	
-authelia	fixed	v3.22.2	good	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
-authelia	fixed	v3.22.2	bad	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+authelia	fixed	v3.22.2	good	0	341	
+authelia	fixed	v3.22.2	bad	1	0	- at '/pod/autoscaling/behavior': got string, want object
 authelia	fixed	v3.22.2	bad+skip	0	341	
 dagster-user-deployments	released	v4.3.2	good	0	216	
 dagster-user-deployments	released	v4.3.2	bad	1	0	- at '/imagePullSecrets/0/name': got number, want string

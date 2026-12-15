@@ -1,16 +1,10 @@
 {
-  "sync": "Unknown",
+  "sync": "Synced",
   "health": {
-    "lastTransitionTime": "2026-12-15T12:52:03Z",
-    "status": "Unknown"
+    "lastTransitionTime": "2026-12-15T13:18:14Z",
+    "status": "Healthy"
   },
-  "conditions": [
-    {
-      "lastTransitionTime": "2026-12-15T12:52:03Z",
-      "message": "Application referencing project default which does not exist",
-      "type": "InvalidSpecError"
-    }
-  ],
+  "conditions": null,
   "helm": {
     "skipSchemaValidation": true
   }
