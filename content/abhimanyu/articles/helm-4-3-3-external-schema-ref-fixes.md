@@ -16,8 +16,8 @@ laptop_text: Runs four Helm versions against one small chart and three published
   to 3.6.6 on a throwaway kind cluster and deletes it. Free, no cloud account. Needs Docker, kind, kubectl, jq, curl and
   python3 on Linux amd64; took about 5 minutes on a GitHub runner.
 linkedin: |-
-  Argo CD 3.6.6 looked fine. Then one refresh broke an app.
-  The cause: Helm 4.3.3, which it bundles, refuses external schema $refs.
+  Helm 4.3.3 refused 3 charts that rendered on 4.3.2.
+  Argo CD 3.6.6 bundles it, and one refresh turned my app Unknown.
 
   Some charts check your values against a schema that lives at a URL. Helm 4.3.3 and 3.22.2 stopped fetching those, for good security reasons. So the chart stops with "external schema $ref resolution is not supported".
 
@@ -29,7 +29,7 @@ linkedin: |-
 
   Then I copied the schema into the chart instead. Same Helm, same typo, and it was refused, like before the update.
 
-  I did that for three public charts: immich, authelia and Dagster's user deployments. All three render on 4.3.3 again, with the same manifests they had on 4.3.2. They now render with no network too.
+  I did that for all three charts: immich, authelia and Dagster's user deployments. They render on 4.3.3 again, with the same manifests they had on 4.3.2. They now render with no network too.
 
   What I'd do:
   1. Before you move to Argo CD 3.6.6, list the charts that have a remote $ref. The lab has a small Python script for it.
