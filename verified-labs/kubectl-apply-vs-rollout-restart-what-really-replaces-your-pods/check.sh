@@ -8,3 +8,6 @@ kind get clusters 2>/dev/null | grep -qx apply-lab || kind create cluster --name
 kubectl config use-context kind-apply-lab >/dev/null
 OUT=${OUT:-evidence/local} bash run.sh
 [ "${KEEP:-0}" = 1 ] || kind delete cluster --name apply-lab
+# The article's result: how many of the 3 pods each of the 10 steps replaced. Anything else fails.
+got=$(tail -n +2 "${OUT:-evidence/local}/results.tsv" | cut -f8 | paste -sd' ' -)
+[ "$got" = "0 0 0 3 3 3 3 0 0 3" ] || { echo "CHECK FAILED: pods replaced per step: expected 0 0 0 3 3 3 3 0 0 3, got: $got"; exit 1; }

@@ -28,7 +28,7 @@ docker run --rm -v "$PWD:/lab" -w /lab "${ZIPMOUNT[@]}" -e OUT="$OUT" -e GH_TOKE
   ART=14364507362
   if [ -f /preview.zip ]; then cp /preview.zip /tmp/preview.zip; echo "preview zip: given with PREVIEW_ZIP" > "$OUT/preview.log"
   else
-    [ -n "$GH_TOKEN" ] || { echo "Set GH_TOKEN or PREVIEW_ZIP (see the top of check.sh)"; exit 1; }
+    [ -n "$GH_TOKEN" ] || { echo "cannot run here: set GH_TOKEN or PREVIEW_ZIP (see the top of check.sh)"; exit 1; }
     curl -s --max-time 30 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
       "https://api.github.com/repos/aws/aws-cli/actions/artifacts/$ART" > /tmp/art.json || true
     python3 - > "$OUT/preview.log" <<PY
