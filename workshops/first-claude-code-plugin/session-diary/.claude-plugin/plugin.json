@@ -1,7 +1,0 @@
-{
-  "name": "session-diary",
-  "version": "1.0.0",
-  "description": "Writes one line about each Claude Code session to a diary on your own computer, and reads today's back to you.",
-  "author": { "name": "Abhimanyu Bajaj", "url": "https://showmerit.com" },
-  "license": "MIT"
-}
