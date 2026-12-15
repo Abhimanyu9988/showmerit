@@ -488,6 +488,71 @@ def join_page():
                 "/join/", content)
 
 
+def load_workshop():
+    """The next live session, or None. Its page needs the Join API, because sign-ups go to the team's list."""
+    file = ROOT / "data/workshop.json"
+    return json.loads(file.read_text()) if JOIN and file.exists() else None
+
+
+def workshop_page(w, profile):
+    over = datetime.datetime.now(datetime.timezone.utc) > datetime.datetime.fromisoformat(w["end"])
+    path = f"/workshops/{w['slug']}/"
+    sign_up = f"""<section class="block wrap">
+<h2>Save your seat</h2>
+<form id="workshop-form" class="try join" data-api="{JOIN}" data-label="{e(w['label'])}" autocomplete="on">
+<label for="workshop-email">Email</label>
+<div><input id="workshop-email" name="email" type="email" maxlength="254" required placeholder="you@example.com"></div>
+<label for="workshop-name">Name <span class="note">(optional)</span></label>
+<div><input id="workshop-name" name="name" type="text" maxlength="60" autocomplete="name"></div>
+<label for="workshop-note">What do you wish Claude Code did for you? <span class="note">(optional)</span></label>
+<div><textarea id="workshop-note" name="note" maxlength="400" rows="3"></textarea></div>
+<div class="trap" aria-hidden="true"><label for="workshop-website">Leave this empty</label><input id="workshop-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div><button class="button" type="submit">Save my seat</button></div>
+<p class="note">This also adds you to the ShowMerit team list. We'll email you once to confirm, then send the meeting link before we start, and team updates after that. Leave anytime with one click.</p>
+<p id="workshop-result" class="join-state" aria-live="polite" hidden></p>
+</form>
+</section>"""
+    if over:
+        sign_up = f"""<section class="block wrap">
+<h2>This session is over</h2>
+<p class="lead">You can still build the plugin yourself: <a href="{e(w['starter'])}">the starter</a> has every step. <a href="/join/">Join the team</a> to hear about the next one.</p>
+</section>"""
+    content = f"""<main>
+<section class="hero"><div class="wrap">
+<h1>Build your first <span class="mark">Claude Code</span> plugin.</h1>
+<p>Bring your laptop. In 45 minutes you'll have a plugin you made yourself, running on your own computer. It's free and online.</p>
+<p><b>{e(w['times'])}.</b> <span id="workshop-local" data-start="{e(w['start'])}" hidden></span></p>
+</div></section>
+<section class="block wrap">
+<h2>What you'll make</h2>
+<p class="lead">A session diary. Each time you finish in Claude Code, it writes down the folder, the time and the tools Claude used. Type one command and it reads your day back to you.</p>
+<ol class="steps">
+<li><b>Load it (10 minutes)</b>Name your plugin and see Claude Code pick it up.</li>
+<li><b>Add a hook (15 minutes)</b>Save a line by itself every time a session ends.</li>
+<li><b>Add a command (10 minutes)</b>Type it and see what you did today.</li>
+<li><b>Share it (10 minutes)</b>Set it up so friends can install it, then ask me anything.</li>
+</ol>
+</section>
+<section class="block wrap">
+<h2>Before you come</h2>
+<p class="lead">You need Claude Code installed and signed in, Node.js 18 or later, and Git. If you've used a terminal before, you're ready. <a href="{e(w['starter'])}">Peek at the starter</a>.</p>
+</section>
+<section class="block wrap">
+<h2>Who's running it</h2>
+<p class="lead">I'm {e(profile['name'])}. I built the <a href="/claude/">Claude card</a>, which has its own Claude Code plugin (<a href="https://github.com/Abhimanyu9988/showmerit/tree/main/claude-card">here's the code</a>). I'll build this one live with you.</p>
+<p class="note">ShowMerit is independent. This isn't an Anthropic event.</p>
+</section>
+{sign_up}
+</main>
+<script src="/workshop.js" defer></script>"""
+    schema = {"@context": "https://schema.org", "@type": "Event", "name": w["title"], "startDate": w["start"], "endDate": w["end"],
+              "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
+              "location": {"@type": "VirtualLocation", "url": SITE + path}, "isAccessibleForFree": True,
+              "organizer": {"@type": "Organization", "name": "ShowMerit", "url": SITE}}
+    return page(f"{w['title']}: free online session, 14 January", "Bring your laptop and leave with a Claude Code plugin you made yourself. Free, online, 45 minutes, Thursday 14 January 2027.",
+                path, content, schema=schema)
+
+
 CLAUDE_CMD = "npx -y github:Abhimanyu9988/showmerit#claude-card"
 PLUGIN_CMD = "/plugin install showmerit-card --marketplace Abhimanyu9988/showmerit"
 
@@ -819,6 +884,9 @@ def main():
         (OUT / "claude/pinned.json").write_text(pinned.read_text())
     if JOIN:
         write("/join/", join_page())
+    workshop = load_workshop()
+    if workshop:
+        write(f"/workshops/{workshop['slug']}/", workshop_page(workshop, profile))
     write("/llms.txt", llms(profile, articles, explained))
     write("/feed.xml", feed(profile, articles))
     urls = [("/", today.isoformat()), (f"/{slug}/articles/", articles[0]["date"]),
@@ -829,6 +897,7 @@ def main():
     urls += [(x["url"], x["date"]) for x in explained]
     urls += [("/claude/", today.isoformat())]
     urls += [("/join/", today.isoformat())] if JOIN else []
+    urls += [(f"/workshops/{workshop['slug']}/", today.isoformat())] if workshop else []
     sitemap = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sitemap}</urlset>\n')
     write(f"/{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
