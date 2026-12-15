@@ -79,6 +79,9 @@ cleaned = verified.clean({"labs": {"a-lab": good, "b-lab": bad_run, "BAD LAB": g
 check("verified: a run link from anywhere else drops the lab", "b-lab" not in cleaned and "BAD LAB" not in cleaned)
 check("verified: good records are kept", set(cleaned) == {"a-lab", "old-lab"})
 check("verified: results from before the checks were fixed are dropped", verified.clean({"labs": {"a-lab": {**good, "date": "2026-12-13"}}})["labs"] == {})
+half = {**good, "run": next(iter(verified.NO_SECOND_TRY)), "pinned": {"versions": {}, "passed": False, "step": "x"}, "newest": {"same_as_pinned": True}}
+check("verified: a failure without a second try isn't called broken", verified.clean({"labs": {"a-lab": half}})["labs"]["a-lab"]["pinned"]["passed"] is None)
+check("verified: any other run's failure still is", verified.clean({"labs": {"a-lab": {**half, "run": good["run"]}}})["labs"]["a-lab"]["pinned"]["passed"] is False)
 check("verified: odd text in a step is stripped",
       verified.result({"versions": {}, "passed": False, "step": "<script>x</script> boom"})["step"] == "scriptx/script boom")
 
