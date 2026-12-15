@@ -4,7 +4,7 @@
 # Part A: one small chart, its schema written five ways, on Helm 4.3.2, 4.3.3, 3.22.1 and 3.22.2.
 # Part B: three published charts (immich, authelia, dagster-user-deployments), as released and after helm-schema-refs.py.
 # Part C: the small chart as three Argo CD Applications, upgraded from Argo CD 3.6.4 (Helm 4.3.2) to 3.6.6 (Helm 4.3.3).
-# Uses the current kubectl context for part C (check.sh makes a kind cluster). Output: $OUT (run.log, *.tsv, raw files).
+# SCREENSHOTS=1 also saves pictures of the Argo CD page. Uses the current kubectl context for part C (check.sh makes a kind cluster). Output: $OUT (run.log, *.tsv, raw files).
 set -uo pipefail
 export LC_ALL=C
 cd "$(dirname "$0")"

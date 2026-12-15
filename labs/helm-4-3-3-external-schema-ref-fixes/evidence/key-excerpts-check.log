@@ -34,24 +34,23 @@ v4.3.3	bundled-other-id	typo	1	failing loading "<shared schema>": external schem
    v3.22.1 lint exit 0: 
    v3.22.2 lint exit 1: [ERROR] values.yaml: failing loading "https://raw.githubusercontent.com/Abhimanyu9988/
 == B. published charts
-      1 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
-      18 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
-      7 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
-      after: 0 external $refs
-      authelia/values.schema.json: 7 x https://charts.authelia.com/definitions.json
-      dagster-user-deployments/values.schema.json: 18 x <yannh k8s 1.19 definitions>
-      immich/values.schema.json: 1 x <bjw-s common 5.2.1 schema>
-      work/fixed/authelia/values.schema.json: 7 external $refs, 13 definitions copied, 286110 -> 292446 bytes
-      work/fixed/dagster-user-deployments/values.schema.json: 18 external $refs, 94 definitions copied, 25359 -> 157286 bytes
-      work/fixed/immich/values.schema.json: 1 external $refs, 134 definitions copied, 2952 -> 283743 bytes
-   authelia: 1 files downloaded once
-   authelia: exit 1, 7 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
-   dagster-user-deployments: 1 files downloaded once
-   dagster-user-deployments: exit 1, 18 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
-   immich: 25 files downloaded once
-   immich: exit 1, 1 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
--- helm-schema-refs.py inline, on a copy
 -- helm-schema-refs.py list, on the downloaded archives
+   immich: exit 1, 1 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
+      immich/values.schema.json: 1 x <bjw-s common 5.2.1 schema>
+   authelia: exit 1, 7 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
+      authelia/values.schema.json: 7 x https://charts.authelia.com/definitions.json
+   dagster-user-deployments: exit 1, 18 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
+      dagster-user-deployments/values.schema.json: 18 x <yannh k8s 1.19 definitions>
+-- helm-schema-refs.py inline, on a copy
+   immich: 25 files downloaded once
+      work/fixed/immich/values.schema.json: 1 external $refs, 134 definitions copied, 2952 -> 283743 bytes
+      after: 0 external $refs
+   authelia: 1 files downloaded once
+      work/fixed/authelia/values.schema.json: 7 external $refs, 13 definitions copied, 286110 -> 292446 bytes
+      after: 0 external $refs
+   dagster-user-deployments: 1 files downloaded once
+      work/fixed/dagster-user-deployments/values.schema.json: 18 external $refs, 94 definitions copied, 25359 -> 157286 bytes
+      after: 0 external $refs
 -- chart, copy, helm, values, exit, lines, last line (Helm 4; Helm 3 gives the same exit codes)
 chart	copy	helm	values	exit	lines	last_line
 immich	released	v4.3.2	good	0	285	

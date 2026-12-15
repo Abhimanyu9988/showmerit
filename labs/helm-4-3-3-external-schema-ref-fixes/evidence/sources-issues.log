@@ -1,0 +1,14 @@
+# Read 15 Dec 2026. The search finds 12 issues with this exact error; the ones the article names:
+## GitHub issues on the same error (gh api search/issues, 15 Dec 2026: reactions, comments)
+https://github.com/immich-app/immich-charts/issues/428 | open | opened 2026-12-08 | 14 reactions, 4 comments | Chart 0.13.4 fails on Helm 4.3.3 / 3.22.2: remote $ref in values.schema.json is now denied
+https://github.com/authelia/chartrepo/issues/447 | open | opened 2026-12-11 | 3 reactions, 0 comments | Authelia chart 0.11.23 fails to render with Helm 4.3.3 because of external schema references
+https://github.com/helm/helm/issues/33046 | open | opened 2026-12-10 | 5 reactions, 2 comments | Breaking changes in patch release v4.3.3 without recourse
+https://github.com/ned-si/homelab/issues/2474 | open | opened 2026-12-10 | 0 reactions, 0 comments | immich: Argo CD render fails under the repo-server's Helm 4
+https://github.com/dagster-io/dagster/issues/34556 | open | opened 2026-12-08 | 4 reactions, 2 comments | Helm chart values.schema.json uses remote $refs, fails on Helm v3.22.2 / v4.3.3
+https://github.com/argoproj/argo-cd/issues/31663 | closed | opened 2026-12-10 | 1 reactions, 1 comments | Argo CD 3.6.6 (Helm 4.3.3) fails to render charts whose values.schema.json uses a remote `$ref`
+- immich-charts 428: chart 0.13.4 references the bjw-s common 5.2.1 schema on raw.githubusercontent.com.
+- chartrepo 447: "After upgrading Argo CD to 3.6.6, our Authelia Application stopped rendering." Chart 0.11.23, https://charts.authelia.com/definitions.json.
+- dagster 34556: dagster-user-deployments 1.13.31 has 18 remote refs to the yannh/kubernetes-json-schema v1.19.0 definitions.
+- argo-cd 31663: "After upgrading Argo CD from 3.6.4 to 3.6.6 (there is no 3.6.5 release)"; "3.6.6 bumps the bundled Helm from 4.3.2 to 4.3.3"; workaround spec.source.helm.skipSchemaValidation: true, which "disables all schema validation for the chart, not only the remote refs".
+- helm 33046 (open): asks for an opt-in flag or a host allowlist for remote refs. A Helm contributor commented on 10 Dec that maintainers are discussing it.
+- ned-si/homelab 2474 (open, 10 Dec): an Argo CD app with this chart turned Unknown only after "The repo-server pod was rescheduled" and "lost its manifest cache, so the error is latent and the restart exposed it".
