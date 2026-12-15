@@ -595,7 +595,7 @@ def home(profile, articles, explained, verified, findings):
                      f'loading="lazy" referrerpolicy="no-referrer"></span><span class="words"><b>{e(x["question"])}</b><small>Video and short answer</small></span></a></li>' for x in explained[:4])
     content = f"""<main>
 <section class="top"><div class="wrap"><h1>Enough with outdated docs.</h1>
-<p>We run every guide in a real lab before it goes up, and show you the run.</p>
+<p>We run every guide in a real lab and show you the run.</p>
 <form class="search" action="/{profile['slug']}/articles/" role="search"><label for="q">Search the guides</label>
 <input id="q" type="search" autocomplete="off" placeholder="Search {len(guides)} tested guides"><ul id="found" aria-live="polite"></ul></form>
 <p class="jump">{" ".join(f'<a href="#{name.lower()}">{name}</a>' for name, _ in TOPICS)} <a href="/explained/">Explained simply</a></p></div></section>
