@@ -7,5 +7,8 @@ for t in docker kind kubectl helm jq curl go; do command -v "$t" >/dev/null || {
 kind get clusters 2>/dev/null | grep -qx i2gw-lab || kind create cluster --name i2gw-lab --wait 120s
 kubectl config use-context kind-i2gw-lab >/dev/null
 rc=0; OUT=${OUT:-evidence/local} bash run.sh || rc=$?
+# The article's result: 17 of 23 requests came back the same, and all 4 rewrite requests once fixed. Anything else fails.
+got=$(awk -F'\t' 'FNR>1 {n[FILENAME]++; s[FILENAME]+=$7} END {for (i=1; i<ARGC; i++) printf "%d of %d ", s[ARGV[i]], n[ARGV[i]]}' "${OUT:-evidence/local}/converted.tsv" "${OUT:-evidence/local}/fixed.tsv" || true)
+[ "$got" = "17 of 23 4 of 4 " ] || { echo "CHECK FAILED: expected 17 of 23 and 4 of 4, got: $got"; rc=1; }
 [ "${KEEP:-0}" = 1 ] || kind delete cluster --name i2gw-lab
 exit $rc

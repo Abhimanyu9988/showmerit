@@ -25,3 +25,6 @@ docker run --rm -v "$PWD:/lab" -w /lab -e OUT="$OUT" -e TF_VERSION="${TF_VERSION
   export AWS_REGION=us-east-1 AWS_DEFAULT_REGION=us-east-1 AWS_CA_BUNDLE=~/.aws/emulator/9297/ca.pem
   bash run.sh
   cp /tmp/emulator.log "$OUT/emulator.log" || true'
+# The article's result: apply works with provider 6.22.0 and fails with 6.23.0. Anything else fails this check.
+got=$(awk -F'\t' '$2=="6.22.0" || $2=="6.23.0" {printf "%s:%s ", $2, $4}' "$OUT/results.tsv")
+[ "$got" = "6.22.0:0 6.23.0:1 " ] || { echo "CHECK FAILED: apply exit codes: expected 6.22.0:0 6.23.0:1, got: $got"; exit 1; }

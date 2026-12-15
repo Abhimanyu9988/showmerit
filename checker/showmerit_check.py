@@ -23,7 +23,7 @@ VERSION_ARG = re.compile(r"--version[ =]\"?(\$\{?\w+\}?|\d+\.\d+\.\d+)\"?")
 IMAGE_RX = re.compile(r"(?:\bimage:\s*|\bimage\s*=\s*|--image[= ])[\"']?((?:[a-z0-9.-]+\.[a-z]{2,}/)?[a-z0-9][a-z0-9._/-]*):(\d[\w.-]*)")
 TAG_RX = re.compile(r"(\d+(?:[._]\d+)*)((?:-[a-z0-9.]+)*)")
 FAILED_LINE = re.compile(r"CHECK FAILED|HERO_RESULT: not_|error|fail|refused|denied|timed out|not found|exception", re.I)
-SAFE = re.compile(r"(?:k8s/)?[a-z0-9][a-z0-9_.-]{0,60}\.(?:tf|sh|ya?ml|json|tpl|md|py|txt|conf|env)", re.I)
+SAFE = re.compile(r"(?:(?:k8s|steps)/)?[a-z0-9][a-z0-9_.-]{0,60}\.(?:tf|sh|ya?ml|json|tpl|md|py|txt|tsv|conf|env)", re.I)
 
 def fetch(url, headers=None, method="GET", timeout=30):
     """(status, final url, body bytes). Tests replace this, so no test reaches the network."""
@@ -253,6 +253,14 @@ def lab_files(root, lab):
             out.append({"path": rel, "content": p.read_text(errors="replace")})
     return out
 
+def left_out(root, lab):
+    """Files of the lab that its check won't get (a folder or type lab_files doesn't copy). A check that needs one of
+    them would test nothing, so the plan names them in the run."""
+    base = pathlib.Path(root) / lab
+    kept = {f["path"] for f in lab_files(root, lab)}
+    every = {p.relative_to(base).as_posix() for p in base.rglob("*") if p.is_file() and not p.name.startswith(".")}
+    return sorted(f for f in every - kept if not f.startswith("evidence/"))
+
 def title(root, lab):
     readme = pathlib.Path(root) / lab / "README.md"
     if readme.is_file():
@@ -268,6 +276,8 @@ def plan(root, changed=None):
             continue
         has_check = (pathlib.Path(root) / lab / "check.sh").is_file()
         found = pins(lab_files(root, lab)) if has_check else []
+        if has_check and left_out(root, lab):
+            print(f"::warning title=lab files::{lab}: its check runs without {', '.join(left_out(root, lab))[:300]}")
         changes, missed = newest(found) if found else ({}, [])
         out.append({"lab": lab, "title": title(root, lab), "has_check": has_check, "pinned": versions(found),
                     "newest": versions(found, changes), "changes": changes, "missed": missed})
