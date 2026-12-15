@@ -79,8 +79,7 @@ on. The socat front from the issue also passed 15 of 15, over plain HTTP between
 
 - **Simplest, no extra package: put the test container in the emulator's network namespace.** Add
   `network_mode: "service:aws"` to the test service and use `https://127.0.0.1:9297` with the shared `ca.pem`. The
-  certificate matches `127.0.0.1`, so nothing is turned off. The test container then shares the emulator's network:
-  ports can clash, and it no longer has its own address on the Compose network.
+  certificate matches `127.0.0.1`, so nothing is turned off.
 - **If the test container must keep its own network: a socat front.** Run
   `socat TCP-LISTEN:4566,fork,reuseaddr OPENSSL:127.0.0.1:9297,verify=0` inside the emulator container and call
   `http://aws:4566`. Traffic between the containers is then plain HTTP, and socat skips the check on its own loopback
