@@ -375,6 +375,28 @@ def page(title, description, path, content, image="/share.png", kind="website", 
 """
 
 
+LOGOS = json.loads((ROOT / "data/logos.json").read_text())
+# The products a tag stands for, most specific first: a guide without a picture of its own shows up to two of these.
+TAG_LOGOS = {"argo-cd": "argo", "terraform": "terraform", "claude": "claude", "bitcoin": "bitcoin", "docker": "docker", "envoy-gateway": "envoyproxy",
+             "ingress-nginx": "nginx", "sqs": "sqs", "postgresql": "postgresql", "prometheus": "prometheus", "java": "java", "python": "python",
+             "eks": "eks", "kubernetes": "kubernetes", "opentelemetry": "opentelemetry", "splunk": "splunk"}
+TOPICS = (("Kubernetes", ("kubernetes", "eks")), ("AWS", ("aws", "sqs")), ("OpenTelemetry", ("opentelemetry",)))
+
+
+def picture(a, big=False):
+    """The guide's own lab picture (a result or a real screen), or the logos of the products it tests."""
+    if a.get("keep_share_image"):
+        return f'<img src="{a["share"]}" alt="" width="1200" height="630"{"" if big else ' loading="lazy"'}>'
+    found = [LOGOS[logo] for tag, logo in TAG_LOGOS.items() if tag in a.get("tags", [])][:2]
+    return '<span class="logos">' + "".join(f'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="{x["color"]}" d="{x["path"]}"/></svg>' for x in found) + "</span>"
+
+
+def card(a, kind="card"):
+    return (f'<li class="{kind}"><a href="{a["url"]}"><span class="pic">{picture(a, kind == "story")}</span>'
+            f'<span class="words"><b>{e(a["title"])}</b>' + (f'<span class="about">{e(a["description"])}</span>' if kind == "story" else "")
+            + f'<small>{short(a["date"])}</small></span></a></li>')
+
+
 def article_row(a):
     return (f'<li><div class="claim"><a href="{a["url"]}">{e(a["title"])}</a></div>'
             f'<a class="stub" href="{a["url"]}" aria-label="Read: {e(a["title"])}">'
@@ -523,18 +545,11 @@ After that first time, there is no command to run: at the end of your next Claud
     return page("Claude card: show what you build with Claude", "A contribution graph of the work Claude helped you build, from your public GitHub commits. Type a username: no install, no login.",
                 "/claude/", content)
 
-def explained_home(explained):
-    if not explained:
-        return ""
-    return (f'<section class="block wrap"><h2>Explained simply</h2><p class="lead">Short answers with a one-minute video.</p>'
-            f'<ul class="ledger">{"".join(explained_row(x) for x in explained[:4])}</ul>'
-            f'<p class="more"><a href="/explained/">All explained</a></p></section>\n')
-
-
 def mark_row(title, url, note, run, day, works):
-    """One guide on the main page: its title, what happened when its lab ran again, and the run."""
+    """One guide in the main page's recheck column: what happened when its lab ran again, its title, and the run."""
+    word, rest = ("Held up", note.removeprefix("Held up")) if works else ("Broke", note.removeprefix("Broke"))
     return (f'<li class="{"works" if works else "broke"}"><a href="{url}">{e(title)}</a>'
-            f'<p>{e(note)} <a class="run-link" href="{e(run)}" aria-label="See the run from {day}: {e(title)}">See the run</a></p></li>')
+            f'<p><b>{word}</b>{e(rest)} <a class="run-link" href="{e(run)}" aria-label="See the run from {day}: {e(title)}">See the run</a></p></li>')
 
 
 def sheet(profile, articles, verified, findings):
@@ -564,21 +579,31 @@ def sheet(profile, articles, verified, findings):
                                                (sum(w == "Not run" for w, _ in words), "gave no result")) if n]
         count = (f'<p class="tally">{len(words)} labs have a Sunday check. Latest results, {full(max(d for _, d in words))}: {", ".join(parts)}. '
                  f'<a href="/{profile["slug"]}/verified/">See every check</a></p>')
-    return f'<section class="block wrap results"><h2>What happened when we ran them again</h2><ul>{"".join(rows)}</ul>{count}</section>\n'
+    return f'<aside class="results"><h2>We ran them again</h2><ul>{"".join(rows)}</ul>{count}</aside>'
 
 
 def home(profile, articles, explained, verified, findings):
-    ask = ('<section class="block wrap"><h2>Which doc let you down?</h2><p>Tell us the guide that wasted your evening and it may be the next one we test. '
-           'You also hear first when a guide we tested breaks. <a href="/join/">Join and tell us</a></p></section>\n') if JOIN else ""
+    """Laid out like the big testing and how-to sites: search first, then the newest guide, what held up, and topics."""
+    guides = [a for a in articles if a.get("lab_url")]
+    used = {a["slug"] for a in guides[:5]}
+    topics = ""
+    for name, tags in TOPICS:
+        picks = [a for a in guides if a["slug"] not in used and any(x in tags for x in a.get("tags", []))][:4]
+        used |= {a["slug"] for a in picks}
+        topics += f'<section class="topic wrap" id="{name.lower()}"><h2>{name}</h2><ul class="cards">{"".join(map(card, picks))}</ul></section>\n'
+    videos = "".join(f'<li class="card"><a href="{x["url"]}"><span class="pic"><img src="https://i.ytimg.com/vi/{x["video"]}/hqdefault.jpg" alt="" width="480" height="360" '
+                     f'loading="lazy" referrerpolicy="no-referrer"></span><span class="words"><b>{e(x["question"])}</b><small>Video and short answer</small></span></a></li>' for x in explained[:4])
     content = f"""<main>
-<section class="hero wrap"><h1>Enough with outdated docs.</h1>
-<p>We run our Kubernetes, AWS and OpenTelemetry guides in a real lab before we publish them, and most of the labs run again every Sunday. The code and the output are public. If something breaks, we say so here.</p></section>
-{sheet(profile, articles, verified, findings)}<section class="block wrap">
-<h2>Latest guides</h2>
-<ul class="ledger">{''.join(article_row(a) for a in [a for a in articles if a.get("lab_url")][:6])}</ul>
-<p class="more"><a href="/{profile['slug']}/articles/">All articles</a></p>
-</section>
-{explained_home(explained)}{ask}</main>"""
+<section class="top"><div class="wrap"><h1>Enough with outdated docs.</h1>
+<p>We run every guide in a real lab before it goes up, and show you the run.</p>
+<form class="search" action="/{profile['slug']}/articles/" role="search"><label for="q">Search the guides</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search {len(guides)} tested guides"><ul id="found" aria-live="polite"></ul></form>
+<p class="jump">{" ".join(f'<a href="#{name.lower()}">{name}</a>' for name, _ in TOPICS)} <a href="/explained/">Explained simply</a></p></div></section>
+<div class="front wrap"><section><h2>Latest</h2><ul class="latest">{card(guides[0], "story")}{"".join(card(a, "side") for a in guides[1:5])}</ul></section>
+{sheet(profile, articles, verified, findings)}</div>
+{topics}<section class="topic wrap"><h2>Explained simply</h2><ul class="cards">{videos}</ul></section>
+<section class="topic wrap asking"><h2>Which doc let you down?</h2><p>Tell us the guide that wasted your evening and it may be the next one we test. <a class="button" href="/join/">Tell us</a></p></section>
+</main><script src="/search.js" defer></script>"""
     return page("Tested Kubernetes, AWS and OpenTelemetry guides | ShowMerit",
                 "Enough with outdated docs. Kubernetes, AWS and OpenTelemetry guides run in a real lab, with the run linked. See what held up and what broke.",
                 "/", content, schema={"@context": "https://schema.org", "@graph": [
@@ -760,6 +785,8 @@ def main():
     shutil.copytree(ROOT / "static", OUT)
     slug = profile["slug"]
     explained = load_explained()
+    (OUT / "search.json").write_text(json.dumps([{"t": a["title"], "u": a["url"], "d": short(a["date"]), "w": " ".join(a.get("tags", [])) + " " + str(a.get("description", ""))} for a in articles if a.get("lab_url")]
+        + [{"t": x["question"], "u": x["url"], "d": "Explained", "w": x["answer"]} for x in explained], ensure_ascii=False))
     write("/", home(profile, articles, explained, verified, findings))
     # Profile page taken down (Abhi, 10 Dec 2026): the old address forwards to the articles and stays out of search.
     write(f"/{slug}/", f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'

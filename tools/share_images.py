@@ -11,17 +11,17 @@ from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 FONTS = (ROOT / "static/fonts").as_uri()
-BACKGROUND = re.search(r"--bg: (#[0-9a-f]{6})", (ROOT / "static/style.css").read_text())[1]
+BACKGROUND = re.search(r"--brand: (#[0-9a-f]{6})", (ROOT / "static/style.css").read_text())[1]
 
 
 def card(title, name="", date=""):
-    """A link preview like the site: the title in black on the site's one background color."""
+    """A link preview like the site: the title in white on the site's one brand color."""
     size = 128 if len(title) < 34 else 100 if len(title) < 52 else 82 if len(title) < 72 else 68
     return f"""<!doctype html><meta charset="utf-8"><style>
 @font-face {{ font-family: F; src: url({FONTS}/libre-franklin-latin-700-normal.woff2); font-weight: 700; }}
 @font-face {{ font-family: F; src: url({FONTS}/libre-franklin-latin-500-normal.woff2); font-weight: 500; }}
 * {{ box-sizing: border-box; }}
-body {{ margin: 0; width: 1200px; height: 630px; padding: 54px 60px 46px; display: flex; flex-direction: column; justify-content: space-between; background: {BACKGROUND}; color: #161616; font: 500 26px/1.3 F; }}
+body {{ margin: 0; width: 1200px; height: 630px; padding: 54px 60px 46px; display: flex; flex-direction: column; justify-content: space-between; background: {BACKGROUND}; color: #fff; font: 500 26px/1.3 F; }}
 h1 {{ font: 700 {size}px/1.04 F; margin: 0; text-wrap: balance; letter-spacing: -.025em; }}
 div {{ display: flex; justify-content: space-between; align-items: baseline; }}
 b {{ font-size: 36px; }}
