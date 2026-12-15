@@ -420,7 +420,7 @@ def person(profile):
 def faq(body):
     """FAQPage entries from question headings (an <h2> ending in "?") and the paragraph right after each. Two or more, or none."""
     pairs = []
-    for q, a in re.findall(r'<h2[^>]*>(.*?\?)</h2>\s*<p>(.*?)</p>', body, re.S):
+    for q, a in re.findall(r'<h2[^>]*>((?:(?!</h2>).)*\?)</h2>\s*<p>(.*?)</p>', body, re.S):
         q, a = re.sub(r"<[^>]+>", "", q).strip(), re.sub(r"<[^>]+>", "", a).strip()
         if q and a:
             pairs.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}})
