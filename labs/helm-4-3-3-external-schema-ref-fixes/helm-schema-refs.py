@@ -60,7 +60,8 @@ def load(url):
         if not url.startswith("https://") and not url.startswith("http://"):
             sys.exit(f"cannot copy {url}: only http and https addresses are downloaded; copy this one by hand")
         print(f"   downloading {url}")
-        with urllib.request.urlopen(url, timeout=30) as r:
+        ask = urllib.request.Request(url, headers={"User-Agent": "helm-schema-refs.py"})   # some hosts refuse Python's default
+        with urllib.request.urlopen(ask, timeout=30) as r:
             docs[url] = json.load(r)
     return docs[url]
 

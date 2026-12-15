@@ -116,7 +116,7 @@ R=(${OKV[immich]} --kube-version $KUBE --skip-schema-validation)
 helm v4.3.3 template app work/released/immich "${R[@]}" > work/plain.yaml
 helm v4.3.3 template app work/released/immich "${R[@]}" --set server.controllers.main.replicaz=2 > work/typo.yaml
 helm v4.3.3 template app work/released/immich "${R[@]}" --set server.controllers.main.replicas=2 > work/right.yaml
-{ for f in plain typo right; do echo "$f: $(grep -c . work/$f.yaml) lines, replicas: $(grep -E '^  replicas:' work/$f.yaml | tr -s ' ' | tr '\n' ' ')"; done
+{ for f in plain typo right; do echo "$f: $(wc -l < work/$f.yaml) lines, replicas: $(grep -E '^  replicas:' work/$f.yaml | tr -s ' ' | tr '\n' ' ')"; done
   cmp -s work/plain.yaml work/typo.yaml && echo "typo and plain are the same manifest: the typo was dropped without a word"; } | tee "$OUT/b-immich-typo.txt" | sed 's/^/   /'
 
 echo "-- no network at all (docker run --network none)"
@@ -145,7 +145,7 @@ PY
 echo; echo "== C. Argo CD $ARGO_OLD -> $ARGO_NEW, three Applications from $REPO @ $REVISION"
 K="kubectl -n argocd"
 argo_install() {
-  kubectl apply -n argocd --server-side --force-conflicts -f "https://raw.githubusercontent.com/argoproj/argo-cd/$1/manifests/core-install.yaml" >/dev/null || return 1
+  kubectl apply -n argocd --server-side --force-conflicts -f "https://raw.githubusercontent.com/argoproj/argo-cd/$1/manifests/core-install.yaml" >/dev/null 2>&1 || return 1
   for d in deploy/argocd-redis deploy/argocd-repo-server statefulset/argocd-application-controller; do $K rollout status $d --timeout=300s >/dev/null || return 1; done
   echo "   Argo CD image $($K get deploy argocd-repo-server -o jsonpath='{.spec.template.spec.containers[0].image}'), its Helm: $($K exec deploy/argocd-repo-server -c argocd-repo-server -- helm version --short 2>/dev/null)"
 }
@@ -169,6 +169,16 @@ refresh() { # hard refresh, then wait until Argo CD has compared again
 settle() { for a in "$@"; do for _ in $(seq 1 60); do [ "$($K get application $a -o jsonpath='{.status.sync.status}/{.status.health.status}')" = Synced/Healthy ] && break; sleep 3; done; done; }
 kubectl create namespace argocd >/dev/null
 argo_install $ARGO_OLD || { echo "CHECK FAILED: Argo CD $ARGO_OLD didn't install"; exit 1; }
+# core-install has no API server, and that's what normally creates the default project
+kubectl apply -f - >/dev/null <<YAML
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata: { name: default, namespace: argocd }
+spec:
+  sourceRepos: ["*"]
+  destinations: [{ namespace: "*", server: "*" }]
+  clusterResourceWhitelist: [{ group: "*", kind: "*" }]
+YAML
 for a in $APPS; do kubectl apply -f - >/dev/null <<YAML
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -182,6 +192,7 @@ YAML
 done
 settle $APPS
 echo "-- 1. on $ARGO_OLD"; state 1-old-argo
+[ "$(grep -c 'Synced.Healthy' "$OUT/c-apps.tsv")" = 3 ] || { echo "CHECK FAILED: the apps never got Synced on $ARGO_OLD"; exit 1; }
 argo_install $ARGO_NEW || { echo "CHECK FAILED: Argo CD $ARGO_NEW didn't install"; exit 1; }
 sleep 30
 echo "-- 2. upgraded to $ARGO_NEW, 30 s later, nothing else touched"; state 2-upgraded
