@@ -33,7 +33,32 @@ v4.3.3	bundled-other-id	typo	1	failing loading "<shared schema>": external schem
    v4.3.3 lint exit 1: [ERROR] values.yaml: failing loading "https://raw.githubusercontent.com/Abhimanyu9988/s
    v3.22.1 lint exit 0: 
    v3.22.2 lint exit 1: [ERROR] values.yaml: failing loading "https://raw.githubusercontent.com/Abhimanyu9988/
+-- helm-schema-refs.py on the sibling file and on a packed subchart
+   work/sibling-fixed/values.schema.json: 2 external $refs, 2 definitions copied, 346 -> 650 bytes
+   parent holds: web-0.1.0.tgz
+   list: charts/web/values.schema.json: 2 x <shared schema>
+   list: 2 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
+   work/parent-fixed/charts/web/values.schema.json: 2 external $refs, 2 definitions copied, 642 -> 650 bytes
+v4.3.3	sibling-fixed	good	0	LOG_LEVEL, value: "info"
+v4.3.3	sibling-fixed	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v4.3.3	parent	good	1	failing loading "<shared schema>": external schema $ref resolution is not supported: <shared schema>
+v4.3.3	parent	typo	1	failing loading "<shared schema>": external schema $ref resolution is not supported: <shared schema>
+v4.3.3	parent-fixed	good	0	LOG_LEVEL, value: "info"
+v4.3.3	parent-fixed	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.22.2	sibling-fixed	good	0	LOG_LEVEL, value: "info"
+v3.22.2	sibling-fixed	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.22.2	parent	good	1	failing loading "<shared schema>": external schema $ref resolution is not supported: <shared schema>
+v3.22.2	parent	typo	1	failing loading "<shared schema>": external schema $ref resolution is not supported: <shared schema>
+v3.22.2	parent-fixed	good	0	LOG_LEVEL, value: "info"
+v3.22.2	parent-fixed	typo	1	- at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+
 == B. published charts
+   $ helm pull oci://ghcr.io/immich-app/immich-charts/immich --version 0.13.4
+   $ helm pull authelia --repo https://charts.authelia.com --version 0.11.23
+   $ helm pull dagster-user-deployments --repo https://dagster-io.github.io/helm --version 1.13.31
+   immich is rendered with: --set immich.persistence.library.existingClaim=library; its wrong value: server.controllers.main.replicaz=2
+   authelia is rendered with: its default values; its wrong value: pod.autoscaling.behavior=fast
+   dagster-user-deployments is rendered with: its default values; its wrong value: imagePullSecrets[0].name=5
 -- helm-schema-refs.py list, on the downloaded archives
    immich: exit 1, 1 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one
       immich/values.schema.json: 1 x <bjw-s common 5.2.1 schema>
@@ -111,12 +136,12 @@ dagster-user-deployments	fixed	v4.3.3	bad+skip	0	216
    dagster-user-deployments fixed v4.3.3: exit 0 216 lines
 -- seconds for helm template, 10 renders each
 chart	helm	copy	median_s	min_s	max_s
-immich	v4.3.2	released	0.31	0.29	0.40
-immich	v4.3.3	fixed	0.18	0.18	0.18
-authelia	v4.3.2	released	0.14	0.12	0.16
-authelia	v4.3.3	fixed	0.07	0.07	0.07
-dagster-user-deployments	v4.3.2	released	0.12	0.11	0.13
-dagster-user-deployments	v4.3.3	fixed	0.05	0.05	0.05
+immich	v4.3.2	released	0.45	0.40	0.47
+immich	v4.3.3	fixed	0.23	0.22	0.24
+authelia	v4.3.2	released	0.17	0.14	0.20
+authelia	v4.3.3	fixed	0.10	0.09	0.10
+dagster-user-deployments	v4.3.2	released	0.16	0.15	0.16
+dagster-user-deployments	v4.3.3	fixed	0.06	0.06	0.06
 == C. Argo CD: step, app, sync, health, LOG_LEVEL in the cluster, ready pods, condition
    Argo CD image quay.io/argoproj/argocd:v3.6.4, its Helm: v4.3.2+g8346aaa
    Argo CD image quay.io/argoproj/argocd:v3.6.6, its Helm: v4.3.3+gcd79a89
@@ -139,16 +164,16 @@ step	app	sync	health	log_level_in_cluster	ready	condition
 6-fixed-value	remote	Synced	Healthy	warn	1	 
 6-fixed-value	inlined	Synced	Healthy	warn	1	 
 6-fixed-value	bundled	Synced	Healthy	warn	1	 
-ALL CHECKS PASSED in 297s
+ALL CHECKS PASSED in 292s
 
 ################ run 2 against run 1 (seconds left out)
 every line above is the same in run 2
 run 2 seconds:
 chart	helm	copy	median_s	min_s	max_s
-immich	v4.3.2	released	0.53	0.44	0.59
-immich	v4.3.3	fixed	0.16	0.16	0.17
-authelia	v4.3.2	released	0.13	0.11	0.15
-authelia	v4.3.3	fixed	0.06	0.06	0.06
-dagster-user-deployments	v4.3.2	released	0.16	0.13	0.17
-dagster-user-deployments	v4.3.3	fixed	0.04	0.04	0.05
-ALL CHECKS PASSED in 289s
+immich	v4.3.2	released	0.37	0.31	0.39
+immich	v4.3.3	fixed	0.22	0.21	0.23
+authelia	v4.3.2	released	0.15	0.13	0.18
+authelia	v4.3.3	fixed	0.10	0.09	0.11
+dagster-user-deployments	v4.3.2	released	0.14	0.13	0.16
+dagster-user-deployments	v4.3.3	fixed	0.06	0.06	0.06
+ALL CHECKS PASSED in 286s

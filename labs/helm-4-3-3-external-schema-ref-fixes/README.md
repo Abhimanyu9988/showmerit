@@ -45,7 +45,7 @@ GitHub repository.
 
 ## Results (2 runs on 2 runners, the same in both)
 
-GitHub Actions run [49550980502](https://github.com/Abhimanyu9988/showmerit/actions/runs/49550980502). Excerpts of both runs:
+GitHub Actions run [49553170060](https://github.com/Abhimanyu9988/showmerit/actions/runs/49553170060). Excerpts of both runs:
 `evidence/key-excerpts-check.log`.
 
 **A. The small chart** (3.22.1 gave the same exit codes as 4.3.2, and 3.22.2 the same as 4.3.3)

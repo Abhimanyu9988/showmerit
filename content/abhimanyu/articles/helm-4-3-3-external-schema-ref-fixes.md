@@ -71,7 +71,7 @@ chart fixed all three, and Helm went back to catching bad values.
 - **What skipping costs:** with the flag on, a typo (`replicaz: 2`) in the immich chart rendered with no message, and the manifest stayed at 1 replica.
 - **Moving the file next to the schema doesn't help.** That failed on all four Helm versions, old ones included.
 - 2 runs on 2 GitHub runners, the same in both
-  ([run 49550980502](https://github.com/Abhimanyu9988/showmerit/actions/runs/49550980502)).
+  ([run 49553170060](https://github.com/Abhimanyu9988/showmerit/actions/runs/49553170060)).
 
 ## What changed in Helm
 
