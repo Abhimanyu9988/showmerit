@@ -49,10 +49,10 @@ linkedin: |-
 ---
 If your integration tests run in Docker Compose, the natural way to add AWS Emulator is as one more service, say
 `aws`, with the test container calling `https://aws:9297`. That is the layout in
-[aws/aws-emulator issue 23](https://github.com/aws/aws-emulator/issues/23), which 23 people have +1'd since 11 Nov, and
-its reporter says the workarounds this layout needs today are why their team hasn't adopted the emulator yet.
+[aws/aws-emulator issue 23](https://github.com/aws/aws-emulator/issues/23), which 23 people had +1'd by 9 Dec 2026, and
+its reporter says the workarounds this layout needs are why their team hasn't adopted the emulator yet.
 
-I wanted to know what actually happens in that layout on today's emulator, and which setups work without turning off
+I wanted to know what actually happens in that layout on AWS Emulator 1.0.1166, and which setups work without turning off
 certificate checks. So I ran the same 15 checks in five setups.
 
 **On AWS Emulator 1.0.1166, with certificate checks on, calling `https://aws:9297` from another container failed all 15
@@ -75,7 +75,7 @@ on. The socat front from the issue also passed 15 of 15, over plain HTTP between
 - **Setup:** AWS Emulator **1.0.1166** (released 9 Dec 2026), AWS CLI **2.38.0**, boto3 **1.42.97**, Amazon Linux 2023
   images, Docker Compose, two GitHub runners, same results on both.
 
-## Which setup to use today
+## Which setup to use on 1.0.1166
 
 - **Simplest, no extra package: put the test container in the emulator's network namespace.** Add
   `network_mode: "service:aws"` to the test service and use `https://127.0.0.1:9297` with the shared `ca.pem`. The
@@ -103,7 +103,7 @@ working the same way. Related requests: an official container image
 
 The issue asks for one of three things: extra names in the certificate, a certificate loaded from files, or plain HTTP
 on the bound address. `aws-emulator --help` in 1.0.1166 lists `--bind`, `--port`, `--telemetry`, `--auth` and
-`--idle-timeout`, and none of the three, so this lab measures what works with the options there are today.
+`--idle-timeout`, and none of the three, so this lab measures what works with the options in that version.
 
 ## A few words first
 
@@ -202,7 +202,8 @@ bash check.sh
 Needs Docker with Compose v2. Results land in `evidence/local/`: `results.tsv` (one line per call), `run.log`,
 `emulator-help.txt` and the certificate's SANs at each start.
 
-The working setup B, trimmed from the lab's `compose.yaml` to the lines that matter:
+The working setup B as one Compose file. The services come from the lab's `compose.yaml`; the three environment
+variables are the ones the lab's `ops.sh` exports in the test container:
 
 ```yaml
 services:
@@ -229,7 +230,8 @@ In the lab, the test service also waits for the emulator's health check, uses th
 - Other SDKs (Java's trust store, Go, JavaScript) and Testcontainers. Only `curl`, AWS CLI v2 and boto3.
 - Services other than S3 and SQS.
 - GitHub Actions service containers and Kubernetes sidecars, which the issue groups with Compose.
-- Other emulator versions, macOS and ARM64.
+- Other emulator versions, macOS and ARM64. The lab ran on 9 Dec 2026; a later build, 1.0.1172, was released the same
+  day and wasn't tested here. Check `aws-emulator --help` on yours for new certificate options.
 - A reverse proxy other than socat, and a proxy that terminates TLS with its own certificate for `aws`.
 
 ## Every file in this lab
