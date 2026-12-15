@@ -96,6 +96,8 @@ jobs:
           echo "::warning title=first try failed::$LAB ($SET) failed once, trying again from a clean start"
           command -v kind >/dev/null && kind delete clusters --all || true
           docker ps -aq | xargs -r docker rm -f >/dev/null || true
+          docker network prune -f >/dev/null || true      # a network left by the first try stops the second from starting
+          docker volume prune -af >/dev/null || true
           sleep 180
           cd "$RUNNER_TEMP/lab-again"
           bash check.sh 2>&1 | tee "$RUNNER_TEMP/check.log"
