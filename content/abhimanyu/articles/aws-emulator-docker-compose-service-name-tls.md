@@ -229,8 +229,8 @@ In the lab, the test service also waits for the emulator's health check, uses th
 - Other SDKs (Java's trust store, Go, JavaScript) and Testcontainers. Only `curl`, AWS CLI v2 and boto3.
 - Services other than S3 and SQS.
 - GitHub Actions service containers and Kubernetes sidecars, which the issue groups with Compose.
-- Other emulator versions, macOS and ARM64. The lab ran on 9 Dec 2026; a later build, 1.0.1172, was released the same
-  day and wasn't tested here. Check `aws-emulator --help` on yours for new certificate options.
+- Other emulator versions, macOS and ARM64. Only 1.0.1166 was tested, on 9 Dec 2026. Check `aws-emulator --help` on
+  newer versions for certificate options.
 - A reverse proxy other than socat, and a proxy that terminates TLS with its own certificate for `aws`.
 
 ## Every file in this lab
@@ -250,4 +250,3 @@ In the lab, the test service also waits for the emulator's health check, uses th
 - [aws/aws-emulator issue 14: official prebuilt container image](https://github.com/aws/aws-emulator/issues/14)
 - [aws/aws-emulator issue 723: official GitHub Action](https://github.com/aws/aws-emulator/issues/723)
 - [aws/aws-emulator on GitHub](https://github.com/aws/aws-emulator)
-- [Docker Compose: networking](https://docs.docker.com/compose/how-tos/networking/)
