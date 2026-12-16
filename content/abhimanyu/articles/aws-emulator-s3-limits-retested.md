@@ -186,9 +186,9 @@ payload kept "across every bucket", to 1 GiB, and its stored-versions limit, des
 lines saved in `evidence/sources-emulator-source.log`). Main may be ahead of 1.0.1172, so this only corroborates; the
 measured edge, between 1,020 and 1,035 MiB, is consistent with it.
 
-**#67, one PutObject.** 16,773,120 bytes, the size the issue stored, was stored and read back. Every larger single
-PutObject with default settings was refused on both runners: 16 MiB - 1 byte, then 16, 20, 64 and 100 MiB three times
-each (13 calls), and 16 MiB - 1 and 16 MiB once more in the checksum comparison below (2 calls). The error came in two forms:
+**#67, one PutObject.** 16,773,120 bytes, the size the issue stored, was stored and read back. Every larger size
+in the issue-67 list was refused at default settings on both runners: 16 MiB - 1 byte, then 16, 20, 64 and 100 MiB three
+times each (13 calls), and 16 MiB - 1 and 16 MiB once more in the checksum comparison below (2 calls). The error came in two forms:
 
 ```text
 aws: [ERROR]: SSL validation failed for https://127.0.0.1:9297/<bucket>/20m [SYS] unknown error (_ssl.c:2509)
@@ -201,8 +201,8 @@ then ended with `botocore.exceptions.SSLError`.
 
 The request headers explained the odd edge. With the default checksum setting, the CLI sent the 16,773,120-byte file
 with `Content-Encoding: aws-chunked`, `Transfer-Encoding: chunked` and `x-amz-sdk-checksum-algorithm: CRC64NVME`; with
-`when_required` it sent `Content-Length: 16773120` and nothing else of that kind. A binary search (13 calls in each
-mode, one attempt each) found:
+`when_required` it sent `Content-Length: 16773120` and nothing else of that kind. A binary search (13 steps in each
+mode, with `AWS_MAX_ATTEMPTS=1` in `run.sh` so a refusal was not retried) found:
 
 | CLI checksum setting | Largest body stored | Smallest refused |
 | --- | --- | --- |
