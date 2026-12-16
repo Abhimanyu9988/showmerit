@@ -1,25 +1,2 @@
 case	step	revision	state	loop_revs	loop_secs	crd_bundle	crd_uid	gatewayclasses	gateways	httproutes	http	spec_forceConflicts
-base	on v1.37.2-k3s1	1	deployed	0	16	v1.6.3	62b3bafd	1	2	1	200	true
-loop	on v1.37.3-k3s1	71	failed	5	33	v1.6.3	62b3bafd	1	2	1	200	true
-patch	before	84	failed	0	2	v1.6.3	62b3bafd	1	2	1	200	true
-patch	after	86	deployed	0	42	v1.7.0	62b3bafd	1	2	1	200	false
-patch	after a restart	100	failed	7	41	v1.7.0	62b3bafd	1	2	1	200	true
-skip-only	before	84	failed	0	3	v1.6.3	62b3bafd	1	2	1	200	true
-skip-only	after	84	failed	0	42	v1.6.3	62b3bafd	1	2	1	200	true
-skip-and-patch	before	84	failed	0	2	v1.6.3	62b3bafd	1	2	1	200	true
-skip-and-patch	after	86	deployed	0	42	v1.7.0	62b3bafd	1	2	1	200	false
-skip-and-patch	after a restart	86	deployed	0	41	v1.7.0	62b3bafd	1	2	1	200	false
-config-retry	before	84	failed	0	2	v1.6.3	62b3bafd	1	2	1	200	true
-config-retry	after	86	deployed	0	41	v1.7.0	62b3bafd	1	2	1	200	true
-config-retry	after a restart	86	deployed	0	42	v1.7.0	62b3bafd	1	2	1	200	true
-config-retry	on v1.37.4-rc3-k3s1	87	deployed	0	42	v1.7.0	62b3bafd	1	2	1	200	true
-config-retry	config removed	88	deployed	0	42	v1.7.0	62b3bafd	1	2	1	200	true
-config-no-policy	before	84	failed	0	2	v1.6.3	62b3bafd	1	2	1	200	true
-config-no-policy	after	1	deployed	0	40	v1.7.0	62b3bafd	1	2	1	200	true
-config-no-policy	after a restart	1	deployed	0	41	v1.7.0	62b3bafd	1	2	1	200	true
-disable	before	82	pending-upgrade	0	2	v1.6.3	62b3bafd	1	2	1	200	true
-disable	after	0	none	0	40	v1.6.3	62b3bafd	1	2	1	200	-
-fixed	after	81	deployed	0	42	v1.7.0	62b3bafd	1	2	1	200	true
-fresh	after	1	deployed	0	40	v1.7.0	cd489e31	0	0	0	404	true
-fresh-docs-config	after	1	failed	0	40	v1.7.0	cd489e31	0	0	0	404	true
-fresh-docs-fixed	after	2	deployed	0	40	v1.7.0	cd489e31	0	0	0	404	true
+base	on v1.37.2-k3s1	1	deployed	0	16	v1.6.3	981cd995	1	2	1	200	true
