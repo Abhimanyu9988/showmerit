@@ -1,8 +1,6 @@
 ---
 title: 'Bitcoin Core Node 12 Blocks Behind and Still "Healthy": Catch It with the OpenTelemetry Collector'
-description: Two Bitcoin Core 31.1 nodes on a private test chain. Cut off from its only peer, my node stayed at block 102
-  while the network reached 114, and its container, RPC and verification progress all looked fine. The OpenTelemetry
-  Collector saw 0 peers 3 to 5 s after the cut, in 2 of 2 runs.
+description: 'Monitor a Bitcoin Core node with the OpenTelemetry Collector: on a test chain, a node 12 blocks behind looked healthy, but 0 peers showed in 3 to 5 s.'
 date: '2026-12-04'
 linkedin_date: '2026-12-04'
 author: Abhimanyu Bajaj
@@ -155,6 +153,18 @@ about a minute to reconnect before it pages someone.
 - **Time since the last new block.** With a single node, track how long `bitcoin_blocks` hasn't changed. Bitcoin blocks
   arrive about every 10 minutes on average ([difficulty target](https://developer.bitcoin.org/devguide/block_chain.html)), with real variation, so allow well over that before alerting.
 - **Not on its own:** process up, RPC answering, or `verificationprogress`. All three looked healthy here for a node 12 blocks behind.
+
+## How do I know if my Bitcoin Core node is behind?
+
+Compare its block height with a second node you trust, and watch its peer count. In this lab the node stayed at block 102 while the network reached 114. The OpenTelemetry Collector recorded 0 peers 3.0 and 4.9 seconds after the cut.
+
+## Why is verificationprogress 1.0 when my node is behind?
+
+It measures how much of the chain the node knows about it has checked. A node cut off from its only peer hears about no new blocks, so it read 1.000000 here while it was 12 blocks behind.
+
+## How long does a Bitcoin Core node take to catch up after its connection comes back?
+
+In this lab, 4.3 seconds in one run and 59.9 seconds in the other, with 12 blocks to fetch. Bitcoin Core waits up to 60 seconds before it tries an `-addnode` peer again.
 
 ## Try it yourself
 
