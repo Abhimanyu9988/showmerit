@@ -1,23 +1,25 @@
 case	step	revision	state	loop_revs	loop_secs	crd_bundle	crd_uid	gatewayclasses	gateways	httproutes	http	spec_forceConflicts
-base	on v1.37.2-k3s1	1	deployed	0	15	v1.6.3	954786e5	1	2	1	200	true
-loop	on v1.37.3-k3s1	84	failed	6	32	v1.6.3	954786e5	1	2	1	200	true
-patch	before	96	failed	0	2	v1.6.3	954786e5	1	2	1	200	true
-patch	after	98	deployed	0	41	v1.7.0	954786e5	1	2	1	200	false
-patch	after a restart	115	failed	8	42	v1.7.0	954786e5	1	2	1	200	true
-skip-only	before	96	failed	0	2	v1.6.3	954786e5	1	2	1	200	true
-skip-only	after	109	failed	8	42	v1.6.3	954786e5	1	2	1	200	true
-skip-and-patch	before	96	failed	0	1	v1.6.3	954786e5	1	2	1	000	true
-skip-and-patch	after	98	deployed	0	41	v1.7.0	954786e5	1	2	1	200	false
-skip-and-patch	after a restart	98	deployed	0	41	v1.7.0	954786e5	1	2	1	200	false
-config-retry	before	96	failed	0	1	v1.6.3	954786e5	1	2	1	200	true
-config-retry	after	98	deployed	0	42	v1.7.0	954786e5	1	2	1	200	true
-config-retry	after a restart	98	deployed	0	42	v1.7.0	954786e5	1	2	1	200	true
-config-no-policy	before	96	failed	0	2	v1.6.3	954786e5	1	2	1	000	true
-config-no-policy	after	1	deployed	0	41	v1.7.0	954786e5	1	2	1	200	true
-config-no-policy	after a restart	1	deployed	0	41	v1.7.0	954786e5	1	2	1	200	true
-disable	before	96	failed	0	2	v1.6.3	954786e5	1	2	1	200	true
-disable	after	0	none	0	41	v1.6.3	954786e5	1	2	1	200	-
-fixed	after	95	deployed	0	41	v1.7.0	954786e5	1	2	1	200	true
-fresh	after	1	deployed	0	40	v1.7.0	ae89a386	0	0	0	404	true
-fresh-docs-config	after	1	failed	0	41	v1.7.0	ae89a386	0	0	0	404	true
-fresh-docs-fixed	after	2	deployed	0	40	v1.7.0	ae89a386	0	0	0	404	true
+base	on v1.37.2-k3s1	1	deployed	0	16	v1.6.3	12853474	1	2	1	200	true
+loop	on v1.37.3-k3s1	80	failed	6	31	v1.6.3	12853474	1	2	1	200	true
+patch	before	91	failed	0	2	v1.6.3	12853474	1	2	1	200	true
+patch	after	93	deployed	0	42	v1.7.0	12853474	1	2	1	200	false
+patch	after a restart	110	failed	8	41	v1.7.0	12853474	1	2	1	200	true
+skip-only	before	92	failed	0	1	v1.6.3	12853474	1	2	1	200	true
+skip-only	after	104	failed	8	42	v1.6.3	12853474	1	2	1	200	true
+skip-and-patch	before	90	failed	0	1	v1.6.3	12853474	1	2	1	200	true
+skip-and-patch	after	92	deployed	0	41	v1.7.0	12853474	1	2	1	200	false
+skip-and-patch	after a restart	92	deployed	0	41	v1.7.0	12853474	1	2	1	200	false
+config-retry	before	91	failed	0	1	v1.6.3	12853474	1	2	1	200	true
+config-retry	after	93	deployed	0	42	v1.7.0	12853474	1	2	1	200	true
+config-retry	after a restart	93	deployed	0	41	v1.7.0	12853474	1	2	1	200	true
+config-retry	on v1.37.4-rc3-k3s1	94	deployed	0	42	v1.7.0	12853474	1	2	1	200	true
+config-retry	config removed	95	deployed	0	42	v1.7.0	12853474	1	2	1	200	true
+config-no-policy	before	91	failed	0	2	v1.6.3	12853474	1	2	1	200	true
+config-no-policy	after	1	deployed	0	40	v1.7.0	12853474	1	2	1	200	true
+config-no-policy	after a restart	1	deployed	0	40	v1.7.0	12853474	1	2	1	200	true
+disable	before	89	failed	0	2	v1.6.3	12853474	1	2	1	200	true
+disable	after	0	none	0	41	v1.6.3	12853474	1	2	1	200	-
+fixed	after	89	deployed	0	42	v1.7.0	12853474	1	2	1	200	true
+fresh	after	1	deployed	0	40	v1.7.0	2ca9a287	0	0	0	404	true
+fresh-docs-config	after	1	failed	0	41	v1.7.0	2ca9a287	0	0	0	404	true
+fresh-docs-fixed	after	2	deployed	0	40	v1.7.0	2ca9a287	0	0	0	404	true
