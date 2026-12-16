@@ -23,7 +23,7 @@ def problems(root=ROOT):
                 found.append(f'{name}/check.sh: a missing key must print "cannot run here: <what it needs>" before exit 1')
         for path in sorted(check.parent.rglob("*")):
             rel = path.relative_to(check.parent)
-            if rel.parts[0] == "evidence" or any(p.startswith(".") for p in rel.parts) or path.is_dir():
+            if rel.parts[0] == "evidence" or path.name in (".gitignore", ".gitattributes", ".gitkeep") or path.is_dir():
                 continue
             try:
                 if path.is_symlink():
