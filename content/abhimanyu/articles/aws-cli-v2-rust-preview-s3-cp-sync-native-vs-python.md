@@ -1,9 +1,6 @@
 ---
 title: 'AWS CLI v2 Rust Preview: aws s3 cp and sync, Native vs Python Path'
-description: AWS CLI v2 is moving aws s3 to Rust, and installers start shipping it in late December. I ran the
-  developer preview (2.40.0-preview1) on both of its paths against AWS Emulator on two GitHub runners. With 2,000 small
-  files the Rust path was 4 to 6 times faster (upload 3.75 s to 0.80 s in run 1); 9 of 12 output checks matched byte for
-  byte, and two commands (cp to stdout, S3-to-S3 copy) stay on Python for now.
+description: 'AWS CLI v2 moves aws s3 to Rust in late December. In the preview, 2,000 small files uploaded to AWS Emulator in 0.80 s instead of 3.75 s.'
 date: '2026-12-09'
 linkedin_date: '2026-12-09'
 author: Abhimanyu Bajaj
@@ -209,6 +206,18 @@ Forced onto Rust, both exited 255 with
 `aws: AWS_CLI_NATIVE_ROUTER=native: native implementation unavailable (unsupported_operand); Python fallback disabled`.
 That is the behaviour the issue describes. With the variable unset, both exited 0 and printed the same output as the
 Python path (apart from the rate figure). So scripts that use them keep working; they just don't get faster yet.
+
+## When does the Rust version of aws s3 ship?
+
+AWS says the official installers, the install scripts and `aws update` start shipping it in late December 2026, and the `awscli-2` RPM in Amazon Linux follows in early 2027. It's still AWS CLI v2, so there's no new command to learn.
+
+## Will my aws s3 scripts still work on the Rust version?
+
+Nine of the 12 commands I compared gave byte for byte the same output on the Python and Rust paths, and a tenth differed only in its transfer-rate figure. The other two, `cp` to stdout and S3-to-S3 copy, aren't on Rust yet; with the preview's default setting they ran on Python and worked. AWS says commands, options and output formats stay the same.
+
+## How much faster is aws s3 sync in Rust?
+
+About 4 times in this lab: 2,000 files of 1 KiB synced down in 1.01 s instead of 4.42 s in run 1, and 1.18 s instead of 4.71 s in run 2. That was against AWS Emulator on the same machine; I didn't test Amazon S3 itself.
 
 ## Try it yourself
 

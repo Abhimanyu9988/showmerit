@@ -136,6 +136,7 @@ Things to plan for:
 - A queue sized in spans uses more memory. I didn't measure memory here.
 - This is one load shape (many small requests) and one outage length, two runs each.
 - A queue on disk (`file_storage`) also survives a Collector restart. That's a separate change I didn't test here.
+- If you're upgrading the Splunk OTel Collector to 0.165 too, charts built on `disk_ops.total` need a new query. In another lab I checked [what replaces disk_ops.total](https://showmerit.com/abhimanyu/articles/splunk-otel-collector-0-165-keep-disk-ops-total-charts-same/).
 
 Every script and the raw output of every run are in the [lab folder](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/batch-processor-deprecated-size-sending-queue-in-items).
 

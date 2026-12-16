@@ -207,7 +207,8 @@ local emulator, and never against AWS.
 - **Or keep the newest provider with the test-only S3 Control setup above.** It worked on 6.75.0 in 2 of 2 runs.
 - **After a failed apply, look for a leftover bucket.** With 6.23.0 and 6.75.0 the bucket existed and `terraform
   destroy` failed with the same error. `aws s3 rb s3://<bucket>` against the emulator removed it, and
-  `head-bucket` found nothing afterwards, in both runs.
+  `head-bucket` found nothing afterwards, in both runs. AWS is also moving `aws s3 cp` and `sync` to Rust,
+  and I timed the [AWS CLI v2 Rust preview](https://showmerit.com/abhimanyu/articles/aws-cli-v2-rust-preview-s3-cp-sync-native-vs-python/) on AWS Emulator.
 - **Follow [issue 56](https://github.com/aws/aws-emulator/issues/56)** for a fix in the emulator itself.
 
 ## Try it yourself

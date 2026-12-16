@@ -1,8 +1,6 @@
 ---
 title: 'Splunk OTel Collector 0.165: Keep disk_ops.total Charts, Same Numbers'
-description: On one EKS node, the release note's system.disk.operations query matched disk_ops.total to the operation in three
-  Splunk OTel Collector 0.164.0 windows and carried on through 0.165.1; it counts partitions too, and a device filter gives
-  one disk's own operations.
+description: 'disk_ops.total gone after Splunk OTel Collector 0.165? system.disk.operations gave the same count in 3 of 3 runs on 0.164: 75,640 and 75,640 in the first.'
 date: '2026-12-02'
 linkedin_date: '2026-12-02'
 author: Abhimanyu Bajaj
@@ -146,6 +144,18 @@ agent:
       host_metrics:
         collection_interval: 10s
 ```
+
+## What replaces disk_ops.total after the 0.165 upgrade?
+
+The OpenTelemetry metric `system.disk.operations`, summed by host: `data('system.disk.operations', rollup='delta').sum(by=['host.name'])`. On 0.164.0, where both metrics arrive, it gave the same count as `disk_ops.total` in all three runs.
+
+## Can I move my disk charts before I upgrade?
+
+Yes. Splunk OTel Collector 0.164.0 already sent `system.disk.operations` in this lab, so the new query worked before the upgrade and carried on after it, on 0.165.1.
+
+## Why is system.disk.operations about twice what my disk did?
+
+It counts the disk and each of its partitions, and the query adds them all up. In the first run the kernel counted 37,559 operations on `nvme0n1` and 75,118 across every device line. Add `filter('device', 'nvme0n1')`, with your own disk's name, to chart one disk.
 
 ## Try it yourself
 
