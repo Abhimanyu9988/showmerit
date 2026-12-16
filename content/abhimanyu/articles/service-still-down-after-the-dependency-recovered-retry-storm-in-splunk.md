@@ -1,8 +1,6 @@
 ---
 title: Service Still Down After the Dependency Recovered? See the Retry Storm in Splunk
-description: 'A 20-second slowdown on EKS: with instant retries, orders stayed at 0% for the next 70 s in 3 of 3
-  runs while inventory worked for callers already gone. Backoff with jitter and a retry budget recovered in 19 to
-  28 s.'
+description: 'Service still down after its dependency recovered? Instant retries held mine at 0% for 70 s. Backoff, jitter and a retry budget: back in 19 to 28 s.'
 date: '2026-11-16'
 author: Abhimanyu Bajaj
 tags:
@@ -133,6 +131,18 @@ And the orders requests and 503s per 10 seconds, read back from Splunk:
 Splunk's orders counts were within 0.9% of what orders itself logged as finished. In the instant-retry run, orders finished fewer requests than the load sent: it was busy too, at 0.80 to 0.83 cores on average, so the retries cost the caller as well as the dependency. Inventory's per-10-second counts in Splunk came out 12-20% lower than inventory's own log for the same windows; I haven't tracked down where that gap comes from, so inventory's numbers here come from its log.
 
 What to look for in Splunk if this happens to you: calls per request from the caller to the dependency stuck near its retry maximum, the dependency's request rate at its ceiling and the caller's error rate at 100%, after whatever slowed it down is gone. A chart of client calls divided by server requests is worth keeping on the caller's dashboard.
+
+## Why is my service still down after its dependency recovered?
+
+In this lab it was instant retries. Each order called inventory up to 4 times, so inventory stayed busy with requests whose callers had already timed out. Orders stayed at 0% success for the 70 seconds I measured after the slowdown ended, in 3 of 3 runs.
+
+## How do I stop a retry storm?
+
+Wait a random, growing time before each retry, and cap the total with a retry budget. With exponential backoff, full jitter and a 10% budget, orders was back to 95% success in 19 to 28 seconds, in 3 of 3 runs. I tested the three together, so I can't say how much each one did.
+
+## How do I spot a retry storm in OpenTelemetry metrics?
+
+On the caller, divide the count of `http.client.request.duration` calls to the dependency by the count of `http.server.request.duration` requests it received. In one instant-retry run that was 4.29 calls per order, a little above the maximum of 4 because it also counts calls for orders that were still retrying when the window ended. In one run with the fix it was 1.05.
 
 ## Run it in your own account
 

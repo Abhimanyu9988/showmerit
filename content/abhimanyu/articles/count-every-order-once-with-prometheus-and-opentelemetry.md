@@ -138,6 +138,7 @@ terraform destroy -auto-approve
 - **Cluster-level endpoints** such as kube-state-metrics, which live on one node and suit a single scraper or the Target Allocator.
 - **Nodes without an agent:** node-scoped discovery doesn't scrape a pod there.
 - **Scale:** one app, two nodes, one load level and a 10 s scrape interval.
+- **An app that answers every scrape but has stopped making progress.** I tested one in another lab: how to [monitor a Bitcoin Core node with the OpenTelemetry Collector](https://showmerit.com/abhimanyu/articles/monitor-a-bitcoin-core-node-with-the-opentelemetry-collector/).
 
 ## Sources
 

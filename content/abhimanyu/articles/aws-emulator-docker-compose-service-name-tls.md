@@ -75,6 +75,8 @@ on. The socat front from the issue also passed 15 of 15, over plain HTTP between
 - **Setup:** AWS Emulator **1.0.1166** (released 9 Dec 2026), AWS CLI **2.38.0**, boto3 **1.42.97**, Amazon Linux 2023
   images, Docker Compose, two GitHub runners, same results on both.
 
+New to this? Here's a one-minute explainer first: **[What is localhost? (YouTube Short)](https://youtube.com/shorts/p6rbugMof5U)**.
+
 ## Which setup to use on 1.0.1166
 
 - **Simplest, no extra package: put the test container in the emulator's network namespace.** Add

@@ -77,6 +77,8 @@ The query adds up every device, and the disk's partitions are devices too: in th
 - Same scale as `disk_ops.total`: `data('system.disk.operations', rollup='delta').sum(by=['host.name'])`.
 - One disk on its own: the same query with `filter('device', 'nvme0n1')`, about half of that here, so rescale thresholds only if you switch to it.
 
+New to this? Here's a one-minute explainer first: **[What is a disk partition? (YouTube Short)](https://youtube.com/shorts/sKqqwLCm4f0)**.
+
 ## How I compared the two versions
 
 `system.disk.operations` has one series per device and direction (the list Splunk returned is below). Splunk OTel Collector 0.164.0 also sent `disk_ops.total`; 0.165 no longer sends it by default.
