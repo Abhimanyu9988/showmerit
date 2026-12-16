@@ -1,0 +1,20 @@
+I1216 19:48:26.022568       1 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.96.0.0/16
+I1216 19:48:26.193317       1 controller.go:667] quota admission added evaluator for: leases.coordination.k8s.io
+I1216 19:48:26.906527       1 storage_scheduling.go:189] created PriorityClass system-node-critical with value 2000001000
+I1216 19:48:26.908108       1 storage_scheduling.go:189] created PriorityClass system-cluster-critical with value 2000000000
+I1216 19:48:26.908117       1 storage_scheduling.go:205] all system priority classes are created successfully or already exist.
+I1216 19:48:27.111238       1 controller.go:667] quota admission added evaluator for: roles.rbac.authorization.k8s.io
+I1216 19:48:27.126586       1 controller.go:667] quota admission added evaluator for: rolebindings.rbac.authorization.k8s.io
+I1216 19:48:27.208195       1 alloc.go:329] "allocated clusterIPs" service="default/kubernetes" clusterIPs={"IPv4":"10.96.0.1"}
+W1216 19:48:27.210816       1 lease.go:270] Resetting endpoints for master service "kubernetes" to [172.18.0.2]
+I1216 19:48:27.211291       1 controller.go:667] quota admission added evaluator for: endpoints
+I1216 19:48:27.213166       1 controller.go:667] quota admission added evaluator for: endpointslices.discovery.k8s.io
+I1216 19:48:28.357255       1 controller.go:667] quota admission added evaluator for: serviceaccounts
+I1216 19:48:28.360179       1 controller.go:667] quota admission added evaluator for: deployments.apps
+I1216 19:48:28.364223       1 alloc.go:329] "allocated clusterIPs" service="kube-system/kube-dns" clusterIPs={"IPv4":"10.96.0.10"}
+I1216 19:48:28.368479       1 controller.go:667] quota admission added evaluator for: daemonsets.apps
+I1216 19:48:35.876860       1 controller.go:667] quota admission added evaluator for: replicasets.apps
+I1216 19:48:35.876860       1 controller.go:667] quota admission added evaluator for: replicasets.apps
+I1216 19:48:36.176643       1 controller.go:667] quota admission added evaluator for: controllerrevisions.apps
+I1216 19:48:36.227734       1 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.96.0.0/16
+I1216 19:48:36.230843       1 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.96.0.0/16

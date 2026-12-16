@@ -1,0 +1,236 @@
+Dec 16 19:49:38 g138-control-plane kubelet[935]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.SetObjectDefaults_KubeletConfiguration(0x37f7fe336a08)
+Dec 16 19:49:38 g138-control-plane kubelet[935]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/zz_generated.defaults.go:41 +0x2a
+Dec 16 19:49:38 g138-control-plane kubelet[935]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.RegisterDefaults.func1({0x349ebb8?, 0x37f7fe336a08?})
+Dec 16 19:49:38 g138-control-plane kubelet[935]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/zz_generated.defaults.go:35 +0x2d
+Dec 16 19:49:38 g138-control-plane kubelet[935]: k8s.io/apimachinery/pkg/runtime.(*Scheme).Default(0x3b24ad0?, {0x3a6c3f8, 0x37f7fe336a08})
+Dec 16 19:49:38 g138-control-plane kubelet[935]:         k8s.io/apimachinery/pkg/runtime/scheme.go:356 +0x90
+Dec 16 19:49:38 g138-control-plane kubelet[935]: k8s.io/apimachinery/pkg/runtime/serializer/versioning.(*codec).Decode(0x37f7fe3d7180, {0x37f7fe4e6580?, 0x0?, 0x37f7fe0783f0?}, 0x3a67130?, {0x0, 0x0})
+Dec 16 19:49:38 g138-control-plane kubelet[935]:         k8s.io/apimachinery/pkg/runtime/serializer/versioning/versioning.go:188 +0x5d6
+Dec 16 19:49:38 g138-control-plane kubelet[935]: k8s.io/kubernetes/pkg/kubelet/kubeletconfig/util/codec.DecodeKubeletConfiguration({0x3a79a38, 0x3b7a120}, 0x37f7fe4af720?, {0x37f7fe4e6580, 0x52f, 0x530})
+Dec 16 19:49:38 g138-control-plane kubelet[935]:         k8s.io/kubernetes/pkg/kubelet/kubeletconfig/util/codec/codec.go:75 +0xa2
+Dec 16 19:49:38 g138-control-plane kubelet[935]: k8s.io/kubernetes/pkg/kubelet/kubeletconfig/configfiles.(*fsLoader).Load(0x37f7fe3b8060, {0x3a79a38, 0x3b7a120})
+Dec 16 19:49:38 g138-control-plane kubelet[935]:         k8s.io/kubernetes/pkg/kubelet/kubeletconfig/configfiles/configfiles.go:76 +0x13f
+Dec 16 19:49:38 g138-control-plane kubelet[935]: k8s.io/kubernetes/cmd/kubelet/app.loadConfigFile({0x3a79a38, 0x3b7a120}, {0x7ffcf86b5c7e, 0x1c})
+Dec 16 19:49:38 g138-control-plane kubelet[935]:         k8s.io/kubernetes/cmd/kubelet/app/server.go:467 +0x25a
+Dec 16 19:49:38 g138-control-plane kubelet[935]: k8s.io/kubernetes/cmd/kubelet/app.NewKubeletCommand.func1(0x37f7fe13ac08, {0x37f7fdf68090, 0x7, 0x7})
+Dec 16 19:49:38 g138-control-plane kubelet[935]:         k8s.io/kubernetes/cmd/kubelet/app/server.go:221 +0x397
+Dec 16 19:49:38 g138-control-plane kubelet[935]: github.com/spf13/cobra.(*Command).execute(0x37f7fe13ac08, {0x37f7fdf68090, 0x7, 0x7})
+Dec 16 19:49:38 g138-control-plane kubelet[935]:         github.com/spf13/cobra@v1.10.2/command.go:1015 +0xb3c
+Dec 16 19:49:38 g138-control-plane kubelet[935]: github.com/spf13/cobra.(*Command).ExecuteC(0x37f7fe13ac08)
+Dec 16 19:49:38 g138-control-plane kubelet[935]:         github.com/spf13/cobra@v1.10.2/command.go:1148 +0x450
+Dec 16 19:49:38 g138-control-plane kubelet[935]: github.com/spf13/cobra.(*Command).Execute(...)
+Dec 16 19:49:38 g138-control-plane kubelet[935]:         github.com/spf13/cobra@v1.10.2/command.go:1071
+Dec 16 19:49:38 g138-control-plane kubelet[935]: k8s.io/component-base/cli.run(0x37f7fe13ac08)
+Dec 16 19:49:38 g138-control-plane kubelet[935]:         k8s.io/component-base/cli/run.go:146 +0x265
+Dec 16 19:49:38 g138-control-plane kubelet[935]: k8s.io/component-base/cli.Run(0x3a79a38?)
+Dec 16 19:49:38 g138-control-plane kubelet[935]:         k8s.io/component-base/cli/run.go:44 +0x17
+Dec 16 19:49:38 g138-control-plane kubelet[935]: main.main()
+Dec 16 19:49:38 g138-control-plane kubelet[935]:         k8s.io/kubernetes/cmd/kubelet/kubelet.go:37 +0x2a
+Dec 16 19:49:38 g138-control-plane systemd[1]: kubelet.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+Dec 16 19:49:38 g138-control-plane systemd[1]: kubelet.service: Failed with result 'exit-code'.
+Dec 16 19:49:39 g138-control-plane systemd[1]: kubelet.service: Scheduled restart job, restart counter is at 39.
+Dec 16 19:49:39 g138-control-plane systemd[1]: Starting kubelet.service - kubelet: The Kubernetes Node Agent...
+Dec 16 19:49:39 g138-control-plane systemd[1]: Started kubelet.service - kubelet: The Kubernetes Node Agent.
+Dec 16 19:49:39 g138-control-plane kubelet[953]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+Dec 16 19:49:39 g138-control-plane kubelet[953]: goroutine 1 [running]:
+Dec 16 19:49:39 g138-control-plane kubelet[953]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.SetDefaults_KubeletConfiguration(0x9bed48fae08)
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/defaults.go:70 +0x148c
+Dec 16 19:49:39 g138-control-plane kubelet[953]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.SetObjectDefaults_KubeletConfiguration(0x9bed48fae08)
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/zz_generated.defaults.go:41 +0x2a
+Dec 16 19:49:39 g138-control-plane kubelet[953]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.RegisterDefaults.func1({0x349ebb8?, 0x9bed48fae08?})
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/zz_generated.defaults.go:35 +0x2d
+Dec 16 19:49:39 g138-control-plane kubelet[953]: k8s.io/apimachinery/pkg/runtime.(*Scheme).Default(0x3b24ad0?, {0x3a6c3f8, 0x9bed48fae08})
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         k8s.io/apimachinery/pkg/runtime/scheme.go:356 +0x90
+Dec 16 19:49:39 g138-control-plane kubelet[953]: k8s.io/apimachinery/pkg/runtime/serializer/versioning.(*codec).Decode(0x9bed48ee1e0, {0x9bed4612580?, 0x0?, 0x9bed447eee0?}, 0x3a67130?, {0x0, 0x0})
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         k8s.io/apimachinery/pkg/runtime/serializer/versioning/versioning.go:188 +0x5d6
+Dec 16 19:49:39 g138-control-plane kubelet[953]: k8s.io/kubernetes/pkg/kubelet/kubeletconfig/util/codec.DecodeKubeletConfiguration({0x3a79a38, 0x3b7a120}, 0x9bed4204300?, {0x9bed4612580, 0x52f, 0x530})
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         k8s.io/kubernetes/pkg/kubelet/kubeletconfig/util/codec/codec.go:75 +0xa2
+Dec 16 19:49:39 g138-control-plane kubelet[953]: k8s.io/kubernetes/pkg/kubelet/kubeletconfig/configfiles.(*fsLoader).Load(0x9bed463fb60, {0x3a79a38, 0x3b7a120})
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         k8s.io/kubernetes/pkg/kubelet/kubeletconfig/configfiles/configfiles.go:76 +0x13f
+Dec 16 19:49:39 g138-control-plane kubelet[953]: k8s.io/kubernetes/cmd/kubelet/app.loadConfigFile({0x3a79a38, 0x3b7a120}, {0x7ffe412fdc7e, 0x1c})
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         k8s.io/kubernetes/cmd/kubelet/app/server.go:467 +0x25a
+Dec 16 19:49:39 g138-control-plane kubelet[953]: k8s.io/kubernetes/cmd/kubelet/app.NewKubeletCommand.func1(0x9bed43a4c08, {0x9bed42c8010, 0x7, 0x7})
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         k8s.io/kubernetes/cmd/kubelet/app/server.go:221 +0x397
+Dec 16 19:49:39 g138-control-plane kubelet[953]: github.com/spf13/cobra.(*Command).execute(0x9bed43a4c08, {0x9bed42c8010, 0x7, 0x7})
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         github.com/spf13/cobra@v1.10.2/command.go:1015 +0xb3c
+Dec 16 19:49:39 g138-control-plane kubelet[953]: github.com/spf13/cobra.(*Command).ExecuteC(0x9bed43a4c08)
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         github.com/spf13/cobra@v1.10.2/command.go:1148 +0x450
+Dec 16 19:49:39 g138-control-plane kubelet[953]: github.com/spf13/cobra.(*Command).Execute(...)
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         github.com/spf13/cobra@v1.10.2/command.go:1071
+Dec 16 19:49:39 g138-control-plane kubelet[953]: k8s.io/component-base/cli.run(0x9bed43a4c08)
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         k8s.io/component-base/cli/run.go:146 +0x265
+Dec 16 19:49:39 g138-control-plane kubelet[953]: k8s.io/component-base/cli.Run(0x3a79a38?)
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         k8s.io/component-base/cli/run.go:44 +0x17
+Dec 16 19:49:39 g138-control-plane kubelet[953]: main.main()
+Dec 16 19:49:39 g138-control-plane kubelet[953]:         k8s.io/kubernetes/cmd/kubelet/kubelet.go:37 +0x2a
+Dec 16 19:49:39 g138-control-plane systemd[1]: kubelet.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+Dec 16 19:49:39 g138-control-plane systemd[1]: kubelet.service: Failed with result 'exit-code'.
+Dec 16 19:49:41 g138-control-plane systemd[1]: kubelet.service: Scheduled restart job, restart counter is at 40.
+Dec 16 19:49:41 g138-control-plane systemd[1]: Starting kubelet.service - kubelet: The Kubernetes Node Agent...
+Dec 16 19:49:41 g138-control-plane systemd[1]: Started kubelet.service - kubelet: The Kubernetes Node Agent.
+Dec 16 19:49:41 g138-control-plane kubelet[971]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+Dec 16 19:49:41 g138-control-plane kubelet[971]: goroutine 1 [running]:
+Dec 16 19:49:41 g138-control-plane kubelet[971]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.SetDefaults_KubeletConfiguration(0x755f385f808)
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/defaults.go:70 +0x148c
+Dec 16 19:49:41 g138-control-plane kubelet[971]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.SetObjectDefaults_KubeletConfiguration(0x755f385f808)
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/zz_generated.defaults.go:41 +0x2a
+Dec 16 19:49:41 g138-control-plane kubelet[971]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.RegisterDefaults.func1({0x349ebb8?, 0x755f385f808?})
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/zz_generated.defaults.go:35 +0x2d
+Dec 16 19:49:41 g138-control-plane kubelet[971]: k8s.io/apimachinery/pkg/runtime.(*Scheme).Default(0x3b24ad0?, {0x3a6c3f8, 0x755f385f808})
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         k8s.io/apimachinery/pkg/runtime/scheme.go:356 +0x90
+Dec 16 19:49:41 g138-control-plane kubelet[971]: k8s.io/apimachinery/pkg/runtime/serializer/versioning.(*codec).Decode(0x755f3c0c1e0, {0x755f3cdc580?, 0x0?, 0x755f3c67b20?}, 0x3a67130?, {0x0, 0x0})
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         k8s.io/apimachinery/pkg/runtime/serializer/versioning/versioning.go:188 +0x5d6
+Dec 16 19:49:41 g138-control-plane kubelet[971]: k8s.io/kubernetes/pkg/kubelet/kubeletconfig/util/codec.DecodeKubeletConfiguration({0x3a79a38, 0x3b7a120}, 0x755f3abaa40?, {0x755f3cdc580, 0x52f, 0x530})
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         k8s.io/kubernetes/pkg/kubelet/kubeletconfig/util/codec/codec.go:75 +0xa2
+Dec 16 19:49:41 g138-control-plane kubelet[971]: k8s.io/kubernetes/pkg/kubelet/kubeletconfig/configfiles.(*fsLoader).Load(0x755f3c46330, {0x3a79a38, 0x3b7a120})
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         k8s.io/kubernetes/pkg/kubelet/kubeletconfig/configfiles/configfiles.go:76 +0x13f
+Dec 16 19:49:41 g138-control-plane kubelet[971]: k8s.io/kubernetes/cmd/kubelet/app.loadConfigFile({0x3a79a38, 0x3b7a120}, {0x7ffd35393c7e, 0x1c})
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         k8s.io/kubernetes/cmd/kubelet/app/server.go:467 +0x25a
+Dec 16 19:49:41 g138-control-plane kubelet[971]: k8s.io/kubernetes/cmd/kubelet/app.NewKubeletCommand.func1(0x755f3b9ec08, {0x755f37d4090, 0x7, 0x7})
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         k8s.io/kubernetes/cmd/kubelet/app/server.go:221 +0x397
+Dec 16 19:49:41 g138-control-plane kubelet[971]: github.com/spf13/cobra.(*Command).execute(0x755f3b9ec08, {0x755f37d4090, 0x7, 0x7})
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         github.com/spf13/cobra@v1.10.2/command.go:1015 +0xb3c
+Dec 16 19:49:41 g138-control-plane kubelet[971]: github.com/spf13/cobra.(*Command).ExecuteC(0x755f3b9ec08)
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         github.com/spf13/cobra@v1.10.2/command.go:1148 +0x450
+Dec 16 19:49:41 g138-control-plane kubelet[971]: github.com/spf13/cobra.(*Command).Execute(...)
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         github.com/spf13/cobra@v1.10.2/command.go:1071
+Dec 16 19:49:41 g138-control-plane kubelet[971]: k8s.io/component-base/cli.run(0x755f3b9ec08)
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         k8s.io/component-base/cli/run.go:146 +0x265
+Dec 16 19:49:41 g138-control-plane kubelet[971]: k8s.io/component-base/cli.Run(0x3a79a38?)
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         k8s.io/component-base/cli/run.go:44 +0x17
+Dec 16 19:49:41 g138-control-plane kubelet[971]: main.main()
+Dec 16 19:49:41 g138-control-plane kubelet[971]:         k8s.io/kubernetes/cmd/kubelet/kubelet.go:37 +0x2a
+Dec 16 19:49:41 g138-control-plane systemd[1]: kubelet.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+Dec 16 19:49:41 g138-control-plane systemd[1]: kubelet.service: Failed with result 'exit-code'.
+Dec 16 19:49:42 g138-control-plane systemd[1]: kubelet.service: Scheduled restart job, restart counter is at 41.
+Dec 16 19:49:42 g138-control-plane systemd[1]: Starting kubelet.service - kubelet: The Kubernetes Node Agent...
+Dec 16 19:49:42 g138-control-plane systemd[1]: Started kubelet.service - kubelet: The Kubernetes Node Agent.
+Dec 16 19:49:42 g138-control-plane kubelet[989]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+Dec 16 19:49:42 g138-control-plane kubelet[989]: goroutine 1 [running]:
+Dec 16 19:49:42 g138-control-plane kubelet[989]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.SetDefaults_KubeletConfiguration(0x318240796708)
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/defaults.go:70 +0x148c
+Dec 16 19:49:42 g138-control-plane kubelet[989]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.SetObjectDefaults_KubeletConfiguration(0x318240796708)
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/zz_generated.defaults.go:41 +0x2a
+Dec 16 19:49:42 g138-control-plane kubelet[989]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.RegisterDefaults.func1({0x349ebb8?, 0x318240796708?})
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/zz_generated.defaults.go:35 +0x2d
+Dec 16 19:49:42 g138-control-plane kubelet[989]: k8s.io/apimachinery/pkg/runtime.(*Scheme).Default(0x3b24ad0?, {0x3a6c3f8, 0x318240796708})
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         k8s.io/apimachinery/pkg/runtime/scheme.go:356 +0x90
+Dec 16 19:49:42 g138-control-plane kubelet[989]: k8s.io/apimachinery/pkg/runtime/serializer/versioning.(*codec).Decode(0x318240c69a40, {0x31824082a580?, 0x0?, 0x3182406dbc00?}, 0x3a67130?, {0x0, 0x0})
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         k8s.io/apimachinery/pkg/runtime/serializer/versioning/versioning.go:188 +0x5d6
+Dec 16 19:49:42 g138-control-plane kubelet[989]: k8s.io/kubernetes/pkg/kubelet/kubeletconfig/util/codec.DecodeKubeletConfiguration({0x3a79a38, 0x3b7a120}, 0x318240505d00?, {0x31824082a580, 0x52f, 0x530})
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         k8s.io/kubernetes/pkg/kubelet/kubeletconfig/util/codec/codec.go:75 +0xa2
+Dec 16 19:49:42 g138-control-plane kubelet[989]: k8s.io/kubernetes/pkg/kubelet/kubeletconfig/configfiles.(*fsLoader).Load(0x31824098c030, {0x3a79a38, 0x3b7a120})
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         k8s.io/kubernetes/pkg/kubelet/kubeletconfig/configfiles/configfiles.go:76 +0x13f
+Dec 16 19:49:42 g138-control-plane kubelet[989]: k8s.io/kubernetes/cmd/kubelet/app.loadConfigFile({0x3a79a38, 0x3b7a120}, {0x7ffdc9d3ec7e, 0x1c})
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         k8s.io/kubernetes/cmd/kubelet/app/server.go:467 +0x25a
+Dec 16 19:49:42 g138-control-plane kubelet[989]: k8s.io/kubernetes/cmd/kubelet/app.NewKubeletCommand.func1(0x3182408b2608, {0x3182404e8090, 0x7, 0x7})
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         k8s.io/kubernetes/cmd/kubelet/app/server.go:221 +0x397
+Dec 16 19:49:42 g138-control-plane kubelet[989]: github.com/spf13/cobra.(*Command).execute(0x3182408b2608, {0x3182404e8090, 0x7, 0x7})
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         github.com/spf13/cobra@v1.10.2/command.go:1015 +0xb3c
+Dec 16 19:49:42 g138-control-plane kubelet[989]: github.com/spf13/cobra.(*Command).ExecuteC(0x3182408b2608)
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         github.com/spf13/cobra@v1.10.2/command.go:1148 +0x450
+Dec 16 19:49:42 g138-control-plane kubelet[989]: github.com/spf13/cobra.(*Command).Execute(...)
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         github.com/spf13/cobra@v1.10.2/command.go:1071
+Dec 16 19:49:42 g138-control-plane kubelet[989]: k8s.io/component-base/cli.run(0x3182408b2608)
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         k8s.io/component-base/cli/run.go:146 +0x265
+Dec 16 19:49:42 g138-control-plane kubelet[989]: k8s.io/component-base/cli.Run(0x3a79a38?)
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         k8s.io/component-base/cli/run.go:44 +0x17
+Dec 16 19:49:42 g138-control-plane kubelet[989]: main.main()
+Dec 16 19:49:42 g138-control-plane kubelet[989]:         k8s.io/kubernetes/cmd/kubelet/kubelet.go:37 +0x2a
+Dec 16 19:49:42 g138-control-plane systemd[1]: kubelet.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+Dec 16 19:49:42 g138-control-plane systemd[1]: kubelet.service: Failed with result 'exit-code'.
+Dec 16 19:49:43 g138-control-plane systemd[1]: kubelet.service: Scheduled restart job, restart counter is at 42.
+Dec 16 19:49:43 g138-control-plane systemd[1]: Starting kubelet.service - kubelet: The Kubernetes Node Agent...
+Dec 16 19:49:43 g138-control-plane systemd[1]: Started kubelet.service - kubelet: The Kubernetes Node Agent.
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: goroutine 1 [running]:
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.SetDefaults_KubeletConfiguration(0x348c1101bc08)
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/defaults.go:70 +0x148c
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.SetObjectDefaults_KubeletConfiguration(0x348c1101bc08)
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/zz_generated.defaults.go:41 +0x2a
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.RegisterDefaults.func1({0x349ebb8?, 0x348c1101bc08?})
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/zz_generated.defaults.go:35 +0x2d
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: k8s.io/apimachinery/pkg/runtime.(*Scheme).Default(0x3b24ad0?, {0x3a6c3f8, 0x348c1101bc08})
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         k8s.io/apimachinery/pkg/runtime/scheme.go:356 +0x90
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: k8s.io/apimachinery/pkg/runtime/serializer/versioning.(*codec).Decode(0x348c10e286e0, {0x348c10a44580?, 0x0?, 0x348c109ff5e0?}, 0x3a67130?, {0x0, 0x0})
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         k8s.io/apimachinery/pkg/runtime/serializer/versioning/versioning.go:188 +0x5d6
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: k8s.io/kubernetes/pkg/kubelet/kubeletconfig/util/codec.DecodeKubeletConfiguration({0x3a79a38, 0x3b7a120}, 0x348c11082ec0?, {0x348c10a44580, 0x52f, 0x530})
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         k8s.io/kubernetes/pkg/kubelet/kubeletconfig/util/codec/codec.go:75 +0xa2
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: k8s.io/kubernetes/pkg/kubelet/kubeletconfig/configfiles.(*fsLoader).Load(0x348c10e14690, {0x3a79a38, 0x3b7a120})
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         k8s.io/kubernetes/pkg/kubelet/kubeletconfig/configfiles/configfiles.go:76 +0x13f
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: k8s.io/kubernetes/cmd/kubelet/app.loadConfigFile({0x3a79a38, 0x3b7a120}, {0x7ffc5ef55c7d, 0x1c})
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         k8s.io/kubernetes/cmd/kubelet/app/server.go:467 +0x25a
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: k8s.io/kubernetes/cmd/kubelet/app.NewKubeletCommand.func1(0x348c10ba4c08, {0x348c10ac8010, 0x7, 0x7})
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         k8s.io/kubernetes/cmd/kubelet/app/server.go:221 +0x397
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: github.com/spf13/cobra.(*Command).execute(0x348c10ba4c08, {0x348c10ac8010, 0x7, 0x7})
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         github.com/spf13/cobra@v1.10.2/command.go:1015 +0xb3c
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: github.com/spf13/cobra.(*Command).ExecuteC(0x348c10ba4c08)
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         github.com/spf13/cobra@v1.10.2/command.go:1148 +0x450
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: github.com/spf13/cobra.(*Command).Execute(...)
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         github.com/spf13/cobra@v1.10.2/command.go:1071
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: k8s.io/component-base/cli.run(0x348c10ba4c08)
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         k8s.io/component-base/cli/run.go:146 +0x265
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: k8s.io/component-base/cli.Run(0x3a79a38?)
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         k8s.io/component-base/cli/run.go:44 +0x17
+Dec 16 19:49:43 g138-control-plane kubelet[1007]: main.main()
+Dec 16 19:49:43 g138-control-plane kubelet[1007]:         k8s.io/kubernetes/cmd/kubelet/kubelet.go:37 +0x2a
+Dec 16 19:49:43 g138-control-plane systemd[1]: kubelet.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+Dec 16 19:49:43 g138-control-plane systemd[1]: kubelet.service: Failed with result 'exit-code'.
+Dec 16 19:49:44 g138-control-plane systemd[1]: kubelet.service: Scheduled restart job, restart counter is at 43.
+Dec 16 19:49:44 g138-control-plane systemd[1]: Starting kubelet.service - kubelet: The Kubernetes Node Agent...
+Dec 16 19:49:44 g138-control-plane systemd[1]: Started kubelet.service - kubelet: The Kubernetes Node Agent.
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: goroutine 1 [running]:
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.SetDefaults_KubeletConfiguration(0x1d8c625ddc08)
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/defaults.go:70 +0x148c
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.SetObjectDefaults_KubeletConfiguration(0x1d8c625ddc08)
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/zz_generated.defaults.go:41 +0x2a
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.RegisterDefaults.func1({0x349ebb8?, 0x1d8c625ddc08?})
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/zz_generated.defaults.go:35 +0x2d
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: k8s.io/apimachinery/pkg/runtime.(*Scheme).Default(0x3b24ad0?, {0x3a6c3f8, 0x1d8c625ddc08})
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         k8s.io/apimachinery/pkg/runtime/scheme.go:356 +0x90
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: k8s.io/apimachinery/pkg/runtime/serializer/versioning.(*codec).Decode(0x1d8c625dab40, {0x1d8c622ca580?, 0x0?, 0x1d8c620fe310?}, 0x3a67130?, {0x0, 0x0})
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         k8s.io/apimachinery/pkg/runtime/serializer/versioning/versioning.go:188 +0x5d6
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: k8s.io/kubernetes/pkg/kubelet/kubeletconfig/util/codec.DecodeKubeletConfiguration({0x3a79a38, 0x3b7a120}, 0x1d8c61ea12e0?, {0x1d8c622ca580, 0x52f, 0x530})
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         k8s.io/kubernetes/pkg/kubelet/kubeletconfig/util/codec/codec.go:75 +0xa2
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: k8s.io/kubernetes/pkg/kubelet/kubeletconfig/configfiles.(*fsLoader).Load(0x1d8c624a07e0, {0x3a79a38, 0x3b7a120})
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         k8s.io/kubernetes/pkg/kubelet/kubeletconfig/configfiles/configfiles.go:76 +0x13f
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: k8s.io/kubernetes/cmd/kubelet/app.loadConfigFile({0x3a79a38, 0x3b7a120}, {0x7ffcf41f2c7d, 0x1c})
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         k8s.io/kubernetes/cmd/kubelet/app/server.go:467 +0x25a
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: k8s.io/kubernetes/cmd/kubelet/app.NewKubeletCommand.func1(0x1d8c62024c08, {0x1d8c61f48010, 0x7, 0x7})
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         k8s.io/kubernetes/cmd/kubelet/app/server.go:221 +0x397
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: github.com/spf13/cobra.(*Command).execute(0x1d8c62024c08, {0x1d8c61f48010, 0x7, 0x7})
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         github.com/spf13/cobra@v1.10.2/command.go:1015 +0xb3c
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: github.com/spf13/cobra.(*Command).ExecuteC(0x1d8c62024c08)
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         github.com/spf13/cobra@v1.10.2/command.go:1148 +0x450
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: github.com/spf13/cobra.(*Command).Execute(...)
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         github.com/spf13/cobra@v1.10.2/command.go:1071
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: k8s.io/component-base/cli.run(0x1d8c62024c08)
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         k8s.io/component-base/cli/run.go:146 +0x265
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: k8s.io/component-base/cli.Run(0x3a79a38?)
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         k8s.io/component-base/cli/run.go:44 +0x17
+Dec 16 19:49:44 g138-control-plane kubelet[1025]: main.main()
+Dec 16 19:49:44 g138-control-plane kubelet[1025]:         k8s.io/kubernetes/cmd/kubelet/kubelet.go:37 +0x2a
+Dec 16 19:49:44 g138-control-plane systemd[1]: kubelet.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+Dec 16 19:49:44 g138-control-plane systemd[1]: kubelet.service: Failed with result 'exit-code'.
+Dec 16 19:49:46 g138-control-plane systemd[1]: kubelet.service: Scheduled restart job, restart counter is at 44.
+Dec 16 19:49:46 g138-control-plane systemd[1]: Starting kubelet.service - kubelet: The Kubernetes Node Agent...
+Dec 16 19:49:46 g138-control-plane systemd[1]: Started kubelet.service - kubelet: The Kubernetes Node Agent.
+Dec 16 19:49:46 g138-control-plane kubelet[1043]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+Dec 16 19:49:46 g138-control-plane kubelet[1043]: goroutine 1 [running]:
+Dec 16 19:49:46 g138-control-plane kubelet[1043]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.SetDefaults_KubeletConfiguration(0x2613ec601508)
+Dec 16 19:49:46 g138-control-plane kubelet[1043]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/defaults.go:70 +0x148c
+Dec 16 19:49:46 g138-control-plane kubelet[1043]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.SetObjectDefaults_KubeletConfiguration(0x2613ec601508)
+Dec 16 19:49:46 g138-control-plane kubelet[1043]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/zz_generated.defaults.go:41 +0x2a
+Dec 16 19:49:46 g138-control-plane kubelet[1043]: k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1.RegisterDefaults.func1({0x349ebb8?, 0x2613ec601508?})
+Dec 16 19:49:46 g138-control-plane kubelet[1043]:         k8s.io/kubernetes/pkg/kubelet/apis/config/v1beta1/zz_generated.defaults.go:35 +0x2d
+Dec 16 19:49:46 g138-control-plane kubelet[1043]: k8s.io/apimachinery/pkg/runtime.(*Scheme).Default(0x3b24ad0?, {0x3a6c3f8, 0x2613ec601508})
+Dec 16 19:49:46 g138-control-plane kubelet[1043]:         k8s.io/apimachinery/pkg/runtime/scheme.go:356 +0x90
+Dec 16 19:49:46 g138-control-plane kubelet[1043]: k8s.io/apimachinery/pkg/runtime/serializer/versioning.(*codec).Decode(0x2613ec4fcd20, {0x2613ebeea580?, 0x0?, 0x2613ec10a2a0?}, 0x3a67130?, {0x0, 0x0})
+Dec 16 19:49:46 g138-control-plane kubelet[1043]:         k8s.io/apimachinery/pkg/runtime/serializer/versioning/versioning.go:188 +0x5d6
+Dec 16 19:49:46 g138-control-plane kubelet[1043]: k8s.io/kubernetes/pkg/kubelet/kubeletconfig/util/codec.DecodeKubeletConfiguration({0x3a79a38, 0x3b7a120}, 0x2613ec10d780?, {0x2613ebeea580, 0x52f, 0x530})
+Dec 16 19:49:46 g138-control-plane kubelet[1043]:         k8s.io/kubernetes/pkg/kubelet/kubeletconfig/util/codec/codec.go:75 +0xa2
+Dec 16 19:49:46 g138-control-plane kubelet[1043]: k8s.io/kubernetes/pkg/kubelet/kubeletconfig/configfiles.(*fsLoader).Load(0x2613ec35ca80, {0x3a79a38, 0x3b7a120})
+Dec 16 19:49:46 g138-control-plane kubelet[1043]:         k8s.io/kubernetes/pkg/kubelet/kubeletconfig/configfiles/configfiles.go:76 +0x13f
+Dec 16 19:49:46 g138-control-plane kubelet[1043]: k8s.io/kubernetes/cmd/kubelet/app.loadConfigFile({0x3a79a38, 0x3b7a120}, {0x7ffc943fdc7d, 0x1c})
+Dec 16 19:49:46 g138-control-plane kubelet[1043]

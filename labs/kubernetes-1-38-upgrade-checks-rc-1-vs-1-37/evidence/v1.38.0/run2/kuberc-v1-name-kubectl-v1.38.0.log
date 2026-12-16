@@ -1,0 +1,2 @@
+kuberc: ignoring strict decoding error in /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run2/kuberc-v1-name.yaml: strict decoding error: unknown field "credentialPluginAllowlist[0].name"
+error occurred while applying preferences misconfigured credential plugin allowlist: empty allowlist entry #1

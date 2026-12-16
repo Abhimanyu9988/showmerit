@@ -1,0 +1,36 @@
+Source notes for what the article takes from outside the lab, for Kubernetes 1.38.0 final. The GitHub runner read these
+pages on 16 Dec 2026, 19:45 UTC (release-source.sh); what it read is in evidence/v1.38.0/run1/release*.txt, the same in run2.
+
+1. The release is out. dl.k8s.io/release/stable.txt and stable-1.38.txt both say v1.38.0. GitHub release v1.38.0:
+   published_at 2026-12-16T16:26:03Z, prerelease false. https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0
+2. Announcement, "Kubernetes v1.38: The Lotus of the Heart", Wednesday, December 16, 2026:
+   https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/
+   - Feature gates: "A batch of feature gates for features that have been Stable and locked on for several releases were
+     removed in v1.38, including DynamicResourceAllocation, NodeSwap, ..."
+   - WebSocket: kubectl has used WebSockets by default for exec, attach and cp since v1.30. "Now that the move to
+     WebSockets is Stable in v1.38, both variables are gone. kubectl always tries WebSockets first and only falls back to
+     SPDY when it has to." The variables: KUBECTL_REMOTE_COMMAND_WEBSOCKETS and KUBECTL_PORT_FORWARD_WEBSOCKETS.
+     (port-forward since v1.31: the v1.38 Sneak Peek, see sources-sneak-peek.log.)
+   - kuberc: "Stable in v1.38, and it comes with a new kubectl.config.k8s.io/v1 API. In that API, a credential plugin
+     allowlist entry only takes command. The old name alias (deprecated since ..." The v1beta1 version still works and is deprecated.
+   - Pod-level resources and in-place Pod-level resize graduate to Stable.
+   - Swap: on cgroup v2 nodes with swapBehavior: LimitedSwap, a Pod whose pod-level memory request equals its memory limit
+     "gets no swap at all, for the Pod or any of its containers". "check them before you" upgrade.
+   - Removed APIs: metrics.k8s.io/v1alpha1 and apidiscovery.k8s.io/v2beta1.
+3. Changelog, section v1.38.0: https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.38.md
+   Urgent Upgrade Notes ("No, really, you MUST read this before you upgrade"), entries the article names:
+   - Removed the PodSchedulingReadiness gate from kube-scheduler and related components, and SeparateTaintEvictionController
+     from kube-controller-manager: "Remove this gate from any --feature-gates configuration before upgrading." (#141741, #141789)
+   - kubelet rejects env-file entries with a hash right after a closing single quote, such as KEY='value'#suffix;
+     "Affected containers may fail to start until these entries are corrected." (#143221)
+   - User namespaces: if the kubelet user's range in /etc/subuid and /etc/subgid ends at or past 4294967295, reduce it;
+     "the kubelet refuses to start with it". (#141345)
+   - go-jose v4.1.7: "an external OIDC issuer that uses a larger key stops authenticating" (RSA keys above 4096 bits). (#143657)
+   Deprecation:
+   - "Changed the kubelet CRILosingSupport metric to report 1.39.0 instead of 1.38.0 as the release where the cgroupDriver
+     fallback is planned to be removed. Changed the kubeadm preflight warning to refer to "a future release" instead of 1.38." (#144484)
+   What the v1.38 Sneak Peek (23 Nov) said instead: the 1.38 kubelet disallows the legacy cgroupDriver setting by default.
+4. Compared with the 13 Dec run on 1.38.0-rc.1 (evidence/run1): the removed, added and stage-changed gate lists, and the full
+   gate lists of kube-apiserver and the kubelet, are byte for byte the same files in both 1.38.0 runs.
+5. Runs: 1.38.0 final, lab-kind run 49888269019 (16 Dec, two runners, 269 s and 265 s). 1.38.0-rc.1, run 49104101547 (13 Dec).
+6. The video linked in the article is the author's own: https://youtube.com/shorts/VNFA1e0NnKo ("What is a Kubernetes feature gate?").

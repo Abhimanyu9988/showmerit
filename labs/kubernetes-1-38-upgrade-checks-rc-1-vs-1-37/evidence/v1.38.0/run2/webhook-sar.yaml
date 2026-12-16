@@ -1,0 +1,17 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata:
+  name: showmerit-sar-check
+webhooks:
+- name: sar.showmerit.example.com
+  admissionReviewVersions: ["v1"]
+  sideEffects: None
+  failurePolicy: Ignore
+  timeoutSeconds: 2
+  clientConfig:
+    url: https://127.0.0.1:1/never-called
+  rules:
+  - apiGroups: ["authorization.k8s.io"]
+    apiVersions: ["v1"]
+    operations: ["CREATE"]
+    resources: ["subjectaccessreviews"]

@@ -1,0 +1,260 @@
+APIResponseCompression	BETA	1
+APIServerIdentity	BETA	1
+APIServerWebhookAuthenticationToken	ALPHA	0
+APIServingWithRoutine	ALPHA	0
+AllAlpha	ALPHA	0
+AllBeta	BETA	0
+AllocatorPoolBufferCap	BETA	1
+AllowDNSOnlyNodeCSR	DEPRECATED	0
+AllowInsecureKubeletCertificateSigningRequests	DEPRECATED	0
+AllowParsingUserUIDFromCertAuth	BETA	1
+AllowServiceExternalIPs		1
+AllowUnsafeMalformedObjectDeletion	BETA	1
+AtomicFIFO	BETA	1
+AtomicWriteVolumeUserFields	BETA	1
+AuthorizePodWebsocketUpgradeCreatePermission		1
+CBORServingAndStorage	ALPHA	0
+CPUManagerPolicyAlphaOptions	ALPHA	0
+CPUManagerPolicyBetaOptions	BETA	1
+CPUManagerPolicyOptions		1
+CRDObservedGenerationTracking	BETA	1
+CRIListStreaming	BETA	1
+CSIControllerGetNodeInfo	ALPHA	0
+CSIGlobalMountReconstruction	ALPHA	0
+CSIServiceAccountTokenSecrets		1
+CSIVolumeHealth	ALPHA	0
+CertificateSigningRequestMLDSA	BETA	0
+CgroupNamespacesSupport	ALPHA	0
+CgroupOptions	ALPHA	0
+ChangeContainerStatusOnKubeletRestart	DEPRECATED	0
+ClearingNominatedNodeNameAfterBinding	BETA	1
+ClientsAllowCARotation	BETA	1
+ClientsAllowCBOR	ALPHA	0
+ClientsAllowConnectionPool	BETA	1
+ClientsAllowConnectionPoolFailureAvoidance	BETA	1
+ClientsAllowTLSCacheGC	BETA	1
+ClientsPreferCBOR	ALPHA	0
+CloudControllerManagerWatchBasedRoutesReconciliation	BETA	0
+CloudControllerManagerWebhook	ALPHA	0
+CloudNodeAdditionalLabelsReconciliation	ALPHA	0
+ClusterTrustBundle		1
+ClusterTrustBundleProjection		1
+ComponentFlagz	BETA	1
+ComponentStatusz	BETA	1
+CompositePodGroup	BETA	0
+ConcurrentWatchObjectDecode	BETA	1
+ConditionalAuthorization	ALPHA	0
+ConsistentGetFromCache	BETA	1
+ConsistentListFromCacheSkipTimeoutFallback	ALPHA	0
+ConstrainedImpersonation	BETA	1
+ContainerCheckpoint	BETA	1
+ContainerRestartRules	BETA	1
+ContainerScopedProbes	ALPHA	0
+ContainerStopSignals	BETA	1
+ContextualLogging	BETA	1
+CoordinatedLeaderElection	BETA	0
+CrossNamespaceVolumeDataSource	ALPHA	0
+CustomCPUCFSQuotaPeriod		1
+DRAAdminAccess		1
+DRAConsumableCapacity		1
+DRADerivedAttributes	ALPHA	0
+DRADeviceBindingConditions		1
+DRADeviceCompatibilityGroups	ALPHA	0
+DRADeviceTaintRules		1
+DRADeviceTaints		1
+DRAExtendedResource		1
+DRAExtendedResourceCapacity	ALPHA	0
+DRAFractionalCapacityRange		1
+DRAListTypeAttributes	BETA	1
+DRANodeAllocatableResources	BETA	0
+DRAOptionalNodeOperations	BETA	1
+DRAPartitionableDevices		1
+DRAPartitionableDevicesType	ALPHA	0
+DRAPreemption	ALPHA	0
+DRAPrioritizedList		1
+DRAResourceClaimDeviceStatus		1
+DRAResourceClaimGranularStatusAuthorization	BETA	1
+DRAResourcePoolStatus	ALPHA	0
+DRASchedulerFilterTimeout	BETA	1
+DRASharedConsumableCapacity	ALPHA	0
+DRAWorkloadResourceClaims	BETA	0
+DeclarativeValidation		1
+DeclarativeValidationBeta	BETA	1
+DeclarativeValidationTakeover	DEPRECATED	0
+DefaultPodSysctls	BETA	1
+DeploymentReplicaSetTerminatingReplicas	BETA	1
+DetectCacheInconsistency	BETA	1
+DisableCPUQuotaWithExclusiveCPUs	DEPRECATED	1
+DisableNodeKubeProxyVersion	DEPRECATED	1
+DynamicContainers	ALPHA	0
+DynamicNodeLocalEphemeralVolumes	ALPHA	0
+EmptyDirVolumeMode	BETA	1
+EnvFiles	BETA	1
+EtcdRangeStream	BETA	1
+EventedPLEG	ALPHA	0
+EvictionRequestAPI	ALPHA	0
+ExcludeAdmissionWebhookVirtualResources	BETA	1
+ExtendWebSocketsToKubelet		1
+ExternalServiceAccountTokenSigner		1
+GRPCContainerProbeTLS	BETA	1
+GenericWorkload	BETA	0
+GitRepoVolumeDriver	DEPRECATED	0
+GracefulNodeShutdown	BETA	1
+GracefulNodeShutdownBasedOnPodPriority	BETA	1
+H2CContainerProbe	BETA	1
+HPAConfigurableTolerance		1
+HPAGeneration		1
+HPAOptimizedSelectorStore	BETA	1
+HPAScaleToZero	BETA	1
+HostnameOverride		1
+HugepageAwareEviction	BETA	1
+ImageMaximumGCAge		1
+ImageVolume		1
+ImageVolumeWithDigest	ALPHA	0
+InOrderInformers		1
+InOrderInformersBatchProcess	BETA	1
+InPlaceNodeResourceResize	ALPHA	0
+InPlacePodLevelResourcesVerticalScaling		1
+InPlacePodVerticalScalingExclusiveCPUs	ALPHA	0
+InPlacePodVerticalScalingExclusiveMemory	ALPHA	0
+InPlacePodVerticalScalingInitContainers		1
+InPlacePodVerticalScalingMemoryBackedVolumes	BETA	1
+InPlacePodVerticalScalingSchedulerPreemption	BETA	1
+InformerResourceVersion		1
+InterPodAffinityHostnameFastPath	ALPHA	0
+KMSv1	DEPRECATED	0
+KubeAPIServerWorkloadsTrust	ALPHA	0
+KubeProxyIPVS	DEPRECATED	1
+KubeProxyNFTablesLocalhostNodePorts	BETA	1
+KubeServingCertificatesSigner	ALPHA	0
+KubeletAllocatedPodsEndpoint	ALPHA	0
+KubeletCgroupDriverFromCRI		1
+KubeletCrashLoopBackOffMax	BETA	1
+KubeletEnsureSecretPulledImages	BETA	1
+KubeletFineGrainedAuthz		1
+KubeletInUserNamespace	BETA	1
+KubeletPSI		1
+KubeletPodResourcesDynamicResources		1
+KubeletPodResourcesGet		1
+KubeletPodResourcesListUseActivePods	DEPRECATED	1
+KubeletRegistrationGetOnExistsOnly	DEPRECATED	0
+KubeletSeparateDiskGC	BETA	1
+KubeletServiceAccountTokenForCredentialProviders	BETA	1
+ListFromCacheSnapshot	BETA	1
+LocalStorageCapacityIsolationFSQuotaMonitoring	BETA	0
+LoggingAlphaOptions	ALPHA	0
+LoggingBetaOptions	BETA	1
+ManagedFieldsOptOut	ALPHA	0
+ManagedFieldsOptOutClient	ALPHA	0
+ManifestBasedAdmissionControlConfig	BETA	1
+MatchLabelKeysInPodTopologySpread	BETA	1
+MatchLabelKeysInPodTopologySpreadSelectorMerge	BETA	1
+MaxUnavailableStatefulSet	BETA	1
+MemoryQoS	BETA	1
+MutableCSINodeAllocatableCount		1
+MutablePVNodeAffinity	ALPHA	0
+MutablePodResourcesForSuspendedJobs	BETA	1
+MutableSchedulingDirectivesForSuspendedJobs	BETA	1
+MutatingAdmissionPolicy		1
+NFTablesNetlink	BETA	1
+NativeHistograms	BETA	1
+NetworkIsolatedPods	ALPHA	0
+NodeControllerLeaseCircuitBreaker	BETA	1
+NodeDeclaredFeatures		1
+NodeInclusionPolicyInPodTopologySpread		1
+NodeLifecycleConditions	ALPHA	0
+NodeLogQuery		1
+NodeMemoryReservationPolicy	ALPHA	0
+NominatedNodeNameForExpectation	BETA	1
+OpenAPIEnums	BETA	1
+OpenAPIV2LazyBuild	BETA	1
+OpportunisticBatching	BETA	1
+PLEGOnDemandRelist		1
+PerPodPIDLimit	ALPHA	0
+PersistentVolumeClaimUnusedSinceTime	BETA	1
+PodAndContainerStatsFromCRI	BETA	0
+PodCertificateMLDSA	BETA	0
+PodCertificateRequest		1
+PodDeletionCost	BETA	1
+PodFailurePolicyName	ALPHA	0
+PodLevelResourceManagers	BETA	0
+PodLevelResources		1
+PodLevelResourcesFixDefaulting		1
+PodLevelResourcesFixInitContainerLimits	BETA	1
+PodLevelResourcesFixKubeletQOSClass		1
+PodLogsQuerySplitStreams	ALPHA	0
+PodObservedGenerationTracking		1
+PodReadyToStartContainersCondition		1
+PodTopologyLabelsAdmission	BETA	1
+PodsAPI	BETA	1
+PortForwardWebsockets		1
+ProcMountType		1
+QOSReserved	ALPHA	0
+ReduceDefaultCrashLoopBackOffDecay	ALPHA	0
+RelaxedServiceNameValidation		1
+ReloadKubeletClientCAFile	BETA	1
+ReloadKubeletServerCertificateFile	BETA	1
+RemoteRequestHeaderUID	BETA	1
+RequestCostAggregation	ALPHA	0
+ResourceHealthStatus	BETA	1
+ResourceHealthStatusMessage	BETA	1
+RestartAllContainersOnContainerExits	BETA	1
+RotateKubeletServerCertificate	BETA	1
+RuntimeClassInImageCriApi	ALPHA	0
+SELinuxChangePolicy		1
+SELinuxMount		1
+SELinuxMountReadWriteOncePod		1
+SchedulerAsyncAPICalls	BETA	0
+SchedulerAsyncPreemption	BETA	1
+SchedulerPopFromBackoffQ	BETA	1
+SchedulerPreQueueingHints	BETA	1
+SecurityProfileOCI	ALPHA	0
+SeparateCacheWatchRPC	DEPRECATED	0
+ServiceAccountNodeAudienceRestriction	BETA	1
+ServiceAccountTokenMLDSA	BETA	0
+ServiceCIDRStatusFieldWiping	DEPRECATED	1
+ShardedListAndWatch	BETA	1
+SizeBasedListCostEstimate	BETA	1
+StaleControllerConsistencyDaemonSet	BETA	1
+StaleControllerConsistencyHPA	BETA	1
+StaleControllerConsistencyJob	BETA	1
+StaleControllerConsistencyReplicaSet	BETA	1
+StaleControllerConsistencyStatefulSet	BETA	1
+StatefulSetRecreateStrategy	BETA	1
+StatefulSetSemanticRevisionComparison	BETA	1
+StorageCapacityScoring	BETA	1
+StorageNamespaceIndex	DEPRECATED	1
+StorageVersionAPI	ALPHA	0
+StorageVersionHash	BETA	1
+StorageVersionMigrator		1
+StrictIPCIDRValidation		1
+StructuredAuthenticationConfigurationEgressSelector	BETA	1
+StructuredAuthenticationConfigurationJWKSMetrics	BETA	1
+TaintTolerationComparisonOperators	ALPHA	0
+TokenRequestServiceAccountUIDValidation	BETA	1
+TopologyAwareWorkloadScheduling	BETA	0
+TopologyManagerPolicyAlphaOptions	ALPHA	0
+TopologyManagerPolicyBetaOptions	BETA	1
+TopologyManagerPolicyOptions		1
+TranslateStreamCloseWebsocketRequests		1
+UnauthenticatedHTTP2DOSMitigation	BETA	1
+UnknownVersionInteroperabilityProxy	BETA	1
+UnlockWhileProcessingFIFO	BETA	1
+UserNamespacesHostNetworkSupport	ALPHA	0
+UserNamespacesSupport		1
+VolumeAttributesClass		1
+VolumeBindMountOptions	ALPHA	0
+VolumeLimitScaling	BETA	1
+WatchCacheInitializationPostStartHook		1
+WatchCacheStallResume	BETA	1
+WatchFromStorageWithoutPrevKV	BETA	1
+WatchList		1
+WatchListClient		1
+WatchListClientConcurrentDecoding	BETA	1
+WatchListCompression	BETA	1
+WebhookRoundTripLoadBalancing	BETA	1
+WindowsCPUAndMemoryAffinity	BETA	1
+WindowsGracefulNodeShutdown	BETA	1
+WorkloadControlledSwap	ALPHA	0
+WorkloadWithDeployment	ALPHA	0
+WorkloadWithJob	BETA	0

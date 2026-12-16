@@ -1,0 +1,13 @@
+checked: 2026-12-16T19:45:26Z
+https://dl.k8s.io/release/stable.txt: v1.38.0
+https://dl.k8s.io/release/stable-1.38.txt: v1.38.0
+GitHub release:
+{
+  "tag_name": "v1.38.0",
+  "name": "v1.38.0",
+  "published_at": "2026-12-16T16:26:03Z",
+  "prerelease": false,
+  "draft": false,
+  "html_url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0",
+  "body": "\nSee [kubernetes-announce@](https://groups.google.com/forum/#!forum/kubernetes-announce). Additional binary downloads are linked in the [CHANGELOG](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.38.md).\n\nSee the [CHANGELOG](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.38.md) for more details.\n\n\n\n"
+}
