@@ -78,7 +78,7 @@ release files, checks the kubelet, kubeadm and kubectl against the project's pub
 5. A webhook rule naming `subjectaccessreviews`, and a Pod with pod-level CPU and memory, on both clusters.
 6. One gate from the removed list, set to its 1.37.4 value in kind's `featureGates`, on a new cluster of each version.
 
-The whole run took 269 seconds on one GitHub runner and 266 on the other. No cloud account.
+The whole run took 269 seconds on one GitHub runner and 265 on the other. No cloud account.
 
 ## What the runs found
 
