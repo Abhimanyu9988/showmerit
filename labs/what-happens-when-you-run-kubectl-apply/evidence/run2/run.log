@@ -1,0 +1,234 @@
+== versions
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.34.0
+kind v0.30.0 go1.24.6 linux/amd64
+2026-12-15T23:58:17Z
+
+== 1. ONE APPLY, EVERYTHING ON
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: hello
+  template:
+    metadata:
+      labels:
+        app: hello
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.28-alpine
+   kubectl said: deployment.apps/hello created (97 ms)
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/hello   0/3     0            0           0s
+
+NAME                              DESIRED   CURRENT   READY   AGE
+replicaset.apps/hello-7844595d5   3         0         0       0s
+
+NAME                        READY   STATUS    RESTARTS   AGE
+pod/hello-7844595d5-sfjnt   0/1     Pending   0          0s
+   requests:
+     verb="GET" url="/openapi/v3?timeout=32s" status="200 OK" milliseconds=4
+     verb="GET" url="/openapi/v3/apis/apps/v1?hash=3258B508CA72C63031127189C429705647D1C110F058E1507D3368B991153B5718529C08BE77691909E8AF19631583E8A0263E8B2E5B834C9E6E427E66C0F3A6&timeout=32s" status="200 OK" milliseconds=0
+     verb="GET" url="/apis/apps/v1/namespaces/demo/deployments/hello" status="404 Not Found" milliseconds=1
+     verb="GET" url="/api/v1/namespaces/demo" status="200 OK" milliseconds=1
+     verb="POST" url="/apis/apps/v1/namespaces/demo/deployments?fieldManager=kubectl-client-side-apply&fieldValidation=Strict" status="201 Created" milliseconds=24
+Waiting for deployment "hello" rollout to finish: 0 of 3 updated replicas are available...
+Waiting for deployment "hello" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "hello" rollout to finish: 2 of 3 updated replicas are available...
+deployment "hello" successfully rolled out
+   all 3 ready after 3241 ms
+first_apply_said	deployment.apps/hello created
+first_apply_writes	POST
+first_apply_after	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=3
+   timeline:
+     epoch_ms=1797379097427
+
+   events:
+TIME                   FROM                    REPORTER                REASON              OBJ                     MSG
+2026-12-15T23:58:20Z   default-scheduler       default-scheduler       Scheduled           hello-7844595d5-sfjnt   Successfully assigned demo/hello-7844595d5-sfjnt to apply-story-control-plane
+2026-12-15T23:58:20Z   deployment-controller   deployment-controller   ScalingReplicaSet   hello                   Scaled up replica set hello-7844595d5 from 0 to 3
+2026-12-15T23:58:20Z   replicaset-controller   replicaset-controller   SuccessfulCreate    hello-7844595d5         Created pod: hello-7844595d5-fws24
+2026-12-15T23:58:20Z   replicaset-controller   replicaset-controller   SuccessfulCreate    hello-7844595d5         Created pod: hello-7844595d5-k8g7r
+2026-12-15T23:58:20Z   default-scheduler       default-scheduler       Scheduled           hello-7844595d5-k8g7r   Successfully assigned demo/hello-7844595d5-k8g7r to apply-story-control-plane
+2026-12-15T23:58:20Z   replicaset-controller   replicaset-controller   SuccessfulCreate    hello-7844595d5         Created pod: hello-7844595d5-sfjnt
+2026-12-15T23:58:20Z   default-scheduler       default-scheduler       Scheduled           hello-7844595d5-fws24   Successfully assigned demo/hello-7844595d5-fws24 to apply-story-control-plane
+2026-12-15T23:58:21Z   kubelet                 kubelet                 Pulling             hello-7844595d5-fws24   Pulling image "nginx:1.28-alpine"
+2026-12-15T23:58:21Z   kubelet                 kubelet                 Pulling             hello-7844595d5-k8g7r   Pulling image "nginx:1.28-alpine"
+2026-12-15T23:58:21Z   kubelet                 kubelet                 Pulling             hello-7844595d5-sfjnt   Pulling image "nginx:1.28-alpine"
+2026-12-15T23:58:22Z   kubelet                 kubelet                 Created             hello-7844595d5-k8g7r   Created container: web
+2026-12-15T23:58:22Z   kubelet                 kubelet                 Started             hello-7844595d5-k8g7r   Started container web
+2026-12-15T23:58:22Z   kubelet                 kubelet                 Pulled              hello-7844595d5-sfjnt   Successfully pulled image "nginx:1.28-alpine" in 1.232s (1.232s including waiting). Image size: 25976042 bytes.
+2026-12-15T23:58:22Z   kubelet                 kubelet                 Created             hello-7844595d5-sfjnt   Created container: web
+2026-12-15T23:58:22Z   kubelet                 kubelet                 Started             hello-7844595d5-sfjnt   Started container web
+2026-12-15T23:58:22Z   kubelet                 kubelet                 Pulled              hello-7844595d5-k8g7r   Successfully pulled image "nginx:1.28-alpine" in 143ms (1.306s including waiting). Image size: 25976042 bytes.
+2026-12-15T23:58:22Z   kubelet                 kubelet                 Started             hello-7844595d5-fws24   Started container web
+2026-12-15T23:58:22Z   kubelet                 kubelet                 Created             hello-7844595d5-fws24   Created container: web
+2026-12-15T23:58:22Z   kubelet                 kubelet                 Pulled              hello-7844595d5-fws24   Successfully pulled image "nginx:1.28-alpine" in 156ms (1.462s including waiting). Image size: 25976042 bytes.
+
+== 2. WHAT GOT STORED
+spec_values_in_file	5
+spec_values_stored	17
+   values Kubernetes filled in:
+     progressDeadlineSeconds
+     revisionHistoryLimit
+     strategy.rollingUpdate.maxSurge
+     strategy.rollingUpdate.maxUnavailable
+     strategy.type
+     template.spec.containers.0.imagePullPolicy
+     template.spec.containers.0.terminationMessagePath
+     template.spec.containers.0.terminationMessagePolicy
+     template.spec.dnsPolicy
+     template.spec.restartPolicy
+     template.spec.schedulerName
+     template.spec.terminationGracePeriodSeconds
+managers	kube-controller-manager,kubectl-client-side-apply
+last_applied_annotation	true
+/registry/deployments/demo/hello
+/registry/pods/demo/hello-7844595d5-fws24
+/registry/pods/demo/hello-7844595d5-k8g7r
+/registry/pods/demo/hello-7844595d5-sfjnt
+/registry/replicasets/demo/hello-7844595d5
+etcd_records	registry/deployments=1 registry/pods=3 registry/replicasets=1
+   who owns whom:
+      3 Pod owned by ReplicaSet
+      1 ReplicaSet owned by Deployment
+
+== 3. SAME FILE AGAIN
+   kubectl said: deployment.apps/hello unchanged
+     verb="GET" url="/openapi/v3?timeout=32s" status="200 OK" milliseconds=4
+     verb="GET" url="/openapi/v3/apis/apps/v1?hash=3258B508CA72C63031127189C429705647D1C110F058E1507D3368B991153B5718529C08BE77691909E8AF19631583E8A0263E8B2E5B834C9E6E427E66C0F3A6&timeout=32s" status="200 OK" milliseconds=2
+     verb="GET" url="/apis/apps/v1/namespaces/demo/deployments/hello" status="200 OK" milliseconds=1
+second_apply_said	deployment.apps/hello unchanged
+second_apply_writes	none
+second_apply_pods_replaced	0
+
+== 4. CHANGE ONE LINE (image 1.28 to 1.29)
+17c17
+<           image: nginx:1.28-alpine
+---
+>           image: nginx:1.29-alpine
+   kubectl said: deployment.apps/hello configured
+     I1215 23:59:31.243277   12516 client.go:46] "Request Body" body=""
+     I1215 23:59:31.248724   12516 groupversion.go:75] "Request Body" body=""
+     I1215 23:59:31.268427   12516 helper.go:105] "Request Body" body=""
+     I1215 23:59:31.294998   12516 helper.go:269] "Request Body" body="{\"metadata\":{\"annotations\":{\"kubectl.kubernetes.io/last-applied-configuration\":\"{\\\"apiVersion\\\":\\\"apps/v1\\\",\\\"kind\\\":\\\"Deployment\\\",\\\"metadata\\\":{\\\"annotations\\\":{},\\\"name\\\":\\\"hello\\\",\\\"namespace\\\":\\\"demo\\\"},\\\"spec\\\":{\\\"replicas\\\":3,\\\"selector\\\":{\\\"matchLabels\\\":{\\\"app\\\":\\\"hello\\\"}},\\\"template\\\":{\\\"metadata\\\":{\\\"labels\\\":{\\\"app\\\":\\\"hello\\\"}},\\\"spec\\\":{\\\"containers\\\":[{\\\"image\\\":\\\"nginx:1.29-alpine\\\",\\\"name\\\":\\\"web\\\"}]}}}}\\n\"}},\"spec\":{\"template\":{\"spec\":{\"$setElementOrder/containers\":[{\"name\":\"web\"}],\"containers\":[{\"image\":\"nginx:1.29-alpine\",\"name\":\"web\"}]}}}}"
+Waiting for deployment "hello" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "hello" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "hello" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "hello" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "hello" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "hello" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "hello" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "hello" rollout to finish: 1 old replicas are pending termination...
+deployment "hello" successfully rolled out
+     epoch_ms=1797379168224
+change_said	deployment.apps/hello configured
+change_writes	none
+change_pods_replaced	3
+NAME               DESIRED   CURRENT   READY   AGE
+hello-65d6596746   3         3         3       57s
+hello-7844595d5    0         0         0       2m8s
+change_replicasets	0 and 3
+
+== 5. CONTROLLER MANAGER OFF
+   kube-controller-manager containers running: 0
+   kubectl said: deployment.apps/no-controller created
+No resources found in demo namespace.
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE
+no-controller   0/3     0            0           20s
+controller_off_said	deployment.apps/no-controller created
+controller_off_after_20s	deployments=1 replicasets=0 pods=0 pods_with_node=0 pods_running=0
+   back on: ready after 21 s
+controller_back_on	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=3
+
+== 6. SCHEDULER OFF
+   kube-scheduler containers running: 0
+   kubectl said: deployment.apps/no-scheduler created
+NAME                                      DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES              SELECTOR
+replicaset.apps/no-scheduler-7867b7bcb4   3         3         0       20s   web          nginx:1.28-alpine   app=no-scheduler,pod-template-hash=7867b7bcb4
+
+NAME                                READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+pod/no-scheduler-7867b7bcb4-6dbg9   0/1     Pending   0          20s   <none>   <none>   <none>           <none>
+pod/no-scheduler-7867b7bcb4-pstmv   0/1     Pending   0          20s   <none>   <none>   <none>           <none>
+pod/no-scheduler-7867b7bcb4-z62cr   0/1     Pending   0          20s   <none>   <none>   <none>           <none>
+NAME                            READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+no-scheduler-7867b7bcb4-6dbg9   0/1     Pending   0          20s   <none>   <none>   <none>           <none>
+no-scheduler-7867b7bcb4-pstmv   0/1     Pending   0          20s   <none>   <none>   <none>           <none>
+no-scheduler-7867b7bcb4-z62cr   0/1     Pending   0          20s   <none>   <none>   <none>           <none>
+scheduler_off_said	deployment.apps/no-scheduler created
+scheduler_off_after_20s	deployments=1 replicasets=1 pods=3 pods_with_node=0 pods_running=0
+   back on: ready after 3 s
+scheduler_back_on	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=3
+
+== 7. KUBELET OFF
+   kubelet is inactive
+   kubectl said: deployment.apps/no-kubelet created
+NAME                          READY   STATUS    RESTARTS   AGE   IP       NODE                        NOMINATED NODE   READINESS GATES
+no-kubelet-7b959cbcb5-8xxm6   0/1     Pending   0          20s   <none>   apply-story-control-plane   <none>           <none>
+no-kubelet-7b959cbcb5-pwp2f   0/1     Pending   0          20s   <none>   apply-story-control-plane   <none>           <none>
+no-kubelet-7b959cbcb5-tbp58   0/1     Pending   0          20s   <none>   apply-story-control-plane   <none>           <none>
+kubelet_off_said	deployment.apps/no-kubelet created
+kubelet_off_after_20s	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=0
+   back on: ready after 2 s
+kubelet_back_on	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=3
+
+== 8. DELETE ONE POD, EVERYTHING ON
+pod "hello-65d6596746-b9mml" deleted from demo namespace
+Waiting for deployment "hello" rollout to finish: 2 of 3 updated replicas are available...
+deployment "hello" successfully rolled out
+deleted_pod_after	deployments=1 replicasets=2 pods=3 pods_with_node=3 pods_running=3
+new_pods_made	1
+NAME                     READY   STATUS    RESTARTS   AGE
+hello-65d6596746-kddrh   1/1     Running   0          5s
+hello-65d6596746-mscrx   1/1     Running   0          2m32s
+hello-65d6596746-zzlwq   1/1     Running   0          2m29s
+
+== 9. API SERVER OFF
+   kube-apiserver containers running: 0
+   kubectl said (exit 1): error: error validating "k8s/no-api.yaml": error validating data: failed to download openapi: Get "https://127.0.0.1:33691/openapi/v2?timeout=32s": EOF; if you choose to ignore these errors, turn validation off with --validate=false
+api_off_exit	1
+api_off_refused	yes
+api_off_web_containers_before	12
+api_off_web_containers_still_running	12
+api_back_saved_anything	no
+
+== RESULTS
+check	result
+first_apply_said	deployment.apps/hello created
+first_apply_writes	POST
+first_apply_after	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=3
+spec_values_in_file	5
+spec_values_stored	17
+managers	kube-controller-manager,kubectl-client-side-apply
+last_applied_annotation	true
+etcd_records	registry/deployments=1 registry/pods=3 registry/replicasets=1
+second_apply_said	deployment.apps/hello unchanged
+second_apply_writes	none
+second_apply_pods_replaced	0
+change_said	deployment.apps/hello configured
+change_writes	none
+change_pods_replaced	3
+change_replicasets	0 and 3
+controller_off_said	deployment.apps/no-controller created
+controller_off_after_20s	deployments=1 replicasets=0 pods=0 pods_with_node=0 pods_running=0
+controller_back_on	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=3
+scheduler_off_said	deployment.apps/no-scheduler created
+scheduler_off_after_20s	deployments=1 replicasets=1 pods=3 pods_with_node=0 pods_running=0
+scheduler_back_on	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=3
+kubelet_off_said	deployment.apps/no-kubelet created
+kubelet_off_after_20s	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=0
+kubelet_back_on	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=3
+deleted_pod_after	deployments=1 replicasets=2 pods=3 pods_with_node=3 pods_running=3
+new_pods_made	1
+api_off_exit	1
+api_off_refused	yes
+api_off_web_containers_before	12
+api_off_web_containers_still_running	12
+api_back_saved_anything	no
+== done 2026-12-16T00:03:22Z

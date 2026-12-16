@@ -1,0 +1,12 @@
+progressDeadlineSeconds
+revisionHistoryLimit
+strategy.rollingUpdate.maxSurge
+strategy.rollingUpdate.maxUnavailable
+strategy.type
+template.spec.containers.0.imagePullPolicy
+template.spec.containers.0.terminationMessagePath
+template.spec.containers.0.terminationMessagePolicy
+template.spec.dnsPolicy
+template.spec.restartPolicy
+template.spec.schedulerName
+template.spec.terminationGracePeriodSeconds

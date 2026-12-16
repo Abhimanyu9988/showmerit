@@ -1,0 +1,32 @@
+check	result
+first_apply_said	deployment.apps/hello created
+first_apply_writes	POST
+first_apply_after	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=3
+spec_values_in_file	5
+spec_values_stored	17
+managers	kube-controller-manager,kubectl-client-side-apply
+last_applied_annotation	true
+etcd_records	registry/deployments=1 registry/pods=3 registry/replicasets=1
+second_apply_said	deployment.apps/hello unchanged
+second_apply_writes	none
+second_apply_pods_replaced	0
+change_said	deployment.apps/hello configured
+change_writes	none
+change_pods_replaced	3
+change_replicasets	0 and 3
+controller_off_said	deployment.apps/no-controller created
+controller_off_after_20s	deployments=1 replicasets=0 pods=0 pods_with_node=0 pods_running=0
+controller_back_on	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=3
+scheduler_off_said	deployment.apps/no-scheduler created
+scheduler_off_after_20s	deployments=1 replicasets=1 pods=3 pods_with_node=0 pods_running=0
+scheduler_back_on	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=3
+kubelet_off_said	deployment.apps/no-kubelet created
+kubelet_off_after_20s	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=0
+kubelet_back_on	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=3
+deleted_pod_after	deployments=1 replicasets=2 pods=3 pods_with_node=3 pods_running=3
+new_pods_made	1
+api_off_exit	1
+api_off_refused	yes
+api_off_web_containers_before	12
+api_off_web_containers_still_running	12
+api_back_saved_anything	no
