@@ -318,8 +318,9 @@ def recheck_line(record):
     article, newest = sets.get("article"), sets.get("newest")
     where = " (on a GitHub runner)"
     if all(r["passed"] for r in free["results"]):
-        if newest:
-            return f"Rechecked {day}: works with {version_text(article['versions'], newest['versions'])}{where}", free["run"], False
+        if newest:                                  # the article's versions can be missing: that run couldn't be tested
+            both = [r["versions"] for r in (article, newest) if r]
+            return f"Rechecked {day}: works with {version_text(*both)}{where}", free["run"], False
         tail = ", still the newest" if free.get("newest_is_article") else ""
         return f"Rechecked {day}: works with {version_text(article['versions'])}{tail}{where}", free["run"], False
     if article and article["passed"]:

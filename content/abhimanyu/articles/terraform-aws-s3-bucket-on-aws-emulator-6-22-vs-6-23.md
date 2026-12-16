@@ -132,7 +132,8 @@ afterwards (`aws s3api head-bucket`), a second `terraform plan -detailed-exitcod
 GitHub Actions ran it twice, on two separate runners ([run 47651609223](https://github.com/Abhimanyu9988/showmerit/actions/runs/47651609223);
 the run logs name runners 1000009113 and 1000009114). Each run log also prints the client settings it ran with.
 The GitHub numbers and issue text quoted here were read with the GitHub API on 6 Dec and saved in
-[`evidence/sources.log`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/evidence/sources.log).
+[`sources-github-counts.log`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/evidence/sources-github-counts.log)
+and [`sources-issue56.log`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/evidence/sources-issue56.log).
 
 ## What the runs showed
 
