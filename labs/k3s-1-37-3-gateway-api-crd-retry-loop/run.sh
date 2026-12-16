@@ -207,7 +207,11 @@ echo "Helm says: $(description)"
 echo "-- the same fresh cluster, then the HelmChartConfig from the k3s docs that adds the experimental CRDs"
 joblog "$OUT/fresh-docs-config-job.log"; K apply -f - < manifests/docs-experimental.yaml; K -n $NS get helmchartconfig $CHART -o jsonpath='{.spec}'; echo; sleep 60
 record fresh-docs-config after "$CALM"; endlog "$OUT/fresh-docs-config-job.log"; cut -c1-260 "$OUT/fresh-docs-config-job.log" | head -24
-echo "experimental CRDs: $(K get crd -o name | grep -c x-k8s.io)"
+echo "experimental CRDs: $(K get crd -o name | grep -c x-k8s.io)" | tee "$OUT/fresh-docs-config-crds.txt"
+echo "-- the same config with forceConflicts and failurePolicy written out"
+joblog "$OUT/fresh-docs-config-fixed-job.log"; K apply -f - < manifests/docs-experimental-fixed.yaml; settled || echo "   not deployed after 2 minutes"
+record fresh-docs-fixed after "$CALM"; endlog "$OUT/fresh-docs-config-fixed-job.log"; cut -c1-260 "$OUT/fresh-docs-config-fixed-job.log" | tail -8
+echo "experimental CRDs: $(K get crd -o name | grep -c x-k8s.io)" | tee "$OUT/fresh-docs-config-fixed-crds.txt"
 drop fresh
 
 echo; echo "== all rows"; column -t -s "$(printf '\t')" "$OUT/results.tsv"

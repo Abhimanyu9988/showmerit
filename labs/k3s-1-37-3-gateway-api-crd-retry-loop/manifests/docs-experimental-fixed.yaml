@@ -1,0 +1,12 @@
+# The same, with the two lines v1.37.3 needs.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: gateway-api-crd
+  namespace: kube-system
+spec:
+  forceConflicts: false
+  failurePolicy: retry
+  valuesContent: |-
+    experimental:
+      enabled: true
