@@ -1,0 +1,74 @@
+What the article takes from other people's sources, quoted. Read on 16 Dec 2026.
+
+== how the lab reads the CRD version (crd_bundle in results.tsv), run.sh
+50:bundle() { K get crd gateways.gateway.networking.k8s.io -o json 2>/dev/null | jq -r '.metadata.annotations["gateway.networking.k8s.io/bundle-version"]' | grep . || echo no-crd; }
+
+== k3s-io/k3s git tags v1.37.4* on 16 Dec 2026, 17:00 UTC (no final v1.37.4)
+refs/tags/v1.37.4-rc1+k3s1
+refs/tags/v1.37.4-rc2+k3s1
+refs/tags/v1.37.4-rc3+k3s1
+
+== helper image and Helm version in each k3s release (k3s scripts/airgap/image-list.txt, klipper-helm Dockerfile at that tag)
+v1.37.2+k3s1: docker.io/rancher/klipper-helm:v0.13.3-build20261021, ARG HELM_VERSION=v4.1.4
+v1.37.3+k3s1: docker.io/rancher/klipper-helm:v0.14.0-build20261106, ARG HELM_VERSION=v4.3.1
+v1.37.4-rc3+k3s1: docker.io/rancher/klipper-helm:v0.14.2-build20261207, ARG HELM_VERSION=v4.3.3
+
+== klipper-helm, file entry, function get_ssa_args: the comparison
+v0.14.0-build20261106:
+176:		if [[ "${SERVER_SIDE}" == ^false$ ]] || { [[ "${SERVER_SIDE}" =~ ^auto$ ]] && [[ ! "${APPLY_METHOD}" =~ ^ssa$ ]]; }; then
+v0.14.2-build20261207:
+181:		if [[ "${SERVER_SIDE}" =~ ^false$ ]] || { [[ "${SERVER_SIDE}" =~ ^auto$ ]] && [[ ! "${APPLY_METHOD}" =~ ^ssa$ ]]; }; then
+merged on klipper-helm's main branch (https://github.com/k3s-io/klipper-helm/pull/151):
+8cad7c8 Thu Dec 3 04:19:41 2026 +0300 fix: correct SERVER_SIDE=false check in get_ssa_args
+
+== https://github.com/k3s-io/helm-controller/issues/367 (RKE2 v1.37.3)
+**Cause.** For `takeOwnership: true` charts, helm-controller sets `SERVER_SIDE=false`. RKE2 sets `forceConflicts: true` on all its charts, so the job also gets `FORCE_CONFLICTS=true`. `get_ssa_args` in klipper-helm's `entry` is meant to drop `--force-conflicts` in that case, but it tests `[[ "${SERVER_SIDE}" == ^false$ ]]`. With `==` the right-hand side is a literal glob pattern, not a regex, so the test never matches. The bug is also in v0.13.3, but Helm v4.1.4 accepted the pair of flags; v4.3.1 rejects it.
+Set `failurePolicy` explicitly: the HelmChartConfig CRD defaults it to `reinstall`, which overrides the HelmChart's `retry`, and for these CRD charts a reinstall would delete the CRDs.
+
+== https://github.com/k3s-io/k3s/issues/15101
+On one cluster the job retried roughly every 8 s for six hours (about 2,580 failed release revisions, each job pod running `helm` at about one CPU core, plus a steady stream of writes to the datastore). On a second cluster it failed twice and stopped, leaving the Gateway API CRDs at the old bundle version.
+Workaround: patching the live HelmChart with `forceConflicts: false` lets the upgrade complete (bundle v1.7.0 installed). That patch is reverted when k3s restarts, so we also create `gateway-api-crd.yaml.skip` in the manifests directory and apply k3s's manifest with `forceConflicts: false` ourselves until a fixed release ships.
+
+== https://github.com/k3s-io/k3s/issues/15100
+A workaround was applied successfully on all three environments.
+
+On each control-plane server, a `.skip` file was created next to the packaged manifest:
+
+```bash
+sudo touch /var/lib/rancher/k3s/server/manifests/gateway-api-crd.yaml.skip
+```
+
+The existing HelmChart resource was then patched:
+
+```bash
+kubectl -n kube-system patch helmchart gateway-api-crd \
+  --type=merge \
+
+== https://docs.k3s.io/installation/packaged-components (Using .skip files)
+For any file under `/var/lib/rancher/k3s/server/manifests`, you can create a `.skip` file which will cause K3s to ignore the corresponding manifest. The contents of the `.skip` file do not matter, only its existence is checked. Note that creating a `.skip` file after an AddOn has already been created will not remove or otherwise modify it or the resources it created; the file is simply treated as if it did not exist.
+
+== https://docs.k3s.io/networking/networking-services (Gateway API)
+If you want to also install the experimental CRDs, apply the following configuration:
+
+```yaml
+# /var/lib/rancher/k3s/server/manifests/gateway-api-crd-config.yaml
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: gateway-api-crd
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    experimental:
+      enabled: true
+```
+</TabItem>
+
+== what the two screenshots in the article show
+evidence/run1/headlamp-loop-secrets.png: Secrets in kube-system, newest first: sh.helm.release.v1.gateway-api-crd.v95 (1s), v94 (8s), v93 (13s), v92 (19s), v91 (24s), v90 (29s), v89 (34s), v88 (39s), v87 (44s), then traefik-crd.v3 and traefik.v4 (7m40s)
+evidence/run1/traefik-reinstall-routers.png: HTTP routers, first row Host("shop.example"), name httproute-shop-s..., status ok. The same list from Traefik's API right after the reinstall (run1/config-no-policy-routers.tsv):
+kubernetesgateway	httproute-shop-shop-gw-shop-shop-ep-web-0-a7777e06d73e7b146716@kubernetesgateway	enabled
+kubernetescrd	kube-system-traefik-dashboard-44c2228aee1a0ea7420c@kubernetescrd	enabled
+internal	ping@internal	enabled
+internal	prometheus@internal	enabled

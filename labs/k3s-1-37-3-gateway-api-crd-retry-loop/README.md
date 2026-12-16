@@ -88,3 +88,4 @@ GitHub Actions run [49843911383](https://github.com/Abhimanyu9988/showmerit/acti
 | `screenshots.py` | Pictures of the cluster in Headlamp and Traefik's dashboard (`SCREENSHOTS=1`) |
 | `summarize.sh` | Writes the excerpts from both runs |
 | `evidence/run1`, `evidence/run2` | Raw output of both runs |
+| `evidence/sources-check.log` | Quotes from the issues, the k3s docs and the klipper-helm source that the article relies on |

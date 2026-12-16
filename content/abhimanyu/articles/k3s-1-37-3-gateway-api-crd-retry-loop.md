@@ -17,9 +17,9 @@ laptop_text: Runs k3s in one Docker container, upgrades it from v1.37.2 to v1.37
   42 minutes on a GitHub runner.
 linkedin: |-
   k3s v1.37.3 retried one Helm upgrade 63 times in 5 minutes.
-  Nothing was down. The node just never got to rest.
+  My app kept answering. The server just never got to rest.
 
-  I upgraded a test cluster from v1.37.2. k3s tried to update its own Gateway API CRDs, failed, and started a new pod about every 5 seconds. CPU went from 0.04 cores to 1.20, and the SQLite file from 14 MB to 243 MB.
+  I upgraded a test cluster from v1.37.2. k3s tried to update its own Gateway API CRDs, failed, and started a new pod about every 5 seconds. The server used 1.20 CPU cores while looping and 0.04 once the loop was stopped. Its SQLite file went from 14 MB to 243 MB.
 
   The cause is two Helm flags that can't go together. The GitHub issues offer three ways out, so I tried each on a copy of the same cluster, then restarted k3s:
 
@@ -29,6 +29,7 @@ linkedin: |-
 
   This is the one I'd keep:
 
+  apiVersion: helm.cattle.io/v1
   kind: HelmChartConfig
   metadata:
     name: gateway-api-crd
@@ -48,7 +49,7 @@ linkedin: |-
   #k3s #Kubernetes #GatewayAPI #Helm #showmerit
 ---
 
-I upgraded a k3s cluster from v1.37.2 to v1.37.3. The node was Ready, my app answered, and
+I upgraded a k3s cluster from v1.37.2 to v1.37.3. My app still answered, and
 something in `kube-system` was starting a new pod every 5 or 6 seconds (command shortened):
 
 ```text
@@ -171,7 +172,7 @@ with a live route in the cluster:
 ```text
 + helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
-+ helm install --take-ownership gateway-api-crd .../gateway-api-crd-1.7.1.tgz ... --force-conflicts=false
++ helm install --take-ownership gateway-api-crd .../gateway-api-crd-1.7.1.tgz ... --server-side=false --force-conflicts=false
 STATUS: deployed
 ```
 

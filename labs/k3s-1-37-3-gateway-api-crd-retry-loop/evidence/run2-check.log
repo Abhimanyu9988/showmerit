@@ -66,7 +66,7 @@ REVISION: 88
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
 # pod/helm-install-gateway-api-crd-h6chf
-+ helm uninstall gateway-api-crd --wait
++ helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
 Deleted
 + helm install --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false
@@ -74,7 +74,7 @@ STATUS: deployed
 REVISION: 1
 == helm pods: disable
 # pod/helm-delete-gateway-api-crd-tjlb8
-+ helm uninstall gateway-api-crd --wait
++ helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
 == helm pods: fixed
 # pod/helm-install-gateway-api-crd-f8rcl
@@ -90,20 +90,20 @@ REVISION: 1
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true --values <values>
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
 # pod/helm-install-gateway-api-crd-xx4hx
-+ helm uninstall gateway-api-crd --wait
++ helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
 Deleted
 + helm install --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true --values <values>
 Error: INSTALLATION FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
 # pod/helm-install-gateway-api-crd-jmz5k
-+ helm uninstall gateway-api-crd --wait
++ helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
 Deleted
 + helm install --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true --values <values>
 Error: INSTALLATION FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
 == helm pods: fresh-docs-config-fixed
 # pod/helm-install-gateway-api-crd-jmz5k
-+ helm uninstall gateway-api-crd --wait
++ helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
 Deleted
 + helm install --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true --values <values>
@@ -112,6 +112,10 @@ Error: INSTALLATION FAILED: invalid client update option(s): forceConflicts enab
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false --values <values>
 STATUS: deployed
 REVISION: 2
+== kubectl -n kube-system get helmchartconfig gateway-api-crd -o jsonpath='{.spec}' after applying config-retry, config-no-policy and the docs config
+{"failurePolicy":"retry","forceConflicts":false}
+{"failurePolicy":"reinstall","forceConflicts":false}
+{"failurePolicy":"reinstall","valuesContent":"experimental:\n  enabled: true"}
 == config-no-policy: the CRDs, their keep annotation and creation time
 backendtlspolicies.gateway.networking.k8s.io	keep	2026-12-16T16:17:54Z
 gatewayclasses.gateway.networking.k8s.io	keep	2026-12-16T16:17:54Z

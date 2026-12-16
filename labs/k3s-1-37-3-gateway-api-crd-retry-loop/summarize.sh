@@ -2,7 +2,7 @@
 # Short excerpts of both runs for readers and reviewers: evidence/key-excerpts-check.log, run1-check.log, run2-check.log.
 set -euo pipefail
 cd "$(dirname "$0")/evidence"
-short() { sed -E 's#https://10.43.0.1:443/static/charts/##; s#--labels helmcharts.helm.cattle.io/configHash=[0-9A-F]+ ##; s# --values /config/.*# --values <values>#; s#--namespace kube-system ##'; }
+short() { sed -E 's#https://10.43.0.1:443/static/charts/##; s#--labels helmcharts.helm.cattle.io/configHash=[0-9A-F]+ ##; s# --values /config/.*# --values <values>#'; }
 {
   echo "Source: $(cat ci.txt)"
   grep -h "^k3s version" run1/run.log
@@ -21,6 +21,7 @@ for r in 1 2; do {
   echo "== run $r: packaged manifest"; cat run$r/2-packaged-manifest.yaml
   echo "== releases kept while looping"; tr '\n' ' ' < run$r/2-releases.txt; echo
   for f in 2 patch skip-only skip-and-patch config-retry config-removed config-no-policy disable fixed fresh fresh-docs-config fresh-docs-config-fixed; do echo "== helm pods: $f"; short < run$r/$f-job.log | tail -14; done
+  echo "== kubectl -n kube-system get helmchartconfig gateway-api-crd -o jsonpath='{.spec}' after applying config-retry, config-no-policy and the docs config"; grep -h '^{"fail' run$r/run.log
   echo "== config-no-policy: the CRDs, their keep annotation and creation time"; cat run$r/config-no-policy-crds.tsv; cat run$r/config-no-policy-objects.txt
 } > run$r-check.log; done
 wc -c ./*.log
