@@ -1,0 +1,19 @@
+{
+ "about": "Recheck results that tested nothing, so the site never shows them. Add one only after reading the run. A later run of the same lab shows as usual.",
+ "taken_back": [
+  {
+   "run": "https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/49703394511",
+   "articles": {
+    "argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded": "the recheck left out app/ and app-minready/, then ran out of time",
+    "aws-cli-v2-rust-preview-s3-cp-sync-native-vs-python": "the runner has no GitHub token, which the lab needs",
+    "aws-emulator-docker-compose-service-name-tls": "the recheck left out the Dockerfiles",
+    "claude-fable-5-2-vs-opus-sonnet-haiku-8-devops-tasks": "the runner has no Claude key, which the lab needs",
+    "ingress-nginx-to-gateway-api-with-ingress2gateway": "the recheck left out requests.tsv, and the GitHub API refused the runner",
+    "kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods": "the recheck left out steps/",
+    "monitor-a-bitcoin-core-node-with-the-opentelemetry-collector": "the recheck left out analyze.py",
+    "one-otel-java-agent-variable-puts-per-statement-postgres": "Maven's server refused the runner",
+    "opentelemetry-java-agent-in-splunk-apm-one-env-var-zero-code": "Maven's server refused the runner"
+   }
+  }
+ ]
+}

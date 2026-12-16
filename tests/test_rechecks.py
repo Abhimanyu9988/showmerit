@@ -63,6 +63,12 @@ bad_version = {"articles": {"a": free(("article", {"agent": "2.3<script>"}, True
 assert rechecks.clean(bad_version) == {"articles": {}}
 bad_passed = {"articles": {"a": free(("article", OLD, "yes"))}}
 assert rechecks.clean(bad_passed) == {"articles": {}}
+# A result that tested nothing is never shown, and the same lab's next run is
+slug, run = next(iter(rechecks.taken_back()))
+wrong = free(("article", OLD, False), day="2026-12-16")
+wrong["free"]["run"] = run
+assert rechecks.clean({"articles": {slug: wrong}}) == {"articles": {}}
+assert slug in rechecks.clean({"articles": {slug: free(("article", OLD, False), day="2026-12-17")}})["articles"]
 assert rechecks.clean(None) == {"articles": {}} and rechecks.clean({"articles": []}) == {"articles": {}}
 
 # The build check refuses a recheck line that has no run link

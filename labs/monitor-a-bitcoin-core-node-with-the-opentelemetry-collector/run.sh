@@ -147,7 +147,7 @@ d = json.load(open(sys.argv[1]))
 print(f"blocks={d['blocks']} initialblockdownload={d['initialblockdownload']} verificationprogress={d['verificationprogress']:.6f}")
 PY
 echo "     getconnectioncount: $(peers my-node)"
-sleep 5
+sleep 12   # two Collector reads (every 5 s), so block 12 is always recorded before the network comes back
 
 echo
 echo "== STEP 3 (recovery): my-node's network comes back"
