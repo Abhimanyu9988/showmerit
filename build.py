@@ -7,6 +7,7 @@ import pathlib
 import re
 import shutil
 import sys
+from zoneinfo import ZoneInfo
 
 import frontmatter
 import markdown
@@ -96,9 +97,15 @@ def video_html(vid, title):
             f'<figcaption>{e(title)} (ShowMerit Labs on YouTube)</figcaption></figure>')
 
 
+def upload_time(day):
+    """Google wants a full date, time and time zone for a video. We keep only the day, so this is the start of that day in Brussels."""
+    d = datetime.date.fromisoformat(str(day))
+    return datetime.datetime(d.year, d.month, d.day, tzinfo=ZoneInfo("Europe/Brussels")).isoformat()
+
+
 def video_schema(vid, title, description, uploaded):
     return {"@type": "VideoObject", "name": title, "description": description,
-            "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "uploadDate": uploaded,
+            "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "uploadDate": upload_time(uploaded),
             "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "url": f"https://www.youtube.com/shorts/{vid}",
             "publisher": {"@id": f"{SITE}/#org"}}
 
