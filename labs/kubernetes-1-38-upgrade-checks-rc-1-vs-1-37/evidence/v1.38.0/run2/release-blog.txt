@@ -1,0 +1,116 @@
+source: https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/
+# Kubernetes v1.38: The Lotus of the Heart
+Wednesday, December 16, 2026
+## Release theme and logo
+## Spotlight on key updates
+### Stable: Pod-level resources and in-place Pod-level resize
+Both Pod-level resources and in-place Pod-level resize graduate to Stable in Kubernetes v1.38 and
+are enabled by default on Linux nodes. If your nodes use LimitedSwap, make sure to read about the
+change in swap behavior before upgrading.
+### Stable: DRA partitionable devices
+This feature graduates to Stable in Kubernetes v1.38, and the DRAPartitionableDevices feature gate
+### Stable: WebSocket streaming in kubectl
+Pod. Kubernetes has been moving these connections from SPDY to WebSockets to improve compatibility
+kubectl has preferred WebSockets over SPDY by default for exec, attach and cp since v1.30,
+corresponding API server and kubelet feature gates can no longer be disabled.
+### Beta: Workload-aware scheduling
+### Alpha: Dynamic Pods
+In clusters with the DynamicContainers feature gate enabled, Kubernetes allows you to add and
+remove regular containers in eligible running Linux Pods. The DynamicNodeLocalEphemeralVolumes
+feature gate extends this functionality to node-local ephemeral volumes such as emptyDir,
+## Features graduating to Stable
+### Streaming list for informers
+feature, informers no longer page through the data from etcd. They open a watch that is
+WatchListClient feature gates are now locked on. In a 5000-node scale test with compression
+### Transition from SPDY to WebSockets
+directions, and for years that has meant SPDY/3.1. SPDY has been deprecated since 2015, and many
+proxies and load balancers don't support it. These commands now try a WebSocket connection first and
+in v1.31, the feature graduates to Stable in v1.38. The API server and kubelet feature gates are
+locked on, and the two kubectl environment variables that let users opt out of WebSockets are
+removed.
+### kuberc is now Stable
+habits. The optional kuberc file keeps user preferences separate. It lets you define your own
+an allowlist. The kubectl kuberc command can view and edit the file.
+Introduced as Alpha in v1.33 and Beta in v1.34, kuberc graduates to Stable in v1.38. Stable kuberc
+or v1beta1, but those versions are deprecated.
+### Pod-level resources and in-place resize
+Pod-level resources and in-place resizing of those values, covered in the
+Stable in v1.38. Pod-level resources was introduced as Alpha in v1.32 and reached Beta in v1.34, and
+### DRA features graduating to Stable
+#### DRA: partitionable devices
+#### DRA: consumable capacity
+#### DRA: device binding conditions
+## Features graduating to Beta
+### Support for TLS credentials in gRPC probes
+### CRI List streaming
+### Container Stop Signals
+### Windows CPU and memory affinity
+The WindowsCPUAndMemoryAffinity feature gate is enabled by default in v1.38. CPU and memory
+### API server write throughput improvements
+ConsistentGetFromCache feature gate enabled by default.
+## New features in Alpha
+### Per-container ulimits configuration
+### API server authentication to admission webhooks
+### Workload-aware scheduling for Deployments
+### Named rules for Job pod failure policies
+### EvictionRequest API
+EvictionRequestAPI feature gate, whose purpose is to coordinate the eviction of a Pod from a node.
+## Other notable changes
+### Stable: IP/CIDR validation improvements
+StrictIPCIDRValidation feature gate has been on by default since Beta, and the API server has
+### Beta: HTTP/2 cleartext (h2c) container probes
+### Beta: Workload-aware preemption now uses the GenericWorkload feature gate
+In v1.38 the PodGroupPreemptionPolicy feature gate is merged into GenericWorkload, so both
+capabilities are now managed under the same feature gate.
+### Alpha: Leader election recovery for controller managers
+request is rejected, and any in-flight write requests are cancelled. Losing the lease no longer
+### Choose the key algorithm for kubelet certificates
+A December 2026 NSA advisory
+feature gate, which is on by default in v1.38, as well as TLS 1.3 and clients that support it.
+## Graduations, deprecations, and removals in v1.38
+### Graduations to Stable
+Introduce kuberc
+In-Place Pod-Level Resources Resize
+Transition from SPDY to WebSockets
+## Deprecations, removals and community updates
+As Kubernetes develops and matures, features may be deprecated, removed, or replaced with better
+See the Kubernetes deprecation and removal policy
+Many of these deprecations and removals were announced in the
+### kubectl: WebSocket opt-out environment variables removed
+kubectl has used WebSockets instead of SPDY by default for exec, attach and cp since v1.30,
+KUBECTL_REMOTE_COMMAND_WEBSOCKETS and KUBECTL_PORT_FORWARD_WEBSOCKETS environment variables. Now
+that the move to WebSockets is Stable in v1.38, both variables are gone. kubectl always tries
+WebSockets first and only falls back to SPDY when it has to.
+### kubectl: name removed from kuberc credential plugin allowlist entries
+kuberc is Stable in v1.38, and it comes with a new kubectl.config.k8s.io/v1 API. In that API, a
+credential plugin allowlist entry only takes command. The old name alias (deprecated since
+To learn more, read kubectl user preferences (kuberc) or refer to
+### kubectl stops using the /openapi/v2 schema
+kubectl no longer downloads the deprecated /openapi/v2 document. kubectl apply, create,
+option is now deprecated and will be removed in a future release, so if you use it, now is a good
+### Removal of the metrics.k8s.io/v1alpha1 and apidiscovery.k8s.io/v2beta1 APIs
+Two old API versions are gone in v1.38. The metrics.k8s.io/v1alpha1 API was deprecated and unused,
+so it's been removed. If anything still calls it, move it to metrics.k8s.io/v1, which went Stable
+AggregatedDiscoveryRemoveBetaType feature gate) have also been removed. Clients should use
+### Pod-level resources: swap behavior changes on LimitedSwap nodes
+This one is easy to miss. On Linux nodes running cgroup v2 with swapBehavior: LimitedSwap, the
+kubelet now works out swap limits for Pods that use pod-level resources from the Pod's pod-level
+memory settings. In practice, that means a Pod whose pod-level memory request equals its memory
+limit gets no swap at all, for the Pod or any of its containers, even if a container sets a memory
+request lower than its limit. If you have workloads that rely on swap, check them before you
+### Feature gates removed for long-stable features
+A batch of feature gates for features that have been Stable and locked on for several releases were
+removed in v1.38, including DynamicResourceAllocation, NodeSwap,
+### Release notes
+### Availability
+### Release team
+### Project velocity
+In the v1.38 release cycle, which ran for 15 weeks from August 31st, 2026, to December 16th, 2026,
+### Event updates
+#### January 2027
+#### February 2027
+#### March 2027
+#### April 2027
+### Upcoming release webinar
+## Get involved
+Last modified December 16, 2026 at 10:49 PM PST: Fix Kubernetes v1.38 theme name (b0955dfcb8)

@@ -1,0 +1,1 @@
+error occurred while applying preferences kuberc error kuberc: no valid preferences found in /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run2/kuberc-v1-command.yaml, use --v=5 to see details

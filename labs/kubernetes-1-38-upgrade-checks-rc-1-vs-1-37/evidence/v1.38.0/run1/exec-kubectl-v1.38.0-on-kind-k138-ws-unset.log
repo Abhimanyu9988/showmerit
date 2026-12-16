@@ -1,0 +1,46 @@
+I1216 19:47:38.830070   27251 loader.go:408] Config loaded from file:  /home/runner/.kube/config
+I1216 19:47:38.830244   27251 envvar.go:195] "Feature gate default state" feature="WatchListClientConcurrentDecoding" enabled=true
+I1216 19:47:38.830251   27251 envvar.go:195] "Feature gate default state" feature="ClientsAllowConnectionPool" enabled=true
+I1216 19:47:38.830254   27251 envvar.go:195] "Feature gate default state" feature="ClientsAllowConnectionPoolFailureAvoidance" enabled=true
+I1216 19:47:38.830258   27251 envvar.go:195] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+I1216 19:47:38.830261   27251 envvar.go:195] "Feature gate default state" feature="InformerResourceVersion" enabled=true
+I1216 19:47:38.830263   27251 envvar.go:195] "Feature gate default state" feature="ClientsAllowTLSCacheGC" enabled=true
+I1216 19:47:38.830266   27251 envvar.go:195] "Feature gate default state" feature="InOrderInformersBatchProcess" enabled=true
+I1216 19:47:38.830269   27251 envvar.go:195] "Feature gate default state" feature="WatchListClient" enabled=true
+I1216 19:47:38.830272   27251 envvar.go:195] "Feature gate default state" feature="AtomicFIFO" enabled=true
+I1216 19:47:38.830275   27251 envvar.go:195] "Feature gate default state" feature="ManagedFieldsOptOutClient" enabled=false
+I1216 19:47:38.830277   27251 envvar.go:195] "Feature gate default state" feature="UnlockWhileProcessingFIFO" enabled=true
+I1216 19:47:38.830280   27251 envvar.go:195] "Feature gate default state" feature="ClientsAllowCARotation" enabled=true
+I1216 19:47:38.830283   27251 envvar.go:195] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+I1216 19:47:38.830286   27251 envvar.go:195] "Feature gate default state" feature="InOrderInformers" enabled=true
+I1216 19:47:38.832575   27251 helper.go:105] "Request Body" body=""
+I1216 19:47:38.832613   27251 round_trippers.go:527] "Request" curlCommand=<
+	curl -v -XGET  -H "User-Agent: kubectl-v1.38.0/v1.38.0 (linux/amd64) kubernetes/bc998a1" -H "Accept: application/json, */*" 'https://127.0.0.1:41231/api/v1/namespaces/default/pods/shell'
+ >
+I1216 19:47:38.832820   27251 round_trippers.go:562] "HTTP Trace: Dial succeed" network="tcp" address="127.0.0.1:41231"
+I1216 19:47:38.838080   27251 round_trippers.go:632] "Response" verb="GET" url="https://127.0.0.1:41231/api/v1/namespaces/default/pods/shell" status="200 OK" headers=<
+	Audit-Id: 79c10f81-e520-4eed-91fd-657c35679c18
+	Cache-Control: no-cache, private
+	Content-Type: application/json
+	Date: Wed, 16 Dec 2026 19:47:38 GMT
+	X-Kubernetes-Pf-Flowschema-Uid: de4ee59a-e94e-410f-85c5-f565d8eedc20
+	X-Kubernetes-Pf-Prioritylevel-Uid: bdae31d9-62fb-443f-980e-586a116446ff
+ > milliseconds=5 dnsLookupMilliseconds=0 dialMilliseconds=0 tlsHandshakeMilliseconds=3 serverProcessingMilliseconds=1
+I1216 19:47:38.838263   27251 helper.go:105] "Response Body" body=<
+	{"kind":"Pod","apiVersion":"v1","metadata":{"name":"shell","namespace":"default","uid":"f505bef5-257d-41e2-8869-1a71bb3cee25","resourceVersion":"517","generation":1,"creationTimestamp":"2026-12-16T19:47:37Z","labels":{"run":"shell"},"managedFields":[{"manager":"kubectl-run","operation":"Update","apiVersion":"v1","time":"2026-12-16T19:47:37Z","fieldsType":"FieldsV1","fieldsV1":{"f:metadata":{"f:labels":{".":{},"f:run":{}}},"f:spec":{"f:containers":{"k:{\"name\":\"shell\"}":{".":{},"f:args":{},"f:image":{},"f:imagePullPolicy":{},"f:name":{},"f:resources":{},"f:terminationMessagePath":{},"f:terminationMessagePolicy":{}}},"f:dnsPolicy":{},"f:enableServiceLinks":{},"f:restartPolicy":{},"f:schedulerName":{},"f:securityContext":{},"f:terminationGracePeriodSeconds":{}}}},{"manager":"kubelet","operation":"Update","apiVersion":"v1","time":"2026-12-16T19:47:38Z","fieldsType":"FieldsV1","fieldsV1":{"f:status":{"f:conditions":{"k:{\"type\":\"ContainersReady\"}":{".":{},"f:lastProbeTime":{},"f:lastTransitionTime":{},"f:observedGeneration":{},"f:status":{},"f:type":{}},"k:{\"type\":\"Initialized\"}":{".":{},"f:lastProbeTime":{},"f:lastTransitionTime":{},"f:observedGeneration":{},"f:status":{},"f:type":{}},"k:{\"type\":\"PodReadyToStartContainers\"}":{".":{},"f:lastProbeTime":{},"f:lastTransitionTime":{},"f:observedGeneration":{},"f:status":{},"f:type":{}},"k:{\"type\":\"PodScheduled\"}":{"f:observedGeneration":{}},"k:{\"type\":\"Ready\"}":{".":{},"f:lastProbeTime":{},"f:lastTransitionTime":{},"f:observedGeneration":{},"f:status":{},"f:type":{}}},"f:containerStatuses":{},"f:hostIP":{},"f:hostIPs":{},"f:observedGeneration":{},"f:phase":{},"f:podIP":{},"f:podIPs":{".":{},"k:{\"ip\":\"10.244.0.5\"}":{".":{},"f:ip":{}}},"f:resources":{},"f:startTime":{}}},"subresource":"status"}]},"spec":{"volumes":[{"name":"kube-api-access-7kp99","projected":{"sources":[{"serviceAccountToken":{"expirationSeconds":3607,"path":"token"}},{"configMap":{"name":"kube-root-ca.crt","items":[{"key":"ca.crt","path":"ca.crt"}]}},{"downwardAPI":{"items":[{"path":"namespace","fieldRef":{"apiVersion":"v1","fieldPath":"metadata.namespace"}}]}}],"defaultMode":420}}],"containers":[{"name":"shell","image":"busybox:1.36.1","args":["sleep","600"],"resources":{},"volumeMounts":[{"name":"kube-api-access-7kp99","readOnly":true,"mountPath":"/var/run/secrets/kubernetes.io/serviceaccount"}],"terminationMessagePath":"/dev/termination-log","terminationMessagePolicy":"File","imagePullPolicy":"IfNotPresent"}],"restartPolicy":"Never","terminationGracePeriodSeconds":30,"dnsPolicy":"ClusterFirst","serviceAccountName":"default","serviceAccount":"default","nodeName":"k138-control-plane","securityContext":{},"schedulerName":"default-scheduler","tolerations":[{"key":"node.kubernetes.io/not-ready","operator":"Exists","effect":"NoExecute","tolerationSeconds":300},{"key":"node.kubernetes.io/unreachable","operator":"Exists","effect":"NoExecute","tolerationSeconds":300}],"priority":0,"enableServiceLinks":true,"preemptionPolicy":"PreemptLowerPriority"},"status":{"observedGeneration":1,"phase":"Running","conditions":[{"type":"PodReadyToStartContainers","observedGeneration":1,"status":"True","lastProbeTime":null,"lastTransitionTime":"2026-12-16T19:47:37Z"},{"type":"Initialized","observedGeneration":1,"status":"True","lastProbeTime":null,"lastTransitionTime":"2026-12-16T19:47:37Z"},{"type":"Ready","observedGeneration":1,"status":"True","lastProbeTime":null,"lastTransitionTime":"2026-12-16T19:47:38Z"},{"type":"ContainersReady","observedGeneration":1,"status":"True","lastProbeTime":null,"lastTransitionTime":"2026-12-16T19:47:38Z"},{"type":"PodScheduled","observedGeneration":1,"status":"True","lastProbeTime":null,"lastTransitionTime":"2026-12-16T19:47:37Z"}],"hostIP":"172.18.0.3","hostIPs":[{"ip":"172.18.0.3"}],"podIP":"10.244.0.5","podIPs":[{"ip":"10.244.0.5"}],"startTime":"2026-12-16T19:47:37Z","containerStatuses":[{"name":"shell","state":{"running":{"startedAt":"2026-12-16T19:47:38Z"}},"lastState":{},"ready":true,"restartCount":0,"image":"docker.io/library/busybox:1.36.1","imageID":"docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662","containerID":"containerd://66ceb5fda6a2f1682892213ddd6c5a2f371da940965cba7c4a1710388f03460b","started":true,"resources":{},"volumeMounts":[{"name":"kube-api-access-7kp99","mountPath":"/var/run/secrets/kubernetes.io/serviceaccount","readOnly":true,"recursiveReadOnly":"Disabled"}],"user":{"linux":{"uid":0,"gid":0,"supplementalGroups":[0,10]}},"stopSignal":"SIGTERM"}],"qosClass":"BestEffort","resources":{}}}
+ >
+I1216 19:47:38.839522   27251 podcmd.go:84] Using the first container in a pod: shell
+I1216 19:47:38.839858   27251 round_trippers.go:527] "Request" curlCommand=<
+	curl -v -XGET  -H "User-Agent: kubectl-v1.38.0/v1.38.0 (linux/amd64) kubernetes/bc998a1" -H "Sec-Websocket-Protocol: v5.channel.k8s.io" 'https://127.0.0.1:41231/api/v1/namespaces/default/pods/shell/exec?command=echo&command=exec-ok&container=shell&stderr=true&stdout=true'
+ >
+I1216 19:47:38.839966   27251 round_trippers.go:562] "HTTP Trace: Dial succeed" network="tcp" address="127.0.0.1:41231"
+I1216 19:47:38.847106   27251 round_trippers.go:632] "Response" verb="GET" url="https://127.0.0.1:41231/api/v1/namespaces/default/pods/shell/exec?command=echo&command=exec-ok&container=shell&stderr=true&stdout=true" status="101 Switching Protocols" headers=<
+	Connection: Upgrade
+	Sec-Websocket-Accept: WvlXbN0lZGzaDgUGQsKblVwQB50=
+	Sec-Websocket-Protocol: v5.channel.k8s.io
+	Upgrade: websocket
+ > milliseconds=7 dnsLookupMilliseconds=0 dialMilliseconds=0 tlsHandshakeMilliseconds=2 serverProcessingMilliseconds=4
+I1216 19:47:38.847129   27251 websocket.go:134] "Subprotocol negotiated" protocol="v5.channel.k8s.io"
+I1216 19:47:38.847218   27251 websocket.go:269] "Websocket read starts" deadline="1m1s"
+exec-ok
+I1216 19:47:38.863421   27251 websocket.go:512] "Closed channel -- returning"

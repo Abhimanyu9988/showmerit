@@ -1,0 +1,424 @@
+
+== [0s] downloading kind v0.33.0 and kubectl v1.37.4 / v1.38.0
+kind: kind v0.33.0 go1.26.7 linux/amd64
+kubectl-v1.37.4: Client Version: v1.37.4
+kubectl-v1.38.0: Client Version: v1.38.0
+docker server 29.4.2
+7.0.0-1020-azure
+cgroup fs: cgroup2fs
+
+== [1s] release record for v1.38.0
+checked: 2026-12-16T19:45:26Z
+https://dl.k8s.io/release/stable.txt: v1.38.0
+https://dl.k8s.io/release/stable-1.38.txt: v1.38.0
+GitHub release:
+{
+  "tag_name": "v1.38.0",
+  "name": "v1.38.0",
+  "published_at": "2026-12-16T16:26:03Z",
+  "prerelease": false,
+  "draft": false,
+  "html_url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0",
+  "body": "\nSee [kubernetes-announce@](https://groups.google.com/forum/#!forum/kubernetes-announce). Additional binary downloads are linked in the [CHANGELOG](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.38.md).\n\nSee the [CHANGELOG](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.38.md) for more details.\n\n\n\n"
+}
+  116 /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/release-blog.txt
+   56 /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/release-changelog.txt
+   13 /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/release.txt
+  185 total
+sha256:kubectl	v1.37.4	match	dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8	versions.txt
+sha256:kubectl	v1.38.0	match	1926169e7cc6b4db41157ea544fb523ef2bf610602d2685839e5628fea9c6cdd	versions.txt
+
+== [2s] building kind node image for v1.37.4
+registry.k8s.io/kube controller manager 	saved	
+application/vnd.oci.image.index.v1+json sha256:35cd2109f5b903b8f084898c006a9235e5dca465371ac9dd04da50a78a6ab0dc
+application/vnd.docker.distribution.manifest.v2+json sha256:94d9d79dd0b0cf31b56cff194722f77763f49d7d2be60ec22cd1fcbb2b45f42c
+Importing	elapsed: 2.9 s	total:   0.0 B	(0.0 B/s)	
+Image "showmerit/kind-node:v1.37.4" build completed.
+node-image	v1.37.4	built	393215509 bytes	build-v1.37.4.log
+sha256:kubelet	v1.37.4	match	a5ff029af81e589483737d40bf1e1a755bdee0cc84eebddcb270999cfbe209cf	build-v1.37.4.log
+sha256:kubeadm	v1.37.4	match	f1f1220ac7efed54cae24a273207986317677c086f45c0ef95e4359b20bd7acd	build-v1.37.4.log
+
+== [40s] building kind node image for v1.38.0
+registry.k8s.io/kube controller manager 	saved	
+application/vnd.oci.image.index.v1+json sha256:85b358028b034006cf408318d4169e67d83c616c45b678157b9e2d0f6417466f
+application/vnd.docker.distribution.manifest.v2+json sha256:33d24a94db2edeaea8a4241a61173df8a1b8cea42f61b8ef52700c4daea9e3af
+Importing	elapsed: 2.8 s	total:   0.0 B	(0.0 B/s)	
+Image "showmerit/kind-node:v1.38.0" build completed.
+node-image	v1.38.0	built	389596787 bytes	build-v1.38.0.log
+sha256:kubelet	v1.38.0	match	5d0162dbabbb0bb933e77032e488ed1f96b7276f9d52d5e1d0d6034d31ab5c44	build-v1.38.0.log
+sha256:kubeadm	v1.38.0	match	a2d3d94a17bd3006efc729e37c48489fdadb25d2f52d4e942e4fa251fb487b12	build-v1.38.0.log
+
+== [72s] check 1: default cluster on each version
+create:k137	v1.37.4	ok	27s, node True ready	create-k137.log
+kubelet cgroup lines (k137):
+Dec 16 19:46:46 k137-control-plane kubelet[736]:         cgroupDriver: systemd
+Dec 16 19:46:46 k137-control-plane kubelet[736]: I1216 19:46:46.341643     736 server.go:1502] "Using cgroup driver setting received from the CRI runtime" cgroupDriver="systemd"
+Dec 16 19:46:46 k137-control-plane kubelet[736]: I1216 19:46:46.344400     736 container_manager_linux.go:278] "Creating Container Manager object based on Node Config" nodeConfig={"NodeName":"k137-control-plane","RuntimeCgroupsName":"/system.slice/containerd.service","SystemCgroupsName":"","KubeletCgroupsName":"","KubeletOOMScoreAdj":-999,"ContainerRuntime":"","CgroupsPerQOS":true,"CgroupRoot":"/kubelet","CgroupDriver":"systemd","KubeletRootDir":"/var/lib/kubelet","ProtectKernelDefaults":false,"KubeReservedCgroupName":"","SystemReservedCgroupName":"","ReservedSystemCPUs":{},"EnforceNodeAllocatable":{"pods":{}},"KubeReserved":null,"SystemReserved":null,"HardEvictionThresholds":[],"QOSReserved":{},"CPUManagerPolicy":"none","CPUManagerPolicyOptions":null,"TopologyManagerScope":"container","CPUManagerReconcilePeriod":10000000000,"MemoryManagerPolicy":"None","MemoryManagerReservedMemory":null,"MemoryReservationPolicy":"None","MemoryThrottlingFactor":null,"PodPidsLimit":-1,"EnforceCPULimits":true,"CPUCFSQuotaPeriod":100000000,"TopologyManagerPolicy":"none","TopologyManagerPolicyOptions":null,"CgroupVersion":2}
+create:k138	v1.38.0	ok	30s, node True ready	create-k138.log
+kubelet cgroup lines (k138):
+Dec 16 19:47:14 k138-control-plane kubelet[751]:         cgroupDriver: systemd
+Dec 16 19:47:14 k138-control-plane kubelet[751]: I1216 19:47:14.831136     751 server.go:1537] "Using cgroup driver setting received from the CRI runtime" cgroupDriver="systemd"
+Dec 16 19:47:14 k138-control-plane kubelet[751]: I1216 19:47:14.834221     751 container_manager_linux.go:297] "Creating Container Manager object based on Node Config" nodeConfig={"NodeName":"k138-control-plane","RuntimeCgroupsName":"/system.slice/containerd.service","SystemCgroupsName":"","KubeletCgroupsName":"","KubeletOOMScoreAdj":-999,"ContainerRuntime":"","CgroupsPerQOS":true,"CgroupRoot":"/kubelet","CgroupDriver":"systemd","KubeletRootDir":"/var/lib/kubelet","ProtectKernelDefaults":false,"KubeReservedCgroupName":"","SystemReservedCgroupName":"","ReservedSystemCPUs":{},"EnforceNodeAllocatable":{"pods":{}},"KubeReserved":null,"SystemReserved":null,"HardEvictionThresholds":[],"QOSReserved":{},"CPUManagerPolicy":"none","CPUManagerPolicyOptions":null,"TopologyManagerScope":"container","CPUManagerReconcilePeriod":10000000000,"MemoryManagerPolicy":"None","MemoryManagerReservedMemory":null,"MemoryReservationPolicy":"None","MemoryThrottlingFactor":null,"MemorySwapBehavior":"","PodPidsLimit":-1,"EnforceCPULimits":true,"CPUCFSQuotaPeriod":100000000,"TopologyManagerPolicy":"none","TopologyManagerPolicyOptions":null,"CgroupVersion":2,"CgroupNsdelegate":true}
+kubelet-config-k137.yaml: cgroupDriver: systemd
+kubelet-config-k138.yaml: cgroupDriver: systemd
+server	v1.37.4	v1.37.4	context kind-k137	server-version-kind-k137.json
+server	v1.38.0	v1.38.0	context kind-k138	server-version-kind-k138.json
+
+== [130s] check 2: feature gates reported by kube-apiserver and kubelet
+gates:apiserver	v1.37.4->v1.38.0	254 -> 260	removed 31, added 37, stage changed 37	gates-removed-apiserver.txt
+--- apiserver gates removed in v1.38.0:
+AggregatedDiscoveryRemoveBetaType
+AllowOverwriteTerminationGracePeriodSeconds
+CRDValidationRatcheting
+ControllerManagerReleaseLeaderElectionLockOnExit
+CustomResourceFieldSelectors
+DisableAllocatorDualWrite
+DynamicResourceAllocation
+ExecProbeTimeout
+InPlacePodVerticalScaling
+JobManagedBy
+KubeletTracing
+MatchLabelKeysInPodAffinity
+MultiCIDRServiceAllocator
+NFTablesProxyMode
+NodeSwap
+PodGroupPreemptionPolicy
+PodSchedulingReadiness
+PreferSameTrafficDistribution
+RecoverVolumeExpansionFailure
+RecursiveReadOnlyMounts
+RelaxedEnvironmentVariableValidation
+SeparateTaintEvictionController
+ServiceAccountTokenJTI
+ServiceAccountTokenNodeBinding
+ServiceAccountTokenNodeBindingValidation
+ServiceAccountTokenPodNodeInfo
+SupplementalGroupsPolicy
+SystemdWatchdog
+WinDSR
+WinOverlay
+WindowsHostNetwork
+--- apiserver gates added in v1.38.0:
+AllocatorPoolBufferCap
+CSIControllerGetNodeInfo
+CSIGlobalMountReconstruction
+CertificateSigningRequestMLDSA
+CgroupNamespacesSupport
+CgroupOptions
+ClientsAllowConnectionPool
+ClientsAllowConnectionPoolFailureAvoidance
+CloudNodeAdditionalLabelsReconciliation
+ConditionalAuthorization
+ConsistentGetFromCache
+ContainerScopedProbes
+DRAExtendedResourceCapacity
+DRAPreemption
+DRASharedConsumableCapacity
+DynamicContainers
+DynamicNodeLocalEphemeralVolumes
+InPlaceNodeResourceResize
+KubeAPIServerWorkloadsTrust
+KubeServingCertificatesSigner
+ManagedFieldsOptOut
+ManagedFieldsOptOutClient
+NetworkIsolatedPods
+NodeMemoryReservationPolicy
+OpenAPIV2LazyBuild
+PerPodPIDLimit
+PodCertificateMLDSA
+PodFailurePolicyName
+PodLevelResourcesFixInitContainerLimits
+RequestCostAggregation
+SecurityProfileOCI
+ServiceAccountTokenMLDSA
+WatchCacheStallResume
+WatchFromStorageWithoutPrevKV
+WatchListClientConcurrentDecoding
+WorkloadControlledSwap
+WorkloadWithDeployment
+--- apiserver gates whose stage changed:
+AtomicWriteVolumeUserFields	ALPHA -> BETA
+AuthorizePodWebsocketUpgradeCreatePermission	BETA -> GA
+CRIListStreaming	ALPHA -> BETA
+CloudControllerManagerWatchBasedRoutesReconciliation	ALPHA -> BETA
+CompositePodGroup	ALPHA -> BETA
+ContainerStopSignals	ALPHA -> BETA
+DRAConsumableCapacity	BETA -> GA
+DRADeviceBindingConditions	BETA -> GA
+DRAFractionalCapacityRange	BETA -> GA
+DRAListTypeAttributes	ALPHA -> BETA
+DRANodeAllocatableResources	ALPHA -> BETA
+DRAOptionalNodeOperations	ALPHA -> BETA
+DRAPartitionableDevices	BETA -> GA
+DefaultPodSysctls	ALPHA -> BETA
+EmptyDirVolumeMode	ALPHA -> BETA
+ExtendWebSocketsToKubelet	BETA -> GA
+GRPCContainerProbeTLS	ALPHA -> BETA
+H2CContainerProbe	ALPHA -> BETA
+HPAGeneration	BETA -> GA
+InPlacePodLevelResourcesVerticalScaling	BETA -> GA
+InPlacePodVerticalScalingMemoryBackedVolumes	ALPHA -> BETA
+InPlacePodVerticalScalingSchedulerPreemption	ALPHA -> BETA
+KubeProxyNFTablesLocalhostNodePorts	ALPHA -> BETA
+PodLevelResources	BETA -> GA
+PodLevelResourcesFixDefaulting	BETA -> GA
+PodLevelResourcesFixKubeletQOSClass	BETA -> GA
+PortForwardWebsockets	BETA -> GA
+SchedulerPreQueueingHints	ALPHA -> BETA
+ShardedListAndWatch	ALPHA -> BETA
+StatefulSetRecreateStrategy	ALPHA -> BETA
+StrictIPCIDRValidation	BETA -> GA
+TopologyAwareWorkloadScheduling	ALPHA -> BETA
+TranslateStreamCloseWebsocketRequests	BETA -> GA
+WatchList	BETA -> GA
+WatchListClient	BETA -> GA
+WindowsCPUAndMemoryAffinity	ALPHA -> BETA
+WorkloadWithJob	ALPHA -> BETA
+gates:kubelet	v1.37.4->v1.38.0	254 -> 260	removed 31, added 37, stage changed 37	gates-removed-kubelet.txt
+--- kubelet gates removed in v1.38.0:
+AggregatedDiscoveryRemoveBetaType
+AllowOverwriteTerminationGracePeriodSeconds
+CRDValidationRatcheting
+ControllerManagerReleaseLeaderElectionLockOnExit
+CustomResourceFieldSelectors
+DisableAllocatorDualWrite
+DynamicResourceAllocation
+ExecProbeTimeout
+InPlacePodVerticalScaling
+JobManagedBy
+KubeletTracing
+MatchLabelKeysInPodAffinity
+MultiCIDRServiceAllocator
+NFTablesProxyMode
+NodeSwap
+PodGroupPreemptionPolicy
+PodSchedulingReadiness
+PreferSameTrafficDistribution
+RecoverVolumeExpansionFailure
+RecursiveReadOnlyMounts
+RelaxedEnvironmentVariableValidation
+SeparateTaintEvictionController
+ServiceAccountTokenJTI
+ServiceAccountTokenNodeBinding
+ServiceAccountTokenNodeBindingValidation
+ServiceAccountTokenPodNodeInfo
+SupplementalGroupsPolicy
+SystemdWatchdog
+WinDSR
+WinOverlay
+WindowsHostNetwork
+--- kubelet gates added in v1.38.0:
+AllocatorPoolBufferCap
+CSIControllerGetNodeInfo
+CSIGlobalMountReconstruction
+CertificateSigningRequestMLDSA
+CgroupNamespacesSupport
+CgroupOptions
+ClientsAllowConnectionPool
+ClientsAllowConnectionPoolFailureAvoidance
+CloudNodeAdditionalLabelsReconciliation
+ConditionalAuthorization
+ConsistentGetFromCache
+ContainerScopedProbes
+DRAExtendedResourceCapacity
+DRAPreemption
+DRASharedConsumableCapacity
+DynamicContainers
+DynamicNodeLocalEphemeralVolumes
+InPlaceNodeResourceResize
+KubeAPIServerWorkloadsTrust
+KubeServingCertificatesSigner
+ManagedFieldsOptOut
+ManagedFieldsOptOutClient
+NetworkIsolatedPods
+NodeMemoryReservationPolicy
+OpenAPIV2LazyBuild
+PerPodPIDLimit
+PodCertificateMLDSA
+PodFailurePolicyName
+PodLevelResourcesFixInitContainerLimits
+RequestCostAggregation
+SecurityProfileOCI
+ServiceAccountTokenMLDSA
+WatchCacheStallResume
+WatchFromStorageWithoutPrevKV
+WatchListClientConcurrentDecoding
+WorkloadControlledSwap
+WorkloadWithDeployment
+--- kubelet gates whose stage changed:
+AtomicWriteVolumeUserFields	ALPHA -> BETA
+AuthorizePodWebsocketUpgradeCreatePermission	BETA -> GA
+CRIListStreaming	ALPHA -> BETA
+CloudControllerManagerWatchBasedRoutesReconciliation	ALPHA -> BETA
+CompositePodGroup	ALPHA -> BETA
+ContainerStopSignals	ALPHA -> BETA
+DRAConsumableCapacity	BETA -> GA
+DRADeviceBindingConditions	BETA -> GA
+DRAFractionalCapacityRange	BETA -> GA
+DRAListTypeAttributes	ALPHA -> BETA
+DRANodeAllocatableResources	ALPHA -> BETA
+DRAOptionalNodeOperations	ALPHA -> BETA
+DRAPartitionableDevices	BETA -> GA
+DefaultPodSysctls	ALPHA -> BETA
+EmptyDirVolumeMode	ALPHA -> BETA
+ExtendWebSocketsToKubelet	BETA -> GA
+GRPCContainerProbeTLS	ALPHA -> BETA
+H2CContainerProbe	ALPHA -> BETA
+HPAGeneration	BETA -> GA
+InPlacePodLevelResourcesVerticalScaling	BETA -> GA
+InPlacePodVerticalScalingMemoryBackedVolumes	ALPHA -> BETA
+InPlacePodVerticalScalingSchedulerPreemption	ALPHA -> BETA
+KubeProxyNFTablesLocalhostNodePorts	ALPHA -> BETA
+PodLevelResources	BETA -> GA
+PodLevelResourcesFixDefaulting	BETA -> GA
+PodLevelResourcesFixKubeletQOSClass	BETA -> GA
+PortForwardWebsockets	BETA -> GA
+SchedulerPreQueueingHints	ALPHA -> BETA
+ShardedListAndWatch	ALPHA -> BETA
+StatefulSetRecreateStrategy	ALPHA -> BETA
+StrictIPCIDRValidation	BETA -> GA
+TopologyAwareWorkloadScheduling	ALPHA -> BETA
+TranslateStreamCloseWebsocketRequests	BETA -> GA
+WatchList	BETA -> GA
+WatchListClient	BETA -> GA
+WindowsCPUAndMemoryAffinity	ALPHA -> BETA
+WorkloadWithJob	ALPHA -> BETA
+gate:PodLevelResources	v1.37.4	BETA enabled=1 	apiserver+kubelet	old-apiserver-gates.tsv
+gate:PodLevelResources	v1.38.0	GA enabled=1 	apiserver+kubelet	new-apiserver-gates.tsv
+gate:DRAPartitionableDevices	v1.37.4	BETA enabled=1 	apiserver+kubelet	old-apiserver-gates.tsv
+gate:DRAPartitionableDevices	v1.38.0	GA enabled=1 	apiserver+kubelet	new-apiserver-gates.tsv
+gate:EvictionRequestAPI	v1.37.4	ALPHA enabled=0 	apiserver+kubelet	old-apiserver-gates.tsv
+gate:EvictionRequestAPI	v1.38.0	ALPHA enabled=0 	apiserver+kubelet	new-apiserver-gates.tsv
+gate:LegacyCgroupDriverFallback	v1.37.4		apiserver+kubelet	old-apiserver-gates.tsv
+gate:LegacyCgroupDriverFallback	v1.38.0		apiserver+kubelet	new-apiserver-gates.tsv
+gate:ExcludeAdmissionWebhookVirtualResources	v1.37.4	BETA enabled=1 	apiserver+kubelet	old-apiserver-gates.tsv
+gate:ExcludeAdmissionWebhookVirtualResources	v1.38.0	BETA enabled=1 	apiserver+kubelet	new-apiserver-gates.tsv
+
+== [131s] check 3: kubectl exec / port-forward with KUBECTL_REMOTE_COMMAND_WEBSOCKETS=false
+exec:WEBSOCKETS=unset	kubectl v1.37.4 -> k137	rc=0 1x exec-ok	protocol websocket	exec-kubectl-v1.37.4-on-kind-k137-ws-unset.log
+exec:WEBSOCKETS=false	kubectl v1.37.4 -> k137	rc=0 1x exec-ok	protocol spdy	exec-kubectl-v1.37.4-on-kind-k137-ws-false.log
+exec:WEBSOCKETS=unset	kubectl v1.37.4 -> k138	rc=0 1x exec-ok	protocol websocket	exec-kubectl-v1.37.4-on-kind-k138-ws-unset.log
+exec:WEBSOCKETS=false	kubectl v1.37.4 -> k138	rc=0 1x exec-ok	protocol spdy	exec-kubectl-v1.37.4-on-kind-k138-ws-false.log
+exec:WEBSOCKETS=unset	kubectl v1.38.0 -> k137	rc=0 1x exec-ok	protocol websocket	exec-kubectl-v1.38.0-on-kind-k137-ws-unset.log
+exec:WEBSOCKETS=false	kubectl v1.38.0 -> k137	rc=0 1x exec-ok	protocol websocket	exec-kubectl-v1.38.0-on-kind-k137-ws-false.log
+exec:WEBSOCKETS=unset	kubectl v1.38.0 -> k138	rc=0 1x exec-ok	protocol websocket	exec-kubectl-v1.38.0-on-kind-k138-ws-unset.log
+exec:WEBSOCKETS=false	kubectl v1.38.0 -> k138	rc=0 1x exec-ok	protocol websocket	exec-kubectl-v1.38.0-on-kind-k138-ws-false.log
+port-forward:WEBSOCKETS=unset	kubectl v1.37.4 -> k138	Forwarding from 127.0.0.1:18080	protocol websocket	portforward-kubectl-v1.37.4-ws-unset.log
+port-forward:WEBSOCKETS=false	kubectl v1.37.4 -> k138	Forwarding from 127.0.0.1:18080	protocol spdy	portforward-kubectl-v1.37.4-ws-false.log
+port-forward:WEBSOCKETS=unset	kubectl v1.38.0 -> k138	Forwarding from 127.0.0.1:18080	protocol websocket	portforward-kubectl-v1.38.0-ws-unset.log
+port-forward:WEBSOCKETS=false	kubectl v1.38.0 -> k138	Forwarding from 127.0.0.1:18080	protocol websocket	portforward-kubectl-v1.38.0-ws-false.log
+
+== [170s] check 4: kuberc allowlist entry with name vs command, v1beta1 vs v1
+kuberc:v1beta1:name	kubectl v1.37.4	rc=0		kuberc-v1beta1-name-kubectl-v1.37.4.log
+kuberc:v1beta1:name	kubectl v1.38.0	rc=0		kuberc-v1beta1-name-kubectl-v1.38.0.log
+kuberc:v1beta1:command	kubectl v1.37.4	rc=0		kuberc-v1beta1-command-kubectl-v1.37.4.log
+kuberc:v1beta1:command	kubectl v1.38.0	rc=0		kuberc-v1beta1-command-kubectl-v1.38.0.log
+kuberc:v1:name	kubectl v1.37.4	rc=1	error occurred while applying preferences kuberc error kuberc: no valid preferences found in /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/kuberc	kuberc-v1-name-kubectl-v1.37.4.log
+kuberc:v1:name	kubectl v1.38.0	rc=1	kuberc: ignoring strict decoding error in /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/kuberc-v1-name.yaml: strict decoding error: unknown field	kuberc-v1-name-kubectl-v1.38.0.log
+kuberc:v1:command	kubectl v1.37.4	rc=1	error occurred while applying preferences kuberc error kuberc: no valid preferences found in /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/kuberc	kuberc-v1-command-kubectl-v1.37.4.log
+kuberc:v1:command	kubectl v1.38.0	rc=0		kuberc-v1-command-kubectl-v1.38.0.log
+
+== [170s] check 5: webhook configuration that names subjectaccessreviews
+webhook:subjectaccessreviews	k137	rc=0	Warning: webhooks[0].rules[0]: subjectaccessreviews.authorization.k8s.io is excluded from admission webhooks; this rule will have no effect	webhook-sar-k137.log
+webhook:subjectaccessreviews	k138	rc=0	Warning: webhooks[0].rules[0]: subjectaccessreviews.authorization.k8s.io is excluded from admission webhooks; this rule will have no effect	webhook-sar-k138.log
+
+== [170s] check 6: a Pod with pod-level CPU and memory
+pod-level-resources	k137	rc=0	spec.resources.limits.memory=64Mi qos=Burstable	pod-level-k137.log
+pod-level-resources	k138	rc=0	spec.resources.limits.memory=64Mi qos=Burstable	pod-level-k138.log
+
+== [172s] check 7: setting a gate that exists in v1.37.4 but not in v1.38.0
+gate picked: AggregatedDiscoveryRemoveBetaType=true (its value on v1.37.4, so 1.37 behaves exactly as before)
+--- /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/kind-gate-g137.yaml
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+featureGates:
+  AggregatedDiscoveryRemoveBetaType: true
+nodes:
+- role: control-plane
+create:g137	v1.37.4	ok	28s, node True ready	create-g137.log
+kubelet cgroup lines (g137):
+Dec 16 19:48:28 g137-control-plane kubelet[721]: I1216 19:48:28.113829     721 feature_gate.go:477] "Warning: setting deprecated feature gate. It will be removed in a future release." featureGate="AggregatedDiscoveryRemoveBetaType" value=true
+Dec 16 19:48:28 g137-control-plane kubelet[721]: I1216 19:48:28.114222     721 feature_gate.go:477] "Warning: setting deprecated feature gate. It will be removed in a future release." featureGate="AggregatedDiscoveryRemoveBetaType" value=true
+Dec 16 19:48:28 g137-control-plane kubelet[721]:         cgroupDriver: systemd
+Dec 16 19:48:28 g137-control-plane kubelet[721]: I1216 19:48:28.115021     721 feature_gate.go:477] "Warning: setting deprecated feature gate. It will be removed in a future release." featureGate="AggregatedDiscoveryRemoveBetaType" value=true
+Dec 16 19:48:28 g137-control-plane kubelet[721]: I1216 19:48:28.118737     721 feature_gate.go:477] "Warning: setting deprecated feature gate. It will be removed in a future release." featureGate="AggregatedDiscoveryRemoveBetaType" value=true
+Dec 16 19:48:28 g137-control-plane kubelet[721]: I1216 19:48:28.119043     721 feature_gate.go:477] "Warning: setting deprecated feature gate. It will be removed in a future release." featureGate="AggregatedDiscoveryRemoveBetaType" value=true
+Dec 16 19:48:28 g137-control-plane kubelet[721]: I1216 19:48:28.123582     721 server.go:1502] "Using cgroup driver setting received from the CRI runtime" cgroupDriver="systemd"
+Dec 16 19:48:28 g137-control-plane kubelet[721]: I1216 19:48:28.126271     721 container_manager_linux.go:278] "Creating Container Manager object based on Node Config" nodeConfig={"NodeName":"g137-control-plane","RuntimeCgroupsName":"/system.slice/containerd.service","SystemCgroupsName":"","KubeletCgroupsName":"","KubeletOOMScoreAdj":-999,"ContainerRuntime":"","CgroupsPerQOS":true,"CgroupRoot":"/kubelet","CgroupDriver":"systemd","KubeletRootDir":"/var/lib/kubelet","ProtectKernelDefaults":false,"KubeReservedCgroupName":"","SystemReservedCgroupName":"","ReservedSystemCPUs":{},"EnforceNodeAllocatable":{"pods":{}},"KubeReserved":null,"SystemReserved":null,"HardEvictionThresholds":[],"QOSReserved":{},"CPUManagerPolicy":"none","CPUManagerPolicyOptions":null,"TopologyManagerScope":"container","CPUManagerReconcilePeriod":10000000000,"MemoryManagerPolicy":"None","MemoryManagerReservedMemory":null,"MemoryReservationPolicy":"None","MemoryThrottlingFactor":null,"PodPidsLimit":-1,"EnforceCPULimits":true,"CPUCFSQuotaPeriod":100000000,"TopologyManagerPolicy":"none","TopologyManagerPolicyOptions":null,"CgroupVersion":2}
+/home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/kubelet-g137.log:Dec 16 19:48:28 g137-control-plane kubelet[721]: I1216 19:48:28.113829     721 feature_gate.go:477] "Warning: setting deprecated feature gate. It will be removed in a future release." featureGate="AggregatedDiscoveryRemoveBetaType" value=true
+/home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/kubelet-g137.log:Dec 16 19:48:28 g137-control-plane kubelet[721]: I1216 19:48:28.114222     721 feature_gate.go:477] "Warning: setting deprecated feature gate. It will be removed in a future release." featureGate="AggregatedDiscoveryRemoveBetaType" value=true
+/home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/kubelet-g137.log:Dec 16 19:48:28 g137-control-plane kubelet[721]:           AggregatedDiscoveryRemoveBetaType: true
+--- /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/kind-gate-g138.yaml
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+featureGates:
+  AggregatedDiscoveryRemoveBetaType: true
+nodes:
+- role: control-plane
+create:g138	v1.38.0	FAILED	64s; ERROR: failed to create cluster: failed to init node with kubeadm: command "docker exec --privileged g138-control-plane kubeadm init --config=/kind/kubeadm.conf	create-g138.log
+kubelet cgroup lines (g138):
+Dec 16 19:49:43 g138-control-plane kubelet[950]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+Dec 16 19:49:44 g138-control-plane kubelet[968]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+Dec 16 19:49:45 g138-control-plane kubelet[986]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+Dec 16 19:49:46 g138-control-plane kubelet[1004]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+Dec 16 19:49:48 g138-control-plane kubelet[1022]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+Dec 16 19:49:49 g138-control-plane kubelet[1040]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+Dec 16 19:49:50 g138-control-plane kubelet[1059]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+Dec 16 19:49:51 g138-control-plane kubelet[1078]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+/home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/kubelet-g138.log:Dec 16 19:49:43 g138-control-plane kubelet[950]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+/home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/kubelet-g138.log:Dec 16 19:49:44 g138-control-plane kubelet[968]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+/home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/kubelet-g138.log:Dec 16 19:49:45 g138-control-plane kubelet[986]: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+
+== [269s] done in 269s
+
+check                                         version                  result                           detail                                                                                                                                                                                                    file
+sha256:kubectl                                v1.37.4                  match                            dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8                                                                                                                                          versions.txt
+sha256:kubectl                                v1.38.0                  match                            1926169e7cc6b4db41157ea544fb523ef2bf610602d2685839e5628fea9c6cdd                                                                                                                                          versions.txt
+node-image                                    v1.37.4                  built                            393215509 bytes                                                                                                                                                                                           build-v1.37.4.log
+sha256:kubelet                                v1.37.4                  match                            a5ff029af81e589483737d40bf1e1a755bdee0cc84eebddcb270999cfbe209cf                                                                                                                                          build-v1.37.4.log
+sha256:kubeadm                                v1.37.4                  match                            f1f1220ac7efed54cae24a273207986317677c086f45c0ef95e4359b20bd7acd                                                                                                                                          build-v1.37.4.log
+node-image                                    v1.38.0                  built                            389596787 bytes                                                                                                                                                                                           build-v1.38.0.log
+sha256:kubelet                                v1.38.0                  match                            5d0162dbabbb0bb933e77032e488ed1f96b7276f9d52d5e1d0d6034d31ab5c44                                                                                                                                          build-v1.38.0.log
+sha256:kubeadm                                v1.38.0                  match                            a2d3d94a17bd3006efc729e37c48489fdadb25d2f52d4e942e4fa251fb487b12                                                                                                                                          build-v1.38.0.log
+create:k137                                   v1.37.4                  ok                               27s, node True ready                                                                                                                                                                                      create-k137.log
+create:k138                                   v1.38.0                  ok                               30s, node True ready                                                                                                                                                                                      create-k138.log
+server                                        v1.37.4                  v1.37.4                          context kind-k137                                                                                                                                                                                         server-version-kind-k137.json
+server                                        v1.38.0                  v1.38.0                          context kind-k138                                                                                                                                                                                         server-version-kind-k138.json
+gates:apiserver                               v1.37.4->v1.38.0         254 -> 260                       removed 31, added 37, stage changed 37                                                                                                                                                                    gates-removed-apiserver.txt
+gates:kubelet                                 v1.37.4->v1.38.0         254 -> 260                       removed 31, added 37, stage changed 37                                                                                                                                                                    gates-removed-kubelet.txt
+gate:PodLevelResources                        v1.37.4                  BETA enabled=1                   apiserver+kubelet                                                                                                                                                                                         old-apiserver-gates.tsv
+gate:PodLevelResources                        v1.38.0                  GA enabled=1                     apiserver+kubelet                                                                                                                                                                                         new-apiserver-gates.tsv
+gate:DRAPartitionableDevices                  v1.37.4                  BETA enabled=1                   apiserver+kubelet                                                                                                                                                                                         old-apiserver-gates.tsv
+gate:DRAPartitionableDevices                  v1.38.0                  GA enabled=1                     apiserver+kubelet                                                                                                                                                                                         new-apiserver-gates.tsv
+gate:EvictionRequestAPI                       v1.37.4                  ALPHA enabled=0                  apiserver+kubelet                                                                                                                                                                                         old-apiserver-gates.tsv
+gate:EvictionRequestAPI                       v1.38.0                  ALPHA enabled=0                  apiserver+kubelet                                                                                                                                                                                         new-apiserver-gates.tsv
+gate:LegacyCgroupDriverFallback               v1.37.4                                                   apiserver+kubelet                                                                                                                                                                                         old-apiserver-gates.tsv
+gate:LegacyCgroupDriverFallback               v1.38.0                                                   apiserver+kubelet                                                                                                                                                                                         new-apiserver-gates.tsv
+gate:ExcludeAdmissionWebhookVirtualResources  v1.37.4                  BETA enabled=1                   apiserver+kubelet                                                                                                                                                                                         old-apiserver-gates.tsv
+gate:ExcludeAdmissionWebhookVirtualResources  v1.38.0                  BETA enabled=1                   apiserver+kubelet                                                                                                                                                                                         new-apiserver-gates.tsv
+exec:WEBSOCKETS=unset                         kubectl v1.37.4 -> k137  rc=0 1x exec-ok                  protocol websocket                                                                                                                                                                                        exec-kubectl-v1.37.4-on-kind-k137-ws-unset.log
+exec:WEBSOCKETS=false                         kubectl v1.37.4 -> k137  rc=0 1x exec-ok                  protocol spdy                                                                                                                                                                                             exec-kubectl-v1.37.4-on-kind-k137-ws-false.log
+exec:WEBSOCKETS=unset                         kubectl v1.37.4 -> k138  rc=0 1x exec-ok                  protocol websocket                                                                                                                                                                                        exec-kubectl-v1.37.4-on-kind-k138-ws-unset.log
+exec:WEBSOCKETS=false                         kubectl v1.37.4 -> k138  rc=0 1x exec-ok                  protocol spdy                                                                                                                                                                                             exec-kubectl-v1.37.4-on-kind-k138-ws-false.log
+exec:WEBSOCKETS=unset                         kubectl v1.38.0 -> k137  rc=0 1x exec-ok                  protocol websocket                                                                                                                                                                                        exec-kubectl-v1.38.0-on-kind-k137-ws-unset.log
+exec:WEBSOCKETS=false                         kubectl v1.38.0 -> k137  rc=0 1x exec-ok                  protocol websocket                                                                                                                                                                                        exec-kubectl-v1.38.0-on-kind-k137-ws-false.log
+exec:WEBSOCKETS=unset                         kubectl v1.38.0 -> k138  rc=0 1x exec-ok                  protocol websocket                                                                                                                                                                                        exec-kubectl-v1.38.0-on-kind-k138-ws-unset.log
+exec:WEBSOCKETS=false                         kubectl v1.38.0 -> k138  rc=0 1x exec-ok                  protocol websocket                                                                                                                                                                                        exec-kubectl-v1.38.0-on-kind-k138-ws-false.log
+port-forward:WEBSOCKETS=unset                 kubectl v1.37.4 -> k138  Forwarding from 127.0.0.1:18080  protocol websocket                                                                                                                                                                                        portforward-kubectl-v1.37.4-ws-unset.log
+port-forward:WEBSOCKETS=false                 kubectl v1.37.4 -> k138  Forwarding from 127.0.0.1:18080  protocol spdy                                                                                                                                                                                             portforward-kubectl-v1.37.4-ws-false.log
+port-forward:WEBSOCKETS=unset                 kubectl v1.38.0 -> k138  Forwarding from 127.0.0.1:18080  protocol websocket                                                                                                                                                                                        portforward-kubectl-v1.38.0-ws-unset.log
+port-forward:WEBSOCKETS=false                 kubectl v1.38.0 -> k138  Forwarding from 127.0.0.1:18080  protocol websocket                                                                                                                                                                                        portforward-kubectl-v1.38.0-ws-false.log
+kuberc:v1beta1:name                           kubectl v1.37.4          rc=0                                                                                                                                                                                                                                       kuberc-v1beta1-name-kubectl-v1.37.4.log
+kuberc:v1beta1:name                           kubectl v1.38.0          rc=0                                                                                                                                                                                                                                       kuberc-v1beta1-name-kubectl-v1.38.0.log
+kuberc:v1beta1:command                        kubectl v1.37.4          rc=0                                                                                                                                                                                                                                       kuberc-v1beta1-command-kubectl-v1.37.4.log
+kuberc:v1beta1:command                        kubectl v1.38.0          rc=0                                                                                                                                                                                                                                       kuberc-v1beta1-command-kubectl-v1.38.0.log
+kuberc:v1:name                                kubectl v1.37.4          rc=1                             error occurred while applying preferences kuberc error kuberc: no valid preferences found in /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/kuberc  kuberc-v1-name-kubectl-v1.37.4.log
+kuberc:v1:name                                kubectl v1.38.0          rc=1                             kuberc: ignoring strict decoding error in /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/kuberc-v1-name.yaml: strict decoding error: unknown field  kuberc-v1-name-kubectl-v1.38.0.log
+kuberc:v1:command                             kubectl v1.37.4          rc=1                             error occurred while applying preferences kuberc error kuberc: no valid preferences found in /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run1/kuberc  kuberc-v1-command-kubectl-v1.37.4.log
+kuberc:v1:command                             kubectl v1.38.0          rc=0                                                                                                                                                                                                                                       kuberc-v1-command-kubectl-v1.38.0.log
+webhook:subjectaccessreviews                  k137                     rc=0                             Warning: webhooks[0].rules[0]: subjectaccessreviews.authorization.k8s.io is excluded from admission webhooks; this rule will have no effect                                                               webhook-sar-k137.log
+webhook:subjectaccessreviews                  k138                     rc=0                             Warning: webhooks[0].rules[0]: subjectaccessreviews.authorization.k8s.io is excluded from admission webhooks; this rule will have no effect                                                               webhook-sar-k138.log
+pod-level-resources                           k137                     rc=0                             spec.resources.limits.memory=64Mi qos=Burstable                                                                                                                                                           pod-level-k137.log
+pod-level-resources                           k138                     rc=0                             spec.resources.limits.memory=64Mi qos=Burstable                                                                                                                                                           pod-level-k138.log
+create:g137                                   v1.37.4                  ok                               28s, node True ready                                                                                                                                                                                      create-g137.log
+create:g138                                   v1.38.0                  FAILED                           64s; ERROR: failed to create cluster: failed to init node with kubeadm: command "docker exec --privileged g138-control-plane kubeadm init --config=/kind/kubeadm.conf                                     create-g138.log

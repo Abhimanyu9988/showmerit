@@ -1,0 +1,20 @@
+I1216 19:48:23.303337       1 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.96.0.0/16
+I1216 19:48:23.460596       1 controller.go:667] quota admission added evaluator for: leases.coordination.k8s.io
+I1216 19:48:24.094716       1 storage_scheduling.go:189] created PriorityClass system-node-critical with value 2000001000
+I1216 19:48:24.098011       1 storage_scheduling.go:189] created PriorityClass system-cluster-critical with value 2000000000
+I1216 19:48:24.098031       1 storage_scheduling.go:205] all system priority classes are created successfully or already exist.
+I1216 19:48:24.528055       1 controller.go:667] quota admission added evaluator for: roles.rbac.authorization.k8s.io
+I1216 19:48:24.560234       1 controller.go:667] quota admission added evaluator for: rolebindings.rbac.authorization.k8s.io
+I1216 19:48:24.598520       1 alloc.go:329] "allocated clusterIPs" service="default/kubernetes" clusterIPs={"IPv4":"10.96.0.1"}
+W1216 19:48:24.603239       1 lease.go:270] Resetting endpoints for master service "kubernetes" to [172.18.0.2]
+I1216 19:48:24.604347       1 controller.go:667] quota admission added evaluator for: endpoints
+I1216 19:48:24.607887       1 controller.go:667] quota admission added evaluator for: endpointslices.discovery.k8s.io
+I1216 19:48:25.619691       1 controller.go:667] quota admission added evaluator for: serviceaccounts
+I1216 19:48:25.624691       1 controller.go:667] quota admission added evaluator for: deployments.apps
+I1216 19:48:25.633576       1 alloc.go:329] "allocated clusterIPs" service="kube-system/kube-dns" clusterIPs={"IPv4":"10.96.0.10"}
+I1216 19:48:25.643261       1 controller.go:667] quota admission added evaluator for: daemonsets.apps
+I1216 19:48:33.116163       1 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.96.0.0/16
+I1216 19:48:33.121242       1 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.96.0.0/16
+I1216 19:48:33.364372       1 controller.go:667] quota admission added evaluator for: replicasets.apps
+I1216 19:48:33.364372       1 controller.go:667] quota admission added evaluator for: replicasets.apps
+I1216 19:48:33.664403       1 controller.go:667] quota admission added evaluator for: controllerrevisions.apps

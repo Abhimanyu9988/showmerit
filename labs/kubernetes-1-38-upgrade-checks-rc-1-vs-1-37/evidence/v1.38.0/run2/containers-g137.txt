@@ -1,0 +1,7 @@
+CONTAINER           IMAGE               CREATED             STATE               NAME                      ATTEMPT             POD ID              POD                                          NAMESPACE
+d5fcf1c67e1de       4626fe10df5b9       10 seconds ago      Running             kindnet-cni               0                   861d36fe02614       kindnet-q8hz9                                kube-system
+602658315154a       18dfcb1bbaa10       11 seconds ago      Running             kube-proxy                0                   df961951ab668       kube-proxy-n76xg                             kube-system
+4c172eabe35d2       270fbeb697171       24 seconds ago      Running             etcd                      0                   a9a3e222f33d6       etcd-g137-control-plane                      kube-system
+ab2dac0cbcb61       131d89117f3fd       24 seconds ago      Running             kube-apiserver            0                   4b1421c11d202       kube-apiserver-g137-control-plane            kube-system
+8a37d67ac4713       b01d696f56bbd       24 seconds ago      Running             kube-controller-manager   0                   f3686321eb6f5       kube-controller-manager-g137-control-plane   kube-system
+fc14dd6aa220f       be22c86e76f23       24 seconds ago      Running             kube-scheduler            0                   44c474a20ce30       kube-scheduler-g137-control-plane            kube-system

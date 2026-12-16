@@ -26,6 +26,6 @@ blog=$(date -u +%Y)/12/16/kubernetes-v${minor/./-}-release
   echo "source: https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-$minor.md (the section for $v)"
   curl -fsSL -m 60 "https://raw.githubusercontent.com/kubernetes/kubernetes/master/CHANGELOG/CHANGELOG-$minor.md" \
     | awk -v h="# $v" '$0==h{p=1} p&&/^# v/&&$0!=h{exit} p' \
-    | awk '/^## Urgent Upgrade Notes/{p=1} /^### Deprecation/{p=1} /^### (API Change|Feature)/{p=0} /^## Dependencies/{p=0} p' | cut -c1-900 | head -150
+    | awk '/^## Urgent Upgrade Notes/{p=1} /^### Deprecation/{p=1} /^### (API Change|Feature)/{p=0} /^## Dependencies/{p=0} p' | cut -c1-900 | sed -n "1,150p"
 } > "$out/release-changelog.txt" 2>&1
 wc -l "$out"/release*.txt
