@@ -6,7 +6,7 @@ set -uo pipefail
 export LC_ALL=C
 cd "$(dirname "$0")"
 OUT=${OUT:-evidence/local}
-OLD=${OLD:-v1.37.2-k3s1}; NEW=${NEW:-v1.37.3-k3s1}; FIXED=${FIXED:-v1.37.4-rc3-k3s1}
+OLD=${OLD:-v1.37.2-k3s1}; NEW=${NEW:-v1.37.3-k3s1}; FIXED=${FIXED:-v1.37.4-k3s1}
 WATCH=${WATCH:-300}          # seconds to watch the loop
 CALM=${CALM:-40}             # seconds to watch after a way out, and again after a restart
 PORT=${PORT:-18080}; HEADLAMP=${HEADLAMP:-v0.46.0}
