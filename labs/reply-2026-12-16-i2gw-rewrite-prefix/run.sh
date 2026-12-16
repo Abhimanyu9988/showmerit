@@ -14,10 +14,10 @@ export PATH="$(go env GOPATH)/bin:$PATH"
 kubectl apply --server-side -f "https://github.com/kubernetes-sigs/gateway-api/releases/download/$GWAPI/standard-install.yaml" >/dev/null || fail "Gateway API CRDs"
 kubectl apply -f "https://raw.githubusercontent.com/kubernetes/ingress-nginx/$NGINX/deploy/static/provider/cloud/deploy.yaml" >/dev/null || fail "ingress-nginx"
 kubectl -n ingress-nginx rollout status deploy/ingress-nginx-controller --timeout=240s || fail "ingress-nginx not ready"
-helm repo add istio https://istio-release.storage.googleapis.com/charts >/dev/null && helm repo update >/dev/null
-V=${ISTIO_VERSION:-$(helm search repo istio/istiod -o json | jq -r '.[0].version')}
-helm install istio-base istio/base --version "$V" -n istio-system --create-namespace --wait >/dev/null || fail "istio base"
-helm install istiod istio/istiod --version "$V" -n istio-system --wait --timeout 5m >/dev/null || fail "istiod"
+# Istio from its official GitHub release (the charts ship inside it)
+V=${ISTIO_VERSION:-$(curl -fsSL ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} https://api.github.com/repos/istio/istio/releases/latest | jq -r .tag_name)}
+T=$(mktemp -d); curl -fsSL "https://github.com/istio/istio/releases/download/$V/istio-$V-linux-amd64.tar.gz" | tar xz -C "$T" || fail "istio download"
+"$T/istio-$V/bin/istioctl" install -y --set profile=minimal >/dev/null || fail "istio install"
 echo "== versions: ingress-nginx $NGINX | Istio $V | Gateway API $GWAPI | ingress2gateway $I2GW | $(kubectl version 2>/dev/null | grep -i server)"
 
 kubectl apply -f apps.yaml >/dev/null
