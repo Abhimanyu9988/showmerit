@@ -18,7 +18,7 @@ kubernetescrd	kube-system-traefik-dashboard-44c2228aee1a0ea7420c@kubernetescrd	e
 internal	ping@internal	enabled
 internal	prometheus@internal	enabled
 case	step	revision	state	loop_revs	loop_secs	crd_bundle	crd_uid	gatewayclasses	gateways	httproutes	http	spec_forceConflicts
-base	on v1.37.2-k3s1	1	deployed	0	15	v1.6.3	f5ef06fb	1	2	1	200	true
+base	on v1.37.2-k3s1	1	deployed	0	15	v1.6.3	954786e5	1	2	1	200	true
 
 == 2. the same cluster on v1.37.3-k3s1, watched for 300 s
 ---
@@ -32,161 +32,162 @@ spec:
   failurePolicy: retry
   takeOwnership: true
   chart: https://%{KUBERNETES_API}%/static/charts/gateway-api-crd-1.7.1.tgz
-# pod/helm-install-gateway-api-crd-cbd87
+# pod/helm-install-gateway-api-crd-rb5fb
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-9hp9l
+# pod/helm-install-gateway-api-crd-cvrfl
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-grep: write error: Broken pipe
 Helm says: Upgrade "gateway-api-crd" failed: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
 secs	revision	db_kb	wal_kb	http	cpu_cores_since_last
-0	15	58672	14971	200	-
-31	21	76492	14971	200	1.14
-62	27	94352	14971	200	1.19
-93	32	109224	14971	200	1.14
-124	38	127100	14971	200	1.18
-155	45	144912	14971	200	1.19
-186	50	162744	14971	200	1.17
-217	56	180588	14971	200	1.15
-247	63	198408	14971	200	1.22
-278	69	216224	14971	200	1.15
-309	75	236968	14971	200	1.16
-loop: 60 failed tries in 310 s, one every 5.2 s; 1.17 CPU cores on average
+grep: write error: Broken pipe
+0	16	64552	14926	200	-
+31	22	82388	14926	200	1.08
+62	28	100208	14926	200	1.05
+93	35	118048	14926	200	1.12
+124	41	138864	14926	200	1.04
+154	47	156704	14926	200	1.09
+185	53	174524	14926	200	1.06
+216	59	192340	14926	200	1.02
+247	65	210180	14926	200	1.11
+278	71	228020	14926	200	1.11
+308	77	245840	14926	200	1.16
+loop: 62 failed tries in 309 s, one every 5.0 s; 1.09 CPU cores on average
 {"v":1,"s":"deployed"}
-{"v":67,"s":"failed"}
-{"v":68,"s":"failed"}
-{"v":69,"s":"failed"}
 {"v":70,"s":"failed"}
 {"v":71,"s":"failed"}
 {"v":72,"s":"failed"}
 {"v":73,"s":"failed"}
 {"v":74,"s":"failed"}
 {"v":75,"s":"failed"}
+{"v":76,"s":"failed"}
+{"v":77,"s":"failed"}
+{"v":78,"s":"failed"}
 NAME              REPO   CHART                                                                        VERSION   TARGETNAMESPACE   BOOTSTRAP   FAILED   JOB
 gateway-api-crd          https://%{KUBERNETES_API}%/static/charts/gateway-api-crd-1.7.1.tgz                                                   False    helm-install-gateway-api-crd
 traefik                  https://%{KUBERNETES_API}%/static/charts/traefik-42.4.101+up42.4.1.tgz                                               False    helm-install-traefik
 traefik-crd              https://%{KUBERNETES_API}%/static/charts/traefik-crd-41.6.101+up42.4.1.tgz                                           False    helm-install-traefik-crd
-loop	on v1.37.3-k3s1	81	failed	6	31	v1.6.3	f5ef06fb	1	2	1	200	true
+loop	on v1.37.3-k3s1	84	failed	6	32	v1.6.3	954786e5	1	2	1	200	true
 Unable to find image 'ghcr.io/headlamp-k8s/headlamp:v0.46.0' locally
 v0.46.0: Pulling from headlamp-k8s/headlamp
 05573054c2d4: Pulling fs layer
-415b93815889: Pulling fs layer
-9f8751412615: Pulling fs layer
 103033326ffd: Pulling fs layer
 4aadcce5fdf0: Pulling fs layer
+415b93815889: Pulling fs layer
+9f8751412615: Pulling fs layer
 f745ef7900f2: Pulling fs layer
 44136fa355b3: Already exists
-9f8751412615: Download complete
 6b66e2288943: Download complete
-4aadcce5fdf0: Download complete
 415b93815889: Download complete
+4aadcce5fdf0: Download complete
+9f8751412615: Download complete
 4aadcce5fdf0: Pull complete
+05573054c2d4: Download complete
 103033326ffd: Download complete
 f745ef7900f2: Download complete
-05573054c2d4: Download complete
 f745ef7900f2: Pull complete
-103033326ffd: Pull complete
-9f8751412615: Pull complete
 415b93815889: Pull complete
+9f8751412615: Pull complete
+103033326ffd: Pull complete
 05573054c2d4: Pull complete
 Digest: sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75
 Status: Downloaded newer image for ghcr.io/headlamp-k8s/headlamp:v0.46.0
 
 == patch
-patch	before	98	failed	0	2	v1.6.3	f5ef06fb	1	2	1	200	true
+patch	before	96	failed	0	2	v1.6.3	954786e5	1	2	1	200	true
 helmchart.helm.cattle.io/gateway-api-crd patched
-patch	after	100	deployed	0	41	v1.7.0	f5ef06fb	1	2	1	200	false
-# pod/helm-install-gateway-api-crd-xv97q
+patch	after	98	deployed	0	41	v1.7.0	954786e5	1	2	1	200	false
+# pod/helm-install-gateway-api-crd-tldcx
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-m6fn2
+# pod/helm-install-gateway-api-crd-8pjdv
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
 STATUS: deployed
-REVISION: 100
-{"v":98,"s":"failed"}
-{"v":99,"s":"failed"}
-{"v":100,"s":"deployed"}
-patch	after a restart	116	failed	8	42	v1.7.0	f5ef06fb	1	2	1	200	true
+REVISION: 98
+{"v":96,"s":"failed"}
+{"v":97,"s":"failed"}
+{"v":98,"s":"deployed"}
+patch	after a restart	115	failed	8	42	v1.7.0	954786e5	1	2	1	200	true
 
 == skip-only
-skip-only	before	98	failed	0	1	v1.6.3	f5ef06fb	1	2	1	200	true
+skip-only	before	96	failed	0	2	v1.6.3	954786e5	1	2	1	200	true
 created gateway-api-crd.yaml.skip
-skip-only	after	111	failed	8	41	v1.6.3	f5ef06fb	1	2	1	200	true
-# pod/helm-install-gateway-api-crd-pggzj
+skip-only	after	109	failed	8	42	v1.6.3	954786e5	1	2	1	200	true
+# pod/helm-install-gateway-api-crd-r8w2c
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-n4vhz
+# pod/helm-install-gateway-api-crd-b4x6l
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-648jj
+# pod/helm-install-gateway-api-crd-b5k52
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-t2l2d
+# pod/helm-install-gateway-api-crd-vcl62
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-frqch
+# pod/helm-install-gateway-api-crd-24bjv
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-wq87x
+# pod/helm-install-gateway-api-crd-8x94n
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-vbw7m
+# pod/helm-install-gateway-api-crd-ftwlp
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-f9c6c
+# pod/helm-install-gateway-api-crd-xg6h4
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+{"v":108,"s":"failed"}
 {"v":109,"s":"failed"}
 {"v":110,"s":"failed"}
-{"v":111,"s":"failed"}
+grep: write error: Broken pipe
 
 == skip-and-patch
-skip-and-patch	before	98	pending-upgrade	0	1	v1.6.3	f5ef06fb	1	2	1	200	true
+skip-and-patch	before	96	failed	0	1	v1.6.3	954786e5	1	2	1	000	true
 created gateway-api-crd.yaml.skip
 helmchart.helm.cattle.io/gateway-api-crd patched
-skip-and-patch	after	100	deployed	0	42	v1.7.0	f5ef06fb	1	2	1	200	false
-# pod/helm-install-gateway-api-crd-w52s8
+skip-and-patch	after	98	deployed	0	41	v1.7.0	954786e5	1	2	1	200	false
+# pod/helm-install-gateway-api-crd-r55hg
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-jl5wg
+# pod/helm-install-gateway-api-crd-jhqjj
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
 STATUS: deployed
-REVISION: 100
-{"v":98,"s":"failed"}
-{"v":99,"s":"failed"}
-{"v":100,"s":"deployed"}
-skip-and-patch	after a restart	100	deployed	0	41	v1.7.0	f5ef06fb	1	2	1	200	false
+REVISION: 98
+{"v":96,"s":"failed"}
+{"v":97,"s":"failed"}
+{"v":98,"s":"deployed"}
+skip-and-patch	after a restart	98	deployed	0	41	v1.7.0	954786e5	1	2	1	200	false
 
 == config-retry
-config-retry	before	98	failed	0	2	v1.6.3	f5ef06fb	1	2	1	200	true
+config-retry	before	96	failed	0	1	v1.6.3	954786e5	1	2	1	200	true
 helmchartconfig.helm.cattle.io/gateway-api-crd created
 {"failurePolicy":"retry","forceConflicts":false}
-config-retry	after	100	deployed	0	41	v1.7.0	f5ef06fb	1	2	1	200	true
-# pod/helm-install-gateway-api-crd-mnldj
+config-retry	after	98	deployed	0	42	v1.7.0	954786e5	1	2	1	200	true
+# pod/helm-install-gateway-api-crd-n4ch8
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-h7jhq
+# pod/helm-install-gateway-api-crd-fprgz
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
 STATUS: deployed
-REVISION: 100
-{"v":98,"s":"failed"}
-{"v":99,"s":"failed"}
-{"v":100,"s":"deployed"}
-no loop: 0.05 CPU cores on average over 150 s
-315916 301021
-config-retry	after a restart	100	deployed	0	42	v1.7.0	f5ef06fb	1	2	1	200	true
-316652 317646
+REVISION: 98
+{"v":96,"s":"failed"}
+{"v":97,"s":"failed"}
+{"v":98,"s":"deployed"}
+no loop: 0.04 CPU cores on average over 150 s
+312848 297887
+config-retry	after a restart	98	deployed	0	42	v1.7.0	954786e5	1	2	1	200	true
+313364 314584
 
 == config-no-policy
-config-no-policy	before	98	failed	0	2	v1.6.3	f5ef06fb	1	2	1	200	true
+config-no-policy	before	96	failed	0	2	v1.6.3	954786e5	1	2	1	000	true
 helmchartconfig.helm.cattle.io/gateway-api-crd created
 {"failurePolicy":"reinstall","forceConflicts":false}
-config-no-policy	after	1	deployed	0	41	v1.7.0	f5ef06fb	1	2	1	200	true
-# pod/helm-install-gateway-api-crd-bhgtj
+config-no-policy	after	1	deployed	0	41	v1.7.0	954786e5	1	2	1	200	true
+# pod/helm-install-gateway-api-crd-4lbqj
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-xj4jx
+# pod/helm-install-gateway-api-crd-8s454
 + helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
 Deleted
@@ -194,54 +195,55 @@ Deleted
 STATUS: deployed
 REVISION: 1
 {"v":1,"s":"deployed"}
-386 answers were 200
-backendtlspolicies.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
-gatewayclasses.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
-gateways.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
-grpcroutes.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
-httproutes.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
-listenersets.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
-referencegrants.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
-tcproutes.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
-tlsroutes.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
-udproutes.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
+3 answers were 000
+359 answers were 200
+backendtlspolicies.gateway.networking.k8s.io	keep	2026-12-16T14:11:25Z
+gatewayclasses.gateway.networking.k8s.io	keep	2026-12-16T14:11:25Z
+gateways.gateway.networking.k8s.io	keep	2026-12-16T14:11:25Z
+grpcroutes.gateway.networking.k8s.io	keep	2026-12-16T14:11:25Z
+httproutes.gateway.networking.k8s.io	keep	2026-12-16T14:11:25Z
+listenersets.gateway.networking.k8s.io	keep	2026-12-16T14:11:25Z
+referencegrants.gateway.networking.k8s.io	keep	2026-12-16T14:11:25Z
+tcproutes.gateway.networking.k8s.io	keep	2026-12-16T14:11:25Z
+tlsroutes.gateway.networking.k8s.io	keep	2026-12-16T14:11:25Z
+udproutes.gateway.networking.k8s.io	keep	2026-12-16T14:11:25Z
 NAME                                             CONTROLLER                      ACCEPTED   AGE
-gatewayclass.gateway.networking.k8s.io/traefik   traefik.io/gateway-controller   True       28m
+gatewayclass.gateway.networking.k8s.io/traefik   traefik.io/gateway-controller   True       26m
 
 NAMESPACE     NAME                                                CLASS     ADDRESS        PROGRAMMED   AGE
-kube-system   gateway.gateway.networking.k8s.io/traefik-gateway   traefik   172.31.99.10   True         28m
-shop          gateway.gateway.networking.k8s.io/shop              traefik   172.31.99.10   True         28m
+kube-system   gateway.gateway.networking.k8s.io/traefik-gateway   traefik   172.31.99.10   True         26m
+shop          gateway.gateway.networking.k8s.io/shop              traefik   172.31.99.10   True         26m
 
 NAMESPACE   NAME                                       HOSTNAMES          AGE
-shop        httproute.gateway.networking.k8s.io/shop   ["shop.example"]   28m
-config-no-policy	after a restart	1	deployed	0	41	v1.7.0	f5ef06fb	1	2	1	200	true
+shop        httproute.gateway.networking.k8s.io/shop   ["shop.example"]   26m
+config-no-policy	after a restart	1	deployed	0	41	v1.7.0	954786e5	1	2	1	200	true
 
 == disable: the looping cluster started with --disable=gateway-api-crd
-disable	before	98	failed	0	2	v1.6.3	f5ef06fb	1	2	1	200	true
-disable	after	0	none	0	40	v1.6.3	f5ef06fb	1	2	1	200	-
-# pod/helm-delete-gateway-api-crd-fznpl
+disable	before	96	failed	0	2	v1.6.3	954786e5	1	2	1	200	true
+disable	after	0	none	0	41	v1.6.3	954786e5	1	2	1	200	-
+# pod/helm-delete-gateway-api-crd-rbpp9
 + helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
 NAME                                             CONTROLLER                      ACCEPTED   AGE
-gatewayclass.gateway.networking.k8s.io/traefik   traefik.io/gateway-controller   True       32m
+gatewayclass.gateway.networking.k8s.io/traefik   traefik.io/gateway-controller   True       30m
 
 NAMESPACE     NAME                                                CLASS     ADDRESS        PROGRAMMED   AGE
-kube-system   gateway.gateway.networking.k8s.io/traefik-gateway   traefik   172.31.99.10   True         32m
-shop          gateway.gateway.networking.k8s.io/shop              traefik   172.31.99.10   True         32m
+kube-system   gateway.gateway.networking.k8s.io/traefik-gateway   traefik   172.31.99.10   True         30m
+shop          gateway.gateway.networking.k8s.io/shop              traefik   172.31.99.10   True         30m
 
 NAMESPACE   NAME                                       HOSTNAMES          AGE
-shop        httproute.gateway.networking.k8s.io/shop   ["shop.example"]   32m
+shop        httproute.gateway.networking.k8s.io/shop   ["shop.example"]   30m
 
 == fixed: the looping cluster upgraded to v1.37.4-rc3-k3s1
-fixed	after	97	deployed	0	42	v1.7.0	f5ef06fb	1	2	1	200	true
-# pod/helm-install-gateway-api-crd-cwz25
+fixed	after	95	deployed	0	41	v1.7.0	954786e5	1	2	1	200	true
+# pod/helm-install-gateway-api-crd-s72gl
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=DF27284FF22F34B4137533BDF38DC479B7E4CD56038B279049F60592703476B --server-side=false --force-conflicts=false
 STATUS: deployed
-REVISION: 97
+REVISION: 95
 
 == fresh: a new cluster installed on v1.37.3-k3s1
-fresh	after	1	deployed	0	41	v1.7.0	f8bcffed	0	0	0	404	true
-# pod/helm-install-gateway-api-crd-f9p5v
+fresh	after	1	deployed	0	40	v1.7.0	ae89a386	0	0	0	404	true
+# pod/helm-install-gateway-api-crd-kfdtx
 + helm install --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 STATUS: deployed
 REVISION: 1
@@ -249,45 +251,58 @@ Helm says: Install complete
 -- the same fresh cluster, then the HelmChartConfig from the k3s docs that adds the experimental CRDs
 helmchartconfig.helm.cattle.io/gateway-api-crd created
 {"failurePolicy":"reinstall","valuesContent":"experimental:\n  enabled: true"}
-fresh-docs-config	after	1	failed	0	40	v1.7.0	f8bcffed	0	0	0	404	true
-# pod/helm-install-gateway-api-crd-cwctd
+fresh-docs-config	after	1	failed	0	41	v1.7.0	ae89a386	0	0	0	404	true
+# pod/helm-install-gateway-api-crd-qdc9j
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=69B2A61C2FBBFE020EB4EC2678255BEF8EDAE2CFB46FB9BCE5F4BA35767C8CF --server-side=false --force-conflicts=tr
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-hmn7l
+# pod/helm-install-gateway-api-crd-hxccb
 + helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
 Deleted
 + helm install --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=69B2A61C2FBBFE020EB4EC2678255BEF8EDAE2CFB46FB9BCE5F4BA35767C8CF --server-side=false --force-conflicts=tr
 Error: INSTALLATION FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-vt84l
+# pod/helm-install-gateway-api-crd-sk9gf
 + helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
 Deleted
 + helm install --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=69B2A61C2FBBFE020EB4EC2678255BEF8EDAE2CFB46FB9BCE5F4BA35767C8CF --server-side=false --force-conflicts=tr
 Error: INSTALLATION FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
 experimental CRDs: 0
+-- the same config with forceConflicts and failurePolicy written out
+helmchartconfig.helm.cattle.io/gateway-api-crd configured
+fresh-docs-fixed	after	2	deployed	0	40	v1.7.0	ae89a386	0	0	0	404	true
+release "gateway-api-crd" uninstalled
+Deleted
++ helm install --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=69B2A61C2FBBFE020EB4EC2678255BEF8EDAE2CFB46FB9BCE5F4BA35767C8CF --server-side=false --force-conflicts=tr
+Error: INSTALLATION FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-blzdz
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=4FAF3CAF3038E671655F085AD15B50F6632B97AE97A9773EBEFEB037BD9E3D5 --server-side=false --force-conflicts=fa
+STATUS: deployed
+REVISION: 2
+experimental CRDs: 4
 
 == all rows
-case               step             revision  state            loop_revs  loop_secs  crd_bundle  crd_uid   gatewayclasses  gateways  httproutes  http  spec_forceConflicts
-base               on v1.37.2-k3s1  1         deployed         0          15         v1.6.3      f5ef06fb  1               2         1           200   true
-loop               on v1.37.3-k3s1  81        failed           6          31         v1.6.3      f5ef06fb  1               2         1           200   true
-patch              before           98        failed           0          2          v1.6.3      f5ef06fb  1               2         1           200   true
-patch              after            100       deployed         0          41         v1.7.0      f5ef06fb  1               2         1           200   false
-patch              after a restart  116       failed           8          42         v1.7.0      f5ef06fb  1               2         1           200   true
-skip-only          before           98        failed           0          1          v1.6.3      f5ef06fb  1               2         1           200   true
-skip-only          after            111       failed           8          41         v1.6.3      f5ef06fb  1               2         1           200   true
-skip-and-patch     before           98        pending-upgrade  0          1          v1.6.3      f5ef06fb  1               2         1           200   true
-skip-and-patch     after            100       deployed         0          42         v1.7.0      f5ef06fb  1               2         1           200   false
-skip-and-patch     after a restart  100       deployed         0          41         v1.7.0      f5ef06fb  1               2         1           200   false
-config-retry       before           98        failed           0          2          v1.6.3      f5ef06fb  1               2         1           200   true
-config-retry       after            100       deployed         0          41         v1.7.0      f5ef06fb  1               2         1           200   true
-config-retry       after a restart  100       deployed         0          42         v1.7.0      f5ef06fb  1               2         1           200   true
-config-no-policy   before           98        failed           0          2          v1.6.3      f5ef06fb  1               2         1           200   true
-config-no-policy   after            1         deployed         0          41         v1.7.0      f5ef06fb  1               2         1           200   true
-config-no-policy   after a restart  1         deployed         0          41         v1.7.0      f5ef06fb  1               2         1           200   true
-disable            before           98        failed           0          2          v1.6.3      f5ef06fb  1               2         1           200   true
-disable            after            0         none             0          40         v1.6.3      f5ef06fb  1               2         1           200   -
-fixed              after            97        deployed         0          42         v1.7.0      f5ef06fb  1               2         1           200   true
-fresh              after            1         deployed         0          41         v1.7.0      f8bcffed  0               0         0           404   true
-fresh-docs-config  after            1         failed           0          40         v1.7.0      f8bcffed  0               0         0           404   true
+case               step             revision  state     loop_revs  loop_secs  crd_bundle  crd_uid   gatewayclasses  gateways  httproutes  http  spec_forceConflicts
+base               on v1.37.2-k3s1  1         deployed  0          15         v1.6.3      954786e5  1               2         1           200   true
+loop               on v1.37.3-k3s1  84        failed    6          32         v1.6.3      954786e5  1               2         1           200   true
+patch              before           96        failed    0          2          v1.6.3      954786e5  1               2         1           200   true
+patch              after            98        deployed  0          41         v1.7.0      954786e5  1               2         1           200   false
+patch              after a restart  115       failed    8          42         v1.7.0      954786e5  1               2         1           200   true
+skip-only          before           96        failed    0          2          v1.6.3      954786e5  1               2         1           200   true
+skip-only          after            109       failed    8          42         v1.6.3      954786e5  1               2         1           200   true
+skip-and-patch     before           96        failed    0          1          v1.6.3      954786e5  1               2         1           000   true
+skip-and-patch     after            98        deployed  0          41         v1.7.0      954786e5  1               2         1           200   false
+skip-and-patch     after a restart  98        deployed  0          41         v1.7.0      954786e5  1               2         1           200   false
+config-retry       before           96        failed    0          1          v1.6.3      954786e5  1               2         1           200   true
+config-retry       after            98        deployed  0          42         v1.7.0      954786e5  1               2         1           200   true
+config-retry       after a restart  98        deployed  0          42         v1.7.0      954786e5  1               2         1           200   true
+config-no-policy   before           96        failed    0          2          v1.6.3      954786e5  1               2         1           000   true
+config-no-policy   after            1         deployed  0          41         v1.7.0      954786e5  1               2         1           200   true
+config-no-policy   after a restart  1         deployed  0          41         v1.7.0      954786e5  1               2         1           200   true
+disable            before           96        failed    0          2          v1.6.3      954786e5  1               2         1           200   true
+disable            after            0         none      0          41         v1.6.3      954786e5  1               2         1           200   -
+fixed              after            95        deployed  0          41         v1.7.0      954786e5  1               2         1           200   true
+fresh              after            1         deployed  0          40         v1.7.0      ae89a386  0               0         0           404   true
+fresh-docs-config  after            1         failed    0          41         v1.7.0      ae89a386  0               0         0           404   true
+fresh-docs-fixed   after            2         deployed  0          40         v1.7.0      ae89a386  0               0         0           404   true
 CHECK PASSED: the loop was reproduced and every way out was tried

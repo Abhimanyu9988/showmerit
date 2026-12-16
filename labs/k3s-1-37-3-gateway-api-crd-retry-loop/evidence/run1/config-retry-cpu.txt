@@ -1,1 +1,1 @@
-no loop: 0.05 CPU cores on average over 150 s
+no loop: 0.04 CPU cores on average over 150 s

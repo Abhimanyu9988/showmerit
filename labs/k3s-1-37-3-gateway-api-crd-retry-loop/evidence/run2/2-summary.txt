@@ -1,1 +1,1 @@
-loop: 46 failed tries in 319 s, one every 6.9 s; 1.42 CPU cores on average
+loop: 46 failed tries in 318 s, one every 6.9 s; 1.45 CPU cores on average
