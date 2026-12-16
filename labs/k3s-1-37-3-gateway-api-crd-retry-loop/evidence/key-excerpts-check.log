@@ -1,0 +1,93 @@
+Source: result=success sha=5a530837c61c1799a732de87c1e823e2d2a2b6d7 run_id=49816185070
+k3s version v1.37.2+k3s1 (f6973cb8)
+k3s version v1.37.3+k3s1 (77c47460)
+k3s version v1.37.4-rc3+k3s1 (75430119)
+
+== run 1: every row of results.tsv (loop_revs = new Helm revisions in loop_secs seconds)
+case	step	revision	state	loop_revs	loop_secs	crd_bundle	crd_uid	gatewayclasses	gateways	httproutes	http	spec_forceConflicts
+base	on v1.37.2-k3s1	1	deployed	0	15	v1.6.3	954786e5	1	2	1	200	true
+loop	on v1.37.3-k3s1	84	failed	6	32	v1.6.3	954786e5	1	2	1	200	true
+patch	before	96	failed	0	2	v1.6.3	954786e5	1	2	1	200	true
+patch	after	98	deployed	0	41	v1.7.0	954786e5	1	2	1	200	false
+patch	after a restart	115	failed	8	42	v1.7.0	954786e5	1	2	1	200	true
+skip-only	before	96	failed	0	2	v1.6.3	954786e5	1	2	1	200	true
+skip-only	after	109	failed	8	42	v1.6.3	954786e5	1	2	1	200	true
+skip-and-patch	before	96	failed	0	1	v1.6.3	954786e5	1	2	1	000	true
+skip-and-patch	after	98	deployed	0	41	v1.7.0	954786e5	1	2	1	200	false
+skip-and-patch	after a restart	98	deployed	0	41	v1.7.0	954786e5	1	2	1	200	false
+config-retry	before	96	failed	0	1	v1.6.3	954786e5	1	2	1	200	true
+config-retry	after	98	deployed	0	42	v1.7.0	954786e5	1	2	1	200	true
+config-retry	after a restart	98	deployed	0	42	v1.7.0	954786e5	1	2	1	200	true
+config-no-policy	before	96	failed	0	2	v1.6.3	954786e5	1	2	1	000	true
+config-no-policy	after	1	deployed	0	41	v1.7.0	954786e5	1	2	1	200	true
+config-no-policy	after a restart	1	deployed	0	41	v1.7.0	954786e5	1	2	1	200	true
+disable	before	96	failed	0	2	v1.6.3	954786e5	1	2	1	200	true
+disable	after	0	none	0	41	v1.6.3	954786e5	1	2	1	200	-
+fixed	after	95	deployed	0	41	v1.7.0	954786e5	1	2	1	200	true
+fresh	after	1	deployed	0	40	v1.7.0	ae89a386	0	0	0	404	true
+fresh-docs-config	after	1	failed	0	41	v1.7.0	ae89a386	0	0	0	404	true
+fresh-docs-fixed	after	2	deployed	0	40	v1.7.0	ae89a386	0	0	0	404	true
+-- before the upgrade, state.db and its WAL in KB: 14528 15341
+-- the loop on v1.37.3, every 30 s
+secs	revision	db_kb	wal_kb	http	cpu_cores_since_last
+0	16	64552	14926	200	-
+31	22	82388	14926	200	1.08
+62	28	100208	14926	200	1.05
+93	35	118048	14926	200	1.12
+124	41	138864	14926	200	1.04
+154	47	156704	14926	200	1.09
+185	53	174524	14926	200	1.06
+216	59	192340	14926	200	1.02
+247	65	210180	14926	200	1.11
+278	71	228020	14926	200	1.11
+308	77	245840	14926	200	1.16
+loop: 62 failed tries in 309 s, one every 5.0 s; 1.09 CPU cores on average
+no loop: 0.04 CPU cores on average over 150 s
+-- state.db and WAL in KB after config-retry, then after a restart: 312848 297887;313364 314584;
+-- the app's answers while config-no-policy uninstalled and reinstalled the chart: 3 answers were 000
+359 answers were 200
+-- experimental CRDs on the fresh cluster: docs config: experimental CRDs: 0; with the two lines: experimental CRDs: 4
+
+== run 2: every row of results.tsv (loop_revs = new Helm revisions in loop_secs seconds)
+case	step	revision	state	loop_revs	loop_secs	crd_bundle	crd_uid	gatewayclasses	gateways	httproutes	http	spec_forceConflicts
+base	on v1.37.2-k3s1	1	deployed	0	15	v1.6.3	110a2534	1	2	1	200	true
+loop	on v1.37.3-k3s1	62	failed	4	33	v1.6.3	110a2534	1	2	1	200	true
+patch	before	71	failed	0	3	v1.6.3	110a2534	1	2	1	200	true
+patch	after	73	deployed	0	42	v1.7.0	110a2534	1	2	1	200	false
+patch	after a restart	85	failed	6	43	v1.7.0	110a2534	1	2	1	200	true
+skip-only	before	71	failed	0	3	v1.6.3	110a2534	1	2	1	200	true
+skip-only	after	80	failed	5	42	v1.6.3	110a2534	1	2	1	200	true
+skip-and-patch	before	71	failed	0	3	v1.6.3	110a2534	1	2	1	200	true
+skip-and-patch	after	73	deployed	0	43	v1.7.0	110a2534	1	2	1	200	false
+skip-and-patch	after a restart	73	deployed	0	43	v1.7.0	110a2534	1	2	1	200	false
+config-retry	before	71	failed	0	2	v1.6.3	110a2534	1	2	1	200	true
+config-retry	after	73	deployed	0	43	v1.7.0	110a2534	1	2	1	200	true
+config-retry	after a restart	73	deployed	0	43	v1.7.0	110a2534	1	2	1	200	true
+config-no-policy	before	71	failed	0	3	v1.6.3	110a2534	1	2	1	200	true
+config-no-policy	after	1	deployed	0	40	v1.7.0	110a2534	1	2	1	200	true
+config-no-policy	after a restart	1	deployed	0	40	v1.7.0	110a2534	1	2	1	200	true
+disable	before	72	failed	1	3	v1.6.3	110a2534	1	2	1	200	true
+disable	after	0	none	0	40	v1.6.3	110a2534	1	2	1	200	-
+fixed	after	70	deployed	0	43	v1.7.0	110a2534	1	2	1	200	true
+fresh	after	1	deployed	0	41	v1.7.0	1636c186	0	0	0	404	true
+fresh-docs-config	after	1	failed	0	40	v1.7.0	1636c186	0	0	0	404	true
+fresh-docs-fixed	after	2	deployed	0	41	v1.7.0	1636c186	0	0	0	404	true
+-- before the upgrade, state.db and its WAL in KB: 14508 5483
+-- the loop on v1.37.3, every 30 s
+secs	revision	db_kb	wal_kb	http	cpu_cores_since_last
+1	13	52712	14987	200	-
+33	17	67568	14987	200	1.33
+64	21	79456	14987	200	1.54
+96	26	94292	14987	200	1.35
+127	30	106196	14987	200	1.52
+159	35	121076	14987	200	1.33
+190	39	132960	14987	200	1.53
+222	44	147832	14987	200	1.39
+253	48	159716	14987	200	1.54
+285	53	174608	14987	200	1.39
+317	57	186496	14987	200	1.46
+loop: 46 failed tries in 318 s, one every 6.9 s; 1.45 CPU cores on average
+no loop: 0.06 CPU cores on average over 150 s
+-- state.db and WAL in KB after config-retry, then after a restart: 238696 223341;239436 239986;
+-- the app's answers while config-no-policy uninstalled and reinstalled the chart: 351 answers were 200
+-- experimental CRDs on the fresh cluster: docs config: experimental CRDs: 0; with the two lines: experimental CRDs: 4

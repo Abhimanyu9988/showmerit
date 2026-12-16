@@ -63,6 +63,9 @@ record() { # <case> <step> [seconds to watch for a loop]
     "$(count gatewayclasses)" "$(count gateways)" "$(count httproutes)" "$(http)" \
     "$(K -n $NS get helmchart $CHART -o jsonpath='{.spec.forceConflicts}' 2>/dev/null | grep . || echo -)" | tee -a "$OUT/results.tsv"
 }
+steady() { # ten good answers in a row from the app: Traefik is replaced or restarted at some steps
+  local i ok=0; for i in $(seq 1 120); do if [ "$(http)" = 200 ]; then ok=$((ok+1)); else ok=0; fi; [ $ok = 10 ] && return 0; sleep 1; done; return 1
+}
 settled() { # waits for the newest release to be deployed and to stay that way for 5 s
   local i a; for i in $(seq 1 60); do [ "$(state)" = deployed ] && { a=$(rev); sleep 5; [ "$(state)$(rev)" = "deployed$a" ] && return 0; }; sleep 2; done; return 1
 }
@@ -95,8 +98,11 @@ headlamp() { # the same cluster in Headlamp, a Kubernetes web page: the failed r
     ghcr.io/headlamp-k8s/headlamp:$HEADLAMP -kubeconfig /kubeconfig >/dev/null || return 0
   sleep 8; shoot headlamp loop; docker rm -f k3slab-headlamp >/dev/null 2>&1; return 0
 }
-probe() { ( while :; do echo "$(http)"; sleep 0.2; done > "$1" ) & PROBEPID=$!; }       # asks the app for its page about 5 times a second
-endprobe() { kill $PROBEPID; wait $PROBEPID 2>/dev/null; sort "$1" | uniq -c | awk '{print $1" answers were "$2}' | tee "$1.x"; mv "$1.x" "$1"; }
+probe() { ( while :; do echo "$(date +%T) $(http)"; sleep 0.2; done > "$1" ) & PROBEPID=$!; }       # asks the app for its page about 5 times a second
+endprobe() { # counts the answers, and keeps the time of each one that wasn't 200
+  kill $PROBEPID; wait $PROBEPID 2>/dev/null
+  { awk '{n[$2]++} END{for(c in n) print n[c]" answers were "c}' "$1"; awk 'NR==1{f=$1} {l=$1} END{print "from "f" to "l}' "$1"; grep -v ' 200$' "$1" | head -20; } > "$1.x"; mv "$1.x" "$1"; cat "$1"
+}
 routers() { curl -s -m 5 -H 'Host: traefik.example' http://127.0.0.1:$PORT/api/http/routers | jq -r '.[]|[.provider,.name,.status]|@tsv' 2>/dev/null; }
 
 docker network create --subnet 172.31.99.0/24 k3slab >/dev/null 2>&1 || true
@@ -110,8 +116,7 @@ settled || die "gateway-api-crd never got deployed on $OLD"
 K apply -f - < manifests/traefik-gateway.yaml
 for _ in $(seq 1 90); do K get gatewayclass traefik >/dev/null 2>&1 && break; sleep 2; done
 K apply -f - < manifests/shop.yaml
-ok=0; for _ in $(seq 1 120); do if [ "$(http)" = 200 ]; then ok=$((ok+1)); else ok=0; fi; [ $ok = 10 ] && break; sleep 1; done  # Traefik is being replaced, so wait for a steady 200
-[ $ok = 10 ] || { K get pods,gateways,httproutes -A; die "the app doesn't answer through its Gateway"; }
+steady || { K get pods,gateways,httproutes -A; die "the app doesn't answer through its Gateway"; }
 K get pods -A -o wide > "$OUT/1-pods.txt"; routers > "$OUT/1-routers.tsv"; cat "$OUT/1-routers.tsv"
 head -2 "$OUT/results.tsv"
 record base "on $OLD" 15
@@ -148,6 +153,7 @@ try() { # <case> <what it does, as a function>
   local case=$1 fn=$2
   echo; echo "== $case"
   copy loop "$case"; start "$case" "$NEW"; looping || die "the copy isn't looping"
+  steady || die "the app doesn't answer on the copy"
   record "$case" before
   joblog "$OUT/$case-job.log"
   $fn
@@ -176,12 +182,17 @@ try skip-and-patch skip_patch; again skip-and-patch; drop skip-and-patch
 
 try config-retry config_retry
 # the same cluster without the loop, for a fair CPU comparison
-sleep 30; t=$(now); c=$(cpu); sleep 150
+sleep 30; t=$(now); c=$(cpu); sleep 120
 awk "BEGIN{printf \"no loop: %.2f CPU cores on average over %d s\n\", ($(cpu)-$c)/1e6/($(now)-$t), $(now)-$t}" | tee "$OUT/config-retry-cpu.txt"
 db | tee "$OUT/config-retry-db.txt"
-again config-retry; db | tee -a "$OUT/config-retry-db.txt"; drop config-retry
+again config-retry; db | tee -a "$OUT/config-retry-db.txt"
+echo "-- the same cluster upgraded to $FIXED, then the HelmChartConfig deleted"
+stop; start config-retry "$FIXED"; settled; record config-retry "on $FIXED" "$CALM"
+joblog "$OUT/config-removed-job.log"; K -n $NS delete helmchartconfig $CHART; sleep 15; settled
+record config-retry "config removed" "$CALM"; endlog "$OUT/config-removed-job.log"; cut -c1-290 "$OUT/config-removed-job.log" | tail -6
+drop config-retry
 
-probe_and_apply() { probe "$OUT/config-no-policy-http.txt"; config_no_policy; }
+probe_and_apply() { probe "$OUT/config-no-policy-http.txt"; sleep 2; echo "applied at $(date +%T)"; config_no_policy; }
 try config-no-policy probe_and_apply; endprobe "$OUT/config-no-policy-http.txt"
 K get crd -o json | jq -r '.items[]|select(.spec.group=="gateway.networking.k8s.io")|[.metadata.name,.metadata.annotations["helm.sh/resource-policy"],.metadata.creationTimestamp]|@tsv' | tee "$OUT/config-no-policy-crds.tsv"
 shoot traefik reinstall

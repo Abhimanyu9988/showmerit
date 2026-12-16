@@ -12,7 +12,7 @@ short() { sed -E 's#https://10.43.0.1:443/static/charts/##; s#--labels helmchart
     echo "-- the loop on v1.37.3, every 30 s"; cat run$r/2-loop.tsv
     cat run$r/2-summary.txt run$r/config-retry-cpu.txt
     echo "-- state.db and WAL in KB after config-retry, then after a restart: $(tr '\n' ';' < run$r/config-retry-db.txt)"
-    echo "-- the app's answers while config-no-policy uninstalled and reinstalled the chart: $(cat run$r/config-no-policy-http.txt)"
+    echo "-- the app's answers while config-no-policy uninstalled and reinstalled the chart: $(tr '\n' ';' < run$r/config-no-policy-http.txt)"
     echo "-- experimental CRDs on the fresh cluster: docs config: $(cat run$r/fresh-docs-config-crds.txt); with the two lines: $(cat run$r/fresh-docs-config-fixed-crds.txt)"
     [ ! -f run$r/stalls.txt ] || { echo "-- copies whose helm job was stuck after a start"; cat run$r/stalls.txt; }
   done
@@ -20,7 +20,7 @@ short() { sed -E 's#https://10.43.0.1:443/static/charts/##; s#--labels helmchart
 for r in 1 2; do {
   echo "== run $r: packaged manifest"; cat run$r/2-packaged-manifest.yaml
   echo "== releases kept while looping"; tr '\n' ' ' < run$r/2-releases.txt; echo
-  for f in 2 patch skip-only skip-and-patch config-retry config-no-policy disable fixed fresh fresh-docs-config fresh-docs-config-fixed; do echo "== helm pods: $f"; short < run$r/$f-job.log | tail -14; done
+  for f in 2 patch skip-only skip-and-patch config-retry config-removed config-no-policy disable fixed fresh fresh-docs-config fresh-docs-config-fixed; do echo "== helm pods: $f"; short < run$r/$f-job.log | tail -14; done
   echo "== config-no-policy: the CRDs, their keep annotation and creation time"; cat run$r/config-no-policy-crds.tsv; cat run$r/config-no-policy-objects.txt
 } > run$r-check.log; done
 wc -c ./*.log
