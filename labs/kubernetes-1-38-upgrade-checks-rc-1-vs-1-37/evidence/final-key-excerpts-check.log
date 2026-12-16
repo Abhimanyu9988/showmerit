@@ -143,5 +143,9 @@ pod-level-resources	k138	rc=0	spec.resources.limits.memory=64Mi qos=Burstable
       image: busybox:1.36.1
       command: ["sleep", "600"]
 
+################ cluster creation times, each run (k = kind defaults, g = one leftover gate)
+run1: create:k137 v1.37.4 ok 27s; create:k138 v1.38.0 ok 30s; create:g137 v1.37.4 ok 28s; create:g138 v1.38.0 FAILED 64s; done in 269s
+run2: create:k137 v1.37.4 ok 30s; create:k138 v1.38.0 ok 29s; create:g137 v1.37.4 ok 30s; create:g138 v1.38.0 FAILED 64s; done in 265s
+
 ################ run2 vs run1
 run2: every line above is the same in run2.

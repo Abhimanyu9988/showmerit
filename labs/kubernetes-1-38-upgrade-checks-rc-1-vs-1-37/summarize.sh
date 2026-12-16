@@ -39,6 +39,8 @@ block "$A" > /tmp/b1.$$; block "$B" > /tmp/b2.$$
 {
   echo "################ run1 (run2 below shows only lines that differ; timings and paths stripped)"
   cat /tmp/b1.$$
+  echo; echo "################ cluster creation times, each run (k = kind defaults, g = one leftover gate)"
+  for r in "$A" "$B"; do echo "$(basename "$r"): $(grep -E '^create:' $r/results.tsv | awk -F'\t' '{split($4,t,/[,;]/); printf "%s %s %s %s; ",$1,$2,$3,t[1]}')$(grep -oE 'done in [0-9]+s' $r/run.log | tail -1)"; done
   echo; echo "################ run2 vs run1"
   norm() { sed -E 's/[0-9]+s(,|;)/Ns\1/g; s/run[12]//g' "$1"; }
   if diff <(norm /tmp/b1.$$) <(norm /tmp/b2.$$) > /tmp/d.$$; then echo "run2: every line above is the same in run2."; else echo "run2 differs from run1 on these lines:"; cat /tmp/d.$$; fi
