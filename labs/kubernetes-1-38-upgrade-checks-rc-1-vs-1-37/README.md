@@ -19,7 +19,7 @@ NEW=v1.38.0-rc.1 bash check.sh     # the 13 December run, on the release candida
 ```
 
 Needs Docker, curl and jq; kind and both kubectl versions are downloaded into `./bin`. Under 5 minutes on a GitHub
-runner (269 s and 266 s). Output goes to `evidence/local/` (`run.log`, `results.tsv` and one raw file per row).
+runner (269 s and 265 s). Output goes to `evidence/local/` (`run.log`, `results.tsv` and one raw file per row).
 
 Already on 1.37 and only want to know if your own files set a gate that 1.38.0 no longer knows?
 

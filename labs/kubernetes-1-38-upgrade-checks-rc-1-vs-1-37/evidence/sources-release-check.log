@@ -32,5 +32,5 @@ pages on 16 Dec 2026, 19:45 UTC (release-source.sh); what it read is in evidence
    What the v1.38 Sneak Peek (23 Nov) said instead: the 1.38 kubelet disallows the legacy cgroupDriver setting by default.
 4. Compared with the 13 Dec run on 1.38.0-rc.1 (evidence/run1): the removed, added and stage-changed gate lists, and the full
    gate lists of kube-apiserver and the kubelet, are byte for byte the same files in both 1.38.0 runs.
-5. Runs: 1.38.0 final, lab-kind run 49888269019 (16 Dec, two runners, 269 s and 266 s). 1.38.0-rc.1, run 49104101547 (13 Dec).
+5. Runs: 1.38.0 final, lab-kind run 49888269019 (16 Dec, two runners, 269 s and 265 s). 1.38.0-rc.1, run 49104101547 (13 Dec).
 6. The video linked in the article is the author's own: https://youtube.com/shorts/VNFA1e0NnKo ("What is a Kubernetes feature gate?").
