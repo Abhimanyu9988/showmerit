@@ -1,11 +1,11 @@
-I1215 23:59:18.073658   12435 cmd.go:527] kubectl command headers turned on
-I1215 23:59:18.078897   12435 loader.go:402] Config loaded from file:  /home/runner/.kube/config
-I1215 23:59:18.079069   12435 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
-I1215 23:59:18.079080   12435 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
-I1215 23:59:18.079085   12435 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
-I1215 23:59:18.079090   12435 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
-I1215 23:59:18.079101   12435 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
-I1215 23:59:18.084229   12435 round_trippers.go:632] "Response" verb="GET" url="https://127.0.0.1:33691/openapi/v3?timeout=32s" status="200 OK" milliseconds=4
-I1215 23:59:18.087545   12435 round_trippers.go:632] "Response" verb="GET" url="https://127.0.0.1:33691/openapi/v3/apis/apps/v1?hash=3258B508CA72C63031127189C429705647D1C110F058E1507D3368B991153B5718529C08BE77691909E8AF19631583E8A0263E8B2E5B834C9E6E427E66C0F3A6&timeout=32s" status="200 OK" milliseconds=2
-I1215 23:59:18.103619   12435 round_trippers.go:632] "Response" verb="GET" url="https://127.0.0.1:33691/apis/apps/v1/namespaces/demo/deployments/hello" status="200 OK" milliseconds=1
-I1215 23:59:18.127960   12435 apply.go:548] Running apply post-processor function
+I1216 00:06:26.323000   14233 cmd.go:527] kubectl command headers turned on
+I1216 00:06:26.327596   14233 loader.go:402] Config loaded from file:  /home/runner/.kube/config
+I1216 00:06:26.327688   14233 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+I1216 00:06:26.327694   14233 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+I1216 00:06:26.327697   14233 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+I1216 00:06:26.327699   14233 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+I1216 00:06:26.327701   14233 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+I1216 00:06:26.331674   14233 round_trippers.go:632] "Response" verb="GET" url="https://127.0.0.1:40525/openapi/v3?timeout=32s" status="200 OK" milliseconds=3
+I1216 00:06:26.334248   14233 round_trippers.go:632] "Response" verb="GET" url="https://127.0.0.1:40525/openapi/v3/apis/apps/v1?hash=3258B508CA72C63031127189C429705647D1C110F058E1507D3368B991153B5718529C08BE77691909E8AF19631583E8A0263E8B2E5B834C9E6E427E66C0F3A6&timeout=32s" status="200 OK" milliseconds=2
+I1216 00:06:26.348706   14233 round_trippers.go:632] "Response" verb="GET" url="https://127.0.0.1:40525/apis/apps/v1/namespaces/demo/deployments/hello" status="200 OK" milliseconds=1
+I1216 00:06:26.369048   14233 apply.go:548] Running apply post-processor function

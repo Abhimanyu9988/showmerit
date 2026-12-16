@@ -11,7 +11,7 @@ second_apply_said	deployment.apps/hello unchanged
 second_apply_writes	none
 second_apply_pods_replaced	0
 change_said	deployment.apps/hello configured
-change_writes	none
+change_writes	PATCH
 change_pods_replaced	3
 change_replicasets	0 and 3
 controller_off_said	deployment.apps/no-controller created
@@ -25,6 +25,7 @@ kubelet_off_after_20s	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_r
 kubelet_back_on	deployments=1 replicasets=1 pods=3 pods_with_node=3 pods_running=3
 deleted_pod_after	deployments=1 replicasets=2 pods=3 pods_with_node=3 pods_running=3
 new_pods_made	1
+api_off_web_page_status	200
 api_off_exit	1
 api_off_refused	yes
 api_off_web_containers_before	12

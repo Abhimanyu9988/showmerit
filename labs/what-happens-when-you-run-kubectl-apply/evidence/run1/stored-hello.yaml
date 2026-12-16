@@ -5,7 +5,7 @@ metadata:
     deployment.kubernetes.io/revision: "1"
     kubectl.kubernetes.io/last-applied-configuration: |
       {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"hello","namespace":"demo"},"spec":{"replicas":3,"selector":{"matchLabels":{"app":"hello"}},"template":{"metadata":{"labels":{"app":"hello"}},"spec":{"containers":[{"image":"nginx:1.28-alpine","name":"web"}]}}}}
-  creationTimestamp: "2026-12-15T23:58:27Z"
+  creationTimestamp: "2026-12-16T00:05:19Z"
   generation: 1
   managedFields:
   - apiVersion: apps/v1
@@ -48,7 +48,7 @@ metadata:
             f:terminationGracePeriodSeconds: {}
     manager: kubectl-client-side-apply
     operation: Update
-    time: "2026-12-15T23:58:27Z"
+    time: "2026-12-16T00:05:19Z"
   - apiVersion: apps/v1
     fieldsType: FieldsV1
     fieldsV1:
@@ -82,11 +82,11 @@ metadata:
     manager: kube-controller-manager
     operation: Update
     subresource: status
-    time: "2026-12-15T23:58:30Z"
+    time: "2026-12-16T00:05:21Z"
   name: hello
   namespace: demo
-  resourceVersion: "548"
-  uid: 096d30b0-c885-44b5-8403-2b92ae5d8f4c
+  resourceVersion: "509"
+  uid: 2dbd5ef1-d5ef-46b5-b093-8acf7f51c81f
 spec:
   progressDeadlineSeconds: 600
   replicas: 3
@@ -119,14 +119,14 @@ spec:
 status:
   availableReplicas: 3
   conditions:
-  - lastTransitionTime: "2026-12-15T23:58:30Z"
-    lastUpdateTime: "2026-12-15T23:58:30Z"
+  - lastTransitionTime: "2026-12-16T00:05:21Z"
+    lastUpdateTime: "2026-12-16T00:05:21Z"
     message: Deployment has minimum availability.
     reason: MinimumReplicasAvailable
     status: "True"
     type: Available
-  - lastTransitionTime: "2026-12-15T23:58:27Z"
-    lastUpdateTime: "2026-12-15T23:58:30Z"
+  - lastTransitionTime: "2026-12-16T00:05:19Z"
+    lastUpdateTime: "2026-12-16T00:05:21Z"
     message: ReplicaSet "hello-7844595d5" has successfully progressed.
     reason: NewReplicaSetAvailable
     status: "True"

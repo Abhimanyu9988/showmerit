@@ -1,5 +1,5 @@
 /registry/deployments/demo/hello
-/registry/pods/demo/hello-7844595d5-5lxck
-/registry/pods/demo/hello-7844595d5-nvdvl
-/registry/pods/demo/hello-7844595d5-wrf8s
+/registry/pods/demo/hello-7844595d5-l6ttz
+/registry/pods/demo/hello-7844595d5-lq7bb
+/registry/pods/demo/hello-7844595d5-xhzxn
 /registry/replicasets/demo/hello-7844595d5
