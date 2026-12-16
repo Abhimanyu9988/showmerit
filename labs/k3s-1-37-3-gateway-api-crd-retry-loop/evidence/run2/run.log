@@ -13,275 +13,61 @@ deployment.apps/shop created
 service/shop created
 gateway.gateway.networking.k8s.io/shop created
 httproute.gateway.networking.k8s.io/shop created
-kubernetesgateway	httproute-shop-shop-gw-shop-shop-ep-web-0-a7777e06d73e7b146716@kubernetesgateway	enabled
-kubernetescrd	kube-system-traefik-dashboard-44c2228aee1a0ea7420c@kubernetescrd	enabled
-internal	ping@internal	enabled
-internal	prometheus@internal	enabled
-case	step	revision	state	loop_revs	loop_secs	crd_bundle	crd_uid	gatewayclasses	gateways	httproutes	http	spec_forceConflicts
-base	on v1.37.2-k3s1	1	deployed	0	16	v1.6.3	5802df50	1	2	1	200	true
-
-== 2. the same cluster on v1.37.3-k3s1, watched for 600 s
----
-apiVersion: helm.cattle.io/v1
-kind: HelmChart
-metadata:
-  name: gateway-api-crd
-  namespace: kube-system
-spec:
-  forceConflicts: true
-  failurePolicy: retry
-  takeOwnership: true
-  chart: https://%{KUBERNETES_API}%/static/charts/gateway-api-crd-1.7.1.tgz
-+ helm repo remove stable
-Error: no repositories configured
-+ [[ deployed =~ ^(pending-install|pending-upgrade|pending-rollback|superseded|uninstalling)$ ]]
-+ [[ deployed =~ ^deployed$ ]]
-+ helm mapkubeapis gateway-api-crd --namespace kube-system
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
-level=WARN msg="upgrade failed" name=gateway-api-crd error="invalid client update option(s): forceConflicts enabled when serverSideApply disabled"
-Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-+ helm repo remove stable
-Error: no repositories configured
-+ helm repo remove stable
-Error: no repositories configured
-Helm says: Upgrade "gateway-api-crd" failed: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-secs	revision	db_kb	wal_kb	http	cpu_cores_since_last
-awk: cmd. line:1: BEGIN{d=1797424851-1797424850; printf "%.2f", d>0 ? (148913290-148898684)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-1	13	55688	14939	200	
-awk: cmd. line:1: BEGIN{d=1797424882-1797424851; printf "%.2f", d>0 ? (196155449-148913290)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-32	17	67580	14939	200	
-awk: cmd. line:1: BEGIN{d=1797424914-1797424882; printf "%.2f", d>0 ? (238318398-196155449)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-64	22	82432	14939	200	
-awk: cmd. line:1: BEGIN{d=1797424945-1797424914; printf "%.2f", d>0 ? (283873156-238318398)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-95	26	94316	14939	200	
-awk: cmd. line:1: BEGIN{d=1797424977-1797424945; printf "%.2f", d>0 ? (326726326-283873156)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-127	31	109212	14939	200	
-awk: cmd. line:1: BEGIN{d=1797425008-1797424977; printf "%.2f", d>0 ? (371817951-326726326)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-158	35	121096	14939	200	
-awk: cmd. line:1: BEGIN{d=1797425040-1797425008; printf "%.2f", d>0 ? (414483649-371817951)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-190	40	135952	14939	200	
-awk: cmd. line:1: BEGIN{d=1797425071-1797425040; printf "%.2f", d>0 ? (460850927-414483649)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-221	44	147836	14939	200	
-awk: cmd. line:1: BEGIN{d=1797425103-1797425071; printf "%.2f", d>0 ? (504701370-460850927)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-253	49	162692	14939	200	
-awk: cmd. line:1: BEGIN{d=1797425134-1797425103; printf "%.2f", d>0 ? (550319903-504701370)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-284	53	174604	14939	200	
-awk: cmd. line:1: BEGIN{d=1797425166-1797425134; printf "%.2f", d>0 ? (593109992-550319903)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-316	58	189460	14939	200	
-awk: cmd. line:1: BEGIN{d=1797425197-1797425166; printf "%.2f", d>0 ? (639432048-593109992)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-347	62	201344	14939	200	
-awk: cmd. line:1: BEGIN{d=1797425229-1797425197; printf "%.2f", d>0 ? (681748580-639432048)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-379	67	216200	14939	200	
-awk: cmd. line:1: BEGIN{d=1797425261-1797425229; printf "%.2f", d>0 ? (727338484-681748580)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-411	71	228092	14939	200	
-awk: cmd. line:1: BEGIN{d=1797425292-1797425261; printf "%.2f", d>0 ? (770270629-727338484)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-442	76	242980	14939	200	
-awk: cmd. line:1: BEGIN{d=1797425324-1797425292; printf "%.2f", d>0 ? (816258120-770270629)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-474	80	254868	14939	200	
-awk: cmd. line:1: BEGIN{d=1797425355-1797425324; printf "%.2f", d>0 ? (858015797-816258120)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-505	85	269740	14939	200	
-awk: cmd. line:1: BEGIN{d=1797425387-1797425355; printf "%.2f", d>0 ? (902794889-858015797)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-537	89	272764	118071	200	
-awk: cmd. line:1: BEGIN{d=1797425418-1797425387; printf "%.2f", d>0 ? (945976224-902794889)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-568	94	272764	118071	200	
-awk: cmd. line:1: BEGIN{d=1797425450-1797425418; printf "%.2f", d>0 ? (990896957-945976224)/1e6/d : 0}
-awk: cmd. line:1:                                                   ^ syntax error
-600	98	272764	118071	200	
-loop: 85 failed tries in 601 s, one every 7.1 s; 1.41 CPU cores on average
-{"v":1,"s":"deployed"}
-{"v":91,"s":"failed"}
-{"v":92,"s":"failed"}
-{"v":93,"s":"failed"}
-{"v":94,"s":"failed"}
-{"v":95,"s":"failed"}
-{"v":96,"s":"failed"}
-{"v":97,"s":"failed"}
-{"v":98,"s":"failed"}
-{"v":99,"s":"failed"}
-NAME              REPO   CHART                                                                        VERSION   TARGETNAMESPACE   BOOTSTRAP   FAILED   JOB
-gateway-api-crd          https://%{KUBERNETES_API}%/static/charts/gateway-api-crd-1.7.1.tgz                                                   False    helm-install-gateway-api-crd
-traefik                  https://%{KUBERNETES_API}%/static/charts/traefik-42.4.101+up42.4.1.tgz                                               False    helm-install-traefik
-traefik-crd              https://%{KUBERNETES_API}%/static/charts/traefik-crd-41.6.101+up42.4.1.tgz                                           False    helm-install-traefik-crd
-loop	on v1.37.3-k3s1	103	failed	4	32	v1.6.3	5802df50	1	2	1	200	true
-
-== patch
-patch	before	109	failed	0	3	v1.6.3	5802df50	1	2	1	200	true
-helmchart.helm.cattle.io/gateway-api-crd patched
-patch	after	111	deployed	0	42	v1.7.0	5802df50	1	2	1	200	false
-+ helm repo remove stable
-Error: no repositories configured
-+ [[ failed =~ ^deployed$ ]]
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=tr
-level=WARN msg="upgrade failed" name=gateway-api-crd error="invalid client update option(s): forceConflicts enabled when serverSideApply disabled"
-Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=fa
-STATUS: deployed
-REVISION: 111
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7
-{"v":109,"s":"failed"}
-{"v":110,"s":"failed"}
-{"v":111,"s":"deployed"}
-patch	after a restart	123	failed	6	43	v1.7.0	5802df50	1	2	1	200	true
-
-== skip-only
-skip-only	before	109	failed	0	4	v1.6.3	5802df50	1	2	1	200	true
-created gateway-api-crd.yaml.skip
-   not deployed after 2 minutes
-skip-only	after	148	failed	5	43	v1.6.3	5802df50	1	2	1	200	true
-+ helm repo remove stable
-Error: no repositories configured
-+ [[ failed =~ ^deployed$ ]]
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=tr
-level=WARN msg="upgrade failed" name=gateway-api-crd error="invalid client update option(s): forceConflicts enabled when serverSideApply disabled"
-Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-level=WARN msg="upgrade failed" name=gateway-api-crd error="invalid client update option(s): for
-{"v":147,"s":"failed"}
-{"v":148,"s":"failed"}
-{"v":149,"s":"failed"}
-
-== skip-and-patch
-skip-and-patch	before	109	failed	0	2	v1.6.3	5802df50	1	2	1	200	true
-created gateway-api-crd.yaml.skip
-helmchart.helm.cattle.io/gateway-api-crd patched
-skip-and-patch	after	111	deployed	0	42	v1.7.0	5802df50	1	2	1	200	false
-+ helm repo remove stable
-Error: no repositories configured
-+ [[ failed =~ ^deployed$ ]]
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=fa
-STATUS: deployed
-REVISION: 111
-+ helm 
-{"v":109,"s":"failed"}
-{"v":110,"s":"failed"}
-{"v":111,"s":"deployed"}
-skip-and-patch	after a restart	111	deployed	0	42	v1.7.0	5802df50	1	2	1	200	false
-
-== config-retry
-config-retry	before	109	failed	0	3	v1.6.3	5802df50	1	2	1	200	true
-helmchartconfig.helm.cattle.io/gateway-api-crd created
-{"failurePolicy":"retry","forceConflicts":false}
-config-retry	after	111	deployed	0	42	v1.7.0	5802df50	1	2	1	200	true
-+ helm repo remove stable
-Error: no repositories configured
-+ [[ failed =~ ^deployed$ ]]
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=tr
-level=WARN msg="upgrade failed" name=gateway-api-crd error="invalid client update option(s): forceConflicts enabled when serverSideApply disabled"
-Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=fa
-STATUS: deployed
-REVISION: 111
-Error:
-{"v":109,"s":"failed"}
-{"v":110,"s":"failed"}
-{"v":111,"s":"deployed"}
-no loop: 0.06 CPU cores on average over 181 s
-227540 212212
-config-retry	after a restart	111	deployed	0	42	v1.7.0	5802df50	1	2	1	200	true
-
-== config-no-policy
-config-no-policy	before	109	failed	0	3	v1.6.3	5802df50	1	2	1	200	true
-helmchartconfig.helm.cattle.io/gateway-api-crd created
-{"failurePolicy":"reinstall","forceConflicts":false}
-config-no-policy	after	1	deployed	0	41	v1.7.0	5802df50	1	2	1	200	true
-+ helm repo remove stable
-Error: no repositories configured
-+ [[ failed =~ ^deployed$ ]]
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=tr
-level=WARN msg="upgrade failed" name=gateway-api-crd error="invalid client update option(s): forceConflicts enabled when serverSideApply disabled"
-Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-+ helm uninstall gateway-api-crd --namespace kube-system --wait
-release "gateway-api-crd" uninstalled
-Deleted
-+ echo Deleted
-+ helm install --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=8E6B4C74C8C1C80C7456074201FB906E53EEB50424645D36A3EB2D247370A0F --server-side=false --force-conflicts=fa
-STATUS: deployed
-REVISION: 1
-Error: no 
-{"v":1,"s":"deployed"}
-NAME                                             CONTROLLER                      ACCEPTED   AGE
-gatewayclass.gateway.networking.k8s.io/traefik   traefik.io/gateway-controller   True       35m
+NAMESPACE     NAME                                          READY   STATUS      RESTARTS   AGE
+kube-system   pod/coredns-577d995dff-twvz8                  1/1     Running     0          41s
+kube-system   pod/helm-install-gateway-api-crd-5zvqf        0/1     Completed   0          41s
+kube-system   pod/helm-install-traefik-crd-4n5h8            0/1     Completed   0          41s
+kube-system   pod/helm-install-traefik-sn6h8                0/1     Completed   0          19s
+kube-system   pod/local-path-provisioner-56c6584955-hhxft   1/1     Running     0          41s
+kube-system   pod/metrics-server-778c4649b4-4tpj6           1/1     Running     0          41s
+kube-system   pod/svclb-traefik-3668ad93-5d57s              2/2     Running     0          26s
+kube-system   pod/traefik-8598c58f68-5wf8v                  1/1     Running     0          18s
+shop          pod/shop-f54bf7d8-clt2h                       1/1     Running     0          17s
 
 NAMESPACE     NAME                                                CLASS     ADDRESS        PROGRAMMED   AGE
-kube-system   gateway.gateway.networking.k8s.io/traefik-gateway   traefik   172.31.99.10   True         35m
-shop          gateway.gateway.networking.k8s.io/shop              traefik   172.31.99.10   True         35m
+kube-system   gateway.gateway.networking.k8s.io/traefik-gateway   traefik   172.31.99.10   True         18s
+shop          gateway.gateway.networking.k8s.io/shop              traefik   172.31.99.10   True         17s
 
 NAMESPACE   NAME                                       HOSTNAMES          AGE
-shop        httproute.gateway.networking.k8s.io/shop   ["shop.example"]   35m
-config-no-policy	after a restart	1	deployed	0	40	v1.7.0	5802df50	1	2	1	200	true
-
-== disable: the looping cluster started with --disable=gateway-api-crd
-disable	before	110	failed	1	2	v1.6.3	5802df50	1	2	1	200	true
-disable	after	0	none	0	40	v1.6.3	5802df50	1	2	1	200	-
-NAME                                             CONTROLLER                      ACCEPTED   AGE
-gatewayclass.gateway.networking.k8s.io/traefik   traefik.io/gateway-controller   True       39m
-
-NAMESPACE     NAME                                                CLASS     ADDRESS        PROGRAMMED   AGE
-kube-system   gateway.gateway.networking.k8s.io/traefik-gateway   traefik   172.31.99.10   True         39m
-shop          gateway.gateway.networking.k8s.io/shop              traefik   172.31.99.10   True         39m
-
-NAMESPACE   NAME                                       HOSTNAMES          AGE
-shop        httproute.gateway.networking.k8s.io/shop   ["shop.example"]   39m
-
-== fixed: the looping cluster upgraded to v1.37.4-rc3-k3s1
-fixed	after	108	deployed	0	42	v1.7.0	5802df50	1	2	1	200	true
-+ helm repo remove stable
-Error: no repositories configured
-+ [[ failed =~ ^deployed$ ]]
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=DF27284FF22F34B4137533BDF38DC479B7E4CD56038B279049F60592703476B --server-side=false --force-conflicts=fa
-STATUS: deployed
-REVISION: 108
-+ helm 
-
-== fresh: a new cluster installed on v1.37.3-k3s1
-fresh	after	1	deployed	0	41	v1.7.0	9431dca8	0	0	0	404	true
-+ helm repo remove stable
-Error: no repositories configured
-Error: release: not found
-+ helm install --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=tr
-STATUS: deployed
-REVISION: 1
-+ helm install --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9
-Helm says: Install complete
-
-== all rows
-case              step             revision  state     loop_revs  loop_secs  crd_bundle  crd_uid   gatewayclasses  gateways  httproutes  http  spec_forceConflicts
-base              on v1.37.2-k3s1  1         deployed  0          16         v1.6.3      5802df50  1               2         1           200   true
-loop              on v1.37.3-k3s1  103       failed    4          32         v1.6.3      5802df50  1               2         1           200   true
-patch             before           109       failed    0          3          v1.6.3      5802df50  1               2         1           200   true
-patch             after            111       deployed  0          42         v1.7.0      5802df50  1               2         1           200   false
-patch             after a restart  123       failed    6          43         v1.7.0      5802df50  1               2         1           200   true
-skip-only         before           109       failed    0          4          v1.6.3      5802df50  1               2         1           200   true
-skip-only         after            148       failed    5          43         v1.6.3      5802df50  1               2         1           200   true
-skip-and-patch    before           109       failed    0          2          v1.6.3      5802df50  1               2         1           200   true
-skip-and-patch    after            111       deployed  0          42         v1.7.0      5802df50  1               2         1           200   false
-skip-and-patch    after a restart  111       deployed  0          42         v1.7.0      5802df50  1               2         1           200   false
-config-retry      before           109       failed    0          3          v1.6.3      5802df50  1               2         1           200   true
-config-retry      after            111       deployed  0          42         v1.7.0      5802df50  1               2         1           200   true
-config-retry      after a restart  111       deployed  0          42         v1.7.0      5802df50  1               2         1           200   true
-config-no-policy  before           109       failed    0          3          v1.6.3      5802df50  1               2         1           200   true
-config-no-policy  after            1         deployed  0          41         v1.7.0      5802df50  1               2         1           200   true
-config-no-policy  after a restart  1         deployed  0          40         v1.7.0      5802df50  1               2         1           200   true
-disable           before           110       failed    1          2          v1.6.3      5802df50  1               2         1           200   true
-disable           after            0         none      0          40         v1.6.3      5802df50  1               2         1           200   -
-fixed             after            108       deployed  0          42         v1.7.0      5802df50  1               2         1           200   true
-fresh             after            1         deployed  0          41         v1.7.0      9431dca8  0               0         0           404   true
-CHECK PASSED: the loop was reproduced and every way out was tried
+shop        httproute.gateway.networking.k8s.io/shop   ["shop.example"]   17s
+CHECK FAILED: the app doesn't answer through its Gateway
+I1216 13:25:37.489188      55 resource_quota_monitor.go:229] "QuotaMonitor created object count evaluator" resource="backendtlspolicies.gateway.networking.k8s.io"
+I1216 13:25:37.489211      55 resource_quota_monitor.go:229] "QuotaMonitor created object count evaluator" resource="uplinks.hub.traefik.io"
+I1216 13:25:37.489227      55 resource_quota_monitor.go:229] "QuotaMonitor created object count evaluator" resource="apiportalauths.hub.traefik.io"
+I1216 13:25:37.489236      55 resource_quota_monitor.go:229] "QuotaMonitor created object count evaluator" resource="ingressroutes.traefik.io"
+I1216 13:25:37.489244      55 resource_quota_monitor.go:229] "QuotaMonitor created object count evaluator" resource="tlsstores.traefik.io"
+I1216 13:25:37.489252      55 resource_quota_monitor.go:229] "QuotaMonitor created object count evaluator" resource="middlewaretcps.traefik.io"
+I1216 13:25:37.489266      55 resource_quota_monitor.go:229] "QuotaMonitor created object count evaluator" resource="listenersets.gateway.networking.k8s.io"
+I1216 13:25:37.489274      55 resource_quota_monitor.go:229] "QuotaMonitor created object count evaluator" resource="serverstransports.traefik.io"
+I1216 13:25:37.489291      55 resource_quota_monitor.go:229] "QuotaMonitor created object count evaluator" resource="ingressroutetcps.traefik.io"
+I1216 13:25:37.489314      55 resource_quota_monitor.go:229] "QuotaMonitor created object count evaluator" resource="referencegrants.gateway.networking.k8s.io"
+I1216 13:25:37.489322      55 resource_quota_monitor.go:229] "QuotaMonitor created object count evaluator" resource="managedapplications.hub.traefik.io"
+I1216 13:25:37.489504      55 shared_informer.go:524] "Waiting for caches to sync"
+I1216 13:25:38.595444      55 shared_informer.go:524] "Waiting for caches to sync"
+I1216 13:25:38.690595      55 shared_informer.go:531] "Caches are synced"
+I1216 13:25:39.696074      55 shared_informer.go:531] "Caches are synced"
+I1216 13:25:43.193366      55 server.go:177] "Pod update broadcasted" podUID="de3020f1-a38f-49f9-9474-accf1a9375c1" type="MODIFIED"
+time="2026-12-16T13:25:43Z" level=info msg="Event occurred" apiVersion=v1 fieldPath= kind=Service logger=service-lb-controller message="Updated LoadBalancer with new IPs: [172.31.99.10] -> [172.31.99.10]" object=kube-system/traefik reason=UpdatedLoadBalancer type=Normal
+I1216 13:25:43.211415      55 server.go:177] "Pod update broadcasted" podUID="14c3048f-f0c0-4ef6-9256-6af36e407acf" type="MODIFIED"
+E1216 13:25:43.221547      55 replica_set.go:640] "Unhandled Error" err="sync \"kube-system/traefik-68df944ff7\" failed with read version: 941 is not as new as written version: 946 for group resource replicasets.apps" logger="UnhandledError"
+time="2026-12-16T13:25:43Z" level=info msg="Event occurred" apiVersion=v1 fieldPath= kind=Service logger=service-lb-controller message="Updated LoadBalancer with new IPs: [172.31.99.10] -> [172.31.99.10]" object=kube-system/traefik reason=UpdatedLoadBalancer type=Normal
+I1216 13:25:43.291186      55 server.go:177] "Pod update broadcasted" podUID="14c3048f-f0c0-4ef6-9256-6af36e407acf" type="MODIFIED"
+time="2026-12-16T13:25:43Z" level=info msg="Event occurred" apiVersion=v1 fieldPath= kind=Service logger=service-lb-controller message="Updated LoadBalancer with new IPs: [172.31.99.10] -> [172.31.99.10]" object=kube-system/traefik reason=UpdatedLoadBalancer type=Normal
+I1216 13:25:43.452945      55 reconciler_common.go:163] "operationExecutor.UnmountVolume started for volume \"kubernetes.io/empty-dir/14c3048f-f0c0-4ef6-9256-6af36e407acf-tmp\" (UniqueName: \"kubernetes.io/empty-dir/14c3048f-f0c0-4ef6-9256-6af36e407acf-tmp\") pod \"14c3048f-f0c0-4ef6-9256-6af36e407a
+I1216 13:25:43.452970      55 reconciler_common.go:163] "operationExecutor.UnmountVolume started for volume \"kubernetes.io/empty-dir/14c3048f-f0c0-4ef6-9256-6af36e407acf-data\" (UniqueName: \"kubernetes.io/empty-dir/14c3048f-f0c0-4ef6-9256-6af36e407acf-data\") pod \"14c3048f-f0c0-4ef6-9256-6af36e40
+I1216 13:25:43.452986      55 reconciler_common.go:163] "operationExecutor.UnmountVolume started for volume \"kubernetes.io/projected/14c3048f-f0c0-4ef6-9256-6af36e407acf-kube-api-access-rxztw\" (UniqueName: \"kubernetes.io/projected/14c3048f-f0c0-4ef6-9256-6af36e407acf-kube-api-access-rxztw\") pod 
+I1216 13:25:43.453210      55 operation_generator.go:791] UnmountVolume.TearDown succeeded for volume "kubernetes.io/empty-dir/14c3048f-f0c0-4ef6-9256-6af36e407acf-tmp" pod "14c3048f-f0c0-4ef6-9256-6af36e407acf" (UID: "14c3048f-f0c0-4ef6-9256-6af36e407acf"). InnerVolumeSpecName "tmp". PluginName "ku
+I1216 13:25:43.453242      55 operation_generator.go:791] UnmountVolume.TearDown succeeded for volume "kubernetes.io/empty-dir/14c3048f-f0c0-4ef6-9256-6af36e407acf-data" pod "14c3048f-f0c0-4ef6-9256-6af36e407acf" (UID: "14c3048f-f0c0-4ef6-9256-6af36e407acf"). InnerVolumeSpecName "data". PluginName "
+I1216 13:25:43.453901      55 operation_generator.go:791] UnmountVolume.TearDown succeeded for volume "kubernetes.io/projected/14c3048f-f0c0-4ef6-9256-6af36e407acf-kube-api-access-rxztw" pod "14c3048f-f0c0-4ef6-9256-6af36e407acf" (UID: "14c3048f-f0c0-4ef6-9256-6af36e407acf"). InnerVolumeSpecName "ku
+I1216 13:25:43.553528      55 reconciler_common.go:299] "Volume detached for volume \"tmp\" (UniqueName: \"kubernetes.io/empty-dir/14c3048f-f0c0-4ef6-9256-6af36e407acf-tmp\") on node \"node1\" DevicePath \"\""
+I1216 13:25:43.553544      55 reconciler_common.go:299] "Volume detached for volume \"data\" (UniqueName: \"kubernetes.io/empty-dir/14c3048f-f0c0-4ef6-9256-6af36e407acf-data\") on node \"node1\" DevicePath \"\""
+I1216 13:25:43.553550      55 reconciler_common.go:299] "Volume detached for volume \"kube-api-access-rxztw\" (UniqueName: \"kubernetes.io/projected/14c3048f-f0c0-4ef6-9256-6af36e407acf-kube-api-access-rxztw\") on node \"node1\" DevicePath \"\""
+I1216 13:25:44.213460      55 scope.go:118] "RemoveContainer" containerID="886a2142051f2dd117466f1b88d3632db595361708941b5958551a59fea3e668"
+E1216 13:25:44.213533      55 kubelet_pods.go:2214] "failed to read memory cgroup config for the pod" err="failed to read memory.max for cgroup /sys/fs/cgroup/kubepods/besteffort/pod14c3048f-f0c0-4ef6-9256-6af36e407acf: openat2 /sys/fs/cgroup/kubepods/besteffort/pod14c3048f-f0c0-4ef6-9256-6af36e407a
+E1216 13:25:44.213561      55 kubelet_pods.go:2219] "failed to read memory cgroup limits for the pod" err="failed to read cpu.max file for cgroup /sys/fs/cgroup/kubepods/besteffort/pod14c3048f-f0c0-4ef6-9256-6af36e407acf: openat2 /sys/fs/cgroup/kubepods/besteffort/pod14c3048f-f0c0-4ef6-9256-6af36e40
+I1216 13:25:44.213682      55 server.go:177] "Pod update broadcasted" podUID="14c3048f-f0c0-4ef6-9256-6af36e407acf" type="MODIFIED"
+I1216 13:25:44.213897      55 server.go:190] "Pod removed broadcasted" podUID="14c3048f-f0c0-4ef6-9256-6af36e407acf"
+I1216 13:25:44.216754      55 scope.go:118] "RemoveContainer" containerID="886a2142051f2dd117466f1b88d3632db595361708941b5958551a59fea3e668"
+E1216 13:25:44.217050      55 remote_runtime.go:657] "ContainerStatus from runtime service failed" err="rpc error: code = NotFound desc = an error occurred when try to find container \"886a2142051f2dd117466f1b88d3632db595361708941b5958551a59fea3e668\": not found" containerID="886a2142051f2dd117466f1
+I1216 13:25:44.217070      55 pod_container_deletor.go:56] "DeleteContainer returned error" containerID={"Type":"containerd","ID":"886a2142051f2dd117466f1b88d3632db595361708941b5958551a59fea3e668"} err="failed to get container status \"886a2142051f2dd117466f1b88d3632db595361708941b5958551a59fea3e668
+I1216 13:25:46.093392      55 kubelet_volumes.go:161] "Cleaned up orphaned pod volumes dir" podUID="14c3048f-f0c0-4ef6-9256-6af36e407acf" path="/var/lib/kubelet/pods/14c3048f-f0c0-4ef6-9256-6af36e407acf/volumes"

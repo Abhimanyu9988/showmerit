@@ -1,1 +1,0 @@
-loop: 103 failed tries in 627 s, one every 6.1 s; 1.32 CPU cores on average
