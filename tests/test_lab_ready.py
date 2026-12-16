@@ -22,6 +22,10 @@ with tempfile.TemporaryDirectory() as d:
     assert "cannot run here" in lab_ready.problems(root)[0]
     check.write_text('if [ -z "$X" ]; then\n  echo "Set CLAUDE_LAB_API_KEY"; exit 1\nfi\n')
     assert "cannot run here" in lab_ready.problems(root)[0]
+    check.write_text("docker logs app 2>&1 | grep -q started || exit 1\n")
+    assert "can miss a line" in lab_ready.problems(root)[0]
+    check.write_text("grep -q started <(docker logs app 2>&1) || exit 1\ndocker logs app | tail -3\n")
+    assert lab_ready.problems(root) == []
     check.write_text("echo ok\n")
     article.write_text(f"[proof]({link}evidence/sources.log)")
     assert lab_ready.problems(root) == ["a.md: links labs/a/evidence/sources.log, which isn't in this repo"]

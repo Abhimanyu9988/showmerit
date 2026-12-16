@@ -29,7 +29,12 @@ echo "== Fetching the agent and building the jar"
 docker run --rm -v "$PWD/c/out:/lab" "$PY_IMAGE" python -c "import urllib.request; urllib.request.urlretrieve('$AGENT_URL', '/lab/opentelemetry-javaagent.jar')"
 docker run --rm -v "$PWD/c/src:/src:ro" -v "$PWD/c/out:/lab" "$IMAGE" sh -c '
   set -e; mkdir -p /w/src/main/java/lab; cp /src/pom.xml /w/; cp /src/App.java /w/src/main/java/lab/; cd /w
-  mvn -q -B -DskipTests package; cp target/app.jar /lab/app.jar'
+  jar() { mvn -q -B -DskipTests "$@" package; }
+  # Maven Central turns busy addresses away (HTTP 429), so a failed build is tried once more with the Google copy of it.
+  jar > /tmp/first.log 2>&1 || { tail -n 3 /tmp/first.log | cut -c1-200; echo "Trying Google Cloud Storage mirror of Maven Central"
+    echo "<settings><mirrors><mirror><id>google</id><mirrorOf>central</mirrorOf><url>https://maven-central.storage-download.googleapis.com/maven2/</url></mirror></mirrors></settings>" > /tmp/mirror.xml
+    jar -U -s /tmp/mirror.xml; }
+  cp target/app.jar /lab/app.jar'
 ls -l c/out
 echo "$(grep -m1 -oE '[0-9a-f]{64}' k8s/00-build.yaml)  c/out/opentelemetry-javaagent.jar" | sha256sum -c -
 

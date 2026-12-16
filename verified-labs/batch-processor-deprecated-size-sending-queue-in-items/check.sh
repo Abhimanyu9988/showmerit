@@ -59,8 +59,8 @@ run() {   # config
   docker run -d --name relay --network lab -v "$PWD/c/conf:/conf:ro" -v "$PWD/c/out:/out" "$GATEWAY" --config=/conf/relay.yaml >/dev/null
   docker run -d --name gateway --network lab -v "$PWD/c/conf:/conf:ro" "$GATEWAY" "--config=/conf/$cfg" >/dev/null
   for n in gateway relay; do
-    for i in $(seq 1 30); do docker logs "$n" 2>&1 | grep -q 'Everything is ready' && break; sleep 1; done
-    docker logs "$n" 2>&1 | grep -q 'Everything is ready' || { docker logs "$n" 2>&1 | tail -20; fail "$n didn't start with $cfg"; }
+    for i in $(seq 1 30); do grep -q 'Everything is ready' <(docker logs "$n" 2>&1) && break; sleep 1; done
+    grep -q 'Everything is ready' <(docker logs "$n" 2>&1) || { docker logs "$n" 2>&1 | tail -20; fail "$n didn't start with $cfg"; }
   done
   docker run -d --name load --network lab "$LOADGEN" $(tr '\n' ' ' < c/load-args.txt) >/dev/null
   sleep 5

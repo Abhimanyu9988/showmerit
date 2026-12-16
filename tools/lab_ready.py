@@ -12,6 +12,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OURS = re.compile(r"https://github\.com/Abhimanyu9988/showmerit/(?:blob|tree)/main/([^)\s>\"'#?]+)")
 NEEDS_KEY = re.compile(r"\$\{?\w*(?:KEY|TOKEN)\b|\bset \w*(?:KEY|TOKEN)\b", re.I)
 
+# With pipefail, grep -q stops reading at the first match and the still-writing `logs` counts as a failure, so a long log
+# reads as "not there". 16 Dec 2026: a Java app that had started was called "didn't start", twice.
+LOGS_PIPE = re.compile(r"\blogs\b[^|#]*\|\s*grep -\w*q")
+
 
 def problems(root=ROOT):
     root, found = pathlib.Path(root), []
@@ -21,6 +25,9 @@ def problems(root=ROOT):
             if "exit 1" in line and NEEDS_KEY.search(line.split("CHECK FAILED")[0]) and "echo" in line and "CHECK FAILED" not in line \
                     and "cannot run here: " not in line:
                 found.append(f'{name}/check.sh: a missing key must print "cannot run here: <what it needs>" before exit 1')
+        for script in sorted(check.parent.glob("*.sh")):
+            if LOGS_PIPE.search(script.read_text()):
+                found.append(f"{name}/{script.name}: read logs with grep -q 'x' <(docker logs y 2>&1), because logs | grep -q can miss a line")
         for path in sorted(check.parent.rglob("*")):
             rel = path.relative_to(check.parent)
             if rel.parts[0] == "evidence" or path.name in (".gitignore", ".gitattributes", ".gitkeep") or path.is_dir():
