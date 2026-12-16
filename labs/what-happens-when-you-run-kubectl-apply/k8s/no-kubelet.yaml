@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: no-kubelet
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: no-kubelet
+  template:
+    metadata:
+      labels:
+        app: no-kubelet
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.28-alpine

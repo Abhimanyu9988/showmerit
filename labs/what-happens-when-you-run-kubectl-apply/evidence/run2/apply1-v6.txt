@@ -1,0 +1,13 @@
+I1216 00:05:28.787441   13494 cmd.go:527] kubectl command headers turned on
+I1216 00:05:28.792070   13494 loader.go:402] Config loaded from file:  /home/runner/.kube/config
+I1216 00:05:28.792171   13494 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+I1216 00:05:28.792177   13494 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+I1216 00:05:28.792180   13494 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+I1216 00:05:28.792187   13494 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+I1216 00:05:28.792189   13494 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+I1216 00:05:28.796283   13494 round_trippers.go:632] "Response" verb="GET" url="https://127.0.0.1:40525/openapi/v3?timeout=32s" status="200 OK" milliseconds=3
+I1216 00:05:28.797234   13494 round_trippers.go:632] "Response" verb="GET" url="https://127.0.0.1:40525/openapi/v3/apis/apps/v1?hash=3258B508CA72C63031127189C429705647D1C110F058E1507D3368B991153B5718529C08BE77691909E8AF19631583E8A0263E8B2E5B834C9E6E427E66C0F3A6&timeout=32s" status="200 OK" milliseconds=0
+I1216 00:05:28.816390   13494 round_trippers.go:632] "Response" verb="GET" url="https://127.0.0.1:40525/apis/apps/v1/namespaces/demo/deployments/hello" status="404 Not Found" milliseconds=1
+I1216 00:05:28.817812   13494 round_trippers.go:632] "Response" verb="GET" url="https://127.0.0.1:40525/api/v1/namespaces/demo" status="200 OK" milliseconds=1
+I1216 00:05:28.820107   13494 round_trippers.go:632] "Response" verb="POST" url="https://127.0.0.1:40525/apis/apps/v1/namespaces/demo/deployments?fieldManager=kubectl-client-side-apply&fieldValidation=Strict" status="201 Created" milliseconds=2
+I1216 00:05:28.820232   13494 apply.go:548] Running apply post-processor function

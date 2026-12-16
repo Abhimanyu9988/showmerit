@@ -1,0 +1,78 @@
+I1216 00:06:30.508159   12485 cmd.go:527] kubectl command headers turned on
+I1216 00:06:30.514574   12485 loader.go:402] Config loaded from file:  /home/runner/.kube/config
+I1216 00:06:30.514699   12485 envvar.go:172] "Feature gate default state" feature="InOrderInformers" enabled=true
+I1216 00:06:30.514712   12485 envvar.go:172] "Feature gate default state" feature="InformerResourceVersion" enabled=false
+I1216 00:06:30.514717   12485 envvar.go:172] "Feature gate default state" feature="WatchListClient" enabled=false
+I1216 00:06:30.514720   12485 envvar.go:172] "Feature gate default state" feature="ClientsAllowCBOR" enabled=false
+I1216 00:06:30.514723   12485 envvar.go:172] "Feature gate default state" feature="ClientsPreferCBOR" enabled=false
+I1216 00:06:30.515133   12485 client.go:46] "Request Body" body=""
+I1216 00:06:30.515185   12485 round_trippers.go:527] "Request" verb="GET" url="https://127.0.0.1:35609/openapi/v3?timeout=32s" headers=<
+	Accept: application/json, */*
+	User-Agent: kubectl/v1.34.1 (linux/amd64) kubernetes/93248f9
+ >
+I1216 00:06:30.519960   12485 round_trippers.go:632] "Response" status="200 OK" headers=<
+	Accept-Ranges: bytes
+	Audit-Id: 7bba3f4a-82f8-45c2-adb0-2a876721cff0
+	Cache-Control: no-cache, private
+	Content-Length: 10203
+	Content-Type: text/plain; charset=utf-8
+	Date: Wed, 16 Dec 2026 00:06:30 GMT
+	Last-Modified: Wed, 16 Dec 2026 00:06:30 GMT
+	X-Kubernetes-Pf-Flowschema-Uid: 291cc08b-85ba-4c5c-b048-1aa4b9e7e1bd
+	X-Kubernetes-Pf-Prioritylevel-Uid: 634d5345-f49a-4346-a3ac-7610ec52c95d
+ > milliseconds=4
+I1216 00:06:30.520446   12485 client.go:46] "Response Body" body="{\"paths\":{\".well-known/openid-configuration\":{\"serverRelativeURL\":\"/openapi/v3/.well-known/openid-configuration?hash=009A7F889A8EE44BF50F095EAAA8CA359AE42E0FAE8D801AE1F9BB8984F729127AF626930420EC653F97A1A1FCCF33A9F9794B439596B8341BBA39CD9A6B925A\"},\"api\":{\"serverRelativeURL\":\"/openapi/v3/api?hash=AFFA873A18CFE092F7CAEC7CC8183AE0FAC3F512FD875195487170FBC822E729166DB1FD54ECD66C64772213D83AC9C505CDD8919076F6A17F28CF87F0C90C16\"},\"api/v1\":{\"serverRelativeURL\":\"/openapi/v3/api/v1?hash=AAB28BA8462DC58345C746C7A171FCE7A269A1FF2C28BF2BBCA61955B02AF28884AE5B4B30290495E26E7322D34D1224BAA0819B8AA794D614094E91BE3A10E0\"},\"apis\":{\"serverRelativeURL\":\"/openapi/v3/apis?hash=144C42DCAE13B2FB3A68561CB79E64ADF5A44545C4210914B8708F92D8D6F068D077A5D4DA6A140C17ACC84BCA1D6C28FC1D7D31DDBE581CAE4CA798281EBE8B\"},\"apis/admissionregistration.k8s.io\":{\"serverRelativeURL\":\"/openapi/v3/apis/admissionregistration.k8s.io?hash=A562D556DE27CF86641BEAB3C910BB09EE4D4BCA73C6DAA0DBFC4D80EC4123B44CECC25E65252B5C64D14B5A7749FD5B201D38264690EB8B2B751D1 [truncated 9179 chars]"
+I1216 00:06:30.520684   12485 groupversion.go:75] "Request Body" body=""
+I1216 00:06:30.520729   12485 round_trippers.go:527] "Request" verb="GET" url="https://127.0.0.1:35609/openapi/v3/apis/apps/v1?hash=3258B508CA72C63031127189C429705647D1C110F058E1507D3368B991153B5718529C08BE77691909E8AF19631583E8A0263E8B2E5B834C9E6E427E66C0F3A6&timeout=32s" headers=<
+	Accept: application/json
+	User-Agent: kubectl/v1.34.1 (linux/amd64) kubernetes/93248f9
+ >
+I1216 00:06:30.523438   12485 round_trippers.go:632] "Response" status="200 OK" headers=<
+	Accept-Ranges: bytes
+	Audit-Id: da2673ed-148d-4a03-a404-8b8ced48f93a
+	Cache-Control: public, immutable
+	Content-Length: 665580
+	Content-Type: application/json
+	Date: Wed, 16 Dec 2026 00:05:19 GMT
+	Etag: "3258B508CA72C63031127189C429705647D1C110F058E1507D3368B991153B5718529C08BE77691909E8AF19631583E8A0263E8B2E5B834C9E6E427E66C0F3A6"
+	Expires: Thu, 16 Dec 2027 00:05:19 UTC
+	Last-Modified: Wed, 16 Dec 2026 00:04:53 GMT
+	Vary: Accept
+	X-From-Cache: 1
+	X-Kubernetes-Pf-Flowschema-Uid: 291cc08b-85ba-4c5c-b048-1aa4b9e7e1bd
+	X-Kubernetes-Pf-Prioritylevel-Uid: 634d5345-f49a-4346-a3ac-7610ec52c95d
+	X-Varied-Accept: application/json
+ > milliseconds=2
+I1216 00:06:30.527671   12485 groupversion.go:75] "Response Body" body="{\"openapi\":\"3.0.0\",\"info\":{\"title\":\"Kubernetes\",\"version\":\"1.34\"},\"paths\":{\"/apis/apps/v1/\":{\"get\":{\"tags\":[\"apps_v1\"],\"description\":\"get available resources\",\"operationId\":\"getAppsV1APIResources\",\"responses\":{\"200\":{\"description\":\"OK\",\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/io.k8s.apimachinery.pkg.apis.meta.v1.APIResourceList\"}},\"application/vnd.kubernetes.protobuf\":{\"schema\":{\"$ref\":\"#/components/schemas/io.k8s.apimachinery.pkg.apis.meta.v1.APIResourceList\"}},\"application/yaml\":{\"schema\":{\"$ref\":\"#/components/schemas/io.k8s.apimachinery.pkg.apis.meta.v1.APIResourceList\"}}}},\"401\":{\"description\":\"Unauthorized\"}}}},\"/apis/apps/v1/controllerrevisions\":{\"get\":{\"tags\":[\"apps_v1\"],\"description\":\"list or watch objects of kind ControllerRevision\",\"operationId\":\"listAppsV1ControllerRevisionForAllNamespaces\",\"responses\":{\"200\":{\"description\":\"OK\",\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/io.k8s.api.apps.v1.ControllerRevisionList\"}},\"application/json;stream=wat [truncated 664556 chars]"
+I1216 00:06:30.543300   12485 helper.go:105] "Request Body" body=""
+I1216 00:06:30.543339   12485 round_trippers.go:527] "Request" verb="GET" url="https://127.0.0.1:35609/apis/apps/v1/namespaces/demo/deployments/hello" headers=<
+	Accept: application/json
+	User-Agent: kubectl/v1.34.1 (linux/amd64) kubernetes/93248f9
+ >
+I1216 00:06:30.545090   12485 round_trippers.go:632] "Response" status="200 OK" headers=<
+	Audit-Id: 1e4124d2-d4d4-4d1a-8f55-8518400e67f0
+	Cache-Control: no-cache, private
+	Content-Length: 3344
+	Content-Type: application/json
+	Date: Wed, 16 Dec 2026 00:06:30 GMT
+	X-Kubernetes-Pf-Flowschema-Uid: 291cc08b-85ba-4c5c-b048-1aa4b9e7e1bd
+	X-Kubernetes-Pf-Prioritylevel-Uid: 634d5345-f49a-4346-a3ac-7610ec52c95d
+ > milliseconds=1
+I1216 00:06:30.545352   12485 helper.go:105] "Response Body" body="{\"kind\":\"Deployment\",\"apiVersion\":\"apps/v1\",\"metadata\":{\"name\":\"hello\",\"namespace\":\"demo\",\"uid\":\"2dbd5ef1-d5ef-46b5-b093-8acf7f51c81f\",\"resourceVersion\":\"509\",\"generation\":1,\"creationTimestamp\":\"2026-12-16T00:05:19Z\",\"annotations\":{\"deployment.kubernetes.io/revision\":\"1\",\"kubectl.kubernetes.io/last-applied-configuration\":\"{\\\"apiVersion\\\":\\\"apps/v1\\\",\\\"kind\\\":\\\"Deployment\\\",\\\"metadata\\\":{\\\"annotations\\\":{},\\\"name\\\":\\\"hello\\\",\\\"namespace\\\":\\\"demo\\\"},\\\"spec\\\":{\\\"replicas\\\":3,\\\"selector\\\":{\\\"matchLabels\\\":{\\\"app\\\":\\\"hello\\\"}},\\\"template\\\":{\\\"metadata\\\":{\\\"labels\\\":{\\\"app\\\":\\\"hello\\\"}},\\\"spec\\\":{\\\"containers\\\":[{\\\"image\\\":\\\"nginx:1.28-alpine\\\",\\\"name\\\":\\\"web\\\"}]}}}}\\n\"},\"managedFields\":[{\"manager\":\"kubectl-client-side-apply\",\"operation\":\"Update\",\"apiVersion\":\"apps/v1\",\"time\":\"2026-12-16T00:05:19Z\",\"fieldsType\":\"FieldsV1\",\"fieldsV1\":{\"f:metadata\":{\"f:annotations\":{\".\":{},\"f:kubectl.kubernetes.io/last-applied-configuration\":{}}},\"f:spec\":{\"f:progressDeadlineSeconds\":{},\"f:replicas\":{},\"f:revisionHistoryLimit\":{},\"f: [truncated 2320 chars]"
+I1216 00:06:30.575135   12485 helper.go:269] "Request Body" body="{\"metadata\":{\"annotations\":{\"kubectl.kubernetes.io/last-applied-configuration\":\"{\\\"apiVersion\\\":\\\"apps/v1\\\",\\\"kind\\\":\\\"Deployment\\\",\\\"metadata\\\":{\\\"annotations\\\":{},\\\"name\\\":\\\"hello\\\",\\\"namespace\\\":\\\"demo\\\"},\\\"spec\\\":{\\\"replicas\\\":3,\\\"selector\\\":{\\\"matchLabels\\\":{\\\"app\\\":\\\"hello\\\"}},\\\"template\\\":{\\\"metadata\\\":{\\\"labels\\\":{\\\"app\\\":\\\"hello\\\"}},\\\"spec\\\":{\\\"containers\\\":[{\\\"image\\\":\\\"nginx:1.29-alpine\\\",\\\"name\\\":\\\"web\\\"}]}}}}\\n\"}},\"spec\":{\"template\":{\"spec\":{\"$setElementOrder/containers\":[{\"name\":\"web\"}],\"containers\":[{\"image\":\"nginx:1.29-alpine\",\"name\":\"web\"}]}}}}"
+I1216 00:06:30.575199   12485 round_trippers.go:527] "Request" verb="PATCH" url="https://127.0.0.1:35609/apis/apps/v1/namespaces/demo/deployments/hello?fieldManager=kubectl-client-side-apply&fieldValidation=Strict" headers=<
+	Accept: application/json
+	Content-Type: application/strategic-merge-patch+json
+	User-Agent: kubectl/v1.34.1 (linux/amd64) kubernetes/93248f9
+ >
+I1216 00:06:30.581398   12485 round_trippers.go:632] "Response" status="200 OK" headers=<
+	Audit-Id: 9b013c3c-a849-4328-a794-0fe3b8000526
+	Cache-Control: no-cache, private
+	Content-Length: 3344
+	Content-Type: application/json
+	Date: Wed, 16 Dec 2026 00:06:30 GMT
+	X-Kubernetes-Pf-Flowschema-Uid: 291cc08b-85ba-4c5c-b048-1aa4b9e7e1bd
+	X-Kubernetes-Pf-Prioritylevel-Uid: 634d5345-f49a-4346-a3ac-7610ec52c95d
+ > milliseconds=6
+I1216 00:06:30.581496   12485 helper.go:269] "Response Body" body="{\"kind\":\"Deployment\",\"apiVersion\":\"apps/v1\",\"metadata\":{\"name\":\"hello\",\"namespace\":\"demo\",\"uid\":\"2dbd5ef1-d5ef-46b5-b093-8acf7f51c81f\",\"resourceVersion\":\"600\",\"generation\":2,\"creationTimestamp\":\"2026-12-16T00:05:19Z\",\"annotations\":{\"deployment.kubernetes.io/revision\":\"1\",\"kubectl.kubernetes.io/last-applied-configuration\":\"{\\\"apiVersion\\\":\\\"apps/v1\\\",\\\"kind\\\":\\\"Deployment\\\",\\\"metadata\\\":{\\\"annotations\\\":{},\\\"name\\\":\\\"hello\\\",\\\"namespace\\\":\\\"demo\\\"},\\\"spec\\\":{\\\"replicas\\\":3,\\\"selector\\\":{\\\"matchLabels\\\":{\\\"app\\\":\\\"hello\\\"}},\\\"template\\\":{\\\"metadata\\\":{\\\"labels\\\":{\\\"app\\\":\\\"hello\\\"}},\\\"spec\\\":{\\\"containers\\\":[{\\\"image\\\":\\\"nginx:1.29-alpine\\\",\\\"name\\\":\\\"web\\\"}]}}}}\\n\"},\"managedFields\":[{\"manager\":\"kube-controller-manager\",\"operation\":\"Update\",\"apiVersion\":\"apps/v1\",\"time\":\"2026-12-16T00:05:21Z\",\"fieldsType\":\"FieldsV1\",\"fieldsV1\":{\"f:metadata\":{\"f:annotations\":{\"f:deployment.kubernetes.io/revision\":{}}},\"f:status\":{\"f:availableReplicas\":{},\"f:conditions\":{\".\":{},\"k:{\\\"type\\\":\\\"Available\\\"}\":{\".\":{},\"f:lastTransiti [truncated 2320 chars]"
+I1216 00:06:30.581728   12485 apply.go:548] Running apply post-processor function

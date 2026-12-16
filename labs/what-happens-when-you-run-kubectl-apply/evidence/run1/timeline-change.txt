@@ -1,0 +1,46 @@
+epoch_ms=1797379587495
+     72 ms  Pod hello-7844595d5-l6ttz ADDED node=apply-story-control-plane phase=Running container=running ready=True
+     74 ms  Pod hello-7844595d5-lq7bb ADDED node=apply-story-control-plane phase=Running container=running ready=True
+     74 ms  Pod hello-7844595d5-xhzxn ADDED node=apply-story-control-plane phase=Running container=running ready=True
+     75 ms  Deployment hello ADDED wants=3 has=3 ready=3
+     81 ms  ReplicaSet hello-7844595d5 ADDED wants=3 has=3 ready=3
+   3087 ms  Deployment hello MODIFIED wants=3 has=3 ready=3
+   3095 ms  ReplicaSet hello-65d6596746 ADDED wants=1 has=0 ready=0
+   3103 ms  Pod hello-65d6596746-2g857 ADDED node=None phase=Pending container=none ready=False
+   3109 ms  ReplicaSet hello-65d6596746 MODIFIED wants=1 has=0 ready=0
+   3110 ms  Pod hello-65d6596746-2g857 MODIFIED node=apply-story-control-plane phase=Pending container=none ready=False
+   3124 ms  ReplicaSet hello-65d6596746 MODIFIED wants=1 has=1 ready=0
+   3124 ms  Pod hello-65d6596746-2g857 MODIFIED node=apply-story-control-plane phase=Pending container=waiting ready=False
+   3130 ms  Deployment hello MODIFIED wants=3 has=4 ready=3
+   5449 ms  Pod hello-65d6596746-2g857 MODIFIED node=apply-story-control-plane phase=Running container=running ready=True
+   5452 ms  ReplicaSet hello-65d6596746 MODIFIED wants=1 has=1 ready=1
+   5454 ms  ReplicaSet hello-7844595d5 MODIFIED wants=2 has=3 ready=3
+   5458 ms  Deployment hello MODIFIED wants=3 has=4 ready=4
+   5460 ms  Pod hello-7844595d5-xhzxn MODIFIED node=apply-story-control-plane phase=Running container=running ready=True
+   5464 ms  ReplicaSet hello-65d6596746 MODIFIED wants=2 has=1 ready=1
+   5470 ms  Pod hello-65d6596746-hzwf8 ADDED node=None phase=Pending container=none ready=False
+   5474 ms  Pod hello-65d6596746-hzwf8 MODIFIED node=apply-story-control-plane phase=Pending container=none ready=False
+   5476 ms  ReplicaSet hello-7844595d5 MODIFIED wants=2 has=2 ready=2
+   5485 ms  ReplicaSet hello-65d6596746 MODIFIED wants=2 has=2 ready=1
+   5495 ms  Pod hello-65d6596746-hzwf8 MODIFIED node=apply-story-control-plane phase=Pending container=waiting ready=False
+   5637 ms  Pod hello-7844595d5-xhzxn MODIFIED node=apply-story-control-plane phase=Succeeded container=terminated ready=False
+   6460 ms  Pod hello-7844595d5-xhzxn DELETED node=apply-story-control-plane phase=Succeeded container=terminated ready=False
+   6464 ms  Pod hello-65d6596746-hzwf8 MODIFIED node=apply-story-control-plane phase=Running container=running ready=True
+   6466 ms  ReplicaSet hello-65d6596746 MODIFIED wants=2 has=2 ready=2
+   6470 ms  ReplicaSet hello-7844595d5 MODIFIED wants=1 has=2 ready=2
+   6474 ms  Pod hello-7844595d5-l6ttz MODIFIED node=apply-story-control-plane phase=Running container=running ready=True
+   6480 ms  ReplicaSet hello-65d6596746 MODIFIED wants=3 has=2 ready=2
+   6487 ms  ReplicaSet hello-7844595d5 MODIFIED wants=1 has=1 ready=1
+   6488 ms  Pod hello-65d6596746-zs9mg ADDED node=None phase=Pending container=none ready=False
+   6494 ms  Pod hello-65d6596746-zs9mg MODIFIED node=apply-story-control-plane phase=Pending container=none ready=False
+   6508 ms  ReplicaSet hello-65d6596746 MODIFIED wants=3 has=3 ready=2
+   6508 ms  Pod hello-65d6596746-zs9mg MODIFIED node=apply-story-control-plane phase=Pending container=waiting ready=False
+   6621 ms  Pod hello-7844595d5-l6ttz MODIFIED node=apply-story-control-plane phase=Succeeded container=terminated ready=False
+   7464 ms  Pod hello-65d6596746-zs9mg MODIFIED node=apply-story-control-plane phase=Running container=running ready=True
+   7470 ms  ReplicaSet hello-65d6596746 MODIFIED wants=3 has=3 ready=3
+   7473 ms  ReplicaSet hello-7844595d5 MODIFIED wants=0 has=1 ready=1
+   7478 ms  Pod hello-7844595d5-lq7bb MODIFIED node=apply-story-control-plane phase=Running container=running ready=True
+   7485 ms  Pod hello-7844595d5-l6ttz DELETED node=apply-story-control-plane phase=Succeeded container=terminated ready=False
+   7496 ms  ReplicaSet hello-7844595d5 MODIFIED wants=0 has=0 ready=0
+   7617 ms  Pod hello-7844595d5-lq7bb MODIFIED node=apply-story-control-plane phase=Succeeded container=terminated ready=False
+   8474 ms  Pod hello-7844595d5-lq7bb DELETED node=apply-story-control-plane phase=Succeeded container=terminated ready=False
