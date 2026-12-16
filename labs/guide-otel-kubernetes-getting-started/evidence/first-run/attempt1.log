@@ -1,0 +1,198 @@
+guide: https://opentelemetry.io/docs/platforms/kubernetes/getting-started/
+read: 2026-12-16, opentelemetry.io main, file blob 68c76808bb8bf5e65cd7475f030f450a23d31f16
+run started 2026-12-16T05:57:24Z
+kind v0.30.0 go1.24.6 linux/amd64
+version.BuildInfo{Version:"v4.3.2", GitCommit:"8346aaa55e7161f7c547212d0a87f01367976727", GitTreeState:"clean", GoVersion:"go1.27.4", KubeClientVersion:"v1.37"}
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+docker 29.4.2
+x86_64
+
+## step 1
+$ kind create cluster
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.34.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Have a nice day! 👋
+[exit 0]
+-> guide says: a new kind cluster
+-> happened:   kind-control-plane NotReady control-plane 4s v1.34.0
+[ours] wait for the node and the default service account
+node/kind-control-plane condition met
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.34.0
+
+## step 2
+$ helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts
+"open-telemetry" has been added to your repositories
+[exit 0]
+-> guide says: chart repo added
+-> happened:   exit 0
+NAME                                  	CHART VERSION	APP VERSION	DESCRIPTION                                      
+open-telemetry/opentelemetry-collector	0.185.0      	0.167.0    	OpenTelemetry Collector Helm chart for Kubernetes
+
+## step 3
+$ helm install otel-collector open-telemetry/opentelemetry-collector --values values-daemonset.yaml
+NAME: otel-collector
+LAST DEPLOYED: Wed Dec 16 05:58:15 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+[WARNING] No resource limits or requests were set. Consider setting resource requests and limits for your collector(s) via the `resources` field.
+
+[WARNING] "useGOMEMLIMIT" is enabled but memory limits have not been supplied so the GOMEMLIMIT env var could not be added. Solve this problem by setting resources.limits.memory or disabling useGOMEMLIMIT
+[exit 0]
+[ours] wait for the daemonset, then give it 2 minutes to collect
+Waiting for daemon set "otel-collector-opentelemetry-collector-agent" rollout to finish: 0 of 1 updated pods are available...
+daemon set "otel-collector-opentelemetry-collector-agent" successfully rolled out
+-> guide says: a daemonset installation of the Collector running in the cluster
+-> happened:   rollout exit 0; otel-collector-opentelemetry-collector-agent 1 1 1 1 1 <none> 4s
+
+## step 4
+$ helm install otel-collector-cluster open-telemetry/opentelemetry-collector --values values-deployment.yaml
+NAME: otel-collector-cluster
+LAST DEPLOYED: Wed Dec 16 05:58:20 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+[WARNING] No resource limits or requests were set. Consider setting resource requests and limits for your collector(s) via the `resources` field.
+
+[WARNING] "useGOMEMLIMIT" is enabled but memory limits have not been supplied so the GOMEMLIMIT env var could not be added. Solve this problem by setting resources.limits.memory or disabling useGOMEMLIMIT
+[exit 0]
+Waiting for deployment "otel-collector-cluster-opentelemetry-collector" rollout to finish: 0 of 1 updated replicas are available...
+deployment "otel-collector-cluster-opentelemetry-collector" successfully rolled out
+-> guide says: a deployment installation of the Collector running in the cluster
+-> happened:   rollout exit 0; otel-collector-cluster-opentelemetry-collector 1/1 1 1 11s
+
+## [ours] a pod that writes one log line a second, and 5 traces sent over OTLP to the collector on the node
+pod/talker created
+pod/tracer created
+NAMESPACE            NAME                                                              READY   STATUS      RESTARTS   AGE     IP           NODE                 NOMINATED NODE   READINESS GATES
+default              otel-collector-cluster-opentelemetry-collector-5ffb7798c6-nbvfm   1/1     Running     0          2m11s   10.244.0.6   kind-control-plane   <none>           <none>
+default              otel-collector-opentelemetry-collector-agent-2zm78                1/1     Running     0          2m15s   10.244.0.5   kind-control-plane   <none>           <none>
+default              talker                                                            1/1     Running     0          2m      10.244.0.7   kind-control-plane   <none>           <none>
+default              tracer                                                            0/1     Completed   0          2m      10.244.0.8   kind-control-plane   <none>           <none>
+kube-system          coredns-66bc5c9577-v8qrs                                          1/1     Running     0          2m28s   10.244.0.3   kind-control-plane   <none>           <none>
+kube-system          coredns-66bc5c9577-xlbv2                                          1/1     Running     0          2m28s   10.244.0.4   kind-control-plane   <none>           <none>
+kube-system          etcd-kind-control-plane                                           1/1     Running     0          2m38s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kindnet-fj8cz                                                     1/1     Running     0          2m29s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-apiserver-kind-control-plane                                 1/1     Running     0          2m36s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-controller-manager-kind-control-plane                        1/1     Running     0          2m36s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-proxy-4mvck                                                  1/1     Running     0          2m29s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-scheduler-kind-control-plane                                 1/1     Running     0          2m36s   172.18.0.2   kind-control-plane   <none>           <none>
+local-path-storage   local-path-provisioner-7b8c8ddbd6-kdvld                           1/1     Running     0          2m28s   10.244.0.2   kind-control-plane   <none>           <none>
+  "Attributes": null
+}	{"grpc_log": true}
+2026-12-16T05:58:36.535Z	INFO	channelz/trace.go:200	[core] [Channel #1 SubChannel #2] Subchannel created	{"grpc_log": true}
+2026-12-16T05:58:36.535Z	INFO	channelz/trace.go:200	[core] [Channel #1] Channel exiting idle mode	{"grpc_log": true}
+2026-12-16T05:58:36.535Z	INFO	channelz/trace.go:200	[core] [Channel #1 SubChannel #2] Subchannel Connectivity change to CONNECTING	{"grpc_log": true}
+2026-12-16T05:58:36.536Z	INFO	channelz/trace.go:200	[core] [Channel #1 SubChannel #2] Subchannel picks a new address "172.18.0.2:4317" to connect	{"grpc_log": true}
+2026-12-16T05:58:36.536Z	INFO	channelz/trace.go:200	[core] [Channel #1 SubChannel #2] Subchannel Connectivity change to READY	{"grpc_log": true}
+2026-12-16T05:58:36.536Z	INFO	grpclog/prefix_logger.go:42	[pick-first-leaf-lb] [pick-first-leaf-lb 0x2963ed460bd0] SubConn 0x2963ed478780 reported connectivity state READY and the health listener is disabled. Transitioning SubConn to READY.	{"grpc_log": true}
+2026-12-16T05:58:36.536Z	INFO	channelz/trace.go:200	[core] [Channel #1] Channel Connectivity change to READY	{"grpc_log": true}
+2026-12-16T05:58:43.534Z	INFO	traces/worker.go:180	traces generated	{"worker": 0, "traces": 5}
+2026-12-16T05:58:43.534Z	INFO	traces/traces.go:81	stop the batch span processor
+2026-12-16T05:58:43.535Z	INFO	channelz/trace.go:200	[core] [Channel #1] Channel Connectivity change to SHUTDOWN	{"grpc_log": true}
+2026-12-16T05:58:43.535Z	INFO	channelz/trace.go:200	[core] [Channel #1] Closing the name resolver	{"grpc_log": true}
+2026-12-16T05:58:43.535Z	INFO	channelz/trace.go:200	[core] [Channel #1] ccBalancerWrapper: closing	{"grpc_log": true}
+2026-12-16T05:58:43.535Z	INFO	channelz/trace.go:200	[core] [Channel #1 SubChannel #2] Subchannel Connectivity change to SHUTDOWN	{"grpc_log": true}
+2026-12-16T05:58:43.535Z	INFO	channelz/trace.go:200	[core] [Channel #1 SubChannel #2] Subchannel deleted	{"grpc_log": true}
+2026-12-16T05:58:43.535Z	INFO	grpclog/prefix_logger.go:42	[transport] [client-transport 0x2963ed4ca008] Closing: rpc error: code = Canceled desc = grpc: the client connection is closing	{"grpc_log": true}
+2026-12-16T05:58:43.535Z	INFO	grpclog/prefix_logger.go:42	[transport] [client-transport 0x2963ed4ca008] loopyWriter exiting with error: rpc error: code = Canceled desc = grpc: the client connection is closing	{"grpc_log": true}
+2026-12-16T05:58:43.535Z	INFO	channelz/trace.go:200	[core] [Channel #1] Channel deleted	{"grpc_log": true}
+2026-12-16T05:58:43.535Z	INFO	traces/traces.go:71	stopping the exporter
+
+## [ours] is it "collecting telemetry from each node"?
+otelcol_exporter_sent_log_records{exporter="debug"} 293
+otelcol_exporter_sent_metric_points{exporter="debug"} 776
+otelcol_exporter_sent_spans{exporter="debug"} 10
+otelcol_receiver_accepted_log_records{receiver="file_log",transport=""} 293
+otelcol_receiver_accepted_metric_points{receiver="kubelet_stats",transport=""} 0
+otelcol_receiver_accepted_metric_points{receiver="prometheus",transport="http"} 776
+otelcol_receiver_accepted_spans{receiver="otlp",transport="grpc"} 10
+otelcol_receiver_refused_log_records{receiver="file_log",transport=""} 0
+otelcol_receiver_refused_metric_points{receiver="kubelet_stats",transport=""} 0
+otelcol_receiver_refused_metric_points{receiver="prometheus",transport="http"} 0
+otelcol_receiver_refused_spans{receiver="otlp",transport="grpc"} 0
+otelcol_scraper_errored_metric_points{receiver="kubelet_stats",scraper="kubelet_stats"} 0
+otelcol_scraper_scraped_metric_points{receiver="kubelet_stats",scraper="kubelet_stats"} 0
+---
+otelcol_exporter_sent_log_records{exporter="debug"} 10
+otelcol_exporter_sent_metric_points{exporter="debug"} 1503
+otelcol_receiver_accepted_log_records{receiver="k8sobjects",transport="http"} 10
+otelcol_receiver_accepted_metric_points{receiver="k8s_cluster",transport="http"} 1086
+otelcol_receiver_accepted_metric_points{receiver="prometheus",transport="http"} 417
+otelcol_receiver_refused_log_records{receiver="k8sobjects",transport="http"} 0
+otelcol_receiver_refused_metric_points{receiver="k8s_cluster",transport="http"} 0
+otelcol_receiver_refused_metric_points{receiver="prometheus",transport="http"} 0
+--- errors and warnings, daemonset
+2026-12-16T05:58:19.114Z	warn	batchprocessor@v0.167.0/batch_processor.go:172	The batch processor is deprecated. Use exporter-level batching or the queue_batch processor. See https://opentelemetry.io/blog/2026/collector-batching-migration/	{"resource": {"host.name": "kind-control-plane", "k8s.namespace.name": "default", "k8s.node.ip": "172.18.0.2", "k8s.node.name": "kind-control-plane", "k8s.pod.ip": "10.244.0.5", "k8s.pod.name": "otel-collector-opentelemetry-collector-agent-2zm78", "service.instance.id": "0d865c90-c8a0-47ec-a0f4-1d7885f662f8", "service.name": "otelcol-k8s", "service.version": 
+2026-12-16T05:58:20.120Z	error	scraperhelper@v0.167.0/obs_metrics.go:61	Error scraping metrics	{"resource": {"host.name": "kind-control-plane", "k8s.namespace.name": "default", "k8s.node.ip": "172.18.0.2", "k8s.node.name": "kind-control-plane", "k8s.pod.ip": "10.244.0.5", "k8s.pod.name": "otel-collector-opentelemetry-collector-agent-2zm78", "service.instance.id": "0d865c90-c8a0-47ec-a0f4-1d7885f662f8", "service.name": "otelcol-k8s", "service.version": "0.167.0"}, "otelcol.component.id": "kubelet_stats", "otelcol.component.kind": "receiver", "otelcol.signal": "metrics", "scraper": "kubelet_stat
+--- errors and warnings, deployment
+2026-12-16T05:58:20.950Z	warn	batchprocessor@v0.167.0/batch_processor.go:172	The batch processor is deprecated. Use exporter-level batching or the queue_batch processor. See https://opentelemetry.io/blog/2026/collector-batching-migration/	{"resource": {"host.name": "kind-control-plane", "k8s.namespace.name": "default", "k8s.node.ip": "172.18.0.2", "k8s.node.name": "kind-control-plane", "k8s.pod.ip": "10.244.0.6", "k8s.pod.name": "otel-collector-cluster-opentelemetry-collector-5ffb7798c6-nbvfm", "service.instance.id": "0c9b0ecc-aaf9-4978-919f-5fabcfd029a2", "service.name": "otelcol-k8s", "servi
+2026-12-16T05:58:20.948Z	warn	builders/builders.go:40	"k8sobjects" alias is deprecated; use "k8s_objects" instead	{"resource": {"host.name": "kind-control-plane", "k8s.namespace.name": "default", "k8s.node.ip": "172.18.0.2", "k8s.node.name": "kind-control-plane", "k8s.pod.ip": "10.244.0.6", "k8s.pod.name": "otel-collector-cluster-opentelemetry-collector-5ffb7798c6-nbvfm", "service.instance.id": "0c9b0ecc-aaf9-4978-919f-5fabcfd029a2", "service.name": "otelcol-k8s", "service.version": "0.167.0"}, "otelcol.component.id": "k8sobjects", "otelcol.component.kind": "receiver", "otelcol.signal": "logs"
+-> guide says: gathers node, pod and container metrics from the kubelet
+-> happened:   kubeletstats metric points accepted: 0; log lines naming kubeletstats errors: 7
+-> guide says: collects logs written to stdout/stderr
+-> happened:   log records accepted: 293
+-> guide says: receives traces, metrics and logs in OTLP
+-> happened:   spans accepted: 10
+-> guide says: collects cluster metrics
+-> happened:   k8s_cluster metric points accepted: 1086
+-> guide says: collects events
+-> happened:   log records accepted from all receivers: 10
+
+## [ours] workaround test: the same values plus insecure_skip_verify for the kubelet certificate
+[exit 0]
+Waiting for daemon set "otel-collector-opentelemetry-collector-agent" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "otel-collector-opentelemetry-collector-agent" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "otel-collector-opentelemetry-collector-agent" rollout to finish: 0 of 1 updated pods are available...
+daemon set "otel-collector-opentelemetry-collector-agent" successfully rolled out
+otelcol_exporter_sent_log_records{exporter="debug"} 105
+otelcol_exporter_sent_metric_points{exporter="debug"} 1580
+otelcol_receiver_accepted_log_records{receiver="file_log",transport=""} 105
+otelcol_receiver_accepted_metric_points{receiver="kubelet_stats",transport=""} 1209
+otelcol_receiver_accepted_metric_points{receiver="prometheus",transport="http"} 371
+otelcol_receiver_refused_log_records{receiver="file_log",transport=""} 0
+otelcol_receiver_refused_metric_points{receiver="kubelet_stats",transport=""} 0
+otelcol_receiver_refused_metric_points{receiver="prometheus",transport="http"} 0
+otelcol_scraper_errored_metric_points{receiver="kubelet_stats",scraper="kubelet_stats"} 0
+otelcol_scraper_scraped_metric_points{receiver="kubelet_stats",scraper="kubelet_stats"} 1105
+-> guide says: (not in the guide)
+-> happened:   kubeletstats metric points accepted: 0
+
+## summary
+step	command	exit	guide_says	what_happened
+1	kind create cluster	0	a new kind cluster	kind-control-plane NotReady control-plane 4s v1.34.0
+2	helm repo add	0	chart repo added	exit 0
+3	helm install (daemonset)	0	a daemonset installation of the Collector running in the cluster	rollout exit 0; otel-collector-opentelemetry-collector-agent 1 1 1 1 1 <none> 4s
+4	helm install (deployment)	0	a deployment installation of the Collector running in the cluster	rollout exit 0; otel-collector-cluster-opentelemetry-collector 1/1 1 1 11s
+3a	kubelet metrics	-	gathers node, pod and container metrics from the kubelet	kubeletstats metric points accepted: 0; log lines naming kubeletstats errors: 7
+3b	pod logs	-	collects logs written to stdout/stderr	log records accepted: 293
+3c	OTLP from a pod	-	receives traces, metrics and logs in OTLP	spans accepted: 10
+4a	cluster metrics	-	collects cluster metrics	k8s_cluster metric points accepted: 1086
+4b	events	-	collects events	log records accepted from all receivers: 10
+W	workaround	-	(not in the guide)	kubeletstats metric points accepted: 0
+LAB COMPLETE 2026-12-16T06:01:48Z
