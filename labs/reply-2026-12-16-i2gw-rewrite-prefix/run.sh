@@ -84,4 +84,7 @@ route "$OUT/route-issue.yaml"; ask issue
 echo; echo "== B: PathPrefix / with ReplacePrefixMatch /api"
 mk "$OUT/route-prefix.yaml" '{ type: ReplacePrefixMatch, replacePrefixMatch: /api }' '{ type: PathPrefix, value: / }'
 route "$OUT/route-prefix.yaml"; ask prefix
+echo; echo "== C: PathPrefix / with ReplacePrefixMatch /api/ (trailing slash)"
+mk "$OUT/route-prefix-slash.yaml" '{ type: ReplacePrefixMatch, replacePrefixMatch: /api/ }' '{ type: PathPrefix, value: / }'
+route "$OUT/route-prefix-slash.yaml"; ask prefix-slash
 echo; echo "== RESULTS"; column -t -s $'\t' "$OUT/results.tsv"
