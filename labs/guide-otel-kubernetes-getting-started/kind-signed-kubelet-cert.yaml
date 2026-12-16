@@ -1,0 +1,9 @@
+# [ours] The kubelet asks the cluster CA for its serving certificate instead of signing its own.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        kind: KubeletConfiguration
+        serverTLSBootstrap: true

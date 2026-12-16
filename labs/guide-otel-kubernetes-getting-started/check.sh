@@ -9,6 +9,9 @@ OUT=${OUT:-evidence/local}; mkdir -p "$OUT"
 exec > >(tee "$OUT/run.log") 2>&1
 GUIDE=https://opentelemetry.io/docs/platforms/kubernetes/getting-started/
 printf 'step\tcommand\texit\tguide_says\twhat_happened\n' > "$OUT/steps.tsv"
+# [ours] newest kind release, as a reader following the kind install page today would get
+mkdir -p bin; KIND_VERSION=${KIND_VERSION:-$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/kubernetes-sigs/kind/releases/latest | sed 's|.*/||')}
+curl -fsSL -o bin/kind "https://github.com/kubernetes-sigs/kind/releases/download/$KIND_VERSION/kind-linux-amd64" && chmod +x bin/kind && export PATH="$PWD/bin:$PATH"
 for t in docker kind kubectl helm jq; do command -v $t >/dev/null || { echo "missing: $t"; exit 1; }; done
 
 run() { # step-number, command : runs it and shows output and exit code
@@ -46,28 +49,36 @@ R4=$RC
 kubectl rollout status deployment -l app.kubernetes.io/instance=otel-collector-cluster --timeout=300s; RO=$?
 note 4 'helm install (deployment)' $R4 'a deployment installation of the Collector running in the cluster' "rollout exit $RO; $(kubectl get deploy --no-headers | tr -s ' ')"
 
+echo; echo '## [ours] 2 minutes with nothing added by us, then read the counters'
+sleep 120
+measure() { # label: save logs and counters
+  kubectl logs "$(pod otel-collector)" > "$OUT/daemonset-$1.log" 2>&1
+  counters otel-collector > "$OUT/daemonset-$1-counters.txt"; }
+measure guide; cat "$OUT/daemonset-guide-counters.txt"
+KM=$(sum "$OUT/daemonset-guide-counters.txt" receiver_accepted_metric_points kubelet_stats)
+grep -oE '"error": ".*' "$OUT/daemonset-guide.log" | sort | uniq -c | head -5 | tee "$OUT/kubelet-errors.txt"
+echo '[ours] which certificate the kubelet serves'
+docker exec kind-control-plane sh -c 'openssl x509 -in /var/lib/kubelet/pki/kubelet.crt -noout -issuer -subject -ext subjectAltName' 2>&1 | tee "$OUT/kubelet-cert.txt"
+
 echo; echo '## [ours] a pod that writes one log line a second, and 5 traces sent over OTLP to the collector on the node'
 kubectl run talker --image=busybox:1.37 --restart=Never -- sh -c 'while true; do echo "hello from talker"; sleep 1; done'
 NODEIP=$(kubectl get node -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
 kubectl run tracer --image=ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:latest --restart=Never -- traces --otlp-insecure --otlp-endpoint "$NODEIP:4317" --traces 5
-sleep 120
+sleep 45
 kubectl get pods -A -o wide | tee "$OUT/pods.txt"
 kubectl logs tracer --tail=20
 
-measure() { # label: save logs, config and counters
-  kubectl logs "$(pod otel-collector)" > "$OUT/daemonset-$1.log" 2>&1
-  counters otel-collector > "$OUT/daemonset-$1-counters.txt"; }
-measure guide
+measure after-our-pods
 kubectl logs "$(pod otel-collector-cluster)" > "$OUT/deployment-guide.log" 2>&1
 counters otel-collector-cluster > "$OUT/deployment-guide-counters.txt"
 kubectl get cm -o yaml > "$OUT/configmaps.yaml"
-D="$OUT/daemonset-guide-counters.txt"; C="$OUT/deployment-guide-counters.txt"
+D="$OUT/daemonset-after-our-pods-counters.txt"; C="$OUT/deployment-guide-counters.txt"
 echo; echo '## [ours] is it "collecting telemetry from each node"?'; cat "$D"; echo ---; cat "$C"
 echo '--- errors and warnings, daemonset'; grep -E $'\t(error|warn)\t' "$OUT/daemonset-guide.log" | cut -c1-600 | sort -u -k3 | head -20
 echo '--- errors and warnings, deployment'; grep -E $'\t(error|warn)\t' "$OUT/deployment-guide.log" | cut -c1-600 | sort -u -k3 | head -20
-KM=$(sum "$D" receiver_accepted_metric_points kubeletstats); FL=$(sum "$D" receiver_accepted_log_records file_log); [ "$FL" = 0 ] && FL=$(sum "$D" receiver_accepted_log_records filelog)
+FL=$(sum "$D" receiver_accepted_log_records file_log); [ "$FL" = 0 ] && FL=$(sum "$D" receiver_accepted_log_records filelog)
 TR=$(sum "$D" receiver_accepted_spans otlp)
-note 3a 'kubelet metrics' - 'gathers node, pod and container metrics from the kubelet' "kubeletstats metric points accepted: $KM; log lines naming kubeletstats errors: $(grep -c -i 'error scraping' "$OUT/daemonset-guide.log")"
+note 3a 'kubelet metrics' - 'gathers node, pod and container metrics from the kubelet' "kubelet_stats metric points accepted in 2 minutes: $KM; log lines naming kubeletstats errors: $(grep -c -i 'error scraping' "$OUT/daemonset-guide.log")"
 note 3b 'pod logs' - 'collects logs written to stdout/stderr' "log records accepted: $FL"
 note 3c 'OTLP from a pod' - 'receives traces, metrics and logs in OTLP' "spans accepted: $TR"
 note 4a 'cluster metrics' - 'collects cluster metrics' "k8s_cluster metric points accepted: $(sum "$C" receiver_accepted_metric_points k8s_cluster)"
@@ -84,7 +95,19 @@ Y
   helm upgrade otel-collector open-telemetry/opentelemetry-collector --values values-daemonset.yaml --values "$OUT/values-workaround.yaml" >/dev/null; echo "[exit $?]"
   kubectl rollout status daemonset -l app.kubernetes.io/instance=otel-collector --timeout=300s; sleep 75
   measure workaround; cat "$OUT/daemonset-workaround-counters.txt"
-  note W 'workaround' - '(not in the guide)' "kubeletstats metric points accepted: $(sum "$OUT/daemonset-workaround-counters.txt" receiver_accepted_metric_points kubeletstats)"
+  note W1 'insecure_skip_verify: true' - '(not in the guide)' "kubelet_stats metric points accepted: $(sum "$OUT/daemonset-workaround-counters.txt" receiver_accepted_metric_points kubelet_stats)"
+  echo; echo '## [ours] second way: kubelet certificate signed by the cluster CA, and the guide values unchanged'
+  kind delete cluster
+  kind create cluster --config kind-signed-kubelet-cert.yaml
+  kubectl wait --for=condition=Ready node --all --timeout=180s
+  until kubectl get sa default >/dev/null 2>&1; do sleep 1; done
+  for i in $(seq 1 30); do kubectl get csr --no-headers 2>/dev/null | grep kubelet-serving | grep -q Pending && break; sleep 2; done
+  kubectl get csr; kubectl get csr --no-headers | awk '/kubelet-serving/ && /Pending/{print $1}' | xargs -r kubectl certificate approve
+  sleep 15
+  helm install otel-collector open-telemetry/opentelemetry-collector --values values-daemonset.yaml >/dev/null; echo "[exit $?]"
+  kubectl rollout status daemonset -l app.kubernetes.io/instance=otel-collector --timeout=300s; sleep 75
+  measure signed-cert; cat "$OUT/daemonset-signed-cert-counters.txt"
+  note W2 'serverTLSBootstrap + approved CSR, guide values unchanged' - '(not in the guide)' "kubelet_stats metric points accepted: $(sum "$OUT/daemonset-signed-cert-counters.txt" receiver_accepted_metric_points kubelet_stats)"
 fi
 echo; echo '## summary'; cat "$OUT/steps.tsv"
 echo "LAB COMPLETE $(date -u +%FT%TZ)"
