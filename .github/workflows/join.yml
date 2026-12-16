@@ -24,7 +24,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python join/tests/test_app.py
       - run: python tests/test_join_alerts.py
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd  # v3.1.2
         with: { terraform_wrapper: false }
       - run: terraform -chdir=deploy/join init -backend=false && terraform -chdir=deploy/join validate
 
@@ -43,13 +43,23 @@ jobs:
             echo "go=false" >> "$GITHUB_OUTPUT"
           else echo "go=true" >> "$GITHUB_OUTPUT"; fi
       - if: steps.ready.outputs.go == 'true'
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a  # v4.3.1
         with: { role-to-assume: "${{ vars.JOIN_ROLE_ARN }}", aws-region: "${{ env.AWS_REGION }}" }
       - if: steps.ready.outputs.go == 'true'
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd  # v3.1.2
         with: { terraform_wrapper: false }
       - if: steps.ready.outputs.go == 'true'
+        name: Resend domain and DNS (only when the RESEND_API_KEY secret is set)
+        run: |
+          if [ -z "$RESEND_API_KEY" ]; then echo "::notice::No RESEND_API_KEY secret: email stays on SES."; exit 0; fi
+          python tools/join_resend.py
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          PORKBUN_API_KEY: ${{ secrets.PORKBUN_API_KEY }}
+          PORKBUN_SECRET_KEY: ${{ secrets.PORKBUN_SECRET_KEY }}
+      - if: steps.ready.outputs.go == 'true'
         name: Apply
+        env: { TF_VAR_resend_api_key: "${{ secrets.RESEND_API_KEY }}" }
         run: |
           acct=$(aws sts get-caller-identity --query Account --output text)
           cd deploy/join
@@ -65,11 +75,14 @@ jobs:
           PORKBUN_SECRET_KEY: ${{ secrets.PORKBUN_SECRET_KEY }}
       - if: steps.ready.outputs.go == 'true'
         name: Ask AWS to let SES email anyone (once; AWS reviews it)
+        env: { RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}" }
         run: |
+          if [ -n "$RESEND_API_KEY" ]; then echo "Email goes through Resend; SES production access isn't needed."; exit 0; fi
           state=$(aws sesv2 get-account --query '[ProductionAccessEnabled, Details.ReviewDetails.Status]' --output text)
           echo "SES: $state"
           case "$state" in
             True*|*PENDING*|*GRANTED*) echo "Already granted or under review." ;;
+            *DENIED*) echo "::warning title=SES::AWS denied production access. Asking again from here fails (ConflictException); appeal through an AWS Support case. Until then, confirm emails reach only verified addresses." ;;
             *) aws sesv2 put-account-details --production-access-enabled --mail-type MARKETING \
                  --website-url https://showmerit.com --contact-language EN \
                  --use-case-description "ShowMerit (showmerit.com) emails people who join its team on https://showmerit.com/join/. Every sign-up confirms by email first (double opt-in). Members get a welcome email and rare alerts when a lab behind one of our technical articles stops working on a newer software version. Every email has a one-click leave link and List-Unsubscribe headers. Expected volume is under 1,000 emails a month." ;;
@@ -110,7 +123,7 @@ jobs:
         run: pip install -r requirements.txt && python -c "import sys; sys.path.insert(0, 'tools'); import rechecks; rechecks.refresh()"
         env: { GITHUB_TOKEN: "${{ github.token }}" }
       - if: steps.ready.outputs.go == 'true'
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a  # v4.3.1
         with: { role-to-assume: "${{ vars.JOIN_ROLE_ARN }}", aws-region: "${{ env.AWS_REGION }}" }
       - if: steps.ready.outputs.go == 'true'
         run: python tools/join_alerts.py showmerit-join "$ENDPOINT"

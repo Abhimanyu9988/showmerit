@@ -1,5 +1,6 @@
 """Build the ShowMerit site from data/ and content/ into _site/. Links are root-absolute unless --preview is set."""
 import datetime
+import hashlib
 import html
 import json
 import pathlib
@@ -30,7 +31,6 @@ def join_endpoint():
 JOIN = join_endpoint()
 INDEXNOW_KEY = "12e28cedda84667ed629a944c5c211ea"            # public by design: Bing and other IndexNow engines read /<key>.txt to confirm the site is ours
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
-GROUPS = [("owner", "Code owner"), ("std", "Standards"), ("fix", "Fixes and docs")]
 e = html.escape
 
 
@@ -40,40 +40,6 @@ def short(date):
 
 def full(date):
     return f"{int(date[8:])} {MONTHS[int(date[5:7]) - 1]} {date[:4]}"
-
-
-def plain_title(title):
-    """Split a pull request title into its readable words and its component, keeping GitHub's wording."""
-    scopes = []
-    rest = title.strip()
-    while True:
-        tag = re.match(r"\[([^\]]+)\]\s*", rest)
-        if not tag:
-            break
-        scopes.append(tag.group(1))
-        rest = rest[tag.end():]
-    prefix = re.match(r"(?:docs|fix|feat|chore)\(([^)]+)\):\s*|([a-z0-9-]+/[a-z0-9_-]+):\s*", rest)
-    if prefix:
-        scopes.append(prefix.group(1) or prefix.group(2))
-        rest = rest[prefix.end():]
-    scopes = [s for s in scopes if s != "chore"]
-    return rest[:1].upper() + rest[1:], " / ".join(scopes)
-
-
-def load_contributions(profile):
-    rows = json.loads((ROOT / "data/contributions.json").read_text())
-    shown = [r for r in rows if f"{r['repo']}#{r['number']}" not in profile["hide"]]
-    for r in shown:
-        r["project"] = profile["projects"].get(r["repo"], r["repo"].split("/")[1])
-        r["plain"], r["scope"] = plain_title(r["title"])
-        r["short_repo"] = r["repo"].split("/")[1].replace("opentelemetry-", "")
-        if "code owner" in r["title"].lower():
-            r["kind"] = "owner"
-        elif r["repo"].endswith("/semantic-conventions"):
-            r["kind"] = "std"
-        else:
-            r["kind"] = "fix"
-    return shown
 
 
 def loosen_lists(text):
@@ -104,6 +70,38 @@ def load_articles(profile):
     return sorted(articles, key=lambda a: a["date"], reverse=True)
 
 
+VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
+
+
+def load_explained():
+    """Plain-language "What is X?" pages, one per Explained Simply video (content/explained/<slug>.md)."""
+    pages = []
+    for path in sorted((ROOT / "content" / "explained").glob("*.md")):
+        post = frontmatter.load(path)
+        if not VIDEO_ID.fullmatch(str(post.get("video", ""))):
+            raise SystemExit(f"{path.name}: video must be a YouTube video id")
+        if any(not str(src.get("url", "")).startswith("https://") for src in post.get("sources", [])):
+            raise SystemExit(f"{path.name}: every source needs an https:// link")
+        body = markdown.markdown(post.content, extensions=["sane_lists", "toc"])
+        pages.append({**post.metadata, "slug": path.stem, "body": body, "source": post.content, "date": str(post["date"]),
+                      "video_date": str(post["video_date"]), "url": f"/explained/{path.stem}/"})
+    return sorted(pages, key=lambda x: x["question"].lower())
+
+
+def video_html(vid, title):
+    """A click-to-play YouTube player: only a thumbnail image (sent without a referrer) until the reader clicks, then a youtube-nocookie player."""
+    return (f'<figure class="video"><a class="play" href="https://www.youtube.com/shorts/{vid}" data-video="{vid}" '
+            f'aria-label="Play the video: {e(title)}"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" '
+            f'width="480" height="360" loading="lazy" referrerpolicy="no-referrer"><span>Play the video</span></a>'
+            f'<figcaption>{e(title)} (ShowMerit Labs on YouTube)</figcaption></figure>')
+
+
+def video_schema(vid, title, description, uploaded):
+    return {"@type": "VideoObject", "name": title, "description": description,
+            "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "uploadDate": uploaded,
+            "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "url": f"https://www.youtube.com/shorts/{vid}",
+            "publisher": {"@id": f"{SITE}/#org"}}
+
 def load_rechecks():
     """Lab recheck results, refreshed by tools/rechecks.py. A missing or broken file shows no lines."""
     try:
@@ -131,7 +129,7 @@ def verified_line(rec):
     if not p["passed"] and p["step"]:
         pinned += f", at step: {p['step']}"
     if n.get("same_as_pinned"):
-        newest, newest_failed = "Nothing it pins has a newer release.", False
+        newest, newest_failed = "Nothing it pins has a newer release." if p["versions"] else "The check found no pinned version to update.", False
     elif n["passed"] is None:
         newest, newest_failed = "The newest-versions run didn't finish, so there is no result for it.", False
     else:
@@ -144,7 +142,7 @@ def verified_line(rec):
 
 
 def verified_page(profile, labs):
-    """Test page: our labs copied into verified-labs/ and checked the way any user's repo would be."""
+    """Our labs copied into verified-labs/ and checked the way any user's repo would be. The main page counts these lines."""
     rows, waiting = [], []
     for lab, rec in labs.items():
         line = verified_line(rec)
@@ -161,7 +159,7 @@ def verified_page(profile, labs):
     rest = f'<section class="wrap found-list"><h2>No check yet ({len(waiting)})</h2><ul class="ledger">{"".join(waiting)}</ul></section>' if waiting else ""
     content = f"""<main><section class="person wrap"><h1>Verified labs</h1>
 <p>Each lab here lives in a GitHub repo and is checked by GitHub Actions on every commit that changes it, and every
-week against the newest releases of what it uses. The result on each line links to the run that produced it.</p></section>
+week against the newest releases of what it uses. A failed check runs a second time from a clean start, so "Broke" means it failed twice in a row. Each line links to the run that produced it.</p></section>
 <section class="wrap found-list"><h2>Checked labs ({len(rows)})</h2>{checked}</section>{rest}</main>"""
     return page(f"Verified labs by {profile['name']}", "Labs checked on every commit and every week against the newest versions, with the run as proof.",
                 f"/{profile['slug']}/verified/", content, image=f"/{profile['slug']}/share.png")
@@ -183,6 +181,7 @@ def load_findings():
         upstream = upstream if isinstance(upstream, dict) else {}
     except (OSError, ValueError):
         upstream = {}
+    fixes, rechecks = clean_fixes(), load_rechecks()  # the pipeline's fix watch, and the recheck results
     out = []
     for f in found:
         if not isinstance(f, dict) or not all(isinstance(f.get(k), str) and f[k] for k in ("article", "date", "run", "what")):
@@ -195,16 +194,77 @@ def load_findings():
         if len(issues) != len(f.get("issues") or []):
             continue
         status = f.get("status") if f.get("status") in ("open", "fixed") else "open"
-        if any(upstream.get(i["url"], {}).get("done") is True for i in issues):   # merged or closed as completed upstream
-            status = "fixed"
-        out.append({**f, "issues": issues, "status": status})
+        fix = fixes.get(f["article"]) if isinstance(fixes.get(f["article"]), dict) else {}
+        if status != "fixed":
+            if passed_after(rechecks.get(f["article"]), f["date"]):
+                status = "fixed"                    # a recheck passed after the finding: the lab works again
+            elif fix.get("released_in"):
+                status = "released"
+            elif fix.get("merged") is True or any(upstream.get(i["url"], {}).get("done") is True for i in issues):
+                status = "merged"                   # merged or closed as completed upstream, in no release yet
+        out.append({**f, "issues": issues, "status": status, "fix": fix})
     return sorted(out, key=lambda f: f["date"], reverse=True)
+
+
+STATUS = {"open": "Open", "merged": "Fixed upstream, not in a release yet", "released": "Fix released, recheck pending",
+          "fixed": "Recheck passed"}
+VERSION = re.compile(r"\d+\.\d+\.\d+")
+
+
+def clean_fixes():
+    """data/fixes.json, copied by tools/rechecks.py from the pipeline's fix watch. Only version-shaped values and dates are
+    kept, so nothing else from that file can reach a page. Missing or broken means no fix line."""
+    try:
+        data = json.loads((ROOT / "data/fixes.json").read_text())
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for slug, r in (data if isinstance(data, dict) else {}).items():
+        if not isinstance(r, dict):
+            continue
+        keep = {"merged": r.get("merged") is True}
+        for k in ("released_in", "agent"):
+            if isinstance(r.get(k), str) and VERSION.fullmatch(r[k]):
+                keep[k] = r[k]
+        for k in ("merged_on", "recheck_started"):
+            if isinstance(r.get(k), str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r[k]):
+                keep[k] = r[k]
+        out[slug] = keep
+    return out
+
+
+def passed_after(record, day):
+    """Whether the paid recheck, or the free one with the newest versions, passed after `day`."""
+    record = record or {}
+    aws, free = record.get("aws") or {}, record.get("free") or {}
+    if aws.get("passed") is True and aws.get("date", "") > day:
+        return True
+    return free.get("date", "") > day and any(r.get("set") == "newest" and r.get("passed") for r in free.get("results") or [])
+
+
+def fix_text(f):
+    """Where the upstream fix is: released, waiting for the lab's newest versions, or the recheck started."""
+    fix = f.get("fix") or {}
+    if f["status"] == "fixed":
+        return "A recheck after the fix passed. The lab works again with the newest versions."
+    if f["status"] == "released":
+        text = f"Released in {fix['released_in']}."
+        if fix.get("recheck_started"):
+            return text + f" The lab's recheck started on {full(fix['recheck_started'])}, and its result shows here."
+        if fix.get("agent"):
+            return text + (f" The newest OpenTelemetry Operator still injects {fix['agent']}, so the lab is rechecked "
+                           "automatically once it ships the fix.")
+        return text + " The lab is rechecked automatically."
+    if f["status"] == "merged":
+        return ("Merged upstream" + (f" on {full(fix['merged_on'])}" if fix.get("merged_on") else "") +
+                ", and no release has it yet. The lab is rechecked automatically once a release reaches it.")
+    return ""
 
 
 def finding_html(f, article=None):
     """One finding: the date, what broke, why, the workaround, and the proof links."""
     where = f' in <a href="{article["url"]}">{e(article["title"])}</a>' if article else ""
-    parts = [f'<p class="when">{full(f["date"])}{where}. <span class="status">{"Open" if f["status"] == "open" else "Fixed upstream"}</span></p>',
+    parts = [f'<p class="when">{full(f["date"])}{where}. <span class="status">{STATUS.get(f["status"], "Open")}</span></p>',
              f'<p>{e(f["what"])}</p>']
     if f.get("versions"):
         parts.append(f'<p><b>Tested with</b> {e(f["versions"])}</p>')
@@ -212,6 +272,8 @@ def finding_html(f, article=None):
         parts.append(f'<p><b>Why</b> {e(f["cause"])}</p>')
     if f.get("workaround"):
         parts.append(f'<p><b>Workaround</b> {e(f["workaround"])}</p>')
+    if fix_text(f):
+        parts.append(f'<p><b>Fix</b> {e(fix_text(f))}</p>')
     links = [f'<a href="{e(f["run"])}">The recheck run</a>'] + [f'<a href="{e(i["url"])}">{e(i["label"])}</a>' for i in f["issues"]]
     parts.append(f'<p class="proof">{" · ".join(links)}</p>')
     return f'<div class="finding">{"".join(parts)}</div>'
@@ -277,39 +339,6 @@ def recheck_html(record):
     return f'<p class="recheck{" failed" if failed else ""}"><a href="{e(run)}">{e(text)}</a></p>'
 
 
-def load_badges():
-    return json.loads((ROOT / "data/credly.json").read_text())
-
-
-def clean(text):
-    return re.sub(r"[\u2013\u2014]", "-", text).lower()
-
-
-def holds(badge, code, title):
-    """A badge counts if it is the named exam, and is still valid when the title needs active certifications."""
-    name = clean(badge["name"])
-    if title.get("active_only") and badge.get("expires") and badge["expires"] < datetime.date.today().isoformat():
-        return False
-    wanted = title.get("requires_names", {}).get(code)
-    return wanted in name if wanted else name.startswith(code.lower() + ":") or name == code.lower()
-
-
-def goal(title, badges):
-    codes = title.get("requires") or list(title["requires_names"])
-    steps = [{"code": c, "badge": next((b for b in badges if holds(b, c, title)), None)} for c in codes]
-    done = sum(bool(s["badge"]) for s in steps)
-    earned = any(clean(b["name"]) == title.get("earned_badge") for b in badges)
-    return {**title, "steps": steps, "done": done, "total": len(steps), "earned": earned}
-
-
-def load_goals(profile, badges):
-    """Show a title when someone has started it or pinned it, until they earn it."""
-    titles = json.loads((ROOT / "data/titles.json").read_text())
-    goals = [goal(t, badges) for t in titles]
-    shown = [g for g in goals if not g["earned"] and g["done"] < g["total"] and (g["done"] or g["id"] in profile["goals"])]
-    return sorted(shown, key=lambda g: g["done"] / g["total"], reverse=True), [g for g in goals if g["earned"]]
-
-
 def page(title, description, path, content, image="/share.png", kind="website", schema=None, author=None, published=None):
     canonical = SITE + path
     extra = (f'\n<meta name="author" content="{e(author)}">' if author else "") + \
@@ -333,136 +362,78 @@ def page(title, description, path, content, image="/share.png", kind="website", 
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{canonical}"><meta property="og:image" content="{SITE}{image}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{extra}
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}{image}"><meta property="og:locale" content="en_US">
 <script>if (location.protocol === "http:" && location.hostname.endsWith("showmerit.com")) location.replace("https://showmerit.com" + location.pathname + location.search + location.hash);</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <script data-goatcounter="{GOATCOUNTER}" async src="https://gc.zgo.at/count.js"></script>
 </head><body>
 <header class="bar"><div class="wrap"><a class="brand" href="/">ShowMerit</a>
-<nav><a href="/abhimanyu/">Profile</a><a href="/abhimanyu/articles/">Articles</a><a href="/abhimanyu/rechecks/">Rechecks</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
+<nav><a href="/explained/">Explained</a><a href="/abhimanyu/articles/">Articles</a><a href="/abhimanyu/rechecks/">Rechecks</a><a href="/claude/">Claude</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
 {content}
-<footer><div class="wrap"><span>ShowMerit. Every line links to its proof.</span><span>Free for now.</span></div></footer>
+<footer><div class="wrap"><span>ShowMerit. Tested, with the run to show for it.</span><span>Free for now.</span></div></footer>
 </body></html>
 """
 
 
-def row(r):
-    owner = " owner" if r["kind"] == "owner" else ""
-    detail = f'{r["project"]} / {r["scope"]}' if r["scope"] else r["project"]
-    return (f'<li><div class="claim">{e(r["plain"])}<small>{e(detail)}</small></div>'
-            f'<a class="stub{owner}" href="{e(r["url"])}" aria-label="Proof: {e(r["short_repo"])} pull request {r["number"]}">'
-            f'<span>{e(r["short_repo"])} #{r["number"]}</span><span>{short(r["date"])}</span></a></li>')
+LOGOS = json.loads((ROOT / "data/logos.json").read_text())
+# The products a tag stands for, most specific first: a guide without a picture of its own shows up to two of these.
+TAG_LOGOS = {"argo-cd": "argo", "terraform": "terraform", "claude": "claude", "bitcoin": "bitcoin", "docker": "docker", "envoy-gateway": "envoyproxy",
+             "ingress-nginx": "nginx", "sqs": "sqs", "postgresql": "postgresql", "prometheus": "prometheus", "java": "java", "python": "python",
+             "eks": "eks", "kubernetes": "kubernetes", "opentelemetry": "opentelemetry", "splunk": "splunk"}
+TOPICS = (("Kubernetes", ("kubernetes", "eks")), ("AWS", ("aws", "sqs")), ("OpenTelemetry", ("opentelemetry",)))
+
+
+def picture(a, big=False):
+    """The guide's own lab picture (a result or a real screen), or the logos of the products it tests."""
+    if a.get("keep_share_image"):
+        return f'<img src="{a["share"]}" alt="" width="1200" height="630"{"" if big else ' loading="lazy"'}>'
+    found = [LOGOS[logo] for tag, logo in TAG_LOGOS.items() if tag in a.get("tags", [])][:2]
+    return '<span class="logos">' + "".join(f'<svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true"><path fill="{x["color"]}" d="{x["path"]}"/></svg>' for x in found) + "</span>"
+
+
+def card(a, kind="card"):
+    return (f'<li class="{kind}"><a href="{a["url"]}"><span class="pic">{picture(a, kind == "story")}</span>'
+            f'<span class="words"><b>{e(a["title"])}</b>' + (f'<span class="about">{e(a["description"])}</span>' if kind == "story" else "")
+            + f'<small>{short(a["date"])}</small></span></a></li>')
 
 
 def article_row(a):
     return (f'<li><div class="claim"><a href="{a["url"]}">{e(a["title"])}</a></div>'
             f'<a class="stub" href="{a["url"]}" aria-label="Read: {e(a["title"])}">'
-            f'<span>{short(a["date"])}</span><span>{a["minutes"]} min read</span></a></li>')
+            f'<span>{short(a["date"])}, {a["minutes"]} min read</span></a></li>')
 
 
-def chart(rows, today):
-    recent = [r for r in rows if (today - datetime.date.fromisoformat(r["date"])).days <= 90]
-    days = [datetime.date.fromisoformat(r["date"]) for r in recent]
-    start, end = min(days) - datetime.timedelta(days=3), max(days) + datetime.timedelta(days=3)
-    span = (end - start).days
-    x = lambda d: round((d - start).days / span * 100, 2)
-    ticks = [start + datetime.timedelta(days=round(span * i / 4)) for i in range(5)]
-    axis = "".join(f'<span style="left:{x(t)}%">{short(t.isoformat())}</span>' for t in ticks)
-    lanes = ""
-    projects = sorted({r["project"] for r in recent}, key=lambda p: -sum(r["project"] == p for r in recent))
-    for project in projects:
-        marks, seen = "", {}
-        for r in [r for r in recent if r["project"] == project]:
-            n = seen[r["date"]] = seen.get(r["date"], 0) + 1
-            left = x(datetime.date.fromisoformat(r["date"]))
-            top = 50 + [0, -32, 32][n - 1]
-            side = "r" if left > 55 else "l"
-            owner = " owner" if r["kind"] == "owner" else ""
-            label = f'{short(r["date"])}: {e(r["plain"])}'
-            marks += (f'<a class="pr {side}{owner}" href="{e(r["url"])}" style="left:{left}%;top:{top}%" '
-                      f'aria-label="{label}"><i></i><span>{label}</span></a>')
-        total = sum(r["project"] == project for r in recent)
-        lanes += (f'<div class="lane"><b>{e(project)}</b><div class="track">{marks}</div>'
-                  f'<div class="count">{total} merged</div></div>')
-    return f"""<section class="apm" aria-labelledby="apm-title"><div class="wrap">
-<h2 id="apm-title">Merged work across projects</h2>
-<p class="lead">Refreshed daily from GitHub. Each mark opens the pull request.</p>
-<div class="axis"><span></span><div class="ticks">{axis}</div><span></span></div>
-{lanes}
-<div class="legend"><span><i></i>Merged pull request</span><span><i class="owner"></i>Became code owner</span></div>
-</div></section>"""
-
-
-def goals_section(goals):
-    if not goals:
-        return ""
-    cards = ""
-    for g in goals:
-        stamps = ""
-        for s in g["steps"]:
-            if s["badge"]:
-                stamps += f'<a class="stamp done" href="{e(s["badge"]["url"])}" aria-label="{e(s["code"])}: passed, open proof">{e(s["code"])}</a>'
-            else:
-                stamps += f'<span class="stamp" aria-label="{e(s["code"])}: to go">{e(s["code"])}</span>'
-        left = g["total"] - g["done"]
-        names = ", ".join(s["code"] for s in g["steps"] if not s["badge"])
-        word = "certification" if left == 1 else "certifications"
-        note = f'<p class="note">{e(g["note"])}</p>' if g.get("note") else ""
-        cards += (f'<div class="goal"><h3>{e(g["title"])}</h3><p><b>{g["done"]} of {g["total"]} done.</b> '
-                  f'{left} {word} to go: {e(names)}.</p><div class="stamps">{stamps}</div>{note}'
-                  f'<p class="note"><a href="{e(g["source"])}">Requirements</a></p></div>')
-    return f'<section class="group wrap"><h2>Goals ({len(goals)})</h2>{cards}</section>'
-
-
-def current(badge, today):
-    return not badge.get("expires") or badge["expires"] >= today
-
-
-def cert_row(b, earned, count=True):
-    title = b["name"]
-    issued = short(b["issued"]) + " " + b["issued"][:4] if b.get("issued") else "Credly"
-    highlight = " owner" if title in earned else ""
-    mark = " data-cert" if count else ""
-    return (f'<li{mark}><div class="claim">{e(title)}<small>{e(b.get("issuer") or "Credly")}</small></div>'
-            f'<a class="stub{highlight}" href="{e(b["url"])}" aria-label="Proof on Credly: {e(title)}">'
-            f'<span>Credly</span><span>{issued}</span></a></li>')
-
-
-def certs_section(badges, earned_titles, today):
-    if not badges:
-        return ""
-    earned = {g["title"] for g in earned_titles}
-    now = today.isoformat()
-    active = sorted([b for b in badges if current(b, now)], key=lambda b: b["name"] not in earned)
-    earlier = [b for b in badges if not current(b, now)]
-    more = ""
-    if earlier:
-        more = (f'<details><summary>{len(earlier)} earlier credentials</summary><ul class="ledger" style="margin-top:10px">'
-                f'{"".join(cert_row(b, earned, False) for b in earlier)}</ul></details>')
-    return (f'<section class="group wrap"><h2>Credentials ({len(active)})</h2>'
-            f'<ul class="ledger">{"".join(cert_row(b, earned) for b in active)}</ul>{more}</section>')
-
-
-def facts(rows, articles, badges):
-    items = [(len(rows), "merged pull requests"), (len({r["repo"] for r in rows}), "projects"),
-             (sum(r["kind"] == "owner" for r in rows), "code owner roles")]
-    active = sum(current(b, datetime.date.today().isoformat()) for b in badges)
-    if active:
-        items.append((active, "current credentials"))
-    items.append((len(articles), "articles"))
-    return '<dl class="facts">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for v, k in items) + "</dl>"
+ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "ShowMerit", "url": SITE + "/",
+       "logo": SITE + "/favicon.svg", "description": "Tech guides run in a real lab before they are published. Lab results link to their run.",
+       "sameAs": ["https://www.youtube.com/@showmeritlabs", "https://bsky.app/profile/showmerit.bsky.social",
+                  "https://mastodon.social/@showmerit", "https://github.com/Abhimanyu9988/showmerit"]}
 
 
 def person(profile):
-    return {"@context": "https://schema.org", "@type": "Person", "name": profile["name"], "description": profile["lede"],
-            "url": f"{SITE}/{profile['slug']}/", "sameAs": [link["url"] for link in profile["links"]]}
+    same = [link["url"] for link in profile["links"]] + ([profile["linkedin_url"]] if profile.get("linkedin_url") else [])
+    same += [u for u in profile.get("same_as", []) if u not in same]
+    return {"@context": "https://schema.org", "@type": "Person", "@id": f"{SITE}/{profile['slug']}/#person", "name": profile["name"],
+            "url": f"{SITE}/{profile['slug']}/articles/", "sameAs": same}
 
 
-def llms(profile, articles):
-    lines = ["# ShowMerit", "", "> Professional profiles where every claim links to its proof.", "",
-             f"## {profile['name']}", "", profile["lede"], "", f"- [Profile]({SITE}/{profile['slug']}/)", f"- [Rechecks: labs rerun with the newest versions]({SITE}/{profile['slug']}/rechecks/)", "", "## Articles", ""]
+def faq(body):
+    """FAQPage entries from question headings (an <h2> ending in "?") and the paragraph right after each. Two or more, or none."""
+    pairs = []
+    for q, a in re.findall(r'<h2[^>]*>((?:(?!</h2>).)*\?)</h2>\s*<p>(.*?)</p>', body, re.S):
+        q, a = re.sub(r"<[^>]+>", "", q).strip(), re.sub(r"<[^>]+>", "", a).strip()
+        if q and a:
+            pairs.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}})
+    return {"@type": "FAQPage", "mainEntity": pairs} if len(pairs) >= 2 else None
+
+
+def llms(profile, articles, explained=()):
+    lines = ["# ShowMerit", "", "> Enough with outdated docs. ShowMerit runs its guides in a real lab and links the run.", "",
+             f"- [Rechecks: labs rerun with the newest versions]({SITE}/{profile['slug']}/rechecks/)", "", "## Articles", ""]
     lines += [f"- [{a['title']}]({SITE}{a['url']}article.md): {a['description']}" for a in articles]
+    if explained:
+        lines += ["", "## Explained simply", ""]
+        lines += [f"- [{x['question']}]({SITE}{x['url']}explained.md): {x['answer']}" for x in explained]
     return "\n".join(lines) + "\n"
 
 
@@ -474,14 +445,6 @@ def feed(profile, articles):
     return ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ShowMerit articles</title>'
             f"<link>{SITE}/{profile['slug']}/articles/</link><description>Articles by {e(profile['name'])}</description>"
             f"{items}</channel></rss>\n")
-
-
-JOIN_HOME = """<section class="block wrap">
-<h2>Join the team</h2>
-<p class="lead">We test real tech, catch what breaks and tell everyone. Your ideas shape what we test next, and you hear first when something breaks.</p>
-<a class="button" href="/join/">Join the team</a>
-</section>
-"""
 
 
 def join_page():
@@ -526,68 +489,131 @@ def join_page():
                 "/join/", content)
 
 
-def home(profile, rows, articles):
-    picks = sorted(rows, key=lambda r: (r["date"], r["number"]), reverse=True)[:4]   # newest merged work first
+CLAUDE_CMD = "npx -y github:Abhimanyu9988/showmerit#claude-card"
+PLUGIN_CMD = "/plugin install showmerit-card --marketplace Abhimanyu9988/showmerit"
+
+
+def claude_page():
+    """Claude card: a contribution graph of work built with Claude, from public GitHub data read in the visitor's browser."""
+    ask = f"Run {CLAUDE_CMD} --yes and give me my ShowMerit card link"
+    setup = ("Set up my ShowMerit Claude card. 1) Check that Node.js 18 or later and the GitHub CLI (gh) are installed; "
+             "if not, tell me the install command for my computer. 2) Run gh auth status; if I'm not signed in, ask me to run "
+             f"gh auth login myself. 3) Run: claude plugin install showmerit-card --marketplace Abhimanyu9988/showmerit "
+             f"4) Run: {CLAUDE_CMD} --yes --export and give me my card link. If it finds no claude.ai export, tell me how to get one.")
     content = f"""<main>
 <section class="hero"><div class="wrap">
-<h1>A profile where every claim links to its <span class="mark">proof</span>.</h1>
-<p>Type your GitHub username and see your merged work, with proof, in seconds. Free for now.</p>
-<form id="try-form" class="try" autocomplete="off"><label for="try-user">GitHub username</label>
-<div><input id="try-user" name="user" type="text" inputmode="text" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="your-username" required>
-<button class="button" type="submit">See my proof</button></div></form>
-<p class="note">No sign-up. Nothing is saved. Or <a href="/{profile['slug']}/">see a real profile</a>.</p>
-<div id="try-result" aria-live="polite"></div>
+<h1>Show what you build with <span class="mark">Claude</span>.</h1>
+<p>Type your GitHub username. Your card shows what you built with Claude, from your commits, with awards for your milestones and links to the proof on GitHub. No install, no login.</p>
+<form id="cc-form" class="try" autocomplete="off"><label for="cc-user">GitHub username</label>
+<div><input id="cc-user" name="user" type="text" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="your-username" required>
+<button class="button" type="submit">See the card</button></div></form>
+<p class="note">For username lookups, your browser reads public GitHub data directly. ShowMerit never asks for a password or token. ShowMerit is independent and is not an Anthropic product.</p>
+<div id="cc-result" aria-live="polite"></div>
 </div></section>
-<section class="block wrap">
-<h2>From the founder's profile</h2>
-<p class="lead">{e(profile['name'])}'s recent work. Each item opens the record on GitHub.</p>
-<ul class="ledger">{''.join(row(r) for r in picks)}</ul>
-</section>
 <section class="block wrap">
 <h2>How it works</h2>
 <ol class="steps">
-<li><b>Start with GitHub</b>Your username is enough to see your merged work.</li>
-<li><b>Your profile builds itself</b>Your merged work is grouped by project, with no document to maintain.</li>
-<li><b>Every line keeps its proof</b>Readers can open the source behind any claim.</li>
+<li><b>Claude signs its work</b>Claude Code adds a "Co-Authored-By: Claude" line to commits it helps with.</li>
+<li><b>GitHub keeps the record</b>The card finds those public commits by your username and draws them day by day.</li>
+<li><b>You earn awards</b>Bronze, silver and gold for milestones: commits co-authored by Claude, repos, streaks, active days. Fixed thresholds, not a ranking, each linked to its proof.</li>
 </ol>
 </section>
-{JOIN_HOME if JOIN else ""}<section class="block wrap">
-<h2>Latest articles</h2>
-<ul class="ledger" style="margin-top:16px">{''.join(article_row(a) for a in articles[:3])}</ul>
+<section class="block wrap">
+<h2>Add your Claude Code and claude.ai activity</h2>
+<p class="lead">GitHub shows what you shipped. Add the rest in Claude Code: more active days, longer streaks, more awards. The plugin keeps your Claude Code work current by itself. For your claude.ai chats, we suggest a fresh export every 2 weeks.</p>
+<p><b>Easiest: paste this into Claude Code.</b> It checks what you need, installs the plugin, adds your claude.ai export if you have one and gives you your card link. Needs Claude Code v2.1.292 or later.</p>
+<div class="cc-copy cc-big"><code>{e(setup)}</code><button class="button" type="button" data-copy="{e(setup)}">Copy</button></div>
+<p class="note">Or step by step:</p>
+<ol class="steps">
+<li><b>Your commits: nothing to do</b>Read from GitHub by your username, as above.</li>
+<li><b>Claude Code: install the plugin once</b>Before you start, you need Claude Code v2.1.275 or later, Node.js 18 or later and the GitHub CLI, signed in once. On a Mac with Homebrew, in Terminal:<div class="cc-copy"><code>brew install node gh</code><button class="button" type="button" data-copy="brew install node gh">Copy</button></div><div class="cc-copy"><code>gh auth login</code><button class="button" type="button" data-copy="gh auth login">Copy</button></div>Then in Claude Code, type:<div class="cc-copy"><code>{e(PLUGIN_CMD)}</code><button class="button" type="button" data-copy="{e(PLUGIN_CMD)}">Copy</button></div>Then publish your card once (the paste above already does this):<div class="cc-copy"><code>/showmerit-card:card</code><button class="button" type="button" data-copy="/showmerit-card:card">Copy</button></div>After that, it counts each session in the background when the session ends and updates your card. It keeps its own tally, so your history stays even after Claude Code deletes old logs.</li>
+<li><b>Your claude.ai chats: a fresh export every 2 weeks</b>claude.ai has no way for an app to read your chats, so the official data export is the only route. It takes a few clicks and one download:
+<ol class="cc-sub">
+<li>In claude.ai on the web or Claude Desktop, open Settings, then Privacy, then Export data.</li>
+<li>Open the email from Anthropic and download the zip within 24 hours, while signed in to claude.ai (the link then expires). Leave it in your Downloads folder.</li>
+<li>First time only, in Claude Code, type:<div class="cc-copy"><code>/showmerit-card:card export</code><button class="button" type="button" data-copy="/showmerit-card:card export">Copy</button></div></li>
+</ol>
+After that first time, there is no command to run: at the end of your next Claude Code session, the plugin finds the newer zip in Downloads and adds it to your card by itself. It reads only who sent each message and when, never what was said.</li>
+</ol>
+<p class="note">Only dates and counts are published, to a public gist on your own GitHub, through the GitHub CLI (<code>gh auth login</code> once). Never your prompts, replies, code or project names. ShowMerit never sees a token. These numbers are self-reported, and the card says so. No dependencies, open source: <a href="https://github.com/Abhimanyu9988/showmerit/blob/main/claude-card/card.mjs">read the code</a>.</p>
+<details><summary>No plugin? Ask Claude Code instead</summary>
+<div class="cc-copy cc-big"><code>{e(ask)}</code><button class="button" type="button" data-copy="{e(ask)}">Copy</button></div>
+<p class="note">This updates the card once. Run it again to refresh, or install the plugin to keep it current.</p>
+</details>
 </section>
-<section class="closing"><div class="wrap"><h2>See how a profile reads.</h2><a class="button" href="/{profile['slug']}/">See a real profile</a></div></section>
 </main>
-<script src="/try.js" defer></script>"""
-    return page("ShowMerit: a profile where every claim links to its proof",
-                "Add your public links and ShowMerit builds your professional profile, with proof behind every line.",
-                "/", content)
+<script src="/claude.js" defer></script>"""
+    return page("Claude card: show what you build with Claude", "A contribution graph of the work Claude helped you build, from your public GitHub commits. Type a username: no install, no login.",
+                "/claude/", content)
+
+def mark_row(title, url, note, run, day, works):
+    """One guide in the main page's recheck column: what happened when its lab ran again, its title, and the run."""
+    word, rest = ("Held up", note.removeprefix("Held up")) if works else ("Broke", note.removeprefix("Broke"))
+    return (f'<li class="{"works" if works else "broke"}"><a href="{url}">{e(title)}</a>'
+            f'<p><b>{word}</b>{e(rest)} <a class="run-link" href="{e(run)}" aria-label="See the run from {day}: {e(title)}">See the run</a></p></li>')
 
 
-def profile_page(profile, rows, articles, today, badges, goals, earned):
-    groups = ""
-    for kind, name in GROUPS:
-        items = [r for r in rows if r["kind"] == kind]
-        if items:
-            groups += (f'<section class="group wrap"><h2>{name} ({len(items)})</h2>'
-                       f'<ul class="ledger">{"".join(row(r) for r in items)}</ul></section>')
-    links = "".join(f'<a href="{e(l["url"])}">{e(l["label"])}</a>' for l in profile["links"])
+def sheet(profile, articles, verified, findings):
+    """The main page's proof: what broke and isn't confirmed fixed, then the newest articles whose lab
+    held up in the weekly check. The line under it counts the same results /verified/ lists, so the two always agree."""
+    by_slug = {a["slug"]: a for a in articles}
+    rows, shown = [], set()
+    for f in findings:                              # written-up breaks first
+        if f["status"] != "fixed" and f["article"] in by_slug and len(rows) < 2:
+            a = by_slug[f["article"]]
+            shown.add(a["slug"])
+            rows.append(mark_row(a["title"], a["url"], f"Broke on {full(f['date'])}. {f['what']}", f["run"], full(f["date"]), False))
+    checked = [(a, verified[a["slug"]], verified_line(verified[a["slug"]])) for a in articles if a["slug"] in verified and a["slug"] not in shown]
+    for a, rec, line in checked:                    # then a break the weekly check found, before anyone wrote it up
+        if line and line[0] == "Broke" and len(rows) < 3:
+            rows.append(mark_row(a["title"], a["url"], f"Broke in the check of {full(rec['date'])}.", rec["run"], full(rec["date"]), False))
+    for a, rec, line in checked:
+        if line and line[0] == "Works" and len(rows) < 4:
+            rows.append(mark_row(a["title"], a["url"], f"Held up on {full(rec['date'])}.", rec["run"], full(rec["date"]), True))
+    lines = [(verified_line(r), r["date"]) for r in verified.values()]
+    words = [(line[0], day) for line, day in lines if line]
+    if not rows and not words:
+        return ""
+    count = ""
+    if words:
+        parts = [f"{n} {text}" for n, text in ((sum(w == "Works" for w, _ in words), "held up"), (sum(w == "Broke" for w, _ in words), "broke"),
+                                               (sum(w == "Not run" for w, _ in words), "gave no result")) if n]
+        count = (f'<p class="tally">{len(words)} labs have a Sunday check. Latest results, {full(max(d for _, d in words))}: {", ".join(parts)}. '
+                 f'<a href="/{profile["slug"]}/verified/">See every check</a></p>')
+    return f'<aside class="results"><h2>We ran them again</h2><ul>{"".join(rows)}</ul>{count}</aside>'
+
+
+def home(profile, articles, explained, verified, findings):
+    """Laid out like the big testing and how-to sites: search first, then the newest guide, what held up, and topics."""
+    guides = [a for a in articles if a.get("lab_url")]
+    used = {a["slug"] for a in guides[:5]}
+    topics = ""
+    for name, tags in TOPICS:
+        picks = [a for a in guides if a["slug"] not in used and any(x in tags for x in a.get("tags", []))][:4]
+        used |= {a["slug"] for a in picks}
+        topics += f'<section class="topic wrap" id="{name.lower()}"><h2>{name}</h2><ul class="cards">{"".join(map(card, picks))}</ul></section>\n'
+    videos = "".join(f'<li class="card"><a href="{x["url"]}"><span class="pic"><img src="https://i.ytimg.com/vi/{x["video"]}/hqdefault.jpg" alt="" width="480" height="360" '
+                     f'loading="lazy" referrerpolicy="no-referrer"></span><span class="words"><b>{e(x["question"])}</b><small>Video and short answer</small></span></a></li>' for x in explained[:4])
     content = f"""<main>
-<section class="person wrap"><h1>{e(profile['name'])}</h1><p>{e(profile['lede'])}</p>
-<div class="links">{links}</div>{facts(rows, articles, badges)}</section>
-{chart(rows, today)}
-{goals_section(goals)}
-{groups}
-{certs_section(badges, earned, today)}
-<section class="group wrap"><h2>Articles ({len(articles)})</h2>
-<ul class="ledger">{''.join(article_row(a) for a in articles)}</ul></section>
-</main>"""
-    return page(f"{profile['name']} on ShowMerit", profile["lede"], f"/{profile['slug']}/", content, author=profile["name"],
-                image=f"/{profile['slug']}/share.png", kind="profile", schema=person(profile))
+<section class="top"><div class="wrap"><h1>Enough with outdated docs.</h1>
+<p>We run every guide in a real lab and show you the run.</p>
+<form class="search" action="/{profile['slug']}/articles/" role="search"><label for="q">Search the guides</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search {len(guides)} tested guides"><ul id="found" aria-live="polite"></ul></form>
+<p class="jump">{" ".join(f'<a href="#{name.lower()}">{name}</a>' for name, _ in TOPICS)} <a href="/explained/">Explained simply</a></p></div></section>
+<div class="front wrap"><section><h2>Latest</h2><ul class="latest">{card(guides[0], "story")}{"".join(card(a, "side") for a in guides[1:5])}</ul></section>
+{sheet(profile, articles, verified, findings)}</div>
+{topics}<section class="topic wrap"><h2>Explained simply</h2><ul class="cards">{videos}</ul></section>
+<section class="topic wrap asking"><h2>Which doc let you down?</h2><p>Tell us the guide that wasted your evening and it may be the next one we test. <a class="button" href="/join/">Tell us</a></p></section>
+</main><script src="/search.js" defer></script>"""
+    return page("Tested Kubernetes, AWS and OpenTelemetry guides | ShowMerit",
+                "Enough with outdated docs. Kubernetes, AWS and OpenTelemetry guides run in a real lab, with the run linked. See what held up and what broke.",
+                "/", content, schema={"@context": "https://schema.org", "@graph": [
+                    ORG, {"@type": "WebSite", "@id": f"{SITE}/#site", "name": "ShowMerit", "url": SITE + "/", "publisher": {"@id": f"{SITE}/#org"}}]})
 
 
 def articles_page(profile, articles):
     content = f"""<main><section class="person wrap"><h1>Articles</h1>
-<p>By <a href="/{profile['slug']}/">{e(profile['name'])}</a>. Lab-tested guides and open source notes.</p></section>
+<p>By {e(profile['name'])}. Lab-tested guides and open source notes.</p></section>
 <section class="wrap"><ul class="ledger">{''.join(article_row(a) for a in articles)}</ul></section></main>"""
     return page(f"Articles by {profile['name']}", f"Articles by {profile['name']} on ShowMerit.",
                 f"/{profile['slug']}/articles/", content, image=f"/{profile['slug']}/share.png")
@@ -606,13 +632,14 @@ def rechecks_page(profile, articles, rechecks, findings):
             rows.append(f'<li><div class="claim"><a href="{a["url"]}">{e(a["title"])}</a><small>{e(text)}</small></div>'
                         f'<a class="stub{" broke" if failed else ""}" href="{e(run)}" aria-label="Last recheck run for {e(a["title"])}, {day}, on GitHub">'
                         f'<span>{"Broke" if failed else "Works"}</span><span>Last run {day}</span><span>View on GitHub</span></a></li>')
-    latest = f'<ul class="ledger">{"".join(rows)}</ul>' if rows else "<p>No recheck has run yet.</p>"
+    latest = f'<ul class="ledger">{"".join(rows)}</ul>' if rows else "<p>No result to show right now.</p>"
     content = f"""<main><section class="person wrap"><h1>Rechecks</h1>
-<p>Every lab on ShowMerit is run again on a schedule, with the versions the article used and with the newest ones, so a
-reader knows the steps still work. When an upgrade breaks something, it's written up here with the run as proof, and
+<p>We run the labs below again, with the versions the article used and with newer ones, so a
+reader knows whether the steps still work. When an upgrade breaks something, it's written up here with the run as proof, and
 any issue filed with the project that owns the code.</p></section>
 <section class="wrap found-list"><h2>What broke ({len(findings)})</h2>{found}</section>
-<section class="wrap found-list"><h2>Latest recheck per article ({len(rows)})</h2>{latest}</section></main>"""
+<section class="wrap found-list"><h2>Latest recheck per article ({len(rows)})</h2>{latest}
+<p class="more"><a href="/{profile['slug']}/verified/">See the Sunday checks</a></p></section></main>"""
     return page(f"Rechecks by {profile['name']}", "Lab rechecks with the newest versions: what still works, what broke, and the issues filed upstream.",
                 f"/{profile['slug']}/rechecks/", content, image=f"/{profile['slug']}/share.png")
 
@@ -638,15 +665,61 @@ def run_box(article):
     return f'<section class="run wrap" aria-labelledby="run-title"><h2 id="run-title">Run this yourself</h2><div class="options">{options}</div></section>'
 
 
+YOUTUBE_SUB = "https://www.youtube.com/channel/UCu1z1Cm4dTZP9reSdwWHb5Q?sub_confirmation=1"
+
+
 def follow(profile):
     """The end-of-article line that turns a one-time reader into a follower. LinkedIn shows only when its address is in data/profile.json."""
     ways = [f'<a href="{e(profile["linkedin_url"])}">Follow {e(profile["name"].split()[0])} on LinkedIn</a>'] if profile.get("linkedin_url") else []
     ways.append('<a href="/feed.xml">RSS feed</a>')
-    return f'<p class="follow">Get the next lab-tested article: {" · ".join(ways)}</p>'
+    join = (f'<p class="follow join-cta"><b>Join the team:</b> hear first when a lab we proved breaks on a newer version, and tell us what to test next. '
+            f'<a class="button" href="/join/">Join the team</a></p>') if JOIN else ""
+    youtube = (f'<p class="follow yt-cta"><b>New tech, explained simply:</b> short videos with Cherry, Aru and Tanu. '
+               f'<a class="button" href="{YOUTUBE_SUB}">Subscribe on YouTube</a></p>')
+    return f'<p class="follow">Get the next lab-tested article: {" · ".join(ways)}</p>{youtube}{join}'
 
+
+def explained_row(x):
+    return (f'<li class="plain"><div class="claim"><a href="{x["url"]}">{e(x["question"])}</a><small>{e(x["answer"])}</small></div></li>')
+
+
+def explained_index(explained):
+    content = f"""<main><section class="person wrap"><h1>Explained simply</h1>
+<p>Short answers to tech questions, each with a one-minute video. Where we ran a lab on the topic, the page links it.</p></section>
+<section class="wrap"><ul class="ledger">{''.join(explained_row(x) for x in explained)}</ul>
+<p class="follow yt-cta"><b>Watch them all on YouTube:</b> <a class="button" href="{YOUTUBE_SUB}">Subscribe on YouTube</a></p></section></main>"""
+    return page("Tech explained simply: short answers with a one-minute video", "Short answers to tech questions like "
+                + " ".join(x["question"] for x in explained[:3]) + " Each comes with a one-minute video and its sources.",
+                "/explained/", content, schema={"@context": "https://schema.org", "@type": "CollectionPage", "name": "Explained simply",
+                "url": SITE + "/explained/", "publisher": ORG,
+                "hasPart": [{"@type": "WebPage", "name": x["question"], "url": SITE + x["url"]} for x in explained]})
+
+
+def explained_page(profile, x, by_slug):
+    related = [by_slug[s] for s in x.get("related", []) if s in by_slug]
+    labs = (f'<section class="next wrap"><h2>Tested in our labs</h2><ul class="ledger">{"".join(article_row(a) for a in related)}</ul></section>'
+            if related else "")
+    sources = "".join(f'<li><a href="{e(s["url"])}">{e(s["title"])}</a></li>' for s in x.get("sources", []))
+    content = f"""<main><section class="head"><div class="wrap">
+<div><h1>{e(x['question'])}</h1><p class="desc answer">{e(x['answer'])}</p></div>
+<div class="ticket"><b><a href="/explained/">Explained simply</a></b><span>Updated {full(x['date'])}</span></div></div></section>
+<article class="prose wrap">{video_html(x['video'], x['video_title'])}{x['body']}
+<h2>Sources</h2><ul class="sources">{sources}</ul></article>
+{labs}<section class="next wrap"><p class="more"><a href="/explained/">More tech explained simply</a></p>{follow(profile)}</section></main>
+<script src="/video.js" defer></script>"""
+    web = {"@type": "WebPage", "@id": SITE + x["url"], "name": x["title"], "description": x["description"], "url": SITE + x["url"],
+           "datePublished": x["date"], "dateModified": x["date"], "inLanguage": "en", "isAccessibleForFree": True, "publisher": ORG,
+           "about": x["question"], "citation": [s["url"] for s in x.get("sources", [])]}
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "ShowMerit", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Explained", "item": SITE + "/explained/"},
+        {"@type": "ListItem", "position": 3, "name": x["question"], "item": SITE + x["url"]}]}
+    video = video_schema(x["video"], x["video_title"], x["answer"], x["video_date"])
+    graph = [web, crumbs, video] + ([faq(x["body"])] if faq(x["body"]) else [])
+    return page(x["title"], x["description"], x["url"], content, schema={"@context": "https://schema.org", "@graph": graph})
 
 def article_page(profile, article, others, rechecks=None, findings=None):
-    ticket = [f'<b><a href="/{profile["slug"]}/">{e(profile["name"])}</a></b>', f'<span>Published {full(article["date"])}</span>',
+    ticket = [f'<b><a href="/{profile["slug"]}/articles/">{e(profile["name"])}</a></b>', f'<span>Published {full(article["date"])}</span>',
               f'<span>{article["minutes"]} min read</span>']
     if article.get("region"):
         ticket.append(f'<span>Tested in {e(article["region"])}</span>')
@@ -667,20 +740,35 @@ def article_page(profile, article, others, rechecks=None, findings=None):
 <article class="prose wrap">{article['body']}</article>
 {run_box(article)}
 <section class="next wrap"><h2>Read next</h2><ul class="ledger">{article_row(others[0])}</ul>
-<p class="more">{e(profile['lede'])} <a href="/{profile['slug']}/">See the proof</a></p>
+<p class="more"><a href="/{profile['slug']}/articles/">All articles</a></p>
 {follow(profile)}</section></main>"""
-    schema = {"@context": "https://schema.org", "@type": "TechArticle", "headline": article["title"],
-              "description": article["description"], "datePublished": article["date"], "image": SITE + article["share"],
-              "url": SITE + article["url"], "mainEntityOfPage": SITE + article["url"], "author": person(profile),
-              "keywords": ", ".join(article.get("tags", []))}
+    modified = recheck_date((rechecks or {}).get(article["slug"]) or {}) or article["date"]
+    tech = {"@type": "TechArticle", "headline": article["title"], "description": article["description"],
+            "datePublished": article["date"], "dateModified": max(modified, article["date"]), "image": SITE + article["share"],
+            "url": SITE + article["url"], "mainEntityOfPage": SITE + article["url"], "author": person(profile),
+            "publisher": ORG, "inLanguage": "en", "isAccessibleForFree": True, "keywords": ", ".join(article.get("tags", []))}
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "ShowMerit", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Articles", "item": f"{SITE}/{profile['slug']}/articles/"},
+        {"@type": "ListItem", "position": 3, "name": article["title"], "item": SITE + article["url"]}]}
+    schema = {"@context": "https://schema.org", "@graph": [tech, crumbs] + ([faq(article["body"])] if faq(article["body"]) else [])}
     return page(article["title"], article["description"], article["url"], content, image=article["share"], kind="article", schema=schema,
                 author=profile["name"], published=article["date"])
+
+
+def versioned(text):
+    """Give our own style and script files a new address whenever they change (/style.css?v=1a2b3c4d), so a browser never
+    puts the copy it kept from an older visit on a newer page."""
+    def stamp(match):
+        file = ROOT / "static" / match[2]
+        return f'{match[1]}/{match[2]}?v={hashlib.sha1(file.read_bytes()).hexdigest()[:8]}"' if file.is_file() else match[0]
+    return re.sub(r'((?:href|src)=")/([a-z-]+\.(?:css|js))"', stamp, text)
 
 
 def write(path, text):
     target = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text)
+    target.write_text(versioned(text))
 
 
 def relative(text, depth):
@@ -699,21 +787,24 @@ def relative(text, depth):
 def main():
     profile = json.loads((ROOT / "data/profile.json").read_text())
     today = datetime.date.today()
-    rows = load_contributions(profile)
+    verified = load_verified()
     articles = load_articles(profile)
     rechecks = load_rechecks()
     findings = load_findings()
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "static", OUT)
     slug = profile["slug"]
-    write("/", home(profile, rows, articles))
-    badges = load_badges()
-    goals, earned = load_goals(profile, badges)
-    print(f"Goals: {[(g['title'], g['done'], g['total']) for g in goals]}. Earned: {[g['title'] for g in earned]}")
-    write(f"/{slug}/", profile_page(profile, rows, articles, today, badges, goals, earned))
+    explained = load_explained()
+    (OUT / "search.json").write_text(json.dumps([{"t": a["title"], "u": a["url"], "d": short(a["date"]), "w": " ".join(a.get("tags", [])) + " " + str(a.get("description", ""))} for a in articles if a.get("lab_url")]
+        + [{"t": x["question"], "u": x["url"], "d": "Explained", "w": x["answer"]} for x in explained], ensure_ascii=False))
+    write("/", home(profile, articles, explained, verified, findings))
+    # Profile page taken down (Abhi, 10 Dec 2026): the old address forwards to the articles and stays out of search.
+    write(f"/{slug}/", f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                       f'<link rel="canonical" href="{SITE}/{slug}/articles/"><meta http-equiv="refresh" content="0; url=/{slug}/articles/">'
+                       f'<title>Moved</title></head><body><a href="/{slug}/articles/">Articles</a></body></html>')
     write(f"/{slug}/articles/", articles_page(profile, articles))
     write(f"/{slug}/rechecks/", rechecks_page(profile, articles, rechecks, findings))
-    write(f"/{slug}/verified/", verified_page(profile, load_verified()))   # test page: not in the nav or sitemap yet
+    write(f"/{slug}/verified/", verified_page(profile, verified))
     for i, article in enumerate(articles):
         write(article["url"], article_page(profile, article, articles[(i + 1) % len(articles):] + articles, rechecks, findings))
         source = frontmatter.load(ROOT / "content" / slug / "articles" / f"{article['slug']}.md")
@@ -721,14 +812,32 @@ def main():
               f"Published {article['date']}. Page: {SITE}{article['url']}\n\n{source.content}")
     write("/404.html", page("Page not found", "This page isn't on ShowMerit.", "/404.html",
                             '<main><section class="person wrap"><h1>Not here</h1><p>This page isn\'t on ShowMerit. '
-                            f'<a href="/{slug}/">See a real profile</a>.</p></section></main>'))
+                            f'<a href="/{slug}/articles/">See the articles</a>.</p></section></main>'))
+    by_slug = {a["slug"]: a for a in articles}
+    missing = [(x["slug"], r) for x in explained for r in x.get("related", []) if r not in by_slug]
+    if missing:
+        raise SystemExit(f"explained pages link articles that don't exist: {missing}")
+    write("/explained/", explained_index(explained))
+    for x in explained:
+        write(x["url"], explained_page(profile, x, by_slug))
+        write(x["url"] + "explained.md", f"# {x['question']}\n\n{x['answer']}\n\nShowMerit. Updated {x['date']}. Page: {SITE}{x['url']}\n"
+              f"Video: https://www.youtube.com/shorts/{x['video']}\n\n{x['source']}\n\n## Sources\n\n"
+              + "".join(f"- [{src['title']}]({src['url']})\n" for src in x.get("sources", [])))
+    write("/claude/", claude_page())
+    pinned = ROOT / "data/claude-pinned.json"
+    if pinned.exists():                     # the pinned card's data, refreshed daily by tools/refresh.py
+        (OUT / "claude/pinned.json").write_text(pinned.read_text())
     if JOIN:
         write("/join/", join_page())
-    write("/llms.txt", llms(profile, articles))
+    write("/llms.txt", llms(profile, articles, explained))
     write("/feed.xml", feed(profile, articles))
-    urls = [("/", today.isoformat()), (f"/{slug}/", today.isoformat()), (f"/{slug}/articles/", articles[0]["date"]),
+    urls = [("/", today.isoformat()), (f"/{slug}/articles/", articles[0]["date"]),
             (f"/{slug}/rechecks/", max([f["date"] for f in findings] + [articles[0]["date"]]))]
+    urls += [(f"/{slug}/verified/", max(r["date"] for r in verified.values()))] if verified else []
     urls += [(a["url"], a["date"]) for a in articles]
+    urls += [("/explained/", max(x["date"] for x in explained))] if explained else []
+    urls += [(x["url"], x["date"]) for x in explained]
+    urls += [("/claude/", today.isoformat())]
     urls += [("/join/", today.isoformat())] if JOIN else []
     sitemap = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sitemap}</urlset>\n')

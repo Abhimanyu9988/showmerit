@@ -175,6 +175,7 @@ This sets the variable, repeats the measurements, and reads the results back fro
 
 - **Start with one team.** Show them their service map and traces, then widen the rollout.
 - **Add custom spans where they earn it.** The agent covers routes, calls and queries, and hand-written spans can follow for business steps.
+- **Got a queue in the middle?** I also tested how to [trace SQS messages with the OpenTelemetry Java agent](https://showmerit.com/abhimanyu/articles/follow-sqs-messages-through-splunk-apm-with-the-otel-java/).
 
 ## Clean up
 

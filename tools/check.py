@@ -56,6 +56,10 @@ for page in pages:
         elif struct.unpack(">II", file.read_bytes()[16:24]) != (1200, 630):
             problems.append(f"{name}: share image isn't 1200x630")
 
+for url in re.findall(r"url\(([^)]+)\)", (SITE / "style.css").read_text()):
+    if not (SITE / url).is_file():
+        problems.append(f"style.css: missing {url}")
+
 for name in ("llms.txt", "feed.xml", "sitemap.xml"):
     if not (SITE / name).is_file():
         problems.append(f"missing {name}")
@@ -63,17 +67,27 @@ for page in (SITE / "abhimanyu/articles").glob("*/index.html"):
     if not (page.parent / "article.md").is_file():
         problems.append(f"{page.parent.name}: no article.md")
 
-profile = SITE / "abhimanyu/index.html"
-if profile.is_file():
-    text = profile.read_text()
-    facts = dict((k, int(v)) for k, v in re.findall(r"<dt>([^<]+)</dt><dd>(\d+)</dd>", text))
-    groups = [int(n) for n in re.findall(r"<h2>(?:Code owner|Standards|Fixes and docs) \((\d+)\)</h2>", text)]
-    if sum(groups) != facts.get("merged pull requests"):
-        problems.append(f"profile: groups {groups} don't add up to {facts.get('merged pull requests')}")
-    if facts.get("current credentials", 0) != text.count("data-cert"):
-        problems.append("profile: credentials count doesn't match the list")
-    if text.count('class="pr ') > facts.get("merged pull requests", 0):
-        problems.append("profile: chart shows more marks than the count")
+stub = SITE / "abhimanyu/index.html"                # profile page taken down: only a forward to the articles may live here
+text = stub.read_text() if stub.is_file() else ""
+if 'name="robots" content="noindex"' not in text or "url=/abhimanyu/articles/" not in text:
+    problems.append("profile: the taken-down page must only forward to the articles")
+
+home = (SITE / "index.html").read_text()
+for line in re.findall(r'<li class="(?:works|broke)">.*?</li>', home, re.S):   # every marked claim needs its run
+    if not re.search(r'<a class="run-link" href="https://github\.com/Abhimanyu9988/(?:Abhimanyu9988\.github\.io|showmerit)/actions/runs/\d+"', line):
+        problems.append("main page: a tested claim without its run link")
+tally = re.search(r'<p class="tally">(\d+) labs have a Sunday check\. [^:]+: ([^.]+)\.', home)
+checks = (SITE / "abhimanyu/verified/index.html").read_text()
+if tally:                                           # the counts must match the lines they link to
+    listed = re.findall(r'<a class="stub[^"]*" href="[^"]+" aria-label="Check run[^"]*"><span>([^<]+)</span>', checks)
+    said = {word: int(n) for n, word in re.findall(r"(\d+) (held up|broke|gave no result)", tally[2])}
+    real = {name: listed.count(word) for name, word in (("held up", "Works"), ("broke", "Broke"), ("gave no result", "Not run")) if word in listed}
+    if int(tally[1]) != len(listed) or said != real:
+        problems.append(f"main page: says {tally[1]} {said}, the checks page lists {len(listed)} {real}")
+
+for path in SITE.rglob("*.html"):                   # an old saved style.css on a new page looks broken (15 Dec 2026)
+    for url in re.findall(r'(?:href|src)="(/[a-z-]+\.(?:css|js))"', path.read_text()):
+        problems.append(f"{path.relative_to(SITE)}: {url} has no version, so browsers may use an old copy")
 
 for problem in problems:
     print(problem)

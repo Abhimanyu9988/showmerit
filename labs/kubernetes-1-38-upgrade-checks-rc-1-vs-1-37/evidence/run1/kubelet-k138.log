@@ -1,0 +1,400 @@
+Dec 13 11:32:18 k138-control-plane kubelet[242]: I1213 11:32:18.999964     242 cpu_manager.go:249] "Starting" policy="none"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.000040     242 cpu_manager.go:250] "Reconciling" reconcilePeriod="10s"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.000076     242 state_mem.go:45] "Initialized" logger="CPUManager state checkpoint.CPUManager state memory"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.000116     242 state_checkpoint.go:191] "trying to load v4 CPU manager checkpoint" logger="CPUManager state checkpoint"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.002081     242 policy_none.go:51] "Start"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.002102     242 memory_manager.go:213] "Starting memorymanager" policy="None"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.002113     242 state_mem.go:39] "Initializing new in-memory state store" logger="Memory Manager state checkpoint"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.002779     242 policy_none.go:47] "Start"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.006556     242 kubelet_network_linux.go:55] "Initialized iptables rules." protocol="IPv4"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.007512     242 kubelet_network_linux.go:55] "Initialized iptables rules." protocol="IPv6"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.007533     242 status_manager.go:301] "Starting to sync pod status with apiserver"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.007561     242 kubelet.go:2915] "Starting kubelet main sync loop"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.007590     242 kubelet.go:2939] "Skipping pod synchronization" err="[container runtime status check may not have completed yet, PLEG is not healthy: pleg has yet to be successful]"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.043422     242 manager.go:595] "Failed to read data from checkpoint" err="checkpoint is not found" checkpoint="kubelet_internal_checkpoint"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.043536     242 eviction_manager.go:196] "Eviction manager: starting control loop"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.043551     242 container_log_manager.go:149] "Initializing container log rotate workers" workers=1 monitorPeriod="10s"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.043784     242 plugin_manager.go:121] "Starting Kubelet Plugin Manager"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.044439     242 eviction_manager.go:283] "eviction manager: failed to check if we have separate container filesystem. Ignoring." err="no imagefs label for configured runtime"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.044469     242 eviction_manager.go:308] "Eviction manager: failed to get summary stats" err="failed to get node info: node \"k138-control-plane\" not found"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.096360     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.111031     242 server.go:177] "Pod update broadcasted" podUID="2383e660c4e9443ddcd256125df03264" type="ADDED"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.112458     242 server.go:177] "Pod update broadcasted" podUID="5cfd976819ac8bbe35058be5e9c702de" type="ADDED"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.114193     242 server.go:177] "Pod update broadcasted" podUID="638070abfecd3d1137a6f30222f0132e" type="ADDED"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.116245     242 server.go:177] "Pod update broadcasted" podUID="737bbe087c54fc7cd42c671c7eb3bd50" type="ADDED"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.127872     242 kubelet.go:3888] "No need to create a mirror pod, since failed to get node info from the cluster" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.138374     242 kubelet.go:3888] "No need to create a mirror pod, since failed to get node info from the cluster" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.140938     242 kubelet.go:3888] "No need to create a mirror pod, since failed to get node info from the cluster" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.144600     242 kubelet_node_status.go:75] "Attempting to register node" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.144958     242 kubelet_node_status.go:108] "Unable to register node with API server" err="Post \"https://172.18.0.3:6443/api/v1/nodes\": dial tcp 172.18.0.3:6443: connect: connection refused" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.149032     242 kubelet.go:3888] "No need to create a mirror pod, since failed to get node info from the cluster" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.195588     242 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"etcd-certs\" (UniqueName: \"kubernetes.io/host-path/737bbe087c54fc7cd42c671c7eb3bd50-etcd-certs\") pod \"etcd-k138-control-plane\" (UID: \"737bbe087c54fc7cd42c671c7eb3bd50\") " pod="kube-system/etcd-k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.195620     242 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"kubeconfig\" (UniqueName: \"kubernetes.io/host-path/2383e660c4e9443ddcd256125df03264-kubeconfig\") pod \"kube-scheduler-k138-control-plane\" (UID: \"2383e660c4e9443ddcd256125df03264\") " pod="kube-system/kube-scheduler-k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.195648     242 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"etc-ca-certificates\" (UniqueName: \"kubernetes.io/host-path/5cfd976819ac8bbe35058be5e9c702de-etc-ca-certificates\") pod \"kube-controller-manager-k138-control-plane\" (UID: \"5cfd976819ac8bbe35058be5e9c702de\") " pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.195669     242 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"kubeconfig\" (UniqueName: \"kubernetes.io/host-path/5cfd976819ac8bbe35058be5e9c702de-kubeconfig\") pod \"kube-controller-manager-k138-control-plane\" (UID: \"5cfd976819ac8bbe35058be5e9c702de\") " pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.195692     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.195709     242 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"usr-local-share-ca-certificates\" (UniqueName: \"kubernetes.io/host-path/5cfd976819ac8bbe35058be5e9c702de-usr-local-share-ca-certificates\") pod \"kube-controller-manager-k138-control-plane\" (UID: \"5cfd976819ac8bbe35058be5e9c702de\") " pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.195735     242 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"ca-certs\" (UniqueName: \"kubernetes.io/host-path/638070abfecd3d1137a6f30222f0132e-ca-certs\") pod \"kube-apiserver-k138-control-plane\" (UID: \"638070abfecd3d1137a6f30222f0132e\") " pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.195775     242 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"etc-ca-certificates\" (UniqueName: \"kubernetes.io/host-path/638070abfecd3d1137a6f30222f0132e-etc-ca-certificates\") pod \"kube-apiserver-k138-control-plane\" (UID: \"638070abfecd3d1137a6f30222f0132e\") " pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.195790     242 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"usr-share-ca-certificates\" (UniqueName: \"kubernetes.io/host-path/638070abfecd3d1137a6f30222f0132e-usr-share-ca-certificates\") pod \"kube-apiserver-k138-control-plane\" (UID: \"638070abfecd3d1137a6f30222f0132e\") " pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.195809     242 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"etcd-data\" (UniqueName: \"kubernetes.io/host-path/737bbe087c54fc7cd42c671c7eb3bd50-etcd-data\") pod \"etcd-k138-control-plane\" (UID: \"737bbe087c54fc7cd42c671c7eb3bd50\") " pod="kube-system/etcd-k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.195829     242 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"ca-certs\" (UniqueName: \"kubernetes.io/host-path/5cfd976819ac8bbe35058be5e9c702de-ca-certs\") pod \"kube-controller-manager-k138-control-plane\" (UID: \"5cfd976819ac8bbe35058be5e9c702de\") " pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.195845     242 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"k8s-certs\" (UniqueName: \"kubernetes.io/host-path/5cfd976819ac8bbe35058be5e9c702de-k8s-certs\") pod \"kube-controller-manager-k138-control-plane\" (UID: \"5cfd976819ac8bbe35058be5e9c702de\") " pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.195868     242 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"usr-share-ca-certificates\" (UniqueName: \"kubernetes.io/host-path/5cfd976819ac8bbe35058be5e9c702de-usr-share-ca-certificates\") pod \"kube-controller-manager-k138-control-plane\" (UID: \"5cfd976819ac8bbe35058be5e9c702de\") " pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.195881     242 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"k8s-certs\" (UniqueName: \"kubernetes.io/host-path/638070abfecd3d1137a6f30222f0132e-k8s-certs\") pod \"kube-apiserver-k138-control-plane\" (UID: \"638070abfecd3d1137a6f30222f0132e\") " pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.195906     242 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"usr-local-share-ca-certificates\" (UniqueName: \"kubernetes.io/host-path/638070abfecd3d1137a6f30222f0132e-usr-local-share-ca-certificates\") pod \"kube-apiserver-k138-control-plane\" (UID: \"638070abfecd3d1137a6f30222f0132e\") " pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.196925     242 controller.go:208] "Failed to ensure lease exists, will retry" err="Get \"https://172.18.0.3:6443/apis/coordination.k8s.io/v1/namespaces/kube-node-lease/leases/k138-control-plane?timeout=10s\": dial tcp 172.18.0.3:6443: connect: connection refused" interval="400ms"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.296652     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.346566     242 kubelet_node_status.go:75] "Attempting to register node" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.346975     242 kubelet_node_status.go:108] "Unable to register node with API server" err="Post \"https://172.18.0.3:6443/api/v1/nodes\": dial tcp 172.18.0.3:6443: connect: connection refused" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.396708     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.496709     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.539689     242 server.go:177] "Pod update broadcasted" podUID="638070abfecd3d1137a6f30222f0132e" type="MODIFIED"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.562446     242 server.go:177] "Pod update broadcasted" podUID="5cfd976819ac8bbe35058be5e9c702de" type="MODIFIED"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.566829     242 server.go:177] "Pod update broadcasted" podUID="737bbe087c54fc7cd42c671c7eb3bd50" type="MODIFIED"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.576821     242 server.go:177] "Pod update broadcasted" podUID="2383e660c4e9443ddcd256125df03264" type="MODIFIED"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.596008     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.597700     242 controller.go:208] "Failed to ensure lease exists, will retry" err="Get \"https://172.18.0.3:6443/apis/coordination.k8s.io/v1/namespaces/kube-node-lease/leases/k138-control-plane?timeout=10s\": dial tcp 172.18.0.3:6443: connect: connection refused" interval="800ms"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.696350     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: I1213 11:32:19.750620     242 kubelet_node_status.go:75] "Attempting to register node" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.751072     242 kubelet_node_status.go:108] "Unable to register node with API server" err="Post \"https://172.18.0.3:6443/api/v1/nodes\": dial tcp 172.18.0.3:6443: connect: connection refused" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.796590     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.895899     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:19 k138-control-plane kubelet[242]: E1213 11:32:19.996605     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: I1213 11:32:20.071948     242 server.go:177] "Pod update broadcasted" podUID="638070abfecd3d1137a6f30222f0132e" type="MODIFIED"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: E1213 11:32:20.072289     242 kubelet.go:3888] "No need to create a mirror pod, since failed to get node info from the cluster" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: I1213 11:32:20.082678     242 server.go:177] "Pod update broadcasted" podUID="2383e660c4e9443ddcd256125df03264" type="MODIFIED"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: E1213 11:32:20.082919     242 kubelet.go:3888] "No need to create a mirror pod, since failed to get node info from the cluster" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: I1213 11:32:20.094080     242 server.go:177] "Pod update broadcasted" podUID="5cfd976819ac8bbe35058be5e9c702de" type="MODIFIED"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: E1213 11:32:20.094454     242 kubelet.go:3888] "No need to create a mirror pod, since failed to get node info from the cluster" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: E1213 11:32:20.096205     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: E1213 11:32:20.196197     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: I1213 11:32:20.250415     242 server.go:177] "Pod update broadcasted" podUID="737bbe087c54fc7cd42c671c7eb3bd50" type="MODIFIED"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: E1213 11:32:20.250669     242 kubelet.go:3888] "No need to create a mirror pod, since failed to get node info from the cluster" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: E1213 11:32:20.296669     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: E1213 11:32:20.396259     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: E1213 11:32:20.496621     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: I1213 11:32:20.552401     242 kubelet_node_status.go:75] "Attempting to register node" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: E1213 11:32:20.596278     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: E1213 11:32:20.696019     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: E1213 11:32:20.795853     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: E1213 11:32:20.896473     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:20 k138-control-plane kubelet[242]: E1213 11:32:20.996314     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.016989     242 kubelet.go:3888] "No need to create a mirror pod, since failed to get node info from the cluster" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.017117     242 kubelet.go:3888] "No need to create a mirror pod, since failed to get node info from the cluster" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.017264     242 kubelet.go:3888] "No need to create a mirror pod, since failed to get node info from the cluster" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.095848     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.195672     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.296324     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.396408     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.495948     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.596474     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.696072     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.793028     242 nodelease.go:50] "Failed to get node when trying to set owner ref to the node lease" err="nodes \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.796322     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.895817     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: I1213 11:32:21.967075     242 kubelet_node_status.go:78] "Successfully registered node" node="k138-control-plane"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.967336     242 kubelet_node_status.go:486] "Error updating node status, will retry" err="error getting node \"k138-control-plane\": node \"k138-control-plane\" not found"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.979695     242 kubelet_node_status.go:403] "Error getting the current node from lister" err="node \"k138-control-plane\" not found"
+Dec 13 11:32:21 k138-control-plane kubelet[242]: E1213 11:32:21.995853     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: E1213 11:32:22.080827     242 kubelet_node_status.go:403] "Error getting the current node from lister" err="node \"k138-control-plane\" not found"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: E1213 11:32:22.096222     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: E1213 11:32:22.181955     242 kubelet_node_status.go:403] "Error getting the current node from lister" err="node \"k138-control-plane\" not found"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: E1213 11:32:22.196559     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: E1213 11:32:22.282792     242 kubelet_node_status.go:403] "Error getting the current node from lister" err="node \"k138-control-plane\" not found"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: E1213 11:32:22.296182     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: E1213 11:32:22.383068     242 kubelet_node_status.go:403] "Error getting the current node from lister" err="node \"k138-control-plane\" not found"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: E1213 11:32:22.396431     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: E1213 11:32:22.483353     242 kubelet_node_status.go:403] "Error getting the current node from lister" err="node \"k138-control-plane\" not found"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: E1213 11:32:22.495955     242 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: I1213 11:32:22.595902     242 kubelet.go:3892] "Creating a mirror pod for static pod" pod="kube-system/kube-scheduler-k138-control-plane"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: I1213 11:32:22.604009     242 kubelet.go:3892] "Creating a mirror pod for static pod" pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: I1213 11:32:22.610886     242 kubelet.go:3892] "Creating a mirror pod for static pod" pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: I1213 11:32:22.615813     242 kubelet.go:3892] "Creating a mirror pod for static pod" pod="kube-system/etcd-k138-control-plane"
+Dec 13 11:32:22 k138-control-plane kubelet[242]: I1213 11:32:22.991674     242 apiserver.go:51] "Watching apiserver"
+Dec 13 11:32:23 k138-control-plane kubelet[242]: I1213 11:32:23.044203     242 kubelet.go:3892] "Creating a mirror pod for static pod" pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[242]: E1213 11:32:23.048402     242 kubelet.go:3894] "Failed creating a mirror pod" err="pods \"kube-apiserver-k138-control-plane\" already exists" pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[242]: I1213 11:32:23.094531     242 desired_state_of_world_populator.go:162] "Finished populating initial desired state of world"
+Dec 13 11:32:23 k138-control-plane systemd[1]: Stopping kubelet.service - kubelet: The Kubernetes Node Agent...
+Dec 13 11:32:23 k138-control-plane kubelet[242]: I1213 11:32:23.527603     242 eviction_manager.go:227] "Eviction manager: monitoring loop exiting" err="context canceled"
+Dec 13 11:32:23 k138-control-plane kubelet[242]: I1213 11:32:23.527671     242 server.go:308] "Shutting down pods API server"
+Dec 13 11:32:23 k138-control-plane kubelet[242]: I1213 11:32:23.527752     242 tlsconfig.go:258] "Shutting down DynamicServingCertificateController"
+Dec 13 11:32:23 k138-control-plane kubelet[242]: I1213 11:32:23.527773     242 volume_manager.go:376] "Shutting down Kubelet Volume Manager"
+Dec 13 11:32:23 k138-control-plane systemd[1]: kubelet.service: Deactivated successfully.
+Dec 13 11:32:23 k138-control-plane systemd[1]: Stopped kubelet.service - kubelet: The Kubernetes Node Agent.
+Dec 13 11:32:23 k138-control-plane systemd[1]: Starting kubelet.service - kubelet: The Kubernetes Node Agent...
+Dec 13 11:32:23 k138-control-plane systemd[1]: Started kubelet.service - kubelet: The Kubernetes Node Agent.
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.602083     744 server.go:260] "Effective KubeletConfiguration" config=<
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         address: 0.0.0.0
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         apiVersion: kubelet.config.k8s.io/v1beta1
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         authentication:
+Dec 13 11:32:23 k138-control-plane kubelet[744]:           anonymous:
+Dec 13 11:32:23 k138-control-plane kubelet[744]:             enabled: false
+Dec 13 11:32:23 k138-control-plane kubelet[744]:           webhook:
+Dec 13 11:32:23 k138-control-plane kubelet[744]:             cacheTTL: 2m0s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:             enabled: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:           x509:
+Dec 13 11:32:23 k138-control-plane kubelet[744]:             clientCAFile: /etc/kubernetes/pki/ca.crt
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         authorization:
+Dec 13 11:32:23 k138-control-plane kubelet[744]:           mode: Webhook
+Dec 13 11:32:23 k138-control-plane kubelet[744]:           webhook:
+Dec 13 11:32:23 k138-control-plane kubelet[744]:             cacheAuthorizedTTL: 5m0s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:             cacheUnauthorizedTTL: 30s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         cgroupDriver: systemd
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         cgroupRoot: /kubelet
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         cgroupsPerQOS: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         clientCertificateKeyAlgorithm: ECDSA-P256
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         clusterDNS:
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         - 10.96.0.10
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         clusterDomain: cluster.local
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         configMapAndSecretChangeDetectionStrategy: Watch
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         containerLogMaxFiles: 5
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         containerLogMaxSize: 10Mi
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         containerLogMaxWorkers: 1
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         containerLogMonitorInterval: 10s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         containerRuntimeEndpoint: unix:///run/containerd/containerd.sock
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         contentType: application/vnd.kubernetes.protobuf
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         cpuCFSQuota: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         cpuCFSQuotaPeriod: 100ms
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         cpuManagerPolicy: none
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         cpuManagerReconcilePeriod: 10s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         crashLoopBackOff:
+Dec 13 11:32:23 k138-control-plane kubelet[744]:           maxContainerRestartPeriod: 5m0s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         enableControllerAttachDetach: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         enableDebugFlagsHandler: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         enableDebuggingHandlers: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         enableProfilingHandler: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         enableServer: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         enableSystemLogHandler: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         enableSystemLogQuery: false
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         enforceNodeAllocatable:
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         - pods
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         eventBurst: 100
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         eventRecordQPS: 50
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         evictionHard:
+Dec 13 11:32:23 k138-control-plane kubelet[744]:           imagefs.available: 0%
+Dec 13 11:32:23 k138-control-plane kubelet[744]:           nodefs.available: 0%
+Dec 13 11:32:23 k138-control-plane kubelet[744]:           nodefs.inodesFree: 0%
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         evictionPressureTransitionPeriod: 5m0s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         failCgroupV1: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         failSwapOn: false
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         fileCheckFrequency: 20s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         hairpinMode: promiscuous-bridge
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         healthzBindAddress: 127.0.0.1
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         healthzPort: 10248
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         httpCheckFrequency: 20s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         imageGCHighThresholdPercent: 100
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         imageGCLowThresholdPercent: 80
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         imageMaximumGCAge: 0s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         imageMinimumGCAge: 2m0s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         imagePullCredentialsVerificationPolicy: NeverVerifyPreloadedImages
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         iptablesDropBit: 15
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         iptablesMasqueradeBit: 14
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         kind: KubeletConfiguration
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         kubeAPIBurst: 100
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         kubeAPIQPS: 50
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         localStorageCapacityIsolation: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         logging:
+Dec 13 11:32:23 k138-control-plane kubelet[744]:           flushFrequency: 5s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:           format: text
+Dec 13 11:32:23 k138-control-plane kubelet[744]:           options:
+Dec 13 11:32:23 k138-control-plane kubelet[744]:             json:
+Dec 13 11:32:23 k138-control-plane kubelet[744]:               infoBufferSize: "0"
+Dec 13 11:32:23 k138-control-plane kubelet[744]:             text:
+Dec 13 11:32:23 k138-control-plane kubelet[744]:               infoBufferSize: "0"
+Dec 13 11:32:23 k138-control-plane kubelet[744]:           verbosity: 0
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         makeIPTablesUtilChains: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         maxOpenFiles: 1000000
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         maxPods: 110
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         memoryManagerPolicy: None
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         memoryReservationPolicy: None
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         memorySwap: {}
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         mergeDefaultEvictionSettings: false
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         nodeLeaseDurationSeconds: 40
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         nodeStatusMaxImages: 50
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         nodeStatusReportFrequency: 5m0s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         nodeStatusUpdateFrequency: 10s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         oomScoreAdj: -999
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         podLogsDir: /var/log/pods
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         podPidsLimit: -1
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         port: 10250
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         providerID: kind://docker/k138/k138-control-plane
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         registerNode: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         registryBurst: 10
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         registryPullQPS: 5
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         resolvConf: /etc/resolv.conf
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         rotateCertificates: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         runtimeRequestTimeout: 2m0s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         seccompDefault: false
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         serializeImagePulls: true
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         serverCertificateKeyAlgorithm: ECDSA-P256
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         shutdownGracePeriod: 0s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         shutdownGracePeriodCriticalPods: 0s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         staticPodPath: /etc/kubernetes/manifests
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         streamingConnectionIdleTimeout: 4h0m0s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         syncFrequency: 1m0s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         topologyManagerPolicy: none
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         topologyManagerScope: container
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         volumePluginDir: /usr/libexec/kubernetes/kubelet-plugins/volume/exec/
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         volumeStatsAggPeriod: 1m0s
+Dec 13 11:32:23 k138-control-plane kubelet[744]:  >
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.605677     744 server.go:548] "Kubelet version" kubeletVersion="v1.38.0-rc.1"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.605698     744 server.go:550] "Golang settings" GOGC="" GOMAXPROCS="" GOTRACEBACK=""
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.605713     744 watchdog_linux.go:94] "Systemd watchdog is not enabled"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.605718     744 watchdog_linux.go:137] "Systemd watchdog is not enabled or the interval is invalid, so health checking will not be started."
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.605994     744 server.go:1038] "Client rotation is on, will bootstrap in background"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.606944     744 certificate_store.go:147] "Loading cert/key pair from a file" logger="clientCertificateManager" filePath="/var/lib/kubelet/pki/kubelet-client-current.pem"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.608692     744 dynamic_cafile_content.go:161] "Starting controller" name="client-ca-bundle::/etc/kubernetes/pki/ca.crt"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.611432     744 server.go:1537] "Using cgroup driver setting received from the CRI runtime" cgroupDriver="systemd"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.613602     744 server.go:921] "NoSwap is set due to memorySwapBehavior not specified" memorySwapBehavior="" FailSwapOn=false
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.613698     744 swap_util.go:119] "Swap is on" /proc/swaps contents=<
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         Filename                                Type                Size                Used                Priority
+Dec 13 11:32:23 k138-control-plane kubelet[744]:         /swapfile                               file                3145724                0                -1
+Dec 13 11:32:23 k138-control-plane kubelet[744]:  >
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.614066     744 container_manager_linux.go:292] "Container manager verified user specified cgroup-root exists" cgroupRoot=["kubelet"]
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.614092     744 container_manager_linux.go:297] "Creating Container Manager object based on Node Config" nodeConfig={"NodeName":"k138-control-plane","RuntimeCgroupsName":"/system.slice/containerd.service","SystemCgroupsName":"","KubeletCgroupsName":"","KubeletOOMScoreAdj":-999,"ContainerRuntime":"","CgroupsPerQOS":true,"CgroupRoot":"/kubelet","CgroupDriver":"systemd","KubeletRootDir":"/var/lib/kubelet","ProtectKernelDefaults":false,"KubeReservedCgroupName":"","SystemReservedCgroupName":"","ReservedSystemCPUs":{},"EnforceNodeAllocatable":{"pods":{}},"KubeReserved":null,"SystemReserved":null,"HardEvictionThresholds":[],"QOSReserved":{},"CPUManagerPolicy":"none","CPUManagerPolicyOptions":null,"TopologyManagerScope":"container","CPUManagerReconcilePeriod":10000000000,"MemoryManagerPolicy":"None","MemoryManagerReservedMemory":null,"MemoryReservationPolicy":"None","MemoryThrottlingFactor":null,"MemorySwapBehavior":"","PodPidsLimit":-1,"EnforceCPULimits":true,"CPUCFSQuotaPeriod":100000000,"TopologyManagerPolicy":"none","TopologyManagerPolicyOptions":null,"CgroupVersion":2,"CgroupNsdelegate":true}
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.614217     744 topology_manager.go:247] "Creating topology manager with none policy"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.614225     744 container_manager_linux.go:330] "Creating device plugin manager"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.614245     744 container_manager_linux.go:338] "Creating Dynamic Resource Allocation (DRA) manager"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.614400     744 state_mem.go:45] "Initialized" logger="CPUManager state memory"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.614564     744 kubelet.go:540] "Attempting to sync node with API server"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.614580     744 kubelet.go:413] "Adding static pod path" path="/etc/kubernetes/manifests"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.614611     744 kubelet.go:424] "Adding apiserver pod source"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.614625     744 apiserver.go:41] "Waiting for node sync before watching apiserver pods"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.615963     744 kuberuntime_manager.go:328] "Container runtime initialized" containerRuntime="containerd" version="v2.3.4" apiVersion="v1"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.616777     744 kubelet.go:1071] "ClusterTrustBundle informer will be started eventually once a trust bundle is requested"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.617863     744 podcertificatemanager.go:454] "podcertificate.IssuingManager starting up"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.620790     744 server.go:1343] "Started kubelet"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.621125     744 ratelimit.go:66] "Setting rate limiting for endpoint" service="podresources" qps=100 burstTokens=10
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.621179     744 server_v1.go:49] "podresources" method="list" useActivePods=true
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.621381     744 server.go:268] "Starting to serve the podresources API" endpoint="unix:/var/lib/kubelet/pod-resources/kubelet.sock"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.622366     744 server.go:197] "Starting to listen" address="0.0.0.0" port=10250
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.622438     744 fs_resource_analyzer.go:74] "Starting FS ResourceAnalyzer"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.623086     744 server.go:371] "Adding debug handlers to kubelet server"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.623854     744 server.go:299] "Starting to serve the pods API" endpoint="unix:/var/lib/kubelet/pods-api/pods-api.sock"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.624226     744 dynamic_serving_content.go:139] "Starting controller" name="kubelet-server-cert-files::/var/lib/kubelet/pki/kubelet.crt::/var/lib/kubelet/pki/kubelet.key"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.624302     744 tlsconfig.go:243] "Starting DynamicServingCertificateController"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.624584     744 volume_manager.go:366] "Starting Kubelet Volume Manager"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: E1213 11:32:23.624775     744 kubelet_node_status.go:403] "Error getting the current node from lister" err="node \"k138-control-plane\" not found"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: E1213 11:32:23.624943     744 kubelet.go:3909] "Unable to register mirror pod because node is not registered yet" err="node \"k138-control-plane\" not found" node="k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.625533     744 reconciler.go:29] "Reconciler: start to sync state"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.625562     744 desired_state_of_world_populator.go:154] "Desired state populator starts to run"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.627250     744 remote_runtime.go:630] "StreamContainers not implemented, falling back to ListContainers" filter=""
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.627450     744 remote_image.go:276] "StreamImages not implemented, falling back to ListImages" filter="<nil>"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.627566     744 factory.go:222] Registration of the systemd container factory successfully
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.627653     744 factory.go:220] Registration of the crio container factory failed: Get "http://%2Fvar%2Frun%2Fcrio%2Fcrio.sock/info": dial unix /var/run/crio/crio.sock: connect: no such file or directory
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.627908     744 remote_image.go:276] "StreamImages not implemented, falling back to ListImages" filter="<nil>"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.628882     744 factory.go:222] Registration of the containerd container factory successfully
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.629176     744 kubelet_network_linux.go:55] "Initialized iptables rules." protocol="IPv6"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.636279     744 kubelet_network_linux.go:55] "Initialized iptables rules." protocol="IPv4"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.636301     744 status_manager.go:301] "Starting to sync pod status with apiserver"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.636317     744 kubelet.go:2915] "Starting kubelet main sync loop"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: E1213 11:32:23.636355     744 kubelet.go:2939] "Skipping pod synchronization" err="[container runtime status check may not have completed yet, PLEG is not healthy: pleg has yet to be successful]"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.657185     744 cpu_manager.go:249] "Starting" policy="none"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.657197     744 cpu_manager.go:250] "Reconciling" reconcilePeriod="10s"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.657212     744 state_mem.go:45] "Initialized" logger="CPUManager state checkpoint.CPUManager state memory"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.657218     744 state_checkpoint.go:191] "trying to load v4 CPU manager checkpoint" logger="CPUManager state checkpoint"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.657310     744 state_mem.go:147] "Updated default CPUSet" logger="CPUManager state checkpoint.CPUManager state memory" cpuSet=""
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.657324     744 state_mem.go:165] "Updated CPUSet assignments" logger="CPUManager state checkpoint.CPUManager state memory" assignments="{}"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.657334     744 policy_none.go:51] "Start"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.657342     744 memory_manager.go:213] "Starting memorymanager" policy="None"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.657351     744 state_mem.go:39] "Initializing new in-memory state store" logger="Memory Manager state checkpoint"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.657431     744 state_mem.go:109] "Updated machine memory state" logger="Memory Manager state checkpoint"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.657441     744 policy_none.go:47] "Start"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: E1213 11:32:23.663247     744 manager.go:595] "Failed to read data from checkpoint" err="checkpoint is not found" checkpoint="kubelet_internal_checkpoint"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.663357     744 eviction_manager.go:196] "Eviction manager: starting control loop"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.663374     744 container_log_manager.go:149] "Initializing container log rotate workers" workers=1 monitorPeriod="10s"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.663764     744 plugin_manager.go:121] "Starting Kubelet Plugin Manager"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: E1213 11:32:23.664031     744 eviction_manager.go:283] "eviction manager: failed to check if we have separate container filesystem. Ignoring." err="no imagefs label for configured runtime"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.738095     744 server.go:177] "Pod update broadcasted" podUID="2383e660c4e9443ddcd256125df03264" type="ADDED"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.738206     744 kubelet.go:3892] "Creating a mirror pod for static pod" pod="kube-system/kube-scheduler-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.738257     744 server.go:177] "Pod update broadcasted" podUID="5cfd976819ac8bbe35058be5e9c702de" type="ADDED"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.738314     744 kubelet.go:3892] "Creating a mirror pod for static pod" pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.738741     744 server.go:177] "Pod update broadcasted" podUID="638070abfecd3d1137a6f30222f0132e" type="ADDED"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.738895     744 kubelet.go:3892] "Creating a mirror pod for static pod" pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.738928     744 server.go:177] "Pod update broadcasted" podUID="737bbe087c54fc7cd42c671c7eb3bd50" type="ADDED"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.739094     744 kubelet.go:3892] "Creating a mirror pod for static pod" pod="kube-system/etcd-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: E1213 11:32:23.743178     744 kubelet.go:3894] "Failed creating a mirror pod" err="pods \"kube-scheduler-k138-control-plane\" already exists" pod="kube-system/kube-scheduler-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: E1213 11:32:23.743431     744 kubelet.go:3894] "Failed creating a mirror pod" err="pods \"kube-apiserver-k138-control-plane\" already exists" pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: E1213 11:32:23.743433     744 kubelet.go:3894] "Failed creating a mirror pod" err="pods \"etcd-k138-control-plane\" already exists" pod="kube-system/etcd-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: E1213 11:32:23.743645     744 kubelet.go:3894] "Failed creating a mirror pod" err="pods \"kube-controller-manager-k138-control-plane\" already exists" pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.764467     744 kubelet_node_status.go:75] "Attempting to register node" node="k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.827123     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"usr-local-share-ca-certificates\" (UniqueName: \"kubernetes.io/host-path/5cfd976819ac8bbe35058be5e9c702de-usr-local-share-ca-certificates\") pod \"kube-controller-manager-k138-control-plane\" (UID: \"5cfd976819ac8bbe35058be5e9c702de\") " pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.827161     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"ca-certs\" (UniqueName: \"kubernetes.io/host-path/638070abfecd3d1137a6f30222f0132e-ca-certs\") pod \"kube-apiserver-k138-control-plane\" (UID: \"638070abfecd3d1137a6f30222f0132e\") " pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.827199     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"usr-local-share-ca-certificates\" (UniqueName: \"kubernetes.io/host-path/638070abfecd3d1137a6f30222f0132e-usr-local-share-ca-certificates\") pod \"kube-apiserver-k138-control-plane\" (UID: \"638070abfecd3d1137a6f30222f0132e\") " pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.827213     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"usr-share-ca-certificates\" (UniqueName: \"kubernetes.io/host-path/638070abfecd3d1137a6f30222f0132e-usr-share-ca-certificates\") pod \"kube-apiserver-k138-control-plane\" (UID: \"638070abfecd3d1137a6f30222f0132e\") " pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.827228     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"etcd-certs\" (UniqueName: \"kubernetes.io/host-path/737bbe087c54fc7cd42c671c7eb3bd50-etcd-certs\") pod \"etcd-k138-control-plane\" (UID: \"737bbe087c54fc7cd42c671c7eb3bd50\") " pod="kube-system/etcd-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.827241     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"kubeconfig\" (UniqueName: \"kubernetes.io/host-path/2383e660c4e9443ddcd256125df03264-kubeconfig\") pod \"kube-scheduler-k138-control-plane\" (UID: \"2383e660c4e9443ddcd256125df03264\") " pod="kube-system/kube-scheduler-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.827252     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"etc-ca-certificates\" (UniqueName: \"kubernetes.io/host-path/5cfd976819ac8bbe35058be5e9c702de-etc-ca-certificates\") pod \"kube-controller-manager-k138-control-plane\" (UID: \"5cfd976819ac8bbe35058be5e9c702de\") " pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.827300     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"usr-share-ca-certificates\" (UniqueName: \"kubernetes.io/host-path/5cfd976819ac8bbe35058be5e9c702de-usr-share-ca-certificates\") pod \"kube-controller-manager-k138-control-plane\" (UID: \"5cfd976819ac8bbe35058be5e9c702de\") " pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.827329     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"etc-ca-certificates\" (UniqueName: \"kubernetes.io/host-path/638070abfecd3d1137a6f30222f0132e-etc-ca-certificates\") pod \"kube-apiserver-k138-control-plane\" (UID: \"638070abfecd3d1137a6f30222f0132e\") " pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.827344     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"k8s-certs\" (UniqueName: \"kubernetes.io/host-path/638070abfecd3d1137a6f30222f0132e-k8s-certs\") pod \"kube-apiserver-k138-control-plane\" (UID: \"638070abfecd3d1137a6f30222f0132e\") " pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.827357     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"etcd-data\" (UniqueName: \"kubernetes.io/host-path/737bbe087c54fc7cd42c671c7eb3bd50-etcd-data\") pod \"etcd-k138-control-plane\" (UID: \"737bbe087c54fc7cd42c671c7eb3bd50\") " pod="kube-system/etcd-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.827370     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"ca-certs\" (UniqueName: \"kubernetes.io/host-path/5cfd976819ac8bbe35058be5e9c702de-ca-certs\") pod \"kube-controller-manager-k138-control-plane\" (UID: \"5cfd976819ac8bbe35058be5e9c702de\") " pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.827381     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"k8s-certs\" (UniqueName: \"kubernetes.io/host-path/5cfd976819ac8bbe35058be5e9c702de-k8s-certs\") pod \"kube-controller-manager-k138-control-plane\" (UID: \"5cfd976819ac8bbe35058be5e9c702de\") " pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.827401     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"kubeconfig\" (UniqueName: \"kubernetes.io/host-path/5cfd976819ac8bbe35058be5e9c702de-kubeconfig\") pod \"kube-controller-manager-k138-control-plane\" (UID: \"5cfd976819ac8bbe35058be5e9c702de\") " pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.837164     744 kubelet_node_status.go:125] "Node was previously registered" node="k138-control-plane"
+Dec 13 11:32:23 k138-control-plane kubelet[744]: I1213 11:32:23.837239     744 kubelet_node_status.go:78] "Successfully registered node" node="k138-control-plane"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.211445     744 server.go:177] "Pod update broadcasted" podUID="638070abfecd3d1137a6f30222f0132e" type="MODIFIED"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.216045     744 server.go:177] "Pod update broadcasted" podUID="638070abfecd3d1137a6f30222f0132e" type="MODIFIED"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.543668     744 server.go:177] "Pod update broadcasted" podUID="638070abfecd3d1137a6f30222f0132e" type="MODIFIED"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.615370     744 apiserver.go:51] "Watching apiserver"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.648899     744 kubelet.go:3892] "Creating a mirror pod for static pod" pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.649435     744 server.go:177] "Pod update broadcasted" podUID="2383e660c4e9443ddcd256125df03264" type="MODIFIED"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.649532     744 kubelet.go:3892] "Creating a mirror pod for static pod" pod="kube-system/kube-scheduler-k138-control-plane"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.649876     744 server.go:177] "Pod update broadcasted" podUID="638070abfecd3d1137a6f30222f0132e" type="MODIFIED"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.649964     744 kubelet.go:3892] "Creating a mirror pod for static pod" pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.653511     744 server.go:177] "Pod update broadcasted" podUID="737bbe087c54fc7cd42c671c7eb3bd50" type="MODIFIED"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: E1213 11:32:24.655319     744 kubelet.go:3894] "Failed creating a mirror pod" err="pods \"kube-scheduler-k138-control-plane\" already exists" pod="kube-system/kube-scheduler-k138-control-plane"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: E1213 11:32:24.657337     744 kubelet.go:3894] "Failed creating a mirror pod" err="pods \"kube-controller-manager-k138-control-plane\" already exists" pod="kube-system/kube-controller-manager-k138-control-plane"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: E1213 11:32:24.658350     744 kubelet.go:3894] "Failed creating a mirror pod" err="pods \"kube-apiserver-k138-control-plane\" already exists" pod="kube-system/kube-apiserver-k138-control-plane"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.663084     744 pod_startup_latency_tracker.go:145] "Observed pod startup duration" pod="kube-system/kube-scheduler-k138-control-plane" podStartSLOduration=2.663073565 podStartE2EDuration="2.663073565s" totalImagesPullingTime="0s" totalInitContainerRuntime="0s" isStatefulPod=true podCreationTimestamp="2026-12-13 11:32:22 +0000 UTC" imagePullSessionsCount=0 imagePullSessionsStartsCount=0 observedRunningTime="2026-12-13 11:32:24.662363932 +0000 UTC m=+1.085886921" watchObservedRunningTime="2026-12-13 11:32:24.663073565 +0000 UTC m=+1.086596527"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.678708     744 pod_startup_latency_tracker.go:145] "Observed pod startup duration" pod="kube-system/kube-controller-manager-k138-control-plane" podStartSLOduration=2.6786970439999997 podStartE2EDuration="2.678697044s" totalImagesPullingTime="0s" totalInitContainerRuntime="0s" isStatefulPod=true podCreationTimestamp="2026-12-13 11:32:22 +0000 UTC" imagePullSessionsCount=0 imagePullSessionsStartsCount=0 observedRunningTime="2026-12-13 11:32:24.671564402 +0000 UTC m=+1.095087369" watchObservedRunningTime="2026-12-13 11:32:24.678697044 +0000 UTC m=+1.102220000"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.679250     744 pod_startup_latency_tracker.go:145] "Observed pod startup duration" pod="kube-system/kube-apiserver-k138-control-plane" podStartSLOduration=2.679238325 podStartE2EDuration="2.679238325s" totalImagesPullingTime="0s" totalInitContainerRuntime="0s" isStatefulPod=true podCreationTimestamp="2026-12-13 11:32:22 +0000 UTC" imagePullSessionsCount=0 imagePullSessionsStartsCount=0 observedRunningTime="2026-12-13 11:32:24.677350392 +0000 UTC m=+1.100873361" watchObservedRunningTime="2026-12-13 11:32:24.679238325 +0000 UTC m=+1.102761293"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.684185     744 pod_startup_latency_tracker.go:145] "Observed pod startup duration" pod="kube-system/etcd-k138-control-plane" podStartSLOduration=2.684175416 podStartE2EDuration="2.684175416s" totalImagesPullingTime="0s" totalInitContainerRuntime="0s" isStatefulPod=true podCreationTimestamp="2026-12-13 11:32:22 +0000 UTC" imagePullSessionsCount=0 imagePullSessionsStartsCount=0 observedRunningTime="2026-12-13 11:32:24.683866583 +0000 UTC m=+1.107389550" watchObservedRunningTime="2026-12-13 11:32:24.684175416 +0000 UTC m=+1.107698387"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.716822     744 server.go:177] "Pod update broadcasted" podUID="2383e660c4e9443ddcd256125df03264" type="MODIFIED"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.726035     744 desired_state_of_world_populator.go:162] "Finished populating initial desired state of world"
+Dec 13 11:32:24 k138-control-plane kubelet[744]: I1213 11:32:24.836523     744 server.go:177] "Pod update broadcasted" podUID="737bbe087c54fc7cd42c671c7eb3bd50" type="MODIFIED"
+Dec 13 11:32:29 k138-control-plane kubelet[744]: I1213 11:32:29.617778     744 server.go:177] "Pod update broadcasted" podUID="5cfd976819ac8bbe35058be5e9c702de" type="MODIFIED"
+Dec 13 11:32:29 k138-control-plane kubelet[744]: I1213 11:32:29.618116     744 server.go:177] "Pod update broadcasted" podUID="5cfd976819ac8bbe35058be5e9c702de" type="MODIFIED"
+Dec 13 11:32:31 k138-control-plane kubelet[744]: I1213 11:32:31.228782     744 server.go:177] "Pod update broadcasted" podUID="2383e660c4e9443ddcd256125df03264" type="MODIFIED"
+Dec 13 11:32:31 k138-control-plane kubelet[744]: I1213 11:32:31.229609     744 server.go:177] "Pod update broadcasted" podUID="2383e660c4e9443ddcd256125df03264" type="MODIFIED"
+Dec 13 11:32:31 k138-control-plane kubelet[744]: I1213 11:32:31.292567     744 kuberuntime_manager.go:3145] "Updating runtime config through cri with podcidr" CIDR="10.244.0.0/24"
+Dec 13 11:32:31 k138-control-plane kubelet[744]: I1213 11:32:31.294288     744 kubelet_network.go:48] "Updating Pod CIDR" originalPodCIDR="" newPodCIDR="10.244.0.0/24"
+Dec 13 11:32:31 k138-control-plane kubelet[744]: I1213 11:32:31.890720     744 server.go:177] "Pod update broadcasted" podUID="737bbe087c54fc7cd42c671c7eb3bd50" type="MODIFIED"
+Dec 13 11:32:31 k138-control-plane kubelet[744]: I1213 11:32:31.891089     744 server.go:177] "Pod update broadcasted" podUID="737bbe087c54fc7cd42c671c7eb3bd50" type="MODIFIED"
+Dec 13 11:32:32 k138-control-plane kubelet[744]: I1213 11:32:32.139828     744 server.go:177] "Pod update broadcasted" podUID="e819b566-c9c7-47f2-bbaa-a0b4a6b36885" type="ADDED"
+Dec 13 11:32:32 k138-control-plane kubelet[744]: I1213 11:32:32.142613     744 server.go:177] "Pod update broadcasted" podUID="006e1cc5-ae64-4163-8602-035fe0e18887" type="ADDED"
+Dec 13 11:32:32 k138-control-plane kubelet[744]: I1213 11:32:32.185056     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"nri-plugin\" (UniqueName: \"kubernetes.io/host-path/e819b566-c9c7-47f2-bbaa-a0b4a6b36885-nri-plugin\") pod \"kindnet-lf8wc\" (UID: \"e819b566-c9c7-47f2-bbaa-a0b4a6b36885\") " pod="kube-system/kindnet-lf8wc"
+Dec 13 11:32:32 k138-control-plane kubelet[744]: I1213 11:32:32.185179     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"kube-proxy\" (UniqueName: \"kubernetes.io/configmap/006e1cc5-ae64-4163-8602-035fe0e18887-kube-proxy\") pod \"kube-proxy-ndmqd\" (UID: \"006e1cc5-ae64-4163-8602-035fe0e18887\") " pod="kube-system/kube-proxy-ndmqd"
+Dec 13 11:32:32 k138-control-plane kubelet[744]: I1213 11:32:32.185217     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"lib-modules\" (UniqueName: \"kubernetes.io/host-path/006e1cc5-ae64-4163-8602-035fe0e18887-lib-modules\") pod \"kube-proxy-ndmqd\" (UID: \"006e1cc5-ae64-4163-8602-035fe0e18887\") " pod="kube-system/kube-proxy-ndmqd"
+Dec 13 11:32:32 k138-control-plane kubelet[744]: I1213 11:32:32.185349     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"kube-api-access-wf866\" (UniqueName: \"kubernetes.io/projected/e819b566-c9c7-47f2-bbaa-a0b4a6b36885-kube-api-access-wf866\") pod \"kindnet-lf8wc\" (UID: \"e819b566-c9c7-47f2-bbaa-a0b4a6b36885\") " pod="kube-system/kindnet-lf8wc"
+Dec 13 11:32:32 k138-control-plane kubelet[744]: I1213 11:32:32.185460     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"cni-cfg\" (UniqueName: \"kubernetes.io/host-path/e819b566-c9c7-47f2-bbaa-a0b4a6b36885-cni-cfg\") pod \"kindnet-lf8wc\" (UID: \"e819b566-c9c7-47f2-bbaa-a0b4a6b36885\") " pod="kube-system/kindnet-lf8wc"
+Dec 13 11:32:32 k138-control-plane kubelet[744]: I1213 11:32:32.185475     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"xtables-lock\" (UniqueName: \"kubernetes.io/host-path/e819b566-c9c7-47f2-bbaa-a0b4a6b36885-xtables-lock\") pod \"kindnet-lf8wc\" (UID: \"e819b566-c9c7-47f2-bbaa-a0b4a6b36885\") " pod="kube-system/kindnet-lf8wc"
+Dec 13 11:32:32 k138-control-plane kubelet[744]: I1213 11:32:32.185486     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"lib-modules\" (UniqueName: \"kubernetes.io/host-path/e819b566-c9c7-47f2-bbaa-a0b4a6b36885-lib-modules\") pod \"kindnet-lf8wc\" (UID: \"e819b566-c9c7-47f2-bbaa-a0b4a6b36885\") " pod="kube-system/kindnet-lf8wc"
+Dec 13 11:32:32 k138-control-plane kubelet[744]: I1213 11:32:32.185501     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"xtables-lock\" (UniqueName: \"kubernetes.io/host-path/006e1cc5-ae64-4163-8602-035fe0e18887-xtables-lock\") pod \"kube-proxy-ndmqd\" (UID: \"006e1cc5-ae64-4163-8602-035fe0e18887\") " pod="kube-system/kube-proxy-ndmqd"
+Dec 13 11:32:32 k138-control-plane kubelet[744]: I1213 11:32:32.185515     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"kube-api-access-646zc\" (UniqueName: \"kubernetes.io/projected/006e1cc5-ae64-4163-8602-035fe0e18887-kube-api-access-646zc\") pod \"kube-proxy-ndmqd\" (UID: \"006e1cc5-ae64-4163-8602-035fe0e18887\") " pod="kube-system/kube-proxy-ndmqd"
+Dec 13 11:32:32 k138-control-plane kubelet[744]: I1213 11:32:32.541096     744 server.go:177] "Pod update broadcasted" podUID="006e1cc5-ae64-4163-8602-035fe0e18887" type="MODIFIED"
+Dec 13 11:32:32 k138-control-plane kubelet[744]: I1213 11:32:32.566549     744 server.go:177] "Pod update broadcasted" podUID="e819b566-c9c7-47f2-bbaa-a0b4a6b36885" type="MODIFIED"
+Dec 13 11:32:32 k138-control-plane kubelet[744]: I1213 11:32:32.857126     744 server.go:177] "Pod update broadcasted" podUID="006e1cc5-ae64-4163-8602-035fe0e18887" type="MODIFIED"
+Dec 13 11:32:33 k138-control-plane kubelet[744]: I1213 11:32:33.241769     744 server.go:177] "Pod update broadcasted" podUID="e819b566-c9c7-47f2-bbaa-a0b4a6b36885" type="MODIFIED"
+Dec 13 11:32:33 k138-control-plane kubelet[744]: I1213 11:32:33.304598     744 pod_startup_latency_tracker.go:145] "Observed pod startup duration" pod="kube-system/kindnet-lf8wc" podStartSLOduration=1.304580281 podStartE2EDuration="1.304580281s" totalImagesPullingTime="0s" totalInitContainerRuntime="0s" isStatefulPod=true podCreationTimestamp="2026-12-13 11:32:32 +0000 UTC" imagePullSessionsCount=0 imagePullSessionsStartsCount=0 observedRunningTime="2026-12-13 11:32:33.304159982 +0000 UTC m=+9.727682948" watchObservedRunningTime="2026-12-13 11:32:33.304580281 +0000 UTC m=+9.728103246"
+Dec 13 11:32:33 k138-control-plane kubelet[744]: I1213 11:32:33.305002     744 pod_startup_latency_tracker.go:145] "Observed pod startup duration" pod="kube-system/kube-proxy-ndmqd" podStartSLOduration=1.304990498 podStartE2EDuration="1.304990498s" totalImagesPullingTime="0s" totalInitContainerRuntime="0s" isStatefulPod=true podCreationTimestamp="2026-12-13 11:32:32 +0000 UTC" imagePullSessionsCount=0 imagePullSessionsStartsCount=0 observedRunningTime="2026-12-13 11:32:32.870905511 +0000 UTC m=+9.294428477" watchObservedRunningTime="2026-12-13 11:32:33.304990498 +0000 UTC m=+9.728513465"
+Dec 13 11:32:34 k138-control-plane kubelet[744]: I1213 11:32:34.548726     744 server.go:177] "Pod update broadcasted" podUID="638070abfecd3d1137a6f30222f0132e" type="MODIFIED"
+Dec 13 11:32:34 k138-control-plane kubelet[744]: I1213 11:32:34.549246     744 server.go:177] "Pod update broadcasted" podUID="638070abfecd3d1137a6f30222f0132e" type="MODIFIED"
+Dec 13 11:32:39 k138-control-plane kubelet[744]: I1213 11:32:39.625728     744 server.go:177] "Pod update broadcasted" podUID="5cfd976819ac8bbe35058be5e9c702de" type="MODIFIED"
+Dec 13 11:32:39 k138-control-plane kubelet[744]: I1213 11:32:39.626314     744 server.go:177] "Pod update broadcasted" podUID="5cfd976819ac8bbe35058be5e9c702de" type="MODIFIED"
+Dec 13 11:32:41 k138-control-plane kubelet[744]: I1213 11:32:41.232934     744 server.go:177] "Pod update broadcasted" podUID="2383e660c4e9443ddcd256125df03264" type="MODIFIED"
+Dec 13 11:32:41 k138-control-plane kubelet[744]: I1213 11:32:41.233530     744 server.go:177] "Pod update broadcasted" podUID="2383e660c4e9443ddcd256125df03264" type="MODIFIED"
+Dec 13 11:32:41 k138-control-plane kubelet[744]: I1213 11:32:41.891651     744 server.go:177] "Pod update broadcasted" podUID="737bbe087c54fc7cd42c671c7eb3bd50" type="MODIFIED"
+Dec 13 11:32:41 k138-control-plane kubelet[744]: I1213 11:32:41.891973     744 server.go:177] "Pod update broadcasted" podUID="737bbe087c54fc7cd42c671c7eb3bd50" type="MODIFIED"
+Dec 13 11:32:43 k138-control-plane kubelet[744]: I1213 11:32:43.256694     744 kubelet_node_status.go:438] "Fast updating node status as it just became ready"
+Dec 13 11:32:43 k138-control-plane kubelet[744]: I1213 11:32:43.291005     744 server.go:177] "Pod update broadcasted" podUID="7e0e6892-d349-447e-98bf-b01c9229e8be" type="ADDED"
+Dec 13 11:32:43 k138-control-plane kubelet[744]: I1213 11:32:43.293840     744 server.go:177] "Pod update broadcasted" podUID="26b2f759-6675-4a4e-894c-b5ca63d7cdcc" type="ADDED"
+Dec 13 11:32:43 k138-control-plane kubelet[744]: I1213 11:32:43.303327     744 server.go:177] "Pod update broadcasted" podUID="d37ca019-5cfe-4e23-a0de-bdbae15e7abc" type="ADDED"
+Dec 13 11:32:43 k138-control-plane kubelet[744]: I1213 11:32:43.358912     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"config-volume\" (UniqueName: \"kubernetes.io/configmap/26b2f759-6675-4a4e-894c-b5ca63d7cdcc-config-volume\") pod \"local-path-provisioner-f8db87c5c-fx9mz\" (UID: \"26b2f759-6675-4a4e-894c-b5ca63d7cdcc\") " pod="local-path-storage/local-path-provisioner-f8db87c5c-fx9mz"
+Dec 13 11:32:43 k138-control-plane kubelet[744]: I1213 11:32:43.359016     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"kube-api-access-l85j2\" (UniqueName: \"kubernetes.io/projected/26b2f759-6675-4a4e-894c-b5ca63d7cdcc-kube-api-access-l85j2\") pod \"local-path-provisioner-f8db87c5c-fx9mz\" (UID: \"26b2f759-6675-4a4e-894c-b5ca63d7cdcc\") " pod="local-path-storage/local-path-provisioner-f8db87c5c-fx9mz"
+Dec 13 11:32:43 k138-control-plane kubelet[744]: I1213 11:32:43.359036     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"config-volume\" (UniqueName: \"kubernetes.io/configmap/d37ca019-5cfe-4e23-a0de-bdbae15e7abc-config-volume\") pod \"coredns-5bd47d7fd4-7s275\" (UID: \"d37ca019-5cfe-4e23-a0de-bdbae15e7abc\") " pod="kube-system/coredns-5bd47d7fd4-7s275"
+Dec 13 11:32:43 k138-control-plane kubelet[744]: I1213 11:32:43.359114     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"kube-api-access-shf77\" (UniqueName: \"kubernetes.io/projected/7e0e6892-d349-447e-98bf-b01c9229e8be-kube-api-access-shf77\") pod \"coredns-5bd47d7fd4-kjvpf\" (UID: \"7e0e6892-d349-447e-98bf-b01c9229e8be\") " pod="kube-system/coredns-5bd47d7fd4-kjvpf"
+Dec 13 11:32:43 k138-control-plane kubelet[744]: I1213 11:32:43.359131     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"config-volume\" (UniqueName: \"kubernetes.io/configmap/7e0e6892-d349-447e-98bf-b01c9229e8be-config-volume\") pod \"coredns-5bd47d7fd4-kjvpf\" (UID: \"7e0e6892-d349-447e-98bf-b01c9229e8be\") " pod="kube-system/coredns-5bd47d7fd4-kjvpf"
+Dec 13 11:32:43 k138-control-plane kubelet[744]: I1213 11:32:43.359144     744 reconciler_common.go:378] "operationExecutor.VerifyControllerAttachedVolume started for volume \"kube-api-access-lhmbk\" (UniqueName: \"kubernetes.io/projected/d37ca019-5cfe-4e23-a0de-bdbae15e7abc-kube-api-access-lhmbk\") pod \"coredns-5bd47d7fd4-7s275\" (UID: \"d37ca019-5cfe-4e23-a0de-bdbae15e7abc\") " pod="kube-system/coredns-5bd47d7fd4-7s275"

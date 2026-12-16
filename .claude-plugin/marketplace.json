@@ -1,0 +1,13 @@
+{
+  "name": "showmerit",
+  "owner": { "name": "ShowMerit", "url": "https://showmerit.com" },
+  "metadata": { "description": "ShowMerit plugins for Claude Code" },
+  "plugins": [
+    {
+      "name": "showmerit-card",
+      "source": "./claude-card",
+      "description": "Keeps your ShowMerit Claude card up to date after every Claude Code session. Counts only, never content.",
+      "homepage": "https://showmerit.com/claude/"
+    }
+  ]
+}

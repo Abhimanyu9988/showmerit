@@ -1,0 +1,45 @@
+check	version	result	detail	file
+node-image	v1.37.4	built	393213934 bytes	build-v1.37.4.log
+node-image	v1.38.0-rc.1	built	389606349 bytes	build-v1.38.0-rc.1.log
+create:k137	v1.37.4	ok	30s, node True ready	create-k137.log
+create:k138	v1.38.0-rc.1	ok	31s, node True ready	create-k138.log
+server	v1.37.4	v1.37.4	context kind-k137	server-version-kind-k137.json
+server	v1.38.0-rc.1	v1.38.0-rc.1	context kind-k138	server-version-kind-k138.json
+gates:apiserver	v1.37.4->v1.38.0-rc.1	254 -> 260	removed 31, added 37, stage changed 37	gates-removed-apiserver.txt
+gates:kubelet	v1.37.4->v1.38.0-rc.1	254 -> 260	removed 31, added 37, stage changed 37	gates-removed-kubelet.txt
+gate:PodLevelResources	v1.37.4	BETA enabled=1 	apiserver+kubelet	old-apiserver-gates.tsv
+gate:PodLevelResources	v1.38.0-rc.1	GA enabled=1 	apiserver+kubelet	new-apiserver-gates.tsv
+gate:DRAPartitionableDevices	v1.37.4	BETA enabled=1 	apiserver+kubelet	old-apiserver-gates.tsv
+gate:DRAPartitionableDevices	v1.38.0-rc.1	GA enabled=1 	apiserver+kubelet	new-apiserver-gates.tsv
+gate:EvictionRequestAPI	v1.37.4	ALPHA enabled=0 	apiserver+kubelet	old-apiserver-gates.tsv
+gate:EvictionRequestAPI	v1.38.0-rc.1	ALPHA enabled=0 	apiserver+kubelet	new-apiserver-gates.tsv
+gate:LegacyCgroupDriverFallback	v1.37.4		apiserver+kubelet	old-apiserver-gates.tsv
+gate:LegacyCgroupDriverFallback	v1.38.0-rc.1		apiserver+kubelet	new-apiserver-gates.tsv
+gate:ExcludeAdmissionWebhookVirtualResources	v1.37.4	BETA enabled=1 	apiserver+kubelet	old-apiserver-gates.tsv
+gate:ExcludeAdmissionWebhookVirtualResources	v1.38.0-rc.1	BETA enabled=1 	apiserver+kubelet	new-apiserver-gates.tsv
+exec:WEBSOCKETS=unset	kubectl v1.37.4 -> k137	rc=0 1x exec-ok	protocol websocket	exec-kubectl-v1.37.4-on-kind-k137-ws-unset.log
+exec:WEBSOCKETS=false	kubectl v1.37.4 -> k137	rc=0 1x exec-ok	protocol spdy	exec-kubectl-v1.37.4-on-kind-k137-ws-false.log
+exec:WEBSOCKETS=unset	kubectl v1.37.4 -> k138	rc=0 1x exec-ok	protocol websocket	exec-kubectl-v1.37.4-on-kind-k138-ws-unset.log
+exec:WEBSOCKETS=false	kubectl v1.37.4 -> k138	rc=0 1x exec-ok	protocol spdy	exec-kubectl-v1.37.4-on-kind-k138-ws-false.log
+exec:WEBSOCKETS=unset	kubectl v1.38.0-rc.1 -> k137	rc=0 1x exec-ok	protocol websocket	exec-kubectl-v1.38.0-rc.1-on-kind-k137-ws-unset.log
+exec:WEBSOCKETS=false	kubectl v1.38.0-rc.1 -> k137	rc=0 1x exec-ok	protocol websocket	exec-kubectl-v1.38.0-rc.1-on-kind-k137-ws-false.log
+exec:WEBSOCKETS=unset	kubectl v1.38.0-rc.1 -> k138	rc=0 1x exec-ok	protocol websocket	exec-kubectl-v1.38.0-rc.1-on-kind-k138-ws-unset.log
+exec:WEBSOCKETS=false	kubectl v1.38.0-rc.1 -> k138	rc=0 1x exec-ok	protocol websocket	exec-kubectl-v1.38.0-rc.1-on-kind-k138-ws-false.log
+port-forward:WEBSOCKETS=unset	kubectl v1.37.4 -> k138	Forwarding from 127.0.0.1:18080	protocol websocket	portforward-kubectl-v1.37.4-ws-unset.log
+port-forward:WEBSOCKETS=false	kubectl v1.37.4 -> k138	Forwarding from 127.0.0.1:18080	protocol spdy	portforward-kubectl-v1.37.4-ws-false.log
+port-forward:WEBSOCKETS=unset	kubectl v1.38.0-rc.1 -> k138	Forwarding from 127.0.0.1:18080	protocol websocket	portforward-kubectl-v1.38.0-rc.1-ws-unset.log
+port-forward:WEBSOCKETS=false	kubectl v1.38.0-rc.1 -> k138	Forwarding from 127.0.0.1:18080	protocol websocket	portforward-kubectl-v1.38.0-rc.1-ws-false.log
+kuberc:v1beta1:name	kubectl v1.37.4	rc=0		kuberc-v1beta1-name-kubectl-v1.37.4.log
+kuberc:v1beta1:name	kubectl v1.38.0-rc.1	rc=0		kuberc-v1beta1-name-kubectl-v1.38.0-rc.1.log
+kuberc:v1beta1:command	kubectl v1.37.4	rc=0		kuberc-v1beta1-command-kubectl-v1.37.4.log
+kuberc:v1beta1:command	kubectl v1.38.0-rc.1	rc=0		kuberc-v1beta1-command-kubectl-v1.38.0-rc.1.log
+kuberc:v1:name	kubectl v1.37.4	rc=1	error occurred while applying preferences kuberc error kuberc: no valid preferences found in /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run2/kuberc	kuberc-v1-name-kubectl-v1.37.4.log
+kuberc:v1:name	kubectl v1.38.0-rc.1	rc=1	kuberc: ignoring strict decoding error in /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run2/kuberc-v1-name.yaml: strict decoding error: unknown field	kuberc-v1-name-kubectl-v1.38.0-rc.1.log
+kuberc:v1:command	kubectl v1.37.4	rc=1	error occurred while applying preferences kuberc error kuberc: no valid preferences found in /home/runner/work/showmerit/showmerit/labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/run2/kuberc	kuberc-v1-command-kubectl-v1.37.4.log
+kuberc:v1:command	kubectl v1.38.0-rc.1	rc=0		kuberc-v1-command-kubectl-v1.38.0-rc.1.log
+webhook:subjectaccessreviews	k137	rc=0	Warning: webhooks[0].rules[0]: subjectaccessreviews.authorization.k8s.io is excluded from admission webhooks; this rule will have no effect	webhook-sar-k137.log
+webhook:subjectaccessreviews	k138	rc=0	Warning: webhooks[0].rules[0]: subjectaccessreviews.authorization.k8s.io is excluded from admission webhooks; this rule will have no effect	webhook-sar-k138.log
+pod-level-resources	k137	rc=0	spec.resources.limits.memory=64Mi qos=Burstable	pod-level-k137.log
+pod-level-resources	k138	rc=0	spec.resources.limits.memory=64Mi qos=Burstable	pod-level-k138.log
+create:g137	v1.37.4	ok	27s, node True ready	create-g137.log
+create:g138	v1.38.0-rc.1	FAILED	64s; ERROR: failed to create cluster: failed to init node with kubeadm: command "docker exec --privileged g138-control-plane kubeadm init --config=/kind/kubeadm.conf	create-g138.log

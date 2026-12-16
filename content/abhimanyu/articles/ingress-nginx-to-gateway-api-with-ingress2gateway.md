@@ -46,6 +46,8 @@ so they're worth one test each before you cut over.
 - **Setup:** Ingress NGINX **controller-v1.15.1**, Envoy Gateway **v1.10.0**, ingress2gateway **v1.2.0** with default
   flags, a kind cluster (Kubernetes v1.34.0), 2 runs with identical results. Plain HTTP only.
 
+New to this? Here's a one-minute explainer first: **[Ingress NGINX retired: what replaces it? (YouTube Short)](https://youtube.com/shorts/xMaYhKjxX-4)**.
+
 ## Before you migrate: four checks from this lab
 
 - **Read the tool's notes, they're accurate.** Every behaviour change in a rewrite was announced. The notes also said

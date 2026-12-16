@@ -79,6 +79,8 @@ case could trip over another's bucket). **6.22.0 worked. 6.23.0 and the newest
   destroy 0.
 - Not tested: real AWS. Issue 56's reporter says the provider works there; this lab didn't check it.
 
+New to this? Here's a one-minute explainer first: **[What is Terraform? (YouTube Short)](https://youtube.com/shorts/JITXsykSYSQ)**.
+
 ## Why it matters
 
 AWS Emulator is new: its GitHub repo, [aws/aws-emulator](https://github.com/aws/aws-emulator), opened its first issue on

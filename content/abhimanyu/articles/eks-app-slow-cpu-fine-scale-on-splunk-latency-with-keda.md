@@ -196,6 +196,7 @@ The lab cleanup removed the Helm releases and namespaces, and the final destroy 
 
 - I did not test scale-to-zero. This lab keeps `minReplicaCount: 1`.
 - I did not compare latency scaling against a CPU HPA on the same Deployment.
+- I did not deploy this with Argo CD. In a separate lab with a CPU HPA I looked at why [Argo CD shows Degraded after a healthy rollout](https://showmerit.com/abhimanyu/articles/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/).
 - I did not tune the SignalFlow query for production alert quality; I used the lab metric and a `400` ms target.
 
 ## Every file in this lab

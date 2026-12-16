@@ -13,6 +13,9 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = "https://api.github.com/repos/Abhimanyu9988/showmerit/contents/showmerit.json?ref=showmerit-results"
 RUN = re.compile(r"https://github\.com/Abhimanyu9988/showmerit/actions/runs/\d+")
+SINCE = "2026-12-15"     # older results could say Broke or Works for a check that never really ran, so they aren't shown
+NO_SECOND_TRY = {"https://github.com/Abhimanyu9988/showmerit/actions/runs/49571804792"}   # 15 Dec: a failed check's second try
+# could not start (the first try's Docker network was still there), so a failure in this run isn't "failed twice in a row"
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 LAB = re.compile(r"[a-z0-9][a-z0-9._-]{0,100}")
 WORD = re.compile(r"[A-Za-z0-9][\w .+-]{0,59}")
@@ -50,6 +53,8 @@ def clean(data):
         if not (isinstance(rec.get("date"), str) and DATE.fullmatch(rec["date"]) and isinstance(rec.get("run"), str)
                 and RUN.fullmatch(rec["run"]) and isinstance(rec.get("has_check"), bool)):
             continue
+        if rec["date"] < SINCE:
+            continue
         title = rec.get("title") if isinstance(rec.get("title"), str) else lab
         kept = {"title": re.sub(r"[<>\"]", "", title)[:160], "date": rec["date"], "run": rec["run"],
                 "has_check": rec["has_check"], "trigger": "weekly" if rec.get("trigger") == "weekly" else "commit",
@@ -58,6 +63,10 @@ def clean(data):
             pinned, newest = result(rec.get("pinned")), result(rec.get("newest"))
             if pinned is None or pinned.get("same_as_pinned") or newest is None:
                 continue
+            if rec["run"] in NO_SECOND_TRY:
+                for found in (pinned, newest):
+                    if found.get("passed") is False:
+                        found.update(passed=None, step="the second try couldn't start")
             kept["pinned"], kept["newest"] = pinned, newest
         out[str(lab)] = kept
     return {"labs": out}

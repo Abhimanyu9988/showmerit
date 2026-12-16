@@ -33,6 +33,11 @@ variable "max_per_hour" {
   description = "Most confirm emails sent in one hour, so a flood of fake sign-ups can't make you email strangers."
   default     = 60
 }
+variable "resend_api_key" {
+  description = "Optional Resend API key. When set, email goes through Resend's API instead of Amazon SES."
+  default     = ""
+  sensitive   = true
+}
 variable "permissions_boundary" {
   description = "Optional IAM permissions boundary ARN for the function's role."
   default     = null
@@ -108,6 +113,7 @@ resource "aws_lambda_function" "fn" {
       LEAVE_PAGE   = var.leave_page
       WELCOME      = var.welcome
       MAX_PER_HOUR = tostring(var.max_per_hour)
+      RESEND_API_KEY = var.resend_api_key
     }
   }
   depends_on = [aws_cloudwatch_log_group.fn]

@@ -1,0 +1,140 @@
+################ run1 (run2 below shows only lines that differ; timings and paths stripped)
+== versions
+kind: kind v0.33.0 go1.26.7 linux/amd64
+kubectl-v1.37.4: Client Version: v1.37.4
+kubectl-v1.38.0-rc.1: Client Version: v1.38.0-rc.1
+docker server 29.4.2
+7.0.0-1020-azure
+cgroup fs: cgroup2fs
+containerd github.com/containerd/containerd/v2 v2.3.4 db8809540e1a7a9da5d518876894933ff55692ab
+== cluster creation (kind defaults, then one leftover gate)
+create:k137	v1.37.4	ok	31s, node True ready
+create:k138	v1.38.0-rc.1	ok	31s, node True ready
+server	v1.37.4	v1.37.4	context kind-k137
+server	v1.38.0-rc.1	v1.38.0-rc.1	context kind-k138
+create:g137	v1.37.4	ok	28s, node True ready
+create:g138	v1.38.0-rc.1	FAILED	64s; ERROR: failed to create cluster: failed to init node with kubeadm: command "docker exec --privileged g138-control-plane kubeadm init --config=/kind/kubeadm.conf
+== kubelet config on the 1.38.0-rc.1 node, and what the kubelet did with it
+cgroupDriver: systemd
+"Using cgroup driver setting received from the CRI runtime" cgroupDriver="systemd"
+== feature gates reported by kube-apiserver /metrics (kubernetes_feature_enabled)
+gates:apiserver	v1.37.4->v1.38.0-rc.1	254 -> 260	removed 31, added 37, stage changed 37
+gates:kubelet	v1.37.4->v1.38.0-rc.1	254 -> 260	removed 31, added 37, stage changed 37
+-- removed in 1.38.0-rc.1, with their stage and value on 1.37.4:
+  AggregatedDiscoveryRemoveBetaType	DEPRECATED	enabled=1
+  AllowOverwriteTerminationGracePeriodSeconds	DEPRECATED	enabled=0
+  CRDValidationRatcheting	GA	enabled=1
+  ControllerManagerReleaseLeaderElectionLockOnExit	ALPHA	enabled=0
+  CustomResourceFieldSelectors	GA	enabled=1
+  DisableAllocatorDualWrite	GA	enabled=1
+  DynamicResourceAllocation	GA	enabled=1
+  ExecProbeTimeout	GA	enabled=1
+  InPlacePodVerticalScaling	GA	enabled=1
+  JobManagedBy	GA	enabled=1
+  KubeletTracing	GA	enabled=1
+  MatchLabelKeysInPodAffinity	GA	enabled=1
+  MultiCIDRServiceAllocator	GA	enabled=1
+  NFTablesProxyMode	GA	enabled=1
+  NodeSwap	GA	enabled=1
+  PodGroupPreemptionPolicy	ALPHA	enabled=0
+  PodSchedulingReadiness	GA	enabled=1
+  PreferSameTrafficDistribution	GA	enabled=1
+  RecoverVolumeExpansionFailure	GA	enabled=1
+  RecursiveReadOnlyMounts	GA	enabled=1
+  RelaxedEnvironmentVariableValidation	GA	enabled=1
+  SeparateTaintEvictionController	GA	enabled=1
+  ServiceAccountTokenJTI	GA	enabled=1
+  ServiceAccountTokenNodeBinding	GA	enabled=1
+  ServiceAccountTokenNodeBindingValidation	GA	enabled=1
+  ServiceAccountTokenPodNodeInfo	GA	enabled=1
+  SupplementalGroupsPolicy	GA	enabled=1
+  SystemdWatchdog	GA	enabled=1
+  WinDSR	GA	enabled=1
+  WinOverlay	GA	enabled=1
+  WindowsHostNetwork	DEPRECATED	enabled=0
+-- stage per removed gate, counted:
+  ALPHA 2
+  DEPRECATED 3
+  GA 26
+-- kubelet list removed (same as apiserver?):
+  identical
+-- moved to GA in 1.38.0-rc.1:
+AuthorizePodWebsocketUpgradeCreatePermission DRAConsumableCapacity DRADeviceBindingConditions DRAFractionalCapacityRange DRAPartitionableDevices ExtendWebSocketsToKubelet HPAGeneration InPlacePodLevelResourcesVerticalScaling PodLevelResources PodLevelResourcesFixDefaulting PodLevelResourcesFixKubeletQOSClass PortForwardWebsockets StrictIPCIDRValidation TranslateStreamCloseWebsocketRequests WatchList WatchListClient 
+gate:PodLevelResources	v1.37.4	BETA enabled=1 
+gate:PodLevelResources	v1.38.0-rc.1	GA enabled=1 
+gate:DRAPartitionableDevices	v1.37.4	BETA enabled=1 
+gate:DRAPartitionableDevices	v1.38.0-rc.1	GA enabled=1 
+gate:EvictionRequestAPI	v1.37.4	ALPHA enabled=0 
+gate:EvictionRequestAPI	v1.38.0-rc.1	ALPHA enabled=0 
+gate:LegacyCgroupDriverFallback	v1.37.4	
+gate:LegacyCgroupDriverFallback	v1.38.0-rc.1	
+gate:ExcludeAdmissionWebhookVirtualResources	v1.37.4	BETA enabled=1 
+gate:ExcludeAdmissionWebhookVirtualResources	v1.38.0-rc.1	BETA enabled=1 
+== leftover gate: kind config and the kubelet's answer on 1.38.0-rc.1
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+featureGates:
+  AggregatedDiscoveryRemoveBetaType: true
+nodes:
+- role: control-plane
+panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: AggregatedDiscoveryRemoveBetaType
+kubelet restarts with that panic: 10 (last 400 journal lines)
+same gate on 1.37.4: ok	28s, node True ready
+== kubectl exec / port-forward, which header the client sent
+exec:WEBSOCKETS=unset	kubectl v1.37.4 -> k137	rc=0 1x exec-ok	protocol websocket
+exec:WEBSOCKETS=false	kubectl v1.37.4 -> k137	rc=0 1x exec-ok	protocol spdy
+exec:WEBSOCKETS=unset	kubectl v1.37.4 -> k138	rc=0 1x exec-ok	protocol websocket
+exec:WEBSOCKETS=false	kubectl v1.37.4 -> k138	rc=0 1x exec-ok	protocol spdy
+exec:WEBSOCKETS=unset	kubectl v1.38.0-rc.1 -> k137	rc=0 1x exec-ok	protocol websocket
+exec:WEBSOCKETS=false	kubectl v1.38.0-rc.1 -> k137	rc=0 1x exec-ok	protocol websocket
+exec:WEBSOCKETS=unset	kubectl v1.38.0-rc.1 -> k138	rc=0 1x exec-ok	protocol websocket
+exec:WEBSOCKETS=false	kubectl v1.38.0-rc.1 -> k138	rc=0 1x exec-ok	protocol websocket
+port-forward:WEBSOCKETS=unset	kubectl v1.37.4 -> k138	Forwarding from 127.0.0.1:18080	protocol websocket
+port-forward:WEBSOCKETS=false	kubectl v1.37.4 -> k138	Forwarding from 127.0.0.1:18080	protocol spdy
+port-forward:WEBSOCKETS=unset	kubectl v1.38.0-rc.1 -> k138	Forwarding from 127.0.0.1:18080	protocol websocket
+port-forward:WEBSOCKETS=false	kubectl v1.38.0-rc.1 -> k138	Forwarding from 127.0.0.1:18080	protocol websocket
+  exec-kubectl-v1.37.4-on-kind-k138-ws-false.log: X-Stream-Protocol-Version: v5.channel.k8s.io
+X-Stream-Protocol-Version: v4.channel.k8s.io
+X-Stream-Protocol-Version: v3.channel.k8s.io
+X-Stream-Protocol-Version: v2.channel.k8s.io
+X-Stream-Protocol-Version: channel.k8s.io
+  exec-kubectl-v1.38.0-rc.1-on-kind-k138-ws-false.log: Sec-Websocket-Protocol: v5.channel.k8s.io
+== kuberc
+kuberc:v1beta1:name	kubectl v1.37.4	rc=0
+kuberc:v1beta1:name	kubectl v1.38.0-rc.1	rc=0
+kuberc:v1beta1:command	kubectl v1.37.4	rc=0
+kuberc:v1beta1:command	kubectl v1.38.0-rc.1	rc=0
+kuberc:v1:name	kubectl v1.37.4	rc=1
+kuberc:v1:name	kubectl v1.38.0-rc.1	rc=1
+kuberc:v1:command	kubectl v1.37.4	rc=1
+kuberc:v1:command	kubectl v1.38.0-rc.1	rc=0
+  kuberc-v1-command-kubectl-v1.37.4.log: error occurred while applying preferences kuberc error kuberc: no valid preferences found in kuberc-v1-command.yaml, use --v=5 to see details 
+  kuberc-v1-command-kubectl-v1.38.0-rc.1.log: namespace/kube-system 
+  kuberc-v1-name-kubectl-v1.37.4.log: error occurred while applying preferences kuberc error kuberc: no valid preferences found in kuberc-v1-name.yaml, use --v=5 to see details 
+  kuberc-v1-name-kubectl-v1.38.0-rc.1.log: kuberc: ignoring strict decoding error in kuberc-v1-name.yaml: strict decoding error: unknown field "credentialPluginAllowlist[0].name" error occurred while applying preferences misconfigured credential plugin allowlist: empty allowlist entry #1 
+== webhook rule naming subjectaccessreviews
+webhook:subjectaccessreviews	k137	rc=0	Warning: webhooks[0].rules[0]: subjectaccessreviews.authorization.k8s.io is excluded from admission webhooks; this rule will have no effect
+webhook:subjectaccessreviews	k138	rc=0	Warning: webhooks[0].rules[0]: subjectaccessreviews.authorization.k8s.io is excluded from admission webhooks; this rule will have no effect
+== pod-level resources
+pod-level-resources	k137	rc=0	spec.resources.limits.memory=64Mi qos=Burstable
+pod-level-resources	k138	rc=0	spec.resources.limits.memory=64Mi qos=Burstable
+-- the Pod applied on both clusters (run1/pod-level.yaml):
+  apiVersion: v1
+  kind: Pod
+  metadata:
+    name: pod-level
+  spec:
+    resources:
+      requests: { cpu: 100m, memory: 64Mi }
+      limits: { cpu: 200m, memory: 64Mi }
+    containers:
+    - name: a
+      image: busybox:1.36.1
+      command: ["sleep", "600"]
+    - name: b
+      image: busybox:1.36.1
+      command: ["sleep", "600"]
+
+################ run2 vs run1
+run2: every line above is the same in run2.

@@ -76,6 +76,8 @@ the cut in one run and 4.9 s in the other. It recorded it falling behind the net
 - On the real network, which targets 2,016 blocks every two weeks ([about 10 minutes a block](https://developer.bitcoin.org/devguide/block_chain.html)), 12 blocks is roughly 2 hours of missed history.
 - After the network came back, the node caught up in 4.3 s in one run and 59.9 s in the other: Bitcoin Core retries its `-addnode` peers every 60 seconds.
 
+New to this? Here's a one-minute explainer first: **[What is a Bitcoin node? (YouTube Short)](https://youtube.com/shorts/rRce1hUo4eE)**.
+
 ## How the lab works
 
 Everything runs in Docker on a private **regtest** chain, Bitcoin Core's local test mode: no real bitcoin, no

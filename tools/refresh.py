@@ -16,46 +16,6 @@ def fetch(url, headers=None):
         return json.load(response)
 
 
-def github():
-    user = profile["github"]
-    query = urllib.parse.quote(f"author:{user} is:pr is:merged -user:{user}")
-    found = fetch(f"https://api.github.com/search/issues?q={query}&per_page=100&sort=updated",
-                  {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"})
-    if found.get("incomplete_results") or not found.get("items"):
-        raise ValueError("incomplete result")
-    rows = [{"date": item["closed_at"][:10], "repo": item["repository_url"].split("/repos/")[1],
-             "number": item["number"], "title": item["title"], "url": item["html_url"]} for item in found["items"]]
-    rows.sort(key=lambda row: (row["date"], row["number"]), reverse=True)
-    (ROOT / "data/contributions.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n")
-    print(f"GitHub: {len(rows)} merged pull requests")
-
-
-def credly():
-    badges, page = [], 1
-    while True:
-        found = fetch(f"https://www.credly.com/users/{profile['credly']}/badges.json?page={page}", {"Accept": "application/json"})
-        badges += found["data"]
-        if page >= found["metadata"]["total_pages"]:
-            break
-        page += 1
-    rows = []
-    for badge in badges:
-        if badge.get("state") != "accepted" or badge.get("public") is False:
-            continue
-        template = badge["badge_template"]
-        entities = template.get("issuer", {}).get("entities") or badge.get("issuer", {}).get("entities") or [{}]
-        rows.append({"name": template["name"], "issuer": entities[0].get("entity", {}).get("name", ""),
-                     "issued": badge.get("issued_at_date"), "expires": badge.get("expires_at_date"),
-                     "url": f"https://www.credly.com/badges/{badge['id']}"})
-    if not rows:
-        raise ValueError("no badges")
-    rows.sort(key=lambda row: (row["issued"] or "", row["name"]), reverse=True)
-    (ROOT / "data/credly.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n")
-    print(f"Credly: {len(rows)} badges")
-    for row in rows:
-        print(f"  {row['issued']} {row['expires']} {row['name']}")
-
-
 def upstream():
     """Whether each issue or pull request a recheck finding links is done upstream: merged, or closed as completed.
     build.py marks a finding "Fixed upstream" from this, so the badge never waits for someone to edit it by hand."""
@@ -74,6 +34,67 @@ def upstream():
     print(f"Upstream: {sum(s['done'] for s in state.values())} of {len(state)} linked items done")
 
 
+def claude_pinned():
+    try:
+        _claude_pinned()
+    except (TypeError, AttributeError) as error:      # odd data from a source: keep the build going
+        raise ValueError(f"unexpected data: {error}") from error
+
+
+def _claude_pinned():
+    """The pinned card on /claude/ (the site owner's), built here once a day so visitors spend no GitHub lookups on it.
+    Same shape as the card the page builds in the browser: commits Claude co-wrote and the self-reported gist.
+    Commit titles are not kept: the card never shows them."""
+    import datetime
+    import urllib.error
+    user = profile["github"]
+    auth = {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"}
+
+    def fetch_gh(url, _headers=None):
+        # The Actions token is refused by some public endpoints (403); those answer without a token.
+        try:
+            return fetch(url, auth)
+        except urllib.error.HTTPError as error:
+            if error.code != 403:
+                raise
+            print(f"  403 with the Actions token, retrying without it: {url.split('?')[0]}")
+            return fetch(url, {"Accept": "application/vnd.github+json"})
+    headers = None
+    today = datetime.date.today()
+    since = (today - datetime.timedelta(days=364)).isoformat()
+    person = fetch_gh(f"https://api.github.com/users/{user}", headers)
+    login = person["login"]
+    q = urllib.parse.quote(f'author:{login} "Co-Authored-By: Claude" author-date:>={since}')
+    commits, total = [], 0
+    for page in range(1, 6):
+        found = fetch_gh(f"https://api.github.com/search/commits?q={q}&sort=author-date&order=desc&per_page=100&page={page}", headers)
+        total = int(found.get("total_count") or 0)
+        for item in found.get("items") or []:
+            date = str(item["commit"]["author"]["date"])[:10]
+            url = item.get("html_url") or ""
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) and url.startswith("https://github.com/"):
+                commits.append({"date": date, "repo": item["repository"]["full_name"], "url": url})
+        if len(commits) >= total or not found.get("items"):
+            break
+    if not commits:
+        raise ValueError("no Claude commits found")
+    laptop = None
+    gid = profile.get("claude_gist")              # known gist: read its raw file, which needs no API call at all
+    if gid:
+        card = fetch(f"https://gist.githubusercontent.com/{login}/{gid}/raw/showmerit-claude.json")
+        laptop = {"id": gid, "url": f"https://gist.github.com/{login}/{gid}", "days": card.get("days") or []}
+    for gist in ([] if laptop else fetch_gh(f"https://api.github.com/users/{login}/gists?per_page=100", headers)):
+        if "showmerit-claude.json" in (gist.get("files") or {}):
+            full = fetch_gh(f"https://api.github.com/gists/{gist['id']}", headers)
+            days = json.loads(full["files"]["showmerit-claude.json"]["content"] or "{}").get("days") or []
+            laptop = {"id": full["id"], "url": full["html_url"], "days": days}
+            break
+    data = {"login": login, "avatar": person.get("avatar_url"), "built": today.isoformat(),
+            "gh": {"commits": commits, "capped": total > len(commits)}, "laptop": laptop}
+    (ROOT / "data/claude-pinned.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+    print(f"Claude card: {len(commits)} commits, {len(laptop['days']) if laptop else 0} self-reported days")
+
+
 def rechecks():
     import rechecks as found          # the lab recheck results, from the pipeline repo's public analytics branch
     found.refresh()
@@ -84,8 +105,8 @@ def verified():
     found.refresh()
 
 
-for source in (github, credly, rechecks, upstream, verified):
+for source in (claude_pinned, rechecks, upstream, verified):
     try:
         source()
-    except (OSError, ValueError, KeyError) as error:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         print(f"Kept saved {source.__name__} data: {error}")

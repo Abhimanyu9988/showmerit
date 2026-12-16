@@ -85,6 +85,8 @@ and S3-to-S3 copy, aren't on the Rust path yet; by default they fell back to Pyt
   download sha256-checked. Only `AWS_CLI_NATIVE_ROUTER` changed. Not tested: Amazon S3 itself, the CRT transfer
   client, macOS, Windows and ARM64 builds, and `mv`.
 
+New to this? Here's a one-minute explainer first: **[What is the AWS CLI? (YouTube Short)](https://youtube.com/shorts/3ARk9eNfu0E)**.
+
 ## Check your pipelines before the update
 
 - **Find your commands that aren't on Rust yet before the installers ship it.** Run your `aws s3` steps in a test job

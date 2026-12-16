@@ -1,6 +1,6 @@
 ---
 title: 'AWS Emulator 1.0.1172 Limits Retested: 25,001 S3 Objects, 16 MiB PutObject'
-description: Four open AWS Emulator issues say S3 and SQS refuse writes at sizes Amazon S3 and SQS accept. I reran each
+description: Four AWS Emulator issues, open on 10 Dec 2026, say S3 and SQS refuse writes at sizes Amazon S3 and SQS accept. I reran each
   report's own commands on AWS Emulator 1.0.1172, then went past them, on two GitHub runners.
   The 1,000-object and 64 MiB-per-bucket S3 caps did not stop anything (25,001 objects; 1,020 MiB in total).
   With the CLI's default checksum setting a single PutObject of 16 MiB still fails, mostly as a misleading SSL error,
@@ -24,7 +24,7 @@ laptop_text: Starts a throwaway Amazon Linux 2023 container with AWS CLI v2 and 
 linkedin: |-
   AWS Emulator holds 25,001 S3 objects. A 20 MiB PUT fails.
 
-  I reran four open issues on version 1.0.1172.
+  I reran four GitHub issues on version 1.0.1172 on 10 Dec.
 
   The issues, filed against 1.0.322, say the emulator refuses S3 and SQS writes that AWS accepts. I ran each issue's own commands, then went past them. Two GitHub runners, same result on both.
 
@@ -51,8 +51,8 @@ account and no bill. Four of its open issues, all filed on 12 Nov 2026 against v
 problem: S3 or SQS refuses a write at a size or count that Amazon S3 and SQS accept. Together they have 33 reactions and
 12 comments, and all four were still open on 10 Dec.
 
-The emulator has shipped many releases since. I wanted to know which of those limits still stop a test today, and
-exactly where. So I ran each issue's own sizes and commands on 1.0.1172, released 9 Dec 2026, then went past them.
+The emulator has shipped many releases since. On 10 Dec I wanted to know which of those limits still stopped a test,
+and exactly where. So I ran each issue's own sizes and commands on 1.0.1172, released 9 Dec 2026, then went past them.
 
 **On AWS Emulator 1.0.1172, the 1,000-object, 64 MiB-per-bucket, 128 MiB-total and 1,000-message caps no longer
 stopped anything.** One bucket took 1,001 objects and three buckets 25,001, one bucket held 825 MiB, and an SQS queue
@@ -82,7 +82,7 @@ either checksum setting. It usually fails as an SSL error rather than the HTTP 4
 - **Setup:** AWS Emulator **1.0.1172** (released 9 Dec 2026), AWS CLI **2.38.0** at default settings, Amazon Linux 2023
   container, two GitHub runners, the same results on both.
 
-## What to plan for today
+## What to plan for on 1.0.1172
 
 - **Files of 16 MiB or more: upload them as multipart.** `aws s3 cp`, which splits large files into parts, stored a
   64 MiB file that read back with the same sha256. The issue's own workaround is to force multipart with parts under
