@@ -1,3 +1,0 @@
-# pod/helm-install-gateway-api-crd-4ljbq
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
-Error: UPGRADE FAILED: query: failed to query with labels: Get "https://10.43.0.1:443/api/v1/namespaces/kube-system/secrets?labelSelector=name%3Dgateway-api-crd%2Cowner%3Dhelm%2Cstatus%3Ddeployed": dial tcp 10.43.0.1:443: connect: connection refused

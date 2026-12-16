@@ -1,10 +1,10 @@
 NAMESPACE     NAME                                      READY   STATUS      RESTARTS   AGE   IP           NODE    NOMINATED NODE   READINESS GATES
-kube-system   coredns-577d995dff-4fqv2                  1/1     Running     0          38s   10.42.0.6    node1   <none>           <none>
-kube-system   helm-install-gateway-api-crd-rjxvm        0/1     Completed   0          38s   10.42.0.4    node1   <none>           <none>
-kube-system   helm-install-traefik-crd-699hm            0/1     Completed   0          38s   10.42.0.2    node1   <none>           <none>
-kube-system   helm-install-traefik-s66tt                0/1     Completed   0          24s   10.42.0.10   node1   <none>           <none>
-kube-system   local-path-provisioner-56c6584955-j5vmm   1/1     Running     0          38s   10.42.0.7    node1   <none>           <none>
-kube-system   metrics-server-778c4649b4-z94rs           1/1     Running     0          38s   10.42.0.5    node1   <none>           <none>
-kube-system   svclb-traefik-5be3f5e1-vkm52              2/2     Running     0          30s   10.42.0.8    node1   <none>           <none>
-kube-system   traefik-8598c58f68-b9gvj                  1/1     Running     0          22s   10.42.0.11   node1   <none>           <none>
-shop          shop-f54bf7d8-cjkfl                       1/1     Running     0          21s   10.42.0.12   node1   <none>           <none>
+kube-system   coredns-577d995dff-bpsvh                  1/1     Running     0          46s   10.42.0.4    node1   <none>           <none>
+kube-system   helm-install-gateway-api-crd-vngzs        0/1     Completed   0          47s   10.42.0.6    node1   <none>           <none>
+kube-system   helm-install-traefik-crd-hllqc            0/1     Completed   0          47s   10.42.0.7    node1   <none>           <none>
+kube-system   helm-install-traefik-wck2f                0/1     Completed   0          17s   10.42.0.8    node1   <none>           <none>
+kube-system   local-path-provisioner-56c6584955-67r6b   1/1     Running     0          46s   10.42.0.3    node1   <none>           <none>
+kube-system   metrics-server-778c4649b4-k9hj9           1/1     Running     0          46s   10.42.0.2    node1   <none>           <none>
+kube-system   svclb-traefik-d85334d8-d8lgw              2/2     Running     0          16s   10.42.0.9    node1   <none>           <none>
+kube-system   traefik-8598c58f68-k8w4g                  1/1     Running     0          16s   10.42.0.10   node1   <none>           <none>
+shop          shop-f54bf7d8-2q78x                       1/1     Running     0          16s   10.42.0.11   node1   <none>           <none>

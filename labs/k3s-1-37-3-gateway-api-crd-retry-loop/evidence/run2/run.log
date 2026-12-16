@@ -18,7 +18,7 @@ kubernetescrd	kube-system-traefik-dashboard-44c2228aee1a0ea7420c@kubernetescrd	e
 internal	ping@internal	enabled
 internal	prometheus@internal	enabled
 case	step	revision	state	loop_revs	loop_secs	crd_bundle	crd_uid	gatewayclasses	gateways	httproutes	http	spec_forceConflicts
-base	on v1.37.2-k3s1	1	deployed	0	15	v1.6.3	89b374c1	1	2	1	200	true
+base	on v1.37.2-k3s1	1	deployed	0	15	v1.6.3	c1c6d189	1	2	1	200	true
 
 == 2. the same cluster on v1.37.3-k3s1, watched for 300 s
 ---
@@ -32,166 +32,115 @@ spec:
   failurePolicy: retry
   takeOwnership: true
   chart: https://%{KUBERNETES_API}%/static/charts/gateway-api-crd-1.7.1.tgz
-# pod/helm-install-gateway-api-crd-k2rtt
+# pod/helm-install-gateway-api-crd-fkcv4
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-pwx8l
+# pod/helm-install-gateway-api-crd-thcxd
 + helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-grep: write error: Broken pipe
 Helm says: Upgrade "gateway-api-crd" failed: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
 secs	revision	db_kb	wal_kb	http	cpu_cores_since_last
-1	14	56644	14991	200	-
-32	19	71544	14991	200	1.25
-63	24	86464	14991	200	1.15
-95	29	98340	14991	200	1.09
-126	34	116164	14991	200	1.19
-156	39	131000	14991	200	1.21
-188	44	145808	14991	200	1.19
-219	49	160652	14991	200	1.18
-250	54	175476	14991	200	1.24
-281	59	190372	14991	200	1.21
-312	64	205260	14991	200	1.28
-loop: 50 failed tries in 313 s, one every 6.3 s; 1.21 CPU cores on average
+1	15	59280	14979	200	-
+32	21	77108	14979	200	1.18
+63	27	94948	14979	200	1.30
+94	34	115740	14979	200	1.18
+124	40	133600	14979	200	1.19
+155	46	151396	14979	200	1.24
+186	52	169240	14979	200	1.24
+217	59	190032	14979	200	1.18
+248	65	207808	14979	200	1.17
+279	71	225628	14979	200	1.21
+310	77	243468	14979	200	1.24
+loop: 62 failed tries in 311 s, one every 5.0 s; 1.22 CPU cores on average
 {"v":1,"s":"deployed"}
-{"v":57,"s":"failed"}
-{"v":58,"s":"failed"}
-{"v":59,"s":"failed"}
-{"v":60,"s":"failed"}
-{"v":61,"s":"failed"}
-{"v":62,"s":"failed"}
-{"v":63,"s":"failed"}
-{"v":64,"s":"failed"}
-{"v":65,"s":"failed"}
+{"v":70,"s":"failed"}
+{"v":71,"s":"failed"}
+{"v":72,"s":"failed"}
+{"v":73,"s":"failed"}
+{"v":74,"s":"failed"}
+{"v":75,"s":"failed"}
+{"v":76,"s":"failed"}
+{"v":77,"s":"failed"}
+{"v":78,"s":"failed"}
 NAME              REPO   CHART                                                                        VERSION   TARGETNAMESPACE   BOOTSTRAP   FAILED   JOB
 gateway-api-crd          https://%{KUBERNETES_API}%/static/charts/gateway-api-crd-1.7.1.tgz                                                   False    helm-install-gateway-api-crd
 traefik                  https://%{KUBERNETES_API}%/static/charts/traefik-42.4.101+up42.4.1.tgz                                               False    helm-install-traefik
 traefik-crd              https://%{KUBERNETES_API}%/static/charts/traefik-crd-41.6.101+up42.4.1.tgz                                           False    helm-install-traefik-crd
-loop	on v1.37.3-k3s1	70	failed	5	32	v1.6.3	89b374c1	1	2	1	200	true
+loop	on v1.37.3-k3s1	84	failed	6	31	v1.6.3	c1c6d189	1	2	1	200	true
 Unable to find image 'ghcr.io/headlamp-k8s/headlamp:v0.46.0' locally
 v0.46.0: Pulling from headlamp-k8s/headlamp
-103033326ffd: Pulling fs layer
+05573054c2d4: Pulling fs layer
 415b93815889: Pulling fs layer
+103033326ffd: Pulling fs layer
+4aadcce5fdf0: Pulling fs layer
 f745ef7900f2: Pulling fs layer
 9f8751412615: Pulling fs layer
-05573054c2d4: Pulling fs layer
-4aadcce5fdf0: Pulling fs layer
-44136fa355b3: Already exists
-415b93815889: Download complete
-4aadcce5fdf0: Download complete
-6b66e2288943: Download complete
-4aadcce5fdf0: Pull complete
 103033326ffd: Download complete
-f745ef7900f2: Download complete
+4aadcce5fdf0: Download complete
+415b93815889: Download complete
 9f8751412615: Download complete
+44136fa355b3: Already exists
+4aadcce5fdf0: Pull complete
+6b66e2288943: Download complete
 05573054c2d4: Download complete
+f745ef7900f2: Download complete
 f745ef7900f2: Pull complete
-415b93815889: Pull complete
 103033326ffd: Pull complete
+415b93815889: Pull complete
 9f8751412615: Pull complete
 05573054c2d4: Pull complete
 Digest: sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75
 Status: Downloaded newer image for ghcr.io/headlamp-k8s/headlamp:v0.46.0
 
 == patch
-patch	before	81	failed	0	2	v1.6.3	89b374c1	1	2	1	200	true
-helmchart.helm.cattle.io/gateway-api-crd patched
-patch	after	83	deployed	0	42	v1.7.0	89b374c1	1	2	1	200	false
-# pod/helm-install-gateway-api-crd-9jflt
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
-Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-7qlp5
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
-STATUS: deployed
-REVISION: 83
-{"v":81,"s":"failed"}
-{"v":82,"s":"failed"}
-{"v":83,"s":"deployed"}
-patch	after a restart	97	failed	7	42	v1.7.0	89b374c1	1	2	1	200	true
-
-== skip-only
-skip-only	before	81	failed	0	2	v1.6.3	89b374c1	1	2	1	200	true
-created gateway-api-crd.yaml.skip
-skip-only	after	81	failed	0	42	v1.6.3	89b374c1	1	2	1	200	true
-# pod/helm-install-gateway-api-crd-4ljbq
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
-Error: UPGRADE FAILED: query: failed to query with labels: Get "https://10.43.0.1:443/api/v1/namespaces/kube-system/secrets?labelSelector=name%3Dgateway-api-crd%2Cowner%3Dhelm%2Cstatus%3Ddeployed": dial tcp 10.43.0.1:443: connect: connection refused
-{"v":79,"s":"failed"}
-{"v":80,"s":"failed"}
-{"v":81,"s":"failed"}
-
-== skip-and-patch
-skip-and-patch	before	81	failed	0	2	v1.6.3	89b374c1	1	2	1	200	true
-created gateway-api-crd.yaml.skip
-helmchart.helm.cattle.io/gateway-api-crd patched
-skip-and-patch	after	83	deployed	0	42	v1.7.0	89b374c1	1	2	1	200	false
-# pod/helm-install-gateway-api-crd-bkxmv
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
-Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-jphtt
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
-STATUS: deployed
-REVISION: 83
-{"v":81,"s":"failed"}
-{"v":82,"s":"failed"}
-{"v":83,"s":"deployed"}
-skip-and-patch	after a restart	83	deployed	0	41	v1.7.0	89b374c1	1	2	1	200	false
-
-== config-retry
-config-retry	before	81	failed	0	2	v1.6.3	89b374c1	1	2	1	200	true
-helmchartconfig.helm.cattle.io/gateway-api-crd created
-{"failurePolicy":"retry","forceConflicts":false}
-config-retry	after	83	deployed	0	41	v1.7.0	89b374c1	1	2	1	200	true
-# pod/helm-install-gateway-api-crd-hl4nt
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
-Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-g6v42
-+ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
-STATUS: deployed
-REVISION: 83
-{"v":81,"s":"failed"}
-{"v":82,"s":"failed"}
-{"v":83,"s":"deployed"}
-no loop: 0.05 CPU cores on average over 120 s
-266436 245417
-CHECK FAILED: k3s isn't ready
-I1216 15:16:53.381006      23 desired_state_of_world_populator.go:146] "Desired state populator starts to run"
-I1216 15:16:53.381890      23 scope.go:118] "RemoveContainer" containerID="12310f0a2bd31eaa9bf29096d383de009c674a3b501185ad4055a274e643684d"
-I1216 15:16:53.384405      23 reconciler.go:29] "Reconciler: start to sync state"
-time="2026-12-16T15:16:53Z" level=info msg="Updating embedded CRD addons.k3s.cattle.io"
-I1216 15:16:53.387884      23 kubelet_network_linux.go:53] "Initialized iptables rules." protocol="IPv6"
-E1216 15:16:53.392226      23 options.go:205] The manifest file is empty, ignoring.
-I1216 15:16:53.400756      23 factory.go:222] Registration of the containerd container factory successfully
-I1216 15:16:53.400769      23 factory.go:222] Registration of the systemd container factory successfully
-I1216 15:16:53.403131      23 controllermanager.go:689] "Warning: controller is disabled" controller="bootstrap-signer-controller"
-I1216 15:16:53.406263      23 scope.go:118] "RemoveContainer" containerID="ceea3f82b877fce0e83782822755e71d6411d02d46f640168d9c674d94fb782f"
-I1216 15:16:53.406301      23 factory.go:220] Registration of the crio container factory failed: Get "http://%2Fvar%2Frun%2Fcrio%2Fcrio.sock/info": dial unix /var/run/crio/crio.sock: connect: no such file or directory
-I1216 15:16:53.410296      23 kubelet_network_linux.go:53] "Initialized iptables rules." protocol="IPv4"
-I1216 15:16:53.410316      23 status_manager.go:283] "Starting to sync pod status with apiserver"
-I1216 15:16:53.410333      23 kubelet.go:2673] "Starting kubelet main sync loop"
-E1216 15:16:53.410371      23 kubelet.go:2697] "Skipping pod synchronization" err="[container runtime status check may not have completed yet, PLEG is not healthy: pleg has yet to be successful]"
-time="2026-12-16T15:16:53Z" level=info msg="Updating embedded CRD etcdsnapshotfiles.k3s.cattle.io"
-I1216 15:16:53.414995      23 server.go:185] "Starting Kubernetes Scheduler" version="v1.37.3+k3s1"
-I1216 15:16:53.415106      23 server.go:187] "Golang settings" GOGC="" GOMAXPROCS="" GOTRACEBACK=""
-I1216 15:16:53.428011      23 secure_serving.go:216] Serving securely on 127.0.0.1:10259
-I1216 15:16:53.430494      23 requestheader_controller.go:180] Starting RequestHeaderAuthRequestController
-I1216 15:16:53.430618      23 shared_informer.go:524] "Waiting for caches to sync"
-I1216 15:16:53.432285      23 configmap_cafile_content.go:205] "Starting controller" name="client-ca::kube-system::extension-apiserver-authentication::client-ca-file"
-I1216 15:16:53.434607      23 shared_informer.go:524] "Waiting for caches to sync"
-I1216 15:16:53.430949      23 tlsconfig.go:243] "Starting DynamicServingCertificateController"
-I1216 15:16:53.432465      23 configmap_cafile_content.go:205] "Starting controller" name="client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file"
-I1216 15:16:53.435257      23 shared_informer.go:524] "Waiting for caches to sync"
-I1216 15:16:53.430936      23 dynamic_serving_content.go:135] "Starting controller" name="serving-cert::/var/lib/rancher/k3s/server/tls/kube-scheduler/kube-scheduler.crt::/var/lib/rancher/k3s/server/tls/kube-scheduler/kube-scheduler.key"
-I1216 15:16:53.438131      23 cpu_manager.go:239] "Starting" policy="none"
-I1216 15:16:53.438223      23 cpu_manager.go:240] "Reconciling" reconcilePeriod="10s"
-I1216 15:16:53.438331      23 state_mem.go:45] "Initialized" logger="CPUManager state checkpoint.CPUManager state memory"
-I1216 15:16:53.438404      23 state_checkpoint.go:191] "trying to load v4 CPU manager checkpoint" logger="CPUManager state checkpoint"
-I1216 15:16:53.438541      23 state_mem.go:142] "Updated default CPUSet" logger="CPUManager state checkpoint.CPUManager state memory" cpuSet=""
-I1216 15:16:53.438593      23 state_mem.go:160] "Updated CPUSet assignments" logger="CPUManager state checkpoint.CPUManager state memory" assignments="{}"
-I1216 15:16:53.438682      23 policy_none.go:51] "Start"
-I1216 15:16:53.438707      23 memory_manager.go:209] "Starting memorymanager" policy="None"
-I1216 15:16:53.438786      23 state_mem.go:39] "Initializing new in-memory state store" logger="Memory Manager state checkpoint"
-I1216 15:16:53.439024      23 state_mem.go:109] "Updated machine memory state" logger="Memory Manager state checkpoint"
-I1216 15:16:53.439086      23 policy_none.go:47] "Start"
-E1216 15:16:53.439785      23 cgroup_manager_linux.go:408] "Unhandled Error" err="cgroup manager.Set failed: openat2 /sys/fs/cgroup/kubepods/pids.max: no such file or directory" logger="UnhandledError"
-E1216 15:16:53.439943      23 kubelet.go:1850] "Failed to start ContainerManager" err="failed to initialize top level QOS containers: error validating root container [kubepods] : cgroup [\"kubepods\"] has some missing controllers: cpu, cpuset, hugetlb, memory, pids"
+-- rancher/k3s:v1.37.3-k3s1, start 1: no new try for 90 s (revision 93, failed)
+NAME                                     STATUS     COMPLETIONS   DURATION   AGE     CONTAINERS   IMAGES                                       SELECTOR
+job.batch/helm-install-gateway-api-crd   Complete   1/1           24s        2m27s   helm         rancher/klipper-helm:v0.14.0-build20261106   batch.kubernetes.io/controller-uid=2bf9aed1-bec4-47bd-bdd
+NAME                                          READY   STATUS      RESTARTS        AGE     IP          NODE    NOMINATED NODE   READINESS GATES
+pod/helm-install-gateway-api-crd-dbnwb        0/1     Completed   0               2m27s   <none>      node1   <none>           <none>
+-- rancher/k3s:v1.37.3-k3s1, start 2: no new try for 90 s (revision 93, failed)
+NAME                                     STATUS     COMPLETIONS   DURATION   AGE     CONTAINERS   IMAGES                                       SELECTOR
+job.batch/helm-install-gateway-api-crd   Complete   1/1           24s        4m46s   helm         rancher/klipper-helm:v0.14.0-build20261106   batch.kubernetes.io/controller-uid=2bf9aed1-bec4-47bd-bdd
+NAME                                          READY   STATUS      RESTARTS        AGE     IP          NODE    NOMINATED NODE   READINESS GATES
+pod/helm-install-gateway-api-crd-dbnwb        0/1     Completed   0               4m46s   <none>      node1   <none>           <none>
+CHECK FAILED: the copy isn't looping
+time="2026-12-16T15:46:45Z" level=info msg="Starting helm.cattle.io/v1, Kind=HelmChartConfig controller"
+time="2026-12-16T15:46:45Z" level=info msg="Event occurred" apiVersion=k3s.cattle.io/v1 fieldPath= kind=Addon logger=k3s/deploy message="Applied manifest at \"/var/lib/rancher/k3s/server/manifests/rolebindings.yaml\"" object=kube-system/rolebindings reason=AppliedManifest type=Normal
+time="2026-12-16T15:46:45Z" level=info msg="Event occurred" apiVersion=k3s.cattle.io/v1 fieldPath= kind=Addon logger=k3s/deploy message="Applying manifest at \"/var/lib/rancher/k3s/server/manifests/runtimes.yaml\"" object=kube-system/runtimes reason=ApplyingManifest type=Normal
+time="2026-12-16T15:46:45Z" level=info msg="Event occurred" apiVersion=k3s.cattle.io/v1 fieldPath= kind=Addon logger=k3s/deploy message="Applied manifest at \"/var/lib/rancher/k3s/server/manifests/runtimes.yaml\"" object=kube-system/runtimes reason=AppliedManifest type=Normal
+time="2026-12-16T15:46:45Z" level=info msg="Event occurred" apiVersion=k3s.cattle.io/v1 fieldPath= kind=Addon logger=k3s/deploy message="Applying manifest at \"/var/lib/rancher/k3s/server/manifests/traefik.yaml\"" object=kube-system/traefik reason=ApplyingManifest type=Normal
+time="2026-12-16T15:46:45Z" level=info msg="Event occurred" apiVersion=k3s.cattle.io/v1 fieldPath= kind=Addon logger=k3s/deploy message="Applied manifest at \"/var/lib/rancher/k3s/server/manifests/traefik.yaml\"" object=kube-system/traefik reason=AppliedManifest type=Normal
+I1216 15:46:45.920603      54 prober_manager.go:368] "Failed to trigger a manual run" probe="Readiness"
+I1216 15:46:45.921648      54 server.go:177] "Pod update broadcasted" podUID="b17217ae-9b8b-49d7-a0c0-598ca45b2177" type="MODIFIED"
+time="2026-12-16T15:46:46Z" level=info msg="Started tunnel to 172.31.99.10:6443"
+time="2026-12-16T15:46:46Z" level=info msg="Stopped tunnel to 127.0.0.1:6443"
+time="2026-12-16T15:46:46Z" level=info msg="Proxy done" err="context canceled" url="wss://127.0.0.1:6443/v1-k3s/connect"
+time="2026-12-16T15:46:46Z" level=info msg="Connecting to proxy" url="wss://172.31.99.10:6443/v1-k3s/connect"
+time="2026-12-16T15:46:46Z" level=info msg="error in remotedialer server [400]: websocket: close 1006 (abnormal closure): unexpected EOF"
+time="2026-12-16T15:46:46Z" level=info msg="Handling backend connection request [node1]"
+time="2026-12-16T15:46:46Z" level=info msg="Connected to proxy" url="wss://172.31.99.10:6443/v1-k3s/connect"
+time="2026-12-16T15:46:46Z" level=info msg="Remotedialer connected to proxy" url="wss://172.31.99.10:6443/v1-k3s/connect"
+time="2026-12-16T15:46:46Z" level=info msg="Event occurred" apiVersion=helm.cattle.io/v1 fieldPath= kind=HelmChart logger=k3s/helm-controller message="Applying HelmChart from https://%{KUBERNETES_API}%/static/charts/gateway-api-crd-1.7.1.tgz using Job kube-system/helm-install-gateway-api-crd " objec
+E1216 15:46:46.108272      54 handler_proxy.go:144] error resolving kube-system/metrics-server: no endpoints available for service "metrics-server"
+I1216 15:46:46.116984      54 controller.go:667] quota admission added evaluator for: gateways.gateway.networking.k8s.io
+I1216 15:46:46.255467      54 prober_manager.go:368] "Failed to trigger a manual run" probe="Readiness"
+W1216 15:46:46.390448      54 handler_proxy.go:100] no RequestInfo found in the context
+E1216 15:46:46.390542      54 controller.go:113] "Unhandled Error" err=<
+	loading OpenAPI spec for "v1beta1.metrics.k8s.io" failed with: failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+	, Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+ > logger="UnhandledError"
+I1216 15:46:46.390552      54 controller.go:120] "OpenAPI AggregationController: action for item: Rate Limited Requeue" key="v1beta1.metrics.k8s.io"
+I1216 15:46:46.537801      54 shared_informer.go:531] "Caches are synced"
+I1216 15:46:46.551143      54 shared_informer.go:531] "Caches are synced"
+I1216 15:46:46.571209      54 shared_informer.go:531] "Caches are synced"
+I1216 15:46:46.571290      54 garbagecollector.go:166] "Garbage collector: all resource monitors have synced"
+I1216 15:46:46.571300      54 garbagecollector.go:169] "Proceeding to collect garbage"
+I1216 15:46:46.591347      54 shared_informer.go:531] "Caches are synced"
+time="2026-12-16T15:46:46Z" level=info msg="Event occurred" apiVersion= fieldPath= kind=Node logger=k3s message="Deferred node password secret validation complete" object=node1 reason=NodePasswordValidationComplete type=Normal
+I1216 15:46:50.451041      54 prober_manager.go:368] "Failed to trigger a manual run" probe="Readiness"
+I1216 15:46:50.451589      54 server.go:177] "Pod update broadcasted" podUID="3a6661cd-4f6a-42ad-88b9-9df6b0de2be1" type="MODIFIED"
+I1216 15:46:58.155319      54 server.go:177] "Pod update broadcasted" podUID="ab4e3d31-f8f3-4694-be26-9f0d13c94279" type="MODIFIED"
+I1216 15:46:58.217501      54 server.go:177] "Pod update broadcasted" podUID="ab4e3d31-f8f3-4694-be26-9f0d13c94279" type="MODIFIED"
+time="2026-12-16T15:46:58Z" level=info msg="Event occurred" apiVersion=v1 fieldPath= kind=Service logger=service-lb-controller message="Updated LoadBalancer with new IPs: [] -> [172.31.99.10]" object=kube-system/traefik reason=UpdatedLoadBalancer type=Normal
+I1216 15:47:00.261283      54 server.go:177] "Pod update broadcasted" podUID="c1bf5a0f-a7ac-4535-b9a2-d94a484f771c" type="MODIFIED"
+I1216 15:47:00.282711      54 handler.go:309] Adding GroupVersion metrics.k8s.io v1beta1 to ResourceManager
