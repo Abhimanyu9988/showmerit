@@ -70,11 +70,12 @@ steady() { # ten good answers in a row from the app: Traefik is replaced or rest
 settled() { # waits for the newest release to be deployed and to stay that way for 5 s
   local i a; for i in $(seq 1 60); do [ "$(state)" = deployed ] && { a=$(rev); sleep 5; [ "$(state)$(rev)" = "deployed$a" ] && return 0; }; sleep 2; done; return 1
 }
-looping() { # <case>: waits until the loop has written two more failed releases. A copy can start with the helm job stuck; restart it once
+looping() { # waits until the loop has written two more failed releases. A stop in the middle of a try can leave the job
+  # "Complete" with the release still failed, and then no new try starts: delete that job and k3s makes a new one
   local i a n; for n in 1 2; do
     a=$(rev); for i in $(seq 1 45); do [ "$(rev)" -ge $((a+2)) ] && [ "$(state)" = failed ] && return 0; sleep 2; done
-    { echo "-- $(docker inspect -f '{{.Config.Image}}' $C), start $n: no new try for 90 s (revision $(rev), $(state))"; K -n $NS get jobs,pods -o wide | grep -E "NAME|$CHART"; } | cut -c1-200 | tee -a "$OUT/stalls.txt"
-    [ "$n" = 2 ] || restart "$1"
+    { echo "-- $(docker inspect -f '{{.Config.Image}}' $C), check $n: no new try for 90 s (revision $(rev), $(state))"; K -n $NS get jobs,pods -o wide | grep -E "NAME|$CHART"; } | cut -c1-200 | tee -a "$OUT/stalls.txt"
+    K -n $NS delete job helm-install-$CHART | tee -a "$OUT/stalls.txt"
   done; return 1
 }
 joblog() { # <file>: keeps each helm pod's own output while a step runs (the job is deleted after each try)
@@ -128,7 +129,7 @@ echo; echo "== 2. the same cluster on $NEW, watched for $WATCH s"
 start loop "$NEW"
 docker exec $C cat /var/lib/rancher/k3s/server/manifests/$CHART.yaml | tee "$OUT/2-packaged-manifest.yaml"
 joblog "$OUT/2-job.log"
-looping loop || die "no retry loop on $NEW"
+looping || die "no retry loop on $NEW"
 sleep 60                                       # let the rest of the upgrade finish before measuring
 endlog "$OUT/2-job.log"; head -6 "$OUT/2-job.log"
 echo "Helm says: $(description)"
@@ -153,7 +154,7 @@ stop
 try() { # <case> <what it does, as a function>
   local case=$1 fn=$2
   echo; echo "== $case"
-  copy loop "$case"; start "$case" "$NEW"; looping "$case" || die "the copy isn't looping"
+  copy loop "$case"; start "$case" "$NEW"; looping || die "the copy isn't looping"
   steady || die "the app doesn't answer on the copy"
   record "$case" before
   joblog "$OUT/$case-job.log"
@@ -201,7 +202,7 @@ K get gatewayclasses,gateways,httproutes -A 2>&1 | tee "$OUT/config-no-policy-ob
 again config-no-policy; drop config-no-policy
 
 echo; echo "== disable: the looping cluster started with --disable=$CHART"
-copy loop disable; start disable "$NEW"; looping disable || die "the copy isn't looping"; record disable before
+copy loop disable; start disable "$NEW"; looping || die "the copy isn't looping"; record disable before
 stop; start disable "$NEW" --disable=$CHART; joblog "$OUT/disable-job.log"; sleep 60
 record disable after "$CALM"; endlog "$OUT/disable-job.log"; cut -c1-290 "$OUT/disable-job.log" | tail -12
 K get gatewayclasses,gateways,httproutes -A 2>&1 | tee "$OUT/disable-objects.txt"

@@ -73,8 +73,9 @@ GitHub Actions run [@RUN@](https://github.com/Abhimanyu9988/showmerit/actions/ru
 - The database after hours in the loop, or after a compaction long after the fix. The longest watch was 5 minutes plus the steps around it.
 - A cluster whose Gateway API CRDs came from somewhere else, or don't carry the `keep` annotation.
 - The final v1.37.4. It wasn't out on 16 Dec 2026; the lab used v1.37.4-rc3, a release candidate.
-- In an earlier run of this lab ([49798372697](https://github.com/Abhimanyu9988/showmerit/actions/runs/49798372697), attempt 1), one
-  copy of the looping cluster started with its helm job stuck and made no new try for 3 minutes. The lab now restarts such a copy once.
+- How often a restart only makes the loop go quiet. It happened in three earlier attempts of this lab: k3s stopped in the
+  middle of a try, the helm job ended as "Complete", the release stayed `failed` and the CRDs stayed at v1.6.3
+  (`evidence/stalled-restart-check.log`). The lab now deletes such a job, and k3s makes a new one.
 
 ## Files
 

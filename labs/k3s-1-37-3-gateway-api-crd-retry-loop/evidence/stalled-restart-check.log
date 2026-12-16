@@ -20,3 +20,15 @@ skip-only	after	81	failed	0	42	v1.6.3	89b374c1	1	2	1	200	true
 			exit 0
 A try that fails before Helm writes a release therefore ends as a success, and no new try starts.
 klipper-helm commit 90dc8c0, "Exit non-zero when retry stores no release", is in v0.14.2-build20261207, which k3s v1.37.4-rc3 uses.
+
+== it happened again in run 49834395668, attempt 2, case patch: the job says Complete, the release says failed, and a second k3s restart didn't wake it up
+-- rancher/k3s:v1.37.3-k3s1, start 1: no new try for 90 s (revision 93, failed)
+NAME                                     STATUS     COMPLETIONS   DURATION   AGE     CONTAINERS   IMAGES                                       SELECTOR
+job.batch/helm-install-gateway-api-crd   Complete   1/1           24s        2m27s   helm         rancher/klipper-helm:v0.14.0-build20261106   batch.kubernetes.io/controller-uid=2bf9aed1-bec4-47bd-bdd
+NAME                                          READY   STATUS      RESTARTS        AGE     IP          NODE    NOMINATED NODE   READINESS GATES
+pod/helm-install-gateway-api-crd-dbnwb        0/1     Completed   0               2m27s   <none>      node1   <none>           <none>
+-- rancher/k3s:v1.37.3-k3s1, start 2: no new try for 90 s (revision 93, failed)
+NAME                                     STATUS     COMPLETIONS   DURATION   AGE     CONTAINERS   IMAGES                                       SELECTOR
+job.batch/helm-install-gateway-api-crd   Complete   1/1           24s        4m46s   helm         rancher/klipper-helm:v0.14.0-build20261106   batch.kubernetes.io/controller-uid=2bf9aed1-bec4-47bd-bdd
+NAME                                          READY   STATUS      RESTARTS        AGE     IP          NODE    NOMINATED NODE   READINESS GATES
+pod/helm-install-gateway-api-crd-dbnwb        0/1     Completed   0               4m46s   <none>      node1   <none>           <none>
