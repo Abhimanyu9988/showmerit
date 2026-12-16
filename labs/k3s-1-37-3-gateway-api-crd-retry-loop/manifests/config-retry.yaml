@@ -1,0 +1,9 @@
+# Way out 3: survives restarts. failurePolicy has to be written out, see config-no-policy.yaml.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: gateway-api-crd
+  namespace: kube-system
+spec:
+  forceConflicts: false
+  failurePolicy: retry

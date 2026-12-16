@@ -1,0 +1,17 @@
+# Turns on the Gateway API in k3s's own Traefik (k3s's documented HelmChartConfig), plus its dashboard so we can look at
+# the routes it knows. The dashboard answers on port 80 here because the cluster is throwaway. Don't copy that part.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    providers:
+      kubernetesGateway:
+        enabled: true
+    ingressRoute:
+      dashboard:
+        enabled: true
+        entryPoints: ["web"]
+        matchRule: Host(`traefik.example`)
