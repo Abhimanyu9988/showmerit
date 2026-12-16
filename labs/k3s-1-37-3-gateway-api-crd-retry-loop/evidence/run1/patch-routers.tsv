@@ -1,0 +1,4 @@
+kubernetesgateway	httproute-shop-shop-gw-shop-shop-ep-web-0-a7777e06d73e7b146716@kubernetesgateway	enabled
+kubernetescrd	kube-system-traefik-dashboard-44c2228aee1a0ea7420c@kubernetescrd	enabled
+internal	ping@internal	enabled
+internal	prometheus@internal	enabled
