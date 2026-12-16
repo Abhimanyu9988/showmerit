@@ -1,0 +1,39 @@
+# pod/helm-install-gateway-api-crd-45gqk
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-5lhvb
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-2kvql
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-nqklz
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-zttwk
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-pggzj
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-n4vhz
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-648jj
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-t2l2d
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-frqch
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-wq87x
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-vbw7m
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-f9c6c
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled

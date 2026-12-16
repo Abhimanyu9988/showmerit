@@ -1,0 +1,10 @@
+backendtlspolicies.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
+gatewayclasses.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
+gateways.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
+grpcroutes.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
+httproutes.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
+listenersets.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
+referencegrants.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
+tcproutes.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
+tlsroutes.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
+udproutes.gateway.networking.k8s.io	keep	2026-12-16T13:31:01Z
