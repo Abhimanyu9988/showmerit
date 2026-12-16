@@ -1,0 +1,22 @@
+A restart that landed in the middle of a try: the loop went quiet and nothing was fixed.
+Source: GitHub Actions run 49824871290, attempt 2 of the matrix, case skip-only (that attempt later failed on an unrelated docker restart problem).
+
+== the last helm pod after k3s v1.37.3 was restarted
+# pod/helm-install-gateway-api-crd-4ljbq
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: query: failed to query with labels: Get "https://10.43.0.1:443/api/v1/namespaces/kube-system/secrets?labelSelector=name%3Dgateway-api-crd%2Cowner%3Dhelm%2Cstatus%3Ddeployed": dial tcp 10.43.0.1:443: connect: connection refused
+
+== results.tsv rows (0 new revisions in 42 s, newest release failed, CRDs still v1.6.3)
+case	step	revision	state	loop_revs	loop_secs	crd_bundle	crd_uid	gatewayclasses	gateways	httproutes	http	spec_forceConflicts
+skip-only	before	81	failed	0	2	v1.6.3	89b374c1	1	2	1	200	true
+skip-only	after	81	failed	0	42	v1.6.3	89b374c1	1	2	1	200	true
+
+== releases
+{"v":80,"s":"failed"}
+{"v":81,"s":"failed"}
+
+== why: klipper-helm v0.14.0-build20261106 (in k3s v1.37.3), file entry, failure policy retry
+			${HELM} upgrade "$@" ... ${VALUES}
+			exit 0
+A try that fails before Helm writes a release therefore ends as a success, and no new try starts.
+klipper-helm commit 90dc8c0, "Exit non-zero when retry stores no release", is in v0.14.2-build20261207, which k3s v1.37.4-rc3 uses.

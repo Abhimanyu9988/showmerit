@@ -27,6 +27,7 @@ start() { # <case> <image tag> [extra k3s server flags]
     --ulimit nofile=65535:65535 -p 127.0.0.1:$PORT:80 "${args[@]}" rancher/k3s:"$tag" server "$@" >/dev/null || die "docker run $tag"
   ready
 }
+restart() { stop; start "$1" "$NEW"; }   # a new container on the same volumes, like a reboot (docker restart can leave old pod cgroups behind)
 ready() { # the API answers and the node is Ready again (its heartbeat is newer than this start)
   local i since; since=$(docker inspect -f '{{.State.StartedAt}}' $C | cut -c1-19)
   for i in $(seq 1 120); do
@@ -69,11 +70,11 @@ steady() { # ten good answers in a row from the app: Traefik is replaced or rest
 settled() { # waits for the newest release to be deployed and to stay that way for 5 s
   local i a; for i in $(seq 1 60); do [ "$(state)" = deployed ] && { a=$(rev); sleep 5; [ "$(state)$(rev)" = "deployed$a" ] && return 0; }; sleep 2; done; return 1
 }
-looping() { # waits until the loop has written two more failed releases. A copy can start with the helm job stuck; restart it once
+looping() { # <case>: waits until the loop has written two more failed releases. A copy can start with the helm job stuck; restart it once
   local i a n; for n in 1 2; do
     a=$(rev); for i in $(seq 1 45); do [ "$(rev)" -ge $((a+2)) ] && [ "$(state)" = failed ] && return 0; sleep 2; done
     { echo "-- $(docker inspect -f '{{.Config.Image}}' $C), start $n: no new try for 90 s (revision $(rev), $(state))"; K -n $NS get jobs,pods -o wide | grep -E "NAME|$CHART"; } | cut -c1-200 | tee -a "$OUT/stalls.txt"
-    [ "$n" = 2 ] || { docker restart -t 60 $C >/dev/null; ready; }
+    [ "$n" = 2 ] || restart "$1"
   done; return 1
 }
 joblog() { # <file>: keeps each helm pod's own output while a step runs (the job is deleted after each try)
@@ -127,7 +128,7 @@ echo; echo "== 2. the same cluster on $NEW, watched for $WATCH s"
 start loop "$NEW"
 docker exec $C cat /var/lib/rancher/k3s/server/manifests/$CHART.yaml | tee "$OUT/2-packaged-manifest.yaml"
 joblog "$OUT/2-job.log"
-looping || die "no retry loop on $NEW"
+looping loop || die "no retry loop on $NEW"
 sleep 60                                       # let the rest of the upgrade finish before measuring
 endlog "$OUT/2-job.log"; head -6 "$OUT/2-job.log"
 echo "Helm says: $(description)"
@@ -152,7 +153,7 @@ stop
 try() { # <case> <what it does, as a function>
   local case=$1 fn=$2
   echo; echo "== $case"
-  copy loop "$case"; start "$case" "$NEW"; looping || die "the copy isn't looping"
+  copy loop "$case"; start "$case" "$NEW"; looping "$case" || die "the copy isn't looping"
   steady || die "the app doesn't answer on the copy"
   record "$case" before
   joblog "$OUT/$case-job.log"
@@ -165,13 +166,13 @@ try() { # <case> <what it does, as a function>
   routers > "$OUT/$case-routers.tsv"
 }
 again() { # <case>: restart k3s and look again
-  docker restart -t 60 $C >/dev/null; ready; sleep 45
+  restart "$1"; sleep 45
   record "$1" "after a restart" "$CALM"
 }
 
 patch_it() { K -n $NS patch helmchart $CHART --type merge -p '{"spec":{"forceConflicts":false}}'; }
 skip_it() { docker exec $C touch /var/lib/rancher/k3s/server/manifests/$CHART.yaml.skip; echo "created $CHART.yaml.skip"; }
-skip_restart() { skip_it; docker restart -t 60 $C >/dev/null; ready; }
+skip_restart() { skip_it; restart skip-only; }
 skip_patch() { skip_it; patch_it; }
 config_retry() { K apply -f - < manifests/config-retry.yaml; K -n $NS get helmchartconfig $CHART -o jsonpath='{.spec}'; echo; }
 config_no_policy() { K apply -f - < manifests/config-no-policy.yaml; K -n $NS get helmchartconfig $CHART -o jsonpath='{.spec}'; echo; }
@@ -200,7 +201,7 @@ K get gatewayclasses,gateways,httproutes -A 2>&1 | tee "$OUT/config-no-policy-ob
 again config-no-policy; drop config-no-policy
 
 echo; echo "== disable: the looping cluster started with --disable=$CHART"
-copy loop disable; start disable "$NEW"; looping || die "the copy isn't looping"; record disable before
+copy loop disable; start disable "$NEW"; looping disable || die "the copy isn't looping"; record disable before
 stop; start disable "$NEW" --disable=$CHART; joblog "$OUT/disable-job.log"; sleep 60
 record disable after "$CALM"; endlog "$OUT/disable-job.log"; cut -c1-290 "$OUT/disable-job.log" | tail -12
 K get gatewayclasses,gateways,httproutes -A 2>&1 | tee "$OUT/disable-objects.txt"
