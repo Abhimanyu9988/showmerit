@@ -818,9 +818,15 @@ def main():
         source = frontmatter.load(ROOT / "content" / slug / "articles" / f"{article['slug']}.md")
         write(article["url"] + "article.md", f"# {article['title']}\n\n{article['description']}\n\nBy {profile['name']}. "
               f"Published {article['date']}. Page: {SITE}{article['url']}\n\n{source.content}")
-    write("/404.html", page("Page not found", "This page isn't on ShowMerit.", "/404.html",
-                            '<main><section class="person wrap"><h1>Not here</h1><p>This page isn\'t on ShowMerit. '
-                            f'<a href="/{slug}/articles/">See the articles</a>.</p></section></main>'))
+    missing_page = page("Page not found", "This page isn't on ShowMerit.", "/404.html",
+                        '<main><section class="person wrap"><h1>Not here</h1><p>This page isn\'t on ShowMerit. '
+                        f'<a href="/{slug}/articles/">See the articles</a>.</p></section></main>')
+    # Count a miss as /404/<address tried>. Without this, count.js uses the canonical link and every miss is "/404.html".
+    tag = "<script data-goatcounter="
+    if missing_page.count(tag) != 1:
+        raise SystemExit("404 page: the analytics tag moved, so misses wouldn't show their address")
+    write("/404.html", missing_page.replace(
+        tag, '<meta name="robots" content="noindex"><script>window.goatcounter = {path: "/404" + location.pathname};</script>\n' + tag))
     by_slug = {a["slug"]: a for a in articles}
     missing = [(x["slug"], r) for x in explained for r in x.get("related", []) if r not in by_slug]
     if missing:
