@@ -64,8 +64,16 @@ docker network create lab >/dev/null
 
 . ./check-run.sh
 
-run memory.yaml
-run disk.yaml
+# Now and then the load generator doesn't reconnect to the replacement (16 Dec 2026: it accepted 0 spans), and then the run
+# says nothing about the queue. Such a run starts over with empty folders, at most twice. If it never reconnects, it fails.
+for cfg in memory disk; do
+  for attempt in 1 2 3; do
+    run "$cfg.yaml"
+    grep -q '^GW accepted=[1-9]' "c/gw-$cfg-end.txt" && break
+    echo "$cfg: the load never reached the replacement gateway (try $attempt of 3)"
+    [ "$attempt" = 3 ] || docker run --rm -v "$PWD/c/q:/q" -v "$PWD/c/out:/out" "$INIT" sh -c "rm -rf /q/* /out/*"
+  done
+done
 for r in memory disk; do
   read -r qb restored gen ap ao < "c/result-$r.txt"
   for f in pre new end; do grep -q '^GW up=1$' "c/gw-$r-$f.txt" || fail "$r: the stats script could not read the gateway ($f)"; done

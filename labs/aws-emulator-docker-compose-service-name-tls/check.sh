@@ -70,4 +70,6 @@ run_case E client    https://aws:9297       off   # --bind 0.0.0.0, TLS verifica
 echo; echo "== results"; column -t -s $'\t' "$OUT/results.tsv" | cut -c1-200
 { "${DC[@]}" logs --no-color aws 2>/dev/null | grep -v 'Illegal SNI' | head -150; echo "... SNI warnings: $("${DC[@]}" logs --no-color aws 2>/dev/null | grep -c 'Illegal SNI')"; } > "$OUT/emulator.log"
 echo "finished $(date -u +%FT%TZ)"
-exit 0
+# The article's result: every call fails in cases A and D, and every call works in B, C and E. Anything else fails.
+got=$(awk -F'\t' '$1 ~ /^[A-E]$/ {n[$1]++; ok[$1]+=($4==0)} END {for (i=1; i<=5; i++) {c=substr("ABCDE",i,1); printf "%s:%d/%d ", c, ok[c], n[c]}}' "$OUT/results.tsv")
+[ "$got" = "A:0/15 B:15/15 C:15/15 D:0/15 E:15/15 " ] || { echo "CHECK FAILED: calls that worked: expected A:0/15 B:15/15 C:15/15 D:0/15 E:15/15, got: $got"; exit 1; }

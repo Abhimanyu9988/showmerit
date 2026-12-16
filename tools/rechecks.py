@@ -32,15 +32,21 @@ def dated(found):
         and isinstance(found.get("run"), str) and RUN.fullmatch(found["run"])
 
 
+def taken_back():
+    """{(article, run)} for results that tested nothing (data/recheck-taken-back.json, written after reading the run)."""
+    saved = json.loads((ROOT / "data/recheck-taken-back.json").read_text())["taken_back"]
+    return {(slug, t["run"]) for t in saved for slug in t["articles"]}
+
+
 def clean(data):
     """The results with anything unexpected left out. A record that doesn't fit is dropped whole, so no line shows."""
-    out = {}
+    out, dropped = {}, taken_back()
     for slug, record in ((data or {}).get("articles") or {}).items():
         if not SLUG.fullmatch(str(slug)) or not isinstance(record, dict):
             continue
         kept = {}
         free = record.get("free")
-        if dated(free):
+        if dated(free) and (slug, free["run"]) not in dropped:
             results = []
             for r in free.get("results") or []:
                 vs = versions(r.get("versions")) if isinstance(r, dict) else None
