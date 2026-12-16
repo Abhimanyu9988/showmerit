@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
-# Kubernetes 1.38 upgrade checks: the same steps on Kubernetes 1.37.4 and on 1.38.0-rc.1, on throwaway kind clusters.
+# Kubernetes 1.38 upgrade checks: the same steps on Kubernetes 1.37.4 and on 1.38.0, on throwaway kind clusters.
+# NEW=v1.38.0-rc.1 bash check.sh repeats the 13 Dec 2026 run on the release candidate.
 # No cloud account. Needs Docker, curl and jq; kind and both kubectl versions are downloaded into ./bin.
 # Every result goes to $OUT (run.log, results.tsv and the raw files each row points to).
 set -uo pipefail
 export LC_ALL=C
 cd "$(dirname "$0")"
 OLD=${OLD:-v1.37.4}
-NEW=${NEW:-v1.38.0-rc.1}
+NEW=${NEW:-v1.38.0}
 KIND_VERSION=${KIND_VERSION:-v0.33.0}
 OUT=${OUT:-evidence/local}
 mkdir -p "$OUT" bin
 OUT=$(cd "$OUT" && pwd)
+# Start clean, so a file from an older run in the same folder can't be mistaken for this run's.
+case "$OUT" in "$PWD"/evidence/?*) find "$OUT" -mindepth 1 -maxdepth 1 -type f -delete ;; esac
 exec > >(tee "$OUT/run.log") 2>&1
 export PATH="$PWD/bin:$PATH"
 T0=$(date +%s)
@@ -30,6 +33,14 @@ done
 chmod +x bin/*
 { echo "kind: $(kind version)"; for v in "$OLD" "$NEW"; do echo "kubectl-$v: $("bin/kubectl-$v" version --client 2>&1 | head -1)"; done; docker version --format 'docker server {{.Server.Version}}'; uname -r; stat -fc 'cgroup fs: %T' /sys/fs/cgroup; } | tee "$OUT/versions.txt"
 
+# ---- what the Kubernetes project itself says about this release, and its published checksums ---------------------------
+say "release record for $NEW"
+bash release-source.sh "$NEW" "$OUT"
+for v in "$OLD" "$NEW"; do
+  want=$(curl -fsSL "https://dl.k8s.io/release/$v/bin/linux/amd64/kubectl.sha256"); got=$(sha256sum "bin/kubectl-$v" | cut -d' ' -f1)
+  row "sha256:kubectl" "$v" "$([ -n "$want" ] && [ "$want" = "$got" ] && echo match || echo MISMATCH)" "$got" "versions.txt"
+done
+
 # ---- node images: built by kind from the official release tarballs ---------------------------------------------------
 img() { echo "showmerit/kind-node:$1"; }
 build_image() {
@@ -43,6 +54,11 @@ build_image() {
 for v in "$OLD" "$NEW"; do
   build_image "$v" && row node-image "$v" built "$(docker image inspect "$(img "$v")" --format '{{.Size}}') bytes" "build-$v.log" \
     || { row node-image "$v" FAILED "see log" "build-$v.log"; echo "cannot continue without both images"; exit 1; }
+  # the binaries inside the node image are the ones the project published
+  for b in kubelet kubeadm; do
+    want=$(curl -fsSL "https://dl.k8s.io/release/$v/bin/linux/amd64/$b.sha256"); got=$(docker run --rm --entrypoint sha256sum "$(img "$v")" "/usr/bin/$b" | cut -d' ' -f1)
+    row "sha256:$b" "$v" "$([ -n "$want" ] && [ "$want" = "$got" ] && echo match || echo MISMATCH)" "$got" "build-$v.log"
+  done
 done
 
 # ---- cluster helper: create, record outcome, keep logs ---------------------------------------------------------------

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One command, on your laptop or a CI runner: builds kind node images for Kubernetes 1.37.4 and 1.38.0-rc.1 from the
+# One command, on your laptop or a CI runner: builds kind node images for Kubernetes 1.37.4 and 1.38.0 from the
 # official release files, runs every check in run.sh on throwaway clusters, and deletes the clusters.
 # Needs Docker, curl and jq (kind and kubectl are downloaded into ./bin). No cloud account.
 set -euo pipefail
