@@ -1,0 +1,190 @@
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=AB070B66CF09E4A5EEF0A62BA0D9450B325C0EB76C7E86B723E9BEB5DEB91CE --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 111
++ helm repo remove stable
+Error: no repositories configured
++ [[ failed =~ ^deployed$ ]]
++ helm 

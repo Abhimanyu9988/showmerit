@@ -1,0 +1,170 @@
+== images
+docker.io/rancher/k3s:v1.37.2-k3s1
+k3s version v1.37.2+k3s1 (f6973cb8)
+docker.io/rancher/k3s:v1.37.3-k3s1
+k3s version v1.37.3+k3s1 (77c47460)
+docker.io/rancher/k3s:v1.37.4-rc3-k3s1
+k3s version v1.37.4-rc3+k3s1 (75430119)
+
+== 1. k3s v1.37.2-k3s1, Traefik with the Gateway API on, and one app behind a Gateway
+helmchartconfig.helm.cattle.io/traefik created
+namespace/shop created
+deployment.apps/shop created
+service/shop created
+gateway.gateway.networking.k8s.io/shop created
+httproute.gateway.networking.k8s.io/shop created
+kubernetesgateway	httproute-shop-shop-gw-shop-shop-ep-web-0-a7777e06d73e7b146716@kubernetesgateway	enabled
+kubernetescrd	kube-system-traefik-dashboard-44c2228aee1a0ea7420c@kubernetescrd	enabled
+internal	ping@internal	enabled
+internal	prometheus@internal	enabled
+case	step	revision	state	loop_revs	loop_secs	crd_bundle	crd_uid	gatewayclasses	gateways	httproutes	http	spec_forceConflicts
+base	on v1.37.2-k3s1	1	deployed	0	15	v1.6.3	54b68e7f	1	2	1	200	true
+
+== 2. the same cluster on v1.37.3-k3s1, watched for 600 s
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: gateway-api-crd
+  namespace: kube-system
+spec:
+  forceConflicts: true
+  failurePolicy: retry
+  takeOwnership: true
+  chart: https://%{KUBERNETES_API}%/static/charts/gateway-api-crd-1.7.1.tgz
++ helm repo remove stable
+Error: no repositories configured
++ [[ deployed =~ ^(pending-install|pending-upgrade|pending-rollback|superseded|uninstalling)$ ]]
++ [[ deployed =~ ^deployed$ ]]
++ helm mapkubeapis gateway-api-crd --namespace kube-system
++ helm upgrade --take-ownership gateway-api-crd https://10.43.0.1:443/static/charts/gateway-api-crd-1.7.1.tgz --labels helmcharts.helm.cattle.io/configHash=89295BB1D74B8435C32FAEDAC8CC3981324B05C9C3D46BCC1D58AE09A29BE36 --server-side=false --force-conflicts=true
+level=WARN msg="upgrade failed" name=gateway-api-crd error="invalid client update option(s): forceConflicts enabled when serverSideApply disabled"
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
++ helm repo remove stable
+Error: no repositories configured
++ helm repo remove stable
+Error: no repositories configured
+Helm says: Upgrade "gateway-api-crd" failed: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+secs	revision	db_kb	wal_kb	http	cpu_cores_since_last
+awk: cmd. line:1: BEGIN{d=1797424857-1797424856; printf "%.2f", d>0 ? (126386271-126287476)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+1	13	55644	14926	200	
+awk: cmd. line:1: BEGIN{d=1797424889-1797424857; printf "%.2f", d>0 ? (168435291-126386271)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+33	18	70520	14926	200	
+awk: cmd. line:1: BEGIN{d=1797424920-1797424889; printf "%.2f", d>0 ? (209661863-168435291)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+64	23	85376	14926	200	
+awk: cmd. line:1: BEGIN{d=1797424952-1797424920; printf "%.2f", d>0 ? (252220940-209661863)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+96	28	100172	14926	200	
+awk: cmd. line:1: BEGIN{d=1797424983-1797424952; printf "%.2f", d>0 ? (293316758-252220940)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+127	34	117968	14926	200	
+awk: cmd. line:1: BEGIN{d=1797425014-1797424983; printf "%.2f", d>0 ? (332909339-293316758)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+158	39	132832	14926	200	
+awk: cmd. line:1: BEGIN{d=1797425045-1797425014; printf "%.2f", d>0 ? (373297123-332909339)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+189	44	147736	14926	200	
+awk: cmd. line:1: BEGIN{d=1797425076-1797425045; printf "%.2f", d>0 ? (415477474-373297123)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+220	49	162644	14926	200	
+awk: cmd. line:1: BEGIN{d=1797425107-1797425076; printf "%.2f", d>0 ? (457046484-415477474)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+251	54	177480	14926	200	
+awk: cmd. line:1: BEGIN{d=1797425139-1797425107; printf "%.2f", d>0 ? (497954830-457046484)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+283	59	192360	14926	200	
+awk: cmd. line:1: BEGIN{d=1797425170-1797425139; printf "%.2f", d>0 ? (540812140-497954830)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+314	64	207268	14926	200	
+awk: cmd. line:1: BEGIN{d=1797425201-1797425170; printf "%.2f", d>0 ? (582564846-540812140)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+345	70	225168	14926	200	
+awk: cmd. line:1: BEGIN{d=1797425232-1797425201; printf "%.2f", d>0 ? (623283114-582564846)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+376	75	240064	14926	200	
+awk: cmd. line:1: BEGIN{d=1797425264-1797425232; printf "%.2f", d>0 ? (663804294-623283114)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+408	80	254980	14926	200	
+awk: cmd. line:1: BEGIN{d=1797425295-1797425264; printf "%.2f", d>0 ? (706244532-663804294)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+439	85	269892	14926	200	
+awk: cmd. line:1: BEGIN{d=1797425326-1797425295; printf "%.2f", d>0 ? (748527944-706244532)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+470	90	284796	14926	200	
+awk: cmd. line:1: BEGIN{d=1797425357-1797425326; printf "%.2f", d>0 ? (789645913-748527944)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+501	96	299696	14926	200	
+awk: cmd. line:1: BEGIN{d=1797425388-1797425357; printf "%.2f", d>0 ? (830323206-789645913)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+532	101	308892	102360	200	
+awk: cmd. line:1: BEGIN{d=1797425419-1797425388; printf "%.2f", d>0 ? (870670390-830323206)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+563	106	308892	102360	200	
+awk: cmd. line:1: BEGIN{d=1797425451-1797425419; printf "%.2f", d>0 ? (910558784-870670390)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+595	111	308892	102360	200	
+awk: cmd. line:1: BEGIN{d=1797425482-1797425451; printf "%.2f", d>0 ? (950418009-910558784)/1e6/d : 0}
+awk: cmd. line:1:                                                   ^ syntax error
+626	116	308892	102360	200	
+loop: 103 failed tries in 627 s, one every 6.1 s; 1.32 CPU cores on average
+{"v":1,"s":"deployed"}
+{"v":108,"s":"failed"}
+{"v":109,"s":"failed"}
+{"v":110,"s":"failed"}
+{"v":111,"s":"failed"}
+{"v":112,"s":"failed"}
+{"v":113,"s":"failed"}
+{"v":114,"s":"failed"}
+{"v":115,"s":"failed"}
+{"v":116,"s":"failed"}
+NAME              REPO   CHART                                                                        VERSION   TARGETNAMESPACE   BOOTSTRAP   FAILED   JOB
+gateway-api-crd          https://%{KUBERNETES_API}%/static/charts/gateway-api-crd-1.7.1.tgz                                                   False    helm-install-gateway-api-crd
+traefik                  https://%{KUBERNETES_API}%/static/charts/traefik-42.4.101+up42.4.1.tgz                                               False    helm-install-traefik
+traefik-crd              https://%{KUBERNETES_API}%/static/charts/traefik-crd-41.6.101+up42.4.1.tgz                                           False    helm-install-traefik-crd
+loop	on v1.37.3-k3s1	122	failed	6	31	v1.6.3	54b68e7f	1	2	1	200	true
+
+== patch
+CHECK FAILED: the copy isn't looping
+E1216 12:52:56.193195      54 nestedpendingoperations.go:348] Operation for "{volumeName:kubernetes.io/projected/094f9a50-b340-406a-8eb9-87d8fded1c8f-values podName:094f9a50-b340-406a-8eb9-87d8fded1c8f nodeName:}" failed. No retries permitted until 2026-12-16 12:53:04.193176809 +0000 UTC m=+27.36819
+E1216 12:52:56.193209      54 nestedpendingoperations.go:348] Operation for "{volumeName:kubernetes.io/configmap/094f9a50-b340-406a-8eb9-87d8fded1c8f-content podName:094f9a50-b340-406a-8eb9-87d8fded1c8f nodeName:}" failed. No retries permitted until 2026-12-16 12:53:04.193202202 +0000 UTC m=+27.3682
+E1216 12:52:56.586898      54 handler_proxy.go:144] error resolving kube-system/metrics-server: no endpoints available for service "metrics-server"
+I1216 12:53:01.640407      54 server.go:177] "Pod update broadcasted" podUID="eedc463e-8803-4459-bd7b-c85c46328a3b" type="MODIFIED"
+I1216 12:53:01.722665      54 server.go:177] "Pod update broadcasted" podUID="eedc463e-8803-4459-bd7b-c85c46328a3b" type="MODIFIED"
+time="2026-12-16T12:53:01Z" level=info msg="Event occurred" apiVersion=v1 fieldPath= kind=Service logger=service-lb-controller message="Updated LoadBalancer with new IPs: [] -> [172.31.99.10]" object=kube-system/traefik reason=UpdatedLoadBalancer type=Normal
+E1216 12:53:04.239645      54 configmap.go:195] Couldn't get configMap kube-system/chart-content-gateway-api-crd: object "kube-system"/"chart-content-gateway-api-crd" not registered
+E1216 12:53:04.239699      54 projected.go:268] Couldn't get secret kube-system/chart-values-gateway-api-crd: object "kube-system"/"chart-values-gateway-api-crd" not registered
+E1216 12:53:04.239708      54 projected.go:198] Error preparing data for projected volume values for pod kube-system/helm-install-gateway-api-crd-rj99x: object "kube-system"/"chart-values-gateway-api-crd" not registered
+E1216 12:53:04.239726      54 nestedpendingoperations.go:348] Operation for "{volumeName:kubernetes.io/configmap/094f9a50-b340-406a-8eb9-87d8fded1c8f-content podName:094f9a50-b340-406a-8eb9-87d8fded1c8f nodeName:}" failed. No retries permitted until 2026-12-16 12:53:20.239710372 +0000 UTC m=+43.4147
+E1216 12:53:04.239742      54 nestedpendingoperations.go:348] Operation for "{volumeName:kubernetes.io/projected/094f9a50-b340-406a-8eb9-87d8fded1c8f-values podName:094f9a50-b340-406a-8eb9-87d8fded1c8f nodeName:}" failed. No retries permitted until 2026-12-16 12:53:20.239735236 +0000 UTC m=+43.41474
+E1216 12:53:04.587816      54 handler_proxy.go:144] error resolving kube-system/metrics-server: no endpoints available for service "metrics-server"
+I1216 12:53:06.058537      54 server.go:177] "Pod update broadcasted" podUID="72a9711c-bb60-4fbc-8b30-6750901e0060" type="MODIFIED"
+I1216 12:53:06.098895      54 handler.go:309] Adding GroupVersion metrics.k8s.io v1beta1 to ResourceManager
+E1216 12:53:20.335743      54 projected.go:268] Couldn't get secret kube-system/chart-values-gateway-api-crd: object "kube-system"/"chart-values-gateway-api-crd" not registered
+E1216 12:53:20.335762      54 projected.go:198] Error preparing data for projected volume values for pod kube-system/helm-install-gateway-api-crd-rj99x: object "kube-system"/"chart-values-gateway-api-crd" not registered
+E1216 12:53:20.335744      54 configmap.go:195] Couldn't get configMap kube-system/chart-content-gateway-api-crd: object "kube-system"/"chart-content-gateway-api-crd" not registered
+E1216 12:53:20.335831      54 nestedpendingoperations.go:348] Operation for "{volumeName:kubernetes.io/projected/094f9a50-b340-406a-8eb9-87d8fded1c8f-values podName:094f9a50-b340-406a-8eb9-87d8fded1c8f nodeName:}" failed. No retries permitted until 2026-12-16 12:53:52.335812068 +0000 UTC m=+75.51082
+E1216 12:53:20.335846      54 nestedpendingoperations.go:348] Operation for "{volumeName:kubernetes.io/configmap/094f9a50-b340-406a-8eb9-87d8fded1c8f-content podName:094f9a50-b340-406a-8eb9-87d8fded1c8f nodeName:}" failed. No retries permitted until 2026-12-16 12:53:52.335838774 +0000 UTC m=+75.5108
+I1216 12:53:47.741644      54 scope.go:118] "RemoveContainer" containerID="4c13781cdb861bb1d6e392b6482516994ed872bf033904aadc76d1b6f1bb4215"
+I1216 12:53:47.746567      54 scope.go:118] "RemoveContainer" containerID="bb2fc470c62a7883ebcb7b93c4731ec1b687986dae8b5fb361975a75903676a6"
+I1216 12:53:47.750739      54 scope.go:118] "RemoveContainer" containerID="a3aa0fcb217f957144edbc4d5bd3e026bec164d1ce6cb8456bd6f362a69c30db"
+I1216 12:53:47.755220      54 scope.go:118] "RemoveContainer" containerID="9393db60304e98bb785b9aaab65e946cc751632daf74bec73bcbbf76668935e3"
+I1216 12:53:47.759607      54 scope.go:118] "RemoveContainer" containerID="abd69036274a474224c3f362bafd09698a7bbf3c4568ad5f79bf40750e600d0d"
+I1216 12:53:47.763875      54 scope.go:118] "RemoveContainer" containerID="0a7a9df43058cf9383a0f33b4d270783772ac67318f4892f44e170686cf3c546"
+E1216 12:53:52.428629      54 configmap.go:195] Couldn't get configMap kube-system/chart-content-gateway-api-crd: object "kube-system"/"chart-content-gateway-api-crd" not registered
+E1216 12:53:52.428679      54 projected.go:268] Couldn't get secret kube-system/chart-values-gateway-api-crd: object "kube-system"/"chart-values-gateway-api-crd" not registered
+E1216 12:53:52.428698      54 projected.go:198] Error preparing data for projected volume values for pod kube-system/helm-install-gateway-api-crd-rj99x: object "kube-system"/"chart-values-gateway-api-crd" not registered
+E1216 12:53:52.428716      54 nestedpendingoperations.go:348] Operation for "{volumeName:kubernetes.io/configmap/094f9a50-b340-406a-8eb9-87d8fded1c8f-content podName:094f9a50-b340-406a-8eb9-87d8fded1c8f nodeName:}" failed. No retries permitted until 2026-12-16 12:54:56.428689146 +0000 UTC m=+139.603
+E1216 12:53:52.428755      54 nestedpendingoperations.go:348] Operation for "{volumeName:kubernetes.io/projected/094f9a50-b340-406a-8eb9-87d8fded1c8f-values podName:094f9a50-b340-406a-8eb9-87d8fded1c8f nodeName:}" failed. No retries permitted until 2026-12-16 12:54:56.42873759 +0000 UTC m=+139.60375
+E1216 12:54:56.528051      54 configmap.go:195] Couldn't get configMap kube-system/chart-content-gateway-api-crd: object "kube-system"/"chart-content-gateway-api-crd" not registered
+E1216 12:54:56.528129      54 nestedpendingoperations.go:348] Operation for "{volumeName:kubernetes.io/configmap/094f9a50-b340-406a-8eb9-87d8fded1c8f-content podName:094f9a50-b340-406a-8eb9-87d8fded1c8f nodeName:}" failed. No retries permitted until 2026-12-16 12:56:58.528115193 +0000 UTC m=+261.703
+E1216 12:54:56.528052      54 projected.go:268] Couldn't get secret kube-system/chart-values-gateway-api-crd: object "kube-system"/"chart-values-gateway-api-crd" not registered
+E1216 12:54:56.528162      54 projected.go:198] Error preparing data for projected volume values for pod kube-system/helm-install-gateway-api-crd-rj99x: object "kube-system"/"chart-values-gateway-api-crd" not registered
+E1216 12:54:56.528192      54 nestedpendingoperations.go:348] Operation for "{volumeName:kubernetes.io/projected/094f9a50-b340-406a-8eb9-87d8fded1c8f-values podName:094f9a50-b340-406a-8eb9-87d8fded1c8f nodeName:}" failed. No retries permitted until 2026-12-16 12:56:58.528183284 +0000 UTC m=+261.7031
+E1216 12:56:58.565517      54 configmap.go:195] Couldn't get configMap kube-system/chart-content-gateway-api-crd: object "kube-system"/"chart-content-gateway-api-crd" not registered
+E1216 12:56:58.565547      54 projected.go:268] Couldn't get secret kube-system/chart-values-gateway-api-crd: object "kube-system"/"chart-values-gateway-api-crd" not registered
+E1216 12:56:58.565559      54 projected.go:198] Error preparing data for projected volume values for pod kube-system/helm-install-gateway-api-crd-rj99x: object "kube-system"/"chart-values-gateway-api-crd" not registered
+E1216 12:56:58.565597      54 nestedpendingoperations.go:348] Operation for "{volumeName:kubernetes.io/configmap/094f9a50-b340-406a-8eb9-87d8fded1c8f-content podName:094f9a50-b340-406a-8eb9-87d8fded1c8f nodeName:}" failed. No retries permitted until 2026-12-16 12:59:00.565580299 +0000 UTC m=+383.740
+E1216 12:56:58.565619      54 nestedpendingoperations.go:348] Operation for "{volumeName:kubernetes.io/projected/094f9a50-b340-406a-8eb9-87d8fded1c8f-values podName:094f9a50-b340-406a-8eb9-87d8fded1c8f nodeName:}" failed. No retries permitted until 2026-12-16 12:59:00.565609408 +0000 UTC m=+383.7406

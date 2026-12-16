@@ -1,0 +1,10 @@
+NAMESPACE     NAME                                      READY   STATUS      RESTARTS   AGE   IP           NODE    NOMINATED NODE   READINESS GATES
+kube-system   coredns-577d995dff-qqwvt                  1/1     Running     0          34s   10.42.0.6    node1   <none>           <none>
+kube-system   helm-install-gateway-api-crd-747tm        0/1     Completed   0          34s   10.42.0.3    node1   <none>           <none>
+kube-system   helm-install-traefik-9sxw7                0/1     Completed   0          20s   10.42.0.10   node1   <none>           <none>
+kube-system   helm-install-traefik-crd-fzl9l            0/1     Completed   0          34s   10.42.0.2    node1   <none>           <none>
+kube-system   local-path-provisioner-56c6584955-mrklr   1/1     Running     0          34s   10.42.0.5    node1   <none>           <none>
+kube-system   metrics-server-778c4649b4-vldgc           1/1     Running     0          34s   10.42.0.7    node1   <none>           <none>
+kube-system   svclb-traefik-b8df0108-64w8g              2/2     Running     0          27s   10.42.0.8    node1   <none>           <none>
+kube-system   traefik-8598c58f68-frbml                  1/1     Running     0          18s   10.42.0.11   node1   <none>           <none>
+shop          shop-f54bf7d8-hd6rt                       1/1     Running     0          17s   10.42.0.12   node1   <none>           <none>

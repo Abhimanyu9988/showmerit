@@ -1,0 +1,8 @@
+12s         Normal    Pulled                    pod/helm-install-gateway-api-crd-b92tp         Container image "rancher/klipper-helm:v0.14.0-build20261106" already present on machine and can be access
+6s          Normal    Completed                 job/helm-install-gateway-api-crd               Job completed
+6s          Normal    Suspended                 job/helm-install-gateway-api-crd               Job suspended
+5s          Normal    Resumed                   job/helm-install-gateway-api-crd               Job resumed
+5s          Normal    Started                   pod/helm-install-gateway-api-crd-trkll         Container started
+5s          Normal    Pulled                    pod/helm-install-gateway-api-crd-trkll         Container image "rancher/klipper-helm:v0.14.0-build20261106" already present on machine and can be access
+5s          Normal    Created                   pod/helm-install-gateway-api-crd-trkll         Container created
+5s          Normal    SuccessfulCreate          job/helm-install-gateway-api-crd               Created pod: helm-install-gateway-api-crd-trkll
