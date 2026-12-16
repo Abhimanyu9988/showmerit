@@ -7,9 +7,9 @@ export LC_ALL=C
 cd "$(dirname "$0")"
 OUT=${OUT:-evidence/local}
 OLD=${OLD:-v1.37.2-k3s1}; NEW=${NEW:-v1.37.3-k3s1}; FIXED=${FIXED:-v1.37.4-rc3-k3s1}
-WATCH=${WATCH:-600}          # seconds to watch the loop
+WATCH=${WATCH:-300}          # seconds to watch the loop
 CALM=${CALM:-40}             # seconds to watch after a way out, and again after a restart
-PORT=${PORT:-18080}
+PORT=${PORT:-18080}; HEADLAMP=${HEADLAMP:-v0.46.0}
 C=k3slab-server; NS=kube-system; CHART=gateway-api-crd
 rm -rf "$OUT" work; mkdir -p "$OUT" work
 exec > >(tee "$OUT/run.log") 2>&1
@@ -66,18 +66,37 @@ record() { # <case> <step> [seconds to watch for a loop]
 settled() { # waits for the newest release to be deployed and to stay that way for 5 s
   local i a; for i in $(seq 1 60); do [ "$(state)" = deployed ] && { a=$(rev); sleep 5; [ "$(state)$(rev)" = "deployed$a" ] && return 0; }; sleep 2; done; return 1
 }
-looping() { # waits until the loop has written two more failed releases
-  local i a; a=$(rev); for i in $(seq 1 90); do [ "$(rev)" -ge $((a+2)) ] && [ "$(state)" = failed ] && return 0; sleep 2; done; return 1
+looping() { # waits until the loop has written two more failed releases. A copy can start with the helm job stuck; restart it once
+  local i a n; for n in 1 2; do
+    a=$(rev); for i in $(seq 1 45); do [ "$(rev)" -ge $((a+2)) ] && [ "$(state)" = failed ] && return 0; sleep 2; done
+    { echo "-- $(docker inspect -f '{{.Config.Image}}' $C), start $n: no new try for 90 s (revision $(rev), $(state))"; K -n $NS get jobs,pods -o wide | grep -E "NAME|$CHART"; } | cut -c1-200 | tee -a "$OUT/stalls.txt"
+    [ "$n" = 2 ] || { docker restart -t 60 $C >/dev/null; ready; }
+  done; return 1
 }
-joblog() { # <file>: keeps the helm job's own output while a step runs (the job is deleted after each try)
-  ( while :; do K -n $NS logs -f job/helm-install-$CHART --tail=-1 2>/dev/null | grep --line-buffered -E '^\+ helm |^\+ .*(uninstall|upgrade) |Error|UPGRADE|INSTALL|uninstalled|Deleted|deployed|^STATUS|^REVISION|level=WARN' ; sleep 0.5; done > "$1" ) & LOGPID=$!
+joblog() { # <file>: keeps each helm pod's own output while a step runs (the job is deleted after each try)
+  ( seen=" "; while :; do
+      for p in $(K -n $NS get pods -l "helmcharts.helm.cattle.io/chart=$CHART" -o name 2>/dev/null); do
+        case "$seen" in *" $p "*) continue ;; esac
+        o=$(timeout 60 docker exec $C kubectl -n $NS logs -f "$p" 2>/dev/null | grep -E '^\+ helm (install|upgrade|uninstall)|^Error: [A-Z]|uninstalled|^Deleted|^STATUS|^REVISION')
+        [ -n "$o" ] && { seen="$seen$p "; echo "# $p"; echo "$o"; }
+      done; sleep 0.5
+    done > "$1" ) & LOGPID=$!
 }
 endlog() { kill $LOGPID 2>/dev/null; wait $LOGPID 2>/dev/null; head -c 12000 "$1" > "$1.x"; mv "$1.x" "$1"; }
-shoot() { # <step>; a missing screenshot never fails the lab
+shoot() { # <page> <step>; a missing screenshot never fails the lab
   [ "${SCREENSHOTS:-0}" = 1 ] || return 0
   [ -x work/venv/bin/python ] || { python3 -m venv work/venv && work/venv/bin/pip install -q playwright==1.55.0 || return 0; }
-  timeout 90 work/venv/bin/python screenshots.py $PORT "$OUT" "$1" 2>&1 | tail -3; return 0
+  timeout 90 work/venv/bin/python screenshots.py "$1" $PORT "$OUT" "$2" 2>&1 | tail -3; return 0
 }
+headlamp() { # the same cluster in Headlamp, a Kubernetes web page: the failed releases and the pods that come and go
+  [ "${SCREENSHOTS:-0}" = 1 ] || return 0
+  docker exec $C cat /etc/rancher/k3s/k3s.yaml | sed 's/127.0.0.1/172.31.99.10/' > work/kubeconfig; chmod 644 work/kubeconfig
+  docker run -d --rm --name k3slab-headlamp --network k3slab -p 127.0.0.1:14466:4466 -v "$PWD/work/kubeconfig:/kubeconfig:ro" \
+    ghcr.io/headlamp-k8s/headlamp:$HEADLAMP -kubeconfig /kubeconfig >/dev/null || return 0
+  sleep 8; shoot headlamp loop; docker rm -f k3slab-headlamp >/dev/null 2>&1; return 0
+}
+probe() { ( while :; do echo "$(http)"; sleep 0.2; done > "$1" ) & PROBEPID=$!; }       # asks the app for its page about 5 times a second
+endprobe() { kill $PROBEPID; wait $PROBEPID 2>/dev/null; sort "$1" | uniq -c | awk '{print $1" answers were "$2}' | tee "$1.x"; mv "$1.x" "$1"; }
 routers() { curl -s -m 5 -H 'Host: traefik.example' http://127.0.0.1:$PORT/api/http/routers | jq -r '.[]|[.provider,.name,.status]|@tsv' 2>/dev/null; }
 
 docker network create --subnet 172.31.99.0/24 k3slab >/dev/null 2>&1 || true
@@ -105,13 +124,13 @@ docker exec $C cat /var/lib/rancher/k3s/server/manifests/$CHART.yaml | tee "$OUT
 joblog "$OUT/2-job.log"
 looping || die "no retry loop on $NEW"
 sleep 60                                       # let the rest of the upgrade finish before measuring
-endlog "$OUT/2-job.log"; head -12 "$OUT/2-job.log"
+endlog "$OUT/2-job.log"; head -6 "$OUT/2-job.log"
 echo "Helm says: $(description)"
 printf 'secs\trevision\tdb_kb\twal_kb\thttp\tcpu_cores_since_last\n' | tee "$OUT/2-loop.tsv"
 T0=$(now); R0=$(rev); cpu0=$(cpu); tl=$T0; c_first=$cpu0
 while :; do
   read -r d w <<< "$(db)"; t=$(now); c=$(cpu)
-  printf '%s\t%s\t%s\t%s\t%s\t%s\n' $((t-T0)) "$(rev)" "$d" "$w" "$(http)" "$(awk "BEGIN{d=$t-$tl; printf \"%.2f\", d>0 ? ($c-$cpu0)/1e6/d : 0}")" | tee -a "$OUT/2-loop.tsv"
+  printf '%s\t%s\t%s\t%s\t%s\t%s\n' $((t-T0)) "$(rev)" "$d" "$w" "$(http)" "$(awk "BEGIN{d=$t-$tl; if(d>2) printf \"%.2f\", ($c-$cpu0)/1e6/d; else printf \"-\"}")" | tee -a "$OUT/2-loop.tsv"
   tl=$t; cpu0=$c
   [ $((t-T0)) -ge "$WATCH" ] && break; sleep 30
 done
@@ -120,7 +139,8 @@ awk "BEGIN{printf \"loop: %d failed tries in %d s, one every %.1f s; %.2f CPU co
 releases | jq -c '.[]' | tee "$OUT/2-releases.txt"
 K -n $NS get helmcharts -o wide | tee "$OUT/2-helmcharts.txt"
 record loop "on $NEW" 30
-routers > "$OUT/2-routers.tsv"; shoot loop
+routers > "$OUT/2-routers.tsv"; shoot traefik loop
+headlamp
 K -n $NS get events --sort-by=.lastTimestamp 2>/dev/null | grep "$CHART" | tail -8 | cut -c1-200 > "$OUT/2-events.txt"
 stop
 
@@ -131,10 +151,10 @@ try() { # <case> <what it does, as a function>
   record "$case" before
   joblog "$OUT/$case-job.log"
   $fn
-  settled || echo "   not deployed after 2 minutes"
+  [ "$case" = skip-only ] || settled || echo "   not deployed after 2 minutes"
   sleep 20                                     # give Traefik time to see any change
   record "$case" after "$CALM"
-  endlog "$OUT/$case-job.log"; cat "$OUT/$case-job.log" | cut -c1-260 | awk '!s[$0]++' | head -30
+  endlog "$OUT/$case-job.log"; tail -24 "$OUT/$case-job.log" | cut -c1-290
   releases | jq -c '.[]' > "$OUT/$case-releases.txt"; tail -3 "$OUT/$case-releases.txt"
   routers > "$OUT/$case-routers.tsv"
 }
@@ -156,32 +176,38 @@ try skip-and-patch skip_patch; again skip-and-patch; drop skip-and-patch
 
 try config-retry config_retry
 # the same cluster without the loop, for a fair CPU comparison
-sleep 30; t=$(now); c=$(cpu); sleep 180
+sleep 30; t=$(now); c=$(cpu); sleep 150
 awk "BEGIN{printf \"no loop: %.2f CPU cores on average over %d s\n\", ($(cpu)-$c)/1e6/($(now)-$t), $(now)-$t}" | tee "$OUT/config-retry-cpu.txt"
 db | tee "$OUT/config-retry-db.txt"
-again config-retry; drop config-retry
+again config-retry; db | tee -a "$OUT/config-retry-db.txt"; drop config-retry
 
-try config-no-policy config_no_policy
-shoot reinstall
+probe_and_apply() { probe "$OUT/config-no-policy-http.txt"; config_no_policy; }
+try config-no-policy probe_and_apply; endprobe "$OUT/config-no-policy-http.txt"
+K get crd -o json | jq -r '.items[]|select(.spec.group=="gateway.networking.k8s.io")|[.metadata.name,.metadata.annotations["helm.sh/resource-policy"],.metadata.creationTimestamp]|@tsv' | tee "$OUT/config-no-policy-crds.tsv"
+shoot traefik reinstall
 K get gatewayclasses,gateways,httproutes -A 2>&1 | tee "$OUT/config-no-policy-objects.txt"
 again config-no-policy; drop config-no-policy
 
 echo; echo "== disable: the looping cluster started with --disable=$CHART"
 copy loop disable; start disable "$NEW"; looping || die "the copy isn't looping"; record disable before
 stop; start disable "$NEW" --disable=$CHART; joblog "$OUT/disable-job.log"; sleep 60
-record disable after "$CALM"; endlog "$OUT/disable-job.log"; awk '!s[$0]++' "$OUT/disable-job.log" | cut -c1-260 | head
+record disable after "$CALM"; endlog "$OUT/disable-job.log"; cut -c1-290 "$OUT/disable-job.log" | tail -12
 K get gatewayclasses,gateways,httproutes -A 2>&1 | tee "$OUT/disable-objects.txt"
 drop disable
 
 echo; echo "== fixed: the looping cluster upgraded to $FIXED"
 copy loop fixed; start fixed "$FIXED"; joblog "$OUT/fixed-job.log"; settled; sleep 20
-record fixed after "$CALM"; endlog "$OUT/fixed-job.log"; awk '!s[$0]++' "$OUT/fixed-job.log" | cut -c1-260 | head
+record fixed after "$CALM"; endlog "$OUT/fixed-job.log"; cut -c1-290 "$OUT/fixed-job.log" | tail -12
 drop fixed
 
 echo; echo "== fresh: a new cluster installed on $NEW"
 start fresh "$NEW"; joblog "$OUT/fresh-job.log"; sleep 90
-record fresh after "$CALM"; endlog "$OUT/fresh-job.log"; awk '!s[$0]++' "$OUT/fresh-job.log" | cut -c1-260 | head
+record fresh after "$CALM"; endlog "$OUT/fresh-job.log"; cut -c1-290 "$OUT/fresh-job.log" | tail -12
 echo "Helm says: $(description)"
+echo "-- the same fresh cluster, then the HelmChartConfig from the k3s docs that adds the experimental CRDs"
+joblog "$OUT/fresh-docs-config-job.log"; K apply -f - < manifests/docs-experimental.yaml; K -n $NS get helmchartconfig $CHART -o jsonpath='{.spec}'; echo; sleep 60
+record fresh-docs-config after "$CALM"; endlog "$OUT/fresh-docs-config-job.log"; cut -c1-260 "$OUT/fresh-docs-config-job.log" | head -24
+echo "experimental CRDs: $(K get crd -o name | grep -c x-k8s.io)"
 drop fresh
 
 echo; echo "== all rows"; column -t -s "$(printf '\t')" "$OUT/results.tsv"

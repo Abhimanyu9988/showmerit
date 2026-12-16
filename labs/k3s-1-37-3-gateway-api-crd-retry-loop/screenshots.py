@@ -1,15 +1,22 @@
-"""Screenshots of the lab's own Traefik dashboard (run.sh calls it when SCREENSHOTS=1). Needs playwright and Chrome.
-   python screenshots.py <port> <folder> <step>"""
+"""Screenshots of the lab's own web pages (run.sh calls it when SCREENSHOTS=1). Needs playwright and Chrome.
+   python screenshots.py traefik  <port> <folder> <step>   Traefik's dashboard: the routes it knows
+   python screenshots.py headlamp <port> <folder> <step>   Headlamp: the release Secrets, the events and the pods in kube-system"""
 import pathlib
 import sys
 
 from playwright.sync_api import sync_playwright
 
-port, folder, step = sys.argv[1], pathlib.Path(sys.argv[2]), sys.argv[3]
+page_of, port, folder, step = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3]), sys.argv[4]
 with sync_playwright() as p:
     browser = p.chromium.launch(channel="chrome", args=["--host-resolver-rules=MAP traefik.example 127.0.0.1"])
     page = browser.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=2)
-    page.goto(f"http://traefik.example:{port}/dashboard/#/http/routers", wait_until="domcontentloaded")
-    page.wait_for_timeout(6000)
-    page.screenshot(path=str(folder / f"traefik-{step}-routers.png"))
+    if page_of == "traefik":
+        page.goto(f"http://traefik.example:{port}/dashboard/#/http/routers", wait_until="domcontentloaded")
+        page.wait_for_timeout(6000)
+        page.screenshot(path=str(folder / f"traefik-{step}-routers.png"))
+    else:
+        for name in ("secrets", "events", "pods", "jobs"):
+            page.goto(f"http://127.0.0.1:14466/c/default/{name}?namespace=kube-system", wait_until="domcontentloaded")
+            page.wait_for_timeout(8000)
+            page.screenshot(path=str(folder / f"headlamp-{step}-{name}.png"))
     browser.close()
