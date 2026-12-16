@@ -14,6 +14,12 @@
     "one-otel-java-agent-variable-puts-per-statement-postgres": "Maven's server refused the runner",
     "opentelemetry-java-agent-in-splunk-apm-one-env-var-zero-code": "Maven's server refused the runner"
    }
+  },
+  {
+   "run": "https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/49763507584",
+   "articles": {
+    "preview-otel-java-agent-3-0-in-splunk-with-one-flag": "the app had started, but the check missed that line in its long log"
+   }
   }
  ]
 }

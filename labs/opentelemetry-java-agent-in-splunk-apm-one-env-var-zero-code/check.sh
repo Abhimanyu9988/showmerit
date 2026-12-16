@@ -27,7 +27,12 @@ echo "== Fetching the agent and building the jar"
 docker run --rm -v "$PWD/c/out:/lab" "$PY_IMAGE" python -c "import urllib.request; urllib.request.urlretrieve('$AGENT_URL', '/lab/opentelemetry-javaagent.jar')"
 docker run --rm -v "$PWD/c/src:/src:ro" -v "$PWD/c/out:/lab" "$IMAGE" sh -c '
   set -e; mkdir -p /w/src/main/java/lab; cp /src/pom.xml /w/; cp /src/App.java /w/src/main/java/lab/; cd /w
-  mvn -q -B -DskipTests package; cp target/app.jar /lab/app.jar'
+  jar() { mvn -q -B -DskipTests "$@" package; }
+  # Maven Central turns busy addresses away (HTTP 429), so a failed build is tried once more with the Google copy of it.
+  jar > /tmp/first.log 2>&1 || { tail -n 3 /tmp/first.log | cut -c1-200; echo "Trying Google Cloud Storage mirror of Maven Central"
+    echo "<settings><mirrors><mirror><id>google</id><mirrorOf>central</mirrorOf><url>https://maven-central.storage-download.googleapis.com/maven2/</url></mirror></mirrors></settings>" > /tmp/mirror.xml
+    jar -U -s /tmp/mirror.xml; }
+  cp target/app.jar /lab/app.jar'
 ls -l c/out
 
 docker run -d --name postgres --network lab -e POSTGRES_PASSWORD=lab -v "$PWD/c/init:/docker-entrypoint-initdb.d:ro" "$PG_IMAGE" >/dev/null
@@ -41,9 +46,9 @@ start() {   # name, JAVA_TOOL_OPTIONS
     "$IMAGE" -Xms256m -Xmx256m -jar /lab/app.jar >/dev/null
 }
 ready() {
-  for i in $(seq 1 60); do docker logs "$1" 2>&1 | grep -q 'process running for' && break; sleep 1; done
+  for i in $(seq 1 60); do grep -q 'process running for' <(docker logs "$1" 2>&1) && break; sleep 1; done
   docker logs "$1" 2>&1 | grep -oE 'process running for [0-9.]+' | tail -1 | sed "s/^/$1 /"
-  docker logs "$1" 2>&1 | grep -q 'process running for' || { docker logs "$1" 2>&1 | tail -30; echo "CHECK FAILED: $1 didn't start"; exit 1; }
+  grep -q 'process running for' <(docker logs "$1" 2>&1) || { docker logs "$1" 2>&1 | tail -30; echo "CHECK FAILED: $1 didn't start"; exit 1; }
 }
 load() { docker run --rm --name load --network lab -v "$PWD/c/load:/load:ro" -e SECONDS_TOTAL=20 -e SECONDS_WARM=5 "$PY_IMAGE" python /load/load.py; }
 

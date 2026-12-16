@@ -2,8 +2,8 @@
 gateway() {   # config, run label, pod id: a gateway container on the shared queue mount, with the scrape sidecar beside it
   docker run -d --name gateway --network lab -e LAB_RUN="$2" -v "$PWD/c/conf:/conf:ro" -v "$PWD/c/q:/var/lib/otelcol/queue" \
     "$GATEWAY" "--config=/conf/$1" >/dev/null
-  for i in $(seq 1 30); do docker logs gateway 2>&1 | grep -q 'Everything is ready' && break; sleep 1; done
-  docker logs gateway 2>&1 | grep -q 'Everything is ready' || { docker logs gateway 2>&1 | tail -20; fail "the gateway didn't start with $1"; }
+  for i in $(seq 1 30); do grep -q 'Everything is ready' <(docker logs gateway 2>&1) && break; sleep 1; done
+  grep -q 'Everything is ready' <(docker logs gateway 2>&1) || { docker logs gateway 2>&1 | tail -20; fail "the gateway didn't start with $1"; }
   docker run -d --name scrape --network container:gateway -e LAB_RUN="$2" -e POD_UID="$3" \
     -v "$PWD/c/q:/q" -v "$PWD/c/stats:/stats:ro" "$PY" python /stats/scrape.py >/dev/null
 }
@@ -15,7 +15,7 @@ run() {   # config
   docker run --rm -v "$PWD/c/q:/q" "$INIT" sh -c "$INIT_CMD"
   docker run --rm -v "$PWD/c/out:/out" "$INIT" sh -c "$RELAY_INIT_CMD"
   docker run -d --name relay --network lab -e POD_NAME="relay-$r" -v "$PWD/c/conf:/conf:ro" -v "$PWD/c/out:/out" "$GATEWAY" --config=/conf/relay.yaml >/dev/null
-  for i in $(seq 1 30); do docker logs relay 2>&1 | grep -q 'Everything is ready' && break; sleep 1; done
+  for i in $(seq 1 30); do grep -q 'Everything is ready' <(docker logs relay 2>&1) && break; sleep 1; done
   gateway "$cfg" "$r" old
   docker run -d --name load --network lab "$LOADGEN" $(sed "s/lab.run=\"check\"/lab.run=\"$r\"/" c/load-args.txt | tr '\n' ' ') >/dev/null
   local tl; tl=$(date +%s)

@@ -20,7 +20,7 @@ start_run() {   # run label, seconds allowed
   kubectl -n demo set env statefulset/gateway -c scrape "LAB_RUN=$1" >/dev/null || fail "could not set the scrape sidecar's run"
   kubectl -n demo rollout status statefulset/gateway --timeout="$(cap "$2" 300)s" >/dev/null || { why gateway; fail "the gateway did not roll out"; }
   kubectl -n demo wait pod/gateway-0 --for=condition=Ready --timeout=60s >/dev/null || { why gateway; fail "the gateway is not ready"; }
-  for i in $(seq 1 30); do kubectl -n demo logs gateway-0 -c otel 2>/dev/null | grep -q 'Everything is ready' && break; sleep 1; done
+  for i in $(seq 1 30); do grep -q 'Everything is ready' <(kubectl -n demo logs gateway-0 -c otel 2>/dev/null) && break; sleep 1; done
   echo "$1: gateway $(kubectl -n demo get pod gateway-0 -o jsonpath='{.spec.containers[0].image}') --config=/conf/$cfg.yaml, LAB_RUN=$(kubectl -n demo get pod gateway-0 -o jsonpath='{.spec.containers[0].env[1].value}')"
   # Previous drain and this load at least GAP s apart, so Splunk windows can't overlap.
   if [ -n "$last" ]; then local w=$(( last + GAP - $(date +%s) )); [ "$w" -gt 0 ] && sleep "$w"; fi
