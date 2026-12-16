@@ -110,8 +110,8 @@ settled || die "gateway-api-crd never got deployed on $OLD"
 K apply -f - < manifests/traefik-gateway.yaml
 for _ in $(seq 1 90); do K get gatewayclass traefik >/dev/null 2>&1 && break; sleep 2; done
 K apply -f - < manifests/shop.yaml
-for _ in $(seq 1 90); do [ "$(http)" = 200 ] && break; sleep 2; done
-[ "$(http)" = 200 ] || { K get pods,gateways,httproutes -A; die "the app doesn't answer through its Gateway"; }
+ok=0; for _ in $(seq 1 120); do if [ "$(http)" = 200 ]; then ok=$((ok+1)); else ok=0; fi; [ $ok = 10 ] && break; sleep 1; done  # Traefik is being replaced, so wait for a steady 200
+[ $ok = 10 ] || { K get pods,gateways,httproutes -A; die "the app doesn't answer through its Gateway"; }
 K get pods -A -o wide > "$OUT/1-pods.txt"; routers > "$OUT/1-routers.tsv"; cat "$OUT/1-routers.tsv"
 head -2 "$OUT/results.tsv"
 record base "on $OLD" 15
