@@ -1,11 +1,13 @@
 """Build the ShowMerit site from data/ and content/ into _site/. Links are root-absolute unless --preview is set."""
 import datetime
+import hashlib
 import html
 import json
 import pathlib
 import re
 import shutil
 import sys
+from zoneinfo import ZoneInfo
 
 import frontmatter
 import markdown
@@ -30,7 +32,6 @@ def join_endpoint():
 JOIN = join_endpoint()
 INDEXNOW_KEY = "12e28cedda84667ed629a944c5c211ea"            # public by design: Bing and other IndexNow engines read /<key>.txt to confirm the site is ours
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
-GROUPS = [("owner", "Code owner"), ("std", "Standards"), ("fix", "Fixes and docs")]
 e = html.escape
 
 
@@ -40,40 +41,6 @@ def short(date):
 
 def full(date):
     return f"{int(date[8:])} {MONTHS[int(date[5:7]) - 1]} {date[:4]}"
-
-
-def plain_title(title):
-    """Split a pull request title into its readable words and its component, keeping GitHub's wording."""
-    scopes = []
-    rest = title.strip()
-    while True:
-        tag = re.match(r"\[([^\]]+)\]\s*", rest)
-        if not tag:
-            break
-        scopes.append(tag.group(1))
-        rest = rest[tag.end():]
-    prefix = re.match(r"(?:docs|fix|feat|chore)\(([^)]+)\):\s*|([a-z0-9-]+/[a-z0-9_-]+):\s*", rest)
-    if prefix:
-        scopes.append(prefix.group(1) or prefix.group(2))
-        rest = rest[prefix.end():]
-    scopes = [s for s in scopes if s != "chore"]
-    return rest[:1].upper() + rest[1:], " / ".join(scopes)
-
-
-def load_contributions(profile):
-    rows = json.loads((ROOT / "data/contributions.json").read_text())
-    shown = [r for r in rows if f"{r['repo']}#{r['number']}" not in profile["hide"]]
-    for r in shown:
-        r["project"] = profile["projects"].get(r["repo"], r["repo"].split("/")[1])
-        r["plain"], r["scope"] = plain_title(r["title"])
-        r["short_repo"] = r["repo"].split("/")[1].replace("opentelemetry-", "")
-        if "code owner" in r["title"].lower():
-            r["kind"] = "owner"
-        elif r["repo"].endswith("/semantic-conventions"):
-            r["kind"] = "std"
-        else:
-            r["kind"] = "fix"
-    return shown
 
 
 def loosen_lists(text):
@@ -130,9 +97,15 @@ def video_html(vid, title):
             f'<figcaption>{e(title)} (ShowMerit Labs on YouTube)</figcaption></figure>')
 
 
+def upload_time(day):
+    """Google wants a full date, time and time zone for a video. We keep only the day, so this is the start of that day in Brussels."""
+    d = datetime.date.fromisoformat(str(day))
+    return datetime.datetime(d.year, d.month, d.day, tzinfo=ZoneInfo("Europe/Brussels")).isoformat()
+
+
 def video_schema(vid, title, description, uploaded):
     return {"@type": "VideoObject", "name": title, "description": description,
-            "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "uploadDate": uploaded,
+            "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "uploadDate": upload_time(uploaded),
             "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "url": f"https://www.youtube.com/shorts/{vid}",
             "publisher": {"@id": f"{SITE}/#org"}}
 
@@ -163,7 +136,7 @@ def verified_line(rec):
     if not p["passed"] and p["step"]:
         pinned += f", at step: {p['step']}"
     if n.get("same_as_pinned"):
-        newest, newest_failed = "Nothing it pins has a newer release.", False
+        newest, newest_failed = "Nothing it pins has a newer release." if p["versions"] else "The check found no pinned version to update.", False
     elif n["passed"] is None:
         newest, newest_failed = "The newest-versions run didn't finish, so there is no result for it.", False
     else:
@@ -176,7 +149,7 @@ def verified_line(rec):
 
 
 def verified_page(profile, labs):
-    """Test page: our labs copied into verified-labs/ and checked the way any user's repo would be."""
+    """Our labs copied into verified-labs/ and checked the way any user's repo would be. The main page counts these lines."""
     rows, waiting = [], []
     for lab, rec in labs.items():
         line = verified_line(rec)
@@ -193,7 +166,7 @@ def verified_page(profile, labs):
     rest = f'<section class="wrap found-list"><h2>No check yet ({len(waiting)})</h2><ul class="ledger">{"".join(waiting)}</ul></section>' if waiting else ""
     content = f"""<main><section class="person wrap"><h1>Verified labs</h1>
 <p>Each lab here lives in a GitHub repo and is checked by GitHub Actions on every commit that changes it, and every
-week against the newest releases of what it uses. The result on each line links to the run that produced it.</p></section>
+week against the newest releases of what it uses. A failed check runs a second time from a clean start, so "Broke" means it failed twice in a row. Each line links to the run that produced it.</p></section>
 <section class="wrap found-list"><h2>Checked labs ({len(rows)})</h2>{checked}</section>{rest}</main>"""
     return page(f"Verified labs by {profile['name']}", "Labs checked on every commit and every week against the newest versions, with the run as proof.",
                 f"/{profile['slug']}/verified/", content, image=f"/{profile['slug']}/share.png")
@@ -345,8 +318,9 @@ def recheck_line(record):
     article, newest = sets.get("article"), sets.get("newest")
     where = " (on a GitHub runner)"
     if all(r["passed"] for r in free["results"]):
-        if newest:
-            return f"Rechecked {day}: works with {version_text(article['versions'], newest['versions'])}{where}", free["run"], False
+        if newest:                                  # the article's versions can be missing: that run couldn't be tested
+            both = [r["versions"] for r in (article, newest) if r]
+            return f"Rechecked {day}: works with {version_text(*both)}{where}", free["run"], False
         tail = ", still the newest" if free.get("newest_is_article") else ""
         return f"Rechecked {day}: works with {version_text(article['versions'])}{tail}{where}", free["run"], False
     if article and article["passed"]:
@@ -371,39 +345,6 @@ def recheck_html(record):
         return ""
     text, run, failed = line
     return f'<p class="recheck{" failed" if failed else ""}"><a href="{e(run)}">{e(text)}</a></p>'
-
-
-def load_badges():
-    return json.loads((ROOT / "data/credly.json").read_text())
-
-
-def clean(text):
-    return re.sub(r"[\u2013\u2014]", "-", text).lower()
-
-
-def holds(badge, code, title):
-    """A badge counts if it is the named exam, and is still valid when the title needs active certifications."""
-    name = clean(badge["name"])
-    if title.get("active_only") and badge.get("expires") and badge["expires"] < datetime.date.today().isoformat():
-        return False
-    wanted = title.get("requires_names", {}).get(code)
-    return wanted in name if wanted else name.startswith(code.lower() + ":") or name == code.lower()
-
-
-def goal(title, badges):
-    codes = title.get("requires") or list(title["requires_names"])
-    steps = [{"code": c, "badge": next((b for b in badges if holds(b, c, title)), None)} for c in codes]
-    done = sum(bool(s["badge"]) for s in steps)
-    earned = any(clean(b["name"]) == title.get("earned_badge") for b in badges)
-    return {**title, "steps": steps, "done": done, "total": len(steps), "earned": earned}
-
-
-def load_goals(profile, badges):
-    """Show a title when someone has started it or pinned it, until they earn it."""
-    titles = json.loads((ROOT / "data/titles.json").read_text())
-    goals = [goal(t, badges) for t in titles]
-    shown = [g for g in goals if not g["earned"] and g["done"] < g["total"] and (g["done"] or g["id"] in profile["goals"])]
-    return sorted(shown, key=lambda g: g["done"] / g["total"], reverse=True), [g for g in goals if g["earned"]]
 
 
 def page(title, description, path, content, image="/share.png", kind="website", schema=None, author=None, published=None):
@@ -438,120 +379,41 @@ def page(title, description, path, content, image="/share.png", kind="website", 
 <header class="bar"><div class="wrap"><a class="brand" href="/">ShowMerit</a>
 <nav><a href="/explained/">Explained</a><a href="/abhimanyu/articles/">Articles</a><a href="/abhimanyu/rechecks/">Rechecks</a><a href="/claude/">Claude</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
 {content}
-<footer><div class="wrap"><span>ShowMerit. Every line links to its proof.</span><span>Free for now.</span></div></footer>
+<footer><div class="wrap"><span>ShowMerit. Tested, with the run to show for it.</span><span>Free for now.</span></div></footer>
 </body></html>
 """
 
 
-def row(r):
-    owner = " owner" if r["kind"] == "owner" else ""
-    detail = f'{r["project"]} / {r["scope"]}' if r["scope"] else r["project"]
-    return (f'<li><div class="claim">{e(r["plain"])}<small>{e(detail)}</small></div>'
-            f'<a class="stub{owner}" href="{e(r["url"])}" aria-label="Proof: {e(r["short_repo"])} pull request {r["number"]}">'
-            f'<span>{e(r["short_repo"])} #{r["number"]}</span><span>{short(r["date"])}</span></a></li>')
+LOGOS = json.loads((ROOT / "data/logos.json").read_text())
+# The products a tag stands for, most specific first: a guide without a picture of its own shows up to two of these.
+TAG_LOGOS = {"argo-cd": "argo", "terraform": "terraform", "claude": "claude", "bitcoin": "bitcoin", "docker": "docker", "envoy-gateway": "envoyproxy",
+             "ingress-nginx": "nginx", "sqs": "sqs", "postgresql": "postgresql", "prometheus": "prometheus", "java": "java", "python": "python",
+             "eks": "eks", "kubernetes": "kubernetes", "opentelemetry": "opentelemetry", "splunk": "splunk"}
+TOPICS = (("Kubernetes", ("kubernetes", "eks")), ("AWS", ("aws", "sqs")), ("OpenTelemetry", ("opentelemetry",)))
+
+
+def picture(a, big=False):
+    """The guide's own lab picture (a result or a real screen), or the logos of the products it tests."""
+    if a.get("keep_share_image"):
+        return f'<img src="{a["share"]}" alt="" width="1200" height="630"{"" if big else ' loading="lazy"'}>'
+    found = [LOGOS[logo] for tag, logo in TAG_LOGOS.items() if tag in a.get("tags", [])][:2]
+    return '<span class="logos">' + "".join(f'<svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true"><path fill="{x["color"]}" d="{x["path"]}"/></svg>' for x in found) + "</span>"
+
+
+def card(a, kind="card"):
+    return (f'<li class="{kind}"><a href="{a["url"]}"><span class="pic">{picture(a, kind == "story")}</span>'
+            f'<span class="words"><b>{e(a["title"])}</b>' + (f'<span class="about">{e(a["description"])}</span>' if kind == "story" else "")
+            + f'<small>{short(a["date"])}</small></span></a></li>')
 
 
 def article_row(a):
     return (f'<li><div class="claim"><a href="{a["url"]}">{e(a["title"])}</a></div>'
             f'<a class="stub" href="{a["url"]}" aria-label="Read: {e(a["title"])}">'
-            f'<span>{short(a["date"])}</span><span>{a["minutes"]} min read</span></a></li>')
-
-
-def chart(rows, today):
-    recent = [r for r in rows if (today - datetime.date.fromisoformat(r["date"])).days <= 90]
-    days = [datetime.date.fromisoformat(r["date"]) for r in recent]
-    start, end = min(days) - datetime.timedelta(days=3), max(days) + datetime.timedelta(days=3)
-    span = (end - start).days
-    x = lambda d: round((d - start).days / span * 100, 2)
-    ticks = [start + datetime.timedelta(days=round(span * i / 4)) for i in range(5)]
-    axis = "".join(f'<span style="left:{x(t)}%">{short(t.isoformat())}</span>' for t in ticks)
-    lanes = ""
-    projects = sorted({r["project"] for r in recent}, key=lambda p: -sum(r["project"] == p for r in recent))
-    for project in projects:
-        marks, seen = "", {}
-        for r in [r for r in recent if r["project"] == project]:
-            n = seen[r["date"]] = seen.get(r["date"], 0) + 1
-            left = x(datetime.date.fromisoformat(r["date"]))
-            top = 50 + [0, -32, 32][n - 1]
-            side = "r" if left > 55 else "l"
-            owner = " owner" if r["kind"] == "owner" else ""
-            label = f'{short(r["date"])}: {e(r["plain"])}'
-            marks += (f'<a class="pr {side}{owner}" href="{e(r["url"])}" style="left:{left}%;top:{top}%" '
-                      f'aria-label="{label}"><i></i><span>{label}</span></a>')
-        total = sum(r["project"] == project for r in recent)
-        lanes += (f'<div class="lane"><b>{e(project)}</b><div class="track">{marks}</div>'
-                  f'<div class="count">{total} merged</div></div>')
-    return f"""<section class="apm" aria-labelledby="apm-title"><div class="wrap">
-<h2 id="apm-title">Merged work across projects</h2>
-<p class="lead">Refreshed daily from GitHub. Each mark opens the pull request.</p>
-<div class="axis"><span></span><div class="ticks">{axis}</div><span></span></div>
-{lanes}
-<div class="legend"><span><i></i>Merged pull request</span><span><i class="owner"></i>Became code owner</span></div>
-</div></section>"""
-
-
-def goals_section(goals):
-    if not goals:
-        return ""
-    cards = ""
-    for g in goals:
-        stamps = ""
-        for s in g["steps"]:
-            if s["badge"]:
-                stamps += f'<a class="stamp done" href="{e(s["badge"]["url"])}" aria-label="{e(s["code"])}: passed, open proof">{e(s["code"])}</a>'
-            else:
-                stamps += f'<span class="stamp" aria-label="{e(s["code"])}: to go">{e(s["code"])}</span>'
-        left = g["total"] - g["done"]
-        names = ", ".join(s["code"] for s in g["steps"] if not s["badge"])
-        word = "certification" if left == 1 else "certifications"
-        note = f'<p class="note">{e(g["note"])}</p>' if g.get("note") else ""
-        cards += (f'<div class="goal"><h3>{e(g["title"])}</h3><p><b>{g["done"]} of {g["total"]} done.</b> '
-                  f'{left} {word} to go: {e(names)}.</p><div class="stamps">{stamps}</div>{note}'
-                  f'<p class="note"><a href="{e(g["source"])}">Requirements</a></p></div>')
-    return f'<section class="group wrap"><h2>Goals ({len(goals)})</h2>{cards}</section>'
-
-
-def current(badge, today):
-    return not badge.get("expires") or badge["expires"] >= today
-
-
-def cert_row(b, earned, count=True):
-    title = b["name"]
-    issued = short(b["issued"]) + " " + b["issued"][:4] if b.get("issued") else "Credly"
-    highlight = " owner" if title in earned else ""
-    mark = " data-cert" if count else ""
-    return (f'<li{mark}><div class="claim">{e(title)}<small>{e(b.get("issuer") or "Credly")}</small></div>'
-            f'<a class="stub{highlight}" href="{e(b["url"])}" aria-label="Proof on Credly: {e(title)}">'
-            f'<span>Credly</span><span>{issued}</span></a></li>')
-
-
-def certs_section(badges, earned_titles, today):
-    if not badges:
-        return ""
-    earned = {g["title"] for g in earned_titles}
-    now = today.isoformat()
-    active = sorted([b for b in badges if current(b, now)], key=lambda b: b["name"] not in earned)
-    earlier = [b for b in badges if not current(b, now)]
-    more = ""
-    if earlier:
-        more = (f'<details><summary>{len(earlier)} earlier credentials</summary><ul class="ledger" style="margin-top:10px">'
-                f'{"".join(cert_row(b, earned, False) for b in earlier)}</ul></details>')
-    return (f'<section class="group wrap"><h2>Credentials ({len(active)})</h2>'
-            f'<ul class="ledger">{"".join(cert_row(b, earned) for b in active)}</ul>{more}</section>')
-
-
-def facts(rows, articles, badges):
-    items = [(len(rows), "merged pull requests"), (len({r["repo"] for r in rows}), "projects"),
-             (sum(r["kind"] == "owner" for r in rows), "code owner roles")]
-    active = sum(current(b, datetime.date.today().isoformat()) for b in badges)
-    if active:
-        items.append((active, "current credentials"))
-    items.append((len(articles), "articles"))
-    return '<dl class="facts">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for v, k in items) + "</dl>"
+            f'<span>{short(a["date"])}, {a["minutes"]} min read</span></a></li>')
 
 
 ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "ShowMerit", "url": SITE + "/",
-       "logo": SITE + "/favicon.svg", "description": "Lab-tested tech articles and simple explainers. Every claim links to its proof.",
+       "logo": SITE + "/favicon.svg", "description": "Tech guides run in a real lab before they are published. Lab results link to their run.",
        "sameAs": ["https://www.youtube.com/@showmeritlabs", "https://bsky.app/profile/showmerit.bsky.social",
                   "https://mastodon.social/@showmerit", "https://github.com/Abhimanyu9988/showmerit"]}
 
@@ -560,13 +422,13 @@ def person(profile):
     same = [link["url"] for link in profile["links"]] + ([profile["linkedin_url"]] if profile.get("linkedin_url") else [])
     same += [u for u in profile.get("same_as", []) if u not in same]
     return {"@context": "https://schema.org", "@type": "Person", "@id": f"{SITE}/{profile['slug']}/#person", "name": profile["name"],
-            "description": profile["lede"], "url": f"{SITE}/{profile['slug']}/articles/", "sameAs": same}
+            "url": f"{SITE}/{profile['slug']}/articles/", "sameAs": same}
 
 
 def faq(body):
     """FAQPage entries from question headings (an <h2> ending in "?") and the paragraph right after each. Two or more, or none."""
     pairs = []
-    for q, a in re.findall(r'<h2[^>]*>(.*?\?)</h2>\s*<p>(.*?)</p>', body, re.S):
+    for q, a in re.findall(r'<h2[^>]*>((?:(?!</h2>).)*\?)</h2>\s*<p>(.*?)</p>', body, re.S):
         q, a = re.sub(r"<[^>]+>", "", q).strip(), re.sub(r"<[^>]+>", "", a).strip()
         if q and a:
             pairs.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}})
@@ -574,8 +436,8 @@ def faq(body):
 
 
 def llms(profile, articles, explained=()):
-    lines = ["# ShowMerit", "", "> Professional profiles where every claim links to its proof.", "",
-             f"## {profile['name']}", "", profile["lede"], "", f"- [Rechecks: labs rerun with the newest versions]({SITE}/{profile['slug']}/rechecks/)", "", "## Articles", ""]
+    lines = ["# ShowMerit", "", "> Enough with outdated docs. ShowMerit runs its guides in a real lab and links the run.", "",
+             f"- [Rechecks: labs rerun with the newest versions]({SITE}/{profile['slug']}/rechecks/)", "", "## Articles", ""]
     lines += [f"- [{a['title']}]({SITE}{a['url']}article.md): {a['description']}" for a in articles]
     if explained:
         lines += ["", "## Explained simply", ""]
@@ -591,14 +453,6 @@ def feed(profile, articles):
     return ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ShowMerit articles</title>'
             f"<link>{SITE}/{profile['slug']}/articles/</link><description>Articles by {e(profile['name'])}</description>"
             f"{items}</channel></rss>\n")
-
-
-JOIN_HOME = """<section class="block wrap">
-<h2>Join the team</h2>
-<p class="lead">We test real tech, catch what breaks and tell everyone. Your ideas shape what we test next, and you hear first when something breaks.</p>
-<a class="button" href="/join/">Join the team</a>
-</section>
-"""
 
 
 def join_page():
@@ -700,72 +554,69 @@ After that first time, there is no command to run: at the end of your next Claud
     return page("Claude card: show what you build with Claude", "A contribution graph of the work Claude helped you build, from your public GitHub commits. Type a username: no install, no login.",
                 "/claude/", content)
 
-def explained_home(explained):
-    if not explained:
+def mark_row(title, url, note, run, day, works):
+    """One guide in the main page's recheck column: what happened when its lab ran again, its title, and the run."""
+    word, rest = ("Held up", note.removeprefix("Held up")) if works else ("Broke", note.removeprefix("Broke"))
+    return (f'<li class="{"works" if works else "broke"}"><a href="{url}">{e(title)}</a>'
+            f'<p><b>{word}</b>{e(rest)} <a class="run-link" href="{e(run)}" aria-label="See the run from {day}: {e(title)}">See the run</a></p></li>')
+
+
+def sheet(profile, articles, verified, findings):
+    """The main page's proof: what broke and isn't confirmed fixed, then the newest articles whose lab
+    held up in the weekly check. The line under it counts the same results /verified/ lists, so the two always agree."""
+    by_slug = {a["slug"]: a for a in articles}
+    rows, shown = [], set()
+    for f in findings:                              # written-up breaks first
+        if f["status"] != "fixed" and f["article"] in by_slug and len(rows) < 2:
+            a = by_slug[f["article"]]
+            shown.add(a["slug"])
+            rows.append(mark_row(a["title"], a["url"], f"Broke on {full(f['date'])}. {f['what']}", f["run"], full(f["date"]), False))
+    checked = [(a, verified[a["slug"]], verified_line(verified[a["slug"]])) for a in articles if a["slug"] in verified and a["slug"] not in shown]
+    for a, rec, line in checked:                    # then a break the weekly check found, before anyone wrote it up
+        if line and line[0] == "Broke" and len(rows) < 3:
+            rows.append(mark_row(a["title"], a["url"], f"Broke in the check of {full(rec['date'])}.", rec["run"], full(rec["date"]), False))
+    for a, rec, line in checked:
+        if line and line[0] == "Works" and len(rows) < 4:
+            rows.append(mark_row(a["title"], a["url"], f"Held up on {full(rec['date'])}.", rec["run"], full(rec["date"]), True))
+    lines = [(verified_line(r), r["date"]) for r in verified.values()]
+    words = [(line[0], day) for line, day in lines if line]
+    if not rows and not words:
         return ""
-    return (f'<section class="block wrap"><h2>Explained simply</h2><p class="lead">Short answers with a one-minute video.</p>'
-            f'<ul class="ledger">{"".join(explained_row(x) for x in explained[:4])}</ul>'
-            f'<p class="more"><a href="/explained/">All explained</a></p></section>\n')
+    count = ""
+    if words:
+        parts = [f"{n} {text}" for n, text in ((sum(w == "Works" for w, _ in words), "held up"), (sum(w == "Broke" for w, _ in words), "broke"),
+                                               (sum(w == "Not run" for w, _ in words), "gave no result")) if n]
+        count = (f'<p class="tally">{len(words)} labs have a Sunday check. Latest results, {full(max(d for _, d in words))}: {", ".join(parts)}. '
+                 f'<a href="/{profile["slug"]}/verified/">See every check</a></p>')
+    return f'<aside class="results"><h2>We ran them again</h2><ul>{"".join(rows)}</ul>{count}</aside>'
 
 
-def home(profile, rows, articles, explained=()):
-    picks = sorted(rows, key=lambda r: (r["date"], r["number"]), reverse=True)[:4]   # newest merged work first
+def home(profile, articles, explained, verified, findings):
+    """Laid out like the big testing and how-to sites: search first, then the newest guide, what held up, and topics."""
+    guides = [a for a in articles if a.get("lab_url")]
+    used = {a["slug"] for a in guides[:5]}
+    topics = ""
+    for name, tags in TOPICS:
+        picks = [a for a in guides if a["slug"] not in used and any(x in tags for x in a.get("tags", []))][:4]
+        used |= {a["slug"] for a in picks}
+        topics += f'<section class="topic wrap" id="{name.lower()}"><h2>{name}</h2><ul class="cards">{"".join(map(card, picks))}</ul></section>\n'
+    videos = "".join(f'<li class="card"><a href="{x["url"]}"><span class="pic"><img src="https://i.ytimg.com/vi/{x["video"]}/hqdefault.jpg" alt="" width="480" height="360" '
+                     f'loading="lazy" referrerpolicy="no-referrer"></span><span class="words"><b>{e(x["question"])}</b><small>Video and short answer</small></span></a></li>' for x in explained[:4])
     content = f"""<main>
-<section class="hero"><div class="wrap">
-<h1>A profile where every claim links to its <span class="mark">proof</span>.</h1>
-<p>Type your GitHub username and see your merged work, with proof, in seconds. Free for now.</p>
-<form id="try-form" class="try" autocomplete="off"><label for="try-user">GitHub username</label>
-<div><input id="try-user" name="user" type="text" inputmode="text" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="your-username" required>
-<button class="button" type="submit">See my proof</button></div></form>
-<p class="note">No sign-up. Nothing is saved. Or <a href="/{profile['slug']}/articles/">read the lab-tested articles</a>.</p>
-<div id="try-result" aria-live="polite"></div>
-</div></section>
-<section class="block wrap">
-<h2>Recent open source work</h2>
-<p class="lead">{e(profile['name'])}'s recent work. Each item opens the record on GitHub.</p>
-<ul class="ledger">{''.join(row(r) for r in picks)}</ul>
-</section>
-<section class="block wrap">
-<h2>How it works</h2>
-<ol class="steps">
-<li><b>Start with GitHub</b>Your username is enough to see your merged work.</li>
-<li><b>Your profile builds itself</b>Your merged work is grouped by project, with no document to maintain.</li>
-<li><b>Every line keeps its proof</b>Readers can open the source behind any claim.</li>
-</ol>
-</section>
-{JOIN_HOME if JOIN else ""}{explained_home(explained)}<section class="block wrap">
-<h2>Latest articles</h2>
-<ul class="ledger" style="margin-top:16px">{''.join(article_row(a) for a in articles[:3])}</ul>
-</section>
-<section class="closing"><div class="wrap"><h2>See what we tested.</h2><a class="button" href="/{profile['slug']}/articles/">Read the articles</a></div></section>
-</main>
-<script src="/try.js" defer></script>"""
-    return page("ShowMerit: a profile where every claim links to its proof",
-                "Add your public links and ShowMerit builds your professional profile, with proof behind every line.",
+<section class="top"><div class="wrap"><h1>Enough with outdated docs.</h1>
+<p>We run every guide in a real lab and show you the run.</p>
+<form class="search" action="/{profile['slug']}/articles/" role="search"><label for="q">Search the guides</label>
+<input id="q" type="search" autocomplete="off" placeholder="Search {len(guides)} tested guides"><ul id="found" aria-live="polite"></ul></form>
+<p class="jump">{" ".join(f'<a href="#{name.lower()}">{name}</a>' for name, _ in TOPICS)} <a href="/explained/">Explained simply</a></p></div></section>
+<div class="front wrap"><section><h2>Latest</h2><ul class="latest">{card(guides[0], "story")}{"".join(card(a, "side") for a in guides[1:5])}</ul></section>
+{sheet(profile, articles, verified, findings)}</div>
+{topics}<section class="topic wrap"><h2>Explained simply</h2><ul class="cards">{videos}</ul></section>
+<section class="topic wrap asking"><h2>Which doc let you down?</h2><p>Tell us the guide that wasted your evening and it may be the next one we test. <a class="button" href="/join/">Tell us</a></p></section>
+</main><script src="/search.js" defer></script>"""
+    return page("Tested Kubernetes, AWS and OpenTelemetry guides | ShowMerit",
+                "Enough with outdated docs. Kubernetes, AWS and OpenTelemetry guides run in a real lab, with the run linked. See what held up and what broke.",
                 "/", content, schema={"@context": "https://schema.org", "@graph": [
                     ORG, {"@type": "WebSite", "@id": f"{SITE}/#site", "name": "ShowMerit", "url": SITE + "/", "publisher": {"@id": f"{SITE}/#org"}}]})
-
-
-def profile_page(profile, rows, articles, today, badges, goals, earned):
-    groups = ""
-    for kind, name in GROUPS:
-        items = [r for r in rows if r["kind"] == kind]
-        if items:
-            groups += (f'<section class="group wrap"><h2>{name} ({len(items)})</h2>'
-                       f'<ul class="ledger">{"".join(row(r) for r in items)}</ul></section>')
-    links = "".join(f'<a href="{e(l["url"])}">{e(l["label"])}</a>' for l in profile["links"])
-    content = f"""<main>
-<section class="person wrap"><h1>{e(profile['name'])}</h1><p>{e(profile['lede'])}</p>
-<div class="links">{links}</div>{facts(rows, articles, badges)}</section>
-{chart(rows, today)}
-{goals_section(goals)}
-{groups}
-{certs_section(badges, earned, today)}
-<section class="group wrap"><h2>Articles ({len(articles)})</h2>
-<ul class="ledger">{''.join(article_row(a) for a in articles)}</ul></section>
-</main>"""
-    return page(f"{profile['name']} on ShowMerit", profile["lede"], f"/{profile['slug']}/", content, author=profile["name"],
-                image=f"/{profile['slug']}/share.png", kind="profile", schema=person(profile))
 
 
 def articles_page(profile, articles):
@@ -789,13 +640,14 @@ def rechecks_page(profile, articles, rechecks, findings):
             rows.append(f'<li><div class="claim"><a href="{a["url"]}">{e(a["title"])}</a><small>{e(text)}</small></div>'
                         f'<a class="stub{" broke" if failed else ""}" href="{e(run)}" aria-label="Last recheck run for {e(a["title"])}, {day}, on GitHub">'
                         f'<span>{"Broke" if failed else "Works"}</span><span>Last run {day}</span><span>View on GitHub</span></a></li>')
-    latest = f'<ul class="ledger">{"".join(rows)}</ul>' if rows else "<p>No recheck has run yet.</p>"
+    latest = f'<ul class="ledger">{"".join(rows)}</ul>' if rows else "<p>No result to show right now.</p>"
     content = f"""<main><section class="person wrap"><h1>Rechecks</h1>
-<p>Every lab on ShowMerit is run again on a schedule, with the versions the article used and with the newest ones, so a
-reader knows the steps still work. When an upgrade breaks something, it's written up here with the run as proof, and
+<p>We run the labs below again, with the versions the article used and with newer ones, so a
+reader knows whether the steps still work. When an upgrade breaks something, it's written up here with the run as proof, and
 any issue filed with the project that owns the code.</p></section>
 <section class="wrap found-list"><h2>What broke ({len(findings)})</h2>{found}</section>
-<section class="wrap found-list"><h2>Latest recheck per article ({len(rows)})</h2>{latest}</section></main>"""
+<section class="wrap found-list"><h2>Latest recheck per article ({len(rows)})</h2>{latest}
+<p class="more"><a href="/{profile['slug']}/verified/">See the Sunday checks</a></p></section></main>"""
     return page(f"Rechecks by {profile['name']}", "Lab rechecks with the newest versions: what still works, what broke, and the issues filed upstream.",
                 f"/{profile['slug']}/rechecks/", content, image=f"/{profile['slug']}/share.png")
 
@@ -836,8 +688,7 @@ def follow(profile):
 
 
 def explained_row(x):
-    return (f'<li><div class="claim"><a href="{x["url"]}">{e(x["question"])}</a><small>{e(x["answer"])}</small></div>'
-            f'<a class="stub" href="{x["url"]}" aria-label="Read: {e(x["question"])}"><span>Explained</span><span>Video + answer</span></a></li>')
+    return (f'<li class="plain"><div class="claim"><a href="{x["url"]}">{e(x["question"])}</a><small>{e(x["answer"])}</small></div></li>')
 
 
 def explained_index(explained):
@@ -913,10 +764,19 @@ def article_page(profile, article, others, rechecks=None, findings=None):
                 author=profile["name"], published=article["date"])
 
 
+def versioned(text):
+    """Give our own style and script files a new address whenever they change (/style.css?v=1a2b3c4d), so a browser never
+    puts the copy it kept from an older visit on a newer page."""
+    def stamp(match):
+        file = ROOT / "static" / match[2]
+        return f'{match[1]}/{match[2]}?v={hashlib.sha1(file.read_bytes()).hexdigest()[:8]}"' if file.is_file() else match[0]
+    return re.sub(r'((?:href|src)=")/([a-z-]+\.(?:css|js))"', stamp, text)
+
+
 def write(path, text):
     target = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text)
+    target.write_text(versioned(text))
 
 
 def relative(text, depth):
@@ -935,7 +795,7 @@ def relative(text, depth):
 def main():
     profile = json.loads((ROOT / "data/profile.json").read_text())
     today = datetime.date.today()
-    rows = load_contributions(profile)
+    verified = load_verified()
     articles = load_articles(profile)
     rechecks = load_rechecks()
     findings = load_findings()
@@ -943,25 +803,30 @@ def main():
     shutil.copytree(ROOT / "static", OUT)
     slug = profile["slug"]
     explained = load_explained()
-    write("/", home(profile, rows, articles, explained))
-    badges = load_badges()
-    goals, earned = load_goals(profile, badges)
-    print(f"Goals: {[(g['title'], g['done'], g['total']) for g in goals]}. Earned: {[g['title'] for g in earned]}")
+    (OUT / "search.json").write_text(json.dumps([{"t": a["title"], "u": a["url"], "d": short(a["date"]), "w": " ".join(a.get("tags", [])) + " " + str(a.get("description", ""))} for a in articles if a.get("lab_url")]
+        + [{"t": x["question"], "u": x["url"], "d": "Explained", "w": x["answer"]} for x in explained], ensure_ascii=False))
+    write("/", home(profile, articles, explained, verified, findings))
     # Profile page taken down (Abhi, 10 Dec 2026): the old address forwards to the articles and stays out of search.
     write(f"/{slug}/", f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
                        f'<link rel="canonical" href="{SITE}/{slug}/articles/"><meta http-equiv="refresh" content="0; url=/{slug}/articles/">'
                        f'<title>Moved</title></head><body><a href="/{slug}/articles/">Articles</a></body></html>')
     write(f"/{slug}/articles/", articles_page(profile, articles))
     write(f"/{slug}/rechecks/", rechecks_page(profile, articles, rechecks, findings))
-    write(f"/{slug}/verified/", verified_page(profile, load_verified()))   # test page: not in the nav or sitemap yet
+    write(f"/{slug}/verified/", verified_page(profile, verified))
     for i, article in enumerate(articles):
         write(article["url"], article_page(profile, article, articles[(i + 1) % len(articles):] + articles, rechecks, findings))
         source = frontmatter.load(ROOT / "content" / slug / "articles" / f"{article['slug']}.md")
         write(article["url"] + "article.md", f"# {article['title']}\n\n{article['description']}\n\nBy {profile['name']}. "
               f"Published {article['date']}. Page: {SITE}{article['url']}\n\n{source.content}")
-    write("/404.html", page("Page not found", "This page isn't on ShowMerit.", "/404.html",
-                            '<main><section class="person wrap"><h1>Not here</h1><p>This page isn\'t on ShowMerit. '
-                            f'<a href="/{slug}/articles/">See the articles</a>.</p></section></main>'))
+    missing_page = page("Page not found", "This page isn't on ShowMerit.", "/404.html",
+                        '<main><section class="person wrap"><h1>Not here</h1><p>This page isn\'t on ShowMerit. '
+                        f'<a href="/{slug}/articles/">See the articles</a>.</p></section></main>')
+    # Count a miss as /404/<address tried>. Without this, count.js uses the canonical link and every miss is "/404.html".
+    tag = "<script data-goatcounter="
+    if missing_page.count(tag) != 1:
+        raise SystemExit("404 page: the analytics tag moved, so misses wouldn't show their address")
+    write("/404.html", missing_page.replace(
+        tag, '<meta name="robots" content="noindex"><script>window.goatcounter = {path: "/404" + location.pathname};</script>\n' + tag))
     by_slug = {a["slug"]: a for a in articles}
     missing = [(x["slug"], r) for x in explained for r in x.get("related", []) if r not in by_slug]
     if missing:
@@ -982,6 +847,7 @@ def main():
     write("/feed.xml", feed(profile, articles))
     urls = [("/", today.isoformat()), (f"/{slug}/articles/", articles[0]["date"]),
             (f"/{slug}/rechecks/", max([f["date"] for f in findings] + [articles[0]["date"]]))]
+    urls += [(f"/{slug}/verified/", max(r["date"] for r in verified.values()))] if verified else []
     urls += [(a["url"], a["date"]) for a in articles]
     urls += [("/explained/", max(x["date"] for x in explained))] if explained else []
     urls += [(x["url"], x["date"]) for x in explained]

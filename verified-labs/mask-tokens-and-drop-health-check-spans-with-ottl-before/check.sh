@@ -57,8 +57,8 @@ run() {   # run label, config
   rm -f c/out/spans.json
   docker rm -f gateway pinger >/dev/null 2>&1 || true
   docker run -d --name gateway --network lab -v "$PWD/c/conf:/conf:ro" -v "$PWD/c/out:/out" "$GATEWAY" "--config=/conf/$2" >/dev/null
-  for i in $(seq 1 30); do docker logs gateway 2>&1 | grep -q 'Everything is ready' && break; sleep 1; done
-  docker logs gateway 2>&1 | grep -q 'Everything is ready' || { docker logs gateway 2>&1 | tail -30; echo "CHECK FAILED: the gateway didn't start with $2"; exit 1; }
+  for i in $(seq 1 30); do grep -q 'Everything is ready' <(docker logs gateway 2>&1) && break; sleep 1; done
+  grep -q 'Everything is ready' <(docker logs gateway 2>&1) || { docker logs gateway 2>&1 | tail -30; echo "CHECK FAILED: the gateway didn't start with $2"; exit 1; }
   svc inventory -e WORK_MS=20
   svc orders -e INVENTORY_URL=http://inventory:8081
   ready inventory 8081; ready orders 8080

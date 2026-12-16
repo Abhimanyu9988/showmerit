@@ -29,6 +29,8 @@ assert line == ("Recheck on 16 Nov 2026: works with agent 2.33.1, splunk-otel-co
 line = build.recheck_line(free(("article", OLD, False), ("newest", NEW, False)))
 assert line[0] == "Recheck on 16 Nov 2026 failed with agent 2.33.1 and 2.34.0, splunk-otel-collector chart 0.163.1, investigating (on a GitHub runner)", line
 assert line[2] is True
+line = build.recheck_line(free(("newest", NEW, True)))
+assert line[0] == "Rechecked 16 Nov 2026: works with agent 2.34.0, splunk-otel-collector chart 0.163.1 (on a GitHub runner)", line
 
 aws = {"aws": {"date": "2026-11-20", "run": RUN, "versions": {"keda chart": "2.22.0", "python": "3.14-slim"}, "passed": True}}
 assert build.recheck_line(aws)[0] == "Rechecked 20 Nov 2026: works with keda chart 2.22.0 (on AWS)"
@@ -61,6 +63,12 @@ bad_version = {"articles": {"a": free(("article", {"agent": "2.3<script>"}, True
 assert rechecks.clean(bad_version) == {"articles": {}}
 bad_passed = {"articles": {"a": free(("article", OLD, "yes"))}}
 assert rechecks.clean(bad_passed) == {"articles": {}}
+# A result that tested nothing is never shown, and the same lab's next run is
+slug, run = next(iter(rechecks.taken_back()))
+wrong = free(("article", OLD, False), day="2026-12-16")
+wrong["free"]["run"] = run
+assert rechecks.clean({"articles": {slug: wrong}}) == {"articles": {}}
+assert slug in rechecks.clean({"articles": {slug: free(("article", OLD, False), day="2026-12-17")}})["articles"]
 assert rechecks.clean(None) == {"articles": {}} and rechecks.clean({"articles": []}) == {"articles": {}}
 
 # The build check refuses a recheck line that has no run link

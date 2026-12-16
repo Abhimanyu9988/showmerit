@@ -15,7 +15,7 @@ command -v jq >/dev/null || { echo "missing: jq"; exit 1; }
 python3 -c 'import yaml' 2>/dev/null || python3 -m pip install -q pyyaml==6.0.3 2>/dev/null \
   || python3 -m pip install -q --break-system-packages pyyaml==6.0.3
 if [ -z "${MOCK:-}" ] && [ -z "${CLAUDE_LAB_API_KEY:-}" ]; then
-  echo "Set CLAUDE_LAB_API_KEY (a key with a spend limit), or MOCK=1 to test without calls"; exit 1
+  echo "cannot run here: set CLAUDE_LAB_API_KEY (a key with a spend limit), or MOCK=1 to test without calls"; exit 1
 fi
 OUT=${OUT:-evidence/local}
 mkdir -p "$OUT"

@@ -3,6 +3,7 @@ import asyncio
 import html
 import json
 import pathlib
+import re
 
 import frontmatter
 from playwright.async_api import async_playwright
@@ -10,39 +11,36 @@ from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 FONTS = (ROOT / "static/fonts").as_uri()
+BACKGROUND = re.search(r"--brand: (#[0-9a-f]{6})", (ROOT / "static/style.css").read_text())[1]
 
 
-def card(title, name, line, date, address):
-    size = 128 if len(title) < 34 else 108 if len(title) < 52 else 90 if len(title) < 72 else 78
-    rows = "".join(f"<div>{html.escape(t)}</div>" for t in (line, date) if t)
+def card(title, name="", date=""):
+    """A link preview like the site: the title in white on the site's one brand color."""
+    size = 128 if len(title) < 34 else 100 if len(title) < 52 else 82 if len(title) < 72 else 68
     return f"""<!doctype html><meta charset="utf-8"><style>
-@font-face {{ font-family: D; src: url({FONTS}/big-shoulders-display-latin-800-normal.woff2); font-weight: 800; }}
-@font-face {{ font-family: M; src: url({FONTS}/ibm-plex-mono-latin-500-normal.woff2); }}
+@font-face {{ font-family: F; src: url({FONTS}/libre-franklin-latin-700-normal.woff2); font-weight: 700; }}
+@font-face {{ font-family: F; src: url({FONTS}/libre-franklin-latin-500-normal.woff2); font-weight: 500; }}
 * {{ box-sizing: border-box; }}
-body {{ margin: 0; width: 1200px; height: 630px; background: #fff; color: #0b1b3f; display: grid; grid-template-columns: 1fr 340px; border-top: 14px solid #1a3fd0; }}
-.left {{ padding: 46px 44px 44px 60px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }}
-h1 {{ font: 800 {size}px/1 D; margin: 0; text-wrap: balance; }}
-.brand {{ font: 800 40px/1 D; color: #1a3fd0; }}
-.stub {{ background: #eef2fc; color: #0b1b3f; border-left: 2px solid #c9d3ea; padding: 46px 34px 44px; display: flex; flex-direction: column; justify-content: space-between; font: 500 25px/1.3 M; }}
-.stub b {{ font: 800 58px/1 D; display: block; margin-bottom: 18px; color: #0b1b3f; }}
-.stub div {{ margin-bottom: 8px; color: #4a5678; }}
-.addr {{ font-size: 18px; white-space: nowrap; color: #1a3fd0 !important; }}
-</style><div class="left"><h1>{html.escape(title)}</h1><div class="brand">ShowMerit</div></div>
-<div class="stub"><div><b>{html.escape(name)}</b>{rows}</div><div class="addr">{html.escape(address)}</div></div>"""
+body {{ margin: 0; width: 1200px; height: 630px; padding: 54px 60px 46px; display: flex; flex-direction: column; justify-content: space-between; background: {BACKGROUND}; color: #fff; font: 500 26px/1.3 F; }}
+h1 {{ font: 700 {size}px/1.04 F; margin: 0; text-wrap: balance; letter-spacing: -.025em; }}
+div {{ display: flex; justify-content: space-between; align-items: baseline; }}
+b {{ font-size: 36px; }}
+</style><h1>{html.escape(title)}</h1>
+<div><b>ShowMerit</b><span>{html.escape(", ".join(t for t in (name, date) if t))}</span></div>"""
 
 
 async def main():
     profile = json.loads((ROOT / "data/profile.json").read_text())
-    slug, name, line = profile["slug"], profile["name"], profile["share_line"]
-    jobs = [(ROOT / "static/share.png", card("A profile where every claim links to its proof.", "ShowMerit", "", "", "showmerit.com")),
-            (ROOT / f"static/{slug}/share.png", card("Every line links to its proof.", name, line, "", f"showmerit.com/{slug}"))]
+    slug, name = profile["slug"], profile["name"]
+    jobs = [(ROOT / "static/share.png", card("Enough with outdated docs.")),
+            (ROOT / f"static/{slug}/share.png", card("Tech guides, tested.", f"By {name}"))]
     for path in (ROOT / f"content/{slug}/articles").glob("*.md"):
         post = frontmatter.load(path)
         if post.get("keep_share_image"):
             continue
         date = str(post["date"])
         when = f"{MONTHS[int(date[5:7]) - 1]} {int(date[8:])}, {date[:4]}"
-        jobs.append((ROOT / f"static/{slug}/articles/{path.stem}/share.png", card(post["title"], name, line, when, f"showmerit.com/{slug}")))
+        jobs.append((ROOT / f"static/{slug}/articles/{path.stem}/share.png", card(post["title"], name, when)))
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         page = await browser.new_page(viewport={"width": 1200, "height": 630})

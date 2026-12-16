@@ -1,0 +1,20 @@
+TIME                   FROM                    REPORTER                REASON              OBJ                     MSG
+2026-12-16T00:05:19Z   default-scheduler       default-scheduler       Scheduled           hello-7844595d5-xhzxn   Successfully assigned demo/hello-7844595d5-xhzxn to apply-story-control-plane
+2026-12-16T00:05:19Z   deployment-controller   deployment-controller   ScalingReplicaSet   hello                   Scaled up replica set hello-7844595d5 from 0 to 3
+2026-12-16T00:05:19Z   replicaset-controller   replicaset-controller   SuccessfulCreate    hello-7844595d5         Created pod: hello-7844595d5-lq7bb
+2026-12-16T00:05:19Z   replicaset-controller   replicaset-controller   SuccessfulCreate    hello-7844595d5         Created pod: hello-7844595d5-l6ttz
+2026-12-16T00:05:19Z   default-scheduler       default-scheduler       Scheduled           hello-7844595d5-lq7bb   Successfully assigned demo/hello-7844595d5-lq7bb to apply-story-control-plane
+2026-12-16T00:05:19Z   replicaset-controller   replicaset-controller   SuccessfulCreate    hello-7844595d5         Created pod: hello-7844595d5-xhzxn
+2026-12-16T00:05:19Z   default-scheduler       default-scheduler       Scheduled           hello-7844595d5-l6ttz   Successfully assigned demo/hello-7844595d5-l6ttz to apply-story-control-plane
+2026-12-16T00:05:20Z   kubelet                 kubelet                 Pulling             hello-7844595d5-l6ttz   Pulling image "nginx:1.28-alpine"
+2026-12-16T00:05:20Z   kubelet                 kubelet                 Pulling             hello-7844595d5-lq7bb   Pulling image "nginx:1.28-alpine"
+2026-12-16T00:05:20Z   kubelet                 kubelet                 Pulling             hello-7844595d5-xhzxn   Pulling image "nginx:1.28-alpine"
+2026-12-16T00:05:21Z   kubelet                 kubelet                 Created             hello-7844595d5-lq7bb   Created container: web
+2026-12-16T00:05:21Z   kubelet                 kubelet                 Started             hello-7844595d5-lq7bb   Started container web
+2026-12-16T00:05:21Z   kubelet                 kubelet                 Pulled              hello-7844595d5-xhzxn   Successfully pulled image "nginx:1.28-alpine" in 1.097s (1.097s including waiting). Image size: 25976042 bytes.
+2026-12-16T00:05:21Z   kubelet                 kubelet                 Created             hello-7844595d5-xhzxn   Created container: web
+2026-12-16T00:05:21Z   kubelet                 kubelet                 Started             hello-7844595d5-xhzxn   Started container web
+2026-12-16T00:05:21Z   kubelet                 kubelet                 Pulled              hello-7844595d5-lq7bb   Successfully pulled image "nginx:1.28-alpine" in 129ms (1.18s including waiting). Image size: 25976042 bytes.
+2026-12-16T00:05:21Z   kubelet                 kubelet                 Started             hello-7844595d5-l6ttz   Started container web
+2026-12-16T00:05:21Z   kubelet                 kubelet                 Created             hello-7844595d5-l6ttz   Created container: web
+2026-12-16T00:05:21Z   kubelet                 kubelet                 Pulled              hello-7844595d5-l6ttz   Successfully pulled image "nginx:1.28-alpine" in 143ms (1.319s including waiting). Image size: 25976042 bytes.

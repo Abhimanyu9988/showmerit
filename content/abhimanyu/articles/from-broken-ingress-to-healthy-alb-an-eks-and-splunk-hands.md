@@ -180,7 +180,7 @@ Proof: curl 200 via k8s-demo-web-70bb130243-28212986.eu-central-1.elb.amazonaws.
 ## Use it for real ingress checks
 
 - **Check reconciliation before changing the app.** If `ADDRESS` is empty, confirm the `IngressClass`, controller deployment, Pod Identity association, subnet tags, and controller logs.
-- **Keep health checks boring.** This lab uses `/healthz`, a 10-second interval, and a healthy threshold of 2.
+- **Keep health checks boring.** This lab uses `/healthz`, a 10-second interval, and a healthy threshold of 2. If they fill up your traces, I also tested how to [drop health check spans in the OpenTelemetry Collector](https://showmerit.com/abhimanyu/articles/mask-tokens-and-drop-health-check-spans-with-ottl-before/).
 - **Watch Kubernetes and AWS.** Pod readiness tells you the app is ready. ALB target health tells you AWS can reach it. Splunk gives you the cluster, controller, and app view together.
 
 ## Clean up

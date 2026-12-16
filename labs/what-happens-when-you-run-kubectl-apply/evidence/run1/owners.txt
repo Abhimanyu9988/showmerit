@@ -1,0 +1,2 @@
+      3 Pod owned by ReplicaSet
+      1 ReplicaSet owned by Deployment

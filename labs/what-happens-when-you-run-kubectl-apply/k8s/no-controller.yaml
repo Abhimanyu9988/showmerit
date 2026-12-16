@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: no-controller
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: no-controller
+  template:
+    metadata:
+      labels:
+        app: no-controller
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.28-alpine

@@ -13,3 +13,6 @@ kubectl -n kube-system patch deploy metrics-server --type json \
 kubectl -n kube-system rollout status deploy/metrics-server --timeout=180s >/dev/null
 OUT=${OUT:-evidence/local} bash run.sh
 [ "${KEEP:-0}" = 1 ] || kind delete cluster --name hpa-lab
+# The article's result: in 3 rollouts each, the app never went Degraded on 3.4.16 and did every time on 3.5.10 and 3.6.4.
+got=$(awk -F'\t' 'NR>1 && $3=="app" {n[$2]++; d[$2]+=($9>0)} END {printf "%d/%d %d/%d %d/%d", d["v3.4.16"], n["v3.4.16"], d["v3.5.10"], n["v3.5.10"], d["v3.6.4"], n["v3.6.4"]}' "${OUT:-evidence/local}/results.tsv")
+[ "$got" = "0/3 3/3 3/3" ] || { echo "CHECK FAILED: Degraded rollouts on 3.4.16, 3.5.10, 3.6.4: expected 0/3 3/3 3/3, got: $got"; exit 1; }

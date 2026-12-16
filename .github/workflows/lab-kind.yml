@@ -17,6 +17,7 @@ on:
       - "labs/ingress-nginx-to-gateway-api-with-ingress2gateway/*.sh"
       - "labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/*.sh"
       - "labs/helm-4-3-3-external-schema-ref-fixes/*.sh"
+      - "labs/what-happens-when-you-run-kubectl-apply/*.sh"
       - ".github/workflows/lab-kind.yml"
 permissions: { contents: read }
 jobs:

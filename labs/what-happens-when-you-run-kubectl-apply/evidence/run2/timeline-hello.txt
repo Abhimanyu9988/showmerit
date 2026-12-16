@@ -1,0 +1,25 @@
+epoch_ms=1797379525779
+   3040 ms  Deployment hello ADDED wants=3 has=0 ready=0
+   3043 ms  ReplicaSet hello-7844595d5 ADDED wants=3 has=0 ready=0
+   3046 ms  Deployment hello MODIFIED wants=3 has=0 ready=0
+   3050 ms  Pod hello-7844595d5-7jmmt ADDED node=None phase=Pending container=none ready=False
+   3053 ms  Pod hello-7844595d5-7jmmt MODIFIED node=apply-story-control-plane phase=Pending container=none ready=False
+   3061 ms  Pod hello-7844595d5-pp7kb ADDED node=None phase=Pending container=none ready=False
+   3061 ms  ReplicaSet hello-7844595d5 MODIFIED wants=3 has=0 ready=0
+   3062 ms  Pod hello-7844595d5-nbkxt ADDED node=None phase=Pending container=none ready=False
+   3064 ms  Pod hello-7844595d5-pp7kb MODIFIED node=apply-story-control-plane phase=Pending container=none ready=False
+   3066 ms  ReplicaSet hello-7844595d5 MODIFIED wants=3 has=3 ready=0
+   3067 ms  Pod hello-7844595d5-nbkxt MODIFIED node=apply-story-control-plane phase=Pending container=none ready=False
+   3068 ms  Pod hello-7844595d5-7jmmt MODIFIED node=apply-story-control-plane phase=Pending container=waiting ready=False
+   3072 ms  Deployment hello MODIFIED wants=3 has=3 ready=0
+   3077 ms  Pod hello-7844595d5-pp7kb MODIFIED node=apply-story-control-plane phase=Pending container=waiting ready=False
+   3082 ms  Pod hello-7844595d5-nbkxt MODIFIED node=apply-story-control-plane phase=Pending container=waiting ready=False
+   4440 ms  Pod hello-7844595d5-7jmmt MODIFIED node=apply-story-control-plane phase=Running container=running ready=True
+   4442 ms  ReplicaSet hello-7844595d5 MODIFIED wants=3 has=3 ready=1
+   4446 ms  Deployment hello MODIFIED wants=3 has=3 ready=1
+   5446 ms  Pod hello-7844595d5-nbkxt MODIFIED node=apply-story-control-plane phase=Running container=running ready=True
+   5449 ms  ReplicaSet hello-7844595d5 MODIFIED wants=3 has=3 ready=2
+   5450 ms  Pod hello-7844595d5-pp7kb MODIFIED node=apply-story-control-plane phase=Running container=running ready=True
+   5453 ms  Deployment hello MODIFIED wants=3 has=3 ready=2
+   5453 ms  ReplicaSet hello-7844595d5 MODIFIED wants=3 has=3 ready=3
+   5455 ms  Deployment hello MODIFIED wants=3 has=3 ready=3

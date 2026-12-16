@@ -17,7 +17,7 @@ start_run() {   # run label, seconds allowed
   kubectl -n demo set env deployment/gateway "CONFIG=$cfg.yaml" "LAB_RUN=$1" >/dev/null || fail "could not set the gateway config"
   kubectl -n demo rollout status deploy/gateway --timeout="$(cap "$2" 300)s" >/dev/null || { why gateway; fail "the gateway did not roll out"; }
   local g; g=$(newest gateway)
-  for i in $(seq 1 30); do kubectl -n demo logs "$g" 2>/dev/null | grep -q 'Everything is ready' && break; sleep 1; done
+  for i in $(seq 1 30); do grep -q 'Everything is ready' <(kubectl -n demo logs "$g" 2>/dev/null) && break; sleep 1; done
   echo "$1: gateway $(kubectl -n demo get "$g" -o jsonpath='{.spec.containers[0].image}') --config=/conf/$cfg.yaml ($(kubectl -n demo logs "$g" 2>/dev/null | grep -c 'Everything is ready') ready line)"
   # Keep the previous run's drain and this run's load at least GAP seconds apart, so their Splunk windows can't overlap.
   if [ -n "$last" ]; then local w=$(( last + GAP - $(date +%s) )); [ "$w" -gt 0 ] && sleep "$w"; fi
