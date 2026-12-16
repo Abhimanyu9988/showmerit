@@ -34,7 +34,7 @@ linkedin: |-
   ↳ SQS 1,000 messages per queue: now 10,000. The batch past 10,000 got OverLimit.
 
   What still does
-  ↳ One PutObject of 16 MiB at the CLI's default settings; over 16 MiB with any setting. 29 of the 30 named size tries came back as "SSL validation failed ... unknown error", not 413, after CLI retries.
+  ↳ One PutObject of 16 MiB at the CLI's default settings; over 16 MiB with any setting. 29 of the 30 named size tries came back as "SSL validation failed ... unknown error", not 413.
   ↳ With the default checksum framing, the largest body stored was 16,777,013 bytes. With AWS_REQUEST_CHECKSUM_CALCULATION=when_required, exactly 16 MiB.
   ↳ SQS: 8 MiB per queue (32 messages of 256,001 bytes) and 32 MiB across queues.
 
@@ -46,8 +46,8 @@ linkedin: |-
 
   #AWS #S3 #Testing #showmerit
 ---
-[AWS Emulator](https://github.com/aws/aws-emulator) runs S3, SQS and other AWS services on your own machine, with no
-account and no bill. Four of its open issues, all filed on 12 Nov 2026 against version 1.0.322, report the same kind of
+[AWS Emulator](https://github.com/aws/aws-emulator) runs S3 and SQS on your own machine; this lab needed no AWS
+account. Four of its open issues, all filed on 12 Nov 2026 against version 1.0.322, report the same kind of
 problem: S3 or SQS refuses a write at a size or count that Amazon S3 and SQS accept. Together they have 33 reactions and
 12 comments, and all four were still open on 10 Dec.
 
@@ -89,7 +89,7 @@ either checksum setting. It usually fails as an SSL error rather than the HTTP 4
   16 MiB; this lab verified only `aws s3 cp` with a 64 MiB file, not SDK transfer managers or part sizes. Code that sends one `PutObject` of 16 MiB at default CLI settings, or over 16 MiB at any setting,
   fails on the emulator.
 - **Expect an "SSL validation failed ... unknown error" rather than a 413.** In this run, 29 of the 30 refused
-  PutObject tries above the edge surfaced that way, while the same certificate served every smaller call. If you see it
+  PutObject tries above the edge surfaced that way, while smaller calls to the same endpoint succeeded. If you see it
   on a large single upload to the emulator, check the body size before the certificate. The CLI also retried a refused
   upload twice (three attempts in `--debug`) before failing.
 - **The edge depends on the CLI's checksum setting.** For the captured 16,773,120-byte PutObject, the default setting
