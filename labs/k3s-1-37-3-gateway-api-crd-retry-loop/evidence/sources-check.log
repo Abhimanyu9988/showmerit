@@ -3,15 +3,18 @@ What the article takes from other people's sources, quoted. Read on 16 Dec 2026.
 == how the lab reads the CRD version (crd_bundle in results.tsv), run.sh
 50:bundle() { K get crd gateways.gateway.networking.k8s.io -o json 2>/dev/null | jq -r '.metadata.annotations["gateway.networking.k8s.io/bundle-version"]' | grep . || echo no-crd; }
 
-== k3s-io/k3s git tags v1.37.4* on 16 Dec 2026, 17:00 UTC (no final v1.37.4)
+== k3s v1.37.4 final (https://github.com/k3s-io/k3s/releases/tag/v1.37.4%2Bk3s1)
+refs/tags/v1.37.4+k3s1
 refs/tags/v1.37.4-rc1+k3s1
 refs/tags/v1.37.4-rc2+k3s1
 refs/tags/v1.37.4-rc3+k3s1
+release file k3s, v1.37.4+k3s1: Last-Modified: Wed, 16 Dec 2026 18:11:01 GMT
+Same commit as v1.37.4-rc3 (75430119).
 
 == helper image and Helm version in each k3s release (k3s scripts/airgap/image-list.txt, klipper-helm Dockerfile at that tag)
 v1.37.2+k3s1: docker.io/rancher/klipper-helm:v0.13.3-build20261021, ARG HELM_VERSION=v4.1.4
 v1.37.3+k3s1: docker.io/rancher/klipper-helm:v0.14.0-build20261106, ARG HELM_VERSION=v4.3.1
-v1.37.4-rc3+k3s1: docker.io/rancher/klipper-helm:v0.14.2-build20261207, ARG HELM_VERSION=v4.3.3
+v1.37.4+k3s1: docker.io/rancher/klipper-helm:v0.14.2-build20261207, ARG HELM_VERSION=v4.3.3
 
 == klipper-helm, file entry, function get_ssa_args: the comparison
 v0.14.0-build20261106:
@@ -66,7 +69,7 @@ spec:
 </TabItem>
 
 == what the two screenshots in the article show
-evidence/run1/headlamp-loop-secrets.png: Secrets in kube-system, newest first: sh.helm.release.v1.gateway-api-crd.v95 (1s), v94 (8s), v93 (13s), v92 (19s), v91 (24s), v90 (29s), v89 (34s), v88 (39s), v87 (44s), then traefik-crd.v3 and traefik.v4 (7m40s)
+evidence/run1/headlamp-loop-secrets.png: Secrets in kube-system, newest first: sh.helm.release.v1.gateway-api-crd.v93 (0s), v92 (6s), v91 (11s), v90 (17s), v89 (22s), v88 (27s), v87 (33s), v86 (38s), v85 (44s), then traefik-crd.v3 and traefik.v4 (7m30s)
 evidence/run1/traefik-reinstall-routers.png: HTTP routers, first row Host("shop.example"), name httproute-shop-s..., status ok. The same list from Traefik's API right after the reinstall (run1/config-no-policy-routers.tsv):
 kubernetesgateway	httproute-shop-shop-gw-shop-shop-ep-web-0-a7777e06d73e7b146716@kubernetesgateway	enabled
 kubernetescrd	kube-system-traefik-dashboard-44c2228aee1a0ea7420c@kubernetescrd	enabled

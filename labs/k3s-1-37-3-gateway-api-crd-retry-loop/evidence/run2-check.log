@@ -11,61 +11,64 @@ spec:
   takeOwnership: true
   chart: https://%{KUBERNETES_API}%/static/charts/gateway-api-crd-1.7.1.tgz
 == releases kept while looping
-{"v":1,"s":"deployed"} {"v":58,"s":"failed"} {"v":59,"s":"failed"} {"v":60,"s":"failed"} {"v":61,"s":"failed"} {"v":62,"s":"failed"} {"v":63,"s":"failed"} {"v":64,"s":"failed"} {"v":65,"s":"failed"} {"v":66,"s":"failed"} 
+{"v":1,"s":"deployed"} {"v":70,"s":"failed"} {"v":71,"s":"failed"} {"v":72,"s":"failed"} {"v":73,"s":"failed"} {"v":74,"s":"failed"} {"v":75,"s":"failed"} {"v":76,"s":"failed"} {"v":77,"s":"failed"} {"v":78,"s":"failed"} 
 == helm pods: 2
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-lhptq
+# pod/helm-install-gateway-api-crd-xlwch
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-cscgw
+# pod/helm-install-gateway-api-crd-bgzgr
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-49r2d
+# pod/helm-install-gateway-api-crd-lnmms
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-gg4p9
+# pod/helm-install-gateway-api-crd-wqkbk
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
 == helm pods: patch
-# pod/helm-install-gateway-api-crd-2hg86
+# pod/helm-install-gateway-api-crd-wr5qs
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-bm2zx
+# pod/helm-install-gateway-api-crd-64hpl
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false
 STATUS: deployed
-REVISION: 86
+REVISION: 99
 == helm pods: skip-only
 == helm pods: skip-and-patch
-# pod/helm-install-gateway-api-crd-pw2pj
+# pod/helm-install-gateway-api-crd-h6xdm
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-bmcbh
+# pod/helm-install-gateway-api-crd-t4vf6
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false
 STATUS: deployed
-REVISION: 86
+REVISION: 100
 == helm pods: config-retry
-# pod/helm-install-gateway-api-crd-xrc8p
+# pod/helm-install-gateway-api-crd-582cx
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-8jvf6
+# pod/helm-install-gateway-api-crd-sfphf
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false
 STATUS: deployed
-REVISION: 86
+REVISION: 99
 == helm pods: config-removed
-# pod/helm-install-gateway-api-crd-mmfjg
+# pod/helm-install-gateway-api-crd-v9bx9
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false
 STATUS: deployed
-REVISION: 87
-# pod/helm-install-gateway-api-crd-gt2nm
+REVISION: 100
+# pod/helm-install-gateway-api-crd-75l2s
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false
 STATUS: deployed
-REVISION: 88
+REVISION: 101
 == helm pods: config-no-policy
-# pod/helm-install-gateway-api-crd-5w2r7
+# pod/helm-install-gateway-api-crd-mcqnp
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-h6chf
+# pod/helm-install-gateway-api-crd-rtddj
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-vqnxs
 + helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
 Deleted
@@ -73,42 +76,42 @@ Deleted
 STATUS: deployed
 REVISION: 1
 == helm pods: disable
-# pod/helm-delete-gateway-api-crd-tjlb8
+# pod/helm-delete-gateway-api-crd-g5ng5
 + helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
 == helm pods: fixed
-# pod/helm-install-gateway-api-crd-f8rcl
+# pod/helm-install-gateway-api-crd-74zt5
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false
 STATUS: deployed
-REVISION: 81
+REVISION: 94
 == helm pods: fresh
-# pod/helm-install-gateway-api-crd-8qnlj
+# pod/helm-install-gateway-api-crd-f2wzl
 + helm install --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
 STATUS: deployed
 REVISION: 1
 == helm pods: fresh-docs-config
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true --values <values>
 Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-xx4hx
+# pod/helm-install-gateway-api-crd-gprjx
 + helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
 Deleted
 + helm install --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true --values <values>
 Error: INSTALLATION FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-jmz5k
+# pod/helm-install-gateway-api-crd-xrcf5
 + helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
 Deleted
 + helm install --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true --values <values>
 Error: INSTALLATION FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
 == helm pods: fresh-docs-config-fixed
-# pod/helm-install-gateway-api-crd-jmz5k
+# pod/helm-install-gateway-api-crd-xrcf5
 + helm uninstall gateway-api-crd --namespace kube-system --wait
 release "gateway-api-crd" uninstalled
 Deleted
 + helm install --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true --values <values>
 Error: INSTALLATION FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
-# pod/helm-install-gateway-api-crd-wdr6c
+# pod/helm-install-gateway-api-crd-pzkds
 + helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false --values <values>
 STATUS: deployed
 REVISION: 2
@@ -117,22 +120,22 @@ REVISION: 2
 {"failurePolicy":"reinstall","forceConflicts":false}
 {"failurePolicy":"reinstall","valuesContent":"experimental:\n  enabled: true"}
 == config-no-policy: the CRDs, their keep annotation and creation time
-backendtlspolicies.gateway.networking.k8s.io	keep	2026-12-16T16:17:54Z
-gatewayclasses.gateway.networking.k8s.io	keep	2026-12-16T16:17:54Z
-gateways.gateway.networking.k8s.io	keep	2026-12-16T16:17:54Z
-grpcroutes.gateway.networking.k8s.io	keep	2026-12-16T16:17:54Z
-httproutes.gateway.networking.k8s.io	keep	2026-12-16T16:17:54Z
-listenersets.gateway.networking.k8s.io	keep	2026-12-16T16:17:54Z
-referencegrants.gateway.networking.k8s.io	keep	2026-12-16T16:17:54Z
-tcproutes.gateway.networking.k8s.io	keep	2026-12-16T16:17:54Z
-tlsroutes.gateway.networking.k8s.io	keep	2026-12-16T16:17:54Z
-udproutes.gateway.networking.k8s.io	keep	2026-12-16T16:17:54Z
+backendtlspolicies.gateway.networking.k8s.io	keep	2026-12-16T19:25:21Z
+gatewayclasses.gateway.networking.k8s.io	keep	2026-12-16T19:25:21Z
+gateways.gateway.networking.k8s.io	keep	2026-12-16T19:25:21Z
+grpcroutes.gateway.networking.k8s.io	keep	2026-12-16T19:25:21Z
+httproutes.gateway.networking.k8s.io	keep	2026-12-16T19:25:21Z
+listenersets.gateway.networking.k8s.io	keep	2026-12-16T19:25:21Z
+referencegrants.gateway.networking.k8s.io	keep	2026-12-16T19:25:21Z
+tcproutes.gateway.networking.k8s.io	keep	2026-12-16T19:25:21Z
+tlsroutes.gateway.networking.k8s.io	keep	2026-12-16T19:25:21Z
+udproutes.gateway.networking.k8s.io	keep	2026-12-16T19:25:21Z
 NAME                                             CONTROLLER                      ACCEPTED   AGE
-gatewayclass.gateway.networking.k8s.io/traefik   traefik.io/gateway-controller   True       30m
+gatewayclass.gateway.networking.k8s.io/traefik   traefik.io/gateway-controller   True       29m
 
 NAMESPACE     NAME                                                CLASS     ADDRESS        PROGRAMMED   AGE
-kube-system   gateway.gateway.networking.k8s.io/traefik-gateway   traefik   172.31.99.10   True         30m
-shop          gateway.gateway.networking.k8s.io/shop              traefik   172.31.99.10   True         30m
+kube-system   gateway.gateway.networking.k8s.io/traefik-gateway   traefik   172.31.99.10   True         29m
+shop          gateway.gateway.networking.k8s.io/shop              traefik   172.31.99.10   True         29m
 
 NAMESPACE   NAME                                       HOSTNAMES          AGE
-shop        httproute.gateway.networking.k8s.io/shop   ["shop.example"]   30m
+shop        httproute.gateway.networking.k8s.io/shop   ["shop.example"]   29m

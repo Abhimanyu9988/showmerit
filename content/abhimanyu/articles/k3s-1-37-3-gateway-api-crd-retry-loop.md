@@ -1,6 +1,6 @@
 ---
 title: 'k3s v1.37.3 gateway-api-crd Retry Loop: Patch, .skip or HelmChartConfig'
-description: 'k3s v1.37.3 can retry gateway-api-crd every few seconds after an upgrade. A two-line HelmChartConfig stopped it and held after a restart; the patch did not.'
+description: 'k3s v1.37.3 can retry gateway-api-crd every few seconds after an upgrade. v1.37.4 fixes it. Until then a two-line HelmChartConfig held; the patch did not.'
 date: '2026-12-18'
 linkedin_date: '2026-12-18'
 author: Abhimanyu Bajaj
@@ -14,14 +14,16 @@ evidence_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/k3s-1-37
 keep_share_image: true
 laptop_text: Runs k3s in one Docker container, upgrades it from v1.37.2 to v1.37.3 so the loop starts, tries each way out on a
   copy of that cluster, and deletes everything. Free, no cloud account. Needs Docker, curl and jq on Linux; took about
-  42 minutes on a GitHub runner.
+  41 minutes on a GitHub runner.
 linkedin: |-
   k3s v1.37.3 retried one Helm upgrade 63 times in 5 minutes.
   My app kept answering. The server just never got to rest.
 
-  I upgraded a test cluster from v1.37.2. k3s tried to update its own Gateway API CRDs, failed, and started a new pod about every 5 seconds. The server used 1.20 CPU cores while looping and 0.04 once the loop was stopped. Its SQLite file went from 14 MB to 243 MB.
+  I upgraded a test cluster from v1.37.2. k3s tried to update its own Gateway API CRDs, failed, and started a new pod about every 5 seconds. The server used 1.22 CPU cores while looping and 0.05 once the loop was stopped. Its SQLite file went from 14 MB to 243 MB.
 
-  The cause is two Helm flags that can't go together. The GitHub issues offer three ways out, so I tried each on a copy of the same cluster, then restarted k3s:
+  The cause is two Helm flags that can't go together. v1.37.4 came out on 16 December, and it ended the loop in my lab.
+
+  Can't upgrade yet? The GitHub issues offer three ways out, so I tried each on a copy of the same cluster, then restarted k3s:
 
   - Patch the chart: stopped, and came back after the restart.
   - .skip file alone: fixed nothing.
@@ -50,7 +52,7 @@ linkedin: |-
 ---
 
 I upgraded a k3s cluster from v1.37.2 to v1.37.3. My app still answered, and
-something in `kube-system` was starting a new pod every 5 or 6 seconds (command shortened):
+something in `kube-system` was starting a new pod about every 5 seconds (command shortened):
 
 ```text
 helm upgrade --take-ownership gateway-api-crd .../gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
@@ -59,7 +61,7 @@ Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled w
 
 That's k3s trying to update its own copy of the Gateway API CRDs, failing, and trying again, for as long as you let it.
 
-![Headlamp, Secrets in kube-system: sh.helm.release.v1.gateway-api-crd.v95 down to v87, each about five seconds older than the one above it](/abhimanyu/articles/k3s-1-37-3-gateway-api-crd-retry-loop/headlamp-releases.png)
+![Headlamp, Secrets in kube-system: sh.helm.release.v1.gateway-api-crd.v93 down to v85, each about five seconds older than the one above it](/abhimanyu/articles/k3s-1-37-3-gateway-api-crd-retry-loop/headlamp-releases.png)
 
 *The lab's own v1.37.3 cluster in Headlamp, 16 Dec 2026. Each `gateway-api-crd` line is one failed try.*
 
@@ -68,12 +70,13 @@ copy of the same looping cluster, then restarted k3s. One of them didn't survive
 
 **TL;DR**
 - **Who gets this:** clusters upgraded to k3s **v1.37.3** that have the packaged `gateway-api-crd` chart. Mine came from v1.37.2.
-- **What held:** a HelmChartConfig with two lines, `forceConflicts: false` and `failurePolicy: retry`. [Copy it here](#the-fix-i-would-use).
+- **The real fix:** k3s [v1.37.4](https://github.com/k3s-io/k3s/releases/tag/v1.37.4%2Bk3s1), out since 16 December. I upgraded a looping cluster to it and the loop ended.
+- **What held until you upgrade:** a HelmChartConfig with two lines, `forceConflicts: false` and `failurePolicy: retry`. [Copy it here](#the-fix-i-would-use).
 - **What came back:** the patch alone. After a k3s restart the loop was running again.
 - **What fixed nothing:** the `.skip` file alone.
 - **The scary one:** leaving out `failurePolicy` makes k3s uninstall the chart. My CRDs, Gateways and route survived it, and I'll show why.
 - 2 runs on 2 GitHub runners, and the same ways out held in both
-  ([run 49843911383](https://github.com/Abhimanyu9988/showmerit/actions/runs/49843911383)).
+  ([run 49883979452](https://github.com/Abhimanyu9988/showmerit/actions/runs/49883979452)).
 
 ## Is it an outage?
 
@@ -82,9 +85,9 @@ work nobody asked for:
 
 | Run 1 and run 2 | Looping, about 5 minutes | Same cluster, loop stopped |
 | --- | --- | --- |
-| New helm tries | 63 and 52 | 0 |
-| CPU, the whole k3s server | 1.20 and 1.25 cores | 0.04 and 0.05 cores |
-| `state.db` (SQLite) | 14 MB before the upgrade, 243 and 205 MB at the end | didn't shrink while I watched |
+| New helm tries | 63 and 62 | 0 |
+| CPU, the whole k3s server | 1.22 and 1.09 cores | 0.05 and 0.04 cores |
+| `state.db` (SQLite) | 14 MB before the upgrade, 243 and 242 MB at the end | didn't shrink while I watched |
 | Gateway API CRDs | stuck at v1.6.3 | v1.7.0 |
 
 That's an almost empty one-node cluster. On a real one, [one reporter](https://github.com/k3s-io/k3s/issues/15101) counted about
@@ -97,8 +100,8 @@ off, and Helm 4.3.1 refuses "force conflicts" without server-side apply.
 
 The script that starts Helm was meant to drop the extra flag. It compares with `==` where it needed `=~`, so the check
 [never matches](https://github.com/k3s-io/helm-controller/issues/367). The fix,
-[klipper-helm PR 151](https://github.com/k3s-io/klipper-helm/pull/151), is merged. On 16 December there was no final v1.37.4 yet, so
-I upgraded a looping copy to v1.37.4-rc3: the next try worked and the loop was over.
+[klipper-helm PR 151](https://github.com/k3s-io/klipper-helm/pull/151), is in k3s v1.37.4. I upgraded a looping copy to it: the next
+try worked and the loop was over.
 
 ## Five ways out, then a restart
 
@@ -123,6 +126,8 @@ One more idea: start k3s with `--disable=gateway-api-crd`. That ended the loop t
 at v1.6.3, and now nobody updates them but you.
 
 ## The fix I would use
+
+Upgrade to v1.37.4 if you can. If that has to wait, this is the one I'd put on the cluster today:
 
 ```yaml
 apiVersion: helm.cattle.io/v1
@@ -154,7 +159,7 @@ I say that because in run 2 of the `.skip` test, the loop was silent after the r
 [happened in earlier runs too](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/k3s-1-37-3-gateway-api-crd-retry-loop/evidence/stalled-restart-check.log),
 and in one of them a second restart didn't wake it up.
 
-When the fixed release is out, upgrade and delete the HelmChartConfig. I did that on v1.37.4-rc3 and the chart stayed healthy.
+Once you're on v1.37.4 you can delete the HelmChartConfig. I did, and the chart stayed healthy.
 
 ## What happens if you leave out failurePolicy?
 
@@ -176,7 +181,7 @@ release "gateway-api-crd" uninstalled
 STATUS: deployed
 ```
 
-The CRDs were never deleted. Same UIDs, same creation time, and the app answered all 367 requests in one run and all 383 in the other.
+The CRDs were never deleted. Same UIDs, same creation time, and the app answered all 351 requests in one run and all 365 in the other.
 All ten CRDs in this chart carry the annotation `helm.sh/resource-policy: keep`, which tells Helm to leave them behind on uninstall.
 
 ![Traefik's dashboard after the reinstall: the shop.example route from the Gateway API is still listed as healthy](/abhimanyu/articles/k3s-1-37-3-gateway-api-crd-retry-loop/traefik-after-reinstall.png)
@@ -209,7 +214,7 @@ spec:
 ## Why does helm-install-gateway-api-crd keep restarting on k3s?
 
 On v1.37.3 its Helm command has two flags that can't be used together, and the chart is set to retry. Look at the job's log:
-"forceConflicts enabled when serverSideApply disabled" is this bug. Apply the HelmChartConfig above, or move to a k3s release with the fix.
+"forceConflicts enabled when serverSideApply disabled" is this bug. Move to v1.37.4, or apply the HelmChartConfig above until you can.
 
 ## Does the loop break Gateway API routes?
 
@@ -217,7 +222,7 @@ Not in this lab. The app behind the HTTPRoute kept answering. You do stay on the
 
 ## Which k3s version fixes the gateway-api-crd loop?
 
-It stopped on v1.37.4-rc3, which has the fixed helper image. Wait for the final v1.37.4 on clusters you care about, and use the HelmChartConfig until then.
+v1.37.4. It has the fixed helper image, and upgrading a looping v1.37.3 cluster to it ended the loop in both runs.
 
 ## Run the whole lab
 

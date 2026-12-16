@@ -8,7 +8,9 @@ cluster: does the loop stop, does it stay stopped after a restart, and are the C
 
 No cloud account, $0. k3s runs in one privileged Docker container (`rancher/k3s`), so your own clusters aren't touched.
 
-## The fix that held, for a cluster you keep
+## The fix
+
+Upgrade to v1.37.4: the loop ended in both runs. Until you can, this held:
 
 ```bash
 kubectl apply -f manifests/config-retry.yaml
@@ -25,7 +27,7 @@ cd showmerit/labs/k3s-1-37-3-gateway-api-crd-retry-loop
 bash check.sh
 ```
 
-Needs Docker, curl and jq on Linux, about 45 minutes and 15 GB of free disk. Output goes to `evidence/local/`.
+Needs Docker, curl and jq on Linux, about 41 minutes and 15 GB of free disk. Output goes to `evidence/local/`.
 
 ## What it runs
 
@@ -38,15 +40,15 @@ then upgraded to v1.37.3. Its data volumes are copied while k3s is stopped, and 
 | `patch` | `kubectl patch helmchart gateway-api-crd` with `forceConflicts: false`, then a restart of k3s |
 | `skip-only` | an empty `gateway-api-crd.yaml.skip` next to the packaged manifest, then a restart |
 | `skip-and-patch` | the `.skip` file and the patch, then a restart |
-| `config-retry` | a HelmChartConfig with `forceConflicts: false` and `failurePolicy: retry`, then a restart, then v1.37.4-rc3, then the config deleted |
+| `config-retry` | a HelmChartConfig with `forceConflicts: false` and `failurePolicy: retry`, then a restart, then v1.37.4, then the config deleted |
 | `config-no-policy` | the same HelmChartConfig without `failurePolicy`, with the app asked for its page all the way through, then a restart |
 | `disable` | k3s started with `--disable=gateway-api-crd` |
-| `fixed` | the looping cluster upgraded to v1.37.4-rc3 |
+| `fixed` | the looping cluster upgraded to v1.37.4 |
 | `fresh` | a new cluster installed on v1.37.3, then the docs' HelmChartConfig for the experimental CRDs, then the same with the two lines |
 
 ## Results (2 runs on 2 runners; only `skip-only` looked different)
 
-GitHub Actions run [49843911383](https://github.com/Abhimanyu9988/showmerit/actions/runs/49843911383). Excerpts of both runs:
+GitHub Actions run [49883979452](https://github.com/Abhimanyu9988/showmerit/actions/runs/49883979452). Excerpts of both runs:
 `evidence/key-excerpts-check.log`.
 
 | Case | Loop stopped | Still stopped after a restart | Gateway API CRDs | The app's route |
@@ -54,17 +56,17 @@ GitHub Actions run [49843911383](https://github.com/Abhimanyu9988/showmerit/acti
 | `patch` | yes | **no**, k3s puts `forceConflicts: true` back | v1.7.0 | there |
 | `skip-only` | **not fixed**: went on in run 1, only went quiet in run 2, release `failed` in both | (the restart is part of the case) | v1.6.3 | there |
 | `skip-and-patch` | yes | yes | v1.7.0 | there |
-| `config-retry` | yes | yes, also on v1.37.4-rc3 and after deleting the config there | v1.7.0 | there |
+| `config-retry` | yes | yes, also on v1.37.4 and after deleting the config there | v1.7.0 | there |
 | `config-no-policy` | yes, by uninstalling and reinstalling the chart | yes | v1.7.0, the same CRD objects | there |
 | `disable` | yes | not tried | stay at v1.6.3, no longer managed by the chart | there |
-| `fixed` (v1.37.4-rc3) | yes | not tried | v1.7.0 | there |
+| `fixed` (v1.37.4) | yes | not tried | v1.7.0 | there |
 
-- The loop: 63 failed tries in 311 s and 52 in 313 s, one every 4.9 and 6.0 s. CPU for the whole k3s container: 1.20 and 1.25 cores while looping, 0.04 and 0.05 on the same cluster once `config-retry` had stopped it.
-- `state.db`: 14.5 and 14.2 MB before the upgrade, 243 and 205 MB at the end of the 5-minute watch. It had not shrunk by the end of `config-retry`.
+- The loop: 63 failed tries in 310 s and 62 in 310 s, one every 4.9 and 5.0 s. CPU for the whole k3s container: 1.22 and 1.09 cores while looping, 0.05 and 0.04 on the same cluster once `config-retry` had stopped it.
+- `state.db`: 14.1 and 14.5 MB before the upgrade, 243 and 242 MB at the end of the 5-minute watch. It had not shrunk by the end of `config-retry`.
 - `config-no-policy`: the API server fills in `failurePolicy: reinstall`, so the job runs `helm uninstall`. The ten CRDs carry
   `helm.sh/resource-policy: keep`, so Helm left them in place: same UID, same creation time, and the GatewayClass, both
-  Gateways and the HTTPRoute were still there. The app answered 200 to all 367 and all 383
-  requests over the 77 and 81 seconds around it.
+  Gateways and the HTTPRoute were still there. The app answered 200 to all 351 and all 365
+  requests over the 74 and 77 seconds around it.
 - A fresh v1.37.3 install did not loop. After the docs' HelmChartConfig for the experimental CRDs it did: upgrade fails, the
   chart is uninstalled, the install fails too, and so on. No experimental CRD appeared. With the two lines added, all 4 did.
 
@@ -73,7 +75,6 @@ GitHub Actions run [49843911383](https://github.com/Abhimanyu9988/showmerit/acti
 - A cluster upgraded from v1.36 or older, several servers, embedded etcd, agents or RKE2. One server with SQLite only.
 - The database after hours in the loop, or after a compaction long after the fix. The longest watch was 5 minutes plus the steps around it.
 - A cluster whose Gateway API CRDs came from somewhere else, or don't carry the `keep` annotation.
-- The final v1.37.4. It wasn't out on 16 Dec 2026; the lab used v1.37.4-rc3, a release candidate.
 - How often a restart only makes the loop go quiet. It happened in `skip-only` in run 2 and in two earlier attempts of this lab: no new
   try after k3s came back, the release still `failed`, the CRDs still v1.6.3. In one of those, the last try had failed while k3s was
   stopping, before Helm wrote a release, and the job still ended as a success (`evidence/stalled-restart-check.log`). When a copy
