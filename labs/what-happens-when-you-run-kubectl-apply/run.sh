@@ -61,7 +61,7 @@ python3 watch.py $NS hello "$OUT/timeline-change.txt" 60 & W=$!; sleep 3
 said=$(k apply -f k8s/hello-v2.yaml -v=8 2> "$OUT/apply3-v8.txt"); echo "   kubectl said: $said"
 grep -iE 'Request Body' "$OUT/apply3-v8.txt" | cut -c1-1500 | sed 's/^/     /'; reqs "$OUT/apply3-v8.txt" | sed 's/^/     /'
 k rollout status deploy/hello --timeout=180s; wait $W; sed 's/^/     /' "$OUT/timeline-change.txt"
-rec change_said "$said"; rec change_writes "$(writes "$OUT/apply3-v8.txt")"
+rec change_said "$said"; rec change_writes "$(grep -oE 'verb="(POST|PATCH|PUT)"' "$OUT/apply3-v8.txt" | sort -u | cut -d'"' -f2 | paste -sd, | sed 's/^$/none/')"
 rec change_pods_replaced "$(comm -23 <(echo "$before") <(k get pods -l app=hello -o name | sort) | grep -c .)"; k get rs -l app=hello
 rec change_replicasets "$(k get rs -l app=hello -o json | jq -r '[.items[].spec.replicas]|sort|map(tostring)|join(" and ")')"
 
@@ -88,9 +88,10 @@ before=$(k get pods -l app=hello -o name | sort); victim=$(echo "$before" | head
 rec deleted_pod_after "$(counts hello)"; rec new_pods_made "$(comm -13 <(echo "$before") <(k get pods -l app=hello -o name | sort) | grep -c .)"; k get pods -l app=hello
 
 echo; echo "== 9. API SERVER OFF"
-up0=$(on_node crictl ps --name '^web$' -q | sort); off kube-apiserver
+ip=$(k get pods -l app=hello -o jsonpath='{.items[0].status.podIP}'); up0=$(on_node crictl ps --name '^web$' -q | sort); off kube-apiserver
 said=$(k apply -f k8s/no-api.yaml 2>&1); rc=$?; echo "   kubectl said (exit $rc): $said"; sleep 10
 up1=$(on_node crictl ps --name '^web$' -q | sort)
+rec api_off_web_page_status "$(on_node curl -s -o /dev/null -m 5 -w '%{http_code}' "http://$ip/")"
 rec api_off_exit "$rc"; rec api_off_refused "$(echo "$said" | grep -qiE 'refused|EOF|reset' && echo yes || echo no)"
 rec api_off_web_containers_before "$(echo "$up0" | grep -c .)"; rec api_off_web_containers_still_running "$(comm -12 <(echo "$up0") <(echo "$up1") | grep -c .)"
 back kube-apiserver; for _ in $(seq 90); do kubectl get --raw /readyz >/dev/null 2>&1 && break; sleep 1; done

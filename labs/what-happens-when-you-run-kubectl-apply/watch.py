@@ -14,7 +14,7 @@ def run(kind):
     dec, buf = json.JSONDecoder(), ""
     for line in p.stdout:
         buf += line
-        if line.rstrip("\n") != "}": continue
+        if not line.rstrip("\n").endswith("}"): continue   # one event per line, or one indented object
         try: ev, _ = dec.raw_decode(buf.strip())
         except ValueError: continue
         buf = ""
