@@ -2,15 +2,24 @@
 # How many restarts does Flink count when ONE TaskManager pod is deleted, and why? Same Flink settings and job as the
 # lab in ../count-flink-restarts-in-splunk-with-opentelemetry-3-pod, on a throwaway kind cluster. No cloud, no Splunk.
 # Each arm: a fresh session cluster, the StateMachine job, KILLS deletions, 30 s of quiet after each recovery.
-# ARMS is a list of name|image|restart delay|receiver(0/1)|extra JobManager setting.
+# ARMS is a list of name|image|restart delay|receiver(0/1)|extra JobManager setting|how the TaskManager goes away:
+#   delete    kubectl delete pod: the process gets SIGTERM and can tell the JobManager goodbye
+#   killpod   kill -9 on the process, then the pod is deleted: no goodbye, the replacement is a new pod (a lost node)
+#   oom       kill -9 only: no goodbye, the container restarts in the same pod (an out-of-memory kill)
 set -euo pipefail
 cd "$(dirname "$0")"
 SRC=../count-flink-restarts-in-splunk-with-opentelemetry-3-pod/k8s
 OUT=${OUT:-evidence/local}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 KILLS=${KILLS:-4}
 OTEL=otel/opentelemetry-collector-contrib:0.167.0
-ARMS=${ARMS:-"flink1-5s|flink:1.20-java17|5 s|0|
-flink1-5s-receiver|flink:1.20-java17|5 s|1|"}
+F1=flink:1.20-java17; F2=flink:java17   # the second is the newest release on the day of the run
+ARMS=${ARMS:-"f1-delete|$F1|5 s|0||delete
+f1-killpod|$F1|5 s|0||killpod
+f1-oom|$F1|5 s|0||oom
+f1-killpod-heartbeat-2s|$F1|5 s|0|heartbeat.interval: 2000|killpod
+f1-killpod-delay-20s|$F1|20 s|0||killpod
+f2-delete|$F2|5 s|1||delete
+f2-killpod|$F2|5 s|1||killpod"}
 CLUSTER=flink-restarts; API=http://localhost:18081; PF=
 cleanup() { [ -n "$PF" ] && kill "$PF" 2>/dev/null; kind delete cluster --name $CLUSTER >/dev/null 2>&1 || true; }
 trap cleanup EXIT; cleanup
@@ -27,7 +36,7 @@ recovered() { get "/jobs/$JID" | jq -e '.state=="RUNNING" and ([.vertices[].stat
 ckpt() { get "/jobs/$JID/checkpoints" | jq -r '.latest.completed.id // 0'; }
 
 run_arm() {
-  local name=$1 image=$2 delay=$3 receiver=$4 extra=$5 d="$OUT/$1" n before c0 k i pod
+  local name=$1 image=$2 delay=$3 receiver=$4 extra=$5 mode=$6 d="$OUT/$1" n before c0 k i pod
   mkdir -p "$d"
   kubectl delete ns demo --ignore-not-found --wait=true >/dev/null 2>&1
   sed -e "s/APP_NODE/$NODE/" -e "s#flink:1.20-java17#$image#" -e "s/fixed-delay.delay: 5 s/fixed-delay.delay: $delay/" \
@@ -53,7 +62,8 @@ run_arm() {
   for k in $(seq 1 "$KILLS"); do
     before=$(field); pod=$(kubectl -n demo get pods -l app=flink-taskmanager --field-selector=status.phase=Running -o json | jq -r '[.items[]|select(.metadata.deletionTimestamp==null)][0].metadata.name')
     c0=$(ckpt); echo -e "$k\t$(date +%s.%3N)\t$pod\t$before" >> "$d/kills.tsv"
-    kubectl -n demo delete pod "$pod" --wait=false >/dev/null
+    [ "$mode" = delete ] || docker exec $CLUSTER-control-plane sh -c 'kill -9 $(pgrep -f "[T]askManagerRunner")'
+    [ "$mode" = oom ] || kubectl -n demo delete pod "$pod" --wait=false >/dev/null
     for i in $(seq 1 90); do sleep 2; recovered && [ "$(ckpt)" -gt "$(( c0 + 1 ))" ] && break; done
     sleep 30
   done
@@ -63,9 +73,11 @@ run_arm() {
   [ "$receiver" = 1 ] && kubectl -n demo logs deploy/flink-otel --tail=-1 2>&1 | awk '/Name: flink.job.restart.count/{f=1} f&&/Value:/{print $2; f=0}' | uniq -c > "$d/receiver-restart-count.txt"
   kill $W $PW $PF 2>/dev/null || true; PF=
 }
-while IFS='|' read -r name image delay receiver extra; do
+while IFS='|' read -r name image delay receiver extra mode; do
   [ -n "$name" ] || continue
-  echo "== $name"; run_arm "$name" "$image" "$delay" "$receiver" "$extra" < /dev/null
-  python3 analyze.py "$OUT/$name" | tee "$OUT/$name/timeline.txt"
+  echo "== $name"; run_arm "$name" "$image" "$delay" "$receiver" "$extra" "$mode" < /dev/null
+  python3 analyze.py "$OUT/$name" | tee "$OUT/$name-timeline.txt"
+  cat "$OUT/$name/config.txt" "$OUT/$name/kills.tsv" > "$OUT/$name-settings-and-kills.txt"
+  [ ! -f "$OUT/$name/receiver-restart-count.txt" ] || cp "$OUT/$name/receiver-restart-count.txt" "$OUT/$name-receiver-restart-count.txt"
 done <<< "$ARMS"
 python3 analyze.py --summary "$OUT" | tee "$OUT/summary.tsv"
