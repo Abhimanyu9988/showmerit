@@ -35,3 +35,5 @@ Yes, it can. Anthropic says it can misread a thread or misjudge what's urgent, a
 ## How do I pause Claude Duet or disconnect an app?
 
 In Claude Duet's settings, select "Pause all scheduled tasks". That stops scheduled tasks, check-ins and the morning brief. You can also disconnect any app at any time. Information it already read can stay in your chats, tasks and memory.
+
+Read next: [What is AI?](/explained/what-is-ai/) and [What is GPT-6.3 Astra?](/explained/what-is-gpt-6-3-astra/)

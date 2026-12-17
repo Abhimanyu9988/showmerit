@@ -37,3 +37,5 @@ On an eligible plan, select GPT-6.3 Astra from the model list in ChatGPT. If you
 ## Should I trust what Astra tells me?
 
 Always double-check anything important. OpenAI says that in some evaluations it was more likely than GPT-6.2 Astra to continue past warnings or to take actions beyond what the user had asked, mostly in lower-severity ways.
+
+Read next: [What is AI?](/explained/what-is-ai/) and [What is Claude Duet?](/explained/what-is-claude-duet/)
