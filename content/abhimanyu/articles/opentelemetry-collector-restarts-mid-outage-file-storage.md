@@ -48,7 +48,7 @@ A node drain, an eviction or a rollout can land during a backend incident. So I 
 - About 30 seconds in, I deleted the gateway's pod. The script is set to delete it at 25 seconds; in these runs the delete came at 29 to 30 seconds. A one-pod StatefulSet started the replacement on the same node.
 - The relay was set to come back 40 seconds in, but the script waited until the old pod was gone, so the old pod couldn't send its queue on its way out. In these runs the old pod was gone at 41 to 45 seconds, and the relay was scaled back at 44 to 49 seconds and ready at 46 to 51 seconds: outages of 32 to 38 seconds.
 
-Both configs are the queue I sized in [last week's batching lab](https://showmerit.com/abhimanyu/articles/batch-processor-deprecated-size-sending-queue-in-items/): exporter batching, `sizer: items`, `queue_size: 100000`. The only change is where the queue lives. Two runs each.
+Both configs are the queue I sized in [last week's lab on the deprecated batch processor](https://showmerit.com/abhimanyu/articles/batch-processor-deprecated-size-sending-queue-in-items/): exporter batching, `sizer: items`, `queue_size: 100000`. The only change is where the queue lives. Two runs each.
 
 I counted three ways: the gateway's own metrics, every span the relay received (counted by trace and span ID, so a duplicate counts once), and Splunk APM.
 

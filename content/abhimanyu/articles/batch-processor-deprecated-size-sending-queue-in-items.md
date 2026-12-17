@@ -1,8 +1,6 @@
 ---
 title: Batch Processor Deprecated? Size sending_queue in Items Before an Outage
-description: The OpenTelemetry Collector's batch processor is deprecated. On EKS with a 30 s outage, exporter batching with
-  sending_queue sized in items delivered all 3,008 spans in both runs; with the default queue it filled and the app sent 1,712
-  and 1,840.
+description: 'OpenTelemetry Collector batch processor deprecated? Batch in the exporter and size sending_queue in items: all 3,008 spans got through a 30 s outage.'
 date: '2026-11-25'
 linkedin_date: '2026-11-26'
 author: Abhimanyu Bajaj
@@ -78,6 +76,18 @@ From Splunk APM, as a second source: the span count for the app moved with the g
 ```text
 data('spans.count', filter=filter('sf_environment', '<lab name>') and filter('sf_service', 'checkout-load'), rollup='delta').sum().publish()
 ```
+
+## What replaces the batch processor in the OpenTelemetry Collector?
+
+Batching in the exporter. Remove `batch` from your pipelines and turn on `sending_queue.batch.enabled` in the exporter, then size the queue in the same change. All three configs I tested are below.
+
+## Why does the sending queue fill up after I remove the batch processor?
+
+Batching now happens after the queue, so each small request takes its own place in it. In this lab, about 60 single-span requests a second through a 30-second outage needed about 1,800 places, and the default queue holds 1,000. It filled in both runs.
+
+## What queue_size should I use with sizer: items?
+
+Start with your spans a second times your longest outage in seconds, then add room on top. Here that was 60 × 30 = 1,800 spans, and the queue peaked at 1,960 and 2,072, so `queue_size: 100000` left plenty. A bigger queue can use more memory, which I didn't measure.
 
 ## Try it yourself
 
