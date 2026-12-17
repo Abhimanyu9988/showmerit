@@ -1,0 +1,5 @@
+0.165.0: validate exit 1
+Error: exporters::otlp::sending_queue: batch: `max_size` (2000) must be greater or equal to `min_size` (8192)
+
+0.167.0: validate exit 1
+Error: exporters::otlp::sending_queue: batch: `max_size` (2000) must be greater or equal to `min_size` (8192)

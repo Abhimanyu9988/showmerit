@@ -36,6 +36,8 @@ When Kubernetes deleted my gateway OpenTelemetry Collector's pod in the middle o
 
 It also kept the spans the old pod took while it shut down. The pod went on accepting spans while it shut down (its last metrics read came 12.3 and 9.0 seconds after SIGTERM), so its queue grew from 992 and 960 spans to 1,120 and 1,095, and every one came back. With the same queue in memory, those spans and the whole backlog went with the pod: the replacement started empty, and 1,204 and 1,152 accepted spans never arrived.
 
+*Updated 17 December 2026: this lab exports over HTTP. If yours exports over gRPC, [cap the batch size too](#exporting-over-grpc-cap-the-batch-too). In a separate, free lab, the same queue settings over gRPC lost 8,200 of 12,000 spans.*
+
 ## What I tested
 
 A gateway Collector forwards traces to the backend. When the backend can't be reached, it keeps what it can't send in its sending queue, in memory by default.
@@ -77,6 +79,42 @@ It brought back 1,120 and 1,095 spans, exactly the old pod's final queue (a diff
 The restart took as long either way: Ready 16 and 18 seconds after the delete in memory, 17 and 14 on disk. After the relay returned, the queue was back to normal in 7 to 10 seconds in every run.
 
 ![disk-1: the new pod loads the queue and brings back 1,120 spans](/abhimanyu/articles/opentelemetry-collector-restarts-mid-outage-file-storage/step-2.png)
+
+## Exporting over gRPC? Cap the batch too
+
+`batch: enabled: true` has no upper limit by default. After an outage, the waiting spans can go out as one big batch, and an OpenTelemetry Collector that receives over gRPC refuses anything above 4 MiB unless you raise its limit. The sender doesn't retry that error. It drops the batch:
+
+```text
+Exporting failed. Dropping data.
+rpc error: code = ResourceExhausted desc = grpc: received message after decompression larger than max 4194304
+"dropped_items": 8200
+```
+
+I tested it on 17 December in a separate lab with no cloud: 12,000 spans of about 1 KB sent while the backend was down, on contrib 0.165.0 and 0.167.0. In each row the gateway was restarted during the outage, 8 times in all on two machines, and all 8 gave the same count:
+
+| Exporter | Batch settings | Accepted spans lost |
+| --- | --- | --- |
+| HTTP (this article's setup) | `enabled: true` | 0 of 12,000 |
+| gRPC | `enabled: true` | 8,200 of 12,000 |
+| gRPC | `max_size` of 3 MB | 0 of 12,000 |
+
+The restart isn't the cause. Over gRPC I lost the same 8,200 when the gateway kept running through the outage, with the queue on disk and in memory.
+
+This is the batch block that lost nothing:
+
+```yaml
+exporters:
+  otlp:
+    sending_queue:
+      batch:
+        sizer: bytes
+        min_size: 1000000
+        max_size: 3000000
+```
+
+Set both sizes. With `max_size: 2000` alone, counted in spans, the Collector doesn't start, because the default `min_size` is 8,192. If you run the receiving Collector, raising `max_recv_msg_size_mib` on its gRPC receiver also worked: 0 lost at 64.
+
+To see if this has happened to you, look for `larger than max` in the sending Collector's log, or check whether `otelcol_exporter_send_failed_spans` went up. In the lab it showed exactly the 8,200. Every config and count is in the [gRPC batch lab](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/otel-collector-queue-batch-4-mib-grpc-limit).
 
 ## What no queue setting can hold
 
@@ -169,6 +207,7 @@ Things to plan for:
 - A hostPath ties the queue to one node. If the pod moves, it starts empty there. A PersistentVolume follows the pod.
 - I didn't measure the disk's CPU and I/O cost.
 - I capped the retry interval at 5 s in both configs so drains were comparable.
+- Exporting over gRPC instead of HTTP? Add a `max_size` to the batch, [as tested above](#exporting-over-grpc-cap-the-batch-too).
 - One setup: one pod on one node, one load shape, one restart point, two runs each.
 
 Every script and the raw output of every run are in the [lab folder](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/opentelemetry-collector-restarts-mid-outage-file-storage).
@@ -199,5 +238,6 @@ Everything above runs from these files. Open any of them to copy it, or clone th
 - [Resiliency, OpenTelemetry Collector docs](https://opentelemetry.io/docs/collector/resiliency/)
 - [Data Persistence in the OpenTelemetry Collector, Splunk Community Blog](https://community.splunk.com/t5/Community-Blog/Data-Persistence-in-the-OpenTelemetry-Collector/bc-p/753121)
 - [Restart with a large file_storage backlog, opentelemetry-collector-contrib issue 52868](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/52868)
+- [received message after decompression larger than max, opentelemetry-collector issue 10025](https://github.com/open-telemetry/opentelemetry-collector/issues/10025)
 
 I work at Splunk, part of Cisco. Views are my own.
