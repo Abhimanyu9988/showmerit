@@ -1,0 +1,3 @@
+Collector contrib versions: 0.165.0 0.167.0 (newest release looked up 2026-12-17T15:56:31Z)
+otelcol-contrib version 0.165.0
+otelcol-contrib version 0.167.0

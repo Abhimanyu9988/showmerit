@@ -144,6 +144,7 @@ Things to plan for:
 
 - I capped the retry interval at 5 s in all three configs so drains were comparable. The default is 30 s, so with defaults a drain can take longer.
 - A queue sized in spans uses more memory. I didn't measure memory here.
+- This lab exports over HTTP. If you export over gRPC, also give the batch a `max_size`: in a later lab, the same queue settings over gRPC [lost 8,200 of 12,000 spans after an outage](https://showmerit.com/abhimanyu/articles/opentelemetry-collector-restarts-mid-outage-file-storage/#exporting-over-grpc-cap-the-batch-too), and a `max_size` brought that to 0.
 - This is one load shape (many small requests) and one outage length, two runs each.
 - A queue on disk (`file_storage`) also survives a Collector restart. That's a separate change I didn't test here.
 - If you're upgrading the Splunk OTel Collector to 0.165 too, charts built on `disk_ops.total` need a new query. In another lab I checked [what replaces disk_ops.total](https://showmerit.com/abhimanyu/articles/splunk-otel-collector-0-165-keep-disk-ops-total-charts-same/).

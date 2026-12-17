@@ -1,0 +1,21 @@
+version  case                                lost of accepted, per repeat
+0.165.0  grpc-batch-restart                  8200 of 12000   8200 of 12000
+0.165.0  grpc-batch-no-restart               8200 of 12000   8200 of 12000
+0.165.0  grpc-batch-memory-no-restart        8200 of 12000   8200 of 12000
+0.165.0  grpc-max-items-restart              0 of 12000   0 of 12000
+0.165.0  grpc-max-items-no-restart           0 of 12000   0 of 12000
+0.165.0  grpc-max-bytes-restart              0 of 12000   0 of 12000
+0.165.0  grpc-max-bytes-no-restart           0 of 12000   0 of 12000
+0.165.0  grpc-batch-restart-backend-64-mib   0 of 12000   0 of 12000
+0.165.0  grpc-no-batch-restart               0 of 12000   0 of 12000
+0.165.0  http-batch-restart                  0 of 12000   0 of 12000
+0.167.0  grpc-batch-restart                  8200 of 12000   8200 of 12000
+0.167.0  grpc-batch-no-restart               8200 of 12000   8200 of 12000
+0.167.0  grpc-batch-memory-no-restart        8200 of 12000   8200 of 12000
+0.167.0  grpc-max-items-restart              0 of 12000   0 of 12000
+0.167.0  grpc-max-items-no-restart           0 of 12000   0 of 12000
+0.167.0  grpc-max-bytes-restart              0 of 12000   0 of 12000
+0.167.0  grpc-max-bytes-no-restart           0 of 12000   0 of 12000
+0.167.0  grpc-batch-restart-backend-64-mib   0 of 12000   0 of 12000
+0.167.0  grpc-no-batch-restart               0 of 12000   0 of 12000
+0.167.0  http-batch-restart                  0 of 12000   0 of 12000
