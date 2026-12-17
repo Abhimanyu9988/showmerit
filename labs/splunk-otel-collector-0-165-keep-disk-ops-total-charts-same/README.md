@@ -1,6 +1,6 @@
 # Keep your disk_ops.total charts on Splunk OTel Collector 0.165: 0.164 and 0.165 side by side on one EKS node
 
-Read the write-up: [Splunk OTel Collector 0.165: Keep disk_ops.total Charts, Same Numbers](https://showmerit.com/abhimanyu/articles/splunk-otel-collector-0-165-keep-disk-ops-total-charts-same/)
+Read the write-up: [Splunk OTel Collector 0.165: Keep disk_ops.total Charts, Same Numbers](https://showmerit.com/abhimanyu/articles/splunk-otel-collector-0-165-keep-disk-ops-total-charts-same/) I work at Splunk, part of Cisco.
 
 The Splunk OTel Collector 0.165 (the Splunk OTel Collector chart 0.165.0 ships 0.165.1) reports disk activity as the
 OpenTelemetry-native `system.disk.operations`: an upstream change to the signalfx exporter's default translation rules

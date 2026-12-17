@@ -1,6 +1,6 @@
 # One Helm value puts running Java services on EKS onto the Splunk APM map
 
-Read the write-up: [One Helm Value Puts Running Java Services on EKS onto the Splunk APM Map](https://showmerit.com/abhimanyu/articles/one-helm-value-puts-running-java-services-on-eks-onto-the/)
+Read the write-up: [One Helm Value Puts Running Java Services on EKS onto the Splunk APM Map](https://showmerit.com/abhimanyu/articles/one-helm-value-puts-running-java-services-on-eks-onto-the/) I work at Splunk, part of Cisco.
 
 ## What it shows
 

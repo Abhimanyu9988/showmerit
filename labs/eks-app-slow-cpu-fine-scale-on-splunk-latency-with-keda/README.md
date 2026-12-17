@@ -1,6 +1,6 @@
 # Scale an EKS app on request latency from Splunk, not CPU, with KEDA
 
-Read the write-up: [EKS App Slow, CPU Fine? Scale on Splunk Latency with KEDA](https://showmerit.com/abhimanyu/articles/eks-app-slow-cpu-fine-scale-on-splunk-latency-with-keda/)
+Read the write-up: [EKS App Slow, CPU Fine? Scale on Splunk Latency with KEDA](https://showmerit.com/abhimanyu/articles/eks-app-slow-cpu-fine-scale-on-splunk-latency-with-keda/) I work at Splunk, part of Cisco.
 
 ## What it shows
 

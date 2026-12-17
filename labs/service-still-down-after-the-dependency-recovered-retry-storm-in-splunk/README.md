@@ -1,6 +1,6 @@
 # Retry storm after a slowdown, seen in Splunk APM
 
-Read the write-up: [Service Still Down After the Dependency Recovered? See the Retry Storm in Splunk](https://showmerit.com/abhimanyu/articles/service-still-down-after-the-dependency-recovered-retry-storm-in-splunk/)
+Read the write-up: [Service Still Down After the Dependency Recovered? See the Retry Storm in Splunk](https://showmerit.com/abhimanyu/articles/service-still-down-after-the-dependency-recovered-retry-storm-in-splunk/) I work at Splunk, part of Cisco.
 
 Two Python services on EKS: `orders` takes an order and calls `inventory` over HTTP with a 500 ms timeout. Both run with
 zero-code OpenTelemetry (`opentelemetry-instrument`) and send traces to the Splunk OTel Collector. `inventory` has 4 worker

@@ -1,6 +1,6 @@
 # Why AI agents burn tokens: every step of a Grok agent and the task's total cost in Splunk APM
 
-Read the write-up: [See Where an AI Agent's Tokens Go: Every Grok Step in One Splunk APM Trace](https://showmerit.com/abhimanyu/articles/see-where-an-ai-agent-s-tokens-go-every-grok-step-in-one/)
+Read the write-up: [See Where an AI Agent's Tokens Go: Every Grok Step in One Splunk APM Trace](https://showmerit.com/abhimanyu/articles/see-where-an-ai-agent-s-tokens-go-every-grok-step-in-one/) I work at Splunk, part of Cisco.
 
 An AI agent answers a question by calling the model, running the tools it asks for, and calling the model again with everything so
 far, until it can answer. This lab runs a small agent on EKS that answers one on-call question with grok-4.7 and three tools, traces

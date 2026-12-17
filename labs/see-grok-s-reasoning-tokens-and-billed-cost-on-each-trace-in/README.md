@@ -1,6 +1,6 @@
 # What each Grok call costs: reasoning tokens and billed cost on OpenTelemetry traces in Splunk APM
 
-Read the write-up: [See Grok's Reasoning Tokens and Billed Cost on Each Trace in Splunk APM](https://showmerit.com/abhimanyu/articles/see-grok-s-reasoning-tokens-and-billed-cost-on-each-trace-in/)
+Read the write-up: [See Grok's Reasoning Tokens and Billed Cost on Each Trace in Splunk APM](https://showmerit.com/abhimanyu/articles/see-grok-s-reasoning-tokens-and-billed-cost-on-each-trace-in/) I work at Splunk, part of Cisco.
 
 grok-4.7 reasons before it answers, and xAI bills those reasoning tokens. This lab calls the Grok API from a small Python
 app on EKS, traces every call with the official OpenTelemetry OpenAI instrumentation, and compares, call by call, what

@@ -1,6 +1,6 @@
 # What Splunk APM stores for an S3 presigned URL: OpenTelemetry Python 0.66b2 vs 0.66b3
 
-Read the write-up: [Presigned S3 URLs in Splunk APM: What OpenTelemetry Python 0.66b3 Redacts](https://showmerit.com/abhimanyu/articles/presigned-s3-urls-in-splunk-apm-what-opentelemetry-python-0/)
+Read the write-up: [Presigned S3 URLs in Splunk APM: What OpenTelemetry Python 0.66b3 Redacts](https://showmerit.com/abhimanyu/articles/presigned-s3-urls-in-splunk-apm-what-opentelemetry-python-0/) I work at Splunk, part of Cisco.
 
 An S3 presigned URL carries its authorization in the query string: `X-Amz-Credential` (the access key ID), `X-Amz-Signature`
 and, with temporary credentials, `X-Amz-Security-Token`. OpenTelemetry Python contrib 1.45.3/0.66b3 (1 Dec 2026) adds those three

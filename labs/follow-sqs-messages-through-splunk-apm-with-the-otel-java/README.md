@@ -1,6 +1,6 @@
 # Follow SQS messages through Splunk APM with the OTel Java agent and zero code
 
-Read the write-up: [Follow SQS Messages Through Splunk APM With the OTel Java Agent, Zero Code](https://showmerit.com/abhimanyu/articles/follow-sqs-messages-through-splunk-apm-with-the-otel-java/)
+Read the write-up: [Follow SQS Messages Through Splunk APM With the OTel Java Agent, Zero Code](https://showmerit.com/abhimanyu/articles/follow-sqs-messages-through-splunk-apm-with-the-otel-java/) I work at Splunk, part of Cisco.
 
 ## What it shows
 

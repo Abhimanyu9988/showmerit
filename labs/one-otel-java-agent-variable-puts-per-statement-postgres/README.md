@@ -1,6 +1,6 @@
 # One OTel Java Agent Variable Puts Per-Statement Postgres Metrics in Splunk (db.client.operation.duration)
 
-Read the write-up: [One OTel Java Agent Variable Puts Per-Statement Postgres Metrics in Splunk](https://showmerit.com/abhimanyu/articles/one-otel-java-agent-variable-puts-per-statement-postgres/)
+Read the write-up: [One OTel Java Agent Variable Puts Per-Statement Postgres Metrics in Splunk](https://showmerit.com/abhimanyu/articles/one-otel-java-agent-variable-puts-per-statement-postgres/) I work at Splunk, part of Cisco.
 
 ## The setting, and the check behind it
 
