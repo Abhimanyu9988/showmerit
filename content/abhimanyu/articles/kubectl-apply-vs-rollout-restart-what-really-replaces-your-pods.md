@@ -1,8 +1,6 @@
 ---
 title: 'kubectl apply vs kubectl rollout restart: 9 Steps on One Kubernetes Deployment, 5 Replaced Every Pod'
-description: On a throwaway Kubernetes 1.34 cluster, 5 of 9 steps on one Deployment replaced all 3 pods, exactly the ones
-  that changed the pod template. Re-applying an unchanged Git file after a tool patched the Deployment replaced every pod and reset
-  the one env var Git declares; kubectl diff showed that line first.
+description: 'kubectl apply vs rollout restart on one Kubernetes Deployment: 5 of 9 steps replaced all 3 pods, each time because the pod template changed.'
 date: '2026-12-04'
 linkedin_date: '2026-12-04'
 author: Abhimanyu Bajaj
@@ -83,6 +81,7 @@ the apply.
 - A ConfigMap change never rolled pods; a checksum annotation in the pod template did.
 
 New to this? Here's a one-minute explainer first: **[When does kubectl apply restart pods? (YouTube Short)](https://youtube.com/shorts/cOX0hNDJz7k)**.
+Or read the plain-words page on [how to update a pod in Kubernetes](https://showmerit.com/explained/when-does-kubectl-apply-restart-pods/).
 
 ## How the lab works
 
@@ -210,6 +209,24 @@ option runs `kubectl apply --server-side --force-conflicts`, and its default is 
 ([Argo CD sync options](https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/)). I didn't run Argo CD in this
 lab.
 
+## What is the difference between kubectl replace and kubectl apply?
+
+`kubectl replace` swaps the live spec for the one in your file, so anything missing from the file is dropped
+([Kubernetes docs](https://kubernetes.io/docs/concepts/overview/working-with-objects/object-management/)). `kubectl apply`
+keeps fields your file never declared: in this lab the installer's init container, volume and `_JAVA_OPTIONS` survived it. I didn't
+run `kubectl replace` here.
+
+## Does kubectl apply update running pods?
+
+It updates the Deployment, and the pods are replaced only when the pod template changed. In this lab a new image replaced
+all 3 pods. The same file applied twice in a row, or a new annotation on the Deployment itself, replaced none.
+
+## Does kubectl rollout restart pick up changes from my file?
+
+No. It replaces the pods using the spec that's already in the cluster. In this lab all 3 pods were new and
+still had `JAVA_TOOL_OPTIONS=-Xmx256m`, the value the live spec had before the restart. To bring in a change from your file,
+use `kubectl apply`.
+
 ## What to take from it
 
 - **Keep settings another tool owns out of your Git files.** In the lab, the variable Git didn't declare (`_JAVA_OPTIONS`) survived every apply; the one Git declared was reset each time.
@@ -231,6 +248,7 @@ in `evidence/local/`. `run.sh` alone runs against your current kubectl context, 
 
 ## What I didn't test
 
+- `kubectl replace`: what I say about it comes from the Kubernetes docs.
 - A real agent or JVM: the installer is a stand-in patch, and nothing reads `JAVA_TOOL_OPTIONS`.
 - Argo CD or any other GitOps tool: only `kubectl apply`, client-side and server-side.
 - Rollouts that stall or overlap: every step here finished with one ReplicaSet holding the pods.
@@ -257,6 +275,7 @@ Everything above runs from these files. Open any of them to copy it, or clone th
 
 ## Sources
 
+- [Kubernetes: object management, including `kubectl replace`](https://kubernetes.io/docs/concepts/overview/working-with-objects/object-management/)
 - [Kubernetes: declarative management of objects using configuration files](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/)
 - [Kubernetes: Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 - [Kubernetes: server-side apply conflicts](https://kubernetes.io/docs/reference/using-api/server-side-apply/#conflicts)
