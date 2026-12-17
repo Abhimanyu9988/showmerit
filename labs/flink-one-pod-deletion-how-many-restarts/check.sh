@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# How many restarts does Flink count when ONE TaskManager pod is deleted, and why? Same Flink settings and job as the
+# lab in ../count-flink-restarts-in-splunk-with-opentelemetry-3-pod, on a throwaway kind cluster. No cloud, no Splunk.
+# Each arm: a fresh session cluster, the StateMachine job, KILLS deletions, 30 s of quiet after each recovery.
+# ARMS is a list of name|image|restart delay|receiver(0/1)|extra JobManager setting.
+set -euo pipefail
+cd "$(dirname "$0")"
+SRC=../count-flink-restarts-in-splunk-with-opentelemetry-3-pod/k8s
+OUT=${OUT:-evidence/local}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
+KILLS=${KILLS:-4}
+OTEL=otel/opentelemetry-collector-contrib:0.167.0
+ARMS=${ARMS:-"flink1-5s|flink:1.20-java17|5 s|0|
+flink1-5s-receiver|flink:1.20-java17|5 s|1|"}
+CLUSTER=flink-restarts; API=http://localhost:18081; PF=
+cleanup() { [ -n "$PF" ] && kill "$PF" 2>/dev/null; kind delete cluster --name $CLUSTER >/dev/null 2>&1 || true; }
+trap cleanup EXIT; cleanup
+kind create cluster --name $CLUSTER --wait 120s >/dev/null 2>&1
+NODE=$(kubectl get nodes -o jsonpath='{.items[0].metadata.name}')
+{ kind version; kubectl version -o json | jq -r '"server " + .serverVersion.gitVersion'; nproc; free -g | sed -n 2p; } | tee "$OUT/versions.txt"
+for i in $(echo "$ARMS" | cut -d'|' -f2 | sort -u) "$OTEL"; do
+  docker pull -q "$i" >/dev/null; echo "$i $(docker image inspect "$i" --format '{{index .RepoDigests 0}}')" | tee -a "$OUT/versions.txt"
+  docker save "$i" | docker exec -i $CLUSTER-control-plane ctr -n k8s.io images import - >/dev/null
+done
+get() { curl -fsS --max-time 5 "$API$1" 2>/dev/null; }
+field() { get "/jobs/$JID/metrics?get=numRestarts" | jq -r '.[0].value // "na"' || echo na; }
+recovered() { get "/jobs/$JID" | jq -e '.state=="RUNNING" and ([.vertices[].status]|all(.=="RUNNING"))' >/dev/null; }
+ckpt() { get "/jobs/$JID/checkpoints" | jq -r '.latest.completed.id // 0'; }
+
+run_arm() {
+  local name=$1 image=$2 delay=$3 receiver=$4 extra=$5 d="$OUT/$1" n before c0 k i pod
+  mkdir -p "$d"
+  kubectl delete ns demo --ignore-not-found --wait=true >/dev/null 2>&1
+  sed -e "s/APP_NODE/$NODE/" -e "s#flink:1.20-java17#$image#" -e "s/fixed-delay.delay: 5 s/fixed-delay.delay: $delay/" \
+      -e "s/^\( *\)execution.checkpointing.interval: 5 s/&\n\1web.exception-history-size: 200${extra:+\n\1$extra}/" "$SRC/10-app.yaml" > "$d/app.yaml"
+  kubectl apply -f "$d/app.yaml" >/dev/null
+  kubectl -n demo wait deploy --all --for=condition=Available --timeout=180s >/dev/null
+  kubectl -n demo port-forward svc/flink-jobmanager 18081:8081 >/dev/null 2>&1 & PF=$!
+  for i in $(seq 1 60); do [ "$(get /overview | jq -r '."slots-total"' 2>/dev/null)" = 2 ] && break; sleep 2; done
+  get /config | jq -r '"flink " + ."flink-version"' | tee "$d/flink-version.txt"
+  kubectl -n demo exec deploy/flink-jobmanager -- flink run -d -p 2 /opt/flink/examples/streaming/StateMachineExample.jar >"$d/submit.log" 2>&1 || { cat "$d/submit.log"; return 1; }
+  JID=$(get /jobs | jq -r '.jobs[0].id')
+  get /jobmanager/config | jq -r '.[]|select(.key|test("restart-strategy|exception-history|checkpointing.interval|heartbeat|slot"))|"\(.key)=\(.value)"' > "$d/config.txt"
+  for i in $(seq 1 60); do recovered && [ "$(ckpt)" -ge 2 ] && break; sleep 2; done
+  if [ "$receiver" = 1 ]; then
+    sed -e "s/APP_NODE/$NODE/" -e "s/LAB_ENV/kind/g" -e "s#otel/opentelemetry-collector-contrib:0.165.0#$OTEL#" -e 's/exporters: \[otlphttp\]/exporters: [debug]/' \
+        -e 's/^\( *\)otlphttp:/\1debug:/' -e 's/^\( *\)endpoint: http:\/\/${env:HOST_IP}:4318/\1verbosity: detailed/' "$SRC/30-collector.yaml" > "$d/collector.yaml"
+    kubectl apply -f "$d/collector.yaml" >/dev/null; kubectl -n demo rollout status deploy/flink-otel --timeout=120s >/dev/null
+  fi
+  sleep 30
+  ( while :; do t=$(date +%s.%1N); echo "$t $(get "/jobs/$JID" | jq -r '.state' || echo unreachable) restarts=$(field) tms=$(get /taskmanagers | jq -r '[.taskmanagers[].id]|join(",")')"; sleep 1; done > "$d/rest.log" 2>/dev/null ) & local W=$!
+  kubectl -n demo get pods -l app=flink-taskmanager -w --output-watch-events -o json 2>/dev/null | jq -c --unbuffered '{at:(now*10|floor/10),type,pod:.object.metadata.name,ip:.object.status.podIP,deleting:(.object.metadata.deletionTimestamp!=null),phase:.object.status.phase,started:.object.status.containerStatuses[0].state.running.startedAt,ended:.object.status.containerStatuses[0].state.terminated.finishedAt,exit:.object.status.containerStatuses[0].state.terminated.exitCode}' > "$d/pods.jsonl" & local PW=$!
+  echo -e "deletion\tat\tpod\trestarts_before" > "$d/kills.tsv"
+  for k in $(seq 1 "$KILLS"); do
+    before=$(field); pod=$(kubectl -n demo get pods -l app=flink-taskmanager --field-selector=status.phase=Running -o json | jq -r '[.items[]|select(.metadata.deletionTimestamp==null)][0].metadata.name')
+    c0=$(ckpt); echo -e "$k\t$(date +%s.%3N)\t$pod\t$before" >> "$d/kills.tsv"
+    kubectl -n demo delete pod "$pod" --wait=false >/dev/null
+    for i in $(seq 1 90); do sleep 2; recovered && [ "$(ckpt)" -gt "$(( c0 + 1 ))" ] && break; done
+    sleep 30
+  done
+  echo -e "end\t$(date +%s.%3N)\t-\t$(field)" >> "$d/kills.tsv"
+  get "/jobs/$JID/exceptions?maxExceptions=200" > "$d/exceptions.json"
+  kubectl -n demo logs deploy/flink-jobmanager --tail=-1 > "$d/jobmanager.log" 2>&1
+  [ "$receiver" = 1 ] && kubectl -n demo logs deploy/flink-otel --tail=-1 2>&1 | awk '/Name: flink.job.restart.count/{f=1} f&&/Value:/{print $2; f=0}' | uniq -c > "$d/receiver-restart-count.txt"
+  kill $W $PW $PF 2>/dev/null || true; PF=
+}
+while IFS='|' read -r name image delay receiver extra; do
+  [ -n "$name" ] || continue
+  echo "== $name"; run_arm "$name" "$image" "$delay" "$receiver" "$extra" < /dev/null
+  python3 analyze.py "$OUT/$name" | tee "$OUT/$name/timeline.txt"
+done <<< "$ARMS"
+python3 analyze.py --summary "$OUT" | tee "$OUT/summary.tsv"
