@@ -1,5 +1,7 @@
 # A Bitcoin Core node that is "up" but has stopped following the chain
 
+Read the write-up: [Bitcoin Core Node 12 Blocks Behind and Still "Healthy": Catch It with the OpenTelemetry Collector](https://showmerit.com/abhimanyu/articles/monitor-a-bitcoin-core-node-with-the-opentelemetry-collector/)
+
 A no-cloud lab: two Bitcoin Core 31.1 nodes on a private regtest chain, one Prometheus exporter per node
 ([jvstein/bitcoin-prometheus-exporter](https://github.com/jvstein/bitcoin-prometheus-exporter) v0.9.0) and one
 OpenTelemetry Collector (contrib 0.165.0) scraping both every 5 s. No real bitcoin, nothing leaves your machine.

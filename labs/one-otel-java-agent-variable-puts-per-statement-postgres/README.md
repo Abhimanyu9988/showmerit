@@ -1,5 +1,7 @@
 # One OTel Java Agent Variable Puts Per-Statement Postgres Metrics in Splunk (db.client.operation.duration)
 
+Read the write-up: [One OTel Java Agent Variable Puts Per-Statement Postgres Metrics in Splunk](https://showmerit.com/abhimanyu/articles/one-otel-java-agent-variable-puts-per-statement-postgres/) I work at Splunk, part of Cisco.
+
 ## The setting, and the check behind it
 
 `OTEL_SEMCONV_STABILITY_OPT_IN=database` turns on `db.client.operation.duration`. Splunk holds up to 36 dimensions per series, and on EKS the Collector adds cloud and host attributes, so the run measures whether the series from that one setting is stored.

@@ -1,5 +1,7 @@
 # Follow SQS messages through Splunk APM with the OTel Java agent and zero code
 
+Read the write-up: [Follow SQS Messages Through Splunk APM With the OTel Java Agent, Zero Code](https://showmerit.com/abhimanyu/articles/follow-sqs-messages-through-splunk-apm-with-the-otel-java/) I work at Splunk, part of Cisco.
+
 ## What it shows
 
 Two Spring Boot services run on EKS and exchange messages over a real Amazon SQS queue. `orders` sends each order with `SqsTemplate`, and `fulfilment` handles it with `@SqsListener`. Both use the same jar on the same image, and neither has any tracing code.

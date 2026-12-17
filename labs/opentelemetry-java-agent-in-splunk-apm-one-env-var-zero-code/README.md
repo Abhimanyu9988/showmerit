@@ -1,5 +1,7 @@
 # Every signal the OTel Java agent gives you in Splunk, with zero code
 
+Read the write-up: [OpenTelemetry Java Agent in Splunk APM: One Env Var, Zero Code, Full Service Map](https://showmerit.com/abhimanyu/articles/opentelemetry-java-agent-in-splunk-apm-one-env-var-zero-code/) I work at Splunk, part of Cisco.
+
 ## What it shows
 
 A small Spring Boot system runs on EKS: `orders` calls `inventory`, and `inventory` reads Postgres. Both use the same jar on the same image.

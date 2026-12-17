@@ -1,5 +1,7 @@
 # One Helm value puts running Java services on EKS onto the Splunk APM map
 
+Read the write-up: [One Helm Value Puts Running Java Services on EKS onto the Splunk APM Map](https://showmerit.com/abhimanyu/articles/one-helm-value-puts-running-java-services-on-eks-onto-the/) I work at Splunk, part of Cisco.
+
 ## What it shows
 
 Two Spring Boot services on Java 21 run on EKS: `orders` calls `inventory` on another node, and `inventory` reads Postgres. A third node runs only the load. In the before state, neither service has any OpenTelemetry instrumentation or setting.

@@ -1,5 +1,7 @@
 # Put an EKS app behind an ALB and watch ingress health
 
+Read the write-up: [From Broken Ingress to Healthy ALB: An EKS and Splunk Hands-On Lab](https://showmerit.com/abhimanyu/articles/from-broken-ingress-to-healthy-alb-an-eks-and-splunk-hands/) I work at Splunk, part of Cisco.
+
 This lab builds a small EKS cluster and exposes a web service through an Application Load Balancer. The AWS Load Balancer Controller creates the ALB. The lab then shows ingress health with `curl`, ALB target health, controller logs and Splunk Observability Cloud metrics.
 
 ## What gets built

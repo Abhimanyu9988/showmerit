@@ -1,5 +1,7 @@
 # Tokens and health checks in traces, handled in the Collector with OTTL
 
+Read the write-up: [Mask Tokens and Drop Health Check Spans With OTTL Before They Reach Splunk](https://showmerit.com/abhimanyu/articles/mask-tokens-and-drop-health-check-spans-with-ottl-before/) I work at Splunk, part of Cisco.
+
 Two Python services on EKS: `orders` takes an order and reserves stock from `inventory`. The caller sends a customer token
 in the query string (`POST /orders/<n>?token=...`), and orders passes it on the same way (`GET /reserve/<n>?token=...`).
 Both run with zero-code OpenTelemetry (`opentelemetry-instrument`, 0.66b2) with `OTEL_SEMCONV_STABILITY_OPT_IN=http/dup`,

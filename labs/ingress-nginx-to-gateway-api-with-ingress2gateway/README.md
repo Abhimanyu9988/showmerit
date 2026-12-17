@@ -1,5 +1,7 @@
 # Ingress NGINX to Gateway API with ingress2gateway, compared request by request
 
+Read the write-up: [Ingress NGINX to Gateway API with ingress2gateway 1.2: 17 of 23 Requests Matched, and a One-Rule Fix for Rewrites](https://showmerit.com/abhimanyu/articles/ingress-nginx-to-gateway-api-with-ingress2gateway/)
+
 Ingress NGINX was retired in March 2026, and SIG Network's ingress2gateway converts Ingress objects (with their
 `nginx.ingress.kubernetes.io/*` annotations) into Gateway API objects. This lab checks the converted routes by
 behaviour, not by YAML: it runs Ingress NGINX and Envoy Gateway side by side in one kind cluster and sends both the
