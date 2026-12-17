@@ -62,7 +62,8 @@ run_arm() {
   kubectl -n demo get pods -l app=flink-taskmanager -w --output-watch-events -o json 2>/dev/null | jq -c --unbuffered '{at:(now*10|floor/10),type,pod:.object.metadata.name,ip:.object.status.podIP,deleting:(.object.metadata.deletionTimestamp!=null),phase:.object.status.phase,started:.object.status.containerStatuses[0].state.running.startedAt,ended:.object.status.containerStatuses[0].state.terminated.finishedAt,exit:.object.status.containerStatuses[0].state.terminated.exitCode}' > "$d/pods.jsonl" & local PW=$!
   echo -e "deletion\tat\tpod\trestarts_before" > "$d/kills.tsv"
   for k in $(seq 1 "$KILLS"); do
-    before=na; until [[ $before =~ ^[0-9]+$ ]]; do before=$(field); done pod=$(kubectl -n demo get pods -l app=flink-taskmanager --field-selector=status.phase=Running -o json | jq -r '[.items[]|select(.metadata.deletionTimestamp==null)][0].metadata.name')
+    before=na; until [[ $before =~ ^[0-9]+$ ]]; do before=$(field); done
+    pod=$(kubectl -n demo get pods -l app=flink-taskmanager --field-selector=status.phase=Running -o json | jq -r '[.items[]|select(.metadata.deletionTimestamp==null)][0].metadata.name')
     c0=$(ckpt)
     echo -e "$k\t$(date +%s.%3N)\t$pod\t$before" >> "$d/kills.tsv"
     [ "$mode" = delete ] || docker exec $CLUSTER-control-plane sh -c 'kill -9 $(pgrep -f "[T]askManagerRunner")'
