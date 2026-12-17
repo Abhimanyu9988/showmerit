@@ -164,6 +164,10 @@ Step 6 set `kubectl.kubernetes.io/restartedAt` under `spec.template.metadata`, a
 replaced. The new pods still had `JAVA_TOOL_OPTIONS=-Xmx256m`: a restart re-creates pods from the spec as it is. The
 annotation on the Deployment's own metadata wasn't touched.
 
+A new pod also starts without anything the old one held only in memory. In another lab I deleted an OpenTelemetry
+Collector pod during an outage and counted
+[what its in-memory queue lost, and what a queue on disk kept](https://showmerit.com/abhimanyu/articles/opentelemetry-collector-restarts-mid-outage-file-storage/).
+
 At step 7 the Git file was applied again. It never declared `restartedAt`, so the value stayed, and no pod moved.
 
 ## kubectl scale and a file without replicas
