@@ -195,7 +195,8 @@ Two things to know before you upgrade:
 
 ## What you can do now
 
-- **Upgrade.** 3.5.12 or newer, or 3.6.6 or newer. On 17 December the newest tags were 3.5.13 and 3.6.7, and both passed here.
+- **Upgrade.** 3.5.12 or newer, or 3.6.6 or newer. On 17 December the newest tags were 3.5.13 and 3.6.7, and neither went Degraded
+  during a rollout here.
 - **Can't upgrade yet, and you alert on Degraded?** Only alert when an app stays Degraded for more than 2 minutes, the same
   window the upstream fix uses. In this lab no Degraded window lasted longer than 43 seconds, across all four configs (the longest outside 3.5.10 was 30.1 s). (Not tested with Argo CD
   Notifications here.)
