@@ -1,6 +1,6 @@
 ---
 title: 'AWS Emulator in Docker Compose: Why https://aws:9297 Fails, What Works'
-description: 'AWS Emulator in Docker Compose: https://aws:9297 failed 15 of 15 checks from another container. One network_mode line passed all 15, with TLS checks on.'
+description: 'AWS Emulator in Docker Compose: https://aws:9297 failed 15 of 15 checks. network_mode "service:aws" passed all 15 with TLS checks on.'
 date: '2026-12-15'
 linkedin_date: '2026-12-15'
 author: Abhimanyu Bajaj
@@ -94,7 +94,7 @@ Add `network_mode: "service:aws"` to the test service, where `aws` is the emulat
 
 ## Has a newer AWS Emulator version fixed this?
 
-Not in 1.0.1299, released on 17 December 2026. I ran the same 75 checks on it that day, on two GitHub runners ([run 50119856560](https://github.com/Abhimanyu9988/showmerit/actions/runs/50119856560), [output](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/aws-emulator-docker-compose-service-name-tls/evidence/2026-12-17-emulator-1.0.1299)), and each check passed or failed exactly as it did on 1.0.1166:
+Not in 1.0.1299, released on 17 December 2026. I ran the same 75 checks on it that day, on two GitHub runners ([run 50119856560](https://github.com/Abhimanyu9988/showmerit/actions/runs/50119856560), [output](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/aws-emulator-docker-compose-service-name-tls/evidence/2026-12-17-emulator-1.0.1299)), and each check passed or failed exactly as it did on 1.0.1166.
 
 | Setup | 1.0.1166 (9 Dec) | 1.0.1299 (17 Dec) |
 |---|---|---|

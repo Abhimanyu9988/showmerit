@@ -1,6 +1,6 @@
 ---
 title: 'Terraform AWS Provider 6.23.0 on AWS Emulator: Why aws_s3_bucket Fails'
-description: 'Terraform aws_s3_bucket fails on AWS Emulator with AWS provider 6.23.0 and 6.75.0, and the bucket stays behind. 6.22.0 worked, and so did one workaround.'
+description: 'Terraform aws_s3_bucket fails on AWS Emulator with AWS provider 6.23.0 and 6.75.0, and the bucket stays. 6.22.0 worked, and so did a test-only workaround.'
 date: '2026-12-08'
 linkedin_date: '2026-12-08'
 author: Abhimanyu Bajaj
@@ -218,7 +218,8 @@ local emulator, and never against AWS.
   and I timed the [AWS CLI v2 Rust preview](https://showmerit.com/abhimanyu/articles/aws-cli-v2-rust-preview-s3-cp-sync-native-vs-python/) on AWS Emulator.
 - **Follow [issue 56](https://github.com/aws/aws-emulator/issues/56)** for a fix in the emulator itself. It was still
   open on 17 December 2026.
-- **Running the emulator as its own container?** Calling it by service name fails too, for a different reason. I tested
+- **Running the emulator as its own container?** With certificate checks on, calling it by service name fails
+  too, for a different reason. I tested
   [five Docker Compose setups for AWS Emulator](https://showmerit.com/abhimanyu/articles/aws-emulator-docker-compose-service-name-tls/).
 
 ## Try it yourself
