@@ -14,9 +14,9 @@ lab_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/aws-emulator-
 evidence_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/aws-emulator-restart-persistence/evidence
 laptop_text: Builds a container with AWS Emulator, AWS CLI v2 and the emupersist proxy, stops, kills, restarts, idles and
   pauses it, then times three ways to have the data again, and deletes everything. Free, no AWS account. Needs Docker;
-  about 7 minutes on a GitHub runner.
+  6 to 7 minutes on a GitHub runner.
 linkedin: |-
-  I put AWS Emulator's folder on a Docker volume and restarted it.
+  I gave AWS Emulator a Docker volume, then restarted it.
   Bucket, queue and table: all gone.
 
   The volume only holds its certificate, its keys and its config. The data lives in memory, and AWS's guide says so.
@@ -30,7 +30,7 @@ linkedin: |-
   ↳ Copying S3 and DynamoDB to files and back: about 4 seconds to put back. It doesn't cover the queue.
   ↳ emupersist, a small open-source proxy that records your writes and replays them: back in about 4 seconds, queue included, even after docker kill. It's new and it isn't from AWS, so test data only.
 
-  My pick is the seed script. It's the only one you can read in a pull request.
+  My pick is the seed script. A colleague can read it in a pull request.
 
   Scripts and logs: https://showmerit.com/abhimanyu/articles/aws-emulator-restart-persistence/
 
@@ -43,9 +43,9 @@ I had a bucket, a queue and a table in [AWS Emulator](https://github.com/aws/aws
 volume. Then I restarted the container:
 
 ```text
-An error occurred (NoSuchBucket) when calling the ListObjectsV2 operation: The specified bucket does not exist
-An error occurred (AWS.SimpleQueueService.NonExistentQueue) when calling the GetQueueUrl operation: The specified queue does not exist.
-An error occurred (ResourceNotFoundException) when calling the Scan operation: Requested resource not found
+aws: [ERROR]: An error occurred (NoSuchBucket) when calling the ListObjectsV2 operation: The specified bucket does not exist
+aws: [ERROR]: An error occurred (AWS.SimpleQueueService.NonExistentQueue) when calling the GetQueueUrl operation: The specified queue does not exist.
+aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the Scan operation: Requested resource not found
 ```
 
 The volume worked fine. There was just no data on it to keep. The emulator holds your resources in memory, and
@@ -89,7 +89,7 @@ I kept a copy of the old keys and the old certificate, and used each one after t
 
 ```text
 old keys:         An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.
-old certificate:  SSL validation failed for https://127.0.0.1:9297/ [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate
+old certificate:  SSL validation failed for https://127.0.0.1:9297/ [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1152)
 ```
 
 If your app was working a minute ago and now says one of these, check whether the emulator restarted. Point your settings
@@ -101,7 +101,7 @@ emulator runs in its own container, [the certificate has one more catch](/abhima
 This is the one I'd use. The same script that made the data the first time made it again after the restart, in 9.3
 seconds on one runner and 7.0 on the other. The result was complete, queue included.
 
-It's also the only way where a colleague can read in a pull request what your test data is. If your tests already use
+A colleague can also read in a pull request what your test data is. If your tests already use
 Terraform, that can be your script for the resources;
 [here's how S3 buckets behave with it on the emulator](/abhimanyu/articles/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/).
 
@@ -129,7 +129,7 @@ restart, so it's no use after a crash.
 
 [emupersist](https://github.com/beansandroasters/emupersist) is a small open-source proxy. It starts the emulator for you,
 writes every request that changes something to a file, and sends them all again the next time it starts. I built it from a
-fixed commit (you need Rust 1.89 or newer and a C compiler) and ran it like this, with `/journal` on a volume:
+fixed commit (you need Rust and a C compiler) and ran it like this, with `/journal` on a volume:
 
 ```bash
 cargo install --locked --git https://github.com/beansandroasters/emupersist --rev 255ef4ec4d12d16de6f119be662bc18aa7949663
@@ -147,7 +147,10 @@ Know what you're getting before you use it:
 - It's very young. It had 1 star when I looked, there's no release to download, and it isn't from AWS.
 - It turns the emulator's signature check off, and your clients talk to it over plain HTTP.
 - The file holds your requests as they were sent, so use test values only. It never shrinks: 118 requests took 14 MB here.
-- Its README says `emupersist run` is for Linux. On macOS and Windows the emulator itself runs in Docker; this lab ran both in one Linux container.
+- Timers start again at each replay: its README says SQS retention and DynamoDB TTL count from the start, not from when
+  you wrote the data.
+- Its README says `emupersist run` can't start the emulator on macOS and Windows, because AWS's guide runs it in Docker
+  there. This lab ran both in one Linux container.
 
 ## Which one to use
 
@@ -183,6 +186,6 @@ cd showmerit/labs/aws-emulator-restart-persistence
 bash check.sh
 ```
 
-About 7 minutes on a GitHub runner, most of it building the image and waiting out the pause. No AWS account. I tested S3, SQS and DynamoDB with AWS
+It took 6 and 7 minutes on GitHub runners, more than half of it building the image and waiting out the pause. No AWS account. I tested S3, SQS and DynamoDB with AWS
 CLI v2 on x86-64; other services, SDKs, big data sets and a real reboot weren't part of it. Both runs' output is in
 [`evidence/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/aws-emulator-restart-persistence/evidence).
