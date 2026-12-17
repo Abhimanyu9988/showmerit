@@ -53,7 +53,7 @@ linkedin: 'Your Flink job says RUNNING. Your pods look healthy.
 
 I deleted a Flink TaskManager pod five times on EKS, in two phases. In the first two deletions, Flink restarted the job and reported RUNNING again about 5 seconds later, Kubernetes had a new pod Ready in 2 seconds, and **the Kubernetes metrics in Splunk Observability Cloud didn't move**: available replicas 1 in every 10 s point, container restarts 0.
 
-*Updated 17 December 2026: I tested two things this article had left open, on Flink 1.20.6 and 2.3.1, without AWS or Splunk. When a TaskManager dies with no warning, Flink usually says RUNNING for about 40 seconds more: [why, and how to notice sooner](#why-does-flink-say-running-when-the-taskmanager-is-dead). I also corrected the checkpoint interval: it was 2 seconds, not 5. The Splunk results are from the November run and are unchanged.*
+*Updated 17 December 2026: what happens when a TaskManager is killed instead of deleted, on Flink 1.20.6 and 2.3.1. [Flink usually said RUNNING for another 40 seconds](#why-does-flink-say-running-when-the-taskmanager-is-dead). I also had the checkpoint interval wrong: it's 2 seconds, not 5. The new tests ran without AWS or Splunk, and the Splunk results from November haven't changed.*
 
 Flink's own restart counter told a different story. In the second phase, **3 pod deletions added 7 to Flink's `numRestarts`**, and with the **OpenTelemetry Flink receiver** sending to Splunk, Splunk's `flink.job.restart.count` rose by **exactly 7** over the same window. Each restart was in a Splunk data point 17 to 21 seconds after Flink's REST API showed it.
 
@@ -163,38 +163,39 @@ Between the same two instants, failed checkpoints matched: +2 in Flink, +2 in Sp
 
 ## Why does Flink say RUNNING when the TaskManager is dead?
 
-Because nobody told the JobManager. A TaskManager that is shut down normally says goodbye, and the job went to RESTARTING 0.1 to 0.3 seconds later. A TaskManager that is killed can't do that, so Flink keeps saying RUNNING until its heartbeat check gives up.
+Because nobody told the JobManager. With a normal pod deletion, like the ones above, the TaskManager gets a shutdown signal and time to sign off, and the job went to RESTARTING within about two seconds. In December I killed the process and deleted its pod, which is roughly what you get when a node disappears. Flink kept saying RUNNING for another 41 to 42 seconds.
 
-I tried three ways to lose a TaskManager on a local Kubernetes cluster, three times each, on two machines ([run 50167523407](https://github.com/Abhimanyu9988/showmerit/actions/runs/50167523407)). The times start at the deletion or the kill:
+Nothing was running. Flink's REST API listed both tasks as RUNNING the whole time, and a replacement TaskManager was registered within 6 seconds and sat there with nothing to do. It only got the tasks once Flink gave up on the old one.
 
-| What happened | Flink | Job left RUNNING after | Next checkpoint finished after |
+| What I did | Flink | Job left RUNNING after | Next checkpoint after |
 | --- | --- | --- | --- |
-| Pod deleted normally | 1.20.6 | 0.1 s | 6 to 10 s |
-| Pod deleted normally | 2.3.1 | 0.1 to 0.3 s | 6 to 10 s |
-| Process killed, pod deleted (like a lost node) | 1.20.6 | 41 to 42 s | 48 to 51 s |
-| Process killed, pod deleted (like a lost node) | 2.3.1 | 41 to 42 s | 48 to 52 s |
-| Process killed, container restarts in the same pod (like an out-of-memory kill) | 1.20.6 | 10 to 18 s | 19 to 35 s |
+| Deleted the pod | 1.20.6 | 0.1 s | 6 to 10 s |
+| Deleted the pod | 2.3.1 | 0.1 to 0.3 s | 6 to 10 s |
+| Killed the process and deleted the pod | 1.20.6 | 41 to 42 s | 48 to 51 s |
+| Killed the process and deleted the pod | 2.3.1 | 41 to 42 s | 48 to 52 s |
+| Killed the process, container restarted in the same pod (an out-of-memory kill looks like this) | 1.20.6 | 10 to 18 s | 19 to 35 s |
 
-With the process killed and the pod deleted, Flink's REST API showed both tasks as RUNNING the whole time, while their process was gone. The replacement TaskManager had registered within 6 seconds, but the tasks didn't move to it until Flink gave up on the old one. I read checkpoints through the same API, whose answers can be about 3 seconds old, so take the last column as rough.
+That's six tries per row on a local kind cluster ([raw output](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/flink-one-pod-deletion-how-many-restarts)). The checkpoint times can read about 3 seconds high, because Flink's REST answers can be that old.
 
-RUNNING after a restart can mislead you too. With the container restarting in the same pod, the job said RUNNING again 5 to 12 seconds before a new TaskManager had registered in 3 of 6 kills.
+RUNNING isn't proof after a restart either. When the container restarted in the same pod, the job said RUNNING 5 to 12 seconds before there was a TaskManager to run it. That was 3 of the 6 tries. In the other three the TaskManager was back first.
 
 ## How can I notice a dead Flink TaskManager sooner?
 
-Alert when completed checkpoints stop going up. With the process killed and the pod deleted, the receiver's `flink.job.checkpoint.count` for completed checkpoints stopped rising and showed the same number in 5 or 6 readings in a row, 10 seconds apart. The restart count only went up after 47 to 60 seconds. After a normal deletion, the checkpoint count stayed the same for 2 readings at most.
+Alert on completed checkpoints that stop. After a kill with the pod deleted, the OpenTelemetry Flink receiver's `flink.job.checkpoint.count` for completed checkpoints showed the same number 5 or 6 times in a row, 10 seconds apart, and the restart count took 47 to 60 seconds to move. After a normal deletion I never saw the same number more than twice.
 
-My job finishes a checkpoint every 2 seconds. If yours takes one every minute, allow a few minutes before the alert fires.
+My job checkpoints every 2 seconds, so a frozen count stands out fast. If yours checkpoints once a minute, give the alert a few minutes.
 
-You can also make Flink itself notice sooner, with this line in the JobManager's config (the default is 10 s):
+Flink can also check more often. This goes in the JobManager's config (the default is 10 s):
 
 ```yaml
 heartbeat.interval: 2000  # ms
 ```
 
-With it, the job left RUNNING after 20 to 21 seconds in all 6 tries. Checking more often means more messages between Flink's parts, so test it on your own cluster before production.
+With it, Flink noticed after 20 to 21 seconds, six times out of six. It also means more heartbeat traffic between the JobManager and the TaskManagers, so try it on a test cluster first.
 
-- **A longer restart delay doesn't help.** It doesn't change when Flink notices, only how long it waits after that. I tried 20 s instead of 5 s. In 4 of 6 tries Flink noticed after 40 to 44 seconds and in the other two after 20 to 22. I don't know why those two were faster.
-- **Don't plan on the documented time.** Flink's docs say "The detection time is heartbeat.interval * heartbeat.rpc-failure-threshold", which is 20 s with the defaults and 4 s with the line above. With the pod gone, it usually took about 40 and 20 here.
+Going by Flink's docs it should be quicker still: "The detection time is heartbeat.interval * heartbeat.rpc-failure-threshold", so 20 s by default and 4 s with that line. I don't know why a lost pod takes longer.
+
+A longer restart delay doesn't help. I tried 20 s instead of 5 s, and all it changed was how long Flink waited after it had noticed. It noticed after 40 to 44 seconds in four tries and after 20 to 22 in two, and I can't explain those two.
 
 ## Run it in your own account in 3 steps
 
@@ -237,7 +238,7 @@ terraform destroy -auto-approve
 
 ## What I didn't test
 
-- **Why some deletions counted more than one restart.** The first phase counted one per deletion and the second phase two or three, with the receiver running and the deletions 49 to 54 s apart instead of 45 s. In December I tried to repeat it without Splunk, with the receiver running: all 42 losses, on both Flink versions, counted exactly one restart. So the receiver alone doesn't cause it, and I still don't know what did.
+- **Why some deletions counted more than one restart.** The first phase counted one per deletion and the second phase two or three, with the receiver running and the deletions 49 to 54 s apart instead of 45 s. I couldn't repeat it in December: all 42 times I took a TaskManager away, with the receiver running, Flink counted one restart. I still don't know what happened on EKS.
 - **Total time not RUNNING per deletion** when it counted several restarts. I measured the first RESTARTING stretch and the RESTARTING samples per phase.
 - **Other failures:** a crashing job, a lost JobManager, or a real node failure. The December test kills the process and deletes the pod, but the node stays up.
 - **The December test in Splunk.** It reads Flink's REST API and the receiver's own output, on a one-node kind cluster.
