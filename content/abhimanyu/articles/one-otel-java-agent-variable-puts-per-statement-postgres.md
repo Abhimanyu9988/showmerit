@@ -162,6 +162,7 @@ Both readings sit inside the same 10 to 50 ms bucket, so quote the bucket alongs
 
 ## Use it for your own services
 
+- **No agent on your service yet?** Start with [adding the OpenTelemetry Java agent with one environment variable](https://showmerit.com/abhimanyu/articles/opentelemetry-java-agent-in-splunk-apm-one-env-var-zero-code/), then come back for this setting.
 - **Count before you add attributes.** The `/v2/metrictimeseries` reply lists each series' dimensions. Leave out `sf_metric`, which isn't one.
 - **Keep room when you need it.** `otel.java.disabled.resource.providers` can leave out the agent's process attributes. That took the agent's resource attributes from 20 to 14 in one short run.
 

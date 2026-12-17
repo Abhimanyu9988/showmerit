@@ -1,8 +1,7 @@
 ---
 title: 'OpenTelemetry Java Agent in Splunk APM: One Env Var, Zero Code, Full Service
   Map'
-description: One environment variable put two Spring Boot services on a Splunk APM
-  service map, with traces and JVM metrics, no code change and p95 about level.
+description: 'One environment variable adds the OpenTelemetry Java agent: 2 Spring Boot services on a Splunk APM map, no code change, startup about 2.5 times as long.'
 date: '2026-11-05'
 author: Abhimanyu Bajaj
 tags:
@@ -164,6 +163,12 @@ In November I found no `http.*` names in Splunk and couldn't say why. This shows
 The Collector received 25 metric names in every test: the same 19 as above, the 2 HTTP ones, and 4 about the agent's own exporter, such as `otlp.exporter.exported`. Without the agent it received nothing.
 
 The traces matched too. Of 14,210 requests, 14,202 had exactly the 4 spans shown above. The other 8, one per test, had two extra Postgres spans.
+
+## How do I add the OpenTelemetry Java agent without changing code?
+
+Set `JAVA_TOOL_OPTIONS` to `-javaagent:` plus the path of the agent's jar, then restart the service. The JVM reads that variable when it starts, so your code and your app's jar stay as they are. The agent's jar has to sit somewhere the container can read it.
+
+The full line I used is [further up](#one-variable-no-new-image).
 
 ## Build it yourself in 3 steps
 

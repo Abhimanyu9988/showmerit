@@ -276,6 +276,7 @@ The 4 spans in this run are outbound Java HTTP client spans from the `/orders` t
 - **Platform-owned rollout:** create the Operator, Collector, and `Instrumentation` resource once per namespace, then let teams opt in with the pod-template annotation.
 - **Service naming:** accept the deployment-derived `OTEL_SERVICE_NAME`, or set `resource.opentelemetry.io/service.name` on the pod template if your naming standard is different.
 - **Backend swap:** keep the same app annotation and Instrumentation shape, but replace the debug exporter with the exporter your tracing platform needs.
+- **Startup time:** the agent does its setup when the JVM starts. In a later lab, with a newer agent, I measured [how much longer a Java service takes to start with the OpenTelemetry Java agent](https://showmerit.com/abhimanyu/articles/opentelemetry-java-agent-in-splunk-apm-one-env-var-zero-code/#how-much-longer-does-a-java-service-take-to-start-with-the-agent): about 2.5 times as long.
 
 ## Clean up
 
