@@ -1,11 +1,14 @@
 """Fail the build if a page has a broken internal link, a missing share image, or counts that don't reconcile."""
+import base64
+import hashlib
 import json
 import pathlib
 import re
 import struct
 import sys
 
-SITE = pathlib.Path(__file__).resolve().parent.parent / (sys.argv[1] if len(sys.argv) > 1 else "_site")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "_site")
 problems = []
 
 
@@ -88,6 +91,35 @@ if tally:                                           # the counts must match the 
 for path in SITE.rglob("*.html"):                   # an old saved style.css on a new page looks broken (15 Dec 2026)
     for url in re.findall(r'(?:href|src)="(/[a-z-]+\.(?:css|js))"', path.read_text()):
         problems.append(f"{path.relative_to(SITE)}: {url} has no version, so browsers may use an old copy")
+
+# The feature gate page: its rows and every count on it must match the lab's own lists, and nothing from outside may run there.
+tool = (SITE / "tools/kubernetes-1-38-feature-gates/index.html").read_text()
+lab = ROOT / "labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/v1.38.0"
+removed = [(lab / run / f"gates-removed-{part}.txt").read_text().split() for run in ("run1", "run2") for part in ("apiserver", "kubelet")]
+listed = re.findall(r'<tr id="(\w+)"><td><code>(\w+)</code>', tool)
+if not listed or any([name for name, _ in listed] != names or [name for _, name in listed] != names for names in removed):
+    problems.append("feature gate page: the rows don't match the lab's lists")
+for said in re.findall(r"All (\d+) (?:Names|feature gates)|knows (\d+) feature|The (\d+) removed|same (\d+) names|of the (\d+) were", tool):
+    if int("".join(said)) != len(listed):
+        problems.append(f"feature gate page: says {''.join(said)}, lists {len(listed)}")
+ga = sum(line.split("\t")[1] == "" for line in (lab / "run1/old-apiserver-gates.tsv").read_text().splitlines() if line.split("\t")[0] in removed[0])
+if f"{ga} of the {len(listed)} were GA" not in tool or f"not the other {len(listed) - 1}." not in tool or tool.count("<td>GA</td>") != ga:
+    problems.append("feature gate page: the GA count or the count of untried gates doesn't match the lab")
+stage = {"": "GA", "DEPRECATED": "Deprecated", "ALPHA": "Alpha"}
+for row in (line.split("\t") for line in (lab / "run1/old-apiserver-gates.tsv").read_text().splitlines()):
+    if row[0] in removed[0] and f'<code>{row[0]}</code></td><td>{stage[row[1]]}</td><td>{"on" if row[2] == "1" else "off"}</td>' not in tool:
+        problems.append(f"feature gate page: the row of {row[0]} doesn't match the lab")
+# The whole rule, right after the charset, and exactly the scripts we expect: the data block, the https redirect and gates.js.
+scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", tool, re.S | re.I)
+redirect = [body for attrs, body in scripts if not attrs]
+allowed = base64.b64encode(hashlib.sha256(redirect[0].encode()).digest()).decode() if redirect else ""
+policy = (f"default-src 'none'; script-src 'self' 'sha256-{allowed}'; style-src 'self'; font-src 'self'; "
+          "img-src 'self' https://abhimanyu9988.goatcounter.com/count; connect-src 'none'; form-action 'none'; base-uri 'none'")
+if f'<head>\n<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{policy}">' not in tool:
+    problems.append("feature gate page: its content security policy changed or moved")
+kinds = [re.sub(r"[0-9a-f]{8}", "*", attrs.strip()) for attrs, _ in scripts]
+if kinds != ['type="application/ld+json"', "", 'src="/gates.js?v=*" defer'] or tool.lower().count("<script") != 3:
+    problems.append(f"feature gate page: people paste configs there, so only our own scripts may load, found {kinds}")
 
 for problem in problems:
     print(problem)

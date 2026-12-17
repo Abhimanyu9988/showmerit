@@ -29,6 +29,8 @@ in the cluster config. On 1.37.4 the cluster came up in 28 seconds. On 1.38.0 th
 with `unrecognized feature gate`, and the node never came up.
 
 The good news: it's a name you can search for before you upgrade, and the lab has a script that does it.
+Or paste your config into the [removed feature gate check](https://showmerit.com/tools/kubernetes-1-38-feature-gates/),
+which lists all 31 names and runs in your browser.
 
 *Updated 16 December 2026: this article first covered the release candidate, 1.38.0-rc.1 (13 December). I reran the whole
 lab on the final release. The results are the same, and so are the gate lists, byte for byte.*

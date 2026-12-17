@@ -26,6 +26,7 @@ jobs:
       - run: python tests/test_faq.py
       - run: python tests/test_verified.py
       - run: node tests/test_claude_card.mjs
+      - run: node tests/test_gates.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with: { path: _site }

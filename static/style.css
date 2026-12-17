@@ -257,3 +257,15 @@ code { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
   .cc-medals .medal { grid-row: auto; width: 44px; height: 44px; font-size: 9px; }
   .cc-medals b { font-size: 14px; }
 }
+
+/* The feature gate check: a paste box above the list */
+.gatebox { padding-block: 22px 6px; }
+.gatebox label { display: block; font-weight: 700; margin-bottom: 6px; }
+.gatebox textarea { display: block; width: 100%; max-width: 52em; border: 2px solid var(--ink); border-radius: 6px; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--mono); padding: 10px 12px; resize: vertical; }
+.gatebox textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.gatebox .button { margin-top: 10px; }
+.gatebox .note { margin: 10px 0 0; max-width: 52em; font-size: 15px; color: var(--muted); }
+#gate-result p { margin: 14px 0 6px; font-weight: 700; }
+#gate-result ul { margin: 0 0 8px; padding-left: 20px; }
+#gate-result a, #gates code { overflow-wrap: anywhere; }
+#gates tr:target { background: var(--faint); }

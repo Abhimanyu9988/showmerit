@@ -33,7 +33,8 @@ async def main():
     profile = json.loads((ROOT / "data/profile.json").read_text())
     slug, name = profile["slug"], profile["name"]
     jobs = [(ROOT / "static/share.png", card("Enough with outdated docs.")),
-            (ROOT / f"static/{slug}/share.png", card("Tech guides, tested.", f"By {name}"))]
+            (ROOT / f"static/{slug}/share.png", card("Tech guides, tested.", f"By {name}")),
+            (ROOT / "static/tools/kubernetes-1-38-feature-gates/share.png", card("Which feature gates did Kubernetes 1.38 remove?", "Check your config"))]
     for path in (ROOT / f"content/{slug}/articles").glob("*.md"):
         post = frontmatter.load(path)
         if post.get("keep_share_image"):
