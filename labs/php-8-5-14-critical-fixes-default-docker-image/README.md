@@ -1,6 +1,6 @@
 # Do the official PHP Docker images meet the conditions of the five critical fixes of 17 December 2026?
 
-Read the write-up: [PHP 8.5.14 Fixes Five Critical Bugs: What the Default Docker Image Already Avoids](https://showmerit.com/abhimanyu/articles/php-8-5-14-critical-fixes-default-docker-image/)
+Read the write-up: [PHP 8.5.14 Critical Fixes: Is Your Docker Image Affected?](https://showmerit.com/abhimanyu/articles/php-8-5-14-critical-fixes-default-docker-image/)
 
 A no-cloud lab that **only reads settings**. It contains no exploit code and doesn't test whether the bugs or the fixes
 work. It runs the official `php` images from before and after the release, asks each one, through its web server, for the
