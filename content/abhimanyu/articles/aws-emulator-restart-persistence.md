@@ -1,7 +1,7 @@
 ---
 title: 'Get Your AWS Emulator Data Back After a Restart'
 description: 'AWS Emulator keeps S3, SQS and DynamoDB in memory, so a restart empties it, Docker volume or not. A seed script had my data back in under 10 seconds.'
-date: '2026-12-22'
+date: '2027-12-31'
 author: Abhimanyu Bajaj
 tags:
 - aws
