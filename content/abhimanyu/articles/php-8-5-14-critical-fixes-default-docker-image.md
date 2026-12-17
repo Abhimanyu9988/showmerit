@@ -51,7 +51,7 @@ through the web server, on all five branches, old and new.
 | [CVE-2026-150630](https://www.strix.ai/cve/CVE-2026-150630) | PHP as an Apache module, and a script included with `virtual()` or a server-side include (SSI) that gets aborted. FPM isn't affected | `apache`: the SSI module isn't loaded, but `virtual()` is there if your app calls it. `fpm`: no `virtual()` |
 | [CVE-2026-128988](https://www.strix.ai/cve/CVE-2026-128988) | A legacy character set such as GBK, Big5 or Shift_JIS in PHP or in the shell, and outside input that reaches a shell command | PHP uses `C.UTF-8`, the shell uses ASCII |
 | [CVE-2026-151070](https://cve.threatint.com/CVE/CVE-2026-151070) | A MySQL connection that uses `gb18030`, and outside input in a query escaped by PHP | With MySQL 8.4's defaults, the connection is `utf8mb4` |
-| [CVE-2026-150691](https://cve.threatint.com/CVE/CVE-2026-150691) | The OPcache JIT switched on, and a process killed in the middle of a compilation | JIT off |
+| [CVE-2026-150691](https://cve.threatint.com/CVE/CVE-2026-150691) | The OPcache JIT switched on, processes that share the OPcache, and one of them killed in the middle of a compilation | JIT off |
 
 To make sure "no" means no, I also built an 8.5.13 image with the JIT, SSI, a PHP error page and a GBK locale switched on.
 The same check saw each of them.
@@ -104,8 +104,7 @@ thread-safe builds.
 2. Pinned to a full version? Change it to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1.
 3. Can't upgrade today? Go through the table above, starting with the JIT, `ErrorDocument` and the MySQL character set.
 
-At 16:06 UTC the tags were still arriving: in an earlier run, `php:8.6.1-fpm` was "not found" on one runner
-while the other one got it ([run 50096013238](https://github.com/Abhimanyu9988/showmerit/actions/runs/50096013238)). So check the version, not only the pull.
+In an earlier run that started at 16:05 UTC, `php:8.6.1-fpm` was "not found" on one runner while the other one got it ([run 50096013238](https://github.com/Abhimanyu9988/showmerit/actions/runs/50096013238)). So check the version, not only the pull.
 
 ## What this lab didn't test
 
