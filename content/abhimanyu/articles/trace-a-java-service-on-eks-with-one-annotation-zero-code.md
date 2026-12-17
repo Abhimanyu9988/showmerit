@@ -142,6 +142,7 @@ spec:
 ```
 
 Change the image, command, ports, and probes for your service. Keep the pod-template location for the annotation.
+In a separate kind lab, an annotation on the Deployment itself replaced 0 of 3 pods: [which kubectl apply updates replace pods](https://showmerit.com/abhimanyu/articles/kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods/).
 
 ### Step 3: Add a Collector that proves spans in logs
 
