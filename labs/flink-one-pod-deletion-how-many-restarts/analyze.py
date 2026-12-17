@@ -57,8 +57,9 @@ def signals(d, k0, k1):
     rows = [r for r in rest(d) if k0 <= r[0] < k1]
     still = next((r[0] - k0 for r in rows if r[1] != "RUNNING"), None)
     stale = sum(1 for r in rows if r[1] == "RUNNING" and r[2].split("/")[0] == r[2].split("/")[1] and (still is None or r[0] - k0 < still))
-    base = max([r[3] for r in rest(d) if r[0] < k0 + 1.5] or [0])
-    ck = next((r[0] - k0 for r in rows if r[3] > base and r[0] > k0 + 1.5), None)
+    # Flink's REST answers can be about 3 s old, so checkpoints it shows in the first 4 s finished before the deletion
+    base = max([r[3] for r in rest(d) if r[0] < k0 + 4] or [0])
+    ck = next((r[0] - k0 for r in rows if r[3] > base and r[0] > k0 + 4), None)
     rec = receiver(d)
     b = [x for x in rec if x[0] < k0 + 1]
     rr = next((t - k0 for t, n, _ in rec if b and n is not None and k0 + 1 <= t < k1 + 15 and n > (b[-1][1] or 0)), None)

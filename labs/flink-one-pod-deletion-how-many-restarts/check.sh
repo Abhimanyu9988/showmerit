@@ -33,7 +33,9 @@ done
 get() { curl -fsS --max-time 5 "$API$1" 2>/dev/null; }
 field() { get "/jobs/$JID/metrics?get=numRestarts" | jq -r '.[0].value // "na"' || echo na; }
 recovered() { get "/jobs/$JID" | jq -e '.state=="RUNNING" and ([.vertices[].status]|all(.=="RUNNING"))' >/dev/null; }
-ckpt() { get "/jobs/$JID/checkpoints" | jq -r '.latest.completed.id // 0'; }
+ckpt() {   # id of the newest completed checkpoint; asks again until Flink answers, because an empty answer would end a wait too soon
+  local v; while :; do v=$(get "/jobs/$JID/checkpoints" | jq -r '.latest.completed.id // 0' 2>/dev/null) || v=; [[ $v =~ ^[0-9]+$ ]] && { echo "$v"; return; }; sleep 0.5; done
+}
 
 run_arm() {
   local name=$1 image=$2 delay=$3 receiver=$4 extra=$5 mode=$6 d="$OUT/$1" n before c0 k i pod
@@ -60,8 +62,9 @@ run_arm() {
   kubectl -n demo get pods -l app=flink-taskmanager -w --output-watch-events -o json 2>/dev/null | jq -c --unbuffered '{at:(now*10|floor/10),type,pod:.object.metadata.name,ip:.object.status.podIP,deleting:(.object.metadata.deletionTimestamp!=null),phase:.object.status.phase,started:.object.status.containerStatuses[0].state.running.startedAt,ended:.object.status.containerStatuses[0].state.terminated.finishedAt,exit:.object.status.containerStatuses[0].state.terminated.exitCode}' > "$d/pods.jsonl" & local PW=$!
   echo -e "deletion\tat\tpod\trestarts_before" > "$d/kills.tsv"
   for k in $(seq 1 "$KILLS"); do
-    before=$(field); pod=$(kubectl -n demo get pods -l app=flink-taskmanager --field-selector=status.phase=Running -o json | jq -r '[.items[]|select(.metadata.deletionTimestamp==null)][0].metadata.name')
-    c0=$(ckpt); echo -e "$k\t$(date +%s.%3N)\t$pod\t$before" >> "$d/kills.tsv"
+    before=na; until [[ $before =~ ^[0-9]+$ ]]; do before=$(field); done pod=$(kubectl -n demo get pods -l app=flink-taskmanager --field-selector=status.phase=Running -o json | jq -r '[.items[]|select(.metadata.deletionTimestamp==null)][0].metadata.name')
+    c0=$(ckpt)
+    echo -e "$k\t$(date +%s.%3N)\t$pod\t$before" >> "$d/kills.tsv"
     [ "$mode" = delete ] || docker exec $CLUSTER-control-plane sh -c 'kill -9 $(pgrep -f "[T]askManagerRunner")'
     [ "$mode" = oom ] || kubectl -n demo delete pod "$pod" --wait=false >/dev/null
     for i in $(seq 1 90); do sleep 2; recovered && [ "$(ckpt)" -gt "$(( c0 + 1 ))" ] && break; done
