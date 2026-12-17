@@ -1,7 +1,6 @@
 ---
 title: 'OpenTelemetry Collector Restarts Mid-Outage: file_storage Kept the Queue'
-description: On EKS, a gateway OpenTelemetry Collector's pod was deleted mid-outage. With a file_storage sending queue, the
-  new pod restored 1,120 and 1,095 spans and every accepted span arrived; in memory, 1,204 and 1,152 never did.
+description: 'OpenTelemetry Collector restarted mid-outage: its in-memory queue lost over 1,100 spans per run. A file_storage persistent queue lost none it had accepted.'
 date: '2026-11-30'
 linkedin_date: '2026-11-30'
 author: Abhimanyu Bajaj
@@ -111,6 +110,18 @@ data('spans.count', filter=filter('sf_environment', '<lab name>') and filter('sf
 ```
 
 ![Lab summary of all four runs](/abhimanyu/articles/opentelemetry-collector-restarts-mid-outage-file-storage/step-3.png)
+
+## Does the OpenTelemetry Collector lose data when it restarts?
+
+It can, if it restarts while the backend is down. By default, the spans it can't send wait in memory. When I deleted the gateway's pod during an outage, 1,204 and 1,152 spans it had already accepted never arrived. With the queue on disk, every accepted span arrived in both runs. I didn't test a restart with the backend up.
+
+## How do I make the Collector's sending queue persistent?
+
+Three changes: add the `file_storage` extension with a directory, list it under `service.extensions`, and set `storage: file_storage` under the exporter's `sending_queue`. The Collector's own code calls this a persistent queue, as the `persistent_queue.go` log lines above show. The config I tested is below.
+
+## Do I need a PersistentVolume for file_storage?
+
+Not if the new pod always starts on the same node. I pinned the gateway to one node, and a `hostPath` directory was enough there. If the pod can move to another node, plan for a PersistentVolume, because a `hostPath` stays on the old node and the new pod starts empty. I didn't test a PersistentVolume.
 
 ## Try it yourself
 
