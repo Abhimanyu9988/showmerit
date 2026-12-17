@@ -10,4 +10,6 @@ for v in ${VERSIONS:-0.165.0 0.167.0}; do
   echo "$(cut -d" " -f1 ".bin/$f.sha256")  .bin/$f" | sha256sum -c -
   tar -xzf ".bin/$f" -C ".bin/$v" otelcol-contrib
 done
+# The article's cases (ours-*) ran in https://github.com/Abhimanyu9988/showmerit/actions/runs/50081063482 ; set ONLY= to run everything.
+export ONLY=${ONLY-journald} REPEATS=${REPEATS:-2}
 python3 run.py "$OUT" ${VERSIONS:-0.165.0 0.167.0}

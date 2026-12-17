@@ -13,7 +13,9 @@ CASES = [  # name, queue settings, batch settings, max_elapsed_time, spans, sign
     ("ours-small-queue-batch-term", ISSUE, "      batch: {flush_timeout: 200ms, min_size: 8192}\n", "0", 8000, "TERM"),
     ("ours-small-queue-nobatch-term", ISSUE, "", "0", 8000, "TERM")]
 # The issue's own setup, word for word apart from paths and ports: journald receiver, otlp (gRPC) exporter, default queue_size.
-JCASES = [("journald-batch-term", True, "TERM"), ("journald-nobatch-term", False, "TERM"), ("journald-batch-kill", True, "KILL")]
+# "big" backends accept gRPC messages up to 64 MiB; the others keep the Collector's default of 4 MiB.
+JCASES = [("journald-batch-term", True, "TERM", False), ("journald-batch-term-big", True, "TERM", True), ("journald-batch-kill", True, "KILL", False),
+          ("journald-batch-kill-big", True, "KILL", True), ("journald-nobatch-term", False, "TERM", False)]
 if os.environ.get("ONLY"): CASES, JCASES = [[c for c in x if re.search(os.environ["ONLY"], c[0])] for x in (CASES, JCASES)]
 if os.environ.get("NO_JOURNALD") or not os.path.exists("/dev/log"): JCASES = []; print("no system journal here: journald cases skipped")
 JOURNAL = threading.Lock()
@@ -86,10 +88,10 @@ service:
   pipelines:
     logs: {{receivers: [journald], exporters: [otlp]}}
 """
-def jbackend(d, p):
+def jbackend(d, p, big):
     return f"""receivers:
   otlp:
-    protocols: {{grpc: {{endpoint: localhost:{p+1}}}}}
+    protocols: {{grpc: {{endpoint: localhost:{p+1}{", max_recv_msg_size_mib: 64" if big else ""}}}}}
 exporters:
   file: {{path: {d}/sink.json}}
 service:
@@ -163,13 +165,21 @@ def one(version, p, case, rep):
     return dict(version=version, case=name, repeat=rep, accepted=len(accepted), accepted_before_stop=before, queue_at_stop=qsize, queue_capacity=cap, stop=sig, stop_seconds=round(took, 1), arrived=len(accepted & got), lost=len(accepted - got), duplicates=len(ids) - len(got), queue_left=left, dropping_lines=len(re.findall(r"(?i)dropping data", txt)))
 def jone(version, p, case, rep):
     """The issue's steps: backend down, 8,000 tagged journal entries, wait 10 s, stop, start the backend, start again."""
-    name, batch, sig = case; b = f".bin/{version}/otelcol-contrib"; d = tempfile.mkdtemp(prefix="qj-"); n = 8000
+    name, batch, sig, big = case; b = f".bin/{version}/otelcol-contrib"; d = tempfile.mkdtemp(prefix="qj-"); n = 8000
     tag = f"QB{version.replace('.', '')}{name.replace('-', '')}{rep}"
-    open(f"{d}/gw.yaml", "w").write(jgateway(d, p, batch)); open(f"{d}/be.yaml", "w").write(jbackend(d, p))
+    open(f"{d}/gw.yaml", "w").write(jgateway(d, p, batch)); open(f"{d}/be.yaml", "w").write(jbackend(d, p, big))
     logname = f"{OUT}/{version}_{name}_{rep}.gateway.log"; log = open(logname, "w")
     def tags():
-        try: return re.findall(tag + r"-(\d+) ", open(f"{d}/sink.json").read())
-        except FileNotFoundError: return []
+        ids = []
+        try:
+            for line in open(f"{d}/sink.json"):
+                try: j = json.loads(line)
+                except ValueError: continue
+                for r in j.get("resourceLogs", []):
+                    for sl in r["scopeLogs"]:
+                        for rec in sl["logRecords"]: ids += re.findall(tag + r"-(\d+) ", json.dumps(rec))[:1]   # once per record
+        except FileNotFoundError: pass
+        return ids
     g = start(b, f"{d}/gw.yaml", log); time.sleep(6)
     c = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM); c.connect("/dev/log")
     for i in range(1, n + 1): c.sendall(f'<6>repro: {tag}-{i} {"pad"*20}'.encode())
@@ -191,8 +201,11 @@ def jone(version, p, case, rep):
         except subprocess.TimeoutExpired: x.kill()
     log.close(); shutil.rmtree(d, ignore_errors=True)
     in_journal = len(set(re.findall(tag + r"-(\d+) ", subprocess.run(["journalctl", "--since", "-5min", "-o", "cat", "--no-pager"], capture_output=True, text=True).stdout)))
-    txt = open(logname).read(); open(logname, "w").write(re.sub(r"(?m)^(.{600}).*$", r"\1", txt)[:12000])
-    return dict(version=version, case=name, repeat=rep, accepted=in_journal, accepted_before_stop=in_journal, queue_at_stop=f"{size} bytes on disk", queue_capacity=1000, stop=sig, stop_seconds=round(took, 1), arrived=len(got), lost=in_journal - len(got), duplicates=len(ids) - len(got), queue_left="", dropping_lines=len(re.findall(r"(?i)dropping data", txt)))
+    txt = open(logname).read()
+    keep = [re.sub(r'"resource": \{[^}]*\}, ', "", l)[:900] for l in txt.splitlines() if "=====" in l or ("grpc_log" not in l and "will retry" not in l.lower() and re.search(r"\t(error|warn)\t|queue|dispatch|shutdown|drop", l, re.I))]
+    open(logname, "w").write("\n".join(keep[:60]) + "\n")
+    large = len(re.findall(r"larger than max", txt))
+    return dict(version=version, case=name, repeat=rep, accepted=in_journal, accepted_before_stop=in_journal, queue_at_stop=f"{size} bytes on disk", queue_capacity=1000, stop=sig, stop_seconds=round(took, 1), arrived=len(got), lost=in_journal - len(got), duplicates=len(ids) - len(got), queue_left=f"{large} too-large errors", dropping_lines=len(re.findall(r"(?i)dropping data", txt)))
 def lane(i, v):
     rows = []
     def otlp():
