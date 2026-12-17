@@ -1,0 +1,1 @@
+[36;1mfor f in labs/$LAB/evidence/run2/*.*; do case "$f" in *.png) continue;; esac; echo "

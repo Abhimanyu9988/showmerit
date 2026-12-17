@@ -1,0 +1,7 @@
+kind v0.30.0 go1.24.6 linux/amd64
+server v1.34.0
+4
+Mem:              15           1          11           0           3          14
+flink:1.20-java17 flink@sha256:f2d7d9cdf625dfa94b068f2357c2473c02ca0d240611d673ca2ec6b587b111ba
+flink:java17 flink@sha256:d2241f443a23b2283a8e95286cc604f48a6d6e3d721157c65f758e49d321bf11
+otel/opentelemetry-collector-contrib:0.167.0 otel/opentelemetry-collector-contrib@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
