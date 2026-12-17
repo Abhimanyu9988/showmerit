@@ -11,6 +11,5 @@ kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/down
 kubectl -n kube-system patch deploy metrics-server --type json \
   -p '[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]' >/dev/null
 kubectl -n kube-system rollout status deploy/metrics-server --timeout=180s >/dev/null
-OUT=${OUT:-evidence/local} bash fix-in-tags.sh
 OUT=${OUT:-evidence/local} bash run.sh
 [ "${KEEP:-0}" = 1 ] || kind delete cluster --name hpa-lab
