@@ -1,5 +1,7 @@
 # Scale-to-zero SQS workers on ECS Fargate with target tracking
 
+Read the write-up: [Scale a Fargate SQS worker from zero with FILL(running, 0)](https://showmerit.com/abhimanyu/articles/scale-to-zero-sqs-workers-on-ecs-fargate/)
+
 Based on a Stack Overflow question (80006730). A Fargate worker uses target tracking on SQS backlog per task (`ApproximateNumberOfMessagesVisible / RunningTaskCount` from Container Insights). The minimum capacity is 0. The asker reports that the service never leaves 0 when messages arrive.
 
 ## What the lab builds (eu-central-1)

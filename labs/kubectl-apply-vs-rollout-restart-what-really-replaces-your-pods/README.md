@@ -1,5 +1,7 @@
 # kubectl apply vs kubectl rollout restart: which changes replace your pods
 
+Read the write-up: [kubectl apply vs kubectl rollout restart: 9 Steps on One Kubernetes Deployment, 5 Replaced Every Pod](https://showmerit.com/abhimanyu/articles/kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods/)
+
 A no-cloud lab. It runs on a throwaway [kind](https://kind.sigs.k8s.io/) cluster (Kubernetes 1.34.0, kubectl 1.34.1)
 and answers three questions with counts instead of opinions:
 

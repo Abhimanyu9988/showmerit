@@ -1,5 +1,7 @@
 # Batch processor deprecated? Move batching to sending_queue, measured through a 30 s outage
 
+Read the write-up: [Batch Processor Deprecated? Size sending_queue in Items Before an Outage](https://showmerit.com/abhimanyu/articles/batch-processor-deprecated-size-sending-queue-in-items/)
+
 The OpenTelemetry Collector's `batch` processor is deprecated. The migration in the OpenTelemetry blog is one line: remove
 the processor and turn on batching in the exporter's `sending_queue`. The blog also warns that the queue then holds smaller,
 unbatched requests, so the same `queue_size` can hold much less data. This lab measures what that means for spans when the

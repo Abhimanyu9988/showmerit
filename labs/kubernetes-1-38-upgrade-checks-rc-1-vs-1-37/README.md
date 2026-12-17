@@ -1,5 +1,7 @@
 # Kubernetes 1.38 upgrade checks: 1.38.0 vs 1.37.4 on kind
 
+Read the write-up: [Kubernetes 1.38 Drops 31 Feature Gates. One Leftover Line Stopped Its Kubelet](https://showmerit.com/abhimanyu/articles/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/)
+
 A no-cloud lab. Kubernetes 1.38.0 came out on 16 December 2026. This lab runs the same checks on Kubernetes **1.37.4**
 and **1.38.0**, on throwaway [kind](https://kind.sigs.k8s.io/) clusters, and records what changes for someone who
 upgrades. It first ran on the release candidate, 1.38.0-rc.1, on 13 December; that evidence is kept, and the folder

@@ -1,5 +1,7 @@
 # Preview OTel Java agent 3.0 in Splunk with one flag
 
+Read the write-up: [Preview OTel Java Agent 3.0 in Splunk With One Flag: Pool Metrics and DB Spans](https://showmerit.com/abhimanyu/articles/preview-otel-java-agent-3-0-in-splunk-with-one-flag/)
+
 The OpenTelemetry Java agent 3.0 is close, and the project asks users to preview it with one environment variable,
 `OTEL_INSTRUMENTATION_COMMON_V3_PREVIEW=true`. This lab turns it on for a running Java system on EKS and shows, in
 Splunk Observability Cloud, what changes: the connection pool metric names, the unit of the pool timings, and the

@@ -1,5 +1,7 @@
 # Weighted canary and instant rollback on an ALB (EKS + AWS Load Balancer Controller)
 
+Read the write-up: [Roll back an EKS release in 16 seconds without restarting a pod](https://showmerit.com/abhimanyu/articles/eks-canary-releases-alb/)
+
 This lab builds an internet-facing ALB in front of two versions of an app. The AWS Load Balancer Controller manages the ALB. It reads the traffic weights from an Ingress annotation. A new release gets 10% of traffic first. If it misbehaves, you set its weight to 0 and the old version takes all traffic again. You don't redeploy anything.
 
 ## What gets built

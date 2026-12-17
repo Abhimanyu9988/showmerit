@@ -1,5 +1,7 @@
 # Scale an EKS app on request latency from Splunk, not CPU, with KEDA
 
+Read the write-up: [EKS App Slow, CPU Fine? Scale on Splunk Latency with KEDA](https://showmerit.com/abhimanyu/articles/eks-app-slow-cpu-fine-scale-on-splunk-latency-with-keda/)
+
 ## What it shows
 
 A small I/O-bound Python HTTP service runs on EKS. Each pod has 4 "backend slots" and every request holds a slot for 200 ms (a sleep), so when traffic grows requests queue, latency climbs and CPU stays almost idle. CPU-based autoscaling would never react.

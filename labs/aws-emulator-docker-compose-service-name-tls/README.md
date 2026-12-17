@@ -1,5 +1,7 @@
 # AWS Emulator in Docker Compose: calling https://aws:9297 by service name
 
+Read the write-up: [AWS Emulator in Docker Compose: Why https://aws:9297 Fails, What Works](https://showmerit.com/abhimanyu/articles/aws-emulator-docker-compose-service-name-tls/)
+
 AWS Emulator runs as its own Compose service named `aws`, and a separate test container calls it the ways people try
 in [aws/aws-emulator#23](https://github.com/aws/aws-emulator/issues/23). The emulator's folder (`ca.pem`, credentials,
 client config) is shared with the clients through a named volume. Every case makes the same 15 calls: `curl` on the

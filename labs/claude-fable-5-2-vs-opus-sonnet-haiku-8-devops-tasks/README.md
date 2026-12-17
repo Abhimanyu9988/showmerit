@@ -1,5 +1,7 @@
 # Claude Fable 5.2 vs Opus 5.5 vs Sonnet 5.5 vs Haiku 5.5 on 8 DevOps tasks
 
+Read the write-up: [Claude Fable 5.2 vs Opus 5.5, Sonnet 5.5 and Haiku 5.5: 8 DevOps Tasks, All Correct, a 66x Price Gap](https://showmerit.com/abhimanyu/articles/claude-fable-5-2-vs-opus-sonnet-haiku-8-devops-tasks/)
+
 Asks the four current Claude models the same 8 everyday DevOps tasks, once each per run, and checks every answer with
 code, not with a model:
 

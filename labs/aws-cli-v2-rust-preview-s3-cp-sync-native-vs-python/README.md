@@ -1,5 +1,7 @@
 # AWS CLI v2 Rust preview: `aws s3` on the native and Python paths
 
+Read the write-up: [AWS CLI v2 Rust Preview: aws s3 cp and sync, Native vs Python Path](https://showmerit.com/abhimanyu/articles/aws-cli-v2-rust-preview-s3-cp-sync-native-vs-python/)
+
 AWS is rewriting the high-level `aws s3` commands of AWS CLI v2 in Rust ([aws/aws-cli#10912](https://github.com/aws/aws-cli/issues/10912)).
 The developer-preview build carries both code paths, and `AWS_CLI_NATIVE_ROUTER=python|native` picks one.
 This lab runs the same commands on both paths against AWS Emulator inside a throwaway Amazon Linux 2023 container: within

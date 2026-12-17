@@ -1,5 +1,7 @@
 # Flink job restarts in Splunk Observability Cloud, with the OpenTelemetry Flink receiver
 
+Read the write-up: [Count Flink Restarts in Splunk With OpenTelemetry: 3 Pod Deletions, 7 Restarts](https://showmerit.com/abhimanyu/articles/count-flink-restarts-in-splunk-with-opentelemetry-3-pod/)
+
 A Flink 1.20 streaming job (the StateMachine example, checkpoints every 5 s) runs on EKS with a fixed-delay restart
 strategy, so a lost TaskManager brings it back to RUNNING by itself. The Splunk OTel Collector chart runs on the cluster.
 

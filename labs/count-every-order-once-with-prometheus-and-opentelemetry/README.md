@@ -1,5 +1,7 @@
 # Prometheus and OpenTelemetry side by side, each order counted once in Splunk
 
+Read the write-up: [I Sold 200 Orders. My Dashboard Said 400.](https://showmerit.com/abhimanyu/articles/count-every-order-once-with-prometheus-and-opentelemetry/)
+
 One Python service, `orders`, runs as two pods on EKS, one on each of two nodes, behind one Service. Each pod counts
 every order two ways, as teams do while they move to OpenTelemetry:
 

@@ -1,5 +1,7 @@
 # Terraform aws_s3_bucket on AWS Emulator: hashicorp/aws 6.22.0 vs 6.23.0
 
+Read the write-up: [Terraform AWS Provider 6.23.0 on AWS Emulator: Why aws_s3_bucket Fails](https://showmerit.com/abhimanyu/articles/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/)
+
 One Terraform config with one `aws_s3_bucket`, applied against AWS Emulator with the client settings its docs give.
 The only thing that changes between cases is the `hashicorp/aws` provider version: 6.22.0, 6.23.0 (the release that
 moved bucket tag reads to the S3 Control API) and the newest 6.x. Case 4 tries one test-only workaround on the newest

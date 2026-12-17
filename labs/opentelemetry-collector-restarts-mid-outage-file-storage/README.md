@@ -1,5 +1,7 @@
 # A Collector restart in the middle of an outage: the sending queue in memory, then on disk
 
+Read the write-up: [OpenTelemetry Collector Restarts Mid-Outage: file_storage Kept the Queue](https://showmerit.com/abhimanyu/articles/opentelemetry-collector-restarts-mid-outage-file-storage/)
+
 A gateway OpenTelemetry Collector keeps spans in its sending queue while its export target is down. This lab deletes the
 gateway's pod in the middle of such an outage, as a node drain, an eviction or a rollout would, and counts what the
 replacement pod still has and sends: first with the queue in memory, then with the same queue on disk (`file_storage`).

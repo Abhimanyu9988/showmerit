@@ -1,5 +1,7 @@
 # Trace a Java service on EKS with zero code changes
 
+Read the write-up: [Trace a Java service on EKS with one annotation, zero code changes](https://showmerit.com/abhimanyu/articles/trace-a-java-service-on-eks-with-one-annotation-zero-code/)
+
 This lab shows how to get distributed traces out of a Java service without touching its source or image. You add one annotation and the OpenTelemetry Operator does the rest.
 
 ## What it builds
