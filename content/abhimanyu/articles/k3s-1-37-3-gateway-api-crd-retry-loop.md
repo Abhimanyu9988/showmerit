@@ -1,7 +1,7 @@
 ---
 title: 'k3s v1.37.3 Keeps Retrying gateway-api-crd? Upgrade to v1.37.4'
 description: 'After an upgrade to k3s v1.37.3, gateway-api-crd can fail and retry every 5 seconds. v1.37.4 ends it. Can''t upgrade yet? Two lines held through a restart.'
-date: '2026-12-18'
+date: '2027-12-31'
 author: Abhimanyu Bajaj
 tags:
 - k3s
