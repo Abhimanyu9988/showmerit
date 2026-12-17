@@ -25,4 +25,9 @@ assert.deepEqual(find("  # NodeSwap: true", names), [{ name: "NodeSwap", line: 1
 assert.deepEqual(find('{"note":"see ticket #12","featureGates":{"NodeSwap":true}}', names), [{ name: "NodeSwap", line: 1, comment: false }]);
 assert.deepEqual(find('"featureGates:\\n\\tNodeSwap: true\\nWinDSR: true"', names).map(h => h.name), ["NodeSwap", "WinDSR"]);
 assert.deepEqual(find("nodeswap: true\nMyNodeSwap: true", names), []);
+const many = find("NodeSwap: true\n".repeat(200) + "WinDSR: true", names), few = box.module.exports.pick(many, 200);
+assert.equal(few.shown.length, 200);
+assert.equal(few.shown.at(-1).name, "WinDSR", "a gate that was found isn't shown");
+assert.equal(few.more, 1);
+assert.equal(box.module.exports.pick(find("NodeSwap: true, WinDSR: true", names), 200).more, 0);
 console.log("ok");

@@ -105,6 +105,10 @@ for said in re.findall(r"All (\d+) (?:Names|feature gates)|knows (\d+) feature|T
 ga = sum(line.split("\t")[1] == "" for line in (lab / "run1/old-apiserver-gates.tsv").read_text().splitlines() if line.split("\t")[0] in removed[0])
 if f"{ga} of the {len(listed)} were GA" not in tool or f"not the other {len(listed) - 1}." not in tool or tool.count("<td>GA</td>") != ga:
     problems.append("feature gate page: the GA count or the count of untried gates doesn't match the lab")
+stage = {"": "GA", "DEPRECATED": "Deprecated", "ALPHA": "Alpha"}
+for row in (line.split("\t") for line in (lab / "run1/old-apiserver-gates.tsv").read_text().splitlines()):
+    if row[0] in removed[0] and f'<code>{row[0]}</code></td><td>{stage[row[1]]}</td><td>{"on" if row[2] == "1" else "off"}</td>' not in tool:
+        problems.append(f"feature gate page: the row of {row[0]} doesn't match the lab")
 # The whole rule, right after the charset, and exactly the scripts we expect: the data block, the https redirect and gates.js.
 scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", tool, re.S | re.I)
 redirect = [body for attrs, body in scripts if not attrs]

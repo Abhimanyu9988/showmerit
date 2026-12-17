@@ -15,7 +15,15 @@
     });
     return hits;
   }
-  if (typeof module === "object" && module.exports) { module.exports = { findGates }; return; }
+  // What fits on the page: the first match of every gate always, then the rest in order, and how many other lines have one.
+  function pick(hits, max) {
+    const first = new Set();
+    const firsts = hits.filter(h => !first.has(h.name) && first.add(h.name)), rest = hits.filter(h => !firsts.includes(h));
+    const shown = [...firsts, ...rest].slice(0, Math.max(max, firsts.length)).sort((a, b) => a.line - b.line);
+    const lines = new Set(shown.map(h => h.line));
+    return { shown, more: new Set(hits.map(h => h.line).filter(n => !lines.has(n))).size };
+  }
+  if (typeof module === "object" && module.exports) { module.exports = { findGates, pick }; return; }
 
   const box = root.document.getElementById("config"), result = root.document.getElementById("gate-result");
   const rows = [...root.document.querySelectorAll("#gates tbody tr")].map(row => row.id);
@@ -29,15 +37,16 @@
       else {
         line.textContent = `Found ${names} of the ${rows.length} removed names:`;
         const list = root.document.createElement("ul");
-        for (const h of hits.slice(0, SHOWN)) {
+        const { shown, more: others } = pick(hits, SHOWN);
+        for (const h of shown) {
           const item = root.document.createElement("li"), link = root.document.createElement("a");
           link.href = "#" + h.name; link.textContent = h.name;
           item.append(link, ` on line ${h.line}${h.comment ? " (in a comment)" : ""}`);
           list.append(item);
         }
-        if (hits.length > SHOWN) {
+        if (others) {
           const more = root.document.createElement("li");
-          more.textContent = `and ${hits.length - SHOWN} more lines`;
+          more.textContent = `and ${others} more lines`;
           list.append(more);
         }
         result.replaceChildren(line, list);
