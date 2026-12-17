@@ -1,4 +1,6 @@
 """Fail the build if a page has a broken internal link, a missing share image, or counts that don't reconcile."""
+import base64
+import hashlib
 import json
 import pathlib
 import re
@@ -100,11 +102,20 @@ if not listed or any([name for name, _ in listed] != names or [name for _, name 
 for said in re.findall(r"All (\d+) (?:Names|feature gates)|knows (\d+) feature|The (\d+) removed|same (\d+) names|of the (\d+) were", tool):
     if int("".join(said)) != len(listed):
         problems.append(f"feature gate page: says {''.join(said)}, lists {len(listed)}")
-for src in re.findall(r'<script[^>]*\ssrc="([^"]+)"', tool):
-    if not re.fullmatch(r"/[a-z-]+\.js\?v=[0-9a-f]{8}", src):
-        problems.append(f"feature gate page: people paste configs there, so it may not load {src}")
-if "Content-Security-Policy" not in tool or "connect-src 'none'" not in tool:
-    problems.append("feature gate page: no rule that stops it from sending anything")
+ga = sum(line.split("\t")[1] == "" for line in (lab / "run1/old-apiserver-gates.tsv").read_text().splitlines() if line.split("\t")[0] in removed[0])
+if f"{ga} of the {len(listed)} were GA" not in tool or f"not the other {len(listed) - 1}." not in tool or tool.count("<td>GA</td>") != ga:
+    problems.append("feature gate page: the GA count or the count of untried gates doesn't match the lab")
+# The whole rule, right after the charset, and exactly the scripts we expect: the data block, the https redirect and gates.js.
+scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", tool, re.S | re.I)
+redirect = [body for attrs, body in scripts if not attrs]
+allowed = base64.b64encode(hashlib.sha256(redirect[0].encode()).digest()).decode() if redirect else ""
+policy = (f"default-src 'none'; script-src 'self' 'sha256-{allowed}'; style-src 'self'; font-src 'self'; "
+          "img-src 'self' https://abhimanyu9988.goatcounter.com/count; connect-src 'none'; form-action 'none'; base-uri 'none'")
+if f'<head>\n<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{policy}">' not in tool:
+    problems.append("feature gate page: its content security policy changed or moved")
+kinds = [re.sub(r"[0-9a-f]{8}", "*", attrs.strip()) for attrs, _ in scripts]
+if kinds != ['type="application/ld+json"', "", 'src="/gates.js?v=*" defer'] or tool.lower().count("<script") != 3:
+    problems.append(f"feature gate page: people paste configs there, so only our own scripts may load, found {kinds}")
 
 for problem in problems:
     print(problem)

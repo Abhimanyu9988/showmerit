@@ -20,6 +20,9 @@ assert.deepEqual(find("a\r\n- --feature-gates=NodeSwap=true,WinDSR=false\r\n", n
   [{ name: "NodeSwap", line: 2, comment: false }, { name: "WinDSR", line: 2, comment: false }]);
 assert.deepEqual(find('{"featureGates": {"NodeSwap": false}}', names), [{ name: "NodeSwap", line: 1, comment: false }]);
 assert.deepEqual(find("ServiceAccountTokenNodeBindingValidation: true", names).map(h => h.name), ["ServiceAccountTokenNodeBindingValidation"]);
-assert.deepEqual(find("x: 1 # NodeSwap: true\nNodeSwap: true # why", names), [{ name: "NodeSwap", line: 1, comment: true }, { name: "NodeSwap", line: 2, comment: false }]);
+assert.deepEqual(find("x: 1 # NodeSwap: true\nNodeSwap: true # why", names), [{ name: "NodeSwap", line: 1, comment: false }, { name: "NodeSwap", line: 2, comment: false }]);
+assert.deepEqual(find("  # NodeSwap: true", names), [{ name: "NodeSwap", line: 1, comment: true }]);
+assert.deepEqual(find('{"note":"see ticket #12","featureGates":{"NodeSwap":true}}', names), [{ name: "NodeSwap", line: 1, comment: false }]);
+assert.deepEqual(find('"featureGates:\\n\\tNodeSwap: true\\nWinDSR: true"', names).map(h => h.name), ["NodeSwap", "WinDSR"]);
 assert.deepEqual(find("nodeswap: true\nMyNodeSwap: true", names), []);
 console.log("ok");

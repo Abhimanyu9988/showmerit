@@ -1,16 +1,16 @@
 // The Kubernetes 1.38 removed feature gate check. It reads the names from the table on the page and looks for them in
 // the pasted text, here in the browser. The text is never sent, saved, logged or shown again: only names and line numbers are.
 (root => {
-  const MAX = 1000000;
+  const MAX = 1000000, SHOWN = 200;
   // Whole words only: InPlacePodVerticalScaling must not match InPlacePodVerticalScalingExclusiveCPUs, which 1.38.0 still knows.
   function findGates(text, names) {
     const wanted = new Set(names), hits = [];
     text.split(/\r\n|\r|\n/).forEach((line, i) => {
-      const hash = line.search(/(^|\s)#/), seen = new Set();
-      for (const word of line.matchAll(/[\w-]+/g)) {
+      const comment = /^\s*#/.test(line), seen = new Set();      // only a line that starts with #: a # can also sit inside a quoted value
+      for (const word of line.replace(/\\[nrt]/g, "  ").matchAll(/[\w-]+/g)) {
         if (!wanted.has(word[0]) || seen.has(word[0])) continue;
         seen.add(word[0]);
-        hits.push({ name: word[0], line: i + 1, comment: hash >= 0 && word.index > hash });
+        hits.push({ name: word[0], line: i + 1, comment });
       }
     });
     return hits;
@@ -29,11 +29,16 @@
       else {
         line.textContent = `Found ${names} of the ${rows.length} removed names:`;
         const list = root.document.createElement("ul");
-        for (const h of hits) {
+        for (const h of hits.slice(0, SHOWN)) {
           const item = root.document.createElement("li"), link = root.document.createElement("a");
           link.href = "#" + h.name; link.textContent = h.name;
           item.append(link, ` on line ${h.line}${h.comment ? " (in a comment)" : ""}`);
           list.append(item);
+        }
+        if (hits.length > SHOWN) {
+          const more = root.document.createElement("li");
+          more.textContent = `and ${hits.length - SHOWN} more lines`;
+          list.append(more);
         }
         result.replaceChildren(line, list);
         return;
@@ -43,12 +48,14 @@
   });
 
   // This page loads no outside script, because people paste configs here. One image request counts the visit, the way
-  // GoatCounter's own script does: the page's address, its title and the link you came from. Never anything from the box.
+  // GoatCounter's own script does: the page's address with any campaign tag, its title and the link you came from. Never anything from the box.
   const { location, navigator, document } = root;
   let skip = navigator.webdriver || location.hostname !== "showmerit.com";
   try { skip ||= root.localStorage.getItem("skipgc") === "t"; } catch { /* no storage: count the visit */ }
-  if (!skip) {
-    const q = new URLSearchParams({ p: location.pathname, t: document.title, r: document.referrer, rnd: Math.random().toString(36).slice(2, 8) });
+  const count = () => {
+    const q = new URLSearchParams({ p: location.pathname, t: document.title, r: document.referrer, q: location.search, rnd: Math.random().toString(36).slice(2, 8) });
     new root.Image().src = document.querySelector("main").dataset.count + "?" + q;
-  }
+  };
+  if (!skip && document.prerendering) document.addEventListener("prerenderingchange", count, { once: true });
+  else if (!skip) count();
 })(typeof window === "undefined" ? globalThis : window);
