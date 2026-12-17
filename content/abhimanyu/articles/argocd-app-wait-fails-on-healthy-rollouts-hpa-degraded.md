@@ -12,7 +12,7 @@ lab_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/argocd-app-wa
 evidence_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/evidence
 keep_share_image: true
 laptop_text: Makes a throwaway kind cluster with metrics-server, installs Argo CD 3.4.16, 3.5.10 and 3.6.4 one after
-  another, rolls the same Deployment three times on each, and deletes the cluster. Free, needs Docker, kind, kubectl, jq,
+  another, rolls the same Deployment three times on each, and deletes the cluster. Needs Docker, kind, kubectl, jq,
   curl and Python 3, and took about 40 minutes on a GitHub runner. No cloud account.
 linkedin: 'My deploy finished. Kubernetes said 1 of 1 pods ready.
 
@@ -264,7 +264,7 @@ which tags have the fix, without a cluster.
 - [argoproj/argo-cd issue 31044](https://github.com/argoproj/argo-cd/issues/31044)
 - [argoproj/argo-cd PR 31730: which releases have the grace window](https://github.com/argoproj/argo-cd/pull/31730)
 - [`health_hpa.go` in Argo CD v3.4.16](https://github.com/argoproj/argo-cd/blob/v3.4.16/gitops-engine/pkg/health/health_hpa.go) and [v3.5.10](https://github.com/argoproj/argo-cd/blob/v3.5.10/gitops-engine/pkg/health/health_hpa.go)
-- [Kubernetes: Horizontal Pod Autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)
+- [Kubernetes: Horizontal Pod Autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)
 - [metrics-server](https://github.com/kubernetes-sigs/metrics-server)
 
 ---
