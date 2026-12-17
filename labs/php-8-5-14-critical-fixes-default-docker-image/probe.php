@@ -20,6 +20,8 @@ foreach ([
     'env_LANG' => $show(getenv('LANG')),
     'env_LC_ALL' => $show(getenv('LC_ALL')),
     'env_LC_CTYPE' => $show(getenv('LC_CTYPE')),
+    // The character set a shell started by this PHP process would use (fixed command, no input).
+    'shell_charmap' => $show(trim((string) shell_exec('locale charmap 2>/dev/null'))),
     'default_charset' => $show(ini_get('default_charset')),
     'sendmail_program_exists' => ($sendmail && is_file($sendmail)) ? 'yes' : 'no',
     'virtual_function' => function_exists('virtual') ? 'yes' : 'no',
