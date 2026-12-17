@@ -10,14 +10,14 @@ set -euo pipefail
 cd "$(dirname "$0")"
 SRC=../count-flink-restarts-in-splunk-with-opentelemetry-3-pod/k8s
 OUT=${OUT:-evidence/local}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
-KILLS=${KILLS:-4}
+KILLS=${KILLS:-3}
 OTEL=otel/opentelemetry-collector-contrib:0.167.0
 F1=flink:1.20-java17; F2=flink:java17   # the second is the newest release on the day of the run
-ARMS=${ARMS:-"f1-delete|$F1|5 s|0||delete
-f1-killpod|$F1|5 s|0||killpod
-f1-oom|$F1|5 s|0||oom
-f1-killpod-heartbeat-2s|$F1|5 s|0|heartbeat.interval: 2000|killpod
-f1-killpod-delay-20s|$F1|20 s|0||killpod
+ARMS=${ARMS:-"f1-delete|$F1|5 s|1||delete
+f1-killpod|$F1|5 s|1||killpod
+f1-oom|$F1|5 s|1||oom
+f1-killpod-heartbeat-2s|$F1|5 s|1|heartbeat.interval: 2000|killpod
+f1-killpod-delay-20s|$F1|20 s|1||killpod
 f2-delete|$F2|5 s|1||delete
 f2-killpod|$F2|5 s|1||killpod"}
 CLUSTER=flink-restarts; API=http://localhost:18081; PF=
@@ -56,7 +56,7 @@ run_arm() {
     kubectl apply -f "$d/collector.yaml" >/dev/null; kubectl -n demo rollout status deploy/flink-otel --timeout=120s >/dev/null
   fi
   sleep 30
-  ( while :; do t=$(date +%s.%1N); echo "$t $(get "/jobs/$JID" | jq -r '.state' || echo unreachable) restarts=$(field) tms=$(get /taskmanagers | jq -r '[.taskmanagers[].id]|join(",")')"; sleep 1; done > "$d/rest.log" 2>/dev/null ) & local W=$!
+  ( while :; do t=$(date +%s.%1N); echo "$t $(get "/jobs/$JID" | jq -r '.state + " " + ([.vertices[]|select(.status=="RUNNING")]|length|tostring) + "/" + (.vertices|length|tostring)' || echo "unreachable -") $(get "/jobs/$JID/checkpoints" | jq -r '.counts.completed') $(field) $(get /taskmanagers | jq -r '.taskmanagers|length')"; sleep 1; done > "$d/rest.log" 2>/dev/null ) & local W=$!
   kubectl -n demo get pods -l app=flink-taskmanager -w --output-watch-events -o json 2>/dev/null | jq -c --unbuffered '{at:(now*10|floor/10),type,pod:.object.metadata.name,ip:.object.status.podIP,deleting:(.object.metadata.deletionTimestamp!=null),phase:.object.status.phase,started:.object.status.containerStatuses[0].state.running.startedAt,ended:.object.status.containerStatuses[0].state.terminated.finishedAt,exit:.object.status.containerStatuses[0].state.terminated.exitCode}' > "$d/pods.jsonl" & local PW=$!
   echo -e "deletion\tat\tpod\trestarts_before" > "$d/kills.tsv"
   for k in $(seq 1 "$KILLS"); do
@@ -70,7 +70,7 @@ run_arm() {
   echo -e "end\t$(date +%s.%3N)\t-\t$(field)" >> "$d/kills.tsv"
   get "/jobs/$JID/exceptions?maxExceptions=200" > "$d/exceptions.json"
   kubectl -n demo logs deploy/flink-jobmanager --tail=-1 > "$d/jobmanager.log" 2>&1
-  [ "$receiver" = 1 ] && kubectl -n demo logs deploy/flink-otel --tail=-1 2>&1 | awk '/Name: flink.job.restart.count/{f=1} f&&/Value:/{print $2; f=0}' | uniq -c > "$d/receiver-restart-count.txt"
+  [ "$receiver" = 1 ] && kubectl -n demo logs deploy/flink-otel --tail=-1 > "$d/otel.log" 2>&1
   kill $W $PW $PF 2>/dev/null || true; PF=
 }
 while IFS='|' read -r name image delay receiver extra mode; do
@@ -78,6 +78,6 @@ while IFS='|' read -r name image delay receiver extra mode; do
   echo "== $name"; run_arm "$name" "$image" "$delay" "$receiver" "$extra" "$mode" < /dev/null
   python3 analyze.py "$OUT/$name" | tee "$OUT/$name-timeline.txt"
   cat "$OUT/$name/config.txt" "$OUT/$name/kills.tsv" > "$OUT/$name-settings-and-kills.txt"
-  [ ! -f "$OUT/$name/receiver-restart-count.txt" ] || cp "$OUT/$name/receiver-restart-count.txt" "$OUT/$name-receiver-restart-count.txt"
+  for f in rest receiver; do [ ! -f "$OUT/$name/$f.tsv" ] || cp "$OUT/$name/$f.tsv" "$OUT/$name-$f.tsv"; done
 done <<< "$ARMS"
 python3 analyze.py --summary "$OUT" | tee "$OUT/summary.tsv"
