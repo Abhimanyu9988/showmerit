@@ -1,9 +1,7 @@
 ---
-title: 'PHP 8.5.14 Fixes Five Critical Bugs: What the Default Docker Image Already Avoids'
-description: PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 came out on 17 December 2026 with five critical fixes. The same
-  day I checked 20 official PHP Docker images, twice, for the settings those five bugs need. On its own, no image met all
-  the conditions of any of them, but your app, Apache config or MySQL server can add what's missing. Here is what to check, and why to upgrade anyway.
-date: '2026-12-17'
+title: 'PHP 8.5.14 Critical Fixes: Is Your Docker Image Affected?'
+description: 'PHP 8.5.14 fixes five critical bugs. The official Docker images don''t meet the conditions for any of them on their own, but your own settings can. What to check.'
+date: '2026-12-18'
 author: Abhimanyu Bajaj
 tags:
 - php
@@ -17,106 +15,65 @@ laptop_text: Pulls the official PHP images from before and after the 17 December
   code. Free, no cloud account. Needs Docker and curl; took 199 s on a GitHub runner.
 ---
 
-PHP [released](https://www.php.net/archive/2026.php#2026-12-17-1) **8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1** on 17 December 2026. They're security
-releases, and five of the fixed bugs are rated critical. The day before, the PHP team
-[wrote](https://www.php.net/archive/2026.php#2026-12-16-1) that the critical ones "require either non-default
-configuration or uncommon setups".
+Five critical bugs in PHP, fixed on 17 December in [8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1](https://www.php.net/archive/2026.php#2026-12-17-1). The PHP team said
+[the day before](https://www.php.net/archive/2026.php#2026-12-16-1) that they "require either non-default configuration or uncommon setups".
 
-So is a plain `php:8.5-apache` or `php:8.5-fpm` container one of those setups? I read the settings of the official
-Docker images from before and after the release, on all five branches, twice, on two GitHub runners, the same day.
-Both runs gave the same results.
+So is a plain `php:8.5-apache` container an uncommon setup? I pulled 20 official images, old and new, and looked.
 
-**Upgrade either way.** The release has 15 security fixes, and I only looked at what the five critical ones need. This lab reads
-settings. It doesn't attack anything, and it doesn't prove that a server is safe.
+**It isn't. On its own, none of the 20 meets all the conditions of any of the five.** But your app or your config can add what's missing.
 
-**TL;DR**
-- Tested: 20 official images, `fpm` and `apache`, for 8.2.36, 8.3.37, 8.4.28, 8.5.13, 8.6.0 and the five new versions.
-  2 runs on 2 runners ([run 50096926555](https://github.com/Abhimanyu9988/showmerit/actions/runs/50096926555)), all 405 result rows the same.
-- **On its own, none of the 20 images meets all the conditions of any of the five critical bugs.** Your code and config can add
-  what's missing.
-- **Two checks are easy to get wrong.** PHP can say `C.UTF-8` while the shell it starts uses a legacy character set. And a
-  MySQL connection takes the server's character set when your app doesn't name one.
-- **In the `fpm` images, the upgrade changed no setting, loaded extension or function name** on any of the five branches. I didn't
-  compare the `apache` images that way.
-- The short tags I pulled (`php:8.5-fpm`, `php:8.5-apache` and the same for the other branches) already gave the fixed
-  version at 16:12 UTC that day.
+Upgrade anyway. There are 15 security fixes in this release and I only looked at what the five critical ones need. I read settings. I didn't attack anything, so
+this doesn't prove your server is safe.
 
-## What each critical bug needs, and what the image has
+## Upgrade first
 
-The middle column is what PHP's own CVE records say, as shown on the linked pages. The last column is what the lab read
-through the web server, on all five branches, old and new. The MySQL row is a separate check, on the command-line images of 8.5.13 and
-8.5.14 with MySQL 8.4.
+1. Pull the new image and recreate your containers.
+2. Ask the running one: `docker exec <container> php -v`.
+3. Pinned to a full version? Change it to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1.
 
-| Fix | What it needs | Official image, as it comes |
+Do check the version. On the day of the release, one of my two machines couldn't find `php:8.6.1-fpm` yet
+[while the other one got it](https://github.com/Abhimanyu9988/showmerit/actions/runs/50096013238).
+
+Worried it changes something else? I compared every setting, loaded extension and built-in function of the old and new `fpm` images, on all five branches. 0
+differences. That says nothing about behavior, so still run your tests.
+
+## Can't upgrade today? Look for these
+
+| Bug | You're in the group if | Official image |
 | --- | --- | --- |
-| [CVE-2026-151113](https://cve.threatint.com/CVE/CVE-2026-151113) | PHP as an Apache module, and an error page (`ErrorDocument 400`) handled by PHP. Other internal redirects need a trigger in the app. FPM isn't affected | `apache`: PHP is a module, no `ErrorDocument` line. `fpm`: not an Apache module |
-| [CVE-2026-150630](https://www.strix.ai/cve/CVE-2026-150630) | PHP as an Apache module, and a script included with `virtual()` or a server-side include (SSI) that gets aborted. FPM isn't affected | `apache`: the SSI module isn't loaded, but `virtual()` is there if your app calls it. `fpm`: no `virtual()` |
-| [CVE-2026-128988](https://www.strix.ai/cve/CVE-2026-128988) | A legacy character set such as GBK, Big5 or Shift_JIS in PHP or in the shell, and outside input that reaches a shell command | PHP uses `C.UTF-8`, the shell uses ASCII |
-| [CVE-2026-151070](https://cve.threatint.com/CVE/CVE-2026-151070) | A MySQL connection that uses `gb18030`, and outside input in a query escaped by PHP | 8.5.13 and 8.5.14 with MySQL 8.4's defaults: the connection is `utf8mb4` |
-| [CVE-2026-150691](https://cve.threatint.com/CVE/CVE-2026-150691) | The OPcache JIT switched on, processes that share the OPcache, and one of them killed in the middle of a compilation | JIT off |
+| [CVE-2026-151113](https://cve.threatint.com/CVE/CVE-2026-151113) | PHP runs inside Apache and a PHP script handles your 400 error page. Other internal redirects need a trigger in the app | no `ErrorDocument` line |
+| [CVE-2026-150630](https://www.strix.ai/cve/CVE-2026-150630) | PHP runs inside Apache and a script pulled in with `virtual()` or a server-side include gets aborted | SSI off, `virtual()` there if your app calls it |
+| [CVE-2026-128988](https://www.strix.ai/cve/CVE-2026-128988) | PHP or its shell uses an old character set like GBK, Big5 or Shift_JIS, and outside input reaches a shell command | `C.UTF-8` in PHP, ASCII in the shell |
+| [CVE-2026-151070](https://cve.threatint.com/CVE/CVE-2026-151070) | a MySQL connection uses `gb18030`, and outside input goes into a query escaped by PHP | `utf8mb4` with MySQL 8.4's defaults |
+| [CVE-2026-150691](https://cve.threatint.com/CVE/CVE-2026-150691) | the OPcache JIT is on, processes share the OPcache, and one is killed in the middle of a compilation | JIT off |
 
-To make sure "no" means no, I also built an 8.5.13 image with the JIT, SSI, a PHP error page and a GBK locale switched on.
-The same check saw each of them.
+On FPM the first two don't apply to you. On Apache, search your config and `.htaccess` files for `ErrorDocument` lines that point to a PHP script, and
+your code for `virtual(`.
 
-If you run the Apache image, two rows depend on your own files. Look for `ErrorDocument` lines that point at a PHP
-script, in the Apache config and in `.htaccess` files (the lab only read the Apache config), and for `virtual(` in your code.
+To be sure a "no" was a real no, I also built an image with all of that switched on. The same check saw every one of them.
 
-## The two checks that can fool you
+## Two of these fooled a quick check
 
-### PHP says UTF-8, the shell says GBK
+**PHP says UTF-8 and the shell says GBK.** I started the 8.5.13 Apache image with `LC_ALL=zh_CN.GBK` and asked PHP for its character set. `C.UTF-8`, all good. Then I asked a
+shell that PHP had started. `GBK`. So look at `LANG`, `LC_ALL` and `LC_CTYPE` in the web server's environment too, not only at what PHP tells you.
 
-I started the 8.5.13 Apache image with `LC_ALL=zh_CN.GBK`. Asking PHP for its character set wasn't enough:
+**Your MySQL server can choose for you.** I set the server's default to `gb18030` and connected without naming a character set, which is easy to do. Both mysqli and
+PDO ended up on `gb18030`. An app that has never mentioned it can be using it. One line settles that:
 
-| 8.5.13, Apache | PHP says | A shell started by PHP says |
-| --- | --- | --- |
-| Official image | `C.UTF-8` | ASCII |
-| `LC_ALL=zh_CN.GBK` in the environment | `C.UTF-8` | **`GBK`** |
-| The app calls `setlocale(LC_CTYPE, 'zh_CN.GBK')` | **`zh_CN.GBK`** | ASCII |
+```php
+$mysqli->set_charset('utf8mb4');
+// or, with PDO, in the DSN:
+// mysql:host=db;dbname=shop;charset=utf8mb4
+```
 
-So check both: `setlocale(LC_CTYPE, 0)` in PHP, and the `LANG`, `LC_ALL` and `LC_CTYPE` variables the web server process got.
+8.5.13 and 8.5.14 do the same here, so upgrading won't change it for you.
 
-### The MySQL server can pick your character set
+## Check your own site
 
-From 8.5.13 and 8.5.14 I connected with mysqli and PDO to MySQL 8.4, first with its defaults and then with the server started as
-`--character-set-server=gb18030`:
+Copy [`probe.php`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/php-8-5-14-critical-fixes-default-docker-image/probe.php) to it, open it through the web
+server, and delete it afterwards, because it prints your settings.
 
-| The app | Server default | Server on `gb18030` |
-| --- | --- | --- |
-| Names no character set | `utf8mb4` | **`gb18030`** |
-| mysqli: `set_charset('utf8mb4')` | `utf8mb4` | `utf8mb4` |
-| PDO: `charset=utf8mb4` in the DSN | `utf8mb4` | `utf8mb4` |
-
-8.5.13 and 8.5.14 behaved the same, so this isn't something the upgrade changes. An app that never mentions `gb18030`
-can still be using it. PDO also had emulated prepares on by default, which is one of the paths the
-[CVE record](https://cve.threatint.com/CVE/CVE-2026-151070) names. Naming `utf8mb4` in the app settles the question.
-
-## What else does the upgrade change?
-
-In what I compared, nothing. I listed every setting with its value, every loaded extension and every built-in function
-name in the old and the new `fpm` image of each branch, between 1,420 and 1,492 lines per version. There were 0 differences
-on all five. That doesn't cover changes in behavior, so run your own tests before production.
-
-One more thing the lab showed: the `php:8.6` images, `fpm` and `apache`, are thread-safe builds, and the 8.2 to 8.5 ones
-aren't. One of the other fixes, CVE-2026-150185 in the [changelog](https://www.php.net/ChangeLog-8.php#8.6.1), is a hang on
-thread-safe builds.
-
-## What to do now
-
-1. Pull the new image and recreate your containers. Then ask the running one: `docker exec <container> php -v`.
-2. Pinned to a full version? Change it to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1.
-3. Can't upgrade yet? Go through the table above, starting with the JIT, `ErrorDocument` and the MySQL character set.
-
-In an earlier run that day, started at 16:05 UTC, `php:8.6.1-fpm` was "not found" on one runner while the other one got it ([run 50096013238](https://github.com/Abhimanyu9988/showmerit/actions/runs/50096013238)). So check the version, not only the pull.
-
-## What this lab didn't test
-
-- **The bugs themselves.** There's no exploit code here, and I didn't check that the fixes work.
-- **The other ten security fixes** in the release, and what they need. The
-  [changelog](https://www.php.net/ChangeLog-8.php#8.5.14) lists all 15.
-- **PHP from anywhere else:** Debian, Ubuntu or Red Hat packages, Alpine images, hosting panels, Windows. Their defaults can differ.
-- **Your app.** Frameworks and plugins can set a locale, turn on the JIT or add error pages.
-
-## Run it yourself
+Or run the whole comparison. Docker and curl, about 4 minutes:
 
 ```bash
 git clone https://github.com/Abhimanyu9988/showmerit
@@ -124,7 +81,8 @@ cd showmerit/labs/php-8-5-14-critical-fixes-default-docker-image
 bash check.sh
 ```
 
-Docker and curl, 199 and 238 seconds on the two runners. To check your own site, copy
-[`probe.php`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/php-8-5-14-critical-fixes-default-docker-image/probe.php) to it, open it
-through the web server and delete it afterwards, because it prints your settings. Both runs, with the digest of every
-image, are in [`evidence/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/php-8-5-14-critical-fixes-default-docker-image/evidence).
+These are the official `fpm` and `apache` images only. PHP from Debian, Ubuntu, Red Hat, Alpine images or a hosting panel can come with other defaults, and a
+framework can switch any of this on. I also didn't check that the fixes work, or what the other ten need. The
+[changelog](https://www.php.net/ChangeLog-8.php#8.5.14) lists all 15. Both runs [gave the same results](https://github.com/Abhimanyu9988/showmerit/actions/runs/50096926555),
+and the digest of every image is in
+[`evidence/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/php-8-5-14-critical-fixes-default-docker-image/evidence).
