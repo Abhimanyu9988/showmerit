@@ -90,7 +90,7 @@ rpc error: code = ResourceExhausted desc = grpc: received message after decompre
 "dropped_items": 8200
 ```
 
-I tested it on 17 December in a separate lab with no cloud: 12,000 spans of about 1 KB sent while the backend was down, on contrib 0.165.0 and 0.167.0. In each row the gateway was restarted during the outage, 8 times in all on two machines, and all 8 gave the same count:
+I tested it on 17 December in a separate lab with no cloud: 12,000 spans of about 1 KB sent while the backend was down, on contrib 0.165.0 and 0.167.0. Each row below is 8 tries on two machines, with the gateway restarted during the outage. All 8 tries in a row gave the same count:
 
 | Exporter | Batch settings | Accepted spans lost |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ exporters:
         max_size: 3000000
 ```
 
-Set both sizes. With `max_size: 2000` alone, counted in spans, the Collector doesn't start, because the default `min_size` is 8,192. If you run the receiving Collector, raising `max_recv_msg_size_mib` on its gRPC receiver also worked: 0 lost at 64.
+Set both sizes. With `max_size: 2000` alone, counted in spans, the Collector doesn't start, because the default `min_size` is 8,192. If you run the receiving Collector, raising `max_recv_msg_size_mib` on its gRPC receiver also worked: 0 lost at 64 MiB.
 
 To see if this has happened to you, look for `larger than max` in the sending Collector's log, or check whether `otelcol_exporter_send_failed_spans` went up. In the lab it showed exactly the 8,200. Every config and count is in the [gRPC batch lab](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/otel-collector-queue-batch-4-mib-grpc-limit).
 
