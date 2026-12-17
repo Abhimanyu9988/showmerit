@@ -1,0 +1,445 @@
+guide: https://gateway.envoyproxy.io/v1.10/tasks/quickstart/
+read: 2026-12-17, envoyproxy/gateway main, file blob f16ca436a3c9ecc67ef3843edef755717a700524
+run started 2026-12-17T06:08:10Z
+kind v0.33.0 go1.26.7 linux/amd64
+version.BuildInfo{Version:"v3.22.2", GitCommit:"408a02119ceab973b89c93f17bd2b00400dc9ae5", GitTreeState:"clean", GoVersion:"go1.26.11"}
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+docker 29.4.2
+x86_64
+
+## step 0 (06:08:11)
+$ kind create cluster
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+[exit 0]
+[ours] wait for the node
+node/kind-control-plane condition met
+Warning: version difference between client (1.34) and server (1.37) exceeds the supported minor version skew of +/-1
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.37.0
+CRDs before the guide: 0
+
+## step 1 (06:08:49)
+$ helm install eg oci://docker.io/envoyproxy/gateway-helm --version v1.10.1 -n envoy-gateway-system --create-namespace
+Pulled: docker.io/envoyproxy/gateway-helm:v1.10.1
+Digest: sha256:5f9c690878489c3560d841a73a9d1228ed6616bbb4e40844aee9a853e0fdee9a
+NAME: eg
+LAST DEPLOYED: Thu Dec 17 06:08:52 2026
+NAMESPACE: envoy-gateway-system
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+**************************************************************************
+*** PLEASE BE PATIENT: Envoy Gateway may take a few minutes to install ***
+**************************************************************************
+
+Envoy Gateway is an open source project for managing Envoy Proxy as a standalone or Kubernetes-based application gateway.
+
+Thank you for installing Envoy Gateway! 🎉
+
+Your release is named: eg. 🎉
+
+Your release is in namespace: envoy-gateway-system. 🎉
+
+To learn more about the release, try:
+
+  $ helm status eg -n envoy-gateway-system
+  $ helm get all eg -n envoy-gateway-system
+
+To have a quickstart of Envoy Gateway, please refer to https://gateway.envoyproxy.io/latest/tasks/quickstart.
+
+To get more details, please visit https://gateway.envoyproxy.io and https://github.com/envoyproxy/gateway.
+[exit 0]
+backends.gateway.envoyproxy.io - 9f39fbe0f6b5
+backendtlspolicies.gateway.networking.k8s.io v1.6.1 a6f1d6c199f7
+backendtrafficpolicies.gateway.envoyproxy.io - d4651e3d4ccd
+clienttrafficpolicies.gateway.envoyproxy.io - 803a29bfa1d8
+envoyextensionpolicies.gateway.envoyproxy.io - 72fc746ff361
+envoypatchpolicies.gateway.envoyproxy.io - 28c1492bd0ca
+envoyproxies.gateway.envoyproxy.io - ff8c1fcac17a
+gatewayclasses.gateway.networking.k8s.io v1.6.1 2b5a6a60d97e
+gateways.gateway.networking.k8s.io v1.6.1 42024cf6890a
+grpcroutes.gateway.networking.k8s.io v1.6.1 0cc1f5537254
+httproutefilters.gateway.envoyproxy.io - 06ba7ad88787
+httproutes.gateway.networking.k8s.io v1.6.1 155ff55363eb
+listenersets.gateway.networking.k8s.io v1.6.1 5ed5ba580de3
+referencegrants.gateway.networking.k8s.io v1.6.1 d80996e07a1a
+securitypolicies.gateway.envoyproxy.io - 1703251833c9
+tcproutes.gateway.networking.k8s.io v1.6.1 ef4b44e733a4
+tlsroutes.gateway.networking.k8s.io v1.6.1 bb2077c26a52
+udproutes.gateway.networking.k8s.io v1.6.1 b59c566b912a
+xbackends.gateway.networking.x-k8s.io v1.6.1 a41f928fca02
+xbackendtrafficpolicies.gateway.networking.x-k8s.io v1.6.1 0dc4d31ee7ae
+xmeshes.gateway.networking.x-k8s.io v1.6.1 4b20c47f3161
+-> guide says: Install the Gateway API CRDs and Envoy Gateway
+-> happened:   eg envoy-gateway-system 1 2026-12-17 06:08:52.326062287 +0000 UTC deployed gateway-helm-v1.10.1 v1.10.1; CRDs: 21
+
+## step 2 (06:09:03)
+$ kubectl wait --timeout=5m -n envoy-gateway-system deployment/envoy-gateway --for=condition=Available
+deployment.apps/envoy-gateway condition met
+[exit 0]
+-> guide says: Envoy Gateway becomes available
+-> happened:   exit 0
+
+## step 3 (06:09:03)
+$ kubectl apply -f https://github.com/envoyproxy/gateway/releases/download/v1.10.1/quickstart.yaml -n default
+gatewayclass.gateway.networking.k8s.io/eg created
+gateway.gateway.networking.k8s.io/eg created
+serviceaccount/backend created
+service/backend created
+deployment.apps/backend created
+httproute.gateway.networking.k8s.io/backend created
+[exit 0]
+-> guide says: GatewayClass, Gateway, HTTPRoute and example app installed
+-> happened:   exit 0
+
+## step 4 (06:09:04)
+$ export ENVOY_SERVICE=$(kubectl get svc -n envoy-gateway-system --selector=gateway.envoyproxy.io/owning-gateway-namespace=default,gateway.envoyproxy.io/owning-gateway-name=eg -o jsonpath='{.items[0].metadata.name}')
+error: error executing jsonpath "{.items[0].metadata.name}": Error executing template: array index out of bounds: index 0, length 0. Printing more information for debugging the template:
+	template was:
+		{.items[0].metadata.name}
+	object given to jsonpath engine was:
+		map[string]interface {}{"apiVersion":"v1", "items":[]interface {}{}, "kind":"List", "metadata":map[string]interface {}{"resourceVersion":""}}
+
+
+[exit 0]
+ENVOY_SERVICE right after step 3: ''
+[ours] wait for the backend and the proxy pod, then ask again if it was empty
+Waiting for deployment "backend" rollout to finish: 0 of 1 updated replicas are available...
+deployment "backend" successfully rolled out
+deployment.apps/envoy-default-eg-e41e7b31 condition met
+
+## step 4-again (06:09:16)
+$ export ENVOY_SERVICE=$(kubectl get svc -n envoy-gateway-system --selector=gateway.envoyproxy.io/owning-gateway-namespace=default,gateway.envoyproxy.io/owning-gateway-name=eg -o jsonpath='{.items[0].metadata.name}')
+[exit 0]
+-> guide says: the name of the Envoy service
+-> happened:   envoy-default-eg-e41e7b31
+NAME                                TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)                                            AGE
+service/envoy-default-eg-e41e7b31   LoadBalancer   10.96.50.87     <pending>     80:30530/TCP                                       11s
+service/envoy-gateway               ClusterIP      10.96.179.240   <none>        18000/TCP,18001/TCP,18002/TCP,19001/TCP,9443/TCP   15s
+
+NAME                                             READY   STATUS      RESTARTS   AGE
+pod/eg-gateway-helm-certgen-vkccf                0/1     Completed   0          24s
+pod/envoy-default-eg-e41e7b31-555c87bbd6-fzbnz   2/2     Running     0          11s
+pod/envoy-gateway-689f65f696-4rn4s               1/1     Running     0          15s
+{"type":"Accepted","status":"True","reason":"Accepted","message":"The Gateway has been scheduled by Envoy Gateway"}
+{"type":"Programmed","status":"False","reason":"AddressNotAssigned","message":"No addresses have been assigned to the Gateway"}
+
+## step 5 (06:09:16)
+$ kubectl -n envoy-gateway-system port-forward service/${ENVOY_SERVICE} 8888:80 &
+[exit 0]
+Forwarding from 127.0.0.1:8888 -> 10080
+Forwarding from [::1]:8888 -> 10080
+
+## step 6 (06:09:21)
+$ curl --verbose --header "Host: www.example.com" http://localhost:8888/get
+* Host localhost:8888 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0*   Trying [::1]:8888...
+* Established connection to localhost (::1 port 8888) from ::1 port 33886 
+* using HTTP/1.x
+> GET /get HTTP/1.1
+> Host: www.example.com
+> User-Agent: curl/8.18.0
+> Accept: */*
+> 
+* Request completely sent off
+Handling connection for 8888
+< HTTP/1.1 200 OK
+< content-type: application/json
+< x-content-type-options: nosniff
+< date: Thu, 17 Dec 2026 06:09:21 GMT
+< content-length: 489
+< 
+{ [489 bytes data]
+
+100    489 100    489   0      0  83818      0                              0
+100    489 100    489   0      0  83149      0                              0
+100    489 100    489   0      0  82503      0                              0
+* Connection #0 to host localhost:8888 left intact
+{
+ "path": "/get",
+ "host": "www.example.com",
+ "method": "GET",
+ "proto": "HTTP/1.1",
+ "headers": {
+  "Accept": [
+   "*/*"
+  ],
+  "User-Agent": [
+   "curl/8.18.0"
+  ],
+  "X-Envoy-External-Address": [
+   "127.0.0.1"
+  ],
+  "X-Forwarded-For": [
+   "10.244.0.8"
+  ],
+  "X-Forwarded-Proto": [
+   "http"
+  ],
+  "X-Request-Id": [
+   "745e9628-a374-43a8-8178-e6c24c37e7f4"
+  ]
+ },
+ "httpPort": "3000",
+ "namespace": "default",
+ "ingress": "",
+ "service": "",
+ "pod": "backend-7746bdc8f5-trqzd"
+}[exit 0]
+Handling connection for 8888
+-> guide says: the example app answers through Envoy proxy
+-> happened:   HTTP 200, pod backend-7746bdc8f5-trqzd
+
+--- before clean-up
+CRDs: 21
+envoy-gateway-system   Active   29s
+NAME                                             READY   STATUS      RESTARTS   AGE
+pod/eg-gateway-helm-certgen-vkccf                0/1     Completed   0          29s
+pod/envoy-default-eg-e41e7b31-555c87bbd6-fzbnz   2/2     Running     0          16s
+pod/envoy-gateway-689f65f696-4rn4s               1/1     Running     0          20s
+
+NAME                                TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)                                            AGE
+service/envoy-default-eg-e41e7b31   LoadBalancer   10.96.50.87     <pending>     80:30530/TCP                                       16s
+service/envoy-gateway               ClusterIP      10.96.179.240   <none>        18000/TCP,18001/TCP,18002/TCP,19001/TCP,9443/TCP   20s
+
+NAME                                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/envoy-default-eg-e41e7b31   1/1     1            1           16s
+deployment.apps/envoy-gateway               1/1     1            1           20s
+
+NAME                                                   DESIRED   CURRENT   READY   AGE
+replicaset.apps/envoy-default-eg-e41e7b31-555c87bbd6   1         1         1       16s
+replicaset.apps/envoy-gateway-689f65f696               1         1         1       20s
+
+NAME                                STATUS     COMPLETIONS   DURATION   AGE
+job.batch/eg-gateway-helm-certgen   Complete   1/1           9s         29s
+
+NAME                              TYPE                 DATA   AGE
+secret/envoy                      kubernetes.io/tls    3      26s
+secret/envoy-gateway              kubernetes.io/tls    3      26s
+secret/envoy-oidc-hmac            Opaque               1      26s
+secret/envoy-rate-limit           kubernetes.io/tls    3      26s
+secret/sh.helm.release.v1.eg.v1   helm.sh/release.v1   1      29s
+
+NAME                                  DATA   AGE
+configmap/envoy-default-eg-e41e7b31   2      16s
+configmap/envoy-gateway-config        1      20s
+
+NAME                                       AGE
+serviceaccount/default                     29s
+serviceaccount/eg-gateway-helm-certgen     29s
+serviceaccount/envoy-default-eg-e41e7b31   16s
+serviceaccount/envoy-gateway               20s
+validatingadmissionpolicy.admissionregistration.k8s.io/safe-upgrades.gateway.networking.k8s.io
+validatingadmissionpolicybinding.admissionregistration.k8s.io/safe-upgrades.gateway.networking.k8s.io
+mutatingwebhookconfiguration.admissionregistration.k8s.io/envoy-gateway-topology-injector.envoy-gateway-system
+clusterrole.rbac.authorization.k8s.io/eg-gateway-helm-certgen:envoy-gateway-system
+clusterrole.rbac.authorization.k8s.io/eg-gateway-helm-envoy-gateway-role
+clusterrolebinding.rbac.authorization.k8s.io/eg-gateway-helm-certgen:envoy-gateway-system
+clusterrolebinding.rbac.authorization.k8s.io/eg-gateway-helm-envoy-gateway-rolebinding
+
+## step 9 (06:09:22)
+$ kubectl delete -f https://github.com/envoyproxy/gateway/releases/download/v1.10.1/quickstart.yaml --ignore-not-found=true
+gatewayclass.gateway.networking.k8s.io "eg" deleted
+gateway.gateway.networking.k8s.io "eg" deleted from default namespace
+serviceaccount "backend" deleted from default namespace
+service "backend" deleted from default namespace
+deployment.apps "backend" deleted from default namespace
+httproute.gateway.networking.k8s.io "backend" deleted from default namespace
+[exit 0]
+-> guide says: GatewayClass, Gateway, HTTPRoute and example app deleted
+-> happened:   left in default: 
+
+## step 10 (06:09:22)
+$ helm uninstall eg -n envoy-gateway-system
+release "eg" uninstalled
+[exit 0]
+--- a minute after clean-up
+CRDs: 21
+envoy-gateway-system   Active   91s
+NAME                      TYPE                DATA   AGE
+secret/envoy              kubernetes.io/tls   3      88s
+secret/envoy-gateway      kubernetes.io/tls   3      88s
+secret/envoy-oidc-hmac    Opaque              1      88s
+secret/envoy-rate-limit   kubernetes.io/tls   3      88s
+
+NAME                         DATA   AGE
+
+NAME                                     AGE
+serviceaccount/default                   91s
+serviceaccount/eg-gateway-helm-certgen   91s
+mutatingwebhookconfiguration.admissionregistration.k8s.io/envoy-gateway-topology-injector.envoy-gateway-system
+clusterrole.rbac.authorization.k8s.io/eg-gateway-helm-certgen:envoy-gateway-system
+clusterrolebinding.rbac.authorization.k8s.io/eg-gateway-helm-certgen:envoy-gateway-system
+customresourcedefinition.apiextensions.k8s.io/backends.gateway.envoyproxy.io
+customresourcedefinition.apiextensions.k8s.io/backendtlspolicies.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/backendtrafficpolicies.gateway.envoyproxy.io
+customresourcedefinition.apiextensions.k8s.io/clienttrafficpolicies.gateway.envoyproxy.io
+customresourcedefinition.apiextensions.k8s.io/envoyextensionpolicies.gateway.envoyproxy.io
+customresourcedefinition.apiextensions.k8s.io/envoypatchpolicies.gateway.envoyproxy.io
+customresourcedefinition.apiextensions.k8s.io/envoyproxies.gateway.envoyproxy.io
+customresourcedefinition.apiextensions.k8s.io/gatewayclasses.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/gateways.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/grpcroutes.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/httproutefilters.gateway.envoyproxy.io
+customresourcedefinition.apiextensions.k8s.io/httproutes.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/listenersets.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/referencegrants.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/securitypolicies.gateway.envoyproxy.io
+customresourcedefinition.apiextensions.k8s.io/tcproutes.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/tlsroutes.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/udproutes.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/xbackends.gateway.networking.x-k8s.io
+customresourcedefinition.apiextensions.k8s.io/xbackendtrafficpolicies.gateway.networking.x-k8s.io
+customresourcedefinition.apiextensions.k8s.io/xmeshes.gateway.networking.x-k8s.io
+-> guide says: Delete the Gateway API CRDs and Envoy Gateway
+-> happened:   CRDs still there: 21 (13 Gateway API, 8 Envoy Gateway); envoy-gateway deployment: 0
+
+## [ours] do the leftovers get in the way? a new pod in default and in envoy-gateway-system, and the webhook that stayed
+{"name":"topology.webhook.gateway.envoyproxy.io","failurePolicy":"Ignore","service":"envoy-gateway","ns":{"matchExpressions":[{"key":"kubernetes.io/metadata.name","operator":"In","values":["envoy-gateway-system"]}]}}
+pod/probe created
+pod/probe condition met
+pod "probe" deleted from default namespace
+pod/probe created
+pod/probe condition met
+pod "probe" deleted from envoy-gateway-system namespace
+the same clean-up for the release only, dry look at what Helm itself says about CRDs:
+(helm uninstall --help does not mention CRDs)
+
+## [ours] way past it: delete the CRDs the chart itself ships
+$ helm show crds oci://docker.io/envoyproxy/gateway-helm --version v1.10.1 | kubectl delete --ignore-not-found -f -
+Pulled: docker.io/envoyproxy/gateway-helm:v1.10.1
+Digest: sha256:5f9c690878489c3560d841a73a9d1228ed6616bbb4e40844aee9a853e0fdee9a
+customresourcedefinition.apiextensions.k8s.io "backendtlspolicies.gateway.networking.k8s.io" deleted
+customresourcedefinition.apiextensions.k8s.io "gatewayclasses.gateway.networking.k8s.io" deleted
+customresourcedefinition.apiextensions.k8s.io "gateways.gateway.networking.k8s.io" deleted
+customresourcedefinition.apiextensions.k8s.io "grpcroutes.gateway.networking.k8s.io" deleted
+customresourcedefinition.apiextensions.k8s.io "httproutes.gateway.networking.k8s.io" deleted
+customresourcedefinition.apiextensions.k8s.io "listenersets.gateway.networking.k8s.io" deleted
+customresourcedefinition.apiextensions.k8s.io "referencegrants.gateway.networking.k8s.io" deleted
+customresourcedefinition.apiextensions.k8s.io "tcproutes.gateway.networking.k8s.io" deleted
+customresourcedefinition.apiextensions.k8s.io "tlsroutes.gateway.networking.k8s.io" deleted
+customresourcedefinition.apiextensions.k8s.io "udproutes.gateway.networking.k8s.io" deleted
+customresourcedefinition.apiextensions.k8s.io "xbackends.gateway.networking.x-k8s.io" deleted
+customresourcedefinition.apiextensions.k8s.io "xbackendtrafficpolicies.gateway.networking.x-k8s.io" deleted
+customresourcedefinition.apiextensions.k8s.io "xmeshes.gateway.networking.x-k8s.io" deleted
+customresourcedefinition.apiextensions.k8s.io "backends.gateway.envoyproxy.io" deleted
+customresourcedefinition.apiextensions.k8s.io "backendtrafficpolicies.gateway.envoyproxy.io" deleted
+customresourcedefinition.apiextensions.k8s.io "clienttrafficpolicies.gateway.envoyproxy.io" deleted
+customresourcedefinition.apiextensions.k8s.io "envoyextensionpolicies.gateway.envoyproxy.io" deleted
+customresourcedefinition.apiextensions.k8s.io "envoypatchpolicies.gateway.envoyproxy.io" deleted
+customresourcedefinition.apiextensions.k8s.io "envoyproxies.gateway.envoyproxy.io" deleted
+customresourcedefinition.apiextensions.k8s.io "httproutefilters.gateway.envoyproxy.io" deleted
+customresourcedefinition.apiextensions.k8s.io "securitypolicies.gateway.envoyproxy.io" deleted
+[exit 0]
+-> guide says: (not in the guide)
+-> happened:   CRDs left: 0
+
+## [ours] does it matter? install the previous release, clean up as the guide says, then install v1.10.1
+namespace "envoy-gateway-system" deleted
+Pulled: docker.io/envoyproxy/gateway-helm:v1.9.5
+Digest: sha256:be9fb615d9d7f242d451f0909cca54cb5a672f620ff0e0a31b0ce936c022a7a6
+[exit 0]
+release "eg" uninstalled
+
+## step W2 (06:10:54)
+$ helm install eg oci://docker.io/envoyproxy/gateway-helm --version v1.10.1 -n envoy-gateway-system --create-namespace
+Pulled: docker.io/envoyproxy/gateway-helm:v1.10.1
+Digest: sha256:5f9c690878489c3560d841a73a9d1228ed6616bbb4e40844aee9a853e0fdee9a
+NAME: eg
+LAST DEPLOYED: Thu Dec 17 06:10:55 2026
+NAMESPACE: envoy-gateway-system
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+**************************************************************************
+*** PLEASE BE PATIENT: Envoy Gateway may take a few minutes to install ***
+**************************************************************************
+
+Envoy Gateway is an open source project for managing Envoy Proxy as a standalone or Kubernetes-based application gateway.
+
+Thank you for installing Envoy Gateway! 🎉
+
+Your release is named: eg. 🎉
+
+Your release is in namespace: envoy-gateway-system. 🎉
+
+To learn more about the release, try:
+
+  $ helm status eg -n envoy-gateway-system
+  $ helm get all eg -n envoy-gateway-system
+
+To have a quickstart of Envoy Gateway, please refer to https://gateway.envoyproxy.io/latest/tasks/quickstart.
+
+To get more details, please visit https://gateway.envoyproxy.io and https://github.com/envoyproxy/gateway.
+[exit 0]
+same as a fresh v1.10.1?
+1c1
+< backends.gateway.envoyproxy.io - 9f39fbe0f6b5
+---
+> backends.gateway.envoyproxy.io - 673e24dfb100
+3,5c3,5
+< backendtrafficpolicies.gateway.envoyproxy.io - d4651e3d4ccd
+< clienttrafficpolicies.gateway.envoyproxy.io - 803a29bfa1d8
+< envoyextensionpolicies.gateway.envoyproxy.io - 72fc746ff361
+---
+> backendtrafficpolicies.gateway.envoyproxy.io - 9d6b7799fdcb
+> clienttrafficpolicies.gateway.envoyproxy.io - 82d48b5b2afb
+> envoyextensionpolicies.gateway.envoyproxy.io - 994e790a46dd
+7c7
+< envoyproxies.gateway.envoyproxy.io - ff8c1fcac17a
+---
+> envoyproxies.gateway.envoyproxy.io - 2f2baa64eff8
+11c11
+< httproutefilters.gateway.envoyproxy.io - 06ba7ad88787
+---
+> httproutefilters.gateway.envoyproxy.io - 2ed36230483f
+15c15
+< securitypolicies.gateway.envoyproxy.io - 1703251833c9
+---
+> securitypolicies.gateway.envoyproxy.io - 9614423673b8
+same as v1.9.5?
+identical
+-> guide says: (not in the guide)
+-> happened:   CRDs that differ from a fresh v1.10.1: 7; that differ from v1.9.5: 0
+deployment.apps/envoy-gateway condition met
+2026-12-17T06:10:59.632Z	info	provider	kubernetes/controller.go:2780	ServiceImport CRD not found, skipping ServiceImport watch	{"runner": "provider"}
+
+## summary
+step	command	exit	guide_says	what_happened
+1	helm install	0	Install the Gateway API CRDs and Envoy Gateway	eg envoy-gateway-system 1 2026-12-17 06:08:52.326062287 +0000 UTC deployed gateway-helm-v1.10.1 v1.10.1; CRDs: 21
+2	kubectl wait	0	Envoy Gateway becomes available	exit 0
+3	kubectl apply quickstart.yaml	0	GatewayClass, Gateway, HTTPRoute and example app installed	exit 0
+4	get the Envoy service name	0	the name of the Envoy service	envoy-default-eg-e41e7b31
+6	curl through the port-forward	0	the example app answers through Envoy proxy	HTTP 200, pod backend-7746bdc8f5-trqzd
+9	kubectl delete quickstart.yaml	0	GatewayClass, Gateway, HTTPRoute and example app deleted	left in default: 
+10	helm uninstall	0	Delete the Gateway API CRDs and Envoy Gateway	CRDs still there: 21 (13 Gateway API, 8 Envoy Gateway); envoy-gateway deployment: 0
+W1	helm show crds | kubectl delete	-	(not in the guide)	CRDs left: 0
+W2	v1.9.5, guide clean-up, v1.10.1	0	(not in the guide)	CRDs that differ from a fresh v1.10.1: 7; that differ from v1.9.5: 0
+LAB COMPLETE 2026-12-17T06:11:00Z
