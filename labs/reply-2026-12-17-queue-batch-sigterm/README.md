@@ -15,12 +15,12 @@ Needs Linux x86-64, python3, curl and, for the journald cases, a system journal 
 
 ## Result (17 Dec 2026, two runners, same result on 0.165.0 and 0.167.0)
 
-- **The article's settings lost nothing:** 0 of 1,500 and 0 of 8,000 spans, batch on or off, SIGTERM or SIGKILL, three times each ([run](https://github.com/Abhimanyu9988/showmerit/actions/runs/50081063482)).
+- **The article's settings lost nothing:** 0 lost in 72 of 72 runs (6 cases, 3 repeats, 2 versions, 2 runners). Cases: 1,500 and 8,000 spans with batch on, 8,000 with batch off, and a full queue of 1,000 with batch on and off, all with SIGTERM; and 8,000 with batch on and SIGKILL. Batch off with SIGKILL wasn't tested ([run](https://github.com/Abhimanyu9988/showmerit/actions/runs/50081063482)).
 - **The issue's settings lost all 8,000 journal entries, with SIGTERM and with SIGKILL,** and the log after the restart shows why here. The Collector sent the whole backlog as
   one batch of about 9.4 MB. The backend's gRPC limit is 4 MiB, so it answered `ResourceExhausted ... received message after decompression larger than max 4194304`, which isn't
   retried: `Exporting failed. Dropping data. dropped_items: 8000`.
 - **With the backend's limit raised to 64 MiB, nothing was lost,** SIGTERM or SIGKILL, 2 of 2 each ([run](https://github.com/Abhimanyu9988/showmerit/actions/runs/50086237556)).
-- Without `batch`, nothing was lost either.
+- Without `batch`, nothing was lost either (SIGTERM only).
 
 Not the same as the issue in one way: our queue held about 84 requests (around 100 entries each), not 1,000, so it never filled up. A full queue may still lose data for the reason
 the issue gives. Not tested here: limiting the batch on the sending side with `max_size`.
