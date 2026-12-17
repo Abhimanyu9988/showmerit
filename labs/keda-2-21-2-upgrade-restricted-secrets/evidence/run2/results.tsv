@@ -1,0 +1,22 @@
+mode	step	app	ready	metric_value	replicas
+default	1 2.21.0, metric 30	app-own	True/ScaledObjectReady	10	3
+default	1 2.21.0, metric 30	app-shared	False/ScaledObjectCheckFailed	none	1
+default	1 2.21.0, metric 30	app-cluster	True/ScaledObjectReady	10	3
+default	2 2.21.2, metric 30	app-own	True/ScaledObjectReady	10	3
+default	2 2.21.2, metric 30	app-shared	False/ScaledObjectCheckFailed	none	1
+default	2 2.21.2, metric 30	app-cluster	True/ScaledObjectReady	10	3
+default	3 2.21.2, metric 60	app-own	True/ScaledObjectReady	10	6
+default	3 2.21.2, metric 60	app-shared	False/ScaledObjectCheckFailed	none	1
+default	3 2.21.2, metric 60	app-cluster	True/ScaledObjectReady	10	6
+restricted	1 2.21.0, metric 30	app-own	False/ScaledObjectCheckFailed	none	1
+restricted	1 2.21.0, metric 30	app-shared	True/ScaledObjectReady	10	3
+restricted	1 2.21.0, metric 30	app-cluster	True/ScaledObjectReady	10	3
+restricted	2 2.21.2, metric 30	app-own	False/ScaledObjectCheckFailed	none	1
+restricted	2 2.21.2, metric 30	app-shared	False/ScaledObjectCheckFailed	none	3
+restricted	2 2.21.2, metric 30	app-cluster	True/ScaledObjectReady	10	3
+restricted	3 2.21.2, metric 60	app-own	False/ScaledObjectCheckFailed	none	1
+restricted	3 2.21.2, metric 60	app-shared	False/ScaledObjectCheckFailed	none	3
+restricted	3 2.21.2, metric 60	app-cluster	True/ScaledObjectReady	10	6
+restricted	4 fixed, metric 60	app-own	False/ScaledObjectCheckFailed	none	1
+restricted	4 fixed, metric 60	app-shared	True/ScaledObjectReady	10	6
+restricted	4 fixed, metric 60	app-cluster	True/ScaledObjectReady	10	6
