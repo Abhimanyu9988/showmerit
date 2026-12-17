@@ -1,4 +1,5 @@
 """Build the ShowMerit site from data/ and content/ into _site/. Links are root-absolute unless --preview is set."""
+import base64
 import datetime
 import hashlib
 import html
@@ -439,6 +440,8 @@ def llms(profile, articles, explained=()):
     lines = ["# ShowMerit", "", "> Enough with outdated docs. ShowMerit runs its guides in a real lab and links the run.", "",
              f"- [Rechecks: labs rerun with the newest versions]({SITE}/{profile['slug']}/rechecks/)", "", "## Articles", ""]
     lines += [f"- [{a['title']}]({SITE}{a['url']}article.md): {a['description']}" for a in articles]
+    lines += ["", "## Tools", "", f"- [Kubernetes 1.38 removed feature gates: the full list and a config check]({SITE}{GATES_PATH}): "
+              "every feature gate that 1.37.4 knows and 1.38.0 doesn't, from a lab run twice."]
     if explained:
         lines += ["", "## Explained simply", ""]
         lines += [f"- [{x['question']}]({SITE}{x['url']}explained.md): {x['answer']}" for x in explained]
@@ -726,6 +729,74 @@ def explained_page(profile, x, by_slug):
     graph = [web, crumbs, video] + ([faq(x["body"])] if faq(x["body"]) else [])
     return page(x["title"], x["description"], x["url"], content, schema={"@context": "https://schema.org", "@graph": graph})
 
+GATES_PATH = "/tools/kubernetes-1-38-feature-gates/"
+GATES_DAY = "2026-12-17"
+GATES_LAB = "labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37"
+GATES_RUN = "https://github.com/Abhimanyu9988/showmerit/actions/runs/49888269019"
+
+
+def load_gates():
+    """[(name, stage, on)] for the feature gates Kubernetes 1.38.0 no longer knows, from the lab's evidence. Both runs and
+    both components must have the same list, or the build stops."""
+    base = ROOT / GATES_LAB / "evidence/v1.38.0"
+    lists = [(base / run / f"gates-removed-{part}.txt").read_text().split() for run in ("run1", "run2") for part in ("apiserver", "kubelet")]
+    if not lists[0] or any(found != lists[0] for found in lists):
+        raise SystemExit("feature gate page: the lab's lists of removed gates are empty or differ")
+    old = dict((name, (stage or "GA", on == "1")) for name, stage, on in
+               (line.split("\t") for line in (base / "run1/old-apiserver-gates.tsv").read_text().splitlines()))
+    return [(name, *old[name]) for name in lists[0]]
+
+
+def gates_page(gates):
+    """Every feature gate Kubernetes 1.38 removed, and a box that looks for them in a pasted config, in the browser."""
+    n, article = len(gates), "/abhimanyu/articles/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/"
+    stage = {"GA": "GA", "DEPRECATED": "Deprecated", "ALPHA": "Alpha"}
+    rows = "".join(f'<tr id="{e(name)}"><td><code>{e(name)}</code></td><td>{stage[s]}</td><td>{"on" if on else "off"}</td></tr>' for name, s, on in gates)
+    ga = sum(s == "GA" for _, s, _ in gates)
+    answer = (f"Kubernetes 1.38.0 no longer knows {n} feature gates that Kubernetes 1.37.4 knew. Leave one in your config and you can get "
+              "\"unrecognized feature gate\". Paste a kubelet, kubeadm or kind config to see which of them it names, and on which line.")
+    body = f"""<h2 id="list">The {n} removed feature gates</h2>
+<p>Stage and setting on our Kubernetes 1.37.4 cluster with no gates configured, read from the kube-apiserver. {ga} of the {n} were GA.</p>
+<div class="tablewrap"><table id="gates"><thead><tr><th>Feature gate</th><th>Stage on 1.37.4</th><th>Setting on 1.37.4</th></tr></thead><tbody>{rows}</tbody></table></div>
+<h2 id="error">What does "unrecognized feature gate" mean?</h2>
+<p>The config names a feature gate that this version doesn't know. In our lab, the same kind config with <code>AggregatedDiscoveryRemoveBetaType: true</code> came up on 1.37.4. On 1.38.0 the kubelet panicked with that error and the cluster was never created.</p>
+<h2 id="fix">How do I fix "unrecognized feature gate" on Kubernetes 1.38?</h2>
+<p>Take the name out of your <code>featureGates:</code> block or <code>--feature-gates</code> flag before you upgrade. In our lab, the same 1.38.0 setup with no <code>featureGates:</code> block came up fine. Setting the gate to <code>false</code> instead isn't something we tested.</p>
+<h2 id="eks">Does this affect Amazon EKS?</h2>
+<p>We didn't test a managed service. AWS changed its own EKS node setup code on 25 November 2026: it <a href="https://github.com/awslabs/amazon-eks-ami/pull/2899">stopped setting <code>DynamicResourceAllocation</code></a> for Kubernetes 1.38 and later, because the 1.38 kubelet exits with the same error.</p>
+<h2 id="source">Where the list comes from</h2>
+<p>We ran Kubernetes 1.37.4 and 1.38.0 on kind on 16 December 2026, twice, and compared the gates each version lists. Both runs gave the same {n} names, on the kube-apiserver and the kubelet. <a href="{GATES_RUN}">See the run</a>, the <a href="https://github.com/Abhimanyu9988/showmerit/tree/main/{GATES_LAB}/evidence/v1.38.0">raw lists</a>, or read <a href="{article}">what else changed in our 1.38 upgrade checks</a>.</p>"""
+    content = f"""<main data-count="{GOATCOUNTER}"><section class="head"><div class="wrap">
+<div><h1>Which feature gates did Kubernetes 1.38 remove?</h1><p class="desc answer">{e(answer)}</p></div>
+<div class="ticket"><b>Tested on kind</b><span>Updated {full(GATES_DAY)}</span><a href="{GATES_RUN}">See the run</a></div></div></section>
+<section class="wrap gatebox"><label for="config">Your config</label>
+<textarea id="config" rows="9" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="featureGates:&#10;  NodeSwap: true"></textarea>
+<button id="gate-check" class="button" type="button">Check for removed gates</button>
+<div id="gate-result" aria-live="polite"></div>
+<p class="note">Your config never leaves your browser. It is checked on this page and not saved.</p>
+<p class="note">The check looks for names, nothing else. We tried one leftover gate, <code>AggregatedDiscoveryRemoveBetaType</code>, not the other {n - 1}. Gates that were removed in earlier versions aren't in the list.</p></section>
+<article class="prose wrap">{body}</article></main>
+<script src="/gates.js" defer></script>"""
+    title = f"Kubernetes 1.38 Removed Feature Gates: All {n} Names and a Config Check"
+    about = f"All {n} feature gates Kubernetes 1.38 removed, from a lab run twice. Paste your config to find leftovers that cause \"unrecognized feature gate\"."
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "ShowMerit", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Kubernetes 1.38 removed feature gates", "item": SITE + GATES_PATH}]}
+    web = {"@type": "WebPage", "@id": SITE + GATES_PATH, "name": title, "description": about, "url": SITE + GATES_PATH,
+           "datePublished": GATES_DAY, "dateModified": GATES_DAY, "inLanguage": "en", "isAccessibleForFree": True, "publisher": ORG}
+    made = page(title, about, GATES_PATH, content, image=GATES_PATH + "share.png", schema={"@context": "https://schema.org", "@graph": [web, crumbs, faq(body)]})
+    # People paste configs here, so no outside script may run on this page: GoatCounter's is left out (gates.js counts the
+    # visit with one image request), and the browser is told to allow our own scripts only and no other connections.
+    made, gone = re.subn(r'<script data-goatcounter="[^"]*" async src="[^"]*"></script>\n', "", made)
+    inline = re.findall(r"<script>(.*?)</script>", made, re.S)
+    if gone != 1 or len(inline) != 1:
+        raise SystemExit("feature gate page: the page template's scripts changed, so its safety rules need another look")
+    allowed = base64.b64encode(hashlib.sha256(inline[0].encode()).digest()).decode()
+    policy = (f"default-src 'none'; script-src 'self' 'sha256-{allowed}'; style-src 'self'; font-src 'self'; "
+              f"img-src 'self' {GOATCOUNTER}; connect-src 'none'; form-action 'none'; base-uri 'none'")
+    return made.replace('<meta charset="utf-8">', f'<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{policy}">', 1)
+
+
 def article_page(profile, article, others, rechecks=None, findings=None):
     ticket = [f'<b><a href="/{profile["slug"]}/articles/">{e(profile["name"])}</a></b>', f'<span>Published {full(article["date"])}</span>',
               f'<span>{article["minutes"]} min read</span>']
@@ -804,7 +875,8 @@ def main():
     slug = profile["slug"]
     explained = load_explained()
     (OUT / "search.json").write_text(json.dumps([{"t": a["title"], "u": a["url"], "d": short(a["date"]), "w": " ".join(a.get("tags", [])) + " " + str(a.get("description", ""))} for a in articles if a.get("lab_url")]
-        + [{"t": x["question"], "u": x["url"], "d": "Explained", "w": x["answer"]} for x in explained], ensure_ascii=False))
+        + [{"t": x["question"], "u": x["url"], "d": "Explained", "w": x["answer"]} for x in explained]
+        + [{"t": "Kubernetes 1.38 removed feature gates: check your config", "u": GATES_PATH, "d": "Tool", "w": "unrecognized feature gate kubelet kubeadm kind upgrade"}], ensure_ascii=False))
     write("/", home(profile, articles, explained, verified, findings))
     # Profile page taken down (Abhi, 10 Dec 2026): the old address forwards to the articles and stays out of search.
     write(f"/{slug}/", f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
@@ -837,6 +909,8 @@ def main():
         write(x["url"] + "explained.md", f"# {x['question']}\n\n{x['answer']}\n\nShowMerit. Updated {x['date']}. Page: {SITE}{x['url']}\n"
               f"Video: https://www.youtube.com/shorts/{x['video']}\n\n{x['source']}\n\n## Sources\n\n"
               + "".join(f"- [{src['title']}]({src['url']})\n" for src in x.get("sources", [])))
+    gates = load_gates()
+    write(GATES_PATH, gates_page(gates))
     write("/claude/", claude_page())
     pinned = ROOT / "data/claude-pinned.json"
     if pinned.exists():                     # the pinned card's data, refreshed daily by tools/refresh.py
@@ -851,6 +925,7 @@ def main():
     urls += [(a["url"], a["date"]) for a in articles]
     urls += [("/explained/", max(x["date"] for x in explained))] if explained else []
     urls += [(x["url"], x["date"]) for x in explained]
+    urls += [(GATES_PATH, GATES_DAY)]
     urls += [("/claude/", today.isoformat())]
     urls += [("/join/", today.isoformat())] if JOIN else []
     sitemap = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)

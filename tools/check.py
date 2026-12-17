@@ -5,7 +5,8 @@ import re
 import struct
 import sys
 
-SITE = pathlib.Path(__file__).resolve().parent.parent / (sys.argv[1] if len(sys.argv) > 1 else "_site")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "_site")
 problems = []
 
 
@@ -88,6 +89,22 @@ if tally:                                           # the counts must match the 
 for path in SITE.rglob("*.html"):                   # an old saved style.css on a new page looks broken (15 Dec 2026)
     for url in re.findall(r'(?:href|src)="(/[a-z-]+\.(?:css|js))"', path.read_text()):
         problems.append(f"{path.relative_to(SITE)}: {url} has no version, so browsers may use an old copy")
+
+# The feature gate page: its rows and every count on it must match the lab's own lists, and nothing from outside may run there.
+tool = (SITE / "tools/kubernetes-1-38-feature-gates/index.html").read_text()
+lab = ROOT / "labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/v1.38.0"
+removed = [(lab / run / f"gates-removed-{part}.txt").read_text().split() for run in ("run1", "run2") for part in ("apiserver", "kubelet")]
+listed = re.findall(r'<tr id="(\w+)"><td><code>(\w+)</code>', tool)
+if not listed or any([name for name, _ in listed] != names or [name for _, name in listed] != names for names in removed):
+    problems.append("feature gate page: the rows don't match the lab's lists")
+for said in re.findall(r"All (\d+) (?:Names|feature gates)|knows (\d+) feature|The (\d+) removed|same (\d+) names|of the (\d+) were", tool):
+    if int("".join(said)) != len(listed):
+        problems.append(f"feature gate page: says {''.join(said)}, lists {len(listed)}")
+for src in re.findall(r'<script[^>]*\ssrc="([^"]+)"', tool):
+    if not re.fullmatch(r"/[a-z-]+\.js\?v=[0-9a-f]{8}", src):
+        problems.append(f"feature gate page: people paste configs there, so it may not load {src}")
+if "Content-Security-Policy" not in tool or "connect-src 'none'" not in tool:
+    problems.append("feature gate page: no rule that stops it from sending anything")
 
 for problem in problems:
     print(problem)
