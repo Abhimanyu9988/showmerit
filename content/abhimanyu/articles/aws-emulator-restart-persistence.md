@@ -2,7 +2,6 @@
 title: 'AWS Emulator Persistence: What S3, SQS and DynamoDB Keep After a Restart'
 description: 'AWS Emulator keeps no S3, SQS or DynamoDB data after a restart, even with a Docker volume. I timed three ways to get it back: 3.7 to 9.3 seconds.'
 date: '2026-12-22'
-linkedin_date: '2026-12-22'
 author: Abhimanyu Bajaj
 tags:
 - aws
@@ -15,28 +14,6 @@ evidence_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/aws-emul
 laptop_text: Builds a container with AWS Emulator, AWS CLI v2 and the emupersist proxy, stops, kills, restarts, idles and
   pauses it, then times three ways to have the data again, and deletes everything. Free, no AWS account. Needs Docker;
   6 to 7 minutes on a GitHub runner.
-linkedin: |-
-  I gave AWS Emulator a Docker volume, then restarted it.
-  Bucket, queue and table: all gone.
-
-  The volume only holds its certificate, its keys and its config. The data lives in memory, and AWS's guide says so.
-
-  I tried docker stop, docker kill, docker restart and the emulator's own idle timeout. Same result each time. And every start makes new keys, so a client that still has the old ones gets InvalidAccessKeyId.
-
-  What worked, with 101 objects, 15 messages and 50 items:
-
-  ↳ docker pause instead of stop. Everything was still there 60 seconds later, keys included.
-  ↳ Running the seed script again: 7 to 9 seconds.
-  ↳ Copying S3 and DynamoDB to files and back: about 4 seconds to put back. It doesn't cover the queue.
-  ↳ emupersist, a small open-source proxy that records your writes and replays them: back in about 4 seconds, queue included, even after docker kill. It's new and it isn't from AWS, so test data only.
-
-  My pick is the seed script. A colleague can read it in a pull request.
-
-  Scripts and logs: https://showmerit.com/abhimanyu/articles/aws-emulator-restart-persistence/
-
-  How do you fill your local AWS before a test?
-
-  #AWS #Docker #Testing #showmerit
 ---
 
 I had a bucket, a queue and a table in [AWS Emulator](https://github.com/aws/aws-emulator), and its folder on a Docker
