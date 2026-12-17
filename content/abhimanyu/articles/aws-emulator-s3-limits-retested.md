@@ -1,13 +1,14 @@
 ---
 title: 'AWS Emulator 1.0.1172 Limits Retested: 25,001 S3 Objects, 16 MiB PutObject'
 description: Four AWS Emulator issues, open on 10 Dec 2026, say S3 and SQS refuse writes at sizes Amazon S3 and SQS accept. I reran each
-  report's own commands on AWS Emulator 1.0.1172, then went past them, on two GitHub runners.
+  report's own commands on AWS Emulator 1.0.1172, then went past them, and again on 1.0.1289 on 17 Dec, each time on two
+  GitHub runners. Same limits.
   The 1,000-object and 64 MiB-per-bucket S3 caps did not stop anything (25,001 objects; 1,020 MiB in total).
   With the CLI's default checksum setting a single PutObject of 16 MiB still fails, mostly as a misleading SSL error,
   and anything over 16 MiB failed with either setting. SQS took 10,000 messages per queue, but only 8 MiB per queue and
   32 MiB in total.
-date: '2026-12-16'
-linkedin_date: '2026-12-16'
+date: '2026-12-21'
+linkedin_date: '2026-12-21'
 author: Abhimanyu Bajaj
 tags:
 - aws
@@ -24,9 +25,9 @@ laptop_text: Starts a throwaway Amazon Linux 2023 container with AWS CLI v2 and 
 linkedin: |-
   AWS Emulator holds 25,001 S3 objects. A 20 MiB PUT fails.
 
-  I reran four GitHub issues on version 1.0.1172 on 10 Dec.
+  I reran four GitHub issues on version 1.0.1172, then again on 1.0.1289 on 17 Dec. Same limits.
 
-  The issues, filed against 1.0.322, say the emulator refuses S3 and SQS writes that AWS accepts. I ran each issue's own commands, then went past them. Two GitHub runners, same result on both.
+  The issues, filed against 1.0.322, say the emulator refuses S3 and SQS writes that AWS accepts. I ran each issue's own commands, then went past them. Two GitHub runners per version.
 
   What no longer stopped anything
   ↳ 1,000 objects per bucket: 25,001 objects in three buckets, list pages of 1,000 + 1, one delete-objects of 1,000 keys.
@@ -34,7 +35,7 @@ linkedin: |-
   ↳ SQS 1,000 messages per queue: now 10,000. The batch past 10,000 got OverLimit.
 
   What still does
-  ↳ One PutObject of 16 MiB at the CLI's default settings; over 16 MiB with any setting. 29 of the 30 named size tries came back as "SSL validation failed ... unknown error", not 413.
+  ↳ One PutObject of 16 MiB at the CLI's default settings; over 16 MiB with any setting. Most came back as "SSL validation failed ... unknown error", not 413.
   ↳ With the default checksum framing, the largest body stored was 16,777,013 bytes. With AWS_REQUEST_CHECKSUM_CALCULATION=when_required, exactly 16 MiB.
   ↳ SQS: 8 MiB per queue (32 messages of 256,001 bytes) and 32 MiB across queues.
 
@@ -54,7 +55,10 @@ problem: S3 or SQS refuses a write at a size or count that Amazon S3 and SQS acc
 The emulator has shipped many releases since. On 10 Dec I wanted to know which of those limits still stopped a test,
 and exactly where. So I ran each issue's own sizes and commands on 1.0.1172, released 9 Dec 2026, then went past them.
 
-**On AWS Emulator 1.0.1172, the 1,000-object, 64 MiB-per-bucket, 128 MiB-total and 1,000-message caps no longer
+*Rerun on 17 Dec 2026 on 1.0.1289, released 16 Dec: every limit below was in the same place, on both runners. Numbers
+are from the 10 Dec runs unless they say otherwise.*
+
+**On AWS Emulator 1.0.1172 and 1.0.1289, the 1,000-object, 64 MiB-per-bucket, 128 MiB-total and 1,000-message caps no longer
 stopped anything.** One bucket took 1,001 objects and three buckets 25,001, one bucket held 825 MiB, and an SQS queue
 took 10,000 messages. The emulator still has limits, just higher ones: S3 refused the write that would have taken it
 from 1,020 to 1,035 MiB in total, and SQS refused the batch that would have taken a queue past 10,000 messages.
@@ -79,24 +83,24 @@ either checksum setting. It usually fails as an SSL error rather than the HTTP 4
   8 MiB per queue from the issue did not change: the 33rd message of 256,001 bytes was refused in each of four queues.
   A fifth queue took 3 before "at most 33554432 message bytes in total" (32 MiB, the total the issue found in the
   source).
-- **Setup:** AWS Emulator **1.0.1172** (released 9 Dec 2026), AWS CLI **2.38.0** at default settings, Amazon Linux 2023
-  container, two GitHub runners, the same results on both.
+- **Setup:** AWS Emulator **1.0.1172** and **1.0.1289**, AWS CLI **2.38.0** at default settings, Amazon Linux 2023
+  container, two GitHub runners per version, the same limits on all four.
 
-## What to plan for on 1.0.1172
+## What to plan for
 
 - **Files of 16 MiB or more: upload them as multipart.** `aws s3 cp`, which splits large files into parts, stored a
   64 MiB file that read back with the same sha256. The issue's own workaround is to force multipart with parts under
   16 MiB; this lab verified only `aws s3 cp` with a 64 MiB file, not SDK transfer managers or part sizes. Code that sends one `PutObject` of 16 MiB at default CLI settings, or over 16 MiB at any setting,
   fails on the emulator.
-- **Expect an "SSL validation failed ... unknown error" rather than a 413.** In this run, 29 of the 30 refused
-  PutObject tries above the edge surfaced that way, while smaller calls to the same endpoint succeeded. If you see it
-  on a large single upload to the emulator, check the body size before the certificate. The CLI also retried a refused
-  upload twice (three attempts in `--debug`) before failing.
+- **Expect an "SSL validation failed ... unknown error" rather than a 413.** 29 of the 30 refused
+  PutObject tries above the edge surfaced that way (27 of 30 on 1.0.1289), while smaller calls to the same endpoint succeeded. If you see it
+  on a large single upload to the emulator, check the body size before the certificate.
 - **The edge depends on the CLI's checksum setting.** For the captured 16,773,120-byte PutObject, the default setting
   used `aws-chunked` framing with a `CRC64NVME` checksum, and the largest file that got through at that setting was
   16,777,013 bytes. With `AWS_REQUEST_CHECKSUM_CALCULATION=when_required` the captured call used a plain body with
   `Content-Length`, and exactly 16,777,216 bytes got through. Both fit one 16 MiB cap on the request body, with 203 bytes of framing in the default
-  case; that is my reading of the two measured edges, not something I found in the emulator's code.
+  case. That is my reading of the two edges; a 26 Nov comment on
+  [#67](https://github.com/aws/aws-emulator/issues/67) gives the same cause for 1.0.624.
 - **Budget about 1 GiB of S3 data per emulator process.** `ServiceUnavailable` ("Service is unable to handle request")
   at the 1,020 to 1,035 MiB edge matched the emulator's retained-bytes limit in this lab; if you hit it there, keep
   less test data in the emulator or restart it (this run did not test deleting objects as a way back). Memory use (RSS) went from 383 MiB at
@@ -122,8 +126,8 @@ read the same day:
 They matter to anyone testing upload, batch, pagination or backlog code against the emulator. S3 list pages and
 `delete-objects` batches are 1,000 items, so a test of paging needs more than 1,000 objects; build artifacts and
 document snapshots are often tens of MiB. A related request, [#399](https://github.com/aws/aws-emulator/issues/399)
-(8 reactions), asks for these limits to be documented and configurable. `aws-emulator --help` in 1.0.1172 lists no size
-or count option, so this lab measures where the limits are by hitting them.
+(8 reactions), asks for these limits to be documented and configurable. `aws-emulator --help` lists no size
+or count option in either version, so this lab measures where the limits are by hitting them.
 
 ## A few words first
 
@@ -138,8 +142,7 @@ or count option, so this lab measures where the limits are by hitting them.
 ## How the lab works
 
 [`check.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/aws-emulator-s3-limits-retested/check.sh)
-starts an Amazon Linux 2023 container, installs AWS CLI v2 and the AWS Emulator RPM from its latest-release link (1.0.1172, released 9 Dec 2026, in
-both runs), starts the emulator with default options and points the CLI at it with the settings the emulator writes to
+starts an Amazon Linux 2023 container, installs AWS CLI v2 and the AWS Emulator RPM from its latest-release link, starts the emulator with default options and points the CLI at it with the settings the emulator writes to
 its home folder. Then
 [`run.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/aws-emulator-s3-limits-retested/run.sh) runs the
 four cases. Each case starts with the buckets or queues of the case before removed.
@@ -158,12 +161,13 @@ four cases. Each case starts with the buckets or queues of the case before remov
 ```
 
 Every call's exit code and first error line, or what was read back, goes into `results.tsv`. GitHub Actions ran it twice
-on two separate runners
-([run 48550867963](https://github.com/Abhimanyu9988/showmerit/actions/runs/48550867963)).
+on two separate runners for each version: 1.0.1172
+([run 48550867963](https://github.com/Abhimanyu9988/showmerit/actions/runs/48550867963)) and 1.0.1289
+([run 49954761839](https://github.com/Abhimanyu9988/showmerit/actions/runs/49954761839)).
 
 ## What the runs showed
 
-Both runners gave the same result for every case, apart from the form one refusal took (below).
+All four runs gave the same limits. Only the form of some PutObject refusals differed (below).
 
 **#30, objects per bucket.** `aws s3 cp --recursive` stored 1,001 of 1,001, 9,000 of 9,000 and 15,000 of 15,000
 objects, with no failed uploads. The first `list-objects-v2` page of the 1,001-object bucket returned
@@ -221,11 +225,10 @@ An error occurred (OverLimit) when calling the SendMessageBatch operation: This 
 
 The 8 MiB per queue was the limit in the issue. Each of four queues took 32 messages of 256,001 bytes and refused the 33rd:
 "This emulator holds at most 8388608 message bytes per queue". The fifth queue took 3, then: "This emulator holds at
-most 33554432 message bytes in total; it cannot take 256001 more." That was 131 messages, 32.0 MiB, across five queues;
-the issue had found this 32 MiB total in the source, and here it was hit.
+most 33554432 message bytes in total; it cannot take 256001 more." That was 131 messages, 32.0 MiB, across five queues.
 The emulator's SQS source on main has the same three numbers: 10,000 messages and 8 MiB per queue, 32 MiB in total.
 
-The emulator answered its health check at the end of both runs.
+The emulator answered its health check at the end of all four runs.
 
 ## Try it yourself
 
@@ -238,16 +241,16 @@ bash check.sh
 Needs Docker. Results land in `evidence/local/`: `results.tsv` (one line per call), `run.log`, `headers-16773120.txt`,
 `debug-20m.txt` and `emulator-help.txt`.
 
-To see the PutObject edge on your own emulator, with the emulator's client settings already exported:
+To see the PutObject edge yourself (results from 1.0.1172 and 1.0.1289), with the emulator's client settings already exported:
 
 ```bash
 head -c 16777216 /dev/urandom > 16m.bin
 aws s3api create-bucket --bucket edge-test
-aws s3api put-object --bucket edge-test --key a --body 16m.bin            # refused on 1.0.1172
+aws s3api put-object --bucket edge-test --key a --body 16m.bin            # refused
 AWS_REQUEST_CHECKSUM_CALCULATION=when_required \
-  aws s3api put-object --bucket edge-test --key b --body 16m.bin          # stored on 1.0.1172
+  aws s3api put-object --bucket edge-test --key b --body 16m.bin          # stored
 head -c 67108864 /dev/urandom > 64m.bin
-aws s3 cp 64m.bin s3://edge-test/c                                        # multipart: stored on 1.0.1172
+aws s3 cp 64m.bin s3://edge-test/c                                        # multipart: stored
 ```
 
 ## What this lab didn't test
@@ -264,8 +267,7 @@ aws s3 cp 64m.bin s3://edge-test/c                                        # mult
 - [`check.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/aws-emulator-s3-limits-retested/check.sh)
 - [`run.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/aws-emulator-s3-limits-retested/run.sh)
 - [`evidence/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/aws-emulator-s3-limits-retested/evidence):
-  both runs' logs and results tables, request headers, the `--debug` excerpt, `aws-emulator --help`, issue counts and
-  the source lines quoted above
+  logs, results tables, request headers and the quoted source lines; the 1.0.1289 runs are in `v1.0.1289/`
 
 ## Sources
 
