@@ -36,21 +36,23 @@ settings. It doesn't attack anything, and it doesn't prove that a server is safe
   what's missing.
 - **Two checks are easy to get wrong.** PHP can say `C.UTF-8` while the shell it starts uses a legacy character set. And a
   MySQL connection takes the server's character set when your app doesn't name one.
-- **The upgrade changed no setting, extension or function name** on any of the five branches.
+- **In the `fpm` images, the upgrade changed no setting, loaded extension or function name** on any of the five branches. I didn't
+  compare the `apache` images that way.
 - The short tags I pulled (`php:8.5-fpm`, `php:8.5-apache` and the same for the other branches) already gave the fixed
   version at 16:12 UTC that day.
 
 ## What each critical bug needs, and what the image has
 
-The middle column is what PHP's own CVE records say, as shown on the linked pages. The last column is what the lab read,
-through the web server, on all five branches, old and new.
+The middle column is what PHP's own CVE records say, as shown on the linked pages. The last column is what the lab read
+through the web server, on all five branches, old and new. The MySQL row is a separate check, on the command-line images of 8.5.13 and
+8.5.14 with MySQL 8.4.
 
 | Fix | What it needs | Official image, as it comes |
 | --- | --- | --- |
 | [CVE-2026-151113](https://cve.threatint.com/CVE/CVE-2026-151113) | PHP as an Apache module, and an error page (`ErrorDocument 400`) handled by PHP. Other internal redirects need a trigger in the app. FPM isn't affected | `apache`: PHP is a module, no `ErrorDocument` line. `fpm`: not an Apache module |
 | [CVE-2026-150630](https://www.strix.ai/cve/CVE-2026-150630) | PHP as an Apache module, and a script included with `virtual()` or a server-side include (SSI) that gets aborted. FPM isn't affected | `apache`: the SSI module isn't loaded, but `virtual()` is there if your app calls it. `fpm`: no `virtual()` |
 | [CVE-2026-128988](https://www.strix.ai/cve/CVE-2026-128988) | A legacy character set such as GBK, Big5 or Shift_JIS in PHP or in the shell, and outside input that reaches a shell command | PHP uses `C.UTF-8`, the shell uses ASCII |
-| [CVE-2026-151070](https://cve.threatint.com/CVE/CVE-2026-151070) | A MySQL connection that uses `gb18030`, and outside input in a query escaped by PHP | With MySQL 8.4's defaults, the connection is `utf8mb4` |
+| [CVE-2026-151070](https://cve.threatint.com/CVE/CVE-2026-151070) | A MySQL connection that uses `gb18030`, and outside input in a query escaped by PHP | 8.5.13 and 8.5.14 with MySQL 8.4's defaults: the connection is `utf8mb4` |
 | [CVE-2026-150691](https://cve.threatint.com/CVE/CVE-2026-150691) | The OPcache JIT switched on, processes that share the OPcache, and one of them killed in the middle of a compilation | JIT off |
 
 To make sure "no" means no, I also built an 8.5.13 image with the JIT, SSI, a PHP error page and a GBK locale switched on.
@@ -75,7 +77,7 @@ So check both: `setlocale(LC_CTYPE, 0)` in PHP, and the `LANG`, `LC_ALL` and `LC
 
 ### The MySQL server can pick your character set
 
-I connected with mysqli and PDO to MySQL 8.4, first with its defaults and then with the server started as
+From 8.5.13 and 8.5.14 I connected with mysqli and PDO to MySQL 8.4, first with its defaults and then with the server started as
 `--character-set-server=gb18030`:
 
 | The app | Server default | Server on `gb18030` |
