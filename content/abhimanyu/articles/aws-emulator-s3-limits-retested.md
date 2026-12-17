@@ -8,7 +8,6 @@ description: Four AWS Emulator issues, open on 10 Dec 2026, say S3 and SQS refus
   and anything over 16 MiB failed with either setting. SQS took 10,000 messages per queue, but only 8 MiB per queue and
   32 MiB in total.
 date: '2026-12-21'
-linkedin_date: '2026-12-21'
 author: Abhimanyu Bajaj
 tags:
 - aws
@@ -22,30 +21,6 @@ laptop_text: Starts a throwaway Amazon Linux 2023 container with AWS CLI v2 and 
   and count cases from four emulator issues (S3 PutObject sizes, bytes per bucket and in total, object counts, SQS
   backlog), then deletes the container. Free, no AWS account. Needs Docker; about 8 minutes, and about 1 GiB of test files
   inside the container.
-linkedin: |-
-  AWS Emulator holds 25,001 S3 objects. A 20 MiB PUT fails.
-
-  I reran four GitHub issues on version 1.0.1172, then again on 1.0.1289 on 17 Dec. Same limits.
-
-  The issues, filed against 1.0.322, say the emulator refuses S3 and SQS writes that AWS accepts. I ran each issue's own commands, then went past them. Two GitHub runners per version.
-
-  What no longer stopped anything
-  ↳ 1,000 objects per bucket: 25,001 objects in three buckets, list pages of 1,000 + 1, one delete-objects of 1,000 keys.
-  ↳ 64 MiB per bucket, 128 MiB in total: 1,020 MiB stored. The next 15 MiB object (1,035 MiB) got ServiceUnavailable.
-  ↳ SQS 1,000 messages per queue: now 10,000. The batch past 10,000 got OverLimit.
-
-  What still does
-  ↳ One PutObject of 16 MiB at the CLI's default settings; over 16 MiB with any setting. Most came back as "SSL validation failed ... unknown error", not 413.
-  ↳ With the default checksum framing, the largest body stored was 16,777,013 bytes. With AWS_REQUEST_CHECKSUM_CALCULATION=when_required, exactly 16 MiB.
-  ↳ SQS: 8 MiB per queue (32 messages of 256,001 bytes) and 32 MiB across queues.
-
-  The fix for big files: multipart. aws s3 cp stored 64 MiB and read it back intact.
-
-  Do your emulator tests upload anything over 16 MiB in one request?
-
-  Lab, results and logs: https://showmerit.com/abhimanyu/articles/aws-emulator-s3-limits-retested/
-
-  #AWS #S3 #Testing #showmerit
 ---
 [AWS Emulator](https://github.com/aws/aws-emulator) runs S3 and SQS on your own machine; this lab needed no AWS
 account. Four of its open issues, all filed on 12 Nov 2026 against version 1.0.322, report the same kind of
