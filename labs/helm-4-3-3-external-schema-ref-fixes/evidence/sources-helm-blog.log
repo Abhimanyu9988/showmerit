@@ -1,0 +1,20 @@
+# Outside facts the article uses, read 15 Dec 2026.
+
+## Helm blog, "Security Release: Helm v4.3.3 and v3.22.2", dated 7 Dec 2026, https://helm.sh/blog/security-release-v4.3.3-v3.22.2/ (advisories published 6 Dec)
+- "Helm no longer resolves `$ref`s in `values.schema.json` that point to `http`, `https`, or `file` locations."
+- "References within the same document (`#/...`) and the chart's own schema work as before."
+- "These charts now fail `helm install`, `helm upgrade`, `helm template`, and `helm lint`."
+- GHSA-93vf-7wpc-3qjq: affects Helm v4 up to 4.3.2 and v3 up to 3.22.1, Medium (6.9). "Exposure is limited if only trusted charts and repositories are used."
+- Chart authors: "copy the referenced definitions into the chart's schema."
+- "Chart users waiting for a fixed chart can pass `--skip-schema-validation`." "This skips schema validation entirely, not just the external references."
+- SDK users: "External `$ref` resolution is denied, with no opt-in."
+- The same releases fix other advisories, one of them High (GHSA-7jrj-346p-74mh, v4 only).
+
+## Helm source, v4.3.3, pkg/chart/common/util/jsonschema.go (raw.githubusercontent.com/helm/helm/v4.3.3/...)
+// deniedURLLoader rejects external schema $ref resolution. Resolving http/https
+// $ref targets from untrusted charts enabled server-side request forgery (SSRF) and
+// memory-exhaustion denial of service, and file $ref targets enabled arbitrary local
+// file reads. External resolution is therefore not supported.
+The chart's own schema is loaded as file:///values.schema.json, so a relative $ref such as "app-values.json" becomes file:///app-values.json.
+
+## Newest versions on 15 Dec 2026 (git tags): Helm v4.3.3 and v3.22.2, Argo CD v3.6.6

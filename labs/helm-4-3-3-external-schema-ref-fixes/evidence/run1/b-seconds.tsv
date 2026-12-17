@@ -1,0 +1,7 @@
+chart	helm	copy	median_s	min_s	max_s
+immich	v4.3.2	released	0.45	0.40	0.47
+immich	v4.3.3	fixed	0.23	0.22	0.24
+authelia	v4.3.2	released	0.17	0.14	0.20
+authelia	v4.3.3	fixed	0.10	0.09	0.10
+dagster-user-deployments	v4.3.2	released	0.16	0.15	0.16
+dagster-user-deployments	v4.3.3	fixed	0.06	0.06	0.06

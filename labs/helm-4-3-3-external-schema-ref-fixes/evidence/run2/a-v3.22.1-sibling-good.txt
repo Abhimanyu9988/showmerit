@@ -1,0 +1,5 @@
+$ helm-v3.22.1 template web sibling 
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+web:
+failing loading "file:///app-values.json": open /app-values.json: no such file or directory

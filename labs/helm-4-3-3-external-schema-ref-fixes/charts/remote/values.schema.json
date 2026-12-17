@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "global": { "type": "object" },
+    "replicas": { "type": "integer", "minimum": 1 },
+    "logLevel": { "$ref": "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json#/$defs/logLevel" },
+    "port": { "$ref": "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json#/$defs/port" }
+  }
+}

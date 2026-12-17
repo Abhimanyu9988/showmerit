@@ -1,0 +1,2 @@
+   downloading https://charts.authelia.com/definitions.json
+work/fixed/authelia/values.schema.json: 7 external $refs, 13 definitions copied, 286110 -> 292446 bytes

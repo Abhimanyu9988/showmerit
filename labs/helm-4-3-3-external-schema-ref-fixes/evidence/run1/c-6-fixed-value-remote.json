@@ -1,0 +1,17 @@
+{
+  "sync": "Synced",
+  "health": {
+    "lastTransitionTime": "2026-12-15T13:44:02Z",
+    "status": "Healthy"
+  },
+  "conditions": null,
+  "helm": {
+    "parameters": [
+      {
+        "name": "logLevel",
+        "value": "warn"
+      }
+    ],
+    "skipSchemaValidation": true
+  }
+}

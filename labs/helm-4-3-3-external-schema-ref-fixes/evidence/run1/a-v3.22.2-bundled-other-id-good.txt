@@ -1,0 +1,5 @@
+$ helm-v3.22.2 template web bundled-other-id 
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+web:
+failing loading "https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/Abhimanyu9988/showmerit/ce3e56bce0598d89b236cfd57862f154958d6371/labs/helm-4-3-3-external-schema-ref-fixes/shared/app-values.json

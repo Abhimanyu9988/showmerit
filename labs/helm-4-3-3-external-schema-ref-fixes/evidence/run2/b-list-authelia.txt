@@ -1,0 +1,2 @@
+authelia/values.schema.json: 7 x https://charts.authelia.com/definitions.json
+7 external $refs: Helm 4.3.3 and 3.22.2 refuse a schema that has one

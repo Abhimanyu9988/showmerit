@@ -1,0 +1,5 @@
+$ helm-v4.3.3 template web sibling --set logLevel=verbos
+exit 1
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+web:
+failing loading "file:///app-values.json": external schema $ref resolution is not supported: file:///app-values.json

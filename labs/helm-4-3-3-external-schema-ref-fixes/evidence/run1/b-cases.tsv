@@ -1,0 +1,73 @@
+chart	copy	helm	values	exit	lines	last_line
+immich	released	v4.3.2	good	0	285	
+immich	released	v4.3.2	bad	1	0	- at '/server/controllers/main/replicaz': false schema
+immich	released	v4.3.2	bad+skip	0	285	
+immich	released	v4.3.3	good	1	0	failing loading "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json
+immich	released	v4.3.3	bad	1	0	failing loading "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json
+immich	released	v4.3.3	bad+skip	0	285	
+immich	released	v3.22.1	good	0	247	
+immich	released	v3.22.1	bad	1	0	- at '/server/controllers/main/replicaz': false schema
+immich	released	v3.22.1	bad+skip	0	247	
+immich	released	v3.22.2	good	1	0	failing loading "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json
+immich	released	v3.22.2	bad	1	0	failing loading "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.2.1/charts/library/common/values.schema.json
+immich	released	v3.22.2	bad+skip	0	247	
+immich	fixed	v4.3.2	good	0	285	
+immich	fixed	v4.3.2	bad	1	0	- at '/server/controllers/main/replicaz': false schema
+immich	fixed	v4.3.2	bad+skip	0	285	
+immich	fixed	v4.3.3	good	0	285	
+immich	fixed	v4.3.3	bad	1	0	- at '/server/controllers/main/replicaz': false schema
+immich	fixed	v4.3.3	bad+skip	0	285	
+immich	fixed	v3.22.1	good	0	247	
+immich	fixed	v3.22.1	bad	1	0	- at '/server/controllers/main/replicaz': false schema
+immich	fixed	v3.22.1	bad+skip	0	247	
+immich	fixed	v3.22.2	good	0	247	
+immich	fixed	v3.22.2	bad	1	0	- at '/server/controllers/main/replicaz': false schema
+immich	fixed	v3.22.2	bad+skip	0	247	
+authelia	released	v4.3.2	good	0	344	
+authelia	released	v4.3.2	bad	1	0	- at '/pod/autoscaling/behavior': got string, want object
+authelia	released	v4.3.2	bad+skip	0	344	
+authelia	released	v4.3.3	good	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+authelia	released	v4.3.3	bad	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+authelia	released	v4.3.3	bad+skip	0	344	
+authelia	released	v3.22.1	good	0	341	
+authelia	released	v3.22.1	bad	1	0	- at '/pod/autoscaling/behavior': got string, want object
+authelia	released	v3.22.1	bad+skip	0	341	
+authelia	released	v3.22.2	good	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+authelia	released	v3.22.2	bad	1	0	failing loading "https://charts.authelia.com/definitions.json": external schema $ref resolution is not supported: https://charts.authelia.com/definitions.json
+authelia	released	v3.22.2	bad+skip	0	341	
+authelia	fixed	v4.3.2	good	0	344	
+authelia	fixed	v4.3.2	bad	1	0	- at '/pod/autoscaling/behavior': got string, want object
+authelia	fixed	v4.3.2	bad+skip	0	344	
+authelia	fixed	v4.3.3	good	0	344	
+authelia	fixed	v4.3.3	bad	1	0	- at '/pod/autoscaling/behavior': got string, want object
+authelia	fixed	v4.3.3	bad+skip	0	344	
+authelia	fixed	v3.22.1	good	0	341	
+authelia	fixed	v3.22.1	bad	1	0	- at '/pod/autoscaling/behavior': got string, want object
+authelia	fixed	v3.22.1	bad+skip	0	341	
+authelia	fixed	v3.22.2	good	0	341	
+authelia	fixed	v3.22.2	bad	1	0	- at '/pod/autoscaling/behavior': got string, want object
+authelia	fixed	v3.22.2	bad+skip	0	341	
+dagster-user-deployments	released	v4.3.2	good	0	216	
+dagster-user-deployments	released	v4.3.2	bad	1	0	- at '/imagePullSecrets/0/name': got number, want string
+dagster-user-deployments	released	v4.3.2	bad+skip	0	216	
+dagster-user-deployments	released	v4.3.3	good	1	0	failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json
+dagster-user-deployments	released	v4.3.3	bad	1	0	failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json
+dagster-user-deployments	released	v4.3.3	bad+skip	0	216	
+dagster-user-deployments	released	v3.22.1	good	0	211	
+dagster-user-deployments	released	v3.22.1	bad	1	0	- at '/imagePullSecrets/0/name': got number, want string
+dagster-user-deployments	released	v3.22.1	bad+skip	0	211	
+dagster-user-deployments	released	v3.22.2	good	1	0	failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json
+dagster-user-deployments	released	v3.22.2	bad	1	0	failing loading "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json": external schema $ref resolution is not supported: https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.0/_definitions.json
+dagster-user-deployments	released	v3.22.2	bad+skip	0	211	
+dagster-user-deployments	fixed	v4.3.2	good	0	216	
+dagster-user-deployments	fixed	v4.3.2	bad	1	0	- at '/imagePullSecrets/0/name': got number, want string
+dagster-user-deployments	fixed	v4.3.2	bad+skip	0	216	
+dagster-user-deployments	fixed	v4.3.3	good	0	216	
+dagster-user-deployments	fixed	v4.3.3	bad	1	0	- at '/imagePullSecrets/0/name': got number, want string
+dagster-user-deployments	fixed	v4.3.3	bad+skip	0	216	
+dagster-user-deployments	fixed	v3.22.1	good	0	211	
+dagster-user-deployments	fixed	v3.22.1	bad	1	0	- at '/imagePullSecrets/0/name': got number, want string
+dagster-user-deployments	fixed	v3.22.1	bad+skip	0	211	
+dagster-user-deployments	fixed	v3.22.2	good	0	211	
+dagster-user-deployments	fixed	v3.22.2	bad	1	0	- at '/imagePullSecrets/0/name': got number, want string
+dagster-user-deployments	fixed	v3.22.2	bad+skip	0	211	

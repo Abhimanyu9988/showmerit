@@ -1,0 +1,3 @@
+$ helm-v4.3.3 template web inlined --set logLevel=verbos --skip-schema-validation
+exit 0
+            - { name: LOG_LEVEL, value: "verbos" }

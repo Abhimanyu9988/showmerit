@@ -1,0 +1,3 @@
+$ helm-v4.3.2 template web inlined 
+exit 0
+            - { name: LOG_LEVEL, value: "info" }
