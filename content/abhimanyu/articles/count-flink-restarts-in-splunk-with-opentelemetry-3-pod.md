@@ -185,10 +185,10 @@ Alert when completed checkpoints stop going up. With the process killed and the 
 
 My job finishes a checkpoint every 2 seconds. If yours takes one every minute, allow a few minutes before the alert fires.
 
-You can also make Flink itself notice sooner, with this line in the JobManager's config:
+You can also make Flink itself notice sooner, with this line in the JobManager's config (the default is 10 s):
 
 ```yaml
-heartbeat.interval: 2000   # milliseconds; the default is 10 s
+heartbeat.interval: 2000  # ms
 ```
 
 With it, the job left RUNNING after 20 to 21 seconds in all 6 tries. Checking more often means more messages between Flink's parts, so test it on your own cluster before production.
