@@ -1,0 +1,15 @@
+case	step	seconds
+stop	seed	6.9
+kill	seed	6.9
+restart	seed	7.0
+idle	seed	6.8
+idle	last call to exit, --idle-timeout 20	20.0
+pause	seed	7.2
+reseed	first seed	7.4
+reseed	seed again after the restart	7.0
+export	seed	7.0
+export	export	1.1
+export	import	3.7
+emupersist	seed	7.3
+emupersist	start and replay after docker stop	3.9
+emupersist	start and replay after docker kill	3.9

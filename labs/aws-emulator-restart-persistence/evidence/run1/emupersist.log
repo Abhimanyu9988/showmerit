@@ -1,0 +1,38 @@
+[emupersist] 保存先 file:/journal/journal.jsonl: 0 件
+[aws-emulator] {"timestamp":"2026-12-17T08:09:48.271932Z","level":"INFO","fields":{"message":"aws-emulator emulator starting"},"target":"aws_emulator"}
+This emulator collects usage and error telemetry: disabled (via the embedding configuration); to turn it back on, remove every opt-out setting and restart
+[aws-emulator] {"timestamp":"2026-12-17T08:09:48.459184Z","level":"INFO","fields":{"message":"emulator server information","endpoint_url":"https://127.0.0.1:33273","health_check_url":"https://127.0.0.1:33273/__admin/health","config_file":"/root/.aws/emulator/33273/config","ca_file":"/root/.aws/emulator/33273/ca.pem","java_truststore_file":"/root/.aws/emulator/33273/truststore.p12"},"target":"aws_emulator_server"}
+[aws-emulator] {"timestamp":"2026-12-17T08:09:48.459213Z","level":"WARN","fields":{"message":"request authentication is off: the emulator accepts any request, signed or not; start it with -a on to require signatures","bind_address":"127.0.0.1"},"target":"aws_emulator_server"}
+[emupersist] 0 件をリプレイした(0.0 秒、送り直し 0 回、食い違い 0 件、ID の対応 0 件)
+{"endpoint_url":"http://127.0.0.1:4566"}
+[emupersist] 待ち受け開始 http://127.0.0.1:4566  → https://127.0.0.1:33273
+[aws-emulator] {"timestamp":"2026-12-17T08:09:54.644065Z","level":"INFO","fields":{"message":"table created","operation":"CreateTable","akid":"test","table_name":"orders","billing_mode":"PAY_PER_REQUEST","global_secondary_indexes":0,"local_secondary_indexes":0,"vector_indexes":0,"outcome":"created"},"target":"service_com_amazonaws_dynamodb_dynamodb_20120810::ops::create_table"}
+[aws-emulator] {"timestamp":"2026-12-17T08:10:00.911722Z","level":"INFO","fields":{"message":"shutdown signal received; stopping emulator server"},"target":"aws_emulator_server"}
+[emupersist] 保存先 file:/journal/journal.jsonl: 118 件
+[aws-emulator] This emulator collects usage and error telemetry: disabled (via the embedding configuration); to turn it back on, remove every opt-out setting and restart
+{"timestamp":"2026-12-17T08:10:01.534371Z","level":"INFO","fields":{"message":"aws-emulator emulator starting"},"target":"aws_emulator"}
+[aws-emulator] {"timestamp":"2026-12-17T08:10:01.650052Z","level":"INFO","fields":{"message":"emulator server information","endpoint_url":"https://127.0.0.1:46689","health_check_url":"https://127.0.0.1:46689/__admin/health","config_file":"/root/.aws/emulator/46689/config","ca_file":"/root/.aws/emulator/46689/ca.pem","java_truststore_file":"/root/.aws/emulator/46689/truststore.p12"},"target":"aws_emulator_server"}
+[aws-emulator] {"timestamp":"2026-12-17T08:10:01.650075Z","level":"WARN","fields":{"message":"request authentication is off: the emulator accepts any request, signed or not; start it with -a on to require signatures","bind_address":"127.0.0.1"},"target":"aws_emulator_server"}
+[aws-emulator] {"timestamp":"2026-12-17T08:10:02.000374Z","level":"INFO","fields":{"message":"table created","operation":"CreateTable","akid":"test","table_name":"orders","billing_mode":"PAY_PER_REQUEST","global_secondary_indexes":0,"local_secondary_indexes":0,"vector_indexes":0,"outcome":"created"},"target":"service_com_amazonaws_dynamodb_dynamodb_20120810::ops::create_table"}
+[emupersist] 118 件をリプレイした(3.5 秒、送り直し 6 回、食い違い 0 件、ID の対応 26 件)
+{"endpoint_url":"http://127.0.0.1:4566"}
+[emupersist] 待ち受け開始 http://127.0.0.1:4566  → https://127.0.0.1:46689
+[emupersist] 保存先 file:/journal/journal.jsonl: 118 件
+[aws-emulator] This emulator collects usage and error telemetry: disabled (via the embedding configuration); to turn it back on, remove every opt-out setting and restart
+{"timestamp":"2026-12-17T08:10:08.838933Z","level":"INFO","fields":{"message":"aws-emulator emulator starting"},"target":"aws_emulator"}
+[aws-emulator] {"timestamp":"2026-12-17T08:10:09.003871Z","level":"INFO","fields":{"message":"emulator server information","endpoint_url":"https://127.0.0.1:39797","health_check_url":"https://127.0.0.1:39797/__admin/health","config_file":"/root/.aws/emulator/39797/config","ca_file":"/root/.aws/emulator/39797/ca.pem","java_truststore_file":"/root/.aws/emulator/39797/truststore.p12"},"target":"aws_emulator_server"}
+[aws-emulator] {"timestamp":"2026-12-17T08:10:09.003893Z","level":"WARN","fields":{"message":"request authentication is off: the emulator accepts any request, signed or not; start it with -a on to require signatures","bind_address":"127.0.0.1"},"target":"aws_emulator_server"}
+[aws-emulator] {"timestamp":"2026-12-17T08:10:09.354044Z","level":"INFO","fields":{"message":"table created","operation":"CreateTable","akid":"test","table_name":"orders","billing_mode":"PAY_PER_REQUEST","global_secondary_indexes":0,"local_secondary_indexes":0,"vector_indexes":0,"outcome":"created"},"target":"service_com_amazonaws_dynamodb_dynamodb_20120810::ops::create_table"}
+[emupersist] 118 件をリプレイした(3.5 秒、送り直し 6 回、食い違い 0 件、ID の対応 26 件)
+[emupersist] 待ち受け開始 http://127.0.0.1:4566  → https://127.0.0.1:39797
+{"endpoint_url":"http://127.0.0.1:4566"}
+[aws-emulator] {"timestamp":"2026-12-17T08:10:16.021873Z","level":"INFO","fields":{"message":"shutdown signal received; stopping emulator server"},"target":"aws_emulator_server"}
+[emupersist] 保存先 file:/journal/journal.jsonl: 119 件
+This emulator collects usage and error telemetry: disabled (via the embedding configuration); to turn it back on, remove every opt-out setting and restart
+[aws-emulator] {"timestamp":"2026-12-17T08:10:16.611095Z","level":"INFO","fields":{"message":"aws-emulator emulator starting"},"target":"aws_emulator"}
+[aws-emulator] {"timestamp":"2026-12-17T08:10:16.727645Z","level":"INFO","fields":{"message":"emulator server information","endpoint_url":"https://127.0.0.1:41809","health_check_url":"https://127.0.0.1:41809/__admin/health","config_file":"/root/.aws/emulator/41809/config","ca_file":"/root/.aws/emulator/41809/ca.pem","java_truststore_file":"/root/.aws/emulator/41809/truststore.p12"},"target":"aws_emulator_server"}
+[aws-emulator] {"timestamp":"2026-12-17T08:10:16.727669Z","level":"WARN","fields":{"message":"request authentication is off: the emulator accepts any request, signed or not; start it with -a on to require signatures","bind_address":"127.0.0.1"},"target":"aws_emulator_server"}
+[aws-emulator] {"timestamp":"2026-12-17T08:10:17.072710Z","level":"INFO","fields":{"message":"table created","operation":"CreateTable","akid":"test","table_name":"orders","billing_mode":"PAY_PER_REQUEST","global_secondary_indexes":0,"local_secondary_indexes":0,"vector_indexes":0,"outcome":"created"},"target":"service_com_amazonaws_dynamodb_dynamodb_20120810::ops::create_table"}
+[emupersist] 119 件をリプレイした(3.5 秒、送り直し 6 回、食い違い 0 件、ID の対応 26 件)
+[emupersist] 待ち受け開始 http://127.0.0.1:4566  → https://127.0.0.1:41809
+{"endpoint_url":"http://127.0.0.1:4566"}
