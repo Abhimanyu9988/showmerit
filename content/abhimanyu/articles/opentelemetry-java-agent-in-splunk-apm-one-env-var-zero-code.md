@@ -63,6 +63,8 @@ One environment variable put two Spring Boot services on a Splunk APM service ma
 
 That's the day-one result I want to hand a Java team. Turn the agent on, and they can see their dependencies, routes and database calls before anyone writes a span.
 
+*Updated 17 December 2026: I repeated the agent part twice, without AWS or Splunk, on agent 2.33.1 and the newer 2.34.0. Both gave the same spans and metrics. New below: [startup time at three CPU limits](#how-much-longer-does-a-java-service-take-to-start-with-the-agent), [HTTP metrics](#does-the-java-agent-send-http-metrics), and a higher memory figure to plan for. The Splunk results are from the November run and are unchanged.*
+
 I work a lot with Java instrumentation inside Kubernetes clusters, so I built this with real services and kept the raw output. Here's what appeared, what to plan for, and how to build it yourself.
 
 > **TL;DR**
@@ -134,10 +136,34 @@ Same jar, image, nodes, Collector and load:
 | `inventory` startup, median | 11.065 s | 28.382 s |
 
 - **Requests:** the 0.57 ms p95 change comes from one 60-second window on each side, so read it as no large change.
-- **Memory:** resident memory rose 101.6 to 112.5 MiB with the heap fixed at 256 MiB, so size limits from resident memory, not from `-Xmx` alone.
+- **Memory:** resident memory rose 101.6 to 112.5 MiB with the heap fixed at 256 MiB, so size limits from resident memory, not from `-Xmx` alone. In the December rerun it rose more, by 131 to 183 MiB per service, so plan for the higher number.
 - **Startup:** the agent does its setup when the JVM starts, so give startup probes room. This node was deliberately tight: two JVMs restarting together on a burstable `t3.large`, beside Postgres and the Collector, at 100m CPU requests. An 11-second baseline for a two-endpoint app shows that, so measure your own service instead of copying these figures.
 
 The startup side keeps improving, too. Maintainers have a [startup PR in review](https://github.com/open-telemetry/opentelemetry-java-instrumentation/pull/21033) that reports a 5.19% cut on their benchmark, and the [OpenTelemetry performance guide](https://opentelemetry.io/docs/zero-code/java/agent/performance/) covers tuning.
+
+## How much longer does a Java service take to start with the agent?
+
+In my tests, about 2.5 times as long, whatever the CPU limit. With half a CPU, this small Spring Boot app took about 13 to 15 seconds to start without the agent and 31 to 36 seconds with it.
+
+| CPU limit for the container | No agent | Agent 2.33.1 | Agent 2.34.0 |
+| --- | --- | --- | --- |
+| None (4 CPUs on the machine) | 2.1 s / 1.9 s | 5.0 s / 4.9 s | 5.3 s / 4.8 s |
+| 1 CPU | 6.9 s / 6.1 s | 17.0 s / 15.7 s | 17.1 s / 15.3 s |
+| 0.5 CPU | 14.5 s / 12.8 s | 36.1 s / 31.4 s | 36.3 s / 32.6 s |
+
+Each cell shows the median of three starts on the first machine, then on the second ([run 50107316846](https://github.com/Abhimanyu9988/showmerit/actions/runs/50107316846)). The slowest single start took 37.0 seconds.
+
+So the CPU limit decides how much you notice. With no limit the agent cost about 3 seconds here. At half a CPU it cost about 20. If your pods have a small CPU limit, time a start with the agent and set the startup probe above that before you roll it out.
+
+## Does the Java agent send HTTP metrics?
+
+Yes. With the settings in this article, both services sent `http.server.request.duration`, and `orders`, the one that calls another service, also sent `http.client.request.duration`. I read them at a plain OpenTelemetry Collector, on both agent versions.
+
+In November I found no `http.*` names in Splunk and couldn't say why. This shows the agent does send them. It doesn't show what happened to them on the way to Splunk, or in my lookup there.
+
+The Collector received 25 metric names in every test: the same 19 as above, the 2 HTTP ones, and 4 about the agent's own exporter, such as `otlp.exporter.exported`. Without the agent it received nothing.
+
+The traces matched too. Of 14,210 requests, 14,202 had exactly the 4 spans shown above. The other 8, one per test, had two extra Postgres spans.
 
 ## Build it yourself in 3 steps
 
@@ -187,8 +213,9 @@ terraform destroy
 ## What I didn't test
 
 - **Logs.** I turned log export off, because this lab sends to Observability Cloud only.
-- **HTTP duration metrics.** No `http.*` names appeared in my lookup during the 565 seconds it ran. The lookup may have missed them, so I haven't counted them either way.
-- **Other shapes.** This was one run at about 20 requests a second on burstable nodes, with the agent's default settings.
+- **HTTP metrics in Splunk.** No `http.*` names appeared in my lookup during the 565 seconds it ran. The agent does send them, but I haven't checked again in Splunk.
+- **Agent 2.34.0 in Splunk.** The Splunk part ran once, on agent 2.33.1. The December rerun has no Splunk and no Kubernetes in it, only Docker.
+- **Other shapes.** Every test used about 20 requests a second and the agent's default settings. In the rerun, p95 changed by between -0.10 and +0.87 ms, so I still read it as no large change.
 
 ## Every file in this lab
 
@@ -205,6 +232,7 @@ Everything above runs from these files. Open any of them to copy it, or clone th
 - [`providers.tf`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/opentelemetry-java-agent-in-splunk-apm-one-env-var-zero-code/providers.tf)
 - [`reproduce.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/opentelemetry-java-agent-in-splunk-apm-one-env-var-zero-code/reproduce.sh)
 - [`evidence/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/opentelemetry-java-agent-in-splunk-apm-one-env-var-zero-code/evidence): the raw output of my run
+- [December rerun](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/java-agent-one-env-var-rerun): needs only Docker, takes about 18 minutes (`bash check.sh`), with the raw output of both runs
 
 ## Sources
 
