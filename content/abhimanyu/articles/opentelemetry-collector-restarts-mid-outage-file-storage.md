@@ -36,7 +36,7 @@ When Kubernetes deleted my gateway OpenTelemetry Collector's pod in the middle o
 
 It also kept the spans the old pod took while it shut down. The pod went on accepting spans while it shut down (its last metrics read came 12.3 and 9.0 seconds after SIGTERM), so its queue grew from 992 and 960 spans to 1,120 and 1,095, and every one came back. With the same queue in memory, those spans and the whole backlog went with the pod: the replacement started empty, and 1,204 and 1,152 accepted spans never arrived.
 
-*Updated 17 December 2026: this lab exports over HTTP. If yours exports over gRPC, [cap the batch size too](#exporting-over-grpc-cap-the-batch-too). In a separate, free lab, the same queue settings over gRPC lost 8,200 of 12,000 spans.*
+*Updated 17 December 2026: this lab exports over HTTP. If yours exports over gRPC, [cap the batch size too](#exporting-over-grpc-cap-the-batch-too). In a separate lab, the same queue settings over gRPC lost 8,200 of 12,000 spans.*
 
 ## What I tested
 
