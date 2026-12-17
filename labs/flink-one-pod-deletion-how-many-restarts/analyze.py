@@ -58,6 +58,7 @@ def signals(d, k0, k1):
     still = next((r[0] - k0 for r in rows if r[1] != "RUNNING"), None)
     stale = sum(1 for r in rows if r[1] == "RUNNING" and r[2].split("/")[0] == r[2].split("/")[1] and (still is None or r[0] - k0 < still))
     # Flink's REST answers can be about 3 s old, so checkpoints it shows in the first 4 s finished before the deletion
+    back = next((r[0] - k0 for r in rows if still is not None and r[0] - k0 > still and r[1] == "RUNNING" and r[2] == "2/2"), None)
     base = max([r[3] for r in rest(d) if r[0] < k0 + 4] or [0])
     ck = next((r[0] - k0 for r in rows if r[3] > base and r[0] > k0 + 4), None)
     rec = receiver(d)
@@ -69,7 +70,7 @@ def signals(d, k0, k1):
         run = run + 1 if c == a else 1
         flat = max(flat, run)
     f = lambda v: "-" if v is None else f"{v:.1f}"
-    return f(still), stale, f(ck), f(rr), flat
+    return f(still), stale, f(back), f(ck), f(rr), flat
 
 if sys.argv[1] == "--summary":
     root = sys.argv[2]
@@ -80,7 +81,7 @@ if sys.argv[1] == "--summary":
             per = [int(float(x["after"])) - int(float(x["before"])) for x in r]
             rs = [sum(1 for s in x["states"] if s[2] == "RESTARTING") for x in r]
             print(a, open(f"{root}/{a}/flink-version.txt").read().split()[-1], len(r), ",".join(map(str, per)), ",".join(map(str, rs)), sum(per), sep="\t")
-    print("\narm\tdeletion\tleft_RUNNING_s\tback_to_RUNNING_s\tnew_TaskManager_registered_s\tREST_first_not_RUNNING_s\tREST_samples_all_tasks_RUNNING_before_that\tnext_checkpoint_s\treceiver_restart_count_up_s\treceiver_scrapes_with_same_checkpoint_count")
+    print("\narm\tdeletion\tleft_RUNNING_s\tback_to_RUNNING_s\tnew_TaskManager_registered_s\tREST_first_not_RUNNING_s\tREST_samples_all_tasks_RUNNING_before_that\tREST_all_tasks_RUNNING_again_s\tnext_checkpoint_s\treceiver_restart_count_up_s\treceiver_scrapes_with_same_checkpoint_count")
     for a in sorted(os.listdir(root)):
         if os.path.exists(f"{root}/{a}/kills.tsv"):
             ks = [l.split("\t") for l in open(f"{root}/{a}/kills.tsv")][1:]

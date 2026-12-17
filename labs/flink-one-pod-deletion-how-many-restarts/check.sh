@@ -51,6 +51,7 @@ run_arm() {
   kubectl -n demo exec deploy/flink-jobmanager -- flink run -d -p 2 /opt/flink/examples/streaming/StateMachineExample.jar >"$d/submit.log" 2>&1 || { cat "$d/submit.log"; return 1; }
   JID=$(get /jobs | jq -r '.jobs[0].id')
   get /jobmanager/config | jq -r '.[]|select(.key|test("restart-strategy|exception-history|checkpointing.interval|heartbeat|slot"))|"\(.key)=\(.value)"' > "$d/config.txt"
+  get "/jobs/$JID/checkpoints/config" | jq -r '"checkpoint interval the job really uses (REST /jobs/<id>/checkpoints/config), ms: \(.interval)"' | tee -a "$d/config.txt"
   for i in $(seq 1 60); do recovered && [ "$(ckpt)" -ge 2 ] && break; sleep 2; done
   if [ "$receiver" = 1 ]; then
     sed -e "s/APP_NODE/$NODE/" -e "s/LAB_ENV/kind/g" -e "s#otel/opentelemetry-collector-contrib:0.165.0#$OTEL#" -e 's/exporters: \[otlphttp\]/exporters: [debug]/' \
@@ -64,10 +65,10 @@ run_arm() {
   for k in $(seq 1 "$KILLS"); do
     before=na; until [[ $before =~ ^[0-9]+$ ]]; do before=$(field); done
     pod=$(kubectl -n demo get pods -l app=flink-taskmanager --field-selector=status.phase=Running -o json | jq -r '[.items[]|select(.metadata.deletionTimestamp==null)][0].metadata.name')
-    c0=$(ckpt)
     echo -e "$k\t$(date +%s.%3N)\t$pod\t$before" >> "$d/kills.tsv"
     [ "$mode" = delete ] || docker exec $CLUSTER-control-plane sh -c 'kill -9 $(pgrep -f "[T]askManagerRunner")'
     [ "$mode" = oom ] || kubectl -n demo delete pod "$pod" --wait=false >/dev/null
+    sleep 6; c0=$(ckpt)   # Flink's REST answers can be 3 s old; by now this is the last checkpoint from before the deletion
     for i in $(seq 1 90); do sleep 2; recovered && [ "$(ckpt)" -gt "$(( c0 + 1 ))" ] && break; done
     sleep 30
   done
