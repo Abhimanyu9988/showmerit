@@ -13,7 +13,7 @@ ROLLOUTS=${ROLLOUTS:-3}
 REPO=${REPO:-https://github.com/Abhimanyu9988/showmerit}
 REVISION=${REVISION:-main}
 LABPATH=labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded
-CONFIGS=${CONFIGS:-"v3.4.16:app v3.5.10:app v3.6.4:app v3.6.4:app-minready"}
+CONFIGS=${CONFIGS:-"v3.5.10:app v3.5.12:app v3.5.13:app v3.6.7:app"}
 mkdir -p "$OUT" bin
 exec > >(tee "$OUT/run.log") 2>&1
 TAGS=(1.28.0-alpine 1.27.5-alpine)
