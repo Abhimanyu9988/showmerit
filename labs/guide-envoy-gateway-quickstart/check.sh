@@ -11,6 +11,8 @@ printf 'step\tcommand\texit\tguide_says\twhat_happened\n' > "$OUT/steps.tsv"
 # [ours] newest kind release, as a reader following the kind install page today would get
 mkdir -p bin; KIND_VERSION=${KIND_VERSION:-$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/kubernetes-sigs/kind/releases/latest | sed 's|.*/||')}
 curl -fsSL -o bin/kind "https://github.com/kubernetes-sigs/kind/releases/download/$KIND_VERSION/kind-linux-amd64" && chmod +x bin/kind && export PATH="$PWD/bin:$PATH"
+[ -f rerun.env ] && . ./rerun.env
+if [ -n "${HELM3:-}" ]; then curl -fsSL "https://get.helm.sh/helm-$HELM3-linux-amd64.tar.gz" | tar xz -C bin --strip-components=1 linux-amd64/helm || { echo "LAB INCOMPLETE: no helm $HELM3"; exit 1; }; fi
 for t in docker kind kubectl helm jq; do command -v $t >/dev/null || { echo "missing: $t"; exit 1; }; done
 
 run() { echo; echo "## step $1 ($(date -u +%T))"; echo "\$ $2"; eval "$2"; RC=$?; echo "[exit $RC]"; }
@@ -60,6 +62,7 @@ CODE=$(curl -s -o "$OUT/curl-portforward.json" -w '%{http_code}' --header "Host:
 note 6 'curl through the port-forward' $RC 'the example app answers through Envoy proxy' "HTTP $CODE, pod $(jq -r .pod "$OUT/curl-portforward.json" 2>/dev/null)"
 kill $PF 2>/dev/null
 
+if [ -z "${NO_METALLB:-}" ]; then
 echo; echo '## [ours] MetalLB, which the guide recommends when there is no load balancer, then the tab "With External LoadBalancer Support"'
 MLB=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/metallb/metallb/releases/latest | sed 's|.*/||'); echo "MetalLB $MLB" | tee -a "$OUT/versions.txt"
 kubectl apply -f "https://raw.githubusercontent.com/metallb/metallb/$MLB/config/manifests/metallb-native.yaml" >/dev/null; echo "[exit $?]"
@@ -82,6 +85,8 @@ run 8 'curl --verbose --max-time 20 --header "Host: www.example.com" http://$GAT
 CODE=$(curl -s --max-time 20 -o "$OUT/curl-lb.json" -w '%{http_code}' --header "Host: www.example.com" "http://$GATEWAY_HOST/get")
 note 8 'curl through the external IP' $RC 'the example app answers through Envoy proxy' "HTTP $CODE at $GATEWAY_HOST"
 
+fi
+
 echo; left 'before clean-up' | tee "$OUT/before-cleanup.txt"
 run 9 'kubectl delete -f https://github.com/envoyproxy/gateway/releases/download/v1.10.1/quickstart.yaml --ignore-not-found=true'
 note 9 'kubectl delete quickstart.yaml' $RC 'GatewayClass, Gateway, HTTPRoute and example app deleted' "left in default: $(kubectl get gatewayclass,gateway,httproute,deploy,sa,svc -n default -o name 2>/dev/null | grep -vE 'service/kubernetes|serviceaccount/default' | tr '\n' ' ')"
@@ -89,6 +94,11 @@ run 10 'helm uninstall eg -n envoy-gateway-system'
 R10=$RC; sleep 60 # [ours] give deletions a minute
 left 'a minute after clean-up' | tee "$OUT/after-cleanup.txt"; crds | tee "$OUT/crds-after-cleanup.txt"
 note 10 'helm uninstall' $R10 'Delete the Gateway API CRDs and Envoy Gateway' "CRDs still there: $(crds | wc -l) ($(crds | grep -c networking) Gateway API, $(crds | grep -c envoyproxy) Envoy Gateway); envoy-gateway deployment: $(kubectl get deploy -n envoy-gateway-system --no-headers 2>/dev/null | wc -l)"
+
+echo; echo '## [ours] do the leftovers get in the way? a new pod in default and in envoy-gateway-system, and the webhook that stayed'
+kubectl get mutatingwebhookconfiguration -o json | jq -c '.items[].webhooks[]|{name,failurePolicy,service:.clientConfig.service.name,ns:.namespaceSelector}'
+for n in default envoy-gateway-system; do kubectl run probe -n $n --image=registry.k8s.io/pause:3.10 --restart=Never; kubectl wait -n $n pod/probe --for=condition=Ready --timeout=60s; kubectl delete pod probe -n $n --wait=false; done
+echo 'the same clean-up for the release only, dry look at what Helm itself says about CRDs:'; helm uninstall --help | grep -i crd || echo '(helm uninstall --help does not mention CRDs)'
 
 if [ "$(crds | wc -l)" != 0 ]; then
   echo; echo '## [ours] way past it: delete the CRDs the chart itself ships'
