@@ -2,7 +2,6 @@
 title: 'k3s v1.37.3 gateway-api-crd Retry Loop: Patch, .skip or HelmChartConfig'
 description: 'k3s v1.37.3 can retry gateway-api-crd every few seconds after an upgrade. v1.37.4 fixes it. Until then a two-line HelmChartConfig held; the patch did not.'
 date: '2026-12-18'
-linkedin_date: '2026-12-18'
 author: Abhimanyu Bajaj
 tags:
 - k3s
@@ -15,40 +14,6 @@ keep_share_image: true
 laptop_text: Runs k3s in one Docker container, upgrades it from v1.37.2 to v1.37.3 so the loop starts, tries each way out on a
   copy of that cluster, and deletes everything. Free, no cloud account. Needs Docker, curl and jq on Linux; took about
   41 minutes on a GitHub runner.
-linkedin: |-
-  k3s v1.37.3 retried one Helm upgrade 63 times in 5 minutes.
-  My app kept answering. The server just never got to rest.
-
-  I upgraded a test cluster from v1.37.2. k3s tried to update its own Gateway API CRDs, failed, and started a new pod about every 5 seconds. The server used 1.22 CPU cores while looping and 0.05 once the loop was stopped. Its SQLite file went from 14 MB to 243 MB.
-
-  The cause is two Helm flags that can't go together. v1.37.4 came out on 16 December, and it ended the loop in my lab.
-
-  Can't upgrade yet? The GitHub issues offer three ways out, so I tried each on a copy of the same cluster, then restarted k3s:
-
-  - Patch the chart: stopped, and came back after the restart.
-  - .skip file alone: fixed nothing.
-  - HelmChartConfig: stopped, and stayed stopped.
-
-  This is the one I'd keep:
-
-  apiVersion: helm.cattle.io/v1
-  kind: HelmChartConfig
-  metadata:
-    name: gateway-api-crd
-    namespace: kube-system
-  spec:
-    forceConflicts: false
-    failurePolicy: retry
-
-  Don't leave out failurePolicy. k3s then fills in "reinstall" and uninstalls the chart. My CRDs and my route survived that, because the CRDs carry a "keep" annotation. I'd rather not depend on it.
-
-  And don't trust the quiet. Check that the CRDs are at v1.7.0.
-
-  All cases, config and logs: https://showmerit.com/abhimanyu/articles/k3s-1-37-3-gateway-api-crd-retry-loop/
-
-  Did your v1.37.3 upgrade start this loop too?
-
-  #k3s #Kubernetes #GatewayAPI #Helm #showmerit
 ---
 
 I upgraded a k3s cluster from v1.37.2 to v1.37.3. My app still answered, and
