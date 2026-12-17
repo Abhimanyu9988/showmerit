@@ -9,7 +9,7 @@ set_metric() { kubectl -n metrics exec deploy/metrics -- sh -c "echo $1 > /tmp/v
 
 flags=(); [ "$MODE" = restricted ] && flags=(--set permissions.operator.restrict.secret=true)
 keda() {
-  helm upgrade --install keda kedacore/keda --version "$1" -n keda --create-namespace ${flags[@]+"${flags[@]}"} --wait --timeout 5m >/dev/null
+  helm upgrade --install keda kedacore/keda --version "$1" -n keda --create-namespace ${flags[@]+"${flags[@]}"} --wait --timeout 5m >/dev/null 2>&1
   kubectl -n keda get deploy keda-operator -o json | jq -r '.spec.template.spec.containers[0] | "operator image: \(.image)\nKEDA_RESTRICT_SECRET_ACCESS=\((.env[]|select(.name=="KEDA_RESTRICT_SECRET_ACCESS")|.value)//"")"'
 }
 
@@ -38,7 +38,7 @@ kubectl -n app-own create secret generic own-key --from-literal=apiKey=lab-key >
 kubectl apply -f auth.yaml
 for a in $APPS; do
   kind=TriggerAuthentication; [ "$a" = app-cluster ] && kind=ClusterTriggerAuthentication
-  sed "s/__KIND__/$kind/" scaledobject.yaml | kubectl -n "$a" apply -f -
+  sed "s/__KIND__/$kind/" scaledobject.yaml | kubectl -n "$a" apply -f - 2>/dev/null
 done
 
 ready() { kubectl -n "$1" get scaledobject web -o json | jq -r '[.status.conditions[]?|select(.type=="Ready")][0] | "\(.status)/\(.reason)"'; }
@@ -50,12 +50,16 @@ watch_for() { # seconds, label: a line every 15 s, so slow changes can't be miss
   while [ $(( $(date +%s) - t0 )) -lt "$1" ]; do
     printf 't+%03ds' "$(( $(date +%s) - t0 ))"; for a in $APPS; do printf '  %s=%s,%s' "$a" "$(ready "$a")" "$(reps "$a")"; done; echo; sleep 15
   done; }
-errors() { kubectl -n keda logs deploy/keda-operator --since="$1" 2>/dev/null | grep -iE 'secret|auth' | grep -iE 'error|restrict|not|hint' | sed -E 's/^[0-9TZ:.-]+[[:space:]]+//' | sort | uniq -c | sort -rn | cut -c1-600 | head -8 || true; }
+errors() { # the two scale_handler errors per app, counted; the repeats of the same text are left out
+  kubectl -n keda logs deploy/keda-operator --since="$1" 2>/dev/null | grep -F scale_handler | grep -iE 'secret|auth' \
+    | sed -E 's/^[0-9TZ:.+-]+[[:space:]]+//; s/\\n.*//' | cut -c1-420 | sort | uniq -c | sort -rn | awk 'NR<=6' || true; }
+
+events() { kubectl -n "$1" get events --field-selector involvedObject.kind=ScaledObject -o json | jq -r '.items[]|"\(.type) \(.reason): \(.message|split("\n")[0])"' | sort | uniq -c | cut -c1-300; }
 
 watch_for 120
 row "1 $OLD, metric 30"
 echo "-- operator log, secret lines"; errors 3m
-for a in $APPS; do echo "-- events $a"; kubectl -n "$a" get events --field-selector involvedObject.kind=ScaledObject -o json | jq -r '.items[]|"\(.type) \(.reason): \(.message)"' | sort | uniq -c | cut -c1-400; done
+for a in $APPS; do echo "-- events $a"; events "$a"; done
 
 say "4. Upgrade to $NEW, nothing else changes"
 keda "$NEW"
@@ -68,11 +72,11 @@ set_metric 60
 watch_for 120
 row "3 $NEW, metric 60"
 echo "-- operator log, secret lines"; errors 2m
-for a in $APPS; do echo "-- events $a"; kubectl -n "$a" get events --field-selector involvedObject.kind=ScaledObject -o json | jq -r '.items[]|"\(.type) \(.reason): \(.message)"' | sort | uniq -c | cut -c1-400; echo "-- hpa conditions $a"; kubectl -n "$a" get hpa keda-hpa-web -o json 2>/dev/null | jq -r '.status.conditions[]?|"\(.type)=\(.status) \(.reason): \(.message)"' | cut -c1-400 || true; done
+for a in $APPS; do echo "-- events $a"; events "$a"; echo "-- hpa conditions $a"; kubectl -n "$a" get hpa keda-hpa-web -o json 2>/dev/null | jq -r '.status.conditions[]?|"\(.type)=\(.status) \(.reason): \(.message)"' | cut -c1-400 || true; done
 
 if [ "$MODE" = restricted ]; then
   say "6. The fix from the release notes: app-shared uses the ClusterTriggerAuthentication"
-  sed "s/__KIND__/ClusterTriggerAuthentication/" scaledobject.yaml | kubectl -n app-shared apply -f -
+  sed "s/__KIND__/ClusterTriggerAuthentication/" scaledobject.yaml | kubectl -n app-shared apply -f - 2>/dev/null
   watch_for 120
   row "4 fixed, metric 60"
 fi
