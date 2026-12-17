@@ -17,14 +17,14 @@ laptop_text: Pulls the official PHP images from before and after the 17 December
   code. Free, no cloud account. Needs Docker and curl; took 199 s on a GitHub runner.
 ---
 
-PHP [released](https://www.php.net/archive/2026.php#2026-12-17-1) **8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1** today, 17 December 2026. They're security
+PHP [released](https://www.php.net/archive/2026.php#2026-12-17-1) **8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1** on 17 December 2026. They're security
 releases, and five of the fixed bugs are rated critical. The day before, the PHP team
 [wrote](https://www.php.net/archive/2026.php#2026-12-16-1) that the critical ones "require either non-default
 configuration or uncommon setups".
 
 So is a plain `php:8.5-apache` or `php:8.5-fpm` container one of those setups? I read the settings of the official
-Docker images from before and after the release, on all five branches, twice, on two GitHub runners. Both runs gave the
-same results.
+Docker images from before and after the release, on all five branches, twice, on two GitHub runners, the same day.
+Both runs gave the same results.
 
 **Upgrade either way.** The release has 15 security fixes, and I only looked at what the five critical ones need. This lab reads
 settings. It doesn't attack anything, and it doesn't prove that a server is safe.
@@ -38,7 +38,7 @@ settings. It doesn't attack anything, and it doesn't prove that a server is safe
   MySQL connection takes the server's character set when your app doesn't name one.
 - **The upgrade changed no setting, extension or function name** on any of the five branches.
 - The short tags I pulled (`php:8.5-fpm`, `php:8.5-apache` and the same for the other branches) already gave the fixed
-  version at 16:12 UTC.
+  version at 16:12 UTC that day.
 
 ## What each critical bug needs, and what the image has
 
@@ -98,13 +98,13 @@ One more thing the lab showed: the `php:8.6` images, `fpm` and `apache`, are thr
 aren't. One of the other fixes, CVE-2026-150185 in the [changelog](https://www.php.net/ChangeLog-8.php#8.6.1), is a hang on
 thread-safe builds.
 
-## What to do today
+## What to do now
 
 1. Pull the new image and recreate your containers. Then ask the running one: `docker exec <container> php -v`.
 2. Pinned to a full version? Change it to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1.
-3. Can't upgrade today? Go through the table above, starting with the JIT, `ErrorDocument` and the MySQL character set.
+3. Can't upgrade yet? Go through the table above, starting with the JIT, `ErrorDocument` and the MySQL character set.
 
-In an earlier run that started at 16:05 UTC, `php:8.6.1-fpm` was "not found" on one runner while the other one got it ([run 50096013238](https://github.com/Abhimanyu9988/showmerit/actions/runs/50096013238)). So check the version, not only the pull.
+In an earlier run that day, started at 16:05 UTC, `php:8.6.1-fpm` was "not found" on one runner while the other one got it ([run 50096013238](https://github.com/Abhimanyu9988/showmerit/actions/runs/50096013238)). So check the version, not only the pull.
 
 ## What this lab didn't test
 
