@@ -83,7 +83,7 @@ One cause [reported in agent tools](https://github.com/openai/codex/issues/14750
 - In every task, the last call's prompt was 2.91× to 2.92× the first. 58.3% of all prompt tokens had already been sent once (the same in both runs).
 - An `invoke_agent` span around the task and an `execute_tool` span around each tool call made each question one trace. The app adds up xAI's usage onto the `invoke_agent` span, and Splunk APM kept those totals intact for all 4 tasks, with all 16 tool calls as spans.
 
-New to this? Here's a one-minute explainer first: **[What is an AI agent? (YouTube Short)](https://youtube.com/shorts/z8_WjUlihjU)**.
+New to this? Here's a one-minute explainer first: **[What is an AI agent? (YouTube Short)](https://youtube.com/shorts/z8_WjUlihjU)**. Or start with [What is AI?](/explained/what-is-ai/)
 
 ## In plain words
 
