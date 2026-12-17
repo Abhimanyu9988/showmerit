@@ -39,6 +39,9 @@ No AWS account and no cloud cost: everything runs in a throwaway Amazon Linux 20
 
 AWS Emulator 1.0.1046, Terraform v1.17.3. Cases 2 and 3 failed on `S3 Control: ListTagsForResource` to `https://000000000000.127.0.0.1:9297/...` (no such host).
 
+Run again on 17 December 2026 on AWS Emulator 1.0.1299, released that day, with the same Terraform and provider versions:
+every exit code the same, 2 of 2 runs ([run 50120708067](https://github.com/Abhimanyu9988/showmerit/actions/runs/50120708067), `evidence/2026-12-17-emulator-1.0.1299/`).
+
 Case 4 turns TLS verification off (`insecure = true`) and adds an `/etc/hosts` entry inside the throwaway container. It
 is for a local emulator only; never use `insecure = true` against AWS.
 

@@ -1,9 +1,6 @@
 ---
 title: 'Terraform AWS Provider 6.23.0 on AWS Emulator: Why aws_s3_bucket Fails'
-description: One aws_s3_bucket, applied against AWS Emulator 1.0.1046 with the Terraform AWS provider 6.22.0, 6.23.0
-  and 6.75.0. 6.22.0 applied cleanly; 6.23.0 and 6.75.0 failed the apply and the destroy, and left the bucket behind.
-  A test-only workaround (S3 Control endpoint sent to localhost, 000000000000.localhost mapped to 127.0.0.1, TLS
-  verification off) made 6.75.0 apply, plan and destroy cleanly. 2 of 2 runs, identical results. No AWS account.
+description: 'Terraform aws_s3_bucket fails on AWS Emulator with AWS provider 6.23.0 and 6.75.0, and the bucket stays behind. 6.22.0 worked, and so did one workaround.'
 date: '2026-12-08'
 linkedin_date: '2026-12-08'
 author: Abhimanyu Bajaj
@@ -65,6 +62,8 @@ I kept the config to one `aws_s3_bucket` and changed only the provider version (
 case could trip over another's bucket). **6.22.0 worked. 6.23.0 and the newest
 6.x, 6.75.0, failed.** A test-only setup that lets one S3 Control call reach the emulator made 6.75.0 work again.
 
+*Updated 17 December 2026: I ran the same lab on AWS Emulator 1.0.1299, released that day. [The results are the same](#is-the-aws_s3_bucket-error-fixed-in-newer-aws-emulator-versions).*
+
 **TL;DR**
 - Tested: AWS Emulator **1.0.1046**, Terraform **v1.17.3**, Terraform AWS provider (`hashicorp/aws`) **6.22.0**,
   **6.23.0** and **6.75.0** (the newest 6.x the lab looked up in the Terraform Registry on 6 Dec 2026), with the client
@@ -80,6 +79,14 @@ case could trip over another's bucket). **6.22.0 worked. 6.23.0 and the newest
 - Not tested: real AWS. Issue 56's reporter says the provider works there; this lab didn't check it.
 
 New to this? Here's a one-minute explainer first: **[What is Terraform? (YouTube Short)](https://youtube.com/shorts/JITXsykSYSQ)**.
+
+## Which Terraform AWS provider version works with AWS Emulator?
+
+For `aws_s3_bucket`, 6.22.0 worked in my lab, and 6.23.0 and 6.75.0 failed. Pin `version = "< 6.23.0"` for emulator tests, or keep 6.75.0 with the [test-only workaround](#the-workaround-that-worked-in-this-lab-test-only). I didn't test other resource types.
+
+## Is the aws_s3_bucket error fixed in newer AWS Emulator versions?
+
+Not in 1.0.1299, released on 17 December 2026. I ran the same four cases on it that day, on two GitHub runners ([run 50120708067](https://github.com/Abhimanyu9988/showmerit/actions/runs/50120708067), [output](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/evidence/2026-12-17-emulator-1.0.1299)). 6.22.0 worked. 6.23.0 and 6.75.0 failed the apply and the destroy, and left the bucket behind. 6.75.0 with the workaround worked. Every exit code was the same as on 1.0.1046, and 6.75.0 was still the newest 6.x provider.
 
 ## Why it matters
 
@@ -209,7 +216,10 @@ local emulator, and never against AWS.
   destroy` failed with the same error. `aws s3 rb s3://<bucket>` against the emulator removed it, and
   `head-bucket` found nothing afterwards, in both runs. AWS is also moving `aws s3 cp` and `sync` to Rust,
   and I timed the [AWS CLI v2 Rust preview](https://showmerit.com/abhimanyu/articles/aws-cli-v2-rust-preview-s3-cp-sync-native-vs-python/) on AWS Emulator.
-- **Follow [issue 56](https://github.com/aws/aws-emulator/issues/56)** for a fix in the emulator itself.
+- **Follow [issue 56](https://github.com/aws/aws-emulator/issues/56)** for a fix in the emulator itself. It was still
+  open on 17 December 2026.
+- **Running the emulator as its own container?** Calling it by service name fails too, for a different reason. I tested
+  [five Docker Compose setups for AWS Emulator](https://showmerit.com/abhimanyu/articles/aws-emulator-docker-compose-service-name-tls/).
 
 ## Try it yourself
 
@@ -228,7 +238,7 @@ versions: `TF_VERSION=1.17.3 AWS_LATEST=6.75.0 bash check.sh`.
   result of this lab.
 - Provider versions between 6.23.0 and 6.75.0, the 5.x line, or OpenTofu.
 - Buckets with tags, or any other resource type.
-- Older emulator versions, and the emulator's Docker image or macOS package. This lab used the Linux RPM in an Amazon Linux 2023 container.
+- Emulator versions other than 1.0.1046 and 1.0.1299, and the emulator's Docker image or macOS package. This lab used the Linux RPM in an Amazon Linux 2023 container.
 
 ## Every file in this lab
 

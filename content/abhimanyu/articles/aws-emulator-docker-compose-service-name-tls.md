@@ -1,11 +1,6 @@
 ---
 title: 'AWS Emulator in Docker Compose: Why https://aws:9297 Fails, What Works'
-description: Run AWS Emulator as its own Docker Compose service, and a test container can't call it at https://aws:9297
-  with certificate checks on.
-  I ran five setups on AWS Emulator 1.0.1166, the same 15 checks in each (a health check, then S3 and SQS calls with AWS
-  CLI v2 and again with boto3), on two GitHub runners.
-  The default start listens on 127.0.0.1 only; --bind 0.0.0.0 gets past that but the certificate has no name for aws.
-  network_mode service:aws passed 15 of 15 with certificate checks on; a socat front passed 15 of 15 over plain HTTP.
+description: 'AWS Emulator in Docker Compose: https://aws:9297 failed 15 of 15 checks from another container. One network_mode line passed all 15, with TLS checks on.'
 date: '2026-12-15'
 linkedin_date: '2026-12-15'
 author: Abhimanyu Bajaj
@@ -55,6 +50,8 @@ its reporter says the workarounds this layout needs are why their team hasn't ad
 I wanted to know what actually happens in that layout on AWS Emulator 1.0.1166, and which setups work without turning off
 certificate checks. So I ran the same 15 checks in five setups.
 
+*Updated 17 December 2026: I ran the same lab on AWS Emulator 1.0.1299, released that day. [Nothing changed](#has-a-newer-aws-emulator-version-fixed-this): the same setups work, and the same ones fail.*
+
 **On AWS Emulator 1.0.1166, with certificate checks on, calling `https://aws:9297` from another container failed all 15
 checks, for two different
 reasons in a row.** By default the emulator listens on 127.0.0.1 only, so nothing answers on `aws:9297`. Started with
@@ -90,6 +87,26 @@ New to this? Here's a one-minute explainer first: **[What is localhost? (YouTube
   a test image goes stale. In case B the client read it from the `emu` volume (the emulator's `/root/.aws/emulator`, mounted at `/emu`).
 - **Keep TLS verification on in test code.** `--no-verify-ssl` or `verify=False` made the calls pass, and would also
   hide a real certificate problem if the same code ever points somewhere else.
+
+## How do I call AWS Emulator from another container in Docker Compose?
+
+Add `network_mode: "service:aws"` to the test service, where `aws` is the emulator's service name, and call `https://127.0.0.1:9297` with the emulator's `ca.pem` trusted. That passed 15 of 15 checks on both versions I tested, with certificate checks on. The [Compose file](#try-it-yourself) is further down.
+
+## Has a newer AWS Emulator version fixed this?
+
+Not in 1.0.1299, released on 17 December 2026. I ran the same 75 checks on it that day, on two GitHub runners ([run 50119856560](https://github.com/Abhimanyu9988/showmerit/actions/runs/50119856560), [output](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/aws-emulator-docker-compose-service-name-tls/evidence/2026-12-17-emulator-1.0.1299)), and each check passed or failed exactly as it did on 1.0.1166:
+
+| Setup | 1.0.1166 (9 Dec) | 1.0.1299 (17 Dec) |
+|---|---|---|
+| A: `https://aws:9297`, default start | 0 of 15 | 0 of 15 |
+| B: `network_mode: "service:aws"`, `https://127.0.0.1:9297` | 15 of 15 | 15 of 15 |
+| C: socat front, `http://aws:4566` | 15 of 15 | 15 of 15 |
+| D: `https://aws:9297`, `--bind 0.0.0.0` | 0 of 15 | 0 of 15 |
+| E: same as D, TLS verification off | 15 of 15 | 15 of 15 |
+
+`aws-emulator --help` lists the same options, so there is still none for the certificate. The certificate still names only `localhost`, `127.0.0.1` and `::1`, and `ca.pem` still changes when the container restarts. [Issue 23](https://github.com/aws/aws-emulator/issues/23) was still open on 17 December.
+
+If your tests use Terraform, there is a second problem to know about: [aws_s3_bucket fails on AWS Emulator with Terraform AWS provider 6.23.0](https://showmerit.com/abhimanyu/articles/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/), because of an account-ID host name.
 
 ## Why it matters
 
@@ -231,8 +248,8 @@ In the lab, the test service also waits for the emulator's health check, uses th
 - Other SDKs (Java's trust store, Go, JavaScript) and Testcontainers. Only `curl`, AWS CLI v2 and boto3.
 - Services other than S3 and SQS.
 - GitHub Actions service containers and Kubernetes sidecars, which the issue groups with Compose.
-- Other emulator versions, macOS and ARM64. Only 1.0.1166 was tested, on 9 Dec 2026. Check `aws-emulator --help` on
-  newer versions for certificate options.
+- Emulator versions other than 1.0.1166 and 1.0.1299, macOS and ARM64. Check `aws-emulator --help` on newer versions
+  for certificate options.
 - A reverse proxy other than socat, and a proxy that terminates TLS with its own certificate for `aws`.
 
 ## Every file in this lab

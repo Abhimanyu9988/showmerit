@@ -50,5 +50,8 @@ No AWS account and no cloud cost. About a minute after the images are built.
 The `ca.pem` sha256 changed on the restart in both runs. SQS `create-queue` returned a queue URL on
 `https://127.0.0.1:9297` in every case, and send and receive still worked through `aws:4566` and `aws:9297`.
 
-Limits: one emulator version, Linux x86-64 runners, AWS CLI v2 and boto3 only (other SDKs and Java's trust store not
+Run again on 17 December 2026 on AWS Emulator 1.0.1299, released that day: all 75 exit codes the same, 2 of 2 runs
+([run 50119856560](https://github.com/Abhimanyu9988/showmerit/actions/runs/50119856560), `evidence/2026-12-17-emulator-1.0.1299/`).
+
+Limits: two emulator versions, Linux x86-64 runners, AWS CLI v2 and boto3 only (other SDKs and Java's trust store not
 tested), and two services (S3 and SQS) of the many the emulator serves.
