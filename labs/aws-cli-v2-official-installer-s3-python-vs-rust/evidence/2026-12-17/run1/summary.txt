@@ -1,0 +1,10 @@
+   op               pinned   latest  preview   pinned/latest  pinned/preview
+   ls_tiny            0.69     0.68     0.01           1.01x          69.00x
+   cp_up_small        4.62     4.67     1.06           0.99x           4.36x
+   ls                 1.10     1.09     0.04           1.01x          27.50x
+   cp_down_small      5.52     5.47     1.25           1.01x           4.42x
+   sync_down          5.68     5.68     0.88           1.00x           6.45x
+   sync_again         1.26     1.26     0.07           1.00x          18.00x
+   cp_up_large        1.25     1.23     0.49           1.02x           2.55x
+   cp_down_large      1.11     1.12     0.38           0.99x           2.92x
+   rm                 4.17     4.24     0.61           0.98x           6.84x

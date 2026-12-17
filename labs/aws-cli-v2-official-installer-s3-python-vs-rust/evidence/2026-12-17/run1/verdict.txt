@@ -1,0 +1,7 @@
+== VERDICT
+   pinned: aws-cli/2.39.7 | Rust inside: no | forced-Rust probe exit 0
+   latest: aws-cli/2.44.2 | Rust inside: no | forced-Rust probe exit 0
+   preview: aws-cli/2.40.0-preview1 | Rust inside: yes | forced-Rust probe exit 255
+   latest against pinned: 13 of 13 commands the same, rate figure aside | different: none
+   preview against pinned: 13 of 13 commands the same, rate figure aside | different: none
+   timed commands that passed their check: 81 of 81

@@ -1,0 +1,27 @@
+cli	case	command	exit_pinned	exit	stdout_same	stdout_same_except_rate	stderr_same
+latest	p1	aws s3 ls	0	0	yes	yes	yes
+latest	p2	aws s3 ls s3://cli-release-lab/parity/	0	0	yes	yes	yes
+latest	p3	aws s3 ls s3://cli-release-lab/parity/ --recursive	0	0	yes	yes	yes
+latest	p4	aws s3 ls s3://cli-release-lab/parity/ --recursive --human-readable --summarize	0	0	yes	yes	yes
+latest	p5	aws s3 cp s3://cli-release-lab/parity/a.txt got	0	0	yes	yes	yes
+latest	p6	aws s3 cp s3://cli-release-lab/parity/a.txt -	0	0	yes	yes	yes
+latest	p7	aws s3 cp s3://cli-release-lab/parity/missing.txt got	1	1	yes	yes	yes
+latest	p8	aws s3 ls s3://no-such-bucket-cli-release-lab/	254	254	yes	yes	yes
+latest	p9	aws s3 cp /tmp/data/parity/nothing-here.txt s3://cli-release-lab/x.txt	255	255	yes	yes	yes
+latest	p10	aws s3 sync /tmp/data/parity s3://cli-release-lab/parity-dry/ --dryrun	0	0	yes	yes	yes
+latest	p11	aws s3 cp s3://cli-release-lab/parity/a.txt s3://cli-release-lab/parity-copy/a.txt	0	0	no	yes	yes
+latest	p12	aws s3 mv s3://cli-release-lab/parity-copy/a.txt s3://cli-release-lab/parity-copy/moved.txt	0	0	no	yes	yes
+latest	p13	aws s3 rm s3://cli-release-lab/parity-copy/moved.txt	0	0	yes	yes	yes
+preview	p1	aws s3 ls	0	0	yes	yes	yes
+preview	p2	aws s3 ls s3://cli-release-lab/parity/	0	0	yes	yes	yes
+preview	p3	aws s3 ls s3://cli-release-lab/parity/ --recursive	0	0	yes	yes	yes
+preview	p4	aws s3 ls s3://cli-release-lab/parity/ --recursive --human-readable --summarize	0	0	yes	yes	yes
+preview	p5	aws s3 cp s3://cli-release-lab/parity/a.txt got	0	0	no	yes	yes
+preview	p6	aws s3 cp s3://cli-release-lab/parity/a.txt -	0	0	yes	yes	yes
+preview	p7	aws s3 cp s3://cli-release-lab/parity/missing.txt got	1	1	yes	yes	yes
+preview	p8	aws s3 ls s3://no-such-bucket-cli-release-lab/	254	254	yes	yes	yes
+preview	p9	aws s3 cp /tmp/data/parity/nothing-here.txt s3://cli-release-lab/x.txt	255	255	yes	yes	yes
+preview	p10	aws s3 sync /tmp/data/parity s3://cli-release-lab/parity-dry/ --dryrun	0	0	yes	yes	yes
+preview	p11	aws s3 cp s3://cli-release-lab/parity/a.txt s3://cli-release-lab/parity-copy/a.txt	0	0	no	yes	yes
+preview	p12	aws s3 mv s3://cli-release-lab/parity-copy/a.txt s3://cli-release-lab/parity-copy/moved.txt	0	0	no	yes	yes
+preview	p13	aws s3 rm s3://cli-release-lab/parity-copy/moved.txt	0	0	yes	yes	yes

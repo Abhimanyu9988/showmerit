@@ -1,0 +1,4 @@
+cli	version	probe_exit	probe_message	files_naming_the_router	rust
+pinned	aws-cli/2.39.7	0	-	0	no
+latest	aws-cli/2.44.2	0	-	0	no
+preview	aws-cli/2.40.0-preview1	255	aws: AWS_CLI_NATIVE_ROUTER=native: native implementation unavailable (unsupported_operand); Python fallback disabled 	1	yes
