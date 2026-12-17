@@ -21,6 +21,8 @@ def upstream():
     build.py marks a finding "Fixed upstream" from this, so the badge never waits for someone to edit it by hand."""
     findings = json.loads((ROOT / "data/recheck-findings.json").read_text()).get("findings") or []
     urls = {i["url"] for f in findings for i in f.get("issues") or [] if isinstance(i, dict) and isinstance(i.get("url"), str)}
+    listed = json.loads((ROOT / "data/issues-found.json").read_text()).get("found") or []   # /issues-found/ follows one link each
+    urls |= {f["track"] for f in listed if isinstance(f, dict) and isinstance(f.get("track"), str)}
     headers = {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"}
     state = {}
     for url in sorted(urls):

@@ -1,0 +1,184 @@
+{
+ "_about": "Problems our own tests found in other people's software and docs. Shown on /issues-found/ and counted on the main page. An entry needs: seen at least twice in our runs (or confirmed by the project's own fix), a public proof link, and a link to the project's issue or pull request, ours or someone else's. fixed turns true here by hand, or by itself when tools/refresh.py sees that the track link was merged or closed as completed.",
+ "found": [
+  {
+   "id": "envoy-gateway-quickstart-clean-up",
+   "project": "Envoy Gateway",
+   "date": "2026-12-17",
+   "title": "The quickstart's clean-up step leaves the CRDs behind",
+   "what": "The page says the step deletes the Gateway API CRDs and Envoy Gateway. After its helm uninstall command, all 13 Gateway API CRDs and the chart's 8 Envoy Gateway CRDs were still in the cluster.",
+   "seen": "4 of 4 attempts, each on its own machine, with Envoy Gateway 1.10.1",
+   "help": "Helm never deletes CRDs from a chart's crds folder, so remove them yourself if you want them gone. That deletes every object of those kinds too.",
+   "proof": [
+    {
+     "label": "Run 1",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/49988633664"
+    },
+    {
+     "label": "Run 2",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/49989307769"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "Our report: gateway #11001",
+     "url": "https://github.com/envoyproxy/gateway/issues/11001"
+    }
+   ],
+   "track": "https://github.com/envoyproxy/gateway/issues/11001",
+   "reported_by": "us"
+  },
+  {
+   "id": "otel-kubernetes-getting-started-kubelet-metrics",
+   "project": "OpenTelemetry",
+   "date": "2026-12-16",
+   "title": "Kubernetes getting started: the kubelet metrics never arrive on kind",
+   "what": "Every command in the guide succeeds, but on a default kind cluster the Collector gets no node, pod or container metrics from the kubelet. Each scrape fails its certificate check.",
+   "seen": "4 of 4 attempts, each on its own machine, with Collector chart 0.185.0",
+   "help": "On a test cluster only, set insecure_skip_verify: true on the kubeletstats receiver. It worked in 4 of 4 attempts.",
+   "proof": [
+    {
+     "label": "Run 1",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/49730612331"
+    },
+    {
+     "label": "Run 2",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/49731754865"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "Already reported: helm-charts #1513",
+     "url": "https://github.com/open-telemetry/opentelemetry-helm-charts/issues/1513"
+    }
+   ],
+   "track": "https://github.com/open-telemetry/opentelemetry-helm-charts/issues/1513",
+   "reported_by": "others"
+  },
+  {
+   "id": "flink-receiver-empty-watermarks",
+   "project": "OpenTelemetry Collector",
+   "date": "2026-12-16",
+   "title": "The Flink receiver sends a nonsense number for watermarks that don't exist yet",
+   "what": "For operators with no watermark yet, the receiver reported -9223372036854775808 as if it were a real value: 4 of 16 points in every run. That ruins the scale of a chart.",
+   "seen": "24 of 24 runs, Flink 1.20.5 and 2.3.0",
+   "proof": [
+    {
+     "label": "Lab and every count",
+     "url": "https://github.com/Abhimanyu9988/opentelemetry-collector-contrib/tree/lab-flink-watermark"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "Our fix, in review: collector-contrib #54525",
+     "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/54525"
+    }
+   ],
+   "track": "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/54525",
+   "reported_by": "us"
+  },
+  {
+   "id": "ingress2gateway-redirect-query-string",
+   "project": "ingress2gateway",
+   "date": "2026-12-10",
+   "title": "Converted redirects start passing the query string on, with no warning",
+   "what": "ingress-nginx drops the query string on permanent-redirect and app-root. After converting to Gateway API with ingress2gateway 1.2.0, the same requests kept it, and the tool didn't mention it.",
+   "seen": "2 of 2 attempts on 2 machines",
+   "proof": [
+    {
+     "label": "Run",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/47899553952"
+    }
+   ],
+   "article": "ingress-nginx-to-gateway-api-with-ingress2gateway",
+   "upstream": [
+    {
+     "label": "Our report: ingress2gateway #429",
+     "url": "https://github.com/kubernetes-sigs/ingress2gateway/issues/429"
+    }
+   ],
+   "track": "https://github.com/kubernetes-sigs/ingress2gateway/issues/429",
+   "reported_by": "us"
+  },
+  {
+   "id": "argo-cd-hpa-health-docs",
+   "project": "Argo CD",
+   "date": "2026-12-10",
+   "title": "The health page didn't explain why healthy rollouts turned red",
+   "what": "Argo CD 3.5.10 marked our app Degraded during every rollout while Kubernetes called it healthy. Others had already reported the bug. The Resource Health page said nothing about how an HPA is judged, so we reported that.",
+   "seen": "6 of 6 rollouts on 2 machines",
+   "proof": [
+    {
+     "label": "Run",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/47402489921"
+    }
+   ],
+   "article": "argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded",
+   "upstream": [
+    {
+     "label": "Our report: argo-cd #31665",
+     "url": "https://github.com/argoproj/argo-cd/issues/31665"
+    },
+    {
+     "label": "The docs fix: #31730",
+     "url": "https://github.com/argoproj/argo-cd/pull/31730"
+    }
+   ],
+   "track": "https://github.com/argoproj/argo-cd/pull/31730",
+   "fixed": true,
+   "reported_by": "us"
+  },
+  {
+   "id": "python-presigned-url-in-exceptions",
+   "project": "OpenTelemetry Python",
+   "date": "2026-12-03",
+   "title": "Signed S3 links still show up in error traces",
+   "what": "Version 0.66b3 hides the signed values of a presigned S3 link in the URL fields. When the connection fails, the same values are still in the error message, the stack trace and the status text.",
+   "seen": "Both lab runs on 0.66b3",
+   "proof": [
+    {
+     "label": "Lab and raw output",
+     "url": "https://github.com/Abhimanyu9988/showmerit/tree/main/labs/presigned-s3-urls-in-splunk-apm-what-opentelemetry-python-0"
+    }
+   ],
+   "article": "presigned-s3-urls-in-splunk-apm-what-opentelemetry-python-0",
+   "upstream": [
+    {
+     "label": "Our report: python-contrib #5426",
+     "url": "https://github.com/open-telemetry/opentelemetry-python-contrib/issues/5426"
+    }
+   ],
+   "track": "https://github.com/open-telemetry/opentelemetry-python-contrib/issues/5426",
+   "reported_by": "us"
+  },
+  {
+   "id": "java-agent-source-launcher",
+   "project": "OpenTelemetry Java",
+   "date": "2026-11-25",
+   "title": "The Java agent doesn't start for apps run as java Main.java",
+   "what": "Our lab had worked, then a recheck with newer versions got 0 spans. Since 2.31.0 the agent mistakes an app started straight from a source file for a JDK tool and skips it. It was already fixed for the next major version, so we asked for the fix in 2.x too.",
+   "seen": "Our recheck, and the project's own fix confirms it",
+   "help": "The agent's log says OTEL_JAVAAGENT_ENABLED=true starts it anyway. We haven't tested that.",
+   "proof": [
+    {
+     "label": "The recheck run",
+     "url": "https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/45528619550"
+    }
+   ],
+   "article": "trace-a-java-service-on-eks-with-one-annotation-zero-code",
+   "upstream": [
+    {
+     "label": "Our request: java-instrumentation #21491",
+     "url": "https://github.com/open-telemetry/opentelemetry-java-instrumentation/issues/21491"
+    },
+    {
+     "label": "The fix for 2.x: #21503",
+     "url": "https://github.com/open-telemetry/opentelemetry-java-instrumentation/pull/21503"
+    }
+   ],
+   "track": "https://github.com/open-telemetry/opentelemetry-java-instrumentation/pull/21503",
+   "fixed": true,
+   "reported_by": "backport"
+  }
+ ]
+}
