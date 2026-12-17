@@ -1,7 +1,7 @@
 ---
 title: 'AWS Emulator "SSL validation failed"? Check Your Upload Size'
 description: 'On AWS Emulator, one S3 upload of 16 MiB or more usually fails with an SSL error, not a size error. aws s3 cp gets a 64 MiB file through.'
-date: '2026-12-21'
+date: '2027-12-31'
 author: Abhimanyu Bajaj
 tags:
 - aws
