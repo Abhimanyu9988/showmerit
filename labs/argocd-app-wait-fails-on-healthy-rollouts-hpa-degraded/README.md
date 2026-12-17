@@ -103,6 +103,21 @@ https://github.com/argoproj/argo-cd/blob/v3.6.4/gitops-engine/pkg/health/health_
 - Tag commit dates: v3.4.16 2026-12-01T20:31Z, v3.5.10 2026-12-01T20:35Z, v3.6.4 2026-12-01T22:34Z, v3.5.0 2026-08-04.
   Newest tags on 6 Dec: v3.4.16, v3.5.10, v3.6.4 (`git ls-remote --tags https://github.com/argoproj/argo-cd`).
 
+## Recheck on the fixed releases (17 Dec 2026)
+Run 50047254820 (commit 36845ca, branch recheck-argocd-hpa-fix, started by hand, two runners), evidence in
+`evidence/fixed-releases-2026-12-17/run1` and `run2`. `run.sh` had `CONFIGS="v3.5.10:app v3.5.12:app v3.5.13:app v3.6.7:app"`
+as its default on that branch and `check.sh` called `fix-in-tags.sh` first; nothing else differed. Files copied from the job logs.
+
+| config | app Degraded during a rollout | window with HPA ScalingActive=False, first to last sample (s) | app health in that window | first sync |
+| --- | --- | --- | --- | --- |
+| v3.5.10 app | 3 of 3, 3 of 3 | run1 12.9, 12.9, 12.9; run2 27.7, 27.7, 12.8 | Degraded | Progressing to Degraded, 2 of 2 |
+| v3.5.12 app | 0 of 3, 0 of 3 | run1 27.9, 27.9, 12.9; run2 27.7, 27.7, 27.8 | Progressing | Synced Healthy, 2 of 2 |
+| v3.5.13 app | 0 of 3, 0 of 3 | run1 43.1, 12.9, 27.9; run2 42.6, 27.7, 12.8 | Progressing | Synced Healthy, 2 of 2 |
+| v3.6.7 app | 0 of 3, 0 of 3 | rollouts 2-3: run1 27.9, 12.9; run2 27.7, 12.8 | Progressing | timed out (300s), 2 of 2, so rollout 1 was the install |
+
+`fix-in-tags.tsv` (same in both runs): the grace window is in `health_hpa.go` at v3.5.11, v3.5.12, v3.5.13, v3.6.5, v3.6.6 and
+v3.6.7, not at v3.4.16, v3.5.10 or v3.6.4. PR 31730 (merged 15 Dec) names v3.5.12 and v3.6.6 as the first published releases.
+
 ## Run it
 ```bash
 bash check.sh                      # all four configs, ~40 min on a GitHub runner
