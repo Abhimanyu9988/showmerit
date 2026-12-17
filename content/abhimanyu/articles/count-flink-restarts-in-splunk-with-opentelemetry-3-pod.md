@@ -124,6 +124,8 @@ service:
 
 `HOST_IP` comes from the pod's `status.hostIP`. Collector 0.165.0 logs that `otlphttp` is a deprecated alias for `otlp_http`.
 
+The `batch` processor in this config has been deprecated too. In a later lab I tested [moving batching from the batch processor to sending_queue](https://showmerit.com/abhimanyu/articles/batch-processor-deprecated-size-sending-queue-in-items/).
+
 Then three more deletions. Flink's `numRestarts` rose by 3 for the first, then 2 and 2: 7 restarts from 3 deletions. The first RESTARTING stretch after each was still 5.0 s, but it wasn't the whole story: the job was back at RUNNING with its count settled 21, 16 and 16 s after the deletions, and the watcher saw RESTARTING in 33 of 152 one-second samples, against 8 of 80 in phase 1.
 
 To compare like with like, the lab read both counts at the same two instants, 11:24:50 and 11:27:20 UTC, with no restart within 15 seconds of either:
