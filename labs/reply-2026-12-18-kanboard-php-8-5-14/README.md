@@ -11,3 +11,12 @@ bash check.sh
 ```
 
 Needs Docker, git and curl. Output goes to `evidence/local/`.
+
+## Result
+
+GitHub Actions run [50281949914](https://github.com/Abhimanyu9988/showmerit/actions/runs/50281949914), 18 December 2026, two runners, the same in both.
+
+- `v1.2.59` is on Alpine 3.24.4 with PHP 8.5.13. Alpine 3.24 still offered `php85-8.5.13-r0` that day, so `apk upgrade` changed nothing.
+- Alpine 3.25 offered `php85-8.5.14-r0`. The Dockerfile of `v1.2.59` with only `FROM alpine:3.25` changed built, started with PHP 8.5.14, and still had the test project.
+
+Not tested: Kanboard's own test suite, plugins, MySQL or Postgres, arm images.
