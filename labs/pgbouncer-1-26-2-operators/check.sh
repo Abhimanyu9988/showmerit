@@ -45,8 +45,11 @@ newest_fixed() { # label, repository, tag pattern
     [ -n "$v" ] && [ "$(printf '1.26.2\n%s\n' "$v" | sort -V | head -1)" = 1.26.2 ] && best="$2:$t"; docker rmi "$2:$t" >/dev/null 2>&1; done
   row "$l" "newest official image with the fix" "${best:-none in the 3 newest tags}"; BEST=$best; }
 login() { # label, when, namespace, host, user, database, secret, secret key   one normal login with the app's own password
-  local pw out t; pw=$(kubectl -n "$3" get secret "$7" -o jsonpath="{.data.$8}" | base64 -d)
-  for t in 1 2 3 4 5 6; do out=$(kubectl -n "$3" run "psql-$RANDOM" --rm -i --restart=Never --quiet --image=postgres:18 --env=PGPASSWORD="$pw" --env=PGSSLMODE=require --env=PGCONNECT_TIMEOUT=10 -- psql -h "$4" -U "$5" -d "$6" -Atc 'select 40+2' 2>&1 | tail -1); [ "$out" = 42 ] && break; sleep 8; done
+  # the pooler can be ready before the database behind it, so this keeps asking for up to 5 minutes and logs each refusal
+  local pw out="" all t0=$SECONDS; pw=$(kubectl -n "$3" get secret "$7" -o jsonpath="{.data.$8}" | base64 -d)
+  while :; do all=$(kubectl -n "$3" run "psql-$RANDOM" --rm -i --restart=Never --quiet --image=postgres:18 --env=PGPASSWORD="$pw" --env=PGSSLMODE=require --env=PGCONNECT_TIMEOUT=10 -- psql -h "$4" -U "$5" -d "$6" -Atc 'select 40+2' 2>&1); out=$(tail -1 <<<"$all"); [ "$out" = 42 ] && break
+    echo "  $1, $((SECONDS-t0)) s: $(paste -sd' ' - <<<"$all" | cut -c1-400)"; [ $((SECONDS-t0)) -ge 300 ] && break; sleep 8; done
+  echo "  $1: login tried for $((SECONDS-t0)) s"
   [ "$out" = 42 ] && row "$1" "app login $2" works || { row "$1" "app login $2" "failed: $out"; FAIL=1; }; }
 swap() { # label, namespace, pod label, container, image   waits until only pods with the new image are left
   local t; for t in $(seq 40); do [ "$(kubectl -n "$2" get pods -l "$3" -o jsonpath='{range .items[*]}{.spec.containers[?(@.name=="'$4'")].image}{"\n"}{end}' | sort -u)" = "$5" ] && break; sleep 5; done
