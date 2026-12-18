@@ -1,4 +1,4 @@
-start 2026-12-18T08:11:51Z
+start 2026-12-18T08:28:36Z
 == 1. Control: does the check see each condition when it IS there? (8.5.14)
 control: everything on	started	its own entrypoint
 control: everything on	document_root	/var/www/html
@@ -233,16 +233,23 @@ friendica:latest	ErrorDocument_in_htaccess
 friendica:latest	lines_calling_virtual	0
 yourls:latest yourls@sha256:cd4ff11bfd748d492d295796675d2292ea48765b6868da9237db770a20a8fc48 created 2026-12-17T15:18:57.790159989Z
 yourls:latest	image_built	2026-12-17T15:18
--- yourls:latest didn't start by itself, last lines:
-AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
-AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
-[Fri Dec 18 08:14:46.541949 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.72 (Debian) PHP/8.5.14 configured -- resuming normal operations
-[Fri Dec 18 08:14:46.541968 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
-yourls:latest	started	no
-AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
-AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
-[Fri Dec 18 08:16:18.498717 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.72 (Debian) PHP/8.5.14 configured -- resuming normal operations
-[Fri Dec 18 08:16:18.498735 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+yourls:latest	started	its own entrypoint
+yourls:latest	document_root	/var/www/html
+yourls:latest	version	8.5.14
+yourls:latest	sapi	apache2handler
+yourls:latest	jit	off
+yourls:latest	opcache.jit	disable
+yourls:latest	opcache.jit_buffer_size	64M
+yourls:latest	lc_ctype	C.UTF-8
+yourls:latest	shell_charmap	ANSI_X3.4-1968
+yourls:latest	sendmail_program_exists	no
+yourls:latest	virtual_function	yes
+yourls:latest	php_has_the_fixes	yes
+yourls:latest	one_line_check	8.5.14 JIT off
+yourls:latest	apache_modules	php_module
+yourls:latest	ErrorDocument_in_apache_config	
+yourls:latest	ErrorDocument_in_htaccess	
+yourls:latest	lines_calling_virtual	0
 backdrop:latest backdrop@sha256:7155076cc02a70bab429a52d55e8a35c547de1f926c5400fe49ba92167204237 created 2026-12-17T15:20:21.052766293Z
 backdrop:latest	image_built	2026-12-17T15:20
 -- backdrop:latest didn't start by itself, last lines:
@@ -308,34 +315,34 @@ monica:latest	apache_modules	php_module
 monica:latest	ErrorDocument_in_apache_config	
 monica:latest	ErrorDocument_in_htaccess	
 monica:latest	lines_calling_virtual	0
-apache images done 2026-12-18T08:17:55Z
+apache images done 2026-12-18T08:33:34Z
 == 3. App images with FPM, nginx in front
 wordpress:fpm wordpress@sha256:731dadefa0283693c39d20c2ab3cb6af1af242ed8b894b2d791c35acc8c9e19e created 2026-12-17T15:14:48.742565708Z
 wordpress:fpm	image_built	2026-12-17T15:14
 wordpress:fpm	started	its own entrypoint
 Unable to find image 'nginx:1.30-alpine' locally
 1.30-alpine: Pulling from library/nginx
-ef7bd89cd7e7: Pulling fs layer
-c189d51be3ff: Pulling fs layer
-e38ccb9e5447: Pulling fs layer
 39a3c6f8fe82: Pulling fs layer
+c189d51be3ff: Pulling fs layer
+ef7bd89cd7e7: Pulling fs layer
 bc6d69485e49: Pulling fs layer
-4f92eff53a2d: Pulling fs layer
 5f0600ea5adb: Pulling fs layer
+e38ccb9e5447: Pulling fs layer
+4f92eff53a2d: Pulling fs layer
 39a3c6f8fe82: Download complete
-ef7bd89cd7e7: Download complete
-4f92eff53a2d: Download complete
 bc6d69485e49: Download complete
-5f0600ea5adb: Download complete
+4f92eff53a2d: Download complete
 c189d51be3ff: Download complete
+ef7bd89cd7e7: Download complete
+5f0600ea5adb: Download complete
 e38ccb9e5447: Download complete
 92dc36ba4e3f: Download complete
 a8347059ba1d: Download complete
-ef7bd89cd7e7: Pull complete
-4f92eff53a2d: Pull complete
 bc6d69485e49: Pull complete
-5f0600ea5adb: Pull complete
+4f92eff53a2d: Pull complete
 c189d51be3ff: Pull complete
+ef7bd89cd7e7: Pull complete
+5f0600ea5adb: Pull complete
 e38ccb9e5447: Pull complete
 39a3c6f8fe82: Pull complete
 Digest: sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
@@ -499,6 +506,17 @@ friendica:latest with zz-jit-off.ini	apache_modules	php_module
 friendica:latest with zz-jit-off.ini	ErrorDocument_in_apache_config	
 friendica:latest with zz-jit-off.ini	ErrorDocument_in_htaccess	
 friendica:latest with zz-jit-off.ini	lines_calling_virtual	0
+-- the same on a container that already runs, without recreating it: copy the file in, restart
+nextcloud:latest, installed, file copied in	jit_before	on
+nextcloud:latest, installed, file copied in	installed_before	installed: true
+phpapps-a
+nextcloud:latest, installed, file copied in	jit_after	off
+nextcloud:latest, installed, file copied in, after	one_line_check	8.5.14 JIT off
+nextcloud:latest, installed, file copied in	installed_after	installed: true
+friendica:latest, file copied in	jit_before	on
+phpapps-a
+friendica:latest, file copied in	jit_after	off
+friendica:latest, file copied in, after	one_line_check	8.4.29 JIT off
 -- where nextcloud:latest sets it:
 nextcloud:latest /usr/local/etc/php/conf.d/opcache-recommended.ini:7:opcache.jit=1255
 nextcloud:latest /usr/local/etc/php/conf.d/opcache-recommended.ini:8:opcache.jit_buffer_size=8M
@@ -510,5 +528,5 @@ mysql:8.4 mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b1
 mysql:8.4	image_built	2026-12-14T22:12
 wordpress:latest, MySQL 8.4 server charset default	connection_charset	[utf8mb4 utf8mb4]
 wordpress:latest, MySQL 8.4 server charset gb18030	connection_charset	[utf8mb4 gb18030]
-end 2026-12-18T08:23:43Z
-66b520ae1375633751d74e7494c7a1b575104a0e24c80f01ca6e54217efaba9b  /home/runner/work/showmerit/showmerit/labs/php-8-5-14-wordpress-nextcloud-drupal-images/evidence/run2/results.tsv
+end 2026-12-18T08:43:03Z
+dbf8559ca6c5ee2f6a251b105d18d8b3ae66fc24278b7d6f7c4ea5e94f0e2329  /home/runner/work/showmerit/showmerit/labs/php-8-5-14-wordpress-nextcloud-drupal-images/evidence/run2/results.tsv

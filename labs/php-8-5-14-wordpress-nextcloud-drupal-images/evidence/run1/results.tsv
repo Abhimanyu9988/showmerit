@@ -214,7 +214,23 @@ friendica:latest	ErrorDocument_in_apache_config
 friendica:latest	ErrorDocument_in_htaccess	
 friendica:latest	lines_calling_virtual	0
 yourls:latest	image_built	2026-12-17T15:18
-yourls:latest	started	no
+yourls:latest	started	its own entrypoint
+yourls:latest	document_root	/var/www/html
+yourls:latest	version	8.5.14
+yourls:latest	sapi	apache2handler
+yourls:latest	jit	off
+yourls:latest	opcache.jit	disable
+yourls:latest	opcache.jit_buffer_size	64M
+yourls:latest	lc_ctype	C.UTF-8
+yourls:latest	shell_charmap	ANSI_X3.4-1968
+yourls:latest	sendmail_program_exists	no
+yourls:latest	virtual_function	yes
+yourls:latest	php_has_the_fixes	yes
+yourls:latest	one_line_check	8.5.14 JIT off
+yourls:latest	apache_modules	php_module
+yourls:latest	ErrorDocument_in_apache_config	
+yourls:latest	ErrorDocument_in_htaccess	
+yourls:latest	lines_calling_virtual	0
 backdrop:latest	image_built	2026-12-17T15:20
 backdrop:latest	started	web server only (the app wants a database first)
 backdrop:latest	document_root	/var/www/html
@@ -420,6 +436,14 @@ friendica:latest with zz-jit-off.ini	apache_modules	php_module
 friendica:latest with zz-jit-off.ini	ErrorDocument_in_apache_config	
 friendica:latest with zz-jit-off.ini	ErrorDocument_in_htaccess	
 friendica:latest with zz-jit-off.ini	lines_calling_virtual	0
+nextcloud:latest, installed, file copied in	jit_before	on
+nextcloud:latest, installed, file copied in	installed_before	installed: true
+nextcloud:latest, installed, file copied in	jit_after	off
+nextcloud:latest, installed, file copied in, after	one_line_check	8.5.14 JIT off
+nextcloud:latest, installed, file copied in	installed_after	installed: true
+friendica:latest, file copied in	jit_before	on
+friendica:latest, file copied in	jit_after	off
+friendica:latest, file copied in, after	one_line_check	8.4.29 JIT off
 mysql:8.4	image_built	2026-12-14T22:12
 wordpress:latest, MySQL 8.4 server charset default	connection_charset	[utf8mb4 utf8mb4]
 wordpress:latest, MySQL 8.4 server charset gb18030	connection_charset	[utf8mb4 gb18030]

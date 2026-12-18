@@ -54,7 +54,7 @@ As a control, I built an 8.5.13 image with the JIT, server-side includes, a PHP 
 ## WordPress, Nextcloud and other app images
 
 Maybe you never pulled `php` yourself and only run an app that's built on it. So on the morning of 18 December I
-[checked 20 of those images too](https://github.com/Abhimanyu9988/showmerit/actions/runs/50254460719), from 11 apps. Nextcloud and Friendica turn the JIT on, which PHP itself leaves off. That's part of what CVE-2026-150691 needs, not all of it.
+[checked 21 of those images too](https://github.com/Abhimanyu9988/showmerit/actions/runs/50257060311), from 12 apps. Nextcloud and Friendica turn the JIT on, which PHP itself leaves off. That's part of what CVE-2026-150691 needs, not all of it.
 
 | App | Tags I checked | PHP inside | JIT |
 | --- | --- | --- | --- |
@@ -64,6 +64,7 @@ Maybe you never pulled `php` yourself and only run an app that's built on it. So
 | WordPress, phpMyAdmin | `latest`, `fpm` | 8.3.38 | off |
 | MediaWiki, Backdrop | `latest` | 8.3.38 | off |
 | Drupal | `latest`, `fpm` | 8.5.14 | off |
+| YOURLS | `latest` | 8.5.14 | off |
 | Joomla | `latest`, `php8.4-fpm` | 8.4.29 | off |
 | Matomo | `latest`, `fpm` | 8.4.29 | off |
 | PostfixAdmin | `latest` | 8.4.29 | off |
@@ -77,18 +78,23 @@ docker exec <container> php -d opcache.enable_cli=1 -r 'echo PHP_VERSION, " JIT 
 
 Don't go by the `opcache.jit` setting alone. In the WordPress image it says `tracing` and the JIT is still off, because its buffer is 0.
 
-JIT on and an old PHP? Pull the new image. If that has to wait, turn the JIT off, which takes care of that one bug and not the other 14:
+If the check shows an old PHP, pull the new image and recreate the container. Stay on the major version you run now, so `nextcloud:33-apache` and not `latest`. Otherwise
+you can get a new Nextcloud together with the new PHP.
+
+If the upgrade has to wait and the JIT is on, switch it off in the container you already have:
 
 ```bash
 echo "opcache.jit=disable" > zz-jit-off.ini
-docker run -v "$PWD/zz-jit-off.ini:/usr/local/etc/php/conf.d/zz-jit-off.ini:ro" nextcloud
+docker cp zz-jit-off.ini <container>:/usr/local/etc/php/conf.d/
+docker restart <container>
 ```
 
-Keep your own options in that command. In Compose, the same line goes under `volumes:`. Then run the check again. Mine said `off`, for Friendica too.
+The check then said `off` for both Nextcloud and Friendica. It covers that one bug, not the other 14, and it's gone once you recreate the container.
 
-Pulling doesn't always help. `joomla:fpm` still exists, but it was built in September 2021 and has PHP 7.3.30 inside. `joomla:php8.4-fpm` is the current one.
+One tag I left out of the table: `joomla:fpm`. It still downloads, but it was built in September 2021 and has PHP 7.3.30 inside, so pulling it again changes
+nothing. `joomla:php8.4-fpm` is the current one.
 
-None of the 13 Apache images sends error 400 or 500 to a PHP page or has server-side includes on. WordPress kept its MySQL connection on `utf8mb4` even when I set the server to
+None of the 14 Apache images sends error 400 or 500 to a PHP page or has server-side includes on. WordPress kept its MySQL connection on `utf8mb4` even when I set the server to
 `gb18030`. I had no plugins or extra apps installed, and I didn't go through every app's code for `virtual(`.
 
 ## Two that are easy to miss
