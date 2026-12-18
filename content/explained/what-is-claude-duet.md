@@ -2,7 +2,7 @@
 title: 'What Is Claude Duet? Anthropic''s AI That Messages You First, Explained Simply'
 question: What is Claude Duet?
 answer: Claude Duet is an AI helper app from Anthropic. You message it like a person, and it can start work before you ask, such as sending you a short brief each morning. It needs a paid Claude plan.
-description: 'Claude Duet is Anthropic''s AI app that can message you first. It comes with paid Pro, Max, Ultra and Team plans, not yet in the UK, Switzerland or the EEA.'
+description: 'Claude Duet is Anthropic''s AI app that can message you first. It''s in the paid Pro, Max, Ultra and Team plans, not yet in the UK, Switzerland or the EEA.'
 date: '2026-12-16'
 video: K9U4GrgDviM
 video_title: What is Claude Duet? Explained Simply
@@ -12,6 +12,8 @@ sources:
   url: https://claude.com/resources/articles/claude-duet
 - title: Claude Help Center, "Get started with Claude Duet"
   url: https://support.claude.com/en/articles/17631495-get-started-with-claude-duet
+- title: EFTA, "The European Economic Area"
+  url: https://www.efta.int/eea
 related:
 - claude-fable-5-2-vs-opus-sonnet-haiku-8-devops-tasks
 ---
