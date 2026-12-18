@@ -23,6 +23,7 @@ jobs:
       - run: python tools/lab_ready.py
       - run: python tests/test_lab_ready.py
       - run: python tests/test_rechecks.py
+      - run: python tests/test_fix_alerts.py
       - run: python tests/test_faq.py
       - run: python tests/test_verified.py
       - run: node tests/test_claude_card.mjs

@@ -60,6 +60,11 @@ linkedin: 'My traces held a presigned S3 URL.
 
 
   #OpenTelemetry #Splunk #Python #showmerit'
+fix_alert:
+  bug: https://github.com/open-telemetry/opentelemetry-python-contrib/issues/5426
+  name: "Signed S3 links still show up in error traces"
+  product: OpenTelemetry Python contrib
+  tags: 'v0\.\d+b\d+'
 ---
 
 OpenTelemetry Python contrib 0.66b3 keeps the secret parts of an S3 presigned URL out of the URL attributes Splunk APM stores. I ran the same downloads through a zero-code Flask service on 0.66b2 and on 0.66b3 and read every trace back from Splunk APM: on 0.66b3, `X-Amz-Signature`, `X-Amz-Credential` and `X-Amz-Security-Token` read `REDACTED` in all four URL attributes of every download that reached S3, while the bucket, object key, `X-Amz-Date` and `X-Amz-Expires` stayed readable.

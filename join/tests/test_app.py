@@ -240,6 +240,37 @@ def test_resend_when_key_set():
     assert body["headers"]["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
 
 
+def test_topics_come_from_the_site_and_survive_an_outage():
+    real, calls = app.urllib.request.urlopen, []
+
+    class Response:
+        def __init__(self, text): self.text = text
+        def __enter__(self): return self
+        def __exit__(self, *_): return False
+        def read(self, *_): return self.text
+
+    def answer(text):
+        def opened(url, timeout=0):
+            calls.append(url)
+            if text is None:
+                raise OSError("down")
+            return Response(text)
+        app.urllib.request.urlopen = opened
+        app._topics["at"] = 0
+    os.environ.update(TOPICS="old", TOPICS_URL="https://site/topics.json")
+    try:
+        answer(None); assert app.topics_on() == {"old"}                       # never read yet: the list from the deploy
+        answer(b'["bug-1", "Not a slug", "bug-2"]'); assert app.topics_on() == {"bug-1", "bug-2"}
+        app.topics_on(); assert calls == ["https://site/topics.json"] * 2     # kept for five minutes
+        answer(None); assert app.topics_on() == {"bug-1", "bug-2"}            # the site is down: the last good list
+        answer(b"<html>"); assert app.topics_on() == {"bug-1", "bug-2"}
+        answer(b"[]"); assert app.topics_on() == set()                        # everything is fixed
+    finally:
+        del os.environ["TOPICS"], os.environ["TOPICS_URL"]
+        app.urllib.request.urlopen = real
+        app._topics.update(at=0, found=None)
+
+
 if __name__ == "__main__":
     for name, test in list(globals().items()):
         if name.startswith("test_"):

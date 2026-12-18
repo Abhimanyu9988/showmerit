@@ -25,6 +25,7 @@ module "join" {
   error_url            = "https://showmerit.com/join/?link=expired"
   leave_page           = "https://showmerit.com/join/?leave="
   topics               = [for a in jsondecode(file("${path.module}/../../data/fix-alerts.json")).alerts : a.id]
+  topics_url           = "https://showmerit.com/fixed-yet/topics.json"
   fix_url              = "https://showmerit.com/fixed-yet/?waiting=1"
   permissions_boundary = var.boundary
   resend_api_key       = var.resend_api_key

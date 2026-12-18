@@ -46,6 +46,10 @@ linkedin: |-
   Full lab, compose file and logs: https://showmerit.com/abhimanyu/articles/aws-emulator-docker-compose-service-name-tls/
 
   #AWS #Docker #Testing #showmerit
+fix_alert:
+  bug: https://github.com/aws/aws-emulator/issues/23
+  name: "AWS Emulator's certificate doesn't cover service names like aws"
+  product: AWS Emulator
 ---
 If your integration tests run in Docker Compose, the natural way to add AWS Emulator is as one more service, say
 `aws`, with the test container calling `https://aws:9297`. That is the layout in

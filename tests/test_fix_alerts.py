@@ -38,4 +38,53 @@ def down(url):
 assert "fixed" not in f.check([alert()], down)[0]
 by_hand = {**alert(), "fixed": {"date": "2026-12-20", "text": "Done", "url": "https://example.com"}}
 assert f.check([by_hand], down)[0]["fixed"]["text"] == "Done"
+
+# ---- a GitHub bug: closed as completed, and a release that contains every fix
+API = f.API
+
+
+def hub(state="CLOSED", reason="COMPLETED", prs=(("2026-12-10T10:00:00Z", "a" * 40, "o/r", True),), tags=(("v1.3.0", "2026-12-12T10:00:00Z", False, "ahead"),)):
+    def read(url, body=None):
+        if url == f"{API}/graphql":
+            assert body["variables"] == {"owner": "o", "name": "r", "number": 7}
+            nodes = [{"merged": ok, "mergedAt": at, "url": "https://github.com/o/r/pull/8", "mergeCommit": {"oid": sha}, "repository": {"nameWithOwner": repo}}
+                     for at, sha, repo, ok in prs]
+            return {"data": {"repository": {"issue": {"state": state, "stateReason": reason, "closedByPullRequestsReferences": {"nodes": nodes}}}}}
+        if "/releases?" in url:
+            return [{"tag_name": t, "published_at": at, "prerelease": pre, "draft": False, "html_url": f"https://github.com/o/r/releases/tag/{t}"} for t, at, pre, _ in tags]
+        sha, tag = url.rsplit("/", 1)[1].split("...")
+        status = next(s for t, _, _, s in tags if t == tag)
+        return {"status": status.get(sha[0], "diverged") if isinstance(status, dict) else status}
+    return read
+
+
+def bug(**watch):
+    return {"id": "r-7", "name": "X breaks", "title": "X breaks", "product": "Thing", "url": "https://github.com/o/r/issues/7",
+            "articles": [{"url": "/a/articles/x/"}], "watch": {"github": "o/r", "issue": 7, **watch}}
+
+
+def out(read, **watch):
+    return f.check([bug(**watch)], read)[0].get("fixed")
+
+
+got = f.check([bug()], hub())[0]
+mail = f.message(got)
+assert got["fixed"]["url"].endswith("/v1.3.0") and "Thing v1.3.0 is out" in mail["text"] and "Update to v1.3.0 or later." in mail["text"]
+assert "https://showmerit.com/a/articles/x/" in mail["text"]
+assert not out(hub(state="OPEN", reason=None))
+assert not out(hub(reason="NOT_PLANNED"))
+assert not out(hub(prs=()))                                                            # closed, but nothing says what fixed it
+assert not out(hub(prs=(("2026-12-10T10:00:00Z", "a" * 40, "o/r", False),)))            # a pull request that was never merged
+assert not out(hub(prs=(("2026-12-10T10:00:00Z", "a" * 40, "o/other", True),)))         # fixed somewhere else: a person has to look
+assert not out(hub(tags=()))                                                           # merged, not released
+assert not out(hub(tags=(("v1.3.0", "2026-12-09T10:00:00Z", False, "ahead"),)))         # released before the fix
+assert not out(hub(tags=(("v1.2.9", "2026-12-12T10:00:00Z", False, "diverged"),)))      # a release from another branch, without it
+assert not out(hub(tags=(("v1.3.0-rc.1", "2026-12-12T10:00:00Z", True, "ahead"),)))
+assert not out(hub(tags=(("v0.67b0", "2026-12-12T10:00:00Z", True, "ahead"),)))
+assert out(hub(tags=(("v0.67b0", "2026-12-12T10:00:00Z", True, "ahead"),)), tags=r"v0\.\d+b\d+")["url"].endswith("v0.67b0")
+two = (("2026-12-10T10:00:00Z", "a" * 40, "o/r", True), ("2026-12-14T10:00:00Z", "b" * 40, "o/r", True))
+assert not out(hub(prs=two, tags=(("v1.3.0", "2026-12-15T10:00:00Z", False, {"a": "ahead"}),)))   # only half of the fix
+assert out(hub(prs=two, tags=(("v1.4.0", "2026-12-18T10:00:00Z", False, "ahead"), ("v1.3.0", "2026-12-15T10:00:00Z", False, {"a": "ahead"}))))["url"].endswith("v1.4.0")
+assert not out(down)
+assert {"dirty-wrap-ubuntu", "aws-emulator-23"} <= {a["id"] for a in f.load()}
 print("fix alerts: all tests passed")

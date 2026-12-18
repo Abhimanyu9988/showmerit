@@ -131,3 +131,4 @@ jobs:
       - if: "!cancelled() && steps.ready.outputs.go == 'true'"
         name: Email people whose fix is out
         run: python tools/fix_alerts.py showmerit-join "$ENDPOINT"
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
