@@ -60,11 +60,15 @@
    "title": "Both Helm charts were refused by the newest Helm",
    "what": "Helm 4.3.3 no longer fetches a schema from another site when it checks a chart's values. Dagster's two charts, version 1.13.34, still pointed to one, so Helm stopped with \"external schema $ref resolution is not supported\". Helm 4.3.2 renders them.",
    "seen": "Both charts, in 2 of 2 runs on 2 machines",
-   "help": "The project put the schema inside the charts later that day, so look for a chart newer than 1.13.34. We haven't tested that fix. Our guide has a script that does the same for a chart you can't upgrade.",
+   "help": "Upgrade to chart 1.13.35. Both charts rendered on Helm 4.3.3 and 3.22.2 when we tried it. Our guide has a script that does the same for a chart you can't upgrade.",
    "proof": [
     {
      "label": "Run, both machines",
      "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50082221004"
+    },
+    {
+     "label": "Run with the fixed charts, both machines",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50406717568"
     }
    ],
    "article": "helm-4-3-3-external-schema-ref-fixes",
