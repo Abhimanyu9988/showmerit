@@ -35,8 +35,10 @@ read_pooler() { # label, namespace, pod label, container
 # Is there an image with the fix yet, can it be set on the pooler, and does the app still get in?
 # asks the newest tags for their version, so a tag name alone is never the proof
 newest_fixed() { # label, repository, tag pattern
-  local l=$1 t v n=0 best=""; local tags; tags=$(skopeo list-tags "docker://$2" 2>/dev/null | python3 -c 'import sys,json;print("\n".join(json.load(sys.stdin)["Tags"]))' | grep -E "$3" | sort -V | tail -3)
-  [ -n "$tags" ] || { row "$l" "newest tags" "could not list"; FAIL=1; return; }
+  local l=$1 t v n=0 best=""; local tags; tags=$(skopeo list-tags "docker://$2" 2>/dev/null | python3 -c 'import sys,json;print("\n".join(json.loads(sys.stdin.read() or "{}").get("Tags",[])))' | grep -E "$3" | sort -V | tail -3)
+  BEST=""
+  [ -n "$tags" ] || { if skopeo list-tags "docker://$2" 2>&1 | grep -qiE 'unauthorized|denied|forbidden|not supported|40[1345]'; then row "$l" "newest tags" "this registry doesn't let anyone list them"
+    else skopeo list-tags "docker://$2" 2>&1 | tail -2; row "$l" "newest tags" "could not list"; FAIL=1; fi; return; }
   for t in $tags; do docker pull -q "$2:$t" >/dev/null 2>&1 || { row "$l" "tag $t" "could not pull"; FAIL=1; continue; }
     v=""; for p in pgbouncer /usr/bin/pgbouncer /usr/sbin/pgbouncer /opt/pgbouncer/pgbouncer /bin/pgbouncer; do v=$(docker run --rm --entrypoint "$p" "$2:$t" --version 2>/dev/null | grep -oiE 'pgbouncer [0-9.]+' | head -1 | cut -d' ' -f2); [ -n "$v" ] && break; done
     row "$l" "tag $t" "PgBouncer ${v:-unknown}"
