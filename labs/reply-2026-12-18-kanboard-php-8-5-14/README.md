@@ -11,3 +11,5 @@ bash check.sh
 ```
 
 Needs Docker, git and curl. Output goes to `evidence/local/`.
+
+The first run, 50280917094, doesn't count for the settings: nginx in this image serves only a few PHP files by name, so the probe got a 404.
