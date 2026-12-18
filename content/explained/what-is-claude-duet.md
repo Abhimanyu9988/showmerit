@@ -2,7 +2,7 @@
 title: 'What Is Claude Duet? Anthropic''s AI That Messages You First, Explained Simply'
 question: What is Claude Duet?
 answer: Claude Duet is an AI helper app from Anthropic. You message it like a person, and it can start work before you ask, such as sending you a short brief each morning. It needs a paid Claude plan.
-description: 'What is Claude Duet? Anthropic''s AI helper app, in plain words: what it does each day, whether it sends emails on its own, who can use it, where it is not available yet, and how to pause it.'
+description: 'Claude Duet is Anthropic''s AI app that messages you first. It comes with paid Pro, Max, Ultra and Team plans, not yet in the UK, Switzerland or the EEA.'
 date: '2026-12-16'
 video: K9U4GrgDviM
 video_title: What is Claude Duet? Explained Simply
@@ -24,9 +24,9 @@ Each morning it sends you a short brief on the most important items in the apps 
 
 It is designed to ask you before important actions, like sending an email or making a payment. It won't always ask first, for example when it runs a task you put on a schedule. For payments, Anthropic says it is designed to ask first even then. It may also make small changes without asking, like saving an email draft.
 
-## Who can use Claude Duet?
+## Is Claude Duet free, and who can use it?
 
-You need a paid Claude plan: Pro, Max, Ultra or Team. It is not on the Free plan. For Team plans it turns on from 17 December 2026, unless an owner turns it on earlier or keeps it off. On 10 December 2026 Anthropic ended the research preview, so there is no waitlist any more. It is not available yet if your plan is billed in the UK, Switzerland or the European Economic Area, which includes the EU countries.
+It is not on the Free plan. You need a paid Claude plan: Pro, Max, Ultra or Team. On those it costs nothing extra. For Team plans it turns on from 17 December 2026, unless an owner turns it on earlier or keeps it off. On 10 December 2026 Anthropic ended the research preview, so there is no waitlist any more. It is not available yet if your plan is billed in the UK, Switzerland or the European Economic Area, which includes the EU countries.
 
 ## Does Claude Duet make mistakes?
 
