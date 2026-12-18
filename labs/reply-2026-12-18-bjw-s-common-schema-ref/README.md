@@ -1,8 +1,7 @@
-# One bundled schema file for charts that use bjw-s `common`
+# The schema inside the `app-template` package, for charts that use bjw-s `common`
 
-For [bjw-s-labs/helm-charts issue 722](https://github.com/bjw-s-labs/helm-charts/issues/722): `app-template` and charts built on the `common` library
-have a `values.schema.json` that is only a link. Helm 4.3.3 and 3.22.2 refuse it. The lab bundles everything behind the link into one file with
-[helm-schema-refs.py](../helm-4-3-3-external-schema-ref-fixes/helm-schema-refs.py), puts that same file into `app-template` and into a small chart of our own,
-and checks that both render as before and still refuse a wrong value.
+For [bjw-s-labs/helm-charts issue 722](https://github.com/bjw-s-labs/helm-charts/issues/722): charts built on the `common` library that copied the one-line
+`values.schema.json` from Git (a link) are refused by Helm 4.3.3 and 3.22.2. The published `app-template` package already has the whole schema in one file. The lab
+puts that file into a small chart of our own and checks that it renders as before and still refuses a wrong value.
 
 `bash check.sh` renders only and installs nothing. $0.

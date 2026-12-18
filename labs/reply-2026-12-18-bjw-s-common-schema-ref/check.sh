@@ -1,17 +1,35 @@
 #!/usr/bin/env bash
-# bjw-s-labs/helm-charts#722: app-template, and charts of your own that depend on the `common` library, point their
-# values.schema.json at a URL. Helm 4.3.3 and 3.22.2 refuse that. Does one bundled schema file fix both, and is it still strict?
-# Renders only, installs nothing. Needs Linux x86-64, curl and python3 (3.12 or newer).
+# bjw-s-labs/helm-charts#722: a chart of your own that depends on the `common` library and copied app-template's one-line
+# values.schema.json ("$ref" to a URL) stops on Helm 4.3.3 and 3.22.2. The app-template PACKAGE already has the whole schema in
+# one file. Does that file fix such a chart, with the same manifest, and does it still refuse a wrong value?
+# Renders only, installs nothing. Needs Linux x86-64, curl and python3.
 set -uo pipefail
-cd "$(dirname "$0")"; OUT=${OUT:-evidence/local}; mkdir -p "$OUT" bin; rm -rf work; mkdir -p work/released work/fixed
-TOOL=../helm-4-3-3-external-schema-ref-fixes/helm-schema-refs.py
+cd "$(dirname "$0")"; OUT=${OUT:-evidence/local}; mkdir -p "$OUT" bin; rm -rf work; mkdir -p work/released work/fixed work/pkg
+RAW=https://raw.githubusercontent.com/bjw-s-labs/helm-charts
 get() { [ -x "bin/$1" ] || { curl -fsSL --retry 3 "https://get.helm.sh/helm-$1-linux-amd64.tar.gz" | tar -xz -C work && mv work/linux-amd64/helm "bin/$1"; }; }
 NEW=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/helm/helm/releases/latest | sed 's#.*/##')
-for v in v4.3.2 v4.3.3 v3.22.2 "$NEW"; do get "$v"; done
-VERS=$(printf '%s\n' v4.3.3 v3.22.2 "$NEW" | sort -uV | xargs)
-bin/v4.3.3 pull oci://ghcr.io/bjw-s-labs/helm/app-template --untar -d work/released > /dev/null 2>&1
-A=work/released/app-template; V=$(sed -n 's/^version: //p' $A/Chart.yaml)
-echo "date $(date -u +%F' '%T) UTC, newest Helm $NEW, $(python3 --version), app-template $V" | tee "$OUT/versions.txt"
+for v in v4.3.2 v4.3.3 v3.22.1 v3.22.2 "$NEW"; do get "$v"; done
+external() { python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1])); own = d.get("$id", "").split("#")[0]; n = 0
+def walk(x):
+    global n
+    if isinstance(x, list): [walk(i) for i in x]
+    elif isinstance(x, dict):
+        r = x.get("$ref")
+        n += isinstance(r, str) and not r.startswith("#") and r.split("#")[0] != own
+        [walk(i) for i in x.values()]
+walk(d); print(n)' "$1"; }
+: > "$OUT/packages.txt"
+for c in app-template common; do for v in "" 5.3.0 5.2.1 5.2.0 5.1.0 5.0.0 4.6.2; do
+  d=work/pkg/$c-${v:-newest}; mkdir -p $d
+  bin/v4.3.3 pull oci://ghcr.io/bjw-s-labs/helm/$c ${v:+--version $v} --untar -d $d > /dev/null 2>&1 || { echo "$c $v: no such package" >> "$OUT/packages.txt"; continue; }
+  f=$d/$c/values.schema.json
+  [ -f $f ] && echo "$c $(sed -n 's/^version: //p' $d/$c/Chart.yaml): schema $(wc -c < $f) bytes, external refs $(external $f)" || echo "$c $(sed -n 's/^version: //p' $d/$c/Chart.yaml): no values.schema.json"
+done; done >> "$OUT/packages.txt"
+A=work/pkg/app-template-newest/app-template; V=$(sed -n 's/^version: //p' $A/Chart.yaml)
+curl -fsSL "$RAW/app-template-$V/charts/other/app-template/values.schema.json" -o work/git.schema.json
+echo "date $(date -u +%F' '%T) UTC, newest Helm $NEW, app-template $V" | tee "$OUT/versions.txt"; cat "$OUT/packages.txt"
 
 # A chart of your own that depends on `common`, with the same one-line schema as app-template
 mkdir -p work/released/mychart/templates; M=work/released/mychart
@@ -25,7 +43,7 @@ dependencies:
     version: $V
 Y
 echo '{{ include "bjw-s.common.loader.all" . }}' > $M/templates/common.yaml
-cp $A/values.schema.json $M/
+cp work/git.schema.json $M/values.schema.json
 cat > work/values.yaml <<'Y'
 controllers:
   main:
@@ -45,24 +63,22 @@ bin/v4.3.3 dependency build $M > /dev/null 2>&1 || echo "dependency build failed
 t() { local v=$1; shift; "bin/$v" template app "$@" -f work/values.yaml --kube-version 1.34.0; }
 why() { grep -E 'external schema|got|additional|not allowed|rror' "$1" | head -1 | sed -E 's/^ *//' | cut -c1-200; }
 {
-echo "app-template $V schema: $(tr -d '\n ' < $A/values.schema.json)"
-cp -r $A work/fixed/; python3 $TOOL inline work/fixed/app-template/ | grep -v downloading
-cp -r $M work/fixed/; cp work/fixed/app-template/values.schema.json work/fixed/mychart/     # the one file, nothing else
-echo "bundled file: $(wc -c < work/fixed/app-template/values.schema.json) bytes, external refs left: $(grep -cE '"\$ref": *"[^#]' work/fixed/app-template/values.schema.json)"
-for c in app-template mychart; do
-  echo "== $c"
-  t v4.3.2 work/released/$c > work/$c-old.yaml 2> work/e && echo "released on v4.3.2: renders, $(grep -c '^kind:' work/$c-old.yaml) objects" || echo "released on v4.3.2: FAILS, $(why work/e)"
-  for v in $VERS; do
-    t $v work/released/$c > /dev/null 2> work/e && echo "released on $v: renders" || echo "released on $v: refused, $(grep -o 'external schema.*supported' work/e | head -1)"
-    if t $v work/fixed/$c > work/$c-$v.yaml 2> work/e; then
-      cmp -s work/$c-old.yaml work/$c-$v.yaml && echo "bundled on $v: renders, same manifest as released on v4.3.2" || echo "bundled on $v: renders, manifest DIFFERS"
-    else echo "bundled on $v: FAILS, $(why work/e)"; fi
-    for bad in controllers.main.replicaz=2 service.main.ports.http.port=eighty; do
-      t $v work/fixed/$c --set "$bad" > /dev/null 2> work/e && echo "bundled on $v, $bad: ACCEPTED" || echo "bundled on $v, $bad: refused"
-      [ "$v" = "$NEW" ] && { echo "--- $c $bad"; cat work/e; } >> "$OUT/refusals.txt"
-    done
-    t $v work/released/$c --skip-schema-validation > work/p 2>/dev/null; t $v work/released/$c --skip-schema-validation --set controllers.main.replicaz=2 > work/q 2>/dev/null
-    [ -s work/p ] && cmp -s work/p work/q && echo "skip flag on $v, controllers.main.replicaz=2: accepted, manifest unchanged"
+echo "schema in Git, app-template-$V: $(tr -d '\n ' < work/git.schema.json)"
+cp -r $M work/fixed/; cp $A/values.schema.json work/fixed/mychart/     # the file from the package, nothing else
+F=work/fixed/mychart; R=work/released/mychart
+for pair in "v3.22.1 v3.22.2" "v4.3.2 v4.3.3" "v4.3.2 $NEW"; do
+  set -- $pair; old=$1; new=$2
+  t $old $R > work/old.yaml 2> work/e && echo "link on $old: renders, $(grep -c '^kind:' work/old.yaml) objects" || echo "link on $old: FAILS, $(why work/e)"
+  t $new $R > /dev/null 2> work/e && echo "link on $new: renders" || echo "link on $new: refused, $(grep -o 'external schema.*supported' work/e | head -1)"
+  t $new $F > work/new.yaml 2> work/e && { cmp -s work/old.yaml work/new.yaml && echo "package schema on $new: renders, same manifest as the link on $old" || echo "package schema on $new: renders, manifest DIFFERS"; } || echo "package schema on $new: FAILS, $(why work/e)"
+  for bad in controllers.main.replicaz=2 controllers.main.type=deploymentt; do
+    t $new $F --set "$bad" > /dev/null 2> work/e && echo "package schema on $new, $bad: ACCEPTED" || echo "package schema on $new, $bad: refused, $(grep "at '" work/e | head -1 | cut -c1-160)"
   done
+  t $new $R --skip-schema-validation > work/p 2>/dev/null; t $new $R --skip-schema-validation --set controllers.main.replicaz=2 > work/q 2>/dev/null
+  [ -s work/p ] && cmp -s work/p work/q && echo "skip flag on $new, controllers.main.replicaz=2: accepted, manifest unchanged"
 done
+echo "app-template package itself:"
+for v in v3.22.2 "$NEW"; do t $v $A > /dev/null 2> work/e && echo "  $v: renders" || echo "  $v: FAILS, $(why work/e)"; done
+echo "one command for the file:"
+bin/$NEW pull oci://ghcr.io/bjw-s-labs/helm/app-template --version $V -d work > /dev/null 2>&1; tar -xzOf work/app-template-$V.tgz app-template/values.schema.json | cmp - $A/values.schema.json && echo "  helm pull + tar -xzOf gives the same file"
 } 2>&1 | tee "$OUT/summary.txt"
