@@ -1,0 +1,514 @@
+start 2026-12-18T08:11:51Z
+== 1. Control: does the check see each condition when it IS there? (8.5.14)
+control: everything on	started	its own entrypoint
+control: everything on	document_root	/var/www/html
+control: everything on	version	8.5.14
+control: everything on	sapi	apache2handler
+control: everything on	jit	on
+control: everything on	opcache.jit	tracing
+control: everything on	opcache.jit_buffer_size	8M
+control: everything on	lc_ctype	C.UTF-8
+control: everything on	shell_charmap	ANSI_X3.4-1968
+control: everything on	sendmail_program_exists	no
+control: everything on	virtual_function	yes
+control: everything on	php_has_the_fixes	yes
+control: everything on	one_line_check	8.5.14 JIT on
+control: everything on	apache_modules	include_module,php_module
+control: everything on	ErrorDocument_in_apache_config	ErrorDocument 500 /error.php
+control: everything on	ErrorDocument_in_htaccess	ErrorDocument 400 /error.php
+control: everything on	lines_calling_virtual	1
+php:8.5.14-apache php@sha256:52245f6a7419677c7564380cd0ea12910198550b8bf041de9726ab13aabac570 created 2026-12-17T14:47:10.704974944Z
+php:8.5.14-apache	image_built	2026-12-17T14:47
+control: plain php:8.5.14-apache	started	its own entrypoint
+control: plain php:8.5.14-apache	document_root	/var/www/html
+control: plain php:8.5.14-apache	version	8.5.14
+control: plain php:8.5.14-apache	sapi	apache2handler
+control: plain php:8.5.14-apache	jit	off
+control: plain php:8.5.14-apache	opcache.jit	disable
+control: plain php:8.5.14-apache	opcache.jit_buffer_size	64M
+control: plain php:8.5.14-apache	lc_ctype	C.UTF-8
+control: plain php:8.5.14-apache	shell_charmap	ANSI_X3.4-1968
+control: plain php:8.5.14-apache	sendmail_program_exists	no
+control: plain php:8.5.14-apache	virtual_function	yes
+control: plain php:8.5.14-apache	php_has_the_fixes	yes
+control: plain php:8.5.14-apache	one_line_check	8.5.14 JIT off
+control: plain php:8.5.14-apache	apache_modules	php_module
+control: plain php:8.5.14-apache	ErrorDocument_in_apache_config	
+control: plain php:8.5.14-apache	ErrorDocument_in_htaccess	
+control: plain php:8.5.14-apache	lines_calling_virtual	0
+== 2. App images with Apache, as they come
+wordpress:latest wordpress@sha256:572ef519ee464a6c39a3dbbfb2920c82b43298993bd58e085065bc475c47cb39 created 2026-12-17T15:14:10.140646029Z
+wordpress:latest	image_built	2026-12-17T15:14
+wordpress:latest	started	its own entrypoint
+wordpress:latest	document_root	/var/www/html
+wordpress:latest	version	8.3.38
+wordpress:latest	sapi	apache2handler
+wordpress:latest	jit	off
+wordpress:latest	opcache.jit	tracing
+wordpress:latest	opcache.jit_buffer_size	0
+wordpress:latest	lc_ctype	C.UTF-8
+wordpress:latest	shell_charmap	ANSI_X3.4-1968
+wordpress:latest	sendmail_program_exists	no
+wordpress:latest	virtual_function	yes
+wordpress:latest	php_has_the_fixes	yes
+wordpress:latest	one_line_check	8.3.38 JIT off
+wordpress:latest	apache_modules	php_module
+wordpress:latest	ErrorDocument_in_apache_config	
+wordpress:latest	ErrorDocument_in_htaccess	
+wordpress:latest	lines_calling_virtual	0
+nextcloud:latest nextcloud@sha256:96cdc543cdb9f211d6fbd68fc0fdc81e002fe796f053f20b4b36d8d89591be60 created 2026-12-17T15:34:32.434299306Z
+nextcloud:latest	image_built	2026-12-17T15:34
+nextcloud:latest	started	its own entrypoint
+nextcloud:latest	document_root	/var/www/html
+nextcloud:latest	version	8.5.14
+nextcloud:latest	sapi	apache2handler
+nextcloud:latest	jit	on
+nextcloud:latest	opcache.jit	1255
+nextcloud:latest	opcache.jit_buffer_size	8M
+nextcloud:latest	lc_ctype	C.UTF-8
+nextcloud:latest	shell_charmap	ANSI_X3.4-1968
+nextcloud:latest	sendmail_program_exists	no
+nextcloud:latest	virtual_function	yes
+nextcloud:latest	php_has_the_fixes	yes
+nextcloud:latest	one_line_check	8.5.14 JIT on
+nextcloud:latest	apache_modules	php_module
+nextcloud:latest	ErrorDocument_in_apache_config	
+nextcloud:latest	ErrorDocument_in_htaccess	
+nextcloud:latest	lines_calling_virtual	0
+nextcloud:34-apache nextcloud@sha256:1c9c5168f00386ed5f80952630e7d5dccffa5e4f4f1005ffca1fc8f43ef2f911 created 2026-12-17T15:34:11.532074158Z
+nextcloud:34-apache	image_built	2026-12-17T15:34
+nextcloud:34-apache	started	its own entrypoint
+nextcloud:34-apache	document_root	/var/www/html
+nextcloud:34-apache	version	8.5.14
+nextcloud:34-apache	sapi	apache2handler
+nextcloud:34-apache	jit	on
+nextcloud:34-apache	opcache.jit	1255
+nextcloud:34-apache	opcache.jit_buffer_size	8M
+nextcloud:34-apache	lc_ctype	C.UTF-8
+nextcloud:34-apache	shell_charmap	ANSI_X3.4-1968
+nextcloud:34-apache	sendmail_program_exists	no
+nextcloud:34-apache	virtual_function	yes
+nextcloud:34-apache	php_has_the_fixes	yes
+nextcloud:34-apache	one_line_check	8.5.14 JIT on
+nextcloud:34-apache	apache_modules	php_module
+nextcloud:34-apache	ErrorDocument_in_apache_config	
+nextcloud:34-apache	ErrorDocument_in_htaccess	
+nextcloud:34-apache	lines_calling_virtual	0
+nextcloud:33-apache nextcloud@sha256:f5d396a9a6ecf6b47981db902fe2a1ddcbb0c08cd09d0ff3dc7f33e1c397c994 created 2026-12-17T15:33:21.550870339Z
+nextcloud:33-apache	image_built	2026-12-17T15:33
+nextcloud:33-apache	started	its own entrypoint
+nextcloud:33-apache	document_root	/var/www/html
+nextcloud:33-apache	version	8.4.29
+nextcloud:33-apache	sapi	apache2handler
+nextcloud:33-apache	jit	on
+nextcloud:33-apache	opcache.jit	1255
+nextcloud:33-apache	opcache.jit_buffer_size	8M
+nextcloud:33-apache	lc_ctype	C.UTF-8
+nextcloud:33-apache	shell_charmap	ANSI_X3.4-1968
+nextcloud:33-apache	sendmail_program_exists	no
+nextcloud:33-apache	virtual_function	yes
+nextcloud:33-apache	php_has_the_fixes	yes
+nextcloud:33-apache	one_line_check	8.4.29 JIT on
+nextcloud:33-apache	apache_modules	php_module
+nextcloud:33-apache	ErrorDocument_in_apache_config	
+nextcloud:33-apache	ErrorDocument_in_htaccess	
+nextcloud:33-apache	lines_calling_virtual	0
+drupal:latest drupal@sha256:b0133a6d0ab766d2f0298514520055a518ffb9ab3f1fb824ef0ed46d84df1c4c created 2026-12-17T15:37:43.94633442Z
+drupal:latest	image_built	2026-12-17T15:37
+drupal:latest	started	its own entrypoint
+drupal:latest	document_root	/var/www/html
+drupal:latest	version	8.5.14
+drupal:latest	sapi	apache2handler
+drupal:latest	jit	off
+drupal:latest	opcache.jit	disable
+drupal:latest	opcache.jit_buffer_size	64M
+drupal:latest	lc_ctype	C.UTF-8
+drupal:latest	shell_charmap	ANSI_X3.4-1968
+drupal:latest	sendmail_program_exists	no
+drupal:latest	virtual_function	yes
+drupal:latest	php_has_the_fixes	yes
+drupal:latest	one_line_check	8.5.14 JIT off
+drupal:latest	apache_modules	php_module
+drupal:latest	ErrorDocument_in_apache_config	
+drupal:latest	ErrorDocument_in_htaccess	
+drupal:latest	lines_calling_virtual	0
+joomla:latest joomla@sha256:d9223da74349dabbf460eb5cbb225cd79d69a51dde97099afaca77df1e8363d9 created 2026-12-17T15:25:29.939165342Z
+joomla:latest	image_built	2026-12-17T15:25
+-- joomla:latest didn't start by itself, last lines:
+========================================================================
+
+[ERROR] Initialization requires JOOMLA_DB_HOST or a legacy MySQL link.
+joomla:latest	started	web server only (the app wants a database first)
+joomla:latest	document_root	/var/www/html
+joomla:latest	version	8.4.29
+joomla:latest	sapi	apache2handler
+joomla:latest	jit	off
+joomla:latest	opcache.jit	disable
+joomla:latest	opcache.jit_buffer_size	64M
+joomla:latest	lc_ctype	C.UTF-8
+joomla:latest	shell_charmap	ANSI_X3.4-1968
+joomla:latest	sendmail_program_exists	no
+joomla:latest	virtual_function	yes
+joomla:latest	php_has_the_fixes	yes
+joomla:latest	one_line_check	8.4.29 JIT off
+joomla:latest	apache_modules	php_module
+joomla:latest	ErrorDocument_in_apache_config	
+joomla:latest	ErrorDocument_in_htaccess	
+joomla:latest	lines_calling_virtual	0
+phpmyadmin:latest phpmyadmin@sha256:d83e1d3f616cee67a335bcf51010e3c2f62ada3d0afc9a9f6b765873c75e126a created 2026-12-17T15:11:11.746232396Z
+phpmyadmin:latest	image_built	2026-12-17T15:11
+phpmyadmin:latest	started	its own entrypoint
+phpmyadmin:latest	document_root	/var/www/html
+phpmyadmin:latest	version	8.3.38
+phpmyadmin:latest	sapi	apache2handler
+phpmyadmin:latest	jit	off
+phpmyadmin:latest	opcache.jit	tracing
+phpmyadmin:latest	opcache.jit_buffer_size	0
+phpmyadmin:latest	lc_ctype	C.UTF-8
+phpmyadmin:latest	shell_charmap	ANSI_X3.4-1968
+phpmyadmin:latest	sendmail_program_exists	no
+phpmyadmin:latest	virtual_function	yes
+phpmyadmin:latest	php_has_the_fixes	yes
+phpmyadmin:latest	one_line_check	8.3.38 JIT off
+phpmyadmin:latest	apache_modules	php_module
+phpmyadmin:latest	ErrorDocument_in_apache_config	
+phpmyadmin:latest	ErrorDocument_in_htaccess	
+phpmyadmin:latest	lines_calling_virtual	1
+matomo:latest matomo@sha256:ac3de1a77fcbb978dbe9c96e6b5f90e57c0f6ca1d4b2428e540fa62c0d438206 created 2026-12-17T15:26:51.801916453Z
+matomo:latest	image_built	2026-12-17T15:26
+matomo:latest	started	its own entrypoint
+matomo:latest	document_root	/var/www/html
+matomo:latest	version	8.4.29
+matomo:latest	sapi	apache2handler
+matomo:latest	jit	off
+matomo:latest	opcache.jit	disable
+matomo:latest	opcache.jit_buffer_size	64M
+matomo:latest	lc_ctype	C.UTF-8
+matomo:latest	shell_charmap	ANSI_X3.4-1968
+matomo:latest	sendmail_program_exists	no
+matomo:latest	virtual_function	yes
+matomo:latest	php_has_the_fixes	yes
+matomo:latest	one_line_check	8.4.29 JIT off
+matomo:latest	apache_modules	php_module
+matomo:latest	ErrorDocument_in_apache_config	
+matomo:latest	ErrorDocument_in_htaccess	
+matomo:latest	lines_calling_virtual	0
+mediawiki:latest mediawiki@sha256:225096fc716bd4f7be0b3095f3c1ba0a824555aa12612e9e7289358ae6d9f7ad created 2026-12-17T15:28:12.001158032Z
+mediawiki:latest	image_built	2026-12-17T15:28
+mediawiki:latest	started	its own entrypoint
+mediawiki:latest	document_root	/var/www/html
+mediawiki:latest	version	8.3.38
+mediawiki:latest	sapi	apache2handler
+mediawiki:latest	jit	off
+mediawiki:latest	opcache.jit	tracing
+mediawiki:latest	opcache.jit_buffer_size	0
+mediawiki:latest	lc_ctype	C.UTF-8
+mediawiki:latest	shell_charmap	ANSI_X3.4-1968
+mediawiki:latest	sendmail_program_exists	no
+mediawiki:latest	virtual_function	yes
+mediawiki:latest	php_has_the_fixes	yes
+mediawiki:latest	one_line_check	8.3.38 JIT off
+mediawiki:latest	apache_modules	php_module
+mediawiki:latest	ErrorDocument_in_apache_config	
+mediawiki:latest	ErrorDocument_in_htaccess	
+mediawiki:latest	lines_calling_virtual	8
+friendica:latest friendica@sha256:266dc0687f232b6ac6fc3ab82fc600e61b5ba25fd7645d2e318c9ed8d0465ee3 created 2026-12-17T15:22:59.096878246Z
+friendica:latest	image_built	2026-12-17T15:22
+friendica:latest	started	its own entrypoint
+friendica:latest	document_root	/var/www/html
+friendica:latest	version	8.4.29
+friendica:latest	sapi	apache2handler
+friendica:latest	jit	on
+friendica:latest	opcache.jit	tracing
+friendica:latest	opcache.jit_buffer_size	32M
+friendica:latest	lc_ctype	C.UTF-8
+friendica:latest	shell_charmap	ANSI_X3.4-1968
+friendica:latest	sendmail_program_exists	yes
+friendica:latest	virtual_function	yes
+friendica:latest	php_has_the_fixes	yes
+friendica:latest	one_line_check	8.4.29 JIT on
+friendica:latest	apache_modules	php_module
+friendica:latest	ErrorDocument_in_apache_config	
+friendica:latest	ErrorDocument_in_htaccess	
+friendica:latest	lines_calling_virtual	0
+yourls:latest yourls@sha256:cd4ff11bfd748d492d295796675d2292ea48765b6868da9237db770a20a8fc48 created 2026-12-17T15:18:57.790159989Z
+yourls:latest	image_built	2026-12-17T15:18
+-- yourls:latest didn't start by itself, last lines:
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+[Fri Dec 18 08:14:46.541949 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.72 (Debian) PHP/8.5.14 configured -- resuming normal operations
+[Fri Dec 18 08:14:46.541968 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+yourls:latest	started	no
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+[Fri Dec 18 08:16:18.498717 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.72 (Debian) PHP/8.5.14 configured -- resuming normal operations
+[Fri Dec 18 08:16:18.498735 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+backdrop:latest backdrop@sha256:7155076cc02a70bab429a52d55e8a35c547de1f926c5400fe49ba92167204237 created 2026-12-17T15:20:21.052766293Z
+backdrop:latest	image_built	2026-12-17T15:20
+-- backdrop:latest didn't start by itself, last lines:
+error: missing BACKDROP_DB_HOST and MYSQL_PORT_3306_ADDR environment variables
+  Did you forget to --link some_mysql_container:mysql or set an external db
+  with -e BACKDROP_DB_HOST=hostname?
+backdrop:latest	started	web server only (the app wants a database first)
+backdrop:latest	document_root	/var/www/html
+backdrop:latest	version	8.3.38
+backdrop:latest	sapi	apache2handler
+backdrop:latest	jit	off
+backdrop:latest	opcache.jit	tracing
+backdrop:latest	opcache.jit_buffer_size	0
+backdrop:latest	lc_ctype	C.UTF-8
+backdrop:latest	shell_charmap	ANSI_X3.4-1968
+backdrop:latest	sendmail_program_exists	no
+backdrop:latest	virtual_function	yes
+backdrop:latest	php_has_the_fixes	yes
+backdrop:latest	one_line_check	8.3.38 JIT off
+backdrop:latest	apache_modules	php_module
+backdrop:latest	ErrorDocument_in_apache_config	
+backdrop:latest	ErrorDocument_in_htaccess	
+backdrop:latest	lines_calling_virtual	0
+postfixadmin:latest postfixadmin@sha256:a7d4fc414b66cdc653b98ae45c5374d60fb6481df60c19fe9b8fea8fb4b03a16 created 2026-12-17T15:43:29.501390576Z
+postfixadmin:latest	image_built	2026-12-17T15:43
+postfixadmin:latest	started	its own entrypoint
+postfixadmin:latest	document_root	/var/www/html/public
+postfixadmin:latest	version	8.4.29
+postfixadmin:latest	sapi	apache2handler
+postfixadmin:latest	jit	off
+postfixadmin:latest	opcache.jit	disable
+postfixadmin:latest	opcache.jit_buffer_size	64M
+postfixadmin:latest	lc_ctype	C.UTF-8
+postfixadmin:latest	shell_charmap	ANSI_X3.4-1968
+postfixadmin:latest	sendmail_program_exists	no
+postfixadmin:latest	virtual_function	yes
+postfixadmin:latest	php_has_the_fixes	yes
+postfixadmin:latest	one_line_check	8.4.29 JIT off
+postfixadmin:latest	apache_modules	php_module
+postfixadmin:latest	ErrorDocument_in_apache_config	
+postfixadmin:latest	ErrorDocument_in_htaccess	
+postfixadmin:latest	lines_calling_virtual	0
+monica:latest monica@sha256:82fea3ad238d7c8bbafa4ace1c9111b4964913f6be4e0f039e7b1b4e85854ac4 created 2026-12-17T15:30:51.693764407Z
+monica:latest	image_built	2026-12-17T15:30
+-- monica:latest didn't start by itself, last lines:
+Waiting for database to settle...
+Waiting for database to settle...
+Waiting for database to settle...
+Unable to contact your databasemonica:latest	started	web server only (the app wants a database first)
+monica:latest	document_root	/var/www/html/public
+monica:latest	version	8.2.37
+monica:latest	sapi	apache2handler
+monica:latest	jit	off
+monica:latest	opcache.jit	tracing
+monica:latest	opcache.jit_buffer_size	0
+monica:latest	lc_ctype	C.UTF-8
+monica:latest	shell_charmap	ANSI_X3.4-1968
+monica:latest	sendmail_program_exists	no
+monica:latest	virtual_function	yes
+monica:latest	php_has_the_fixes	yes
+monica:latest	one_line_check	8.2.37 JIT off
+monica:latest	apache_modules	php_module
+monica:latest	ErrorDocument_in_apache_config	
+monica:latest	ErrorDocument_in_htaccess	
+monica:latest	lines_calling_virtual	0
+apache images done 2026-12-18T08:17:55Z
+== 3. App images with FPM, nginx in front
+wordpress:fpm wordpress@sha256:731dadefa0283693c39d20c2ab3cb6af1af242ed8b894b2d791c35acc8c9e19e created 2026-12-17T15:14:48.742565708Z
+wordpress:fpm	image_built	2026-12-17T15:14
+wordpress:fpm	started	its own entrypoint
+Unable to find image 'nginx:1.30-alpine' locally
+1.30-alpine: Pulling from library/nginx
+ef7bd89cd7e7: Pulling fs layer
+c189d51be3ff: Pulling fs layer
+e38ccb9e5447: Pulling fs layer
+39a3c6f8fe82: Pulling fs layer
+bc6d69485e49: Pulling fs layer
+4f92eff53a2d: Pulling fs layer
+5f0600ea5adb: Pulling fs layer
+39a3c6f8fe82: Download complete
+ef7bd89cd7e7: Download complete
+4f92eff53a2d: Download complete
+bc6d69485e49: Download complete
+5f0600ea5adb: Download complete
+c189d51be3ff: Download complete
+e38ccb9e5447: Download complete
+92dc36ba4e3f: Download complete
+a8347059ba1d: Download complete
+ef7bd89cd7e7: Pull complete
+4f92eff53a2d: Pull complete
+bc6d69485e49: Pull complete
+5f0600ea5adb: Pull complete
+c189d51be3ff: Pull complete
+e38ccb9e5447: Pull complete
+39a3c6f8fe82: Pull complete
+Digest: sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+Status: Downloaded newer image for nginx:1.30-alpine
+wordpress:fpm	version	8.3.38
+wordpress:fpm	sapi	fpm-fcgi
+wordpress:fpm	jit	off
+wordpress:fpm	opcache.jit	tracing
+wordpress:fpm	opcache.jit_buffer_size	0
+wordpress:fpm	lc_ctype	C.UTF-8
+wordpress:fpm	shell_charmap	ANSI_X3.4-1968
+wordpress:fpm	sendmail_program_exists	no
+wordpress:fpm	virtual_function	no
+wordpress:fpm	php_has_the_fixes	yes
+wordpress:fpm	one_line_check	8.3.38 JIT off
+nextcloud:fpm nextcloud@sha256:fdde04203ecba97ea23fd1bd09a1f4630a921ce4628d839a37de75d93dc59300 created 2026-12-17T15:36:17.748421682Z
+nextcloud:fpm	image_built	2026-12-17T15:36
+nextcloud:fpm	started	its own entrypoint
+nextcloud:fpm	version	8.5.14
+nextcloud:fpm	sapi	fpm-fcgi
+nextcloud:fpm	jit	on
+nextcloud:fpm	opcache.jit	1255
+nextcloud:fpm	opcache.jit_buffer_size	8M
+nextcloud:fpm	lc_ctype	C.UTF-8
+nextcloud:fpm	shell_charmap	ANSI_X3.4-1968
+nextcloud:fpm	sendmail_program_exists	no
+nextcloud:fpm	virtual_function	no
+nextcloud:fpm	php_has_the_fixes	yes
+nextcloud:fpm	one_line_check	8.5.14 JIT on
+drupal:fpm drupal@sha256:ea9bd3de9bc6a061856ae8fc6b859a92f5274f83118ec6f9a2d54e166550e351 created 2026-12-17T15:37:50.710367202Z
+drupal:fpm	image_built	2026-12-17T15:37
+drupal:fpm	started	its own entrypoint
+drupal:fpm	version	8.5.14
+drupal:fpm	sapi	fpm-fcgi
+drupal:fpm	jit	off
+drupal:fpm	opcache.jit	disable
+drupal:fpm	opcache.jit_buffer_size	64M
+drupal:fpm	lc_ctype	C.UTF-8
+drupal:fpm	shell_charmap	ANSI_X3.4-1968
+drupal:fpm	sendmail_program_exists	no
+drupal:fpm	virtual_function	no
+drupal:fpm	php_has_the_fixes	yes
+drupal:fpm	one_line_check	8.5.14 JIT off
+joomla:fpm joomla@sha256:cae76106cecf738c7de584b1495e04ff4c7ecae30dc6bc24251cc7a19db71f9b created 2021-09-04T15:38:17.810615576Z
+joomla:fpm	image_built	2021-09-04T15:38
+joomla:fpm	started	web server only (the app wants a database first)
+joomla:fpm	probe	not readable
+<br />
+<b>Parse error</b>:  syntax error, unexpected '=&gt;' (T_DOUBLE_ARROW) in <b>/var/www/html/probe.php</b> on line <b>10</b><br />
+joomla:fpm	one_line_check	7.3.30 JIT 
+Fatal error: Uncaught Error: Call to undefined function opcache_get_status() in Command line code:1
+Stack trace:
+#0 {main}
+  thrown in Command line code on line 1
+failed
+phpmyadmin:fpm phpmyadmin@sha256:3b1eddbcf5ff3016ef7160c7b3d044a6e202ede12b25f7768e22e6b62fcc052b created 2026-12-17T15:11:06.173844958Z
+phpmyadmin:fpm	image_built	2026-12-17T15:11
+phpmyadmin:fpm	started	its own entrypoint
+phpmyadmin:fpm	version	8.3.38
+phpmyadmin:fpm	sapi	fpm-fcgi
+phpmyadmin:fpm	jit	off
+phpmyadmin:fpm	opcache.jit	tracing
+phpmyadmin:fpm	opcache.jit_buffer_size	0
+phpmyadmin:fpm	lc_ctype	C.UTF-8
+phpmyadmin:fpm	shell_charmap	ANSI_X3.4-1968
+phpmyadmin:fpm	sendmail_program_exists	no
+phpmyadmin:fpm	virtual_function	no
+phpmyadmin:fpm	php_has_the_fixes	yes
+phpmyadmin:fpm	one_line_check	8.3.38 JIT off
+matomo:fpm matomo@sha256:ebac12e0b435213c8e68071eafc9d01d419dff72208f9c4bf202b46fce398218 created 2026-12-17T15:27:09.89502763Z
+matomo:fpm	image_built	2026-12-17T15:27
+matomo:fpm	started	its own entrypoint
+matomo:fpm	version	8.4.29
+matomo:fpm	sapi	fpm-fcgi
+matomo:fpm	jit	off
+matomo:fpm	opcache.jit	disable
+matomo:fpm	opcache.jit_buffer_size	64M
+matomo:fpm	lc_ctype	C.UTF-8
+matomo:fpm	shell_charmap	ANSI_X3.4-1968
+matomo:fpm	sendmail_program_exists	no
+matomo:fpm	virtual_function	no
+matomo:fpm	php_has_the_fixes	yes
+matomo:fpm	one_line_check	8.4.29 JIT off
+friendica:fpm friendica@sha256:6cd740856b32381c6c6ab2058d02655e29603a4e4f1ddb8288e1c4eba0893c4c created 2026-12-17T15:23:36.498370557Z
+friendica:fpm	image_built	2026-12-17T15:23
+friendica:fpm	started	its own entrypoint
+friendica:fpm	version	8.4.29
+friendica:fpm	sapi	fpm-fcgi
+friendica:fpm	jit	on
+friendica:fpm	opcache.jit	tracing
+friendica:fpm	opcache.jit_buffer_size	32M
+friendica:fpm	lc_ctype	C.UTF-8
+friendica:fpm	shell_charmap	ANSI_X3.4-1968
+friendica:fpm	sendmail_program_exists	yes
+friendica:fpm	virtual_function	no
+friendica:fpm	php_has_the_fixes	yes
+friendica:fpm	one_line_check	8.4.29 JIT on
+joomla:php8.4-fpm joomla@sha256:d704a6176ee17dd8675cced8528e6bdb70dc7512a27f2fd92059fd87a2d09c9d created 2026-12-17T15:26:04.427326946Z
+joomla:php8.4-fpm	image_built	2026-12-17T15:26
+joomla:php8.4-fpm	started	web server only (the app wants a database first)
+joomla:php8.4-fpm	version	8.4.29
+joomla:php8.4-fpm	sapi	fpm-fcgi
+joomla:php8.4-fpm	jit	off
+joomla:php8.4-fpm	opcache.jit	disable
+joomla:php8.4-fpm	opcache.jit_buffer_size	64M
+joomla:php8.4-fpm	lc_ctype	C.UTF-8
+joomla:php8.4-fpm	shell_charmap	ANSI_X3.4-1968
+joomla:php8.4-fpm	sendmail_program_exists	no
+joomla:php8.4-fpm	virtual_function	no
+joomla:php8.4-fpm	php_has_the_fixes	yes
+joomla:php8.4-fpm	one_line_check	8.4.29 JIT off
+== 4. Nextcloud installed, and Nextcloud and Friendica with the JIT switched off
+nextcloud:latest, installed (SQLite)	started	its own entrypoint
+nextcloud:latest, installed (SQLite)	document_root	/var/www/html
+nextcloud:latest, installed (SQLite)	version	8.5.14
+nextcloud:latest, installed (SQLite)	sapi	apache2handler
+nextcloud:latest, installed (SQLite)	jit	on
+nextcloud:latest, installed (SQLite)	opcache.jit	1255
+nextcloud:latest, installed (SQLite)	opcache.jit_buffer_size	8M
+nextcloud:latest, installed (SQLite)	lc_ctype	C.UTF-8
+nextcloud:latest, installed (SQLite)	shell_charmap	ANSI_X3.4-1968
+nextcloud:latest, installed (SQLite)	sendmail_program_exists	no
+nextcloud:latest, installed (SQLite)	virtual_function	yes
+nextcloud:latest, installed (SQLite)	php_has_the_fixes	yes
+nextcloud:latest, installed (SQLite)	one_line_check	8.5.14 JIT on
+nextcloud:latest, installed (SQLite)	apache_modules	php_module
+nextcloud:latest, installed (SQLite)	ErrorDocument_in_apache_config	
+nextcloud:latest, installed (SQLite)	ErrorDocument_in_htaccess	ErrorDocument 403 /index.php/error/403|ErrorDocument 404 /index.php/error/404
+nextcloud:latest, installed (SQLite)	lines_calling_virtual	0
+nextcloud:latest with zz-jit-off.ini	started	its own entrypoint
+nextcloud:latest with zz-jit-off.ini	document_root	/var/www/html
+nextcloud:latest with zz-jit-off.ini	version	8.5.14
+nextcloud:latest with zz-jit-off.ini	sapi	apache2handler
+nextcloud:latest with zz-jit-off.ini	jit	off
+nextcloud:latest with zz-jit-off.ini	opcache.jit	disable
+nextcloud:latest with zz-jit-off.ini	opcache.jit_buffer_size	8M
+nextcloud:latest with zz-jit-off.ini	lc_ctype	C.UTF-8
+nextcloud:latest with zz-jit-off.ini	shell_charmap	ANSI_X3.4-1968
+nextcloud:latest with zz-jit-off.ini	sendmail_program_exists	no
+nextcloud:latest with zz-jit-off.ini	virtual_function	yes
+nextcloud:latest with zz-jit-off.ini	php_has_the_fixes	yes
+nextcloud:latest with zz-jit-off.ini	one_line_check	8.5.14 JIT off
+nextcloud:latest with zz-jit-off.ini	apache_modules	php_module
+nextcloud:latest with zz-jit-off.ini	ErrorDocument_in_apache_config	
+nextcloud:latest with zz-jit-off.ini	ErrorDocument_in_htaccess	
+nextcloud:latest with zz-jit-off.ini	lines_calling_virtual	0
+friendica:latest with zz-jit-off.ini	started	its own entrypoint
+friendica:latest with zz-jit-off.ini	document_root	/var/www/html
+friendica:latest with zz-jit-off.ini	version	8.4.29
+friendica:latest with zz-jit-off.ini	sapi	apache2handler
+friendica:latest with zz-jit-off.ini	jit	off
+friendica:latest with zz-jit-off.ini	opcache.jit	disable
+friendica:latest with zz-jit-off.ini	opcache.jit_buffer_size	32M
+friendica:latest with zz-jit-off.ini	lc_ctype	C.UTF-8
+friendica:latest with zz-jit-off.ini	shell_charmap	ANSI_X3.4-1968
+friendica:latest with zz-jit-off.ini	sendmail_program_exists	yes
+friendica:latest with zz-jit-off.ini	virtual_function	yes
+friendica:latest with zz-jit-off.ini	php_has_the_fixes	yes
+friendica:latest with zz-jit-off.ini	one_line_check	8.4.29 JIT off
+friendica:latest with zz-jit-off.ini	apache_modules	php_module
+friendica:latest with zz-jit-off.ini	ErrorDocument_in_apache_config	
+friendica:latest with zz-jit-off.ini	ErrorDocument_in_htaccess	
+friendica:latest with zz-jit-off.ini	lines_calling_virtual	0
+-- where nextcloud:latest sets it:
+nextcloud:latest /usr/local/etc/php/conf.d/opcache-recommended.ini:7:opcache.jit=1255
+nextcloud:latest /usr/local/etc/php/conf.d/opcache-recommended.ini:8:opcache.jit_buffer_size=8M
+-- where friendica:latest sets it:
+friendica:latest /usr/local/etc/php/conf.d/opcache-recommended.ini:7:opcache.jit=tracing
+friendica:latest /usr/local/etc/php/conf.d/opcache-recommended.ini:8:opcache.jit_buffer_size=32M
+== 5. WordPress on a MySQL server whose default is gb18030
+mysql:8.4 mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac created 2026-12-14T22:12:40.462452125Z
+mysql:8.4	image_built	2026-12-14T22:12
+wordpress:latest, MySQL 8.4 server charset default	connection_charset	[utf8mb4 utf8mb4]
+wordpress:latest, MySQL 8.4 server charset gb18030	connection_charset	[utf8mb4 gb18030]
+end 2026-12-18T08:23:43Z
+66b520ae1375633751d74e7494c7a1b575104a0e24c80f01ca6e54217efaba9b  /home/runner/work/showmerit/showmerit/labs/php-8-5-14-wordpress-nextcloud-drupal-images/evidence/run2/results.tsv

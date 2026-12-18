@@ -1,6 +1,6 @@
 ---
 title: 'PHP 8.5.14 Critical Fixes: Is Your Docker Image Affected?'
-description: 'PHP 8.5.14 fixes five critical bugs. On their own, the 20 official fpm and apache images I checked meet the conditions for none. Your settings still can.'
+description: 'PHP 8.5.14 fixes five critical bugs. The plain PHP images meet the conditions for none of them, but Nextcloud and Friendica turn the JIT on.'
 date: '2026-12-18'
 author: Abhimanyu Bajaj
 tags:
@@ -19,7 +19,7 @@ Five critical bugs in PHP, fixed on 17 December in [8.2.37, 8.3.38, 8.4.29, 8.5.
 [the day before](https://www.php.net/archive/2026.php#2026-12-16-1) that they "require either non-default configuration or uncommon setups".
 
 I wanted to know if a plain `php:8.5-apache` container counts, so I pulled 20 official `fpm` and `apache` images, old and new, and read their settings. On its own, none of them
-meets all the conditions of any of the five. Your app, your config or your MySQL server can add what's missing, though.
+meets all the conditions of any of the five. Your app, your config or your MySQL server can add what's missing, though. The Nextcloud and Friendica images [already switch on one of the settings](#wordpress-nextcloud-and-other-app-images).
 
 Upgrade anyway. There are [15 security fixes](https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/) in this release and
 I only looked at what the five critical ones need. I ran no exploits, so none of this proves your server is safe.
@@ -51,6 +51,46 @@ your code for `virtual(`.
 
 As a control, I built an 8.5.13 image with the JIT, server-side includes, a PHP error page and a GBK locale switched on. The same check found all four.
 
+## WordPress, Nextcloud and other app images
+
+Maybe you never pulled `php` yourself and only run an app that's built on it. So on the morning of 18 December I
+[checked 20 of those images too](https://github.com/Abhimanyu9988/showmerit/actions/runs/50254460719), from 11 apps. Nextcloud and Friendica turn the JIT on, which PHP itself leaves off. That's part of what CVE-2026-150691 needs, not all of it.
+
+| App | Tags I checked | PHP inside | JIT |
+| --- | --- | --- | --- |
+| Nextcloud | `latest`, `34-apache`, `fpm` | 8.5.14 | **on** |
+| Nextcloud | `33-apache` | 8.4.29 | **on** |
+| Friendica | `latest`, `fpm` | 8.4.29 | **on** |
+| WordPress, phpMyAdmin | `latest`, `fpm` | 8.3.38 | off |
+| MediaWiki, Backdrop | `latest` | 8.3.38 | off |
+| Drupal | `latest`, `fpm` | 8.5.14 | off |
+| Joomla | `latest`, `php8.4-fpm` | 8.4.29 | off |
+| Matomo | `latest`, `fpm` | 8.4.29 | off |
+| PostfixAdmin | `latest` | 8.4.29 | off |
+| Monica | `latest` | 8.2.37 | off |
+
+Every one of them already has a fixed PHP. They were rebuilt on the afternoon of the release. The container you started last week still has the old one, so ask it:
+
+```bash
+docker exec <container> php -d opcache.enable_cli=1 -r 'echo PHP_VERSION, " JIT ", (opcache_get_status(false)["jit"]["on"] ?? false) ? "on" : "off";'
+```
+
+Don't go by the `opcache.jit` setting alone. In the WordPress image it says `tracing` and the JIT is still off, because its buffer is 0.
+
+JIT on and an old PHP? Pull the new image. If that has to wait, turn the JIT off, which takes care of that one bug and not the other 14:
+
+```bash
+echo "opcache.jit=disable" > zz-jit-off.ini
+docker run -v "$PWD/zz-jit-off.ini:/usr/local/etc/php/conf.d/zz-jit-off.ini:ro" nextcloud
+```
+
+Keep your own options in that command. In Compose, the same line goes under `volumes:`. Then run the check again. Mine said `off`, for Friendica too.
+
+Pulling doesn't always help. `joomla:fpm` still exists, but it was built in September 2021 and has PHP 7.3.30 inside. `joomla:php8.4-fpm` is the current one.
+
+None of the 13 Apache images sends error 400 or 500 to a PHP page or has server-side includes on. WordPress kept its MySQL connection on `utf8mb4` even when I set the server to
+`gb18030`. I had no plugins or extra apps installed, and I didn't go through every app's code for `virtual(`.
+
 ## Two that are easy to miss
 
 **PHP says UTF-8 and the shell says GBK.** I started that control image, which has the GBK locale installed, with `LC_ALL=zh_CN.GBK` and asked PHP for its character set. It said `C.UTF-8`. Then I asked a
@@ -72,7 +112,7 @@ $mysqli->set_charset('utf8mb4');
 Copy [`probe.php`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/php-8-5-14-critical-fixes-default-docker-image/probe.php) to it, open it through the web
 server, and delete it afterwards, because it prints your settings.
 
-Or run the whole comparison. Docker and curl, about 4 minutes:
+Or run the whole comparison of the plain images. Docker and curl, about 4 minutes:
 
 ```bash
 git clone https://github.com/Abhimanyu9988/showmerit
@@ -80,8 +120,8 @@ cd showmerit/labs/php-8-5-14-critical-fixes-default-docker-image
 bash check.sh
 ```
 
-These are the official `fpm` and `apache` images only. I didn't test the Alpine variants, or PHP from Debian, Ubuntu, Red Hat or a
+Both scripts use official `fpm` and `apache` images only. I didn't test the Alpine variants, or PHP from Debian, Ubuntu, Red Hat or a
 hosting panel, and those can come with other defaults. I also didn't check that the fixes work, or what the other ten need. The
-[changelog](https://www.php.net/ChangeLog-8.php#8.5.14) has the whole list. Both runs [gave the same results](https://github.com/Abhimanyu9988/showmerit/actions/runs/50096926555),
+[changelog](https://www.php.net/ChangeLog-8.php#8.5.14) has the whole list. The app images have [their own lab](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/php-8-5-14-wordpress-nextcloud-drupal-images). For the plain ones, both runs [gave the same results](https://github.com/Abhimanyu9988/showmerit/actions/runs/50096926555),
 and the digest of every image is in
 [`evidence/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/php-8-5-14-critical-fixes-default-docker-image/evidence).
