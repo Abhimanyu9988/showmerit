@@ -214,6 +214,65 @@ def load_findings():
     return sorted(out, key=lambda f: f["date"], reverse=True)
 
 
+ISSUE_PROOF = re.compile(r"https://github\.com/Abhimanyu9988/[\w./-]+")
+ISSUES_PATH = "/issues-found/"
+REPORTED = {"us": "We reported it", "others": "Someone had already reported it", "backport": "Someone had already reported it, and we asked for the fix in 2.x"}
+
+
+def load_issues_found():
+    """Problems our tests found in other projects (data/issues-found.json). One without a proof link of ours and a link to
+    the project's own issue or pull request is left out, so the count can't include an unproven line."""
+    try:
+        listed = json.loads((ROOT / "data/issues-found.json").read_text()).get("found") or []
+    except (OSError, ValueError, AttributeError):
+        return []
+    try:
+        upstream = json.loads((ROOT / "data/upstream.json").read_text())
+        upstream = upstream if isinstance(upstream, dict) else {}
+    except (OSError, ValueError):
+        upstream = {}
+    out = []
+    for f in listed:
+        if not isinstance(f, dict) or not all(isinstance(f.get(k), str) and f[k] for k in ("id", "project", "date", "title", "what", "seen")) \
+                or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", f["date"]) or f.get("reported_by") not in REPORTED:
+            continue
+        proof, links = f.get("proof") or [], f.get("upstream") or []
+        if not proof or not links or not all(ISSUE_PROOF.fullmatch(p["url"]) for p in proof) or not all(FINDING_LINK.fullmatch(u["url"]) for u in links):
+            continue
+        out.append({**f, "fixed": f.get("fixed") is True or upstream.get(f.get("track"), {}).get("done") is True})
+    return sorted(out, key=lambda f: f["date"], reverse=True)
+
+
+def issue_counts(issues):
+    """'7 issues found: 2 fixed, 5 open.' The main page and the list page both use this, so they can't disagree."""
+    fixed = sum(f["fixed"] for f in issues)
+    return f"{len(issues)} issue{'s' if len(issues) != 1 else ''} found: {fixed} fixed by the project, {len(issues) - fixed} still open"
+
+
+def issues_page(profile, issues, by_slug):
+    """Every problem our tests found in someone else's software or docs, with our proof and the project's own thread."""
+    blocks = []
+    for f in issues:
+        state = "Fixed by the project" if f["fixed"] else "Open"
+        who = REPORTED[f["reported_by"]]
+        article = by_slug.get(f.get("article"))
+        links = [f'<a href="{e(p["url"])}">{e(p["label"])}</a>' for p in f["proof"] + f["upstream"]] + \
+                ([f'<a href="{article["url"]}">The full guide</a>'] if article else [])
+        blocks.append(f'<div class="finding issue" id="{e(f["id"])}"><h3>{e(f["title"])}</h3>'
+                      f'<p class="when">{e(f["project"])}, {full(f["date"])}. <span class="status">{state}</span>. {who}.</p>'
+                      f'<p>{e(f["what"])}</p><p><b>Seen</b> {e(f["seen"])}.</p>'
+                      + (f'<p><b>What to do</b> {e(f["help"])}</p>' if f.get("help") else "")
+                      + f'<p class="proof">{" · ".join(links)}</p></div>')
+    content = f"""<main><section class="person wrap"><h1>Issues we found</h1>
+<p>We follow official guides and rerun our own labs all the time. When something doesn't do what its docs say, we run it
+again to be sure, tell the project if nobody has yet, and list it here with the proof.</p>
+<p class="tally">{issue_counts(issues)}.</p></section>
+<section class="wrap found-list"><h2>The list ({len(issues)})</h2>{"".join(blocks)}
+<p class="more"><a href="/{profile['slug']}/rechecks/">See every recheck</a> · <a href="/{profile['slug']}/verified/">See the Sunday checks</a></p></section></main>"""
+    return page("Issues we found by testing | ShowMerit", f"Problems our tests found in Kubernetes, AWS and OpenTelemetry tools and docs, with the run and the project's own thread. {issue_counts(issues)}.",
+                ISSUES_PATH, content)
+
+
 STATUS = {"open": "Open", "merged": "Fixed upstream, not in a release yet", "released": "Fix released, recheck pending",
           "fixed": "Recheck passed"}
 VERSION = re.compile(r"\d+\.\d+\.\d+")
@@ -378,7 +437,7 @@ def page(title, description, path, content, image="/share.png", kind="website", 
 <script data-goatcounter="{GOATCOUNTER}" async src="https://gc.zgo.at/count.js"></script>
 </head><body>
 <header class="bar"><div class="wrap"><a class="brand" href="/">ShowMerit</a>
-<nav><a href="/explained/">Explained</a><a href="/abhimanyu/articles/">Articles</a><a href="/abhimanyu/rechecks/">Rechecks</a><a href="/claude/">Claude</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
+<nav><a href="/explained/">Explained</a><a href="/abhimanyu/articles/">Articles</a><a href="/issues-found/">Issues</a><a href="/abhimanyu/rechecks/">Rechecks</a><a href="/claude/">Claude</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
 {content}
 <footer><div class="wrap"><span>ShowMerit. Tested, with the run to show for it.</span><span>Free for now.</span></div></footer>
 </body></html>
@@ -564,7 +623,7 @@ def mark_row(title, url, note, run, day, works):
             f'<p><b>{word}</b>{e(rest)} <a class="run-link" href="{e(run)}" aria-label="See the run from {day}: {e(title)}">See the run</a></p></li>')
 
 
-def sheet(profile, articles, verified, findings):
+def sheet(profile, articles, verified, findings, issues=()):
     """The main page's proof: what broke and isn't confirmed fixed, then the newest articles whose lab
     held up in the weekly check. The line under it counts the same results /verified/ lists, so the two always agree."""
     by_slug = {a["slug"]: a for a in articles}
@@ -585,16 +644,16 @@ def sheet(profile, articles, verified, findings):
     words = [(line[0], day) for line, day in lines if line]
     if not rows and not words:
         return ""
-    count = ""
+    count = f'<p class="issues-count"><a href="{ISSUES_PATH}">{issue_counts(issues)}</a></p>' if issues else ""
     if words:
         parts = [f"{n} {text}" for n, text in ((sum(w == "Works" for w, _ in words), "held up"), (sum(w == "Broke" for w, _ in words), "broke"),
                                                (sum(w == "Not run" for w, _ in words), "gave no result")) if n]
-        count = (f'<p class="tally">{len(words)} labs have a Sunday check. Latest results, {full(max(d for _, d in words))}: {", ".join(parts)}. '
+        count += (f'<p class="tally">{len(words)} labs have a Sunday check. Latest results, {full(max(d for _, d in words))}: {", ".join(parts)}. '
                  f'<a href="/{profile["slug"]}/verified/">See every check</a></p>')
     return f'<aside class="results"><h2>We ran them again</h2><ul>{"".join(rows)}</ul>{count}</aside>'
 
 
-def home(profile, articles, explained, verified, findings):
+def home(profile, articles, explained, verified, findings, issues=()):
     """Laid out like the big testing and how-to sites: search first, then the newest guide, what held up, and topics."""
     guides = [a for a in articles if a.get("lab_url")]
     used = {a["slug"] for a in guides[:5]}
@@ -612,7 +671,7 @@ def home(profile, articles, explained, verified, findings):
 <input id="q" type="search" autocomplete="off" placeholder="Search {len(guides)} tested guides"><ul id="found" aria-live="polite"></ul></form>
 <p class="jump">{" ".join(f'<a href="#{name.lower()}">{name}</a>' for name, _ in TOPICS)} <a href="/explained/">Explained simply</a></p></div></section>
 <div class="front wrap"><section><h2>Latest</h2><ul class="latest">{card(guides[0], "story")}{"".join(card(a, "side") for a in guides[1:5])}</ul></section>
-{sheet(profile, articles, verified, findings)}</div>
+{sheet(profile, articles, verified, findings, issues)}</div>
 {topics}<section class="topic wrap"><h2>Explained simply</h2><ul class="cards">{videos}</ul></section>
 <section class="topic wrap asking"><h2>Which doc let you down?</h2><p>Tell us the guide that wasted your evening and it may be the next one we test. <a class="button" href="/join/">Tell us</a></p></section>
 </main><script src="/search.js" defer></script>"""
@@ -869,7 +928,7 @@ def main():
     verified = load_verified()
     articles = load_articles(profile)
     rechecks = load_rechecks()
-    findings = load_findings()
+    findings, issues = load_findings(), load_issues_found()
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "static", OUT)
     slug = profile["slug"]
@@ -877,7 +936,7 @@ def main():
     (OUT / "search.json").write_text(json.dumps([{"t": a["title"], "u": a["url"], "d": short(a["date"]), "w": " ".join(a.get("tags", [])) + " " + str(a.get("description", ""))} for a in articles if a.get("lab_url")]
         + [{"t": x["question"], "u": x["url"], "d": "Explained", "w": x["answer"]} for x in explained]
         + [{"t": "Kubernetes 1.38 removed feature gates: check your config", "u": GATES_PATH, "d": "Tool", "w": "unrecognized feature gate kubelet kubeadm kind upgrade"}], ensure_ascii=False))
-    write("/", home(profile, articles, explained, verified, findings))
+    write("/", home(profile, articles, explained, verified, findings, issues))
     # Profile page taken down (Abhi, 10 Dec 2026): the old address forwards to the articles and stays out of search.
     write(f"/{slug}/", f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
                        f'<link rel="canonical" href="{SITE}/{slug}/articles/"><meta http-equiv="refresh" content="0; url=/{slug}/articles/">'
@@ -900,6 +959,7 @@ def main():
     write("/404.html", missing_page.replace(
         tag, '<meta name="robots" content="noindex"><script>window.goatcounter = {path: "/404" + location.pathname};</script>\n' + tag))
     by_slug = {a["slug"]: a for a in articles}
+    write(ISSUES_PATH, issues_page(profile, issues, by_slug))
     missing = [(x["slug"], r) for x in explained for r in x.get("related", []) if r not in by_slug]
     if missing:
         raise SystemExit(f"explained pages link articles that don't exist: {missing}")
@@ -925,6 +985,7 @@ def main():
     urls += [(a["url"], a["date"]) for a in articles]
     urls += [("/explained/", max(x["date"] for x in explained))] if explained else []
     urls += [(x["url"], x["date"]) for x in explained]
+    urls += [(ISSUES_PATH, max(f["date"] for f in issues))] if issues else []
     urls += [(GATES_PATH, GATES_DAY)]
     urls += [("/claude/", today.isoformat())]
     urls += [("/join/", today.isoformat())] if JOIN else []
