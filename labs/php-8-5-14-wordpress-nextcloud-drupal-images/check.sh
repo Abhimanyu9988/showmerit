@@ -39,7 +39,7 @@ app_files() { # label, container, folder: things the app itself ships
   row "$1" lines_calling_virtual "$(wc -l <"$OUT/v")"; sed "s|^|$1\t|" "$OUT/v" | cut -c1-300 >>"$OUT/virtual-calls.txt"; }
 apache() { # label, image, extra docker args...
   local l=$1 i=$2 how="its own entrypoint" root port; shift 2
-  port=$(docker image inspect -f '{{range $p,$c := .Config.ExposedPorts}}{{$p}} {{end}}' "$i" | grep -oE '[0-9]+' | head -1); port=${port:-80}
+  port=$(docker run --rm --entrypoint sh "$i" -c 'cat /etc/apache2/ports.conf' | awk '$1=="Listen"{print $2; exit}' | grep -oE '[0-9]+$' || true); port=${port:-80}
   docker run -d --name $N-a --network $N -p 127.0.0.1:8081:$port "$@" "$i" >/dev/null
   if ! up http://127.0.0.1:8081/; then
     echo "-- $l didn't start by itself, last lines:"; docker logs --tail 4 $N-a 2>&1 || true; docker rm -fv $N-a >/dev/null
@@ -95,6 +95,20 @@ SETTLE=60 apache "nextcloud:latest, installed (SQLite)" nextcloud:latest -e SQLI
 echo "opcache.jit=disable" >"$OUT/zz-jit-off.ini"; chmod 644 "$OUT/zz-jit-off.ini"
 apache "nextcloud:latest with zz-jit-off.ini" nextcloud:latest -v "$OUT/zz-jit-off.ini:/usr/local/etc/php/conf.d/zz-jit-off.ini:ro"
 apache "friendica:latest with zz-jit-off.ini" friendica:latest -v "$OUT/zz-jit-off.ini:/usr/local/etc/php/conf.d/zz-jit-off.ini:ro"
+echo "-- the same on a container that already runs, without recreating it: copy the file in, restart"
+jit_off_in_place() { # label, image, extra docker args...
+  local l=$1 i=$2 u=http://127.0.0.1:8081/; shift 2
+  docker run -d --name $N-a --network $N -p 127.0.0.1:8081:80 "$@" "$i" >/dev/null; up $u; sleep 60
+  docker exec -u 0 $N-a sh -c 'mkdir -p /opt/lab && printf "Alias /lab-probe /opt/lab\n<Directory /opt/lab>\nRequire all granted\n</Directory>\n" >/etc/apache2/conf-enabled/zz-lab.conf'
+  docker cp -q probe.php $N-a:/opt/lab/probe.php; docker exec -u 0 $N-a chmod 644 /opt/lab/probe.php; docker restart $N-a >/dev/null; up $u; sleep 5
+  row "$l" jit_before "$(curl -s ${u}lab-probe/probe.php | awk -F'\t' '$1=="jit"{print $2}')"
+  [ "${i%%:*}" != nextcloud ] || row "$l" installed_before "$(docker exec -u www-data $N-a php occ status 2>/dev/null | grep -o 'installed: .*')"
+  docker cp "$OUT/zz-jit-off.ini" $N-a:/usr/local/etc/php/conf.d/; docker restart $N-a; up $u; sleep 5
+  row "$l" jit_after "$(curl -s ${u}lab-probe/probe.php | awk -F'\t' '$1=="jit"{print $2}')"; cli "$l, after" $N-a
+  [ "${i%%:*}" != nextcloud ] || row "$l" installed_after "$(docker exec -u www-data $N-a php occ status 2>/dev/null | grep -o 'installed: .*')"
+  docker rm -fv $N-a >/dev/null; }
+jit_off_in_place "nextcloud:latest, installed, file copied in" nextcloud:latest -e SQLITE_DATABASE=nc -e NEXTCLOUD_ADMIN_USER=admin -e NEXTCLOUD_ADMIN_PASSWORD=lab-only-Pass1 -e NEXTCLOUD_TRUSTED_DOMAINS=127.0.0.1
+jit_off_in_place "friendica:latest, file copied in" friendica:latest
 for i in nextcloud:latest friendica:latest; do echo "-- where $i sets it:"; docker run --rm --entrypoint sh $i -c 'grep -rnE "^ *opcache.jit" /usr/local/etc/php/' | sed "s|^|$i |" | tee -a "$OUT/jit-lines.txt"; done
 
 echo "== 5. WordPress on a MySQL server whose default is gb18030"
