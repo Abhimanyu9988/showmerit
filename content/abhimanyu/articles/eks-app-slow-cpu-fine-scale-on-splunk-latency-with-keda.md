@@ -29,7 +29,7 @@ Here is how it works, and how to build it yourself.
 > - **What you get:** an EKS Deployment whose replica count follows request latency, not CPU.
 > - **The trick:** the app exposes `app_request_latency_ms`, the Splunk OpenTelemetry Collector sends it to Splunk Observability Cloud, and KEDA feeds that value into an HPA.
 > - **The proof:** before, replicas stayed at `1`; after, they went `1 -> 5` under load and back to `1` after load stopped.
-> - **Time and cost:** the README estimates about `40` minutes and well under `1 USD`; my recorded reproduced-and-fixed run took `31.3` minutes.
+> - **Time and cost:** about `40` minutes and well under `1 USD`, my estimate from the README.
 
 ## Why CPU autoscaling misses this slow EKS service
 
