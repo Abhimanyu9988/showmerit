@@ -81,7 +81,7 @@ RUN echo "ErrorDocument 400 /error.php" > /var/www/html/.htaccess && echo "Error
 RUN printf '<?php\nvirtual("/part.php");\n$x->virtual(1);\n' > /var/www/html/index.php
 D
 apache "control: everything on" $N-control
-apache "control: plain php:8.5.14-apache" php:8.5.14-apache
+pull php:8.5.14-apache; apache "control: plain php:8.5.14-apache" php:8.5.14-apache
 
 echo "== 2. App images with Apache, as they come"
 for i in $APACHE; do pull "$i" || continue; apache "$i" "$i"; case $i in nextcloud:*|friendica:*|wordpress:latest) continue;; esac; docker rmi -f "$i" >/dev/null 2>&1 || true; done
