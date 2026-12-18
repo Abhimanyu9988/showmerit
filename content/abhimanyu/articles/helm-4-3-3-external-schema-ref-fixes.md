@@ -62,6 +62,8 @@ You can get past the error with one flag, and the flag turns off every check the
 other ways out too, on four Helm versions and three charts people are stuck on right now. Copying the schema into the
 chart fixed all three, and Helm went back to catching bad values.
 
+*Updated 19 December 2026: if you're here for Dagster, upgrade the chart to 1.13.35 and take the skip flag out. They [put the definitions in the schema](https://github.com/dagster-io/dagster/pull/34557) and it [renders on 4.3.3 again](https://github.com/Abhimanyu9988/showmerit/actions/runs/50406717568). Still waiting on immich and authelia.*
+
 **TL;DR**
 - **Who gets this:** anyone on Helm **4.3.3** or **3.22.2**, or Argo CD **3.6.6**, with a chart whose `values.schema.json`
   has a `$ref` to another file or a URL.
