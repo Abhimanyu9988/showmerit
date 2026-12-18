@@ -38,7 +38,9 @@ On an eligible plan, select GPT-6.3 Astra from the model list in ChatGPT. If you
 
 ## Can GPT-6.3 Astra watch a video?
 
-Yes, if your account has the feature, which OpenAI calls Video Understanding. OpenAI lists it for Plus, Pro, Business and Enterprise plans, in Work and Codex. Select GPT-6.3 Astra, attach an MP4 or WebM video of up to 512 MB that you have permission to share, and ask your question. It doesn't work in Temporary Chat. OpenAI says it may inspect only parts of a recording and can miss brief events, fast motion or small text, so check anything important against the video itself.
+Yes, if your account has Video Understanding. That is OpenAI's name for it, and OpenAI lists it for Plus, Pro, Business and Enterprise plans, in Work and Codex. Pick GPT-6.3 Astra, attach the video and ask your question. The file has to be MP4 or WebM, 512 MB at most, and one you have permission to share. It doesn't work in Temporary Chat.
+
+OpenAI says it may look at only parts of the video, and that it can miss small text or things that happen fast. So check anything important against the video itself.
 
 ## Should I trust what Astra tells me?
 
