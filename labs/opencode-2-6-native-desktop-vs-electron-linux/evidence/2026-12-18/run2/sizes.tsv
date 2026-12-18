@@ -1,0 +1,16 @@
+file	old bytes	new bytes	change %
+opencode-desktop-linux-aarch64.rpm	221042789	166126451	-24.8
+opencode-desktop-linux-amd64.deb	261722760	161131556	-38.4
+opencode-desktop-linux-arm64.AppImage	328226695	194042376	-40.9
+opencode-desktop-linux-arm64.deb	251018300	149448176	-40.5
+opencode-desktop-linux-x86_64.AppImage	329089851	199404024	-39.4
+opencode-desktop-linux-x86_64.rpm	231106473	170993348	-26.0
+opencode-desktop-mac-arm64.app.tar.gz	315408188	-	-
+opencode-desktop-mac-arm64.dmg	348380860	184144996	-47.1
+opencode-desktop-mac-arm64.zip	315527741	184843345	-41.4
+opencode-desktop-mac-x64.app.tar.gz	322678491	-	-
+opencode-desktop-mac-x64.dmg	357725083	193680177	-45.9
+opencode-desktop-mac-x64.zip	322801592	194349752	-39.8
+opencode-desktop-win-arm64.exe	264489928	161378696	-39.0
+opencode-desktop-win-x64.exe	277937808	172747656	-37.8
+

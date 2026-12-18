@@ -1,0 +1,37 @@
+release v2.5.1	published	2026-12-09T20:39:51Z
+release v2.5.1	prerelease	false
+release v2.6.4	published	2026-12-18T11:30:33Z
+release v2.6.4	prerelease	false
+v2.5.1	deb_sha256	sha256:9c0b7bb8da25c628a7dec41779d242b0fc330a6577238e29d382eb636324d3f2
+v2.5.1	deb_bytes	261722760
+v2.5.1	unpacked_bytes	827260753
+v2.5.1	electron_files	60
+v2.5.1	deb_names_libxkbcommon-x11-0	no
+v2.6.4	deb_sha256	sha256:a78c13757363e961c85a11ca5550fae7ded5f4aa62de9b7a8b9ec9a910b2c011
+v2.6.4	deb_bytes	161131556
+v2.6.4	unpacked_bytes	478775114
+v2.6.4	electron_files	0
+v2.6.4	deb_names_libxkbcommon-x11-0	no
+clean ubuntu:24.04	x11	PKG after apt install, libxkbcommon-x11-0: not installed
+clean ubuntu:24.04	x11	RESULT after apt install: no window in 40 s
+clean ubuntu:24.04	x11	MSG libxkbcommon-x11.so.0 could not be loaded
+clean ubuntu:24.04	x11	RESULT with libxkbcommon-x11-0 added: window
+clean ubuntu:24.04	x11	RESULT with a software graphics driver added too: window
+clean ubuntu:26.04	x11	PKG after apt install, libxkbcommon-x11-0: not installed
+clean ubuntu:26.04	x11	RESULT after apt install: no window in 40 s
+clean ubuntu:26.04	x11	MSG libxkbcommon-x11.so.0 could not be loaded
+clean ubuntu:26.04	x11	RESULT with libxkbcommon-x11-0 added: window
+clean ubuntu:26.04	x11	RESULT with a software graphics driver added too: window
+clean debian:13	x11	PKG after apt install, libxkbcommon-x11-0: not installed
+clean debian:13	x11	RESULT after apt install: no window in 40 s
+clean debian:13	x11	MSG libxkbcommon-x11.so.0 could not be loaded
+clean debian:13	x11	RESULT with libxkbcommon-x11-0 added: window
+clean debian:13	x11	RESULT with a software graphics driver added too: window
+installed	version	2.5.1
+installed	version	2.6.4
+verdict	2.5.1 opened a window in every round	yes
+verdict	2.6.4 opened a window in every round	yes
+verdict	window_pss_mb: every 2.6.4 round below every 2.5.1 round	yes
+verdict	server_pss_mb: every 2.6.4 round below every 2.5.1 round	no
+verdict	all_pss_mb: every 2.6.4 round below every 2.5.1 round	yes
+
