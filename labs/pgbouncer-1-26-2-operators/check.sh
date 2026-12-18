@@ -37,8 +37,8 @@ read_pooler() { # label, namespace, pod label, container
 newest_fixed() { # label, repository, tag pattern
   local l=$1 t v n=0 best=""; local tags; tags=$(skopeo list-tags "docker://$2" 2>/dev/null | python3 -c 'import sys,json;print("\n".join(json.loads(sys.stdin.read() or "{}").get("Tags",[])))' | grep -E "$3" | sort -V | tail -3)
   BEST=""
-  [ -n "$tags" ] || { if skopeo list-tags "docker://$2" 2>&1 | grep -qiE 'unauthorized|denied|forbidden|not supported|40[1345]|no longer available'; then row "$l" "newest tags" "this registry doesn't let anyone list them"
-    else skopeo list-tags "docker://$2" 2>&1 | tail -2; row "$l" "newest tags" "could not list"; FAIL=1; fi; return; }
+  [ -n "$tags" ] || { local e; e=$(skopeo list-tags "docker://$2" 2>&1 | tail -2); if grep -qiE 'unauthorized|denied|forbidden|not supported|40[1345]|no longer available' <<<"$e"; then row "$l" "newest tags" "this registry doesn't let anyone list them"
+    else echo "$e"; row "$l" "newest tags" "could not list"; FAIL=1; fi; return; }
   for t in $tags; do docker pull -q "$2:$t" >/dev/null 2>&1 || { row "$l" "tag $t" "could not pull"; FAIL=1; continue; }
     v=""; for p in pgbouncer /usr/bin/pgbouncer /usr/sbin/pgbouncer /opt/pgbouncer/pgbouncer /bin/pgbouncer; do v=$(docker run --rm --entrypoint "$p" "$2:$t" --version 2>/dev/null | grep -oiE 'pgbouncer [0-9.]+' | head -1 | cut -d' ' -f2); [ -n "$v" ] && break; done
     row "$l" "tag $t" "PgBouncer ${v:-unknown}"

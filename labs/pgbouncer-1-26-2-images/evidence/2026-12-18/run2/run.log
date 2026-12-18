@@ -1,4 +1,4 @@
-start 2026-12-18T12:02:23Z
+start 2026-12-18T12:17:56Z
 == 1. Images people pull by hand
 Docker Hub edoburu/pgbouncer:latest	image	edoburu/pgbouncer:latest
 Docker Hub edoburu/pgbouncer:latest	pgbouncer	1.26.2
@@ -89,7 +89,7 @@ Alpine 3.25	1.26.2 CVEs in Alpine's fix list	0
 Alpine edge	package	1.26.2-r0
 Alpine edge	verdict	1.26.2 or newer
 Alpine edge	1.26.2 CVEs in Alpine's fix list	0
-versions read 2026-12-18T12:04:21Z
+versions read 2026-12-18T12:20:20Z
 == 4. Settings a hand-started container really runs with (SHOW CONFIG)
 PgBouncer's own defaults	auth_type	md5
 PgBouncer's own defaults	auth_query	SELECT rolname, CASE WHEN rolvaliduntil < now() THEN NULL ELSE rolpassword END FROM pg_authid WHERE rolname=$1 AND rolcanlogin
@@ -115,5 +115,7 @@ pgbouncer/pgbouncer, database address only	max_prepared_statements	200
 pgbouncer/pgbouncer, database address only	log_connections	1
 pgbouncer/pgbouncer, database address only	max_packet_size	2147483647
 pgbouncer/pgbouncer, database address only	admin_users	postgres
-end 2026-12-18T12:04:40Z
+== 5. Does roles.sql find the roles it should? (four made-up roles, two of them fine)
+roles.sql	finds	lab_expired|expired 2026-01-01 lab_nopassword|no password
+end 2026-12-18T12:20:41Z
 errors: 0

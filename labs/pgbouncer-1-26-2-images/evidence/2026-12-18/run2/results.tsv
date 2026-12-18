@@ -109,3 +109,4 @@ pgbouncer/pgbouncer, database address only	max_prepared_statements	200
 pgbouncer/pgbouncer, database address only	log_connections	1
 pgbouncer/pgbouncer, database address only	max_packet_size	2147483647
 pgbouncer/pgbouncer, database address only	admin_users	postgres
+roles.sql	finds	lab_expired|expired 2026-01-01 lab_nopassword|no password
