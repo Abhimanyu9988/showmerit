@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # bjw-s-labs/helm-charts#722: a chart of your own that depends on the `common` library and copied app-template's one-line
-# values.schema.json ("$ref" to a URL) stops on Helm 4.3.3 and 3.22.2. The app-template PACKAGE already has the whole schema in
-# one file. Does that file fix such a chart, with the same manifest, and does it still refuse a wrong value?
+# values.schema.json ("$ref" to a URL) stops on Helm 4.3.3 and 3.22.2. The published `common` PACKAGE already has the whole schema in
+# one file, and so does app-template's. Does that file fix such a chart, with the same manifest, and does it still refuse a wrong value?
 # Renders only, installs nothing. Needs Linux x86-64, curl and python3.
 set -uo pipefail
 cd "$(dirname "$0")"; OUT=${OUT:-evidence/local}; mkdir -p "$OUT" bin; rm -rf work; mkdir -p work/released work/fixed work/pkg
@@ -64,7 +64,9 @@ t() { local v=$1; shift; "bin/$v" template app "$@" -f work/values.yaml --kube-v
 why() { grep -E 'external schema|got|additional|not allowed|rror' "$1" | head -1 | sed -E 's/^ *//' | cut -c1-200; }
 {
 echo "schema in Git, app-template-$V: $(tr -d '\n ' < work/git.schema.json)"
-cp -r $M work/fixed/; cp $A/values.schema.json work/fixed/mychart/     # the file from the package, nothing else
+cp -r $M work/fixed/     # the fix: the schema file inside the `common` package that `helm dependency build` already downloaded
+(cd work/fixed/mychart && ls charts && tar -xzOf charts/common-$V.tgz common/values.schema.json > values.schema.json)
+cmp work/fixed/mychart/values.schema.json $A/values.schema.json && echo "same file in the common and app-template packages"
 F=work/fixed/mychart; R=work/released/mychart
 for pair in "v3.22.1 v3.22.2" "v4.3.2 v4.3.3" "v4.3.2 $NEW"; do
   set -- $pair; old=$1; new=$2
@@ -79,6 +81,4 @@ for pair in "v3.22.1 v3.22.2" "v4.3.2 v4.3.3" "v4.3.2 $NEW"; do
 done
 echo "app-template package itself:"
 for v in v3.22.2 "$NEW"; do t $v $A > /dev/null 2> work/e && echo "  $v: renders" || echo "  $v: FAILS, $(why work/e)"; done
-echo "one command for the file:"
-bin/$NEW pull oci://ghcr.io/bjw-s-labs/helm/app-template --version $V -d work > /dev/null 2>&1; tar -xzOf work/app-template-$V.tgz app-template/values.schema.json | cmp - $A/values.schema.json && echo "  helm pull + tar -xzOf gives the same file"
 } 2>&1 | tee "$OUT/summary.txt"
