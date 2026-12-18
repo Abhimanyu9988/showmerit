@@ -7,7 +7,7 @@ The [profile Microsoft published](../dirty-wrap-seccomp-profile) refuses the cal
 
 ```bash
 # on the node; any container that runs with RuntimeDefault and has no added capabilities (on k3s: sudo k3s crictl)
-sudo crictl inspect <container-id> | python3 make_profile.py > no-ktls.json
+sudo crictl inspect <container-id> | python3 make_profile.py > runtime-default-no-ktls.json
 ```
 
 Normal calls only, no exploit code, and it doesn't show whether the bug or the kernel fix works.
