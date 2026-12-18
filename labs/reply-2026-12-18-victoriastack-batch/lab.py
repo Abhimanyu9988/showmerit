@@ -52,8 +52,8 @@ def arrived():
         t = get("http://localhost:8428/api/v1/query?" + urllib.parse.urlencode({"query": 'count(last_over_time({"service.name"="%s"}[10m]))' % s}))
         try: r[f"metrics series {s}"] = int(json.loads(t)["data"]["result"][0]["value"][1])
         except Exception: r[f"metrics series {s}"] = 0
-        r[f"logs {s}"] = int(logsql(9428, '_time:15m {"service.name"="%s"} | stats count() n' % s).get("n", 0))
-        r[f"spans {s}"] = int(logsql(10428, '_time:15m {"resource_attr:service.name"="%s"} | stats count() n' % s).get("n", 0))
+        r[f"logs {s}"] = int(logsql(9428, '_time:20m {"service.name"="%s"} | stats count() n' % s).get("n", 0))
+        r[f"spans {s}"] = int(logsql(10428, '_time:20m {"resource_attr:service.name"="%s"} | stats count() n' % s).get("n", 0))
     return r
 
 def watch(seconds, peak, cap):
@@ -101,13 +101,20 @@ for case in ("batch", "moved", "sized"):
     p = subprocess.Popen(["docker", "run", "--rm", "--network", "vs_default", TG, "traces", "--otlp-http", "--otlp-endpoint=otelcol:4318", "--otlp-insecure",
         "--batch=false", "--workers=4", "--rate=15", "--duration=50s", f"--service={name}", "--allow-export-failures"], stdout=open(f"{OUT}/{case}-telemetrygen.log", "w"), stderr=subprocess.STDOUT)
     watch(10, peak, cap); sh(*COMPOSE, "stop", "vmstack"); watch(30, peak, cap); sh(*COMPOSE, "start", "vmstack")
-    p.wait(timeout=240); R["3 drained after s"] = drained(); time.sleep(15)
+    p.wait(timeout=240); R["3 drained after s"] = drained()
+    # a request waiting for its next retry (up to 30 s apart) isn't in queue_size, so wait until the count stands still for 75 s
+    t0 = time.time(); last, since = None, time.time()
+    while time.time() - since < 75 and time.time() - t0 < 240:
+        n = logsql(10428, '_time:20m {"resource_attr:service.name"="%s"} | stats count() n' % name).get("n")
+        if n != last: last, since = n, time.time()
+        time.sleep(3)
+    R["3 last span arrived after s"] = round(since - t0)
     a = own()
     log = open(f"{OUT}/{case}-telemetrygen.log").read()
     R["3 load, 30 s off: traces queue peak"] = peak.get("otlp_http/vtraces"); R["3 traces queue capacity"] = cap.get("otlp_http/vtraces")
     R["3 failed or refused"] = bad(b, a)
-    R["3 spans the app made"] = sum(int(x) for x in re.findall(r'"traces": (\d+)', log)) or log[-400:]
-    R["3 spans in VictoriaTraces"] = logsql(10428, '_time:15m {"resource_attr:service.name"="%s"} | stats count() n, count_uniq(span_id) uniq' % name)
+    R["3 traces the app made (2 spans each)"] = sum(int(x) for x in re.findall(r'"traces": (\d+)', log)) or log[-400:]
+    R["3 spans in VictoriaTraces"] = logsql(10428, '_time:20m {"resource_attr:service.name"="%s"} | stats count() n, count_uniq(span_id) uniq' % name)
     clog = sh("docker", "logs", "vs-otelcol-1"); open(f"{OUT}/{case}-collector.log", "w").write(clog[:15000])
     R["4 deprecation warning lines"] = len([l for l in clog.splitlines() if "deprecated" in l.lower() and "batch" in l.lower()])
     R["4 other warnings at start"] = sorted({l.split("\t", 1)[1][:230] for l in clog.splitlines()[:40] if "\twarn\t" in l and "\t" in l})
