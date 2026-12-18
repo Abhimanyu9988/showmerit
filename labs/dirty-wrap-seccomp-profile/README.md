@@ -27,6 +27,6 @@ THROWAWAY_VM=1 bash check.sh   # only on a VM you will delete: it installs k3s a
 - `tls` stayed loaded the whole time. On one of the two machines `mlx5_core`, the Mellanox driver, was loaded at the end too.
 
 Not tested: AKS, EKS or GKE nodes, ARM64, 32-bit programs, privileged pods (seccomp doesn't apply to them), and Microsoft's second version for pods that use
-`RuntimeDefault`. This profile allows everything it doesn't name, so it is looser than `RuntimeDefault`.
+`RuntimeDefault`. This profile allows everything it doesn't name, so it is looser than `RuntimeDefault`. A way to keep both: [`dirty-wrap-runtime-default-no-ktls`](../dirty-wrap-runtime-default-no-ktls).
 
 The evidence files were copied from the job log.
