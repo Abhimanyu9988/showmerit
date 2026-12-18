@@ -273,3 +273,5 @@ code { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
 #gate-result ul { margin: 0 0 8px; padding-left: 20px; }
 #gate-result a, #gates code { overflow-wrap: anywhere; }
 #gates tr:target { background: var(--faint); }
+.fix-alert { margin: 16px 0 0; padding: 4px 0 0; max-width: 40em; }
+.fix-alert .note { margin: 4px 0 0; }

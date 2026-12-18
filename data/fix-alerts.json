@@ -1,0 +1,17 @@
+{
+ "_about": "Bugs people can wait for on /fixed-yet/. One email each when the fix is out (join/app.py, action 'fixed'), then the address is deleted. 'watch' is read by tools/fix_alerts.py; a fix it can't see is entered by hand as \"fixed\": {\"date\", \"text\", \"url\"}. Only official sources.",
+ "alerts": [
+  {
+   "id": "dirty-wrap-ubuntu",
+   "name": "Dirty Wrap on Ubuntu",
+   "title": "Dirty Wrap on Ubuntu (CVE-2026-145930)",
+   "what": "A bug in the Linux kernel that lets a normal user become root.",
+   "waiting_for": "Ubuntu's fixed kernels for 22.04, 24.04 and 26.04, including the ones for AWS and Azure",
+   "since": "2026-12-16",
+   "url": "https://ubuntu.com/security/CVE-2026-145930",
+   "url_label": "Ubuntu's own page for this bug",
+   "watch": {"ubuntu": "CVE-2026-145930", "packages": ["linux", "linux-aws", "linux-azure"], "releases": {"jammy": "22.04", "noble": "24.04", "resolute": "26.04"}},
+   "do": "Update, reboot, and replace old Kubernetes nodes. If you blocked the tls module, delete /etc/modprobe.d/dirtywrap.conf afterwards."
+  }
+ ]
+}
