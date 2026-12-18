@@ -1,0 +1,15 @@
+version  case                           lost of accepted, per repeat
+0.165.0  small-grpc-batch               0 of 8000   0 of 8000
+0.165.0  small-grpc-no-batch            0 of 8000   0 of 8000
+0.165.0  8-mb-grpc-batch                8000 of 8000   8000 of 8000
+0.165.0  8-mb-grpc-batch-backend-64-mib 0 of 8000   0 of 8000
+0.165.0  article-http-batch             0 of 100000   0 of 100000
+0.165.0  article-http-no-batch          0 of 100000   0 of 100000
+0.165.0  article-grpc-max-bytes         0 of 100000   0 of 100000
+0.167.0  small-grpc-batch               0 of 8000   0 of 8000
+0.167.0  small-grpc-no-batch            0 of 8000   0 of 8000
+0.167.0  8-mb-grpc-batch                8000 of 8000   8000 of 8000
+0.167.0  8-mb-grpc-batch-backend-64-mib 0 of 8000   0 of 8000
+0.167.0  article-http-batch             0 of 100000   0 of 100000
+0.167.0  article-http-no-batch          0 of 100000   0 of 100000
+0.167.0  article-grpc-max-bytes         0 of 100000   0 of 100000
