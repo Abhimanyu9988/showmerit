@@ -18,6 +18,9 @@ def source(**changed):
                                       for (p, r), (s, d) in rows.items() if p == n]} for n in names]}
 
 
+f.print = lambda *_, **__: None          # the checks below trigger its warnings on purpose, so keep them out of the build's log
+
+
 def alert():
     return {"id": "x", "name": "X on Ubuntu", "title": "X", "url": "https://ubuntu.com/security/CVE-2026-10001", "watch": WATCH, "do": "Reboot."}
 
