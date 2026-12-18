@@ -37,7 +37,7 @@ read_pooler() { # label, namespace, pod label, container
 newest_fixed() { # label, repository, tag pattern
   local l=$1 t v n=0 best=""; local tags; tags=$(skopeo list-tags "docker://$2" 2>/dev/null | python3 -c 'import sys,json;print("\n".join(json.loads(sys.stdin.read() or "{}").get("Tags",[])))' | grep -E "$3" | sort -V | tail -3)
   BEST=""
-  [ -n "$tags" ] || { if skopeo list-tags "docker://$2" 2>&1 | grep -qiE 'unauthorized|denied|forbidden|not supported|40[1345]'; then row "$l" "newest tags" "this registry doesn't let anyone list them"
+  [ -n "$tags" ] || { if skopeo list-tags "docker://$2" 2>&1 | grep -qiE 'unauthorized|denied|forbidden|not supported|40[1345]|no longer available'; then row "$l" "newest tags" "this registry doesn't let anyone list them"
     else skopeo list-tags "docker://$2" 2>&1 | tail -2; row "$l" "newest tags" "could not list"; FAIL=1; fi; return; }
   for t in $tags; do docker pull -q "$2:$t" >/dev/null 2>&1 || { row "$l" "tag $t" "could not pull"; FAIL=1; continue; }
     v=""; for p in pgbouncer /usr/bin/pgbouncer /usr/sbin/pgbouncer /opt/pgbouncer/pgbouncer /bin/pgbouncer; do v=$(docker run --rm --entrypoint "$p" "$2:$t" --version 2>/dev/null | grep -oiE 'pgbouncer [0-9.]+' | head -1 | cut -d' ' -f2); [ -n "$v" ] && break; done
@@ -70,6 +70,7 @@ Y
 sleep 8; done
 read_pooler "CloudNativePG" cnpg cnpg.io/poolerName=db-pooler pgbouncer
 row "CloudNativePG" chart "$(helm -n cnpg list -o json | python3 -c 'import sys,json;d=json.load(sys.stdin)[0];print(d["chart"],d["app_version"])')"
+row "CloudNativePG" "which-version.sh says" "$(bash which-version.sh | grep "^cnpg " | paste -sd'|' -)"
 login "CloudNativePG" before cnpg db-pooler app app db-app password
 newest_fixed "CloudNativePG" ghcr.io/cloudnative-pg/pgbouncer '^1\.[0-9]+\.[0-9]+$'
 if [ -n "$BEST" ]; then kubectl -n cnpg patch pooler db-pooler --type merge -p "{\"spec\":{\"pgbouncer\":{\"image\":\"$BEST\"}}}"
@@ -95,6 +96,7 @@ Y
 sleep 8; done
 read_pooler "Zalando" zal application=db-connection-pooler connection-pooler
 row "Zalando" chart "$(helm -n zal list -o json | python3 -c 'import sys,json;d=json.load(sys.stdin)[0];print(d["chart"],d["app_version"])')"
+row "Zalando" "which-version.sh says" "$(bash which-version.sh | grep "^zal " | paste -sd'|' -)"
 login "Zalando" before zal acid-db-pooler app app app.acid-db.credentials.postgresql.acid.zalan.do password
 newest_fixed "Zalando" ghcr.io/zalando/postgres-operator/pgbouncer '^v?[0-9]+\.[0-9]+\.[0-9]+$'
 if [ -n "$BEST" ]; then kubectl -n zal patch postgresql acid-db --type merge -p "{\"spec\":{\"connectionPooler\":{\"dockerImage\":\"$BEST\"}}}"
@@ -107,6 +109,7 @@ helm install pop percona/pg-operator -n per --create-namespace --wait --timeout 
 helm install pdb percona/pg-db -n per --set 'instances[0].name=i1,instances[0].replicas=1,instances[0].dataVolumeClaimSpec.accessModes[0]=ReadWriteOnce,instances[0].dataVolumeClaimSpec.resources.requests.storage=1Gi' --set proxy.pgBouncer.replicas=1 --set pmm.enabled=false >/dev/null || FAIL=1
 read_pooler "Percona" per postgres-operator.crunchydata.com/role=pgbouncer pgbouncer
 row "Percona" chart "$(helm -n per list -o json | python3 -c 'import sys,json;print(", ".join(sorted(d["chart"]+" "+d["app_version"] for d in json.load(sys.stdin))))')"
+row "Percona" "which-version.sh says" "$(bash which-version.sh | grep "^per " | paste -sd'|' -)"
 login "Percona" before per pdb-pg-db-pgbouncer pdb-pg-db pdb-pg-db pdb-pg-db-pguser-pdb-pg-db password
 newest_fixed "Percona" docker.io/percona/percona-pgbouncer '^1\.[0-9]+\.[0-9]+(-[0-9]+)?$'
 if [ -n "$BEST" ]; then helm upgrade pdb percona/pg-db -n per --reuse-values --set proxy.pgBouncer.image="$BEST" >/dev/null || FAIL=1
@@ -135,6 +138,7 @@ Y
 sleep 8; done
 read_pooler "Crunchy" cru postgres-operator.crunchydata.com/role=pgbouncer pgbouncer
 row "Crunchy" chart "$(helm -n cru list -o json | python3 -c 'import sys,json;d=json.load(sys.stdin)[0];print(d["chart"],d["app_version"])')"
+row "Crunchy" "which-version.sh says" "$(bash which-version.sh | grep "^cru " | paste -sd'|' -)"
 login "Crunchy" before cru db-pgbouncer db db db-pguser-db password
 newest_fixed "Crunchy" registry.developers.crunchydata.com/crunchydata/crunchy-pgbouncer '^ubi9-1\.[0-9]+-[0-9]+$'
 if [ -n "$BEST" ]; then kubectl -n cru patch postgrescluster db --type merge -p "{\"spec\":{\"proxy\":{\"pgBouncer\":{\"image\":\"$BEST\"}}}}"

@@ -130,6 +130,9 @@ printf '[databases]\n* = host=db\n[pgbouncer]\nlisten_addr=*\nlisten_port=6432\n
 ARGS=/min.ini show "PgBouncer's own defaults" edoburu/pgbouncer:latest 6432 --entrypoint pgbouncer -v "$W/min.ini:/min.ini:ro" --user 70
 show "edoburu/pgbouncer, database address only" edoburu/pgbouncer:latest 5432 -e DATABASE_URL=postgres://postgres:labonly@db/postgres
 show "pgbouncer/pgbouncer, database address only" pgbouncer/pgbouncer:latest 6432 -e DATABASES_HOST=db -e DATABASES_USER=postgres -e DATABASES_PASSWORD=labonly
+echo "== 5. Does roles.sql find the roles it should? (four made-up roles, two of them fine)"
+docker exec -i $N-db psql -U postgres -qc "create role lab_ok login password 'x'; create role lab_expired login password 'x' valid until '2026-01-01'; create role lab_nopassword login; create role lab_group nologin"
+row "roles.sql" finds "$(docker exec -i $N-db psql -U postgres -At <roles.sql | paste -sd' ' -)"
 date -u +"end %FT%TZ"
 sort -u "$OUT/images.txt" -o "$OUT/images.txt"
 echo "errors: $FAIL"; exit $FAIL
