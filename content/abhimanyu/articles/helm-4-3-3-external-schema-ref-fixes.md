@@ -68,7 +68,7 @@ chart fixed all three, and Helm went back to catching bad values.
 - **Your chart:** copy the definitions into the schema. [A small script](#fix-it-in-your-chart) does it. Validation stays on.
 - **Somebody else's chart:** `--skip-schema-validation` (in Argo CD, `skipSchemaValidation: true`) gets you moving today.
   Take it out when the fixed chart ships.
-- **Your schema is only a link to bjw-s `common`:** the whole schema is already in the package Helm downloads, checked for `common` 5.2.0 to 5.4.0.
+- **Your schema is only a link to bjw-s `common`:** the whole schema is already in the package Helm downloads, checked for `common` 5.2.0, 5.2.1, 5.3.0 and 5.4.0.
   [One `tar` command](#built-on-bjw-s-common-the-schema-is-already-on-your-disk) puts it in place.
 - **What skipping costs:** with the flag on, a typo (`replicaz: 2`) in the immich chart rendered with no message, and the manifest stayed at 1 replica.
 - **Moving the file next to the schema doesn't help.** That failed on all four Helm versions, old ones included.
