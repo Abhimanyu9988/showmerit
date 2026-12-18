@@ -71,9 +71,9 @@ $3}" "$IMAGE" jobmanager
   echo "end - $(date +%s.%1N)" >> "$d/losses.txt"
   get "/jobs/$JID" | jq -c '{state, timestamps}' > "$d/job.json"
   kill $W 2>/dev/null || true; docker logs otel > "$d/otel.log" 2>&1
-  docker logs flink-jobmanager 2>&1 | grep -E "Job .* switched from state" | sed -E 's/ \[.*(switched)/ \1/' | cut -c1-120 > "$d/states.txt" || true
+  docker logs flink-jobmanager 2>&1 | grep -E "Job .* switched from state" | sed -E 's/ \[.*(switched)/ \1/' | cut -c1-200 > "$d/states.txt" || true
   docker run --rm -v "$d:/out" --entrypoint chmod alpine -R a+r /out 2>/dev/null || true
-  python3 analyze.py "$d" | tee "$d/result.txt"
+  python3 analyze.py "$d" | tee "$OUT/$name-result.txt"; cp "$d/states.txt" "$OUT/$name-states.txt"; cp "$d/losses.txt" "$OUT/$name-losses.txt"
 }
 T='metrics.job.status.enable: [CURRENT_TIME, TOTAL_TIME]'
 echo "== 2. Flink 1.20, TOTAL_TIME on";  arm f1-total   flink:1.20-java17 "$T"
