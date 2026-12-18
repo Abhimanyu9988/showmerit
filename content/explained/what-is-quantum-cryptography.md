@@ -45,3 +45,5 @@ It may be. Apple put it in iMessage, starting with iOS 17.4. It also added quant
 ## What should I do now?
 
 Stay calm, and keep your phone and your browser updated. Apple delivered these protections in system updates.
+
+Read next: [Can a wallet app catch a swapped Bitcoin address?](/explained/can-a-wallet-app-catch-a-swapped-bitcoin-address/)

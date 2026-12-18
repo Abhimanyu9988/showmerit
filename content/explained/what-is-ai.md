@@ -37,3 +37,5 @@ Today's popular chatbots are built on large language models, which play a guessi
 ## Is AI always right?
 
 No. AI can sound very sure and still be wrong, so double-check anything important before you rely on it.
+
+Read next: [What is Claude Duet?](/explained/what-is-claude-duet/) and [What is GPT-6.3 Astra?](/explained/what-is-gpt-6-3-astra/)
