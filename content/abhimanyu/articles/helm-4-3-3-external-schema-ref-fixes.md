@@ -200,7 +200,7 @@ It also copies from a file next to the schema, which is how I fixed the `sibling
 ### Built on bjw-s `common`? The schema is already on your disk
 
 *Added 18 December 2026.* Is your `values.schema.json` one line, a link to the [bjw-s `common` library](https://github.com/bjw-s-labs/helm-charts)'s
-schema on GitHub? [Somebody asked there](https://github.com/bjw-s-labs/helm-charts/issues/722) what to do with those charts now.
+schema on GitHub? [Somebody asked the library's authors](https://github.com/bjw-s-labs/helm-charts/issues/722) what to do with those charts now.
 You don't need the script above. Helm already downloads the `common` package, and the whole schema is in it.
 
 This replaces your schema file, so only do it if the link is all you have in there:
@@ -208,17 +208,17 @@ This replaces your schema file, so only do it if the link is all you have in the
 ```bash
 helm dependency build mychart/
 cd mychart
-ls charts/        # your version of common, 5.4.0 here
+ls charts/        # shows your version of common: use it instead of 5.4.0 below
 tar -xzOf charts/common-5.4.0.tgz common/values.schema.json > new.json && mv new.json values.schema.json
 ```
 
-My small test chart rendered again on Helm 4.3.3 and 3.22.2, with the same manifest as before those updates, and `replicaz` was
-refused again ([lab](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/helm-bjw-s-common-schema-from-package),
+My small test chart rendered again on Helm 4.3.3 and 3.22.2, with the same manifest as before those updates, and the
+`replicaz` typo was refused again ([lab](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/helm-bjw-s-common-schema-from-package),
 [run](https://github.com/Abhimanyu9988/showmerit/actions/runs/50236104145)). The copied file
 has no outside links left.
 
-Moving to a newer `common` later? Run `helm dependency update`, then the `tar` line with the new number, because the schema
-changes with the library.
+Moving to a newer `common` later? Change its version in `Chart.yaml`, run `helm dependency update` in the chart's folder, then the
+`tar` line with the new number. The schema changes with the library.
 
 immich is different. Its schema has the link and its own rules in one file, so that one needs the script.
 
