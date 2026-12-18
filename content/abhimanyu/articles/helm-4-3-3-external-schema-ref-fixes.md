@@ -68,7 +68,7 @@ chart fixed all three, and Helm went back to catching bad values.
 - **Your chart:** copy the definitions into the schema. [A small script](#fix-it-in-your-chart) does it. Validation stays on.
 - **Somebody else's chart:** `--skip-schema-validation` (in Argo CD, `skipSchemaValidation: true`) gets you moving today.
   Take it out when the fixed chart ships.
-- **Your schema is only a link to bjw-s `common`:** the whole schema is already in the package Helm downloads.
+- **Your schema is only a link to bjw-s `common`:** the whole schema is already in the package Helm downloads, checked for `common` 5.2.0 to 5.4.0.
   [One `tar` command](#built-on-bjw-s-common-the-schema-is-already-on-your-disk) puts it in place.
 - **What skipping costs:** with the flag on, a typo (`replicaz: 2`) in the immich chart rendered with no message, and the manifest stayed at 1 replica.
 - **Moving the file next to the schema doesn't help.** That failed on all four Helm versions, old ones included.
@@ -201,7 +201,8 @@ It also copies from a file next to the schema, which is how I fixed the `sibling
 
 *Added 18 December 2026.* Is your `values.schema.json` one line, a link to the [bjw-s `common` library](https://github.com/bjw-s-labs/helm-charts)'s
 schema on GitHub? [Somebody asked the library's authors](https://github.com/bjw-s-labs/helm-charts/issues/722) what to do with those charts now.
-You don't need the script above. Helm already downloads the `common` package, and the whole schema is in it.
+You don't need the script above. Helm already downloads the `common` package, and the whole schema is in it. I checked
+5.2.0, 5.2.1, 5.3.0 and 5.4.0. My lab found no `common` package for the older versions I tried (5.1.0, 5.0.0 and 4.6.2), so those aren't checked.
 
 This replaces your schema file, so only do it if the link is all you have in there:
 
