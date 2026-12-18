@@ -1,0 +1,14 @@
+microk8s snap 1.35/stable	v1.35.6	2026-07-02
+microk8s snap 1.35/candidate	v1.35.6	2026-06-24
+microk8s snap latest/stable	v1.36.2	2026-06-24
+microk8s snap latest/candidate	v1.37.4	2026-12-14
+microk8s snap 1.37/stable	v1.37.4	2026-12-14
+microk8s snap 1.37/candidate	v1.37.4	2026-12-13
+microk8s snap 1.36/stable	v1.36.2	2026-06-30
+microk8s snap 1.36/candidate	v1.36.2	2026-06-30
+microk8s snap 1.34/stable	v1.34.9	2026-06-17
+microk8s snap 1.34/candidate	v1.34.13	2026-12-15
+kube-apiserver in kind's default node	v1.37.0	2026-08-26
+kube-apiserver in minikube's default	v1.37.0	2026-08-26
+kube-apiserver in k3d's default	v1.35.5+k3s1	2026-05-20
+kube-apiserver in the MicroK8s snap	v1.35.6	2026-06-22

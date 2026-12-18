@@ -1,0 +1,4 @@
+place	resources line in that policy
+kubernetes issue 144790	resources: ["*/*"]
+https://seclists.org/oss-sec/2026/q4/1043	resources: ["*"]
+https://computingforgeeks.com/kubernetes-cve-2026-124275-126533-check-patch/	policy not found
