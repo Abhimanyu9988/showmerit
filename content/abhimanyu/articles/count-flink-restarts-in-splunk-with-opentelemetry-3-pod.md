@@ -245,7 +245,7 @@ I took the TaskManager away 16 times, on Flink 1.20.6 and 2.3.1. Every time the 
 
 If you forget Flink's line, the receiver sends nothing for this metric.
 
-It only counts the time Flink itself calls RESTARTING. Four of the 16 times I killed the TaskManager. Flink said RUNNING for another 12 to 16 seconds, and none of that is in the total. So keep the alert on completed checkpoints next to it.
+It only counts the time Flink itself calls RESTARTING. Four of the 16 times I killed the TaskManager instead of stopping it. Flink said RUNNING for another 12 to 16 seconds (this test ran in plain Docker, in the Kubernetes test above it was over 40), and none of that is in the total. So keep the alert on completed checkpoints next to it.
 
 ## Clean up (the cluster costs money while it runs)
 
