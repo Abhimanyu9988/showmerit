@@ -1,0 +1,5 @@
+FROM php:8.5.13-apache
+RUN apt-get update -qq && apt-get install -y -qq locales >/dev/null && echo "zh_CN.GBK GBK" >> /etc/locale.gen && locale-gen >/dev/null
+RUN a2enmod include >/dev/null && echo "ErrorDocument 400 /error.php" > /etc/apache2/conf-enabled/err.conf
+RUN echo "opcache.jit=tracing" > /usr/local/etc/php/conf.d/jit.ini
+RUN echo '<?php if (getenv("LAB_SETLOCALE")) setlocale(LC_CTYPE, getenv("LAB_SETLOCALE"));' > /usr/local/lib/pre.php && echo "auto_prepend_file=/usr/local/lib/pre.php" > /usr/local/etc/php/conf.d/pre.ini
