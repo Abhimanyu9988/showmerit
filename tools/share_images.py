@@ -1,9 +1,12 @@
-"""Make the 1200x630 LinkedIn images into static/. Run locally when an article is added: python tools/share_images.py"""
+"""Make the 1200x630 LinkedIn images into static/. All of them: python tools/share_images.py
+One article, and nothing else: python tools/share_images.py --only <slug>. That refuses an article with keep_share_image,
+whose picture is a real screenshot. Run it after the title and date are final."""
 import asyncio
 import html
 import json
 import pathlib
 import re
+import sys
 
 import frontmatter
 from playwright.async_api import async_playwright
@@ -29,7 +32,16 @@ b {{ font-size: 36px; }}
 <div><b>ShowMerit</b><span>{html.escape(", ".join(t for t in (name, date) if t))}</span></div>"""
 
 
-async def main():
+def only_slug(argv):
+    """The slug after --only, or None for every image. Anything else stops before a file is touched."""
+    if not argv:
+        return None
+    if len(argv) != 2 or argv[0] != "--only" or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,119}", argv[1]):
+        raise SystemExit("usage: python tools/share_images.py [--only <article slug>]")
+    return argv[1]
+
+
+async def main(only=None):
     profile = json.loads((ROOT / "data/profile.json").read_text())
     slug, name = profile["slug"], profile["name"]
     jobs = [(ROOT / "static/share.png", card("Enough with outdated docs.")),
@@ -42,6 +54,10 @@ async def main():
         date = str(post["date"])
         when = f"{MONTHS[int(date[5:7]) - 1]} {int(date[8:])}, {date[:4]}"
         jobs.append((ROOT / f"static/{slug}/articles/{path.stem}/share.png", card(post["title"], name, when)))
+    if only:
+        jobs = [(target, markup) for target, markup in jobs if target.parent == ROOT / f"static/{slug}/articles/{only}"]
+        if len(jobs) != 1:
+            raise SystemExit(f"{only}: no such article, or it keeps its own picture (keep_share_image)")
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         page = await browser.new_page(viewport={"width": 1200, "height": 630})
@@ -57,4 +73,5 @@ async def main():
     print(f"Made {len(jobs)} images")
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main(only_slug(sys.argv[1:])))
