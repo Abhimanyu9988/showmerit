@@ -1,0 +1,85 @@
+system	case	exit	what it said
+https://packages.redis.io/gpg	what the address gives	HTTP 403	no key 
+https://packages.redis.io/keys/deb	what the address gives	HTTP 200	7D18B3118601AE8E7164060C1DAFBC586C45B649 
+https://packages.redis.io/keys/rpm	what the address gives	HTTP 200	5DAA5A7FCE7450B903D32E3729433865E9392AB4 
+debian:12	old instructions, nothing cached: fetch the key	2	curl: (22) The requested URL returned error: 403 gpg: no valid OpenPGP data found. 
+debian:12	old key already there: apt-get update	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 W: GPG error: https://packages.redis.io/deb bookworm InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb bookworm InRelease' is not signed. 
+debian:12	old key already there: install another package after that	0	Processing triggers for libc-bin (2.36-9+deb12u14) ...
+ 
+debian:12	Redis's loop that finds the old key	0	/usr/share/keyrings/redis-archive-keyring.gpg 
+debian:12	new instructions: apt-get update	0	 
+debian:12	new instructions: install redis-server	0	 Installed: 6:8.12.2-1rl1~bookworm1 Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 b 
+debian:12	old key left after that	0	 
+debian:12	new key works, old key also in trusted.gpg.d: apt-get update, then the loop	0	update ok /etc/apt/trusted.gpg.d/redis.gpg 
+debian:13	old instructions, nothing cached: fetch the key	2	curl: (22) The requested URL returned error: 403 gpg: no valid OpenPGP data found. 
+debian:13	old key already there: apt-get update	100	 Sub-process /usr/bin/sqv returned an error code (1), error message is: Missing key 7D18B3118601AE8E7164060C1DAFBC586C45B649, which is needed to verify signature. W: OpenPGP signature verification failed: https://packages.redis.io/deb trixie InRelease: Sub-process /usr/bin/sqv returned an error code (1), error message is: Missing key 7D18B3118601AE8E7164060C1DAFBC586C45B649, which is needed to verify signature. E: Th
+debian:13	old key already there: install another package after that	0	Processing triggers for libc-bin (2.41-12+deb13u5) ...
+ 
+debian:13	Redis's loop that finds the old key	0	/usr/share/keyrings/redis-archive-keyring.gpg 
+debian:13	new instructions: apt-get update	0	 
+debian:13	new instructions: install redis-server	0	 Installed: 6:8.12.2-1rl1~trixie1 Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 b 
+debian:13	old key left after that	0	 
+debian:13	new key works, old key also in trusted.gpg.d: apt-get update, then the loop	0	update ok /etc/apt/trusted.gpg.d/redis.gpg 
+ubuntu:22.04	old instructions, nothing cached: fetch the key	2	curl: (22) The requested URL returned error: 403 gpg: no valid OpenPGP data found. 
+ubuntu:22.04	old key already there: apt-get update	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 W: GPG error: https://packages.redis.io/deb jammy InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb jammy InRelease' is not signed. 
+ubuntu:22.04	old key already there: install another package after that	0	Processing triggers for libc-bin (2.35-0ubuntu3.19) ...
+ 
+ubuntu:22.04	Redis's loop that finds the old key	0	/usr/share/keyrings/redis-archive-keyring.gpg 
+ubuntu:22.04	new instructions: apt-get update	0	 
+ubuntu:22.04	new instructions: install redis-server	0	 Installed: 6:8.12.2-1rl1~jammy1 Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 b 
+ubuntu:22.04	old key left after that	0	 
+ubuntu:22.04	new key works, old key also in trusted.gpg.d: apt-get update, then the loop	0	update ok /etc/apt/trusted.gpg.d/redis.gpg 
+ubuntu:24.04	old instructions, nothing cached: fetch the key	2	curl: (22) The requested URL returned error: 403 gpg: no valid OpenPGP data found. 
+ubuntu:24.04	old key already there: apt-get update	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 W: GPG error: https://packages.redis.io/deb noble InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb noble InRelease' is not signed. 
+ubuntu:24.04	old key already there: install another package after that	0	Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+ 
+ubuntu:24.04	Redis's loop that finds the old key	0	/usr/share/keyrings/redis-archive-keyring.gpg 
+ubuntu:24.04	new instructions: apt-get update	0	 
+ubuntu:24.04	new instructions: install redis-server	0	 Installed: 6:8.12.2-1rl1~noble1 Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 b 
+ubuntu:24.04	old key left after that	0	 
+ubuntu:24.04	new key works, old key also in trusted.gpg.d: apt-get update, then the loop	0	update ok /etc/apt/trusted.gpg.d/redis.gpg 
+ubuntu:26.04	old instructions, nothing cached: fetch the key	2	curl: (22) The requested URL returned error: 403 gpg: no valid OpenPGP data found. 
+ubuntu:26.04	old key already there: apt-get update	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 W: OpenPGP signature verification failed: https://packages.redis.io/deb resolute InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed. 
+ubuntu:26.04	old key already there: install another package after that	0	Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+ 
+ubuntu:26.04	Redis's loop that finds the old key	0	/usr/share/keyrings/redis-archive-keyring.gpg 
+ubuntu:26.04	new instructions: apt-get update	0	 
+ubuntu:26.04	new instructions: install redis-server	0	 Installed: 6:8.12.2-1rl1~resolute1 Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 b 
+ubuntu:26.04	old key left after that	0	 
+ubuntu:26.04	new key works, old key also in trusted.gpg.d: apt-get update, then the loop	0	update ok /etc/apt/trusted.gpg.d/redis.gpg 
+debian:13	docker build with the old key in an earlier layer	1	#8 0.762 E: The repository 'https://packages.redis.io/deb trixie InRelease' is not signed. 0.762 W: OpenPGP signature verification failed: https://packages.redis.io/deb trixie InRelease: Sub-process /usr/bin/sqv returned an error code (1), error message is: Missing key 7D18B3118601AE8E7164060C1DAFBC586C45B649, which is needed to verify signature. 0.762 E: The repository 'https://packages.redis.io/deb trixie InRelease
+debian:13	docker build that fetches the key from the old address	1	0.186 curl: (22) The requested URL returned error: 403 0.188 gpg: no valid OpenPGP data found. ERROR: failed to build: failed to solve: process "/bin/sh -c curl -fsSL https://packages.redis.io/gpg | gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg" did not complete successfully: exit code: 2 
+ubuntu:24.04	docker build with the old key in an earlier layer	1	0.314 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 1.303 W: GPG error: https://packages.redis.io/deb noble InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 1.303 E: The repository 'https://packages.redis.io/deb noble InRelease' is not signed. 
+ubuntu:24.04	docker build that fetches the key from the old address	1	0.219 curl: (22) The requested URL returned error: 403 0.221 gpg: no valid OpenPGP data found. ERROR: failed to build: failed to solve: process "/bin/sh -c curl -fsSL https://packages.redis.io/gpg | gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg" did not complete successfully: exit code: 2 
+rockylinux/rockylinux:8	repo file with the old key address, nothing imported: dnf install redis	0	 
+rockylinux/rockylinux:8	old key already imported: dnf install redis	0	 
+rockylinux/rockylinux:8	old key already imported: install another package	0	Complete! 
+rockylinux/rockylinux:8	Redis's command that takes the old key out	0	old keys left: 0 
+rockylinux/rockylinux:8	new instructions: dnf install redis	0	Redis server v=5.0.3 sha=00000000:0 malloc=jemalloc-5.1.0 bi 
+rockylinux/rockylinux:9	repo file with the old key address, nothing imported: dnf install redis	1	Status code: 403 for https://packages.redis.io/gpg (IP: 18.154.227.18) 
+rockylinux/rockylinux:9	old key already imported: dnf install redis	1	The GPG keys listed for the "Redis" repository are already installed but they are not correct for this package. Error: GPG check FAILED 
+rockylinux/rockylinux:9	old key already imported: install another package	0	Complete! 
+rockylinux/rockylinux:9	Redis's command that takes the old key out	0	old keys left: 0 
+rockylinux/rockylinux:9	new instructions: dnf install redis	0	Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 b 
+rockylinux/rockylinux:10	repo file with the old key address, nothing imported: dnf install redis	1	Status code: 403 for https://packages.redis.io/gpg (IP: 18.154.227.27) 
+rockylinux/rockylinux:10	old key already imported: dnf install redis	1	The GPG keys listed for the "Redis" repository are already installed but they are not correct for this package. Error: GPG check FAILED 
+rockylinux/rockylinux:10	old key already imported: install another package	0	Complete! 
+rockylinux/rockylinux:10	Redis's command that takes the old key out	0	old keys left: 0 
+rockylinux/rockylinux:10	new instructions: dnf install redis	0	Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 b 
+rockylinux/rockylinux:8	fresh container, as-written: dnf install redis	0	Redis server v=5.0.3 sha=00000000:0 malloc=jemalloc-5.1.0 bi redis-5.0.3 from appstream 
+rockylinux/rockylinux:8	fresh container, module-off: dnf install redis	0	Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 b redis-8.12.2 from Redis 
+rockylinux/rockylinux:8	fresh container, module-off-old-key: dnf install redis	1	The GPG keys listed for the "Redis" repository are already installed but they are not correct for this package. Error: GPG check FAILED 
+almalinux:8	fresh container, as-written: dnf install redis	0	Redis server v=5.0.3 sha=00000000:0 malloc=jemalloc-5.1.0 bi redis-5.0.3 from appstream 
+almalinux:8	fresh container, module-off: dnf install redis	0	Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 b redis-8.12.2 from Redis 
+almalinux:8	fresh container, module-off-old-key: dnf install redis	1	The GPG keys listed for the "Redis" repository are already installed but they are not correct for this package. Error: GPG check FAILED 
+redis:latest	Redis's package address in it	no	2026-12-08T18:09:31.129472314Z redis@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030 
+redis:8	Redis's package address in it	no	2026-12-08T18:09:31.129472314Z redis@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030 
+redis:7	Redis's package address in it	no	2026-11-24T04:32:26.397458316Z redis@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738 
+redis:alpine	Redis's package address in it	no	2026-12-08T18:21:30.370640532Z redis@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2 
+valkey/valkey:latest	Redis's package address in it	no	2026-12-09T05:42:09.198340681Z valkey/valkey@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91 
+redis/redis-stack:latest	Redis's package address in it	no	2025-11-03T09:58:42.564585875Z redis/redis-stack@sha256:5d5154123426693540ea6c1d9e638eae2bf2024879c839db6fcfdd7717e817c7 
+redis/redis-stack-server:latest	Redis's package address in it	no	2025-11-03T09:58:23.421070569Z redis/redis-stack-server@sha256:798ab84d9f266936b034ab11c4d04a2b8e4b441884c5aa7d17ac951eefdf742a 
+cloudron/base:6.0.2	Redis's package address in it	yes	2026-12-02T11:03:04.76334992+01:00 cloudron/base@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b | deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb resolute main 
+cloudron/base:6.0.2	apt-get update in it	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 W: OpenPGP signature verification failed: https://packages.redis.io/deb resolute InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed. 
+cloudron/base:6.0.1	Redis's package address in it	yes	2026-10-21T16:02:49.660907474+02:00 cloudron/base@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee | deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb resolute main 
+cloudron/base:6.0.1	apt-get update in it	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 W: OpenPGP signature verification failed: https://packages.redis.io/deb resolute InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed. 

@@ -1,0 +1,40 @@
+Redis                                            13 kB/s | 3.0 kB     00:00    
+Rocky Linux 10 - BaseOS                          26 kB/s | 4.3 kB     00:00    
+Rocky Linux 10 - BaseOS                         9.7 MB/s |  11 MB     00:01    
+Rocky Linux 10 - AppStream                       27 kB/s | 4.4 kB     00:00    
+Rocky Linux 10 - Extras                          30 kB/s | 3.1 kB     00:00    
+Metadata cache created.
+Dependencies resolved.
+================================================================================
+ Package           Architecture   Version                  Repository      Size
+================================================================================
+Installing:
+ jq                x86_64         1.7.1-13.el10_3          baseos         201 k
+Installing dependencies:
+ oniguruma         x86_64         6.9.9-7.el10             baseos         215 k
+
+Transaction Summary
+================================================================================
+Install  2 Packages
+
+Total download size: 416 k
+Installed size: 1.2 M
+Downloading Packages:
+(1/2): jq-1.7.1-13.el10_3.x86_64.rpm            1.9 MB/s | 201 kB     00:00    
+(2/2): oniguruma-6.9.9-7.el10.x86_64.rpm        1.2 MB/s | 215 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                           1.8 MB/s | 416 kB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : oniguruma-6.9.9-7.el10.x86_64                          1/2 
+  Installing       : jq-1.7.1-13.el10_3.x86_64                              2/2 
+  Running scriptlet: jq-1.7.1-13.el10_3.x86_64                              2/2 
+
+Installed:
+  jq-1.7.1-13.el10_3.x86_64            oniguruma-6.9.9-7.el10.x86_64           
+
+Complete!

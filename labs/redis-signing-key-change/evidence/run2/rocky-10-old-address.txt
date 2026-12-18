@@ -1,0 +1,35 @@
+Redis                                            14 kB/s | 4.4 kB     00:00    
+Rocky Linux 10 - BaseOS                          25 MB/s |  11 MB     00:00    
+Rocky Linux 10 - AppStream                       12 MB/s | 2.8 MB     00:00    
+Rocky Linux 10 - Extras                          44 kB/s | 6.2 kB     00:00    
+Dependencies resolved.
+================================================================================
+ Package                Architecture Version              Repository       Size
+================================================================================
+Installing:
+ redis                  x86_64       8.12.2-1             Redis            40 M
+Installing dependencies:
+ diffutils              x86_64       3.10-8.el10          baseos          411 k
+ libselinux-utils       x86_64       3.11-2.el10          baseos          109 k
+Installing weak dependencies:
+ checkpolicy            x86_64       3.11-2.el10          appstream       371 k
+ policycoreutils        x86_64       3.11-1.el10          baseos          233 k
+
+Transaction Summary
+================================================================================
+Install  5 Packages
+
+Total download size: 41 M
+Installed size: 108 M
+Downloading Packages:
+(1/5): libselinux-utils-3.11-2.el10.x86_64.rpm  1.2 MB/s | 109 kB     00:00    
+(2/5): policycoreutils-3.11-1.el10.x86_64.rpm   5.4 MB/s | 233 kB     00:00    
+(3/5): diffutils-3.10-8.el10.x86_64.rpm         3.0 MB/s | 411 kB     00:00    
+(4/5): checkpolicy-3.11-2.el10.x86_64.rpm       2.6 MB/s | 371 kB     00:00    
+(5/5): redis-8.12.2-1.x86_64.rpm                 37 MB/s |  40 MB     00:01    
+--------------------------------------------------------------------------------
+Total                                            35 MB/s |  41 MB     00:01     
+Redis                                           852  B/s | 263  B     00:00    
+Status code: 403 for https://packages.redis.io/gpg (IP: 18.154.227.27)
+The downloaded packages were saved in cache until the next successful transaction.
+You can remove cached packages by executing 'dnf clean packages'.

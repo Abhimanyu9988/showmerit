@@ -1,0 +1,64 @@
+gpg: directory '/root/.gnupg' created
+pub   rsa4096 2026-12-16 [SC]
+      5DAA5A7FCE7450B903D32E3729433865E9392AB4
+uid                      Redis (RPM Repository Signing) <core-platform-scrum@redis.com>
+
+Redis                                            28 kB/s | 4.4 kB     00:00    
+Rocky Linux 10 - BaseOS                          12 MB/s |  11 MB     00:00    
+Rocky Linux 10 - AppStream                      5.6 MB/s | 2.8 MB     00:00    
+Rocky Linux 10 - Extras                          37 kB/s | 6.2 kB     00:00    
+Dependencies resolved.
+================================================================================
+ Package                Architecture Version              Repository       Size
+================================================================================
+Installing:
+ redis                  x86_64       8.12.2-1             Redis            40 M
+Installing dependencies:
+ diffutils              x86_64       3.10-8.el10          baseos          411 k
+ libselinux-utils       x86_64       3.11-2.el10          baseos          109 k
+Installing weak dependencies:
+ checkpolicy            x86_64       3.11-2.el10          appstream       371 k
+ policycoreutils        x86_64       3.11-1.el10          baseos          233 k
+
+Transaction Summary
+================================================================================
+Install  5 Packages
+
+Total download size: 41 M
+Installed size: 108 M
+Downloading Packages:
+(1/5): libselinux-utils-3.11-2.el10.x86_64.rpm  998 kB/s | 109 kB     00:00    
+(2/5): diffutils-3.10-8.el10.x86_64.rpm         2.7 MB/s | 411 kB     00:00    
+(3/5): policycoreutils-3.11-1.el10.x86_64.rpm   5.2 MB/s | 233 kB     00:00    
+(4/5): redis-8.12.2-1.x86_64.rpm                 72 MB/s |  40 MB     00:00    
+(5/5): checkpolicy-3.11-2.el10.x86_64.rpm       614 kB/s | 371 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                            49 MB/s |  41 MB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : checkpolicy-3.11-2.el10.x86_64                         1/5 
+  Installing       : libselinux-utils-3.11-2.el10.x86_64                    2/5 
+  Installing       : diffutils-3.10-8.el10.x86_64                           3/5 
+  Installing       : policycoreutils-3.11-1.el10.x86_64                     4/5 
+  Running scriptlet: policycoreutils-3.11-1.el10.x86_64                     4/5 
+  Running scriptlet: redis-8.12.2-1.x86_64                                  5/5 
+  Installing       : redis-8.12.2-1.x86_64                                  5/5 
+  Running scriptlet: redis-8.12.2-1.x86_64                                  5/5 
+Failed to resolve typeattributeset statement at /var/lib/selinux/targeted/tmp/modules/400/redis-ce/cil:1
+Failed to resolve AST
+semodule:  Failed!
+chcon: can't apply partial context to unlabeled file '/etc/redis/sentinel'
+chcon: can't apply partial context to unlabeled file '/etc/redis/sentinel/sentinel.conf'
+
+
+Installed:
+  checkpolicy-3.11-2.el10.x86_64          diffutils-3.10-8.el10.x86_64          
+  libselinux-utils-3.11-2.el10.x86_64     policycoreutils-3.11-1.el10.x86_64    
+  redis-8.12.2-1.x86_64                  
+
+Complete!
+Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=854151749bdddc38

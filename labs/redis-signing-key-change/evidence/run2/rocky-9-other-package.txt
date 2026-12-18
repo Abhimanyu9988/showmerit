@@ -1,0 +1,41 @@
+Redis                                            25 kB/s | 3.0 kB     00:00    
+Rocky Linux 9 - BaseOS                           17 kB/s | 4.3 kB     00:00    
+Rocky Linux 9 - AppStream                        17 kB/s | 4.8 kB     00:00    
+Rocky Linux 9 - Extras                           11 kB/s | 3.1 kB     00:00    
+Metadata cache created.
+Dependencies resolved.
+================================================================================
+ Package           Architecture   Version                  Repository      Size
+================================================================================
+Installing:
+ jq                x86_64         1.6-21.el9_9             baseos         186 k
+Installing dependencies:
+ oniguruma         x86_64         6.9.6-1.el9.6            baseos         217 k
+
+Transaction Summary
+================================================================================
+Install  2 Packages
+
+Total download size: 403 k
+Installed size: 1.1 M
+Downloading Packages:
+(1/2): oniguruma-6.9.6-1.el9.6.x86_64.rpm       1.5 MB/s | 217 kB     00:00    
+(2/2): jq-1.6-21.el9_9.x86_64.rpm               1.3 MB/s | 186 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                           2.0 MB/s | 403 kB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : oniguruma-6.9.6-1.el9.6.x86_64                         1/2 
+  Installing       : jq-1.6-21.el9_9.x86_64                                 2/2 
+  Running scriptlet: jq-1.6-21.el9_9.x86_64                                 2/2 
+  Verifying        : jq-1.6-21.el9_9.x86_64                                 1/2 
+  Verifying        : oniguruma-6.9.6-1.el9.6.x86_64                         2/2 
+
+Installed:
+  jq-1.6-21.el9_9.x86_64             oniguruma-6.9.6-1.el9.6.x86_64            
+
+Complete!

@@ -1,0 +1,53 @@
+gpg: directory '/root/.gnupg' created
+gpg: keybox '/root/.gnupg/pubring.kbx' created
+pub   rsa4096 2026-12-16 [SC]
+      5DAA5A7FCE7450B903D32E3729433865E9392AB4
+uid                      Redis (RPM Repository Signing) <core-platform-scrum@redis.com>
+
+Rocky Linux 8 - AppStream                        66 MB/s |  39 MB     00:00    
+Rocky Linux 8 - BaseOS                           74 MB/s | 109 MB     00:01    
+Rocky Linux 8 - Extras                           28 kB/s |  16 kB     00:00    
+Redis                                            75 kB/s |  20 kB     00:00    
+Dependencies resolved.
+================================================================================
+ Package     Arch     Version                                 Repository   Size
+================================================================================
+Installing:
+ redis       x86_64   5.0.3-5.module+el8.5.0+657+2674830e     appstream   926 k
+Installing dependencies:
+ logrotate   x86_64   3.14.0-6.el8                            baseos       85 k
+Enabling module streams:
+ redis                5                                                        
+
+Transaction Summary
+================================================================================
+Install  2 Packages
+
+Total download size: 1.0 M
+Installed size: 3.4 M
+Downloading Packages:
+(1/2): logrotate-3.14.0-6.el8.x86_64.rpm        565 kB/s |  85 kB     00:00    
+(2/2): redis-5.0.3-5.module+el8.5.0+657+2674830 1.4 MB/s | 926 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                           1.3 MB/s | 1.0 MB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Running scriptlet: logrotate-3.14.0-6.el8.x86_64                          1/2 
+  Installing       : logrotate-3.14.0-6.el8.x86_64                          1/2 
+  Running scriptlet: redis-5.0.3-5.module+el8.5.0+657+2674830e.x86_64       2/2 
+  Installing       : redis-5.0.3-5.module+el8.5.0+657+2674830e.x86_64       2/2 
+  Running scriptlet: redis-5.0.3-5.module+el8.5.0+657+2674830e.x86_64       2/2 
+  Verifying        : redis-5.0.3-5.module+el8.5.0+657+2674830e.x86_64       1/2 
+  Verifying        : logrotate-3.14.0-6.el8.x86_64                          2/2 
+
+Installed:
+  logrotate-3.14.0-6.el8.x86_64                                                 
+  redis-5.0.3-5.module+el8.5.0+657+2674830e.x86_64                              
+
+Complete!
+Redis server v=5.0.3 sha=00000000:0 malloc=jemalloc-5.1.0 bits=64 build=7fa21edfc0646001
+redis-5.0.3 from appstream

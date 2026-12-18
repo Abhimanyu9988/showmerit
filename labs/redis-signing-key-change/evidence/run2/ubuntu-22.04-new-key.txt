@@ -1,0 +1,9 @@
+Get:1 https://packages.redis.io/deb jammy InRelease [3825 B]
+Hit:2 http://archive.ubuntu.com/ubuntu jammy InRelease
+Hit:3 http://security.ubuntu.com/ubuntu jammy-security InRelease
+Get:4 https://packages.redis.io/deb jammy/main amd64 Packages [70.8 kB]
+Hit:5 http://archive.ubuntu.com/ubuntu jammy-updates InRelease
+Hit:6 http://archive.ubuntu.com/ubuntu jammy-backports InRelease
+Get:7 https://packages.redis.io/deb jammy/main all Packages [15.4 kB]
+Fetched 90.0 kB in 0s (189 kB/s)
+Reading package lists...

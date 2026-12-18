@@ -1,0 +1,9 @@
+Get:1 https://packages.redis.io/deb resolute InRelease [3831 B]
+Hit:2 http://security.ubuntu.com/ubuntu resolute-security InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu resolute InRelease
+Get:4 https://packages.redis.io/deb resolute/main all Packages [2529 B]
+Get:5 https://packages.redis.io/deb resolute/main amd64 Packages [9584 B]
+Hit:6 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
+Hit:7 http://archive.ubuntu.com/ubuntu resolute-backports InRelease
+Fetched 15.9 kB in 0s (39.9 kB/s)
+Reading package lists...

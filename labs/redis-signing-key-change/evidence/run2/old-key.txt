@@ -1,0 +1,4 @@
+pub   rsa4096 2021-07-21 [SC]
+      54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C
+uid                      Redis (Package Signing) <redis-packages@redis.io>
+sub   rsa4096 2021-07-21 [E]

@@ -1,0 +1,7 @@
+Hit:1 http://deb.debian.org/debian bookworm InRelease
+Hit:2 http://deb.debian.org/debian bookworm-updates InRelease
+Hit:3 http://deb.debian.org/debian-security bookworm-security InRelease
+Hit:4 https://packages.redis.io/deb bookworm InRelease
+Reading package lists...
+update ok
+/etc/apt/trusted.gpg.d/redis.gpg

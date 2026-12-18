@@ -1,0 +1,8 @@
+Hit:1 http://deb.debian.org/debian trixie InRelease
+Hit:2 http://deb.debian.org/debian trixie-updates InRelease
+Hit:3 http://deb.debian.org/debian-security trixie-security InRelease
+Get:4 https://packages.redis.io/deb trixie InRelease [3827 B]
+Get:5 https://packages.redis.io/deb trixie/main amd64 Packages [63.2 kB]
+Get:6 https://packages.redis.io/deb trixie/main all Packages [9058 B]
+Fetched 76.0 kB in 0s (260 kB/s)
+Reading package lists...

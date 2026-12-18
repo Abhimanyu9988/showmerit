@@ -1,0 +1,40 @@
+gpg-pubkey-bf53aa0c-60f7ee3b
+Redis                                            22 kB/s | 4.4 kB     00:00    
+Rocky Linux 10 - BaseOS                          16 MB/s |  11 MB     00:00    
+Rocky Linux 10 - AppStream                      3.9 MB/s | 2.8 MB     00:00    
+Rocky Linux 10 - Extras                          30 kB/s | 6.2 kB     00:00    
+Dependencies resolved.
+================================================================================
+ Package                Architecture Version              Repository       Size
+================================================================================
+Installing:
+ redis                  x86_64       8.12.2-1             Redis            40 M
+Installing dependencies:
+ diffutils              x86_64       3.10-8.el10          baseos          411 k
+ libselinux-utils       x86_64       3.11-2.el10          baseos          109 k
+Installing weak dependencies:
+ checkpolicy            x86_64       3.11-2.el10          appstream       371 k
+ policycoreutils        x86_64       3.11-1.el10          baseos          233 k
+
+Transaction Summary
+================================================================================
+Install  5 Packages
+
+Total download size: 41 M
+Installed size: 108 M
+Downloading Packages:
+(1/5): diffutils-3.10-8.el10.x86_64.rpm         3.3 MB/s | 411 kB     00:00    
+(2/5): libselinux-utils-3.11-2.el10.x86_64.rpm  899 kB/s | 109 kB     00:00    
+(3/5): policycoreutils-3.11-1.el10.x86_64.rpm    10 MB/s | 233 kB     00:00    
+(4/5): checkpolicy-3.11-2.el10.x86_64.rpm       2.0 MB/s | 371 kB     00:00    
+(5/5): redis-8.12.2-1.x86_64.rpm                 72 MB/s |  40 MB     00:00    
+--------------------------------------------------------------------------------
+Total                                            59 MB/s |  41 MB     00:00     
+Redis                                           3.1 MB/s | 3.1 kB     00:00    
+GPG key at file:///etc/pki/rpm-gpg/redis-old.asc (0xBF53AA0C) is already installed
+The GPG keys listed for the "Redis" repository are already installed but they are not correct for this package.
+Check that the correct key URLs are configured for this repository.. Failing package is: redis-8.12.2-1.x86_64
+ GPG Keys are configured as: file:///etc/pki/rpm-gpg/redis-old.asc
+The downloaded packages were saved in cache until the next successful transaction.
+You can remove cached packages by executing 'dnf clean packages'.
+Error: GPG check FAILED

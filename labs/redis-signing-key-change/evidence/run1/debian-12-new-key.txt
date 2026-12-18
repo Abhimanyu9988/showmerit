@@ -1,0 +1,8 @@
+Hit:1 http://deb.debian.org/debian bookworm InRelease
+Hit:2 http://deb.debian.org/debian bookworm-updates InRelease
+Hit:3 http://deb.debian.org/debian-security bookworm-security InRelease
+Get:4 https://packages.redis.io/deb bookworm InRelease [3831 B]
+Get:5 https://packages.redis.io/deb bookworm/main amd64 Packages [106 kB]
+Get:6 https://packages.redis.io/deb bookworm/main all Packages [15.2 kB]
+Fetched 125 kB in 0s (440 kB/s)
+Reading package lists...

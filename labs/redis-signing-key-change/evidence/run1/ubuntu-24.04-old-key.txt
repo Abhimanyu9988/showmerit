@@ -1,0 +1,10 @@
+Get:1 https://packages.redis.io/deb noble InRelease [3825 B]
+Err:1 https://packages.redis.io/deb noble InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:3 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Reading package lists...
+W: GPG error: https://packages.redis.io/deb noble InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+E: The repository 'https://packages.redis.io/deb noble InRelease' is not signed.

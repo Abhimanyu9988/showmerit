@@ -1,0 +1,9 @@
+gpg-pubkey-bf53aa0c-60f7ee3b
+Rocky Linux 8 - AppStream                        30 MB/s |  39 MB     00:01    
+Rocky Linux 8 - BaseOS                           19 MB/s | 109 MB     00:05    
+Rocky Linux 8 - Extras                           25 kB/s |  16 kB     00:00    
+Redis                                            77 kB/s |  20 kB     00:00    
+Package redis-5.0.3-5.module+el8.5.0+657+2674830e.x86_64 is already installed.
+Dependencies resolved.
+Nothing to do.
+Complete!

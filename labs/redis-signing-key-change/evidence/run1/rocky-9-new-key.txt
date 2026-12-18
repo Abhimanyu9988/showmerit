@@ -1,0 +1,70 @@
+gpg: directory '/root/.gnupg' created
+gpg: keybox '/root/.gnupg/pubring.kbx' created
+pub   rsa4096 2026-12-16 [SC]
+      5DAA5A7FCE7450B903D32E3729433865E9392AB4
+uid                      Redis (RPM Repository Signing) <core-platform-scrum@redis.com>
+
+Redis                                           132 kB/s |  20 kB     00:00    
+Rocky Linux 9 - BaseOS                           44 MB/s |  15 MB     00:00    
+Rocky Linux 9 - AppStream                        10 MB/s |  18 MB     00:01    
+Rocky Linux 9 - Extras                          118 kB/s |  18 kB     00:00    
+Dependencies resolved.
+================================================================================
+ Package                 Architecture  Version           Repository        Size
+================================================================================
+Installing:
+ redis                   x86_64        8.12.2-1          Redis             38 M
+Installing dependencies:
+ diffutils               x86_64        3.7-12.el9        baseos           388 k
+ libselinux-utils        x86_64        3.6-4.el9         baseos           161 k
+Installing weak dependencies:
+ checkpolicy             x86_64        3.6-1.el9         appstream        352 k
+ policycoreutils         x86_64        3.6-9.el9         baseos           205 k
+
+Transaction Summary
+================================================================================
+Install  5 Packages
+
+Total download size: 39 M
+Installed size: 107 M
+Downloading Packages:
+(1/5): libselinux-utils-3.6-4.el9.x86_64.rpm    1.5 MB/s | 161 kB     00:00    
+(2/5): diffutils-3.7-12.el9.x86_64.rpm          3.4 MB/s | 388 kB     00:00    
+(3/5): policycoreutils-3.6-9.el9.x86_64.rpm     5.3 MB/s | 205 kB     00:00    
+(4/5): redis-8.12.2-1.x86_64.rpm                 61 MB/s |  38 MB     00:00    
+(5/5): checkpolicy-3.6-1.el9.x86_64.rpm         600 kB/s | 352 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                            50 MB/s |  39 MB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : checkpolicy-3.6-1.el9.x86_64                           1/5 
+  Installing       : libselinux-utils-3.6-4.el9.x86_64                      2/5 
+  Installing       : diffutils-3.7-12.el9.x86_64                            3/5 
+  Installing       : policycoreutils-3.6-9.el9.x86_64                       4/5 
+  Running scriptlet: policycoreutils-3.6-9.el9.x86_64                       4/5 
+  Running scriptlet: redis-8.12.2-1.x86_64                                  5/5 
+  Installing       : redis-8.12.2-1.x86_64                                  5/5 
+  Running scriptlet: redis-8.12.2-1.x86_64                                  5/5 
+Failed to resolve typeattributeset statement at /var/lib/selinux/targeted/tmp/modules/400/redis-ce/cil:1
+Failed to resolve AST
+semodule:  Failed!
+chcon: can't apply partial context to unlabeled file '/etc/redis/sentinel'
+chcon: can't apply partial context to unlabeled file '/etc/redis/sentinel/sentinel.conf'
+
+  Verifying        : redis-8.12.2-1.x86_64                                  1/5 
+  Verifying        : diffutils-3.7-12.el9.x86_64                            2/5 
+  Verifying        : libselinux-utils-3.6-4.el9.x86_64                      3/5 
+  Verifying        : policycoreutils-3.6-9.el9.x86_64                       4/5 
+  Verifying        : checkpolicy-3.6-1.el9.x86_64                           5/5 
+
+Installed:
+  checkpolicy-3.6-1.el9.x86_64            diffutils-3.7-12.el9.x86_64           
+  libselinux-utils-3.6-4.el9.x86_64       policycoreutils-3.6-9.el9.x86_64      
+  redis-8.12.2-1.x86_64                  
+
+Complete!
+Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=ce2b2ef9dc814c4d

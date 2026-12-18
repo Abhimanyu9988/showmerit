@@ -1,0 +1,10 @@
+Get:1 https://packages.redis.io/deb resolute InRelease [3831 B]
+Err:1 https://packages.redis.io/deb resolute InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+Hit:2 http://archive.ubuntu.com/ubuntu resolute InRelease
+Hit:3 http://security.ubuntu.com/ubuntu resolute-security InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
+Hit:5 http://archive.ubuntu.com/ubuntu resolute-backports InRelease
+Reading package lists...
+W: OpenPGP signature verification failed: https://packages.redis.io/deb resolute InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed.

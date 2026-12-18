@@ -1,0 +1,8 @@
+Hit:1 https://packages.redis.io/deb resolute InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu resolute InRelease
+Hit:3 http://security.ubuntu.com/ubuntu resolute-security InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
+Hit:5 http://archive.ubuntu.com/ubuntu resolute-backports InRelease
+Reading package lists...
+update ok
+/etc/apt/trusted.gpg.d/redis.gpg

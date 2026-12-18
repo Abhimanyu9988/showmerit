@@ -1,0 +1,51 @@
+Rocky Linux 8 - AppStream                        21 MB/s |  39 MB     00:01    
+Rocky Linux 8 - BaseOS                          100 MB/s | 109 MB     00:01    
+Rocky Linux 8 - Extras                           86 kB/s |  16 kB     00:00    
+Redis                                           179 kB/s |  20 kB     00:00    
+Dependencies resolved.
+================================================================================
+ Package           Architecture     Version             Repository         Size
+================================================================================
+Disabling modules:
+ redis                                                                         
+
+Transaction Summary
+================================================================================
+
+Complete!
+Last metadata expiration check: 0:00:02 ago on Fri Dec 18 19:43:49 2026.
+Dependencies resolved.
+================================================================================
+ Package                 Architecture  Version              Repository     Size
+================================================================================
+Installing:
+ redis                   x86_64        8.12.2-1             Redis          39 M
+Installing dependencies:
+ diffutils               x86_64        3.6-6.el8            baseos        358 k
+ libselinux-utils        x86_64        2.9-8.el8            baseos        242 k
+Installing weak dependencies:
+ checkpolicy             x86_64        2.9-1.el8            baseos        345 k
+ policycoreutils         x86_64        2.9-26.el8_10        baseos        376 k
+
+Transaction Summary
+================================================================================
+Install  5 Packages
+
+Total download size: 40 M
+Installed size: 120 M
+Downloading Packages:
+(1/5): libselinux-utils-2.9-8.el8.x86_64.rpm    1.9 MB/s | 242 kB     00:00    
+(2/5): checkpolicy-2.9-1.el8.x86_64.rpm         2.6 MB/s | 345 kB     00:00    
+(3/5): diffutils-3.6-6.el8.x86_64.rpm           2.6 MB/s | 358 kB     00:00    
+(4/5): policycoreutils-2.9-26.el8_10.x86_64.rpm 7.1 MB/s | 376 kB     00:00    
+(5/5): redis-8.12.2-1.x86_64.rpm                 45 MB/s |  39 MB     00:00    
+--------------------------------------------------------------------------------
+Total                                            38 MB/s |  40 MB     00:01     
+Redis                                           3.1 MB/s | 3.1 kB     00:00    
+GPG key at file:///etc/pki/rpm-gpg/redis-old.asc (0xBF53AA0C) is already installed
+The GPG keys listed for the "Redis" repository are already installed but they are not correct for this package.
+Check that the correct key URLs are configured for this repository.. Failing package is: redis-8.12.2-1.x86_64
+ GPG Keys are configured as: file:///etc/pki/rpm-gpg/redis-old.asc
+The downloaded packages were saved in cache until the next successful transaction.
+You can remove cached packages by executing 'dnf clean packages'.
+Error: GPG check FAILED
