@@ -1,0 +1,230 @@
+
+== [default] versions
+kubernetes v1.34.0
+v4.3.2+g8346aaa
+
+== [default] 1. A small web server with the metric. It answers only with the right API key.
+Waiting for deployment "metrics" rollout to finish: 0 of 1 updated replicas are available...
+deployment "metrics" successfully rolled out
+metric is now 30
+
+== [default] 2. KEDA 2.21.0
+operator image: ghcr.io/kedacore/keda:2.21.0
+KEDA_RESTRICT_SECRET_ACCESS=
+
+== [default] 3. Three apps, same metric, same key. Only the place of the key differs.
+triggerauthentication.keda.sh/api-key created
+triggerauthentication.keda.sh/api-key created
+clustertriggerauthentication.keda.sh/api-key created
+scaledobject.keda.sh/web created
+scaledobject.keda.sh/web created
+scaledobject.keda.sh/web created
+t+000s  app-own=True/ScaledObjectReady,1  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,1
+t+015s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+t+030s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+t+046s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+t+061s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+t+076s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+t+091s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+t+107s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+default	1 2.21.0, metric 30	app-own	True/ScaledObjectReady	10	3
+default	1 2.21.0, metric 30	app-shared	False/ScaledObjectCheckFailed	none	1
+default	1 2.21.0, metric 30	app-cluster	True/ScaledObjectReady	10	3
+-- operator log, secret lines
+     15 ERROR	scale_handler	error trying to get secret from namespace	{"type": "ScaledObject", "namespace": "app-shared", "name": "web", "Secret.Namespace": "app-shared", "Secret.Name": "shared-key", "error": "Secret \"shared-key\" not found"}
+     15 ERROR	scale_handler	error resolving auth params	{"type": "ScaledObject", "namespace": "app-shared", "name": "web", "triggerIndex": 0, "error": "error parsing metric API metadata: error parsing metrics API metadata: apiKey is required when apiKey auth is enabled
+-- events app-own
+      3 Normal KEDAScalerInfo: PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+      1 Normal KEDAScalersStarted: Scaler metrics-api is built
+      1 Normal KEDAScalersStarted: Started scalers watch
+      1 Normal ScaledObjectReady: ScaledObject is ready for scaling
+-- events app-shared
+      3 Normal KEDAScalerInfo: PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+      2 Warning KEDAScalerFailed: error parsing metric API metadata: error parsing metrics API metadata: apiKey is required when apiKey auth is enabled
+-- events app-cluster
+      3 Normal KEDAScalerInfo: PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+      1 Normal KEDAScalersStarted: Scaler metrics-api is built
+      1 Normal KEDAScalersStarted: Started scalers watch
+      1 Normal ScaledObjectReady: ScaledObject is ready for scaling
+
+== [default] 4. Upgrade to 2.21.2, nothing else changes
+operator image: ghcr.io/kedacore/keda:2.21.2
+KEDA_RESTRICT_SECRET_ACCESS=
+t+000s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+t+016s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+t+031s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+t+046s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+t+061s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+t+077s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+t+092s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+t+107s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+default	2 2.21.2, metric 30	app-own	True/ScaledObjectReady	10	3
+default	2 2.21.2, metric 30	app-shared	False/ScaledObjectCheckFailed	none	1
+default	2 2.21.2, metric 30	app-cluster	True/ScaledObjectReady	10	3
+-- operator log, secret lines
+     15 ERROR	scale_handler	error trying to get secret from namespace	{"type": "ScaledObject", "namespace": "app-shared", "name": "web", "Secret.Namespace": "app-shared", "Secret.Name": "shared-key", "error": "Secret \"shared-key\" not found"}
+     15 ERROR	scale_handler	error resolving auth params	{"type": "ScaledObject", "namespace": "app-shared", "name": "web", "triggerIndex": 0, "error": "error parsing metric API metadata: error parsing metrics API metadata: apiKey is required when apiKey auth is enabled
+
+== [default] 5. The metric goes up: 30 to 60, so a working app goes from 3 to 6 replicas
+metric is now 60
+t+000s  app-own=True/ScaledObjectReady,3  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,3
+t+015s  app-own=True/ScaledObjectReady,6  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,6
+t+031s  app-own=True/ScaledObjectReady,6  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,6
+t+046s  app-own=True/ScaledObjectReady,6  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,6
+t+061s  app-own=True/ScaledObjectReady,6  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,6
+t+076s  app-own=True/ScaledObjectReady,6  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,6
+t+092s  app-own=True/ScaledObjectReady,6  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,6
+t+107s  app-own=True/ScaledObjectReady,6  app-shared=False/ScaledObjectCheckFailed,1  app-cluster=True/ScaledObjectReady,6
+default	3 2.21.2, metric 60	app-own	True/ScaledObjectReady	10	6
+default	3 2.21.2, metric 60	app-shared	False/ScaledObjectCheckFailed	none	1
+default	3 2.21.2, metric 60	app-cluster	True/ScaledObjectReady	10	6
+-- operator log, secret lines
+      1 ERROR	scale_handler	error trying to get secret from namespace	{"type": "ScaledObject", "namespace": "app-shared", "name": "web", "Secret.Namespace": "app-shared", "Secret.Name": "shared-key", "error": "Secret \"shared-key\" not found"}
+      1 ERROR	scale_handler	error resolving auth params	{"type": "ScaledObject", "namespace": "app-shared", "name": "web", "triggerIndex": 0, "error": "error parsing metric API metadata: error parsing metrics API metadata: apiKey is required when apiKey auth is enabled
+-- events app-own
+      3 Normal KEDAScalerInfo: PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+      2 Normal KEDAScalersStarted: Scaler metrics-api is built
+      2 Normal KEDAScalersStarted: Started scalers watch
+      1 Normal ScaledObjectReady: ScaledObject is ready for scaling
+-- hpa conditions app-own
+AbleToScale=True ReadyForNewScale: recommended size matches current size
+ScalingActive=True ValidMetricFound: the HPA was able to successfully calculate a replica count from external metric s0-metric-api-value(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: web,},MatchExpressions:[]LabelSelectorRequirement{},})
+ScalingLimited=False DesiredWithinRange: the desired count is within the acceptable range
+-- events app-shared
+      3 Normal KEDAScalerInfo: PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+      3 Warning KEDAScalerFailed: error parsing metric API metadata: error parsing metrics API metadata: apiKey is required when apiKey auth is enabled
+-- hpa conditions app-shared
+-- events app-cluster
+      3 Normal KEDAScalerInfo: PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+      2 Normal KEDAScalersStarted: Scaler metrics-api is built
+      2 Normal KEDAScalersStarted: Started scalers watch
+      1 Normal ScaledObjectReady: ScaledObject is ready for scaling
+-- hpa conditions app-cluster
+AbleToScale=True ReadyForNewScale: recommended size matches current size
+ScalingActive=True ValidMetricFound: the HPA was able to successfully calculate a replica count from external metric s0-metric-api-value(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: web,},MatchExpressions:[]LabelSelectorRequirement{},})
+ScalingLimited=False DesiredWithinRange: the desired count is within the acceptable range
+
+== [restricted] versions
+kubernetes v1.34.0
+v4.3.2+g8346aaa
+
+== [restricted] 1. A small web server with the metric. It answers only with the right API key.
+Waiting for deployment "metrics" rollout to finish: 0 of 1 updated replicas are available...
+deployment "metrics" successfully rolled out
+metric is now 30
+
+== [restricted] 2. KEDA 2.21.0
+operator image: ghcr.io/kedacore/keda:2.21.0
+KEDA_RESTRICT_SECRET_ACCESS=true
+
+== [restricted] 3. Three apps, same metric, same key. Only the place of the key differs.
+triggerauthentication.keda.sh/api-key created
+triggerauthentication.keda.sh/api-key created
+clustertriggerauthentication.keda.sh/api-key created
+scaledobject.keda.sh/web created
+scaledobject.keda.sh/web created
+scaledobject.keda.sh/web created
+t+000s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,1  app-cluster=True/ScaledObjectReady,1
+t+015s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,3  app-cluster=True/ScaledObjectReady,3
+t+031s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,3  app-cluster=True/ScaledObjectReady,3
+t+046s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,3  app-cluster=True/ScaledObjectReady,3
+t+061s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,3  app-cluster=True/ScaledObjectReady,3
+t+076s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,3  app-cluster=True/ScaledObjectReady,3
+t+092s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,3  app-cluster=True/ScaledObjectReady,3
+t+107s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,3  app-cluster=True/ScaledObjectReady,3
+restricted	1 2.21.0, metric 30	app-own	False/ScaledObjectCheckFailed	none	1
+restricted	1 2.21.0, metric 30	app-shared	True/ScaledObjectReady	10	3
+restricted	1 2.21.0, metric 30	app-cluster	True/ScaledObjectReady	10	3
+-- operator log, secret lines
+     15 ERROR	scale_handler	error trying to get secret from namespace	{"type": "ScaledObject", "namespace": "app-own", "name": "web", "Secret.Namespace": "keda", "Secret.Name": "own-key", "error": "secret \"own-key\" not found"}
+     15 ERROR	scale_handler	error resolving auth params	{"type": "ScaledObject", "namespace": "app-own", "name": "web", "triggerIndex": 0, "error": "error parsing metric API metadata: error parsing metrics API metadata: apiKey is required when apiKey auth is enabled
+-- events app-own
+      3 Normal KEDAScalerInfo: PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+      2 Warning KEDAScalerFailed: error parsing metric API metadata: error parsing metrics API metadata: apiKey is required when apiKey auth is enabled
+-- events app-shared
+      3 Normal KEDAScalerInfo: PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+      1 Normal KEDAScalersStarted: Scaler metrics-api is built
+      1 Normal KEDAScalersStarted: Started scalers watch
+      1 Normal ScaledObjectReady: ScaledObject is ready for scaling
+-- events app-cluster
+      3 Normal KEDAScalerInfo: PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+      1 Normal KEDAScalersStarted: Scaler metrics-api is built
+      1 Normal KEDAScalersStarted: Started scalers watch
+      1 Normal ScaledObjectReady: ScaledObject is ready for scaling
+
+== [restricted] 4. Upgrade to 2.21.2, nothing else changes
+operator image: ghcr.io/kedacore/keda:2.21.2
+KEDA_RESTRICT_SECRET_ACCESS=true
+t+000s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,3  app-cluster=True/ScaledObjectReady,3
+t+015s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,3
+t+030s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,3
+t+046s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,3
+t+061s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,3
+t+076s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,3
+t+091s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,3
+t+107s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,3
+restricted	2 2.21.2, metric 30	app-own	False/ScaledObjectCheckFailed	none	1
+restricted	2 2.21.2, metric 30	app-shared	False/ScaledObjectCheckFailed	none	3
+restricted	2 2.21.2, metric 30	app-cluster	True/ScaledObjectReady	10	3
+-- operator log, secret lines
+     23 ERROR	scale_handler	refusing to resolve secret for an authentication outside the cluster object namespace, use ClusterTriggerAuthentication instead	{"type": "ScaledObject", "namespace": "app-shared", "name": "web", "Secret.Namespace": "app-shared", "Secret.Name": "shared-key", "error": "secret access is restricted to namespace \"keda\""}
+     23 ERROR	scale_handler	error resolving auth params	{"type": "ScaledObject", "namespace": "app-shared", "name": "web", "triggerIndex": 0, "error": "error parsing metric API metadata: error parsing metrics API metadata: apiKey is required when apiKey auth is enabled
+     15 ERROR	scale_handler	refusing to resolve secret for an authentication outside the cluster object namespace, use ClusterTriggerAuthentication instead	{"type": "ScaledObject", "namespace": "app-own", "name": "web", "Secret.Namespace": "app-own", "Secret.Name": "own-key", "error": "secret access is restricted to namespace \"keda\""}
+     15 ERROR	scale_handler	error resolving auth params	{"type": "ScaledObject", "namespace": "app-own", "name": "web", "triggerIndex": 0, "error": "error parsing metric API metadata: error parsing metrics API metadata: apiKey is required when apiKey auth is enabled
+
+== [restricted] 5. The metric goes up: 30 to 60, so a working app goes from 3 to 6 replicas
+metric is now 60
+t+000s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,3
+t+016s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,6
+t+031s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,6
+t+046s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,6
+t+061s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,6
+t+077s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,6
+t+092s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,6
+t+107s  app-own=False/ScaledObjectCheckFailed,1  app-shared=False/ScaledObjectCheckFailed,3  app-cluster=True/ScaledObjectReady,6
+restricted	3 2.21.2, metric 60	app-own	False/ScaledObjectCheckFailed	none	1
+restricted	3 2.21.2, metric 60	app-shared	False/ScaledObjectCheckFailed	none	3
+restricted	3 2.21.2, metric 60	app-cluster	True/ScaledObjectReady	10	6
+-- operator log, secret lines
+      9 ERROR	scale_handler	refusing to resolve secret for an authentication outside the cluster object namespace, use ClusterTriggerAuthentication instead	{"type": "ScaledObject", "namespace": "app-shared", "name": "web", "Secret.Namespace": "app-shared", "Secret.Name": "shared-key", "error": "secret access is restricted to namespace \"keda\""}
+      9 ERROR	scale_handler	error resolving auth params	{"type": "ScaledObject", "namespace": "app-shared", "name": "web", "triggerIndex": 0, "error": "error parsing metric API metadata: error parsing metrics API metadata: apiKey is required when apiKey auth is enabled
+      1 ERROR	scale_handler	refusing to resolve secret for an authentication outside the cluster object namespace, use ClusterTriggerAuthentication instead	{"type": "ScaledObject", "namespace": "app-own", "name": "web", "Secret.Namespace": "app-own", "Secret.Name": "own-key", "error": "secret access is restricted to namespace \"keda\""}
+      1 ERROR	scale_handler	error resolving auth params	{"type": "ScaledObject", "namespace": "app-own", "name": "web", "triggerIndex": 0, "error": "error parsing metric API metadata: error parsing metrics API metadata: apiKey is required when apiKey auth is enabled
+-- events app-own
+      3 Normal KEDAScalerInfo: PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+      3 Warning KEDAScalerFailed: error parsing metric API metadata: error parsing metrics API metadata: apiKey is required when apiKey auth is enabled
+-- hpa conditions app-own
+-- events app-shared
+      3 Normal KEDAScalerInfo: PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+      1 Normal KEDAScalersStarted: Scaler metrics-api is built
+      1 Normal KEDAScalersStarted: Started scalers watch
+      1 Normal ScaledObjectReady: ScaledObject is ready for scaling
+      2 Warning KEDAScalerFailed: error parsing metric API metadata: error parsing metrics API metadata: apiKey is required when apiKey auth is enabled
+-- hpa conditions app-shared
+AbleToScale=True SucceededGetScale: the HPA controller was able to get the target's current scale
+ScalingActive=False FailedGetExternalMetric: the HPA was unable to compute the replica count: unable to get external metric app-shared/s0-metric-api-value/&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: web,},MatchExpressions:[]LabelSelectorRequirement{},}: unable to fetch metrics from external metrics API: rpc error: code = Unknown desc = error when getting metric values e
+apiKey is required when apiKey auth is enabled
+ScalingLimited=False DesiredWithinRange: the desired count is within the acceptable range
+-- events app-cluster
+      3 Normal KEDAScalerInfo: PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+      2 Normal KEDAScalersStarted: Scaler metrics-api is built
+      2 Normal KEDAScalersStarted: Started scalers watch
+      1 Normal ScaledObjectReady: ScaledObject is ready for scaling
+-- hpa conditions app-cluster
+AbleToScale=True ReadyForNewScale: recommended size matches current size
+ScalingActive=True ValidMetricFound: the HPA was able to successfully calculate a replica count from external metric s0-metric-api-value(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: web,},MatchExpressions:[]LabelSelectorRequirement{},})
+ScalingLimited=False DesiredWithinRange: the desired count is within the acceptable range
+
+== [restricted] 6. The fix from the release notes: app-shared uses the ClusterTriggerAuthentication
+scaledobject.keda.sh/web configured
+t+000s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,3  app-cluster=True/ScaledObjectReady,6
+t+016s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,6  app-cluster=True/ScaledObjectReady,6
+t+031s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,6  app-cluster=True/ScaledObjectReady,6
+t+046s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,6  app-cluster=True/ScaledObjectReady,6
+t+062s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,6  app-cluster=True/ScaledObjectReady,6
+t+077s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,6  app-cluster=True/ScaledObjectReady,6
+t+092s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,6  app-cluster=True/ScaledObjectReady,6
+t+107s  app-own=False/ScaledObjectCheckFailed,1  app-shared=True/ScaledObjectReady,6  app-cluster=True/ScaledObjectReady,6
+restricted	4 fixed, metric 60	app-own	False/ScaledObjectCheckFailed	none	1
+restricted	4 fixed, metric 60	app-shared	True/ScaledObjectReady	10	6
+restricted	4 fixed, metric 60	app-cluster	True/ScaledObjectReady	10	6

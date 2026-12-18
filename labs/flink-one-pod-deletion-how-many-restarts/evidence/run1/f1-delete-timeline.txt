@@ -1,0 +1,21 @@
+deletion 1 flink-taskmanager-65d87756c6-pp2pf: numRestarts 0 -> 1
+  +   0.1 s  log: Closing TaskExecutor connection 10.244.0.5:37945-aee056 because: The TaskExecutor is shutting down.
+  +   0.1 s  FAILURE FlinkExpectedException (+0 concurrent) task=Source: Events Generator Source (2/2) - execution #0 tm=10.244.0.5:37945-aee056: org.apache.flink.util.FlinkExpectedException: The TaskExecutor is shutting down.
+  +   0.1 s  job RUNNING -> RESTARTING
+  +   0.2 s  log: Disconnect TaskExecutor 10.244.0.5:37945-aee056 because: The TaskExecutor is shutting down.
+  +   5.1 s  job RESTARTING -> RUNNING
+  +   5.2 s  log: Registering TaskManager with ResourceID 10.244.0.8:39055-c1775d (pekko.tcp://flink@10.244.0.8:39055/user/rpc/taskmanager_0) at ResourceManager
+deletion 2 flink-taskmanager-65d87756c6-zdzv9: numRestarts 1 -> 2
+  +   0.1 s  log: Closing TaskExecutor connection 10.244.0.8:39055-c1775d because: The TaskExecutor is shutting down.
+  +   0.1 s  FAILURE FlinkExpectedException (+0 concurrent) task=Source: Events Generator Source (1/2) - execution #1 tm=10.244.0.8:39055-c1775d: org.apache.flink.util.FlinkExpectedException: The TaskExecutor is shutting down.
+  +   0.1 s  job RUNNING -> RESTARTING
+  +   0.1 s  log: Disconnect TaskExecutor 10.244.0.8:39055-c1775d because: The TaskExecutor is shutting down.
+  +   5.0 s  log: Registering TaskManager with ResourceID 10.244.0.9:37443-5869a2 (pekko.tcp://flink@10.244.0.9:37443/user/rpc/taskmanager_0) at ResourceManager
+  +   5.1 s  job RESTARTING -> RUNNING
+deletion 3 flink-taskmanager-65d87756c6-4gqp6: numRestarts 2 -> 3
+  +   0.1 s  log: Closing TaskExecutor connection 10.244.0.9:37443-5869a2 because: The TaskExecutor is shutting down.
+  +   0.1 s  FAILURE FlinkExpectedException (+0 concurrent) task=Source: Events Generator Source (2/2) - execution #2 tm=10.244.0.9:37443-5869a2: org.apache.flink.util.FlinkExpectedException: The TaskExecutor is shutting down.
+  +   0.1 s  job RUNNING -> RESTARTING
+  +   0.1 s  log: Disconnect TaskExecutor 10.244.0.9:37443-5869a2 because: The TaskExecutor is shutting down.
+  +   5.1 s  log: Registering TaskManager with ResourceID 10.244.0.10:41237-6921ff (pekko.tcp://flink@10.244.0.10:41237/user/rpc/taskmanager_0) at ResourceManager
+  +   5.1 s  job RESTARTING -> RUNNING

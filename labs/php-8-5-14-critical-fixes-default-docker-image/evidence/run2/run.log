@@ -1,0 +1,417 @@
+start 2026-12-17T16:09:13Z
+== 1. Defaults, read through the web server
+image php:8.2.36-fpm	digest	sha256:b789ee125de007c940c0165ffbd188665ce52cdb6a85a75ee9e8f185e2824ca2
+Unable to find image 'nginx:1.30-alpine' locally
+1.30-alpine: Pulling from library/nginx
+Digest: sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+Status: Downloaded newer image for nginx:1.30-alpine
+default php:8.2.36-fpm	version	8.2.36
+default php:8.2.36-fpm	sapi	fpm-fcgi
+default php:8.2.36-fpm	thread_safe	no
+default php:8.2.36-fpm	jit	off
+default php:8.2.36-fpm	opcache.jit	tracing
+default php:8.2.36-fpm	opcache.jit_buffer_size	0
+default php:8.2.36-fpm	lc_ctype	C.UTF-8
+default php:8.2.36-fpm	env_LANG	(empty)
+default php:8.2.36-fpm	env_LC_ALL	(empty)
+default php:8.2.36-fpm	env_LC_CTYPE	(empty)
+default php:8.2.36-fpm	shell_charmap	ANSI_X3.4-1968
+default php:8.2.36-fpm	default_charset	UTF-8
+default php:8.2.36-fpm	sendmail_program_exists	no
+default php:8.2.36-fpm	virtual_function	no
+image php:8.2.36-apache	digest	sha256:b984866993ba8189f1df9f4fc4a09be9ad7603fd27b20e42a693c830f751f98d
+default php:8.2.36-apache	version	8.2.36
+default php:8.2.36-apache	sapi	apache2handler
+default php:8.2.36-apache	thread_safe	no
+default php:8.2.36-apache	jit	off
+default php:8.2.36-apache	opcache.jit	tracing
+default php:8.2.36-apache	opcache.jit_buffer_size	0
+default php:8.2.36-apache	lc_ctype	C.UTF-8
+default php:8.2.36-apache	env_LANG	C
+default php:8.2.36-apache	env_LC_ALL	(empty)
+default php:8.2.36-apache	env_LC_CTYPE	(empty)
+default php:8.2.36-apache	shell_charmap	ANSI_X3.4-1968
+default php:8.2.36-apache	default_charset	UTF-8
+default php:8.2.36-apache	sendmail_program_exists	no
+default php:8.2.36-apache	virtual_function	yes
+default php:8.2.36-apache	apache_modules	php_module
+default php:8.2.36-apache	ErrorDocument_lines	0
+image php:8.3.37-fpm	digest	sha256:f4156d29d5d5926242b563ae311a493b2718154d3030335564a3078638a9793c
+default php:8.3.37-fpm	version	8.3.37
+default php:8.3.37-fpm	sapi	fpm-fcgi
+default php:8.3.37-fpm	thread_safe	no
+default php:8.3.37-fpm	jit	off
+default php:8.3.37-fpm	opcache.jit	tracing
+default php:8.3.37-fpm	opcache.jit_buffer_size	0
+default php:8.3.37-fpm	lc_ctype	C.UTF-8
+default php:8.3.37-fpm	env_LANG	(empty)
+default php:8.3.37-fpm	env_LC_ALL	(empty)
+default php:8.3.37-fpm	env_LC_CTYPE	(empty)
+default php:8.3.37-fpm	shell_charmap	ANSI_X3.4-1968
+default php:8.3.37-fpm	default_charset	UTF-8
+default php:8.3.37-fpm	sendmail_program_exists	no
+default php:8.3.37-fpm	virtual_function	no
+image php:8.3.37-apache	digest	sha256:28e8ffe3a7265b554113c252d42f1367edcc7f2d4d925f87c31b8529e1e58fcd
+default php:8.3.37-apache	version	8.3.37
+default php:8.3.37-apache	sapi	apache2handler
+default php:8.3.37-apache	thread_safe	no
+default php:8.3.37-apache	jit	off
+default php:8.3.37-apache	opcache.jit	tracing
+default php:8.3.37-apache	opcache.jit_buffer_size	0
+default php:8.3.37-apache	lc_ctype	C.UTF-8
+default php:8.3.37-apache	env_LANG	C
+default php:8.3.37-apache	env_LC_ALL	(empty)
+default php:8.3.37-apache	env_LC_CTYPE	(empty)
+default php:8.3.37-apache	shell_charmap	ANSI_X3.4-1968
+default php:8.3.37-apache	default_charset	UTF-8
+default php:8.3.37-apache	sendmail_program_exists	no
+default php:8.3.37-apache	virtual_function	yes
+default php:8.3.37-apache	apache_modules	php_module
+default php:8.3.37-apache	ErrorDocument_lines	0
+image php:8.4.28-fpm	digest	sha256:89598ce2b089ebe8dd3772f7188a2d47300145fbcea6578de2db96c8e8f026bb
+default php:8.4.28-fpm	version	8.4.28
+default php:8.4.28-fpm	sapi	fpm-fcgi
+default php:8.4.28-fpm	thread_safe	no
+default php:8.4.28-fpm	jit	off
+default php:8.4.28-fpm	opcache.jit	disable
+default php:8.4.28-fpm	opcache.jit_buffer_size	64M
+default php:8.4.28-fpm	lc_ctype	C.UTF-8
+default php:8.4.28-fpm	env_LANG	(empty)
+default php:8.4.28-fpm	env_LC_ALL	(empty)
+default php:8.4.28-fpm	env_LC_CTYPE	(empty)
+default php:8.4.28-fpm	shell_charmap	ANSI_X3.4-1968
+default php:8.4.28-fpm	default_charset	UTF-8
+default php:8.4.28-fpm	sendmail_program_exists	no
+default php:8.4.28-fpm	virtual_function	no
+image php:8.4.28-apache	digest	sha256:95c1a1dfaaffef4bcfee563838c50620457a3c00196c4bf5ddb66934d707fea2
+default php:8.4.28-apache	version	8.4.28
+default php:8.4.28-apache	sapi	apache2handler
+default php:8.4.28-apache	thread_safe	no
+default php:8.4.28-apache	jit	off
+default php:8.4.28-apache	opcache.jit	disable
+default php:8.4.28-apache	opcache.jit_buffer_size	64M
+default php:8.4.28-apache	lc_ctype	C.UTF-8
+default php:8.4.28-apache	env_LANG	C
+default php:8.4.28-apache	env_LC_ALL	(empty)
+default php:8.4.28-apache	env_LC_CTYPE	(empty)
+default php:8.4.28-apache	shell_charmap	ANSI_X3.4-1968
+default php:8.4.28-apache	default_charset	UTF-8
+default php:8.4.28-apache	sendmail_program_exists	no
+default php:8.4.28-apache	virtual_function	yes
+default php:8.4.28-apache	apache_modules	php_module
+default php:8.4.28-apache	ErrorDocument_lines	0
+image php:8.5.13-fpm	digest	sha256:d553ecd923f2c205b416b0823015d9dc1553ac6f45cc9eda534eccb5fa7fd1d9
+default php:8.5.13-fpm	version	8.5.13
+default php:8.5.13-fpm	sapi	fpm-fcgi
+default php:8.5.13-fpm	thread_safe	no
+default php:8.5.13-fpm	jit	off
+default php:8.5.13-fpm	opcache.jit	disable
+default php:8.5.13-fpm	opcache.jit_buffer_size	64M
+default php:8.5.13-fpm	lc_ctype	C.UTF-8
+default php:8.5.13-fpm	env_LANG	(empty)
+default php:8.5.13-fpm	env_LC_ALL	(empty)
+default php:8.5.13-fpm	env_LC_CTYPE	(empty)
+default php:8.5.13-fpm	shell_charmap	ANSI_X3.4-1968
+default php:8.5.13-fpm	default_charset	UTF-8
+default php:8.5.13-fpm	sendmail_program_exists	no
+default php:8.5.13-fpm	virtual_function	no
+image php:8.5.13-apache	digest	sha256:256c25149bca6639f538ece3c5dda90684409227dec546b87ca174950569b8f1
+default php:8.5.13-apache	version	8.5.13
+default php:8.5.13-apache	sapi	apache2handler
+default php:8.5.13-apache	thread_safe	no
+default php:8.5.13-apache	jit	off
+default php:8.5.13-apache	opcache.jit	disable
+default php:8.5.13-apache	opcache.jit_buffer_size	64M
+default php:8.5.13-apache	lc_ctype	C.UTF-8
+default php:8.5.13-apache	env_LANG	C
+default php:8.5.13-apache	env_LC_ALL	(empty)
+default php:8.5.13-apache	env_LC_CTYPE	(empty)
+default php:8.5.13-apache	shell_charmap	ANSI_X3.4-1968
+default php:8.5.13-apache	default_charset	UTF-8
+default php:8.5.13-apache	sendmail_program_exists	no
+default php:8.5.13-apache	virtual_function	yes
+default php:8.5.13-apache	apache_modules	php_module
+default php:8.5.13-apache	ErrorDocument_lines	0
+image php:8.6.0-fpm	digest	sha256:df9ead21fc3a43c80587a5461db3b859b0f6e3effe5da33a22fc762d5d8a4364
+default php:8.6.0-fpm	version	8.6.0
+default php:8.6.0-fpm	sapi	fpm-fcgi
+default php:8.6.0-fpm	thread_safe	yes
+default php:8.6.0-fpm	jit	off
+default php:8.6.0-fpm	opcache.jit	disable
+default php:8.6.0-fpm	opcache.jit_buffer_size	64M
+default php:8.6.0-fpm	lc_ctype	C.UTF-8
+default php:8.6.0-fpm	env_LANG	(empty)
+default php:8.6.0-fpm	env_LC_ALL	(empty)
+default php:8.6.0-fpm	env_LC_CTYPE	(empty)
+default php:8.6.0-fpm	shell_charmap	ANSI_X3.4-1968
+default php:8.6.0-fpm	default_charset	UTF-8
+default php:8.6.0-fpm	sendmail_program_exists	no
+default php:8.6.0-fpm	virtual_function	no
+image php:8.6.0-apache	digest	sha256:17e914da4f48db2a395f3a9e69206cd311b2d8dfdebc802477a31a69a246ecff
+default php:8.6.0-apache	version	8.6.0
+default php:8.6.0-apache	sapi	apache2handler
+default php:8.6.0-apache	thread_safe	yes
+default php:8.6.0-apache	jit	off
+default php:8.6.0-apache	opcache.jit	disable
+default php:8.6.0-apache	opcache.jit_buffer_size	64M
+default php:8.6.0-apache	lc_ctype	C.UTF-8
+default php:8.6.0-apache	env_LANG	C
+default php:8.6.0-apache	env_LC_ALL	(empty)
+default php:8.6.0-apache	env_LC_CTYPE	(empty)
+default php:8.6.0-apache	shell_charmap	ANSI_X3.4-1968
+default php:8.6.0-apache	default_charset	UTF-8
+default php:8.6.0-apache	sendmail_program_exists	no
+default php:8.6.0-apache	virtual_function	yes
+default php:8.6.0-apache	apache_modules	php_module
+default php:8.6.0-apache	ErrorDocument_lines	0
+image php:8.2.37-fpm	digest	sha256:c82c6ffc25a0b05b2771aa4285cc106b78dd9d2167b13d110d0f5d4d415a188d
+default php:8.2.37-fpm	version	8.2.37
+default php:8.2.37-fpm	sapi	fpm-fcgi
+default php:8.2.37-fpm	thread_safe	no
+default php:8.2.37-fpm	jit	off
+default php:8.2.37-fpm	opcache.jit	tracing
+default php:8.2.37-fpm	opcache.jit_buffer_size	0
+default php:8.2.37-fpm	lc_ctype	C.UTF-8
+default php:8.2.37-fpm	env_LANG	(empty)
+default php:8.2.37-fpm	env_LC_ALL	(empty)
+default php:8.2.37-fpm	env_LC_CTYPE	(empty)
+default php:8.2.37-fpm	shell_charmap	ANSI_X3.4-1968
+default php:8.2.37-fpm	default_charset	UTF-8
+default php:8.2.37-fpm	sendmail_program_exists	no
+default php:8.2.37-fpm	virtual_function	no
+image php:8.2.37-apache	digest	sha256:b5cfcd65a7151d92d0d7aa0a97b22493563dca30b9864ce7112a25d5bec6de09
+default php:8.2.37-apache	version	8.2.37
+default php:8.2.37-apache	sapi	apache2handler
+default php:8.2.37-apache	thread_safe	no
+default php:8.2.37-apache	jit	off
+default php:8.2.37-apache	opcache.jit	tracing
+default php:8.2.37-apache	opcache.jit_buffer_size	0
+default php:8.2.37-apache	lc_ctype	C.UTF-8
+default php:8.2.37-apache	env_LANG	C
+default php:8.2.37-apache	env_LC_ALL	(empty)
+default php:8.2.37-apache	env_LC_CTYPE	(empty)
+default php:8.2.37-apache	shell_charmap	ANSI_X3.4-1968
+default php:8.2.37-apache	default_charset	UTF-8
+default php:8.2.37-apache	sendmail_program_exists	no
+default php:8.2.37-apache	virtual_function	yes
+default php:8.2.37-apache	apache_modules	php_module
+default php:8.2.37-apache	ErrorDocument_lines	0
+image php:8.3.38-fpm	digest	sha256:93fdae7b5c595073761b0118d9562d5126674e392e04f49d8e63cf514a6f5e00
+default php:8.3.38-fpm	version	8.3.38
+default php:8.3.38-fpm	sapi	fpm-fcgi
+default php:8.3.38-fpm	thread_safe	no
+default php:8.3.38-fpm	jit	off
+default php:8.3.38-fpm	opcache.jit	tracing
+default php:8.3.38-fpm	opcache.jit_buffer_size	0
+default php:8.3.38-fpm	lc_ctype	C.UTF-8
+default php:8.3.38-fpm	env_LANG	(empty)
+default php:8.3.38-fpm	env_LC_ALL	(empty)
+default php:8.3.38-fpm	env_LC_CTYPE	(empty)
+default php:8.3.38-fpm	shell_charmap	ANSI_X3.4-1968
+default php:8.3.38-fpm	default_charset	UTF-8
+default php:8.3.38-fpm	sendmail_program_exists	no
+default php:8.3.38-fpm	virtual_function	no
+image php:8.3.38-apache	digest	sha256:605cbc9cabb814874d36f1cf932d2af1baa53e5dcbd7d25392c278938828e14d
+default php:8.3.38-apache	version	8.3.38
+default php:8.3.38-apache	sapi	apache2handler
+default php:8.3.38-apache	thread_safe	no
+default php:8.3.38-apache	jit	off
+default php:8.3.38-apache	opcache.jit	tracing
+default php:8.3.38-apache	opcache.jit_buffer_size	0
+default php:8.3.38-apache	lc_ctype	C.UTF-8
+default php:8.3.38-apache	env_LANG	C
+default php:8.3.38-apache	env_LC_ALL	(empty)
+default php:8.3.38-apache	env_LC_CTYPE	(empty)
+default php:8.3.38-apache	shell_charmap	ANSI_X3.4-1968
+default php:8.3.38-apache	default_charset	UTF-8
+default php:8.3.38-apache	sendmail_program_exists	no
+default php:8.3.38-apache	virtual_function	yes
+default php:8.3.38-apache	apache_modules	php_module
+default php:8.3.38-apache	ErrorDocument_lines	0
+image php:8.4.29-fpm	digest	sha256:6a8a761e2d77262f5fc75ed5682161d24fc0806cc69aebcc3f052c17175f278f
+default php:8.4.29-fpm	version	8.4.29
+default php:8.4.29-fpm	sapi	fpm-fcgi
+default php:8.4.29-fpm	thread_safe	no
+default php:8.4.29-fpm	jit	off
+default php:8.4.29-fpm	opcache.jit	disable
+default php:8.4.29-fpm	opcache.jit_buffer_size	64M
+default php:8.4.29-fpm	lc_ctype	C.UTF-8
+default php:8.4.29-fpm	env_LANG	(empty)
+default php:8.4.29-fpm	env_LC_ALL	(empty)
+default php:8.4.29-fpm	env_LC_CTYPE	(empty)
+default php:8.4.29-fpm	shell_charmap	ANSI_X3.4-1968
+default php:8.4.29-fpm	default_charset	UTF-8
+default php:8.4.29-fpm	sendmail_program_exists	no
+default php:8.4.29-fpm	virtual_function	no
+image php:8.4.29-apache	digest	sha256:98bdf4921ffbd38f40b9e94aa91935b1040a2d4cd3c946268c0a0fc9d34e4dbf
+default php:8.4.29-apache	version	8.4.29
+default php:8.4.29-apache	sapi	apache2handler
+default php:8.4.29-apache	thread_safe	no
+default php:8.4.29-apache	jit	off
+default php:8.4.29-apache	opcache.jit	disable
+default php:8.4.29-apache	opcache.jit_buffer_size	64M
+default php:8.4.29-apache	lc_ctype	C.UTF-8
+default php:8.4.29-apache	env_LANG	C
+default php:8.4.29-apache	env_LC_ALL	(empty)
+default php:8.4.29-apache	env_LC_CTYPE	(empty)
+default php:8.4.29-apache	shell_charmap	ANSI_X3.4-1968
+default php:8.4.29-apache	default_charset	UTF-8
+default php:8.4.29-apache	sendmail_program_exists	no
+default php:8.4.29-apache	virtual_function	yes
+default php:8.4.29-apache	apache_modules	php_module
+default php:8.4.29-apache	ErrorDocument_lines	0
+image php:8.5.14-fpm	digest	sha256:57107637447765c183f75bf4e1841f33439e9fb4c10329cbc3b740f2c9971500
+default php:8.5.14-fpm	version	8.5.14
+default php:8.5.14-fpm	sapi	fpm-fcgi
+default php:8.5.14-fpm	thread_safe	no
+default php:8.5.14-fpm	jit	off
+default php:8.5.14-fpm	opcache.jit	disable
+default php:8.5.14-fpm	opcache.jit_buffer_size	64M
+default php:8.5.14-fpm	lc_ctype	C.UTF-8
+default php:8.5.14-fpm	env_LANG	(empty)
+default php:8.5.14-fpm	env_LC_ALL	(empty)
+default php:8.5.14-fpm	env_LC_CTYPE	(empty)
+default php:8.5.14-fpm	shell_charmap	ANSI_X3.4-1968
+default php:8.5.14-fpm	default_charset	UTF-8
+default php:8.5.14-fpm	sendmail_program_exists	no
+default php:8.5.14-fpm	virtual_function	no
+image php:8.5.14-apache	digest	sha256:6fd1daa7811b939d5b8836dab1b8424426762752df77b10bd67a571f22407693
+default php:8.5.14-apache	version	8.5.14
+default php:8.5.14-apache	sapi	apache2handler
+default php:8.5.14-apache	thread_safe	no
+default php:8.5.14-apache	jit	off
+default php:8.5.14-apache	opcache.jit	disable
+default php:8.5.14-apache	opcache.jit_buffer_size	64M
+default php:8.5.14-apache	lc_ctype	C.UTF-8
+default php:8.5.14-apache	env_LANG	C
+default php:8.5.14-apache	env_LC_ALL	(empty)
+default php:8.5.14-apache	env_LC_CTYPE	(empty)
+default php:8.5.14-apache	shell_charmap	ANSI_X3.4-1968
+default php:8.5.14-apache	default_charset	UTF-8
+default php:8.5.14-apache	sendmail_program_exists	no
+default php:8.5.14-apache	virtual_function	yes
+default php:8.5.14-apache	apache_modules	php_module
+default php:8.5.14-apache	ErrorDocument_lines	0
+image php:8.6.1-fpm	digest	sha256:a38260cd07f22cf7e1b1bc52c467913fc7b1a54c5d9c6f83334e773b5d1c1713
+default php:8.6.1-fpm	version	8.6.1
+default php:8.6.1-fpm	sapi	fpm-fcgi
+default php:8.6.1-fpm	thread_safe	yes
+default php:8.6.1-fpm	jit	off
+default php:8.6.1-fpm	opcache.jit	disable
+default php:8.6.1-fpm	opcache.jit_buffer_size	64M
+default php:8.6.1-fpm	lc_ctype	C.UTF-8
+default php:8.6.1-fpm	env_LANG	(empty)
+default php:8.6.1-fpm	env_LC_ALL	(empty)
+default php:8.6.1-fpm	env_LC_CTYPE	(empty)
+default php:8.6.1-fpm	shell_charmap	ANSI_X3.4-1968
+default php:8.6.1-fpm	default_charset	UTF-8
+default php:8.6.1-fpm	sendmail_program_exists	no
+default php:8.6.1-fpm	virtual_function	no
+image php:8.6.1-apache	digest	sha256:8c0454346bb27dd46d553b00107f837b99b1371dc742d9ae5675589c9b1b7f32
+default php:8.6.1-apache	version	8.6.1
+default php:8.6.1-apache	sapi	apache2handler
+default php:8.6.1-apache	thread_safe	yes
+default php:8.6.1-apache	jit	off
+default php:8.6.1-apache	opcache.jit	disable
+default php:8.6.1-apache	opcache.jit_buffer_size	64M
+default php:8.6.1-apache	lc_ctype	C.UTF-8
+default php:8.6.1-apache	env_LANG	C
+default php:8.6.1-apache	env_LC_ALL	(empty)
+default php:8.6.1-apache	env_LC_CTYPE	(empty)
+default php:8.6.1-apache	shell_charmap	ANSI_X3.4-1968
+default php:8.6.1-apache	default_charset	UTF-8
+default php:8.6.1-apache	sendmail_program_exists	no
+default php:8.6.1-apache	virtual_function	yes
+default php:8.6.1-apache	apache_modules	php_module
+default php:8.6.1-apache	ErrorDocument_lines	0
+== 1b. Which version does the short tag give today?
+image php:8.2-fpm	digest	sha256:aff24bd7c8c29bfa1115ef81abdd1f869270736529e1358120962dab09d0c39d
+short tag php:8.2-fpm	version	8.2.37
+image php:8.2-apache	digest	sha256:a362286a3f62da2bb042dd6f1fed9d70b2b156d337be0006907cdf900ffaf86c
+short tag php:8.2-apache	version	8.2.37
+image php:8.3-fpm	digest	sha256:734c923eb78654b51664c8e740161853287fc6f488ba7f8503eeb71725317e1a
+short tag php:8.3-fpm	version	8.3.38
+image php:8.3-apache	digest	sha256:9e14c660ec07090d1d76cfaeecfe4f17808e661457aeec71b25bbc8d00dcf78d
+short tag php:8.3-apache	version	8.3.38
+image php:8.4-fpm	digest	sha256:27eb3418fc98dffca9f7d542b43a18e981742d10c99e3942d700d05be3aeaa84
+short tag php:8.4-fpm	version	8.4.29
+image php:8.4-apache	digest	sha256:bf54b40767b081d5059510d023d3cb9dbe4628e2b3eaa2d6497399488ee72c40
+short tag php:8.4-apache	version	8.4.29
+image php:8.5-fpm	digest	sha256:e3f7d445f9d7f39b21d15c7728372059472f895c08d1eed5ef098df5434db070
+short tag php:8.5-fpm	version	8.5.14
+image php:8.5-apache	digest	sha256:c55d56fb03f0639bc1a2bc6a840995651503a31a0c662da91cca1aaf2869e649
+short tag php:8.5-apache	version	8.5.14
+image php:8.6-fpm	digest	sha256:70a29c9fc41c59ed3d87407ab784bc06680cd387272d54e3f56094209ff39c59
+short tag php:8.6-fpm	version	8.6.1
+image php:8.6-apache	digest	sha256:80f410839506c2233659b991cf9554c3c71154e0335279590f9f29b4080f6df6
+short tag php:8.6-apache	version	8.6.1
+tags checked 2026-12-17T16:11:58Z
+== 2. Controls: does the probe see each condition when it IS there? (8.5.13)
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	version	8.5.13
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	sapi	apache2handler
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	thread_safe	no
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	jit	on
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	opcache.jit	tracing
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	opcache.jit_buffer_size	64M
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	lc_ctype	C.UTF-8
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	env_LANG	C
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	env_LC_ALL	zh_CN.GBK
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	env_LC_CTYPE	(empty)
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	shell_charmap	GBK
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	default_charset	UTF-8
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	sendmail_program_exists	no
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	virtual_function	yes
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	apache_modules	include_module,php_module
+control A: JIT, ErrorDocument, SSI, LC_ALL=zh_CN.GBK	ErrorDocument_lines	1
+control B: app calls setlocale(zh_CN.GBK)	version	8.5.13
+control B: app calls setlocale(zh_CN.GBK)	sapi	apache2handler
+control B: app calls setlocale(zh_CN.GBK)	thread_safe	no
+control B: app calls setlocale(zh_CN.GBK)	jit	on
+control B: app calls setlocale(zh_CN.GBK)	opcache.jit	tracing
+control B: app calls setlocale(zh_CN.GBK)	opcache.jit_buffer_size	64M
+control B: app calls setlocale(zh_CN.GBK)	lc_ctype	zh_CN.GBK
+control B: app calls setlocale(zh_CN.GBK)	env_LANG	C
+control B: app calls setlocale(zh_CN.GBK)	env_LC_ALL	(empty)
+control B: app calls setlocale(zh_CN.GBK)	env_LC_CTYPE	(empty)
+control B: app calls setlocale(zh_CN.GBK)	shell_charmap	ANSI_X3.4-1968
+control B: app calls setlocale(zh_CN.GBK)	default_charset	UTF-8
+control B: app calls setlocale(zh_CN.GBK)	sendmail_program_exists	no
+control B: app calls setlocale(zh_CN.GBK)	virtual_function	yes
+control B: app calls setlocale(zh_CN.GBK)	apache_modules	include_module,php_module
+control B: app calls setlocale(zh_CN.GBK)	ErrorDocument_lines	1
+== 3. MySQL connection character set
+image php:8.5.13-cli	digest	sha256:e33c9c494e41d56e18c4e9609b98dbdeac68682916cd7d2917582492a6e15618
+image php:8.5.14-cli	digest	sha256:778677742df9eeda8c54712a65bad9c1631719e42fcfab26d2be74395c811170
+image mysql:8.4	digest	sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
+php 8.5.13, mysql 8.4 server charset default	mysqli_charset_no_setting	utf8mb4
+php 8.5.13, mysql 8.4 server charset default	mysqli_charset_after_set_charset	utf8mb4
+php 8.5.13, mysql 8.4 server charset default	pdo_charset_no_setting	utf8mb4
+php 8.5.13, mysql 8.4 server charset default	pdo_charset_charset_in_dsn	utf8mb4
+php 8.5.13, mysql 8.4 server charset default	pdo_emulated_prepares	on
+php 8.5.14, mysql 8.4 server charset default	mysqli_charset_no_setting	utf8mb4
+php 8.5.14, mysql 8.4 server charset default	mysqli_charset_after_set_charset	utf8mb4
+php 8.5.14, mysql 8.4 server charset default	pdo_charset_no_setting	utf8mb4
+php 8.5.14, mysql 8.4 server charset default	pdo_charset_charset_in_dsn	utf8mb4
+php 8.5.14, mysql 8.4 server charset default	pdo_emulated_prepares	on
+php 8.5.13, mysql 8.4 server charset gb18030	mysqli_charset_no_setting	gb18030
+php 8.5.13, mysql 8.4 server charset gb18030	mysqli_charset_after_set_charset	utf8mb4
+php 8.5.13, mysql 8.4 server charset gb18030	pdo_charset_no_setting	gb18030
+php 8.5.13, mysql 8.4 server charset gb18030	pdo_charset_charset_in_dsn	utf8mb4
+php 8.5.13, mysql 8.4 server charset gb18030	pdo_emulated_prepares	on
+php 8.5.14, mysql 8.4 server charset gb18030	mysqli_charset_no_setting	gb18030
+php 8.5.14, mysql 8.4 server charset gb18030	mysqli_charset_after_set_charset	utf8mb4
+php 8.5.14, mysql 8.4 server charset gb18030	pdo_charset_no_setting	gb18030
+php 8.5.14, mysql 8.4 server charset gb18030	pdo_charset_charset_in_dsn	utf8mb4
+php 8.5.14, mysql 8.4 server charset gb18030	pdo_emulated_prepares	on
+== 4. What else does the upgrade change? Settings, extensions and functions, old vs new
+diff 8.2.36 to 8.2.37	settings_extensions_functions_lines	1449
+diff 8.2.36 to 8.2.37	lines_that_differ	0
+diff 8.3.37 to 8.3.38	settings_extensions_functions_lines	1460
+diff 8.3.37 to 8.3.38	lines_that_differ	0
+diff 8.4.28 to 8.4.29	settings_extensions_functions_lines	1477
+diff 8.4.28 to 8.4.29	lines_that_differ	0
+diff 8.5.13 to 8.5.14	settings_extensions_functions_lines	1492
+diff 8.5.13 to 8.5.14	lines_that_differ	0
+diff 8.6.0 to 8.6.1	settings_extensions_functions_lines	1420
+diff 8.6.0 to 8.6.1	lines_that_differ	0
+end 2026-12-17T16:13:11Z

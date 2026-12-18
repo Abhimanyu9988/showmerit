@@ -1,0 +1,236 @@
+images: maven:3.9.9-eclipse-temurin-21, postgres:16.4-alpine, otel/opentelemetry-collector-contrib:0.167.0
+runner: 4 CPUs, 15700 MiB
+== Agents and jar
+agent 2.33.1 sha256 e43a270df53c6f423e0ab157be9c27ccc01d5dc3232e162fe54777573db2f149
+agent 2.34.0 sha256 da44154cea128257779c8a782b9651fd7c0c6aa177cd3810f9a867ac8509555d
+Unable to find image 'maven:3.9.9-eclipse-temurin-21' locally
+3.9.9-eclipse-temurin-21: Pulling from library/maven
+ac08ec036c80: Pulling fs layer
+52fd01a09145: Pulling fs layer
+99f05f209f6f: Pulling fs layer
+903243de14d5: Pulling fs layer
+100a2f749ec8: Pulling fs layer
+d9d352c11bbd: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+380ab39b4f9f: Pulling fs layer
+fdf9441e6ddd: Pulling fs layer
+14ea0157e6cf: Pulling fs layer
+4f4fb700ef54: Already exists
+14ea0157e6cf: Download complete
+ac08ec036c80: Download complete
+99f05f209f6f: Download complete
+100a2f749ec8: Download complete
+52fd01a09145: Download complete
+903243de14d5: Download complete
+d9d352c11bbd: Download complete
+380ab39b4f9f: Download complete
+ae3a78c3e86b: Download complete
+009867547fc9: Download complete
+fdf9441e6ddd: Download complete
+d9d352c11bbd: Pull complete
+380ab39b4f9f: Pull complete
+14ea0157e6cf: Pull complete
+99f05f209f6f: Pull complete
+fdf9441e6ddd: Pull complete
+52fd01a09145: Pull complete
+4f4fb700ef54: Pull complete
+ac08ec036c80: Pull complete
+100a2f749ec8: Pull complete
+903243de14d5: Pull complete
+Digest: sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+Status: Downloaded newer image for maven:3.9.9-eclipse-temurin-21
+jar sha256 638db0caca28da35ff8aaff177de26d2ebd929bd66f7c5ae06ed4aa999d5a901
+Unable to find image 'postgres:16.4-alpine' locally
+16.4-alpine: Pulling from library/postgres
+7c35d0b2112f: Pulling fs layer
+6886cb0fa181: Pulling fs layer
+5b2b0e42c692: Pulling fs layer
+b6fcda863f21: Pulling fs layer
+da9db072f522: Pulling fs layer
+500aaa681781: Pulling fs layer
+3c23ffc3610d: Pulling fs layer
+4f90fd4705e0: Pulling fs layer
+09852ea151b6: Pulling fs layer
+754dcd3183db: Pulling fs layer
+d68e4f14dc32: Pulling fs layer
+b6fcda863f21: Download complete
+500aaa681781: Download complete
+5b2b0e42c692: Download complete
+4f90fd4705e0: Download complete
+7c35d0b2112f: Download complete
+6886cb0fa181: Download complete
+09852ea151b6: Download complete
+754dcd3183db: Download complete
+3c23ffc3610d: Download complete
+da9db072f522: Download complete
+b08f8b45cd60: Download complete
+4f90fd4705e0: Pull complete
+7c35d0b2112f: Pull complete
+6886cb0fa181: Pull complete
+3c23ffc3610d: Pull complete
+da9db072f522: Pull complete
+8c562a277ca2: Download complete
+d68e4f14dc32: Download complete
+5b2b0e42c692: Pull complete
+d68e4f14dc32: Pull complete
+b6fcda863f21: Pull complete
+500aaa681781: Pull complete
+09852ea151b6: Pull complete
+754dcd3183db: Pull complete
+Digest: sha256:5660c2cbfea50c7a9127d17dc4e48543eedd3d7a41a595a2dfa572471e37e64c
+Status: Downloaded newer image for postgres:16.4-alpine
+== 1 and 2. Same jar, same image, same load: 90 s at about 20 requests a second, first 30 s left out
+1	none	1197	0	2.41	3.16	301856	295004	yes
+without the agent the Collector received 0 bytes
+1	2.33.1	1197	0	2.47	3.06	473568	452780	yes
+[otel.javaagent 2026-12-17 16:59:16:611 +0000] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.33.1
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+1	2.34.0	1198	0	2.46	3.06	466572	453936	yes
+[otel.javaagent 2026-12-17 17:00:59:209 +0000] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.34.0
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2	2.34.0	1198	0	2.40	2.95	466116	471500	yes
+[otel.javaagent 2026-12-17 17:02:41:891 +0000] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.34.0
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2	2.33.1	1198	0	2.35	2.92	477256	460148	yes
+[otel.javaagent 2026-12-17 17:04:24:576 +0000] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.33.1
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2	none	1197	0	2.27	2.90	302296	286020	yes
+without the agent the Collector received 0 bytes
+----- what arrived, agent 2.33.1, round 1
+agent version reported: 2.33.1
+requests with a trace: 1778
+spans per request (spans: requests): {4: 1777, 6: 1}
+span sets seen:
+  1777 requests
+    inventory kind=2 GET /stock/{id}
+    inventory kind=3 SELECT postgres.stock
+    orders kind=2 GET /orders/{id}
+    orders kind=3 GET
+  1 requests
+    inventory kind=2 GET /stock/{id}
+    inventory kind=3 SELECT postgres.stock
+    inventory kind=3 postgres
+    inventory kind=3 postgres
+    orders kind=2 GET /orders/{id}
+    orders kind=3 GET
+other traces: 0
+database span attributes:
+   db.connection_string=postgresql://postgres:5432 db.name=postgres db.operation=SELECT db.sql.table=stock db.statement=select sku, qty from stock where id = ? db.system=postgresql db.user=postgres server.address=postgres server.port=5432
+   db.connection_string=postgresql://postgres:5432 db.name=postgres db.statement= db.system=postgresql db.user=postgres server.address=postgres server.port=5432
+   db.connection_string=postgresql://postgres:5432 db.name=postgres db.statement=SHOW TRANSACTION ISOLATION LEVEL db.system=postgresql db.user=postgres server.address=postgres server.port=5432
+metric names: 25
+   db.client.connections.create_time inventory
+   db.client.connections.idle.min inventory
+   db.client.connections.max inventory
+   db.client.connections.pending_requests inventory
+   db.client.connections.usage inventory
+   db.client.connections.use_time inventory
+   db.client.connections.wait_time inventory
+   http.client.request.duration orders
+   http.server.request.duration inventory,orders
+   jvm.class.count inventory,orders
+   jvm.class.loaded inventory,orders
+   jvm.class.unloaded inventory,orders
+   jvm.cpu.count inventory,orders
+   jvm.cpu.recent_utilization inventory,orders
+   jvm.cpu.time inventory,orders
+   jvm.gc.duration inventory,orders
+   jvm.memory.committed inventory,orders
+   jvm.memory.limit inventory,orders
+   jvm.memory.used inventory,orders
+   jvm.memory.used_after_last_gc inventory,orders
+   jvm.thread.count inventory,orders
+   otlp.exporter.exported inventory,orders
+   otlp.exporter.seen inventory,orders
+   processedSpans inventory,orders
+   queueSize inventory,orders
+----- what arrived, agent 2.34.0, round 1
+agent version reported: 2.34.0
+requests with a trace: 1779
+spans per request (spans: requests): {4: 1778, 6: 1}
+span sets seen:
+  1778 requests
+    inventory kind=2 GET /stock/{id}
+    inventory kind=3 SELECT postgres.stock
+    orders kind=2 GET /orders/{id}
+    orders kind=3 GET
+  1 requests
+    inventory kind=2 GET /stock/{id}
+    inventory kind=3 SELECT postgres.stock
+    inventory kind=3 postgres
+    inventory kind=3 postgres
+    orders kind=2 GET /orders/{id}
+    orders kind=3 GET
+other traces: 0
+database span attributes:
+   db.connection_string=postgresql://postgres:5432 db.name=postgres db.operation=SELECT db.sql.table=stock db.statement=select sku, qty from stock where id = ? db.system=postgresql db.user=postgres server.address=postgres server.port=5432
+   db.connection_string=postgresql://postgres:5432 db.name=postgres db.statement= db.system=postgresql db.user=postgres server.address=postgres server.port=5432
+   db.connection_string=postgresql://postgres:5432 db.name=postgres db.statement=SHOW TRANSACTION ISOLATION LEVEL db.system=postgresql db.user=postgres server.address=postgres server.port=5432
+metric names: 25
+   db.client.connections.create_time inventory
+   db.client.connections.idle.min inventory
+   db.client.connections.max inventory
+   db.client.connections.pending_requests inventory
+   db.client.connections.usage inventory
+   db.client.connections.use_time inventory
+   db.client.connections.wait_time inventory
+   http.client.request.duration orders
+   http.server.request.duration inventory,orders
+   jvm.class.count inventory,orders
+   jvm.class.loaded inventory,orders
+   jvm.class.unloaded inventory,orders
+   jvm.cpu.count inventory,orders
+   jvm.cpu.recent_utilization inventory,orders
+   jvm.cpu.time inventory,orders
+   jvm.gc.duration inventory,orders
+   jvm.memory.committed inventory,orders
+   jvm.memory.limit inventory,orders
+   jvm.memory.used inventory,orders
+   jvm.memory.used_after_last_gc inventory,orders
+   jvm.thread.count inventory,orders
+   otlp.exporter.exported inventory,orders
+   otlp.exporter.seen inventory,orders
+   processedSpans inventory,orders
+   queueSize inventory,orders
+== 3. Startup of one service on its own
+all	none	1	1.844
+all	2.33.1	1	4.691
+all	2.34.0	1	4.809
+1	none	1	6.005
+1	2.33.1	1	15.721
+1	2.34.0	1	15.827
+0.5	none	1	13.413
+0.5	2.33.1	1	31.436
+0.5	2.34.0	1	32.566
+all	none	2	1.886
+all	2.33.1	2	4.95
+all	2.34.0	2	4.774
+1	none	2	6.067
+1	2.33.1	2	15.598
+1	2.34.0	2	15.259
+0.5	none	2	12.705
+0.5	2.33.1	2	32.83
+0.5	2.34.0	2	31.485
+all	none	3	1.879
+all	2.33.1	3	4.923
+all	2.34.0	3	4.85
+1	none	3	6.359
+1	2.33.1	3	15.913
+1	2.34.0	3	15.052
+0.5	none	3	12.766
+0.5	2.33.1	3	30.976
+0.5	2.34.0	3	33.559
+median startup, seconds
+  cpus=all none=1.88 2.33.1=4.92 2.34.0=4.81
+  cpus=1 none=6.07 2.33.1=15.72 2.34.0=15.26
+  cpus=0.5 none=12.77 2.33.1=31.44 2.34.0=32.57
+errors in all rounds: 0 | jar unchanged: True
+  agent 2.33.1: orders memory added, MiB, round 1 and 2: 167.7 170.9
+  agent 2.33.1: inventory memory added, MiB, round 1 and 2: 154.1 170.0
+  agent 2.33.1 round 1: spans per request (spans: requests): {4: 1777, 6: 1} | metric names: 25
+  agent 2.33.1 round 2: spans per request (spans: requests): {4: 1777, 6: 1} | metric names: 25
+  agent 2.34.0: orders memory added, MiB, round 1 and 2: 160.9 160.0
+  agent 2.34.0: inventory memory added, MiB, round 1 and 2: 155.2 181.1
+  agent 2.34.0 round 1: spans per request (spans: requests): {4: 1778, 6: 1} | metric names: 25
+  agent 2.34.0 round 2: spans per request (spans: requests): {4: 1778, 6: 1} | metric names: 25
+CHECK PASSED

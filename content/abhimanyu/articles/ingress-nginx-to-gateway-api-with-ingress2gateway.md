@@ -16,6 +16,10 @@ evidence_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/ingress-
 laptop_text: Makes a throwaway kind cluster, installs Ingress NGINX, Envoy Gateway and ingress2gateway, converts 8 Ingress
   setups, sends the same 23 requests to both controllers, compares every answer, applies the rewrite fix, and deletes the
   cluster. Free, no cloud account. Needs Docker, kind, kubectl, helm, jq, curl and Go.
+fix_alert:
+  bug: https://github.com/kubernetes-sigs/ingress2gateway/issues/429
+  name: "Converted redirects keep the query string, and the tool doesn't warn you"
+  product: ingress2gateway
 ---
 Web traffic coming into a Kubernetes cluster usually walks through a front door first. For about half of cloud native
 environments, that door has been Ingress NGINX. In March 2026 the Kubernetes project retired it: no more releases, no

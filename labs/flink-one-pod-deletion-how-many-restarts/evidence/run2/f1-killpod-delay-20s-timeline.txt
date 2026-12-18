@@ -1,0 +1,27 @@
+deletion 1 flink-taskmanager-65d87756c6-9lqvw: numRestarts 0 -> 1
+  +   2.8 s  log: Registering TaskManager with ResourceID 10.244.0.29:38309-6e2af0 (pekko.tcp://flink@10.244.0.29:38309/user/rpc/taskmanager_0) at ResourceManager
+  +  40.0 s  log: Closing TaskExecutor connection 10.244.0.27:43725-9baff5 because: TaskManager with id 10.244.0.27:43725-9baff5 is no longer reachable.
+  +  40.0 s  log: TaskManager with id 10.244.0.27:43725-9baff5 is no longer reachable.
+  +  40.0 s  log: TaskManager with id 10.244.0.27:43725-9baff5 is no longer reachable.
+  +  40.0 s  FAILURE JobMasterException (+0 concurrent) task=Source: Events Generator Source (1/2) - execution #0 tm=10.244.0.27:43725-9baff5: org.apache.flink.runtime.jobmaster.JobMasterException: TaskManager with id 10.244.0.27:43725-9baff5 is no longer reachable.
+  +  40.0 s  job RUNNING -> RESTARTING
+  +  40.0 s  log: Disconnect TaskExecutor 10.244.0.27:43725-9baff5 because: TaskManager with id 10.244.0.27:43725-9baff5 is no longer reachable.
+  +  60.0 s  job RESTARTING -> RUNNING
+deletion 2 flink-taskmanager-65d87756c6-bcbbr: numRestarts 1 -> 2
+  +   3.6 s  log: Registering TaskManager with ResourceID 10.244.0.30:45339-4c097b (pekko.tcp://flink@10.244.0.30:45339/user/rpc/taskmanager_0) at ResourceManager
+  +  44.2 s  log: Closing TaskExecutor connection 10.244.0.29:38309-6e2af0 because: TaskManager with id 10.244.0.29:38309-6e2af0 is no longer reachable.
+  +  44.2 s  log: TaskManager with id 10.244.0.29:38309-6e2af0 is no longer reachable.
+  +  44.2 s  log: TaskManager with id 10.244.0.29:38309-6e2af0 is no longer reachable.
+  +  44.2 s  FAILURE JobMasterException (+0 concurrent) task=Source: Events Generator Source (2/2) - execution #1 tm=10.244.0.29:38309-6e2af0: org.apache.flink.runtime.jobmaster.JobMasterException: TaskManager with id 10.244.0.29:38309-6e2af0 is no longer reachable.
+  +  44.2 s  job RUNNING -> RESTARTING
+  +  44.2 s  log: Disconnect TaskExecutor 10.244.0.29:38309-6e2af0 because: TaskManager with id 10.244.0.29:38309-6e2af0 is no longer reachable.
+  +  64.2 s  job RESTARTING -> RUNNING
+deletion 3 flink-taskmanager-65d87756c6-lgch6: numRestarts 2 -> 3
+  +   3.6 s  log: Registering TaskManager with ResourceID 10.244.0.31:34555-877adf (pekko.tcp://flink@10.244.0.31:34555/user/rpc/taskmanager_0) at ResourceManager
+  +  42.0 s  log: Closing TaskExecutor connection 10.244.0.30:45339-4c097b because: TaskManager with id 10.244.0.30:45339-4c097b is no longer reachable.
+  +  42.0 s  log: TaskManager with id 10.244.0.30:45339-4c097b is no longer reachable.
+  +  42.0 s  log: TaskManager with id 10.244.0.30:45339-4c097b is no longer reachable.
+  +  42.0 s  FAILURE JobMasterException (+0 concurrent) task=Source: Events Generator Source (2/2) - execution #2 tm=10.244.0.30:45339-4c097b: org.apache.flink.runtime.jobmaster.JobMasterException: TaskManager with id 10.244.0.30:45339-4c097b is no longer reachable.
+  +  42.0 s  job RUNNING -> RESTARTING
+  +  42.0 s  log: Disconnect TaskExecutor 10.244.0.30:45339-4c097b because: TaskManager with id 10.244.0.30:45339-4c097b is no longer reachable.
+  +  62.0 s  job RESTARTING -> RUNNING

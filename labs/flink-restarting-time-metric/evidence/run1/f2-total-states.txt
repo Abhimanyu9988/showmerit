@@ -1,0 +1,9 @@
+2026-12-18 01:20:29,656 INFO  org.apache.flink.runtime.executiongraph.ExecutionGraph       switched from state CREATED to RUNNING.
+2026-12-18 01:20:58,194 INFO  org.apache.flink.runtime.executiongraph.ExecutionGraph       switched from state RUNNING to RESTARTING.
+2026-12-18 01:21:03,205 INFO  org.apache.flink.runtime.executiongraph.ExecutionGraph       switched from state RESTARTING to RUNNING.
+2026-12-18 01:21:37,756 INFO  org.apache.flink.runtime.executiongraph.ExecutionGraph       switched from state RUNNING to RESTARTING.
+2026-12-18 01:21:42,761 INFO  org.apache.flink.runtime.executiongraph.ExecutionGraph       switched from state RESTARTING to RUNNING.
+2026-12-18 01:22:16,256 INFO  org.apache.flink.runtime.executiongraph.ExecutionGraph       switched from state RUNNING to RESTARTING.
+2026-12-18 01:22:21,259 INFO  org.apache.flink.runtime.executiongraph.ExecutionGraph       switched from state RESTARTING to RUNNING.
+2026-12-18 01:23:09,691 INFO  org.apache.flink.runtime.executiongraph.ExecutionGraph       switched from state RUNNING to RESTARTING.
+2026-12-18 01:23:14,692 INFO  org.apache.flink.runtime.executiongraph.ExecutionGraph       switched from state RESTARTING to RUNNING.

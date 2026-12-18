@@ -517,6 +517,61 @@ def feed(profile, articles):
             f"{items}</channel></rss>\n")
 
 
+FIXES_PATH = "/fixed-yet/"
+
+
+def load_fix_alerts():
+    """The bugs readers can wait for, from articles' front matter and data/fix-alerts.json (tools/fix_alerts.py)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import fix_alerts
+    return fix_alerts.load()
+
+
+def fix_form(a):
+    """One bug's sign-up: one email when the official fix is out, nothing else."""
+    if a.get("fixed"):
+        return (f'<div class="fix-alert"><p>The fix is out since {full(a["fixed"]["date"])}. '
+                f'<a href="{e(a["fixed"].get("url") or a["url"])}">See the release</a></p></div>')
+    if not JOIN:
+        return ""
+    i = f'fix-{a["id"]}'
+    return f"""<div class="fix-alert"><form class="try join fix-form" data-api="{JOIN}" data-topic="{e(a['id'])}" autocomplete="on">
+<label for="{i}">Email me when the fix is out</label>
+<div><input id="{i}" name="email" type="email" maxlength="254" required placeholder="you@example.com"><button class="button" type="submit">Tell me</button></div>
+<div class="trap" aria-hidden="true"><label for="{i}-website">Leave this empty</label><input id="{i}-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="note">We're waiting for {e(a['waiting_for'])}. You confirm once and get that one email. Then we delete your address, unless you've joined the team.</p>
+</form><p class="join-state" aria-live="polite" hidden></p></div>"""
+
+
+def fix_box(a):
+    """The box next to an article's text: what's broken, the project's own link, and the sign-up."""
+    state = "Fixed" if a.get("fixed") else "Not fixed yet"
+    return (f'<aside class="fix-box" aria-label="{state}"><p class="state">{state}</p><p class="bug">{e(a["name"])}. '
+            f'<a href="{e(a["url"])}">{e(a["url_label"])}</a></p>{fix_form(a)}</aside>')
+
+
+def with_boxes(body, boxes):
+    """The article's HTML with its boxes after the intro. CSS moves them into a column on the right when there's room."""
+    if not boxes:
+        return body
+    heads = [m.start() for m in re.finditer(r"<h2\b", body)]
+    cut = next((h for h in heads if body[:h].strip()), len(body))
+    return f'<div class="part">{body[:cut]}</div><div class="boxes">{boxes}</div><div class="part">{body[cut:]}</div>'
+
+
+def fixes_page(alerts):
+    blocks = "".join(f'<div class="finding issue" id="{e(a["id"])}"><h3>{e(a["title"])}</h3>'
+                     f'<p class="when"><span class="status">{"Fixed" if a.get("fixed") else "Not fixed yet"}</span>. <a href="{e(a["url"])}">{e(a["url_label"])}</a>'
+                     + "".join(f' · <a href="{e(x["url"])}">What to do until then</a>' for x in a["articles"][:1]) + f"</p>{fix_form(a)}</div>" for a in alerts)
+    content = f"""<main><section class="person wrap"><h1>Fixed yet?</h1>
+<p>Some bugs are public before there's an update for them. Leave your email and we'll tell you when the real fix is out.</p>
+<p id="fix-state" class="join-state" aria-live="polite" hidden></p></section>
+<section class="wrap found-list"><h2>We're watching</h2>{blocks}</section></main>
+<script src="/fixes.js" defer></script>"""
+    return page("Fixed yet? One email when the real fix is out | ShowMerit", "Waiting for an official fix, like the one for Dirty Wrap on Ubuntu? Leave your email and get one message when it's out.",
+                FIXES_PATH, content)
+
+
 def join_page():
     content = f"""<main>
 <section class="hero"><div class="wrap">
@@ -868,6 +923,7 @@ def article_page(profile, article, others, rechecks=None, findings=None):
     mine = [f for f in findings or [] if f["article"] == article["slug"]]
     found = (f'<section class="found wrap"><h2>What a recheck found</h2>{"".join(finding_html(f) for f in mine)}'
              f'<p class="more"><a href="/{profile["slug"]}/rechecks/">All rechecks</a></p></section>') if mine else ""
+    boxes = "".join(fix_box(a) for a in load_fix_alerts() if article["slug"] in [x["slug"] for x in a["articles"]])
     line = recheck_html((rechecks or {}).get(article["slug"]))
     if mine:                                       # the cause is written up below, so the line points there
         line = line.replace(", investigating", ", see what a recheck found below")
@@ -875,7 +931,8 @@ def article_page(profile, article, others, rechecks=None, findings=None):
 <div><h1>{e(article['title'])}</h1><p class="desc">{e(article['description'])}</p>{line}</div>
 <div class="ticket">{''.join(ticket)}</div></div></section>
 {found}
-<article class="prose wrap">{article['body']}</article>
+<article class="prose wrap{' boxed' if boxes else ''}">{with_boxes(article['body'], boxes)}</article>
+{'<script src="/fixes.js" defer></script>' if boxes else ''}
 {run_box(article)}
 <section class="next wrap"><h2>Read next</h2><ul class="ledger">{article_row(others[0])}</ul>
 <p class="more"><a href="/{profile['slug']}/articles/">All articles</a></p>
@@ -977,6 +1034,9 @@ def main():
         (OUT / "claude/pinned.json").write_text(pinned.read_text())
     if JOIN:
         write("/join/", join_page())
+        alerts = load_fix_alerts()              # /fixed-yet/ is where a confirm link lands; readers sign up in the articles
+        write(FIXES_PATH, fixes_page(alerts).replace("<title>", '<meta name="robots" content="noindex"><title>', 1))
+        (OUT / "fixed-yet/topics.json").write_text(json.dumps([a["id"] for a in alerts if not a.get("fixed")]))   # join/app.py reads this
     write("/llms.txt", llms(profile, articles, explained))
     write("/feed.xml", feed(profile, articles))
     urls = [("/", today.isoformat()), (f"/{slug}/articles/", articles[0]["date"]),

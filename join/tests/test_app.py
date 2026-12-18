@@ -142,8 +142,73 @@ def test_send_once_per_id():
     assert app.handler(event)["sent"] == 0 and len(m.sent) == 1
     assert "https://u.on.aws/leave?t=" in m.sent[0]["Content"]["Simple"]["Body"]["Text"]["Data"]
     assert app.handler({"action": "send", "id": "x", "subject": "s", "text": "t"})["ok"] is False   # no base URL
-    assert app.handler({"action": "count"}) == {"confirmed": 1, "pending": 1}
+    assert app.handler({"action": "count"}) == {"confirmed": 1, "pending": 1, "waiting_for_a_fix": 0}
     assert app.handler({"action": "other"})["ok"] is False
+
+
+def test_fix_only_gets_one_email_then_is_deleted():
+    t, m = fresh()
+    app.time.sleep = lambda _: None
+    os.environ.update(TOPICS="bug-a, bug-b", FIX_URL="https://site/join/?fix=1")
+    base = {"base": "https://u.on.aws"}
+    try:
+        assert http("POST", "/join", {"email": "w@example.com", "topic": "nope"})["statusCode"] == 400 and not m.sent
+        http("POST", "/join", {"email": "w@example.com", "topic": "bug-a"})
+        token = token_from(m.sent[0])
+        assert t.items["m#w@example.com"]["fix_only"] is True
+        assert app.handler({"action": "fixed", "topic": "bug-a", "subject": "s", "text": "t", **base})["sent"] == 0   # not confirmed
+        assert http("GET", "/confirm", query={"t": token})["headers"]["Location"].endswith("fix=1")
+        assert len(m.sent) == 1                                                  # no team welcome
+        assert app.handler({"action": "send", "id": "a1", "subject": "s", "text": "t", **base})["sent"] == 0          # no team email
+        http("POST", "/join", {"email": "w@example.com", "topic": "bug-b"})      # a second fix: no new confirm needed
+        assert t.items["m#w@example.com"]["topics"] == ["bug-a", "bug-b"] and len(m.sent) == 1
+        r = app.handler({"action": "fixed", "topic": "bug-a", "subject": "Fixed", "text": "Update now", **base})
+        assert r == {"ok": True, "sent": 1, "failed": 0} and t.items["m#w@example.com"]["topics"] == ["bug-b"]
+        assert app.handler({"action": "fixed", "topic": "bug-a", "subject": "s", "text": "t", **base})["sent"] == 0   # once only
+        app.handler({"action": "fixed", "topic": "bug-b", "subject": "Fixed", "text": "Update now", **base})
+        assert "m#w@example.com" not in t.items                                  # nothing left to wait for: forgotten
+    finally:
+        del os.environ["TOPICS"], os.environ["FIX_URL"]
+
+
+def test_fix_only_can_join_the_team_by_email_and_members_stay():
+    t, m = fresh()
+    app.time.sleep = lambda _: None
+    os.environ["TOPICS"] = "bug-a"
+    try:
+        http("POST", "/join", {"email": "w@example.com", "topic": "bug-a"})
+        http("GET", "/confirm", query={"t": token_from(m.sent[0])})
+        t.items["m#w@example.com"]["last_mail"] = 0
+        http("POST", "/join", {"email": "w@example.com", "name": "Wei", "show_name": True})
+        assert t.items["m#w@example.com"]["fix_only"] is True                    # a form alone can't sign someone up
+        assert json.loads(http("GET", "/members")["body"]) == {"names": []}
+        http("GET", "/confirm", query={"t": token_from(m.sent[-1])})
+        assert t.items["m#w@example.com"]["fix_only"] is False and "wants_team" not in t.items["m#w@example.com"]
+        assert json.loads(http("GET", "/members")["body"]) == {"names": ["Wei"]}
+        assert app.handler({"action": "fixed", "topic": "bug-a", "subject": "s", "text": "t", "base": "https://u.on.aws"})["sent"] == 1
+        assert t.items["m#w@example.com"]["topics"] == []                        # a member stays a member
+    finally:
+        del os.environ["TOPICS"]
+
+
+def test_fixed_retries_only_those_it_missed():
+    t, m = fresh()
+    app.time.sleep = lambda _: None
+    for n in ("a", "b"):
+        t.items[f"m#{n}@example.com"] = {"pk": f"m#{n}@example.com", "email": f"{n}@example.com", "status": "confirmed",
+                                         "token": "x", "topics": ["bug-a"], "fix_only": True}
+    real, event = app.mail, {"action": "fixed", "topic": "bug-a", "subject": "s", "text": "t", "base": "https://u.on.aws"}
+
+    def flaky(to, *rest):
+        if to == "a@example.com":
+            raise OSError("bounced")
+        real(to, *rest)
+    app.mail = flaky
+    try:
+        assert app.handler(event)["failed"] == 1 and list(t.items) == ["m#a@example.com"]
+    finally:
+        app.mail = real
+    assert app.handler(event) == {"ok": True, "sent": 1, "failed": 0} and not t.items
 
 
 def test_resend_when_key_set():
@@ -173,6 +238,37 @@ def test_resend_when_key_set():
     assert body["to"] == ["r@example.com"] and body["from"] == "Team <team@example.com>"
     assert "/confirm?t=" in body["text"] and "Leave anytime:" in body["text"]
     assert body["headers"]["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
+
+
+def test_topics_come_from_the_site_and_survive_an_outage():
+    real, calls = app.urllib.request.urlopen, []
+
+    class Response:
+        def __init__(self, text): self.text = text
+        def __enter__(self): return self
+        def __exit__(self, *_): return False
+        def read(self, *_): return self.text
+
+    def answer(text):
+        def opened(url, timeout=0):
+            calls.append(url)
+            if text is None:
+                raise OSError("down")
+            return Response(text)
+        app.urllib.request.urlopen = opened
+        app._topics["at"] = 0
+    os.environ.update(TOPICS="old", TOPICS_URL="https://site/topics.json")
+    try:
+        answer(None); assert app.topics_on() == {"old"}                       # never read yet: the list from the deploy
+        answer(b'["bug-1", "Not a slug", "bug-2"]'); assert app.topics_on() == {"bug-1", "bug-2"}
+        app.topics_on(); assert calls == ["https://site/topics.json"] * 2     # kept for five minutes
+        answer(None); assert app.topics_on() == {"bug-1", "bug-2"}            # the site is down: the last good list
+        answer(b"<html>"); assert app.topics_on() == {"bug-1", "bug-2"}
+        answer(b"[]"); assert app.topics_on() == set()                        # everything is fixed
+    finally:
+        del os.environ["TOPICS"], os.environ["TOPICS_URL"]
+        app.urllib.request.urlopen = real
+        app._topics.update(at=0, found=None)
 
 
 if __name__ == "__main__":

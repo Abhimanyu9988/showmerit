@@ -1,0 +1,47 @@
+agent version reported: 2.33.1
+requests with a trace: 1775
+spans per request (spans: requests): {4: 1774, 6: 1}
+span sets seen:
+  1774 requests
+    inventory kind=2 GET /stock/{id}
+    inventory kind=3 SELECT postgres.stock
+    orders kind=2 GET /orders/{id}
+    orders kind=3 GET
+  1 requests
+    inventory kind=2 GET /stock/{id}
+    inventory kind=3 SELECT postgres.stock
+    inventory kind=3 postgres
+    inventory kind=3 postgres
+    orders kind=2 GET /orders/{id}
+    orders kind=3 GET
+other traces: 0
+database span attributes:
+   db.connection_string=postgresql://postgres:5432 db.name=postgres db.operation=SELECT db.sql.table=stock db.statement=select sku, qty from stock where id = ? db.system=postgresql db.user=postgres server.address=postgres server.port=5432
+   db.connection_string=postgresql://postgres:5432 db.name=postgres db.statement= db.system=postgresql db.user=postgres server.address=postgres server.port=5432
+   db.connection_string=postgresql://postgres:5432 db.name=postgres db.statement=SHOW TRANSACTION ISOLATION LEVEL db.system=postgresql db.user=postgres server.address=postgres server.port=5432
+metric names: 25
+   db.client.connections.create_time inventory
+   db.client.connections.idle.min inventory
+   db.client.connections.max inventory
+   db.client.connections.pending_requests inventory
+   db.client.connections.usage inventory
+   db.client.connections.use_time inventory
+   db.client.connections.wait_time inventory
+   http.client.request.duration orders
+   http.server.request.duration inventory,orders
+   jvm.class.count inventory,orders
+   jvm.class.loaded inventory,orders
+   jvm.class.unloaded inventory,orders
+   jvm.cpu.count inventory,orders
+   jvm.cpu.recent_utilization inventory,orders
+   jvm.cpu.time inventory,orders
+   jvm.gc.duration inventory,orders
+   jvm.memory.committed inventory,orders
+   jvm.memory.limit inventory,orders
+   jvm.memory.used inventory,orders
+   jvm.memory.used_after_last_gc inventory,orders
+   jvm.thread.count inventory,orders
+   otlp.exporter.exported inventory,orders
+   otlp.exporter.seen inventory,orders
+   processedSpans inventory,orders
+   queueSize inventory,orders

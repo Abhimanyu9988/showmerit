@@ -107,6 +107,13 @@ for x in entries:
     if not ours or not theirs:
         problems.append(f"issues found: {re.search('<h3>(.*?)</h3>', x)[1]}: needs our proof and the project's own link")
 
+# Every open bug we wrote an article about has a "tell me when it's fixed" box in that article (Abhi, 18 Dec 2026).
+for f in json.loads((ROOT / "data/issues-found.json").read_text())["found"]:
+    if f.get("article") and not f.get("fixed") and (SITE / "join/index.html").exists():
+        shown = (SITE / "abhimanyu/articles" / f["article"] / "index.html").read_text()
+        if 'class="fix-box"' not in shown:
+            problems.append(f"issues found: {f['id']} is open, so its article needs fix_alert in its front matter (tools/fix_alerts.py says how)")
+
 # The feature gate page: its rows and every count on it must match the lab's own lists, and nothing from outside may run there.
 tool = (SITE / "tools/kubernetes-1-38-feature-gates/index.html").read_text()
 lab = ROOT / "labs/kubernetes-1-38-upgrade-checks-rc-1-vs-1-37/evidence/v1.38.0"
