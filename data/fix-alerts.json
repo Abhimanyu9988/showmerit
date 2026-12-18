@@ -11,7 +11,7 @@
    "url": "https://ubuntu.com/security/CVE-2026-145930",
    "url_label": "Ubuntu's own page for this bug",
    "watch": {"ubuntu": "CVE-2026-145930", "packages": ["linux", "linux-aws", "linux-azure"], "releases": {"jammy": "22.04", "noble": "24.04", "resolute": "26.04"}},
-   "do": "Update, reboot, and replace old Kubernetes nodes. If you blocked the tls module, delete /etc/modprobe.d/dirtywrap.conf afterwards."
+   "do": "Update and reboot. If you blocked the tls module with /etc/modprobe.d/dirtywrap.conf, you can delete that file afterwards."
   }
  ]
 }
