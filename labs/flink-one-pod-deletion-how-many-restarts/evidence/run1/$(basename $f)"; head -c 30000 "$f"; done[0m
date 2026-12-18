@@ -1,7 +1,0 @@
-shell: /usr/bin/bash -e {0}
-env:
-  LAB: flink-one-pod-deletion-how-many-restarts
-  REVISION: lab/flink-restarts-per-pod-deletion
-  GITHUB_TOKEN: ***
-  SCREENSHOTS: 1
-##[endgroup]
