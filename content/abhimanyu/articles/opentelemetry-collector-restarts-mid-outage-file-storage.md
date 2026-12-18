@@ -27,6 +27,10 @@ linkedin: "Your monitoring backend goes down. Then Kubernetes replaces the pod h
   \ per directory.\n\nEvery config and raw count, from a throwaway AWS account:\n\nhttps://showmerit.com/abhimanyu/articles/opentelemetry-collector-restarts-mid-outage-file-storage/\n\
   \nIs your OpenTelemetry Collector's queue in memory or on disk?\n\nI work at Splunk, part of Cisco. Views are my own.\n\n\
   #OpenTelemetry #Observability #Kubernetes #showmerit"
+fix_alert:
+  bug: https://github.com/open-telemetry/opentelemetry-collector/issues/16705
+  name: "Exporting over gRPC, the Collector can lose its whole queue on disk after an outage"
+  product: the OpenTelemetry Collector
 ---
 ![Splunk APM, service checkout-load, 29 Nov 16:07 to 16:18 Brussels time: request spikes from the four runs, with the two biggest after 4:13 PM](/abhimanyu/articles/opentelemetry-collector-restarts-mid-outage-file-storage/splunk-apm-checkout-load.png)
 
