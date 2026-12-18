@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Which PgBouncer version is inside the images, Helm charts and Linux packages people run, and with which settings?
 # Reads versions and settings only. No login tests, no crafted packets, no exploit code.
-# Needs Docker, helm, curl, jq and python3. No cloud account.
+# Needs Docker, skopeo, helm, curl, jq and python3. No cloud account.
 set -uo pipefail
 cd "$(dirname "$0")"
 OUT=${OUT:-evidence/local}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
@@ -30,10 +30,21 @@ image() { # label, image
   pull "$2" || return 0; local v; v=$(version "$2") || { fail "$1" "no version from $2"; return 0; }
   row "$1" image "$2"; row "$1" pgbouncer "$v"; row "$1" verdict "$(verdict "$v")"; }
 
+newest() { # label, repository, tag pattern   asks the 3 newest tags for their version; a tag name alone is never the proof
+  local l=$1 t v best="" tags; tags=$(skopeo list-tags "docker://$2" 2>/dev/null | jq -r '.Tags[]' | grep -E "$3" | sort -V | tail -3)
+  [ -n "$tags" ] || { fail "$l" "could not list tags"; return; }
+  for t in $tags; do pull "$2:$t" || continue; v=$(version "$2:$t"); row "$l" "tag $t" "PgBouncer ${v:-unknown}"
+    [ -n "$v" ] && [ "$(verdict "$v")" = "$FIXED or newer" ] && best=$t; done
+  row "$l" "newest tag with the fix" "${best:-none in the 3 newest tags}"; }
+
 echo "== 1. Images people pull by hand"
 image "Docker Hub edoburu/pgbouncer:latest" edoburu/pgbouncer:latest
 image "Docker Hub pgbouncer/pgbouncer:latest" pgbouncer/pgbouncer:latest
-image "Docker Hub bitnami/pgbouncer:latest" bitnami/pgbouncer:latest
+e=$(docker manifest inspect docker.io/bitnami/pgbouncer:latest 2>&1 >/dev/null); case "$e" in
+  "") image "Docker Hub bitnami/pgbouncer:latest" bitnami/pgbouncer:latest;;
+  *"no such manifest"*|*"not found"*) row "Docker Hub bitnami/pgbouncer:latest" image "no such tag any more";;
+  *) fail "Docker Hub bitnami/pgbouncer:latest" "$e";; esac
+newest "Docker Hub pgbouncer/pgbouncer" docker.io/pgbouncer/pgbouncer '^v?[0-9]+\.[0-9]+\.[0-9]+$'
 image "Docker Hub bitnamilegacy/pgbouncer:latest" bitnamilegacy/pgbouncer:latest
 
 echo "== 2. What the newest charts and operators start by default"
@@ -69,6 +80,7 @@ c="Crunchy Postgres for Kubernetes"; P=oci://registry.developers.crunchydata.com
 i=$(val $P relatedImages.pgbouncer.image); [ -n "$i" ] && image "$c" "$i" || fail "$c" "no pgbouncer image in values"
 c="Apache Airflow chart"; row "$c" chart "$(chart airflow/airflow)"
 i=$(val airflow/airflow images.pgbouncer); [ -n "$i" ] && image "$c" "$i" || fail "$c" "no pgbouncer image in values"
+newest "$c" docker.io/apache/airflow '^airflow-pgbouncer-[0-9.]+-[0-9.]+$'
 row "$c" "pgbouncer.enabled" "$(helm show values airflow/airflow | python3 -c 'import sys,yaml;print(yaml.safe_load(sys.stdin)["pgbouncer"]["enabled"])')"
 helm template x airflow/airflow --set pgbouncer.enabled=true 2>/dev/null | python3 -c '
 import sys,yaml,base64
@@ -106,8 +118,10 @@ show() { # label, image, port, docker args...   PgBouncer lets its own Unix user
   local l=$1 i=$2 p=$3 u q; shift 3
   docker volume rm $N-sock >/dev/null 2>&1
   docker run -d --name $N-b --network $N -v $N-sock:/tmp "$@" "$i" ${ARGS:-} >/dev/null || { fail "$l" "did not start"; return; }
-  sleep 5; u=$(docker top $N-b -eo uid,args 2>/dev/null | awk '/pgbouncer/{print $1; exit}')
-  for _ in $(seq 20); do q=$(docker run --rm -v $N-sock:/tmp --user "${u:-0}" --entrypoint psql postgres:18 -h /tmp -p "$p" -U pgbouncer -d pgbouncer -AtF $'\t' -c 'SHOW CONFIG' 2>"$W/err") && [ -n "$q" ] && break; sleep 1; done
+  sleep 5; u=$(docker top $N-b -eo pid,uid,args 2>/dev/null | awk '/pgbouncer/{print $2; exit}')
+  for _ in $(seq 20); do q=$(docker run --rm -v $N-sock:/tmp --user "${u:-0}" --entrypoint psql postgres:18 -w -h /tmp -p "$p" -U pgbouncer -d pgbouncer -AtF $'\t' -c 'SHOW CONFIG' 2>"$W/err") && [ -n "$q" ] && break
+    # some images open no socket: then as the image's own admin user, with the password we gave it
+    q=$(docker run --rm --network $N -e PGPASSWORD=labonly --entrypoint psql postgres:18 -w -h $N-b -p "$p" -U postgres -d pgbouncer -AtF $'\t' -c 'SHOW CONFIG' 2>>"$W/err") && [ -n "$q" ] && break; sleep 1; done
   if [ -z "$q" ]; then cat "$W/err"; docker logs $N-b 2>&1 | tail -15; fail "$l" "no SHOW CONFIG"
   else for k in $KEYS; do row "$l" "$k" "$(echo "$q" | awk -F'\t' -v k=$k '$1==k{print ($2==""?"(empty)":$2)}')"; done
        [ "$l" = "PgBouncer's own defaults" ] && echo "$q" >"$OUT/show-config-defaults.tsv"; fi
@@ -116,7 +130,6 @@ printf '[databases]\n* = host=db\n[pgbouncer]\nlisten_addr=*\nlisten_port=6432\n
 ARGS=/min.ini show "PgBouncer's own defaults" edoburu/pgbouncer:latest 6432 --entrypoint pgbouncer -v "$W/min.ini:/min.ini:ro" --user 70
 show "edoburu/pgbouncer, database address only" edoburu/pgbouncer:latest 5432 -e DATABASE_URL=postgres://postgres:labonly@db/postgres
 show "pgbouncer/pgbouncer, database address only" pgbouncer/pgbouncer:latest 6432 -e DATABASES_HOST=db -e DATABASES_USER=postgres -e DATABASES_PASSWORD=labonly
-show "bitnami/pgbouncer, database address only" bitnami/pgbouncer:latest 6432 -e POSTGRESQL_HOST=db -e POSTGRESQL_PASSWORD=labonly
 date -u +"end %FT%TZ"
 sort -u "$OUT/images.txt" -o "$OUT/images.txt"
 echo "errors: $FAIL"; exit $FAIL
