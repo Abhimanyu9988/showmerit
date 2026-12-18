@@ -84,6 +84,23 @@ for v in 8 9 10; do
   docker stop -t 1 "$c" >/dev/null
 done
 
+# --- Rocky and Alma 8 again, each case in a fresh container: their own repository has an older redis as a module
+for d in rockylinux/rockylinux:8 almalinux:8; do
+  for how in as-written module-off module-off-old-key; do
+    n=el8-${d%%[:/]*}-$how; c="redis-key-$n"
+    docker run -d --name "$c" -v "$W:/w:ro" "$d" sleep 3600 >/dev/null || { row "$d" "start" 1 "no such image"; continue; }
+    into() { docker exec "$c" bash -c "$1" > "$2" 2>&1; }
+    into 'dnf install -y gnupg2' "$W/prepare-$n.txt"
+    key="curl -fsSL https://packages.redis.io/keys/rpm -o /tmp/redis-rpm.asc && gpg --show-keys /tmp/redis-rpm.asc && rpm --import /tmp/redis-rpm.asc"; url=https://packages.redis.io/keys/rpm; off=true
+    [ $how = as-written ] || off='dnf module disable -y redis'
+    [ $how != module-off-old-key ] || { key='cp /w/old.asc /etc/pki/rpm-gpg/redis-old.asc && rpm --import /w/old.asc'; url=file:///etc/pki/rpm-gpg/redis-old.asc; }
+    v=8; x "$key && $(repo $url) $off && dnf install -y redis && redis-server --version && dnf -q repoquery --installed --qf '%{name}-%{version} from %{from_repo}' redis" install
+      e=$?; row "$d" "fresh container, $how: dnf install redis" $e "$([ $e = 0 ] && tail -2 "$OUT/$n-install.txt" | cut -c1-60 || last "$OUT/$n-install.txt")"
+    [ $how != as-written ] || { x 'dnf list --showduplicates redis; dnf module list redis' versions; }
+    docker stop -t 1 "$c" >/dev/null
+  done
+done
+
 # --- images: do they carry Redis's package address, and does apt-get update still work in them?
 for i in redis:latest redis:8 redis:7 redis:alpine valkey/valkey:latest redis/redis-stack:latest redis/redis-stack-server:latest cloudron/base:6.0.2 cloudron/base:6.0.1; do
   docker pull -q "$i" >/dev/null 2>"$W/e" || { row "$i" "image" - "can't be pulled: $(tail -1 "$W/e" | cut -c1-120)"; continue; }
