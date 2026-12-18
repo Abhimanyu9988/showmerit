@@ -273,5 +273,23 @@ code { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
 #gate-result ul { margin: 0 0 8px; padding-left: 20px; }
 #gate-result a, #gates code { overflow-wrap: anywhere; }
 #gates tr:target { background: var(--faint); }
+.prose > .part > * { max-width: 100%; }
+.fix-box { border: 2px solid var(--ink); border-radius: 6px; padding: 12px 16px 14px; margin: 22px 0; font-size: 16px; line-height: 1.45; }
+.fix-box + .fix-box { margin-top: 0; }
+.fix-box p { margin: 0 0 8px; }
+.fix-box .state { font-weight: 700; margin-bottom: 2px; }
+.fix-box .fix-alert { margin: 0; padding: 0; max-width: none; }
+.fix-box .fix-alert p { margin: 8px 0 0; }
+.fix-box form { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.fix-box .note { font-size: 14px; }
+@media (min-width: 1000px) {
+  .boxed { display: grid; grid-template-columns: minmax(0, 1fr) 268px; column-gap: 36px; grid-template-rows: auto 1fr; }
+  .boxed > .part { grid-column: 1; }
+  .boxed > .boxes { grid-column: 2; grid-row: 1 / span 2; }
+  .boxed .fix-box { margin: 0 0 16px; }
+  .boxed > .boxes > .fix-box:only-child { position: sticky; top: 16px; }
+  .fix-box form > div:not(.trap) { display: grid; }
+  .fix-box input { width: 100%; font-size: 16px; }
+}
 .fix-alert { margin: 16px 0 0; padding: 4px 0 0; max-width: 40em; }
 .fix-alert .note { margin: 4px 0 0; }

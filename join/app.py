@@ -106,9 +106,20 @@ def link(base, path, token):
     return f"{base}{path}?t={urllib.parse.quote(token)}"
 
 
+_topics = {"at": 0, "found": None}
+
+
 def topics_on():
-    """The fixes people can wait for now: TOPICS is a comma-separated list of slugs. Anything else is refused."""
-    return {t for t in re.split(r"[,\s]+", env("TOPICS")) if re.fullmatch(r"[a-z0-9-]{1,60}", t)}
+    """The fixes people can wait for now. Anything else is refused. TOPICS_URL is a JSON list of slugs on the site, so a new
+    one works as soon as the site shows it; it's kept for five minutes. If it can't be read: the last list, else TOPICS."""
+    if env("TOPICS_URL") and time.time() - _topics["at"] > 300:
+        try:
+            with urllib.request.urlopen(env("TOPICS_URL"), timeout=4) as response:
+                _topics.update(at=time.time(), found={str(t) for t in json.load(response)})
+        except (OSError, ValueError, TypeError) as error:
+            print(f"topics: couldn't read the list ({type(error).__name__})")
+    found = _topics["found"] if env("TOPICS_URL") and _topics["found"] is not None else re.split(r"[,\s]+", env("TOPICS"))
+    return {t for t in found if re.fullmatch(r"[a-z0-9-]{1,60}", t)}
 
 
 def on_team(item):

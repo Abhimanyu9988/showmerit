@@ -268,7 +268,7 @@ def issues_page(profile, issues, by_slug):
 again to be sure, tell the project if nobody has yet, and list it here with the proof.</p>
 <p class="tally">{issue_counts(issues)}.</p></section>
 <section class="wrap found-list"><h2>The list ({len(issues)})</h2>{"".join(blocks)}
-<p class="more">{'<a href="/fixed-yet/">Waiting for a fix?</a> · ' if JOIN else ''}<a href="/{profile['slug']}/rechecks/">See every recheck</a> · <a href="/{profile['slug']}/verified/">See the Sunday checks</a></p></section></main>"""
+<p class="more"><a href="/{profile['slug']}/rechecks/">See every recheck</a> · <a href="/{profile['slug']}/verified/">See the Sunday checks</a></p></section></main>"""
     return page("Issues we found by testing | ShowMerit", f"Problems our tests found in Kubernetes, AWS and OpenTelemetry tools and docs, with the run and the project's own thread. {issue_counts(issues)}.",
                 ISSUES_PATH, content)
 
@@ -521,35 +521,48 @@ FIXES_PATH = "/fixed-yet/"
 
 
 def load_fix_alerts():
-    """The bugs on /fixed-yet/ (data/fix-alerts.json). tools/fix_alerts.py fills in "fixed" from the official source before a build."""
-    alerts = json.loads((ROOT / "data/fix-alerts.json").read_text())["alerts"]
-    for a in alerts:
-        if not re.fullmatch(r"[a-z0-9-]{1,60}", a["id"]) or not a["url"].startswith("https://"):
-            raise SystemExit(f"fix-alerts.json: {a.get('id')} needs a slug and an official https:// link")
-    return alerts
+    """The bugs readers can wait for, from articles' front matter and data/fix-alerts.json (tools/fix_alerts.py)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import fix_alerts
+    return fix_alerts.load()
 
 
 def fix_form(a):
     """One bug's sign-up: one email when the official fix is out, nothing else."""
     if a.get("fixed"):
-        return (f'<div class="fix-alert"><p><b>It\'s fixed.</b> {e(a["name"])}. '
-                f'<a href="{e(a["fixed"].get("url") or a["url"])}">{e(a["url_label"])}</a></p></div>')
+        return (f'<div class="fix-alert"><p>The fix is out since {full(a["fixed"]["date"])}. '
+                f'<a href="{e(a["fixed"].get("url") or a["url"])}">See the release</a></p></div>')
     if not JOIN:
         return ""
     i = f'fix-{a["id"]}'
     return f"""<div class="fix-alert"><form class="try join fix-form" data-api="{JOIN}" data-topic="{e(a['id'])}" autocomplete="on">
-<label for="{i}">Want one email when the real fix is out?</label>
+<label for="{i}">Email me when the fix is out</label>
 <div><input id="{i}" name="email" type="email" maxlength="254" required placeholder="you@example.com"><button class="button" type="submit">Tell me</button></div>
 <div class="trap" aria-hidden="true"><label for="{i}-website">Leave this empty</label><input id="{i}-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-<p class="note">We wait for {e(a['waiting_for'])}. You confirm once, get that one email, and then we delete your address, unless you've joined the team.</p>
+<p class="note">We're waiting for {e(a['waiting_for'])}. You confirm once and get that one email. Then we delete your address, unless you've joined the team.</p>
 </form><p class="join-state" aria-live="polite" hidden></p></div>"""
 
 
+def fix_box(a):
+    """The box next to an article's text: what's broken, the project's own link, and the sign-up."""
+    state = "Fixed" if a.get("fixed") else "Not fixed yet"
+    return (f'<aside class="fix-box" aria-label="{state}"><p class="state">{state}</p><p class="bug">{e(a["name"])}. '
+            f'<a href="{e(a["url"])}">{e(a["url_label"])}</a></p>{fix_form(a)}</aside>')
+
+
+def with_boxes(body, boxes):
+    """The article's HTML with its boxes after the intro. CSS moves them into a column on the right when there's room."""
+    if not boxes:
+        return body
+    heads = [m.start() for m in re.finditer(r"<h2\b", body)]
+    cut = next((h for h in heads if body[:h].strip()), len(body))
+    return f'<div class="part">{body[:cut]}</div><div class="boxes">{boxes}</div><div class="part">{body[cut:]}</div>'
+
+
 def fixes_page(alerts):
-    blocks = "".join(f'<div class="finding issue" id="{e(a["id"])}"><h3>{e(a["title"])}</h3><p class="when">Out since {full(a["since"])}. '
-                     f'<span class="status">{"Fixed" if a.get("fixed") else "Not fixed yet"}</span>.</p><p>{e(a["what"])}</p>'
-                     f'<p class="proof"><a href="{e(a["url"])}">{e(a["url_label"])}</a>'
-                     + (f' · <a href="{e(a["article"])}">What to do until then</a>' if a.get("article") else "") + f'</p>{fix_form(a)}</div>' for a in alerts)
+    blocks = "".join(f'<div class="finding issue" id="{e(a["id"])}"><h3>{e(a["title"])}</h3>'
+                     f'<p class="when"><span class="status">{"Fixed" if a.get("fixed") else "Not fixed yet"}</span>. <a href="{e(a["url"])}">{e(a["url_label"])}</a>'
+                     + "".join(f' · <a href="{e(x["url"])}">What to do until then</a>' for x in a["articles"][:1]) + f"</p>{fix_form(a)}</div>" for a in alerts)
     content = f"""<main><section class="person wrap"><h1>Fixed yet?</h1>
 <p>Some bugs are public before there's an update for them. Leave your email and we'll tell you when the real fix is out.</p>
 <p id="fix-state" class="join-state" aria-live="polite" hidden></p></section>
@@ -910,8 +923,7 @@ def article_page(profile, article, others, rechecks=None, findings=None):
     mine = [f for f in findings or [] if f["article"] == article["slug"]]
     found = (f'<section class="found wrap"><h2>What a recheck found</h2>{"".join(finding_html(f) for f in mine)}'
              f'<p class="more"><a href="/{profile["slug"]}/rechecks/">All rechecks</a></p></section>') if mine else ""
-    waiting = "".join(f'<section class="wrap">{fix_form(a)}</section><script src="/fixes.js" defer></script>'
-                      for a in load_fix_alerts() if a["id"] == article.get("fix_alert"))
+    boxes = "".join(fix_box(a) for a in load_fix_alerts() if article["slug"] in [x["slug"] for x in a["articles"]])
     line = recheck_html((rechecks or {}).get(article["slug"]))
     if mine:                                       # the cause is written up below, so the line points there
         line = line.replace(", investigating", ", see what a recheck found below")
@@ -919,8 +931,8 @@ def article_page(profile, article, others, rechecks=None, findings=None):
 <div><h1>{e(article['title'])}</h1><p class="desc">{e(article['description'])}</p>{line}</div>
 <div class="ticket">{''.join(ticket)}</div></div></section>
 {found}
-<article class="prose wrap">{article['body']}</article>
-{waiting}
+<article class="prose wrap{' boxed' if boxes else ''}">{with_boxes(article['body'], boxes)}</article>
+{'<script src="/fixes.js" defer></script>' if boxes else ''}
 {run_box(article)}
 <section class="next wrap"><h2>Read next</h2><ul class="ledger">{article_row(others[0])}</ul>
 <p class="more"><a href="/{profile['slug']}/articles/">All articles</a></p>
@@ -1022,7 +1034,9 @@ def main():
         (OUT / "claude/pinned.json").write_text(pinned.read_text())
     if JOIN:
         write("/join/", join_page())
-        write(FIXES_PATH, fixes_page(load_fix_alerts()))
+        alerts = load_fix_alerts()              # /fixed-yet/ is where a confirm link lands; readers sign up in the articles
+        write(FIXES_PATH, fixes_page(alerts).replace("<title>", '<meta name="robots" content="noindex"><title>', 1))
+        (OUT / "fixed-yet/topics.json").write_text(json.dumps([a["id"] for a in alerts if not a.get("fixed")]))   # join/app.py reads this
     write("/llms.txt", llms(profile, articles, explained))
     write("/feed.xml", feed(profile, articles))
     urls = [("/", today.isoformat()), (f"/{slug}/articles/", articles[0]["date"]),
@@ -1034,7 +1048,7 @@ def main():
     urls += [(ISSUES_PATH, max(f["date"] for f in issues))] if issues else []
     urls += [(GATES_PATH, GATES_DAY)]
     urls += [("/claude/", today.isoformat())]
-    urls += [("/join/", today.isoformat()), (FIXES_PATH, today.isoformat())] if JOIN else []
+    urls += [("/join/", today.isoformat())] if JOIN else []
     sitemap = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sitemap}</urlset>\n')
     write(f"/{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
