@@ -77,8 +77,10 @@ for t in 12.0.0 11.5.0 11.4.14 11.3 10.6.23; do pull drupal:$t || { row "$C" "dr
   b=$(k php -r "$VER"); k composer audit --format=json >"$W/audit" 2>"$W/auderr"; u=$(grep -q CVE-2026-154269 "$W/audit" && echo yes || echo no)
   [ "$t" = 11.5.0 ] && { echo "-- the official entry, from composer audit on 11.5.0:"; grep -B6 -A8 CVE-2026-154269 "$W/audit" | head -20; }
   k composer update 'drupal/core-*' --with-all-dependencies --no-interaction >"$W/upd" 2>&1; e=$?; a=$(k php -r "$VER")
-  [ $e -eq 0 ] || { echo "-- composer update on $t ended with $e:"; tail -15 "$W/upd"; }
-  row "$C" "drupal:$t" "$b" "$u" "$a (exit $e)" "$(verdict "$a")"; k grep -E '"drupal/core-recommended"' composer.json; done; docker rm -f old >/dev/null 2>&1
+  [ $e -eq 0 ] || { echo "-- composer update on $t ended with $e:"; tail -15 "$W/upd" | cut -c1-160; }
+  row "$C" "drupal:$t" "$b" "$u" "$a (exit $e)" "$(verdict "$a")"
+  if [ $e -ne 0 ] && grep -q 'allow-plugins.symfony/runtime' "$W/upd"; then k composer config --no-plugins allow-plugins.symfony/runtime true; k composer update 'drupal/core-*' --with-all-dependencies --no-interaction >"$W/upd" 2>&1; e=$?; a=$(k php -r "$VER"); row "$C" "drupal:$t, symfony/runtime allowed first" "$b" "$u" "$a (exit $e)" "$(verdict "$a")"; fi
+  k grep -E '"drupal/core-recommended"' composer.json; done; docker rm -f old >/dev/null 2>&1
 
 echo "== 5. Drupal 10: a two-line Dockerfile on top of drupal:10"
 T=$OUT/drupal-10.tsv; row "$T" image drupal verdict "audit names the CVE" "standard install, / answers" "JSON:API on"
