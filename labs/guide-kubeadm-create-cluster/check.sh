@@ -129,10 +129,13 @@ kubectl get nodes -o wide; kubectl get pods --all-namespaces
 sleep 20; note 18 'before the network add-on' 0 'Cluster DNS (CoreDNS) will not start up before a network is installed' "CoreDNS: $(kubectl get pods -n kube-system -l k8s-app=kube-dns --no-headers | awk '{print $3}' | sort | uniq -c | xargs)"
 netstate
 FV=$(latest flannel-io/flannel); echo "flannel $FV" | tee -a "$OUT/versions.txt"
+if [ -n "${NETFILTER:-}" ]; then echo; echo '## what the add-on asks for: Flannel 0.28.11 README, "Flannel requires the br_netfilter module to start"'
+run 19a 'sudo modprobe br_netfilter'; run 19b 'sudo sysctl -w net.bridge.bridge-nf-call-iptables=1'; netstate; fi
 run 19 'kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml'
 kubectl rollout status -n kube-flannel ds/kube-flannel-ds --timeout=180s; kubectl wait --for=condition=Ready node --all --timeout=180s; kubectl rollout status -n kube-system deploy/coredns --timeout=180s  # [ours] waits
 run 20 'kubectl get pods --all-namespaces'
 note 20 'kubectl get pods --all-namespaces' $RC 'CoreDNS Pod is Running, then the network works' "CoreDNS: $(kubectl get pods -n kube-system -l k8s-app=kube-dns --no-headers | awk '{print $2,$3}' | sort | uniq -c | xargs)"
+kubectl logs -n kube-flannel ds/kube-flannel-ds --all-containers --prefix > "$OUT/flannel.log" 2>&1; kubectl logs -n kube-flannel ds/kube-flannel-ds --previous 2>&1 | tail -5  # [ours]
 NODE=$(kubectl get nodes -o jsonpath='{.items[0].metadata.name}')
 run 21 'kubectl taint nodes --all node-role.kubernetes.io/control-plane-'
 note 21 'kubectl taint' $RC 'node "test-01" untainted' "taints left: $(kubectl get node "$NODE" -o jsonpath='{.spec.taints}')"
@@ -153,9 +156,11 @@ netstate; kubectl logs -n kube-system ds/kube-proxy 2>&1 | grep -iE 'proxier|mod
 kubectl logs -n kube-flannel ds/kube-flannel-ds 2>&1 | grep -iE 'br_netfilter|bridge-nf|warn' | head -5
 P1=$(probe); note O1 '[ours] pod to DNS, Service and pod, same node' - '(not in the guide; the guide only checks that CoreDNS is Running)' "$P1; $(netstate)"
 kubectl exec tester -- dig +time=2 +tries=1 web.default.svc.cluster.local 2>&1 | tail -12
+if [ -z "${NETFILTER:-}" ]; then
 echo; echo '## [ours] same test with br_netfilter loaded, as the Flannel README asks'
 sudo modprobe br_netfilter; sudo sysctl -w net.bridge.bridge-nf-call-iptables=1; sleep 2
 P2=$(probe); note O2 '[ours] the same with br_netfilter on' - '(Flannel README)' "$P2; $(netstate)"
+fi
 kubectl get pods -A -o wide; kubectl get nodes
 
 echo; echo "#### Clean up"
