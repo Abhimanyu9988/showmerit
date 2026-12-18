@@ -41,43 +41,52 @@ echo \Drupal::moduleHandler()->moduleExists('jsonapi') ? 'on' : 'off';
 P
 chmod 644 "$W/mod.php"
 code() { curl -s -o /dev/null -m 60 -w '%{http_code}' "http://127.0.0.1:8088$1"; }
-x() { docker exec -u www-data -w /opt/drupal/web d "$@"; }
+x() { docker exec -u www-data -w /opt/drupal/web site "$@"; }
 row "$M" image drupal "install profile" "JSON:API after install" "/ answers" "/jsonapi answers" "after switching it on" "after uninstalling it"
 for t in 12.0 11.5 11.4 10.6; do for p in standard minimal demo_umami; do
-  docker rm -f d >/dev/null 2>&1; docker run -d --name d -p 8088:80 -v "$W/mod.php:/mod.php:ro" "drupal:$t" >/dev/null
+  docker rm -f site >/dev/null 2>&1; docker run -d --name site -p 8088:80 -v "$W/mod.php:/mod.php:ro" "drupal:$t" >/dev/null
   x sh -c "if [ -f core/scripts/drupal ]; then php -d memory_limit=1G core/scripts/drupal install $p; else php -d memory_limit=1G ../vendor/bin/dr install $p; fi" >"$W/inst" 2>&1 || { echo "install said:"; tail -5 "$W/inst"; }
   s=$(x php /mod.php status 2>"$W/err" | tail -1); [ -n "$s" ] || tail -3 "$W/err"
   h=$(code /); j=$(code /jsonapi)
   on="$(x php /mod.php install 2>"$W/err" | tail -1), $(code /jsonapi)"; off="$(x php /mod.php uninstall 2>"$W/err" | tail -1), $(code /jsonapi)"
   row "$M" "drupal:$t" "$(x php -r "$VER")" $p "$s" "$h" "$j" "$on" "$off"
-done; done; docker rm -f d >/dev/null 2>&1
+done; done; docker rm -f site >/dev/null 2>&1
 
 echo "== 3. Which container updates change Drupal's code? (11.5.0 first, then the same setup with 11.5.1)"
-row "$V" "what is kept in a volume" "before" "after the new image" "composer says" "composer audit names the CVE"
+row "$V" "what is kept in a volume" "before" "after the new image" "composer says" "composer audit names the CVE" "repair command in the container" "after it"
 try() { # label, then compose volume lines
-  local l=$1; shift; mkdir -p "$W/c"; { echo 'services:'; echo '  drupal:'; echo '    image: drupal:${TAG}'; [ $# -gt 0 ] && echo '    volumes:'; for v in "$@"; do echo "      - $v"; done; echo 'volumes:'; echo '  data:'; } >"$W/c/compose.yaml"
+  local l=$1 fix=$2; shift 2; mkdir -p "$W/c"; { echo 'services:'; echo '  drupal:'; echo '    image: drupal:${TAG}'; [ $# -gt 0 ] && echo '    volumes:'; for v in "$@"; do echo "      - $v"; done; echo 'volumes:'; echo '  data:'; } >"$W/c/compose.yaml"
   local b a s u dc="docker compose -p t -f $W/c/compose.yaml"
   TAG=11.5.0 $dc up -d >/dev/null 2>&1; b=$(TAG=11.5.0 $dc exec -T drupal php -r "$VER")
   TAG=11.5.1 $dc pull -q >/dev/null 2>&1; TAG=11.5.1 $dc up -d >/dev/null 2>&1; a=$(TAG=11.5.1 $dc exec -T drupal php -r "$VER")
   s=$(TAG=11.5.1 $dc exec -T -w /opt/drupal drupal composer show drupal/core 2>/dev/null | awk '/^versions/{print $NF}')
   TAG=11.5.1 $dc exec -T -w /opt/drupal drupal composer audit --format=json >"$W/audit" 2>/dev/null; u=$(grep -q CVE-2026-154269 "$W/audit" && echo yes || echo no)
-  row "$V" "$l" "$b" "$a" "$s" "$u"; TAG=11.5.1 $dc down -v >/dev/null 2>&1; }
+  local f=-; if [ "$fix" != - ]; then TAG=11.5.1 $dc exec -T -e COMPOSER_MEMORY_LIMIT=-1 -e COMPOSER_ALLOW_SUPERUSER=1 -w /opt/drupal drupal sh -c "$fix" >"$W/fix" 2>&1 || { echo "-- repair ended with an error:"; tail -8 "$W/fix"; }; f=$(TAG=11.5.1 $dc exec -T drupal php -r "$VER"); fi
+  row "$V" "$l" "$b" "$a" "$s" "$u" "$fix" "$f"; TAG=11.5.1 $dc down -v >/dev/null 2>&1; }
 pull drupal:11.5.0; pull drupal:11.5.1
-try "nothing"
-try "modules, profiles, themes, sites (the example on Docker Hub)" /var/www/html/modules /var/www/html/profiles /var/www/html/themes /var/www/html/sites
-try "data:/var/www/html/sites" data:/var/www/html/sites
-try "data:/var/www/html" data:/var/www/html
-try "data:/opt/drupal" data:/opt/drupal
+try "nothing" -
+try "modules, profiles, themes, sites (the example on Docker Hub)" - /var/www/html/modules /var/www/html/profiles /var/www/html/themes /var/www/html/sites
+try "data:/var/www/html/sites" - data:/var/www/html/sites
+try "data:/var/www/html" "composer reinstall drupal/core --no-interaction" data:/var/www/html
+try "data:/opt/drupal" "composer update 'drupal/core-*' --with-all-dependencies --no-interaction" data:/opt/drupal
 
 echo "== 4. Composer inside an older image: what does the update command give?"
 row "$C" image "drupal before" "audit names the CVE" "after composer update drupal/core-*" "verdict"
 for t in 12.0.0 11.5.0 11.4.14 11.3 10.6.23; do pull drupal:$t || { row "$C" "drupal:$t" - "not pulled" - -; continue; }
-  docker rm -f k >/dev/null 2>&1; docker run -d --name k --entrypoint sleep drupal:$t 1200 >/dev/null; k() { docker exec -w /opt/drupal -e COMPOSER_ALLOW_SUPERUSER=1 -e COMPOSER_MEMORY_LIMIT=-1 k "$@"; }
+  docker rm -f old >/dev/null 2>&1; docker run -d --name old --entrypoint sleep drupal:$t 1200 >/dev/null; k() { docker exec -w /opt/drupal -e COMPOSER_ALLOW_SUPERUSER=1 -e COMPOSER_MEMORY_LIMIT=-1 old "$@"; }
   b=$(k php -r "$VER"); k composer audit --format=json >"$W/audit" 2>"$W/auderr"; u=$(grep -q CVE-2026-154269 "$W/audit" && echo yes || echo no)
   [ "$t" = 11.5.0 ] && { echo "-- the official entry, from composer audit on 11.5.0:"; grep -B6 -A8 CVE-2026-154269 "$W/audit" | head -20; }
   k composer update 'drupal/core-*' --with-all-dependencies --no-interaction >"$W/upd" 2>&1; e=$?; a=$(k php -r "$VER")
   [ $e -eq 0 ] || { echo "-- composer update on $t ended with $e:"; tail -15 "$W/upd"; }
-  row "$C" "drupal:$t" "$b" "$u" "$a (exit $e)" "$(verdict "$a")"; k grep -E '"drupal/core-recommended"' composer.json; done; docker rm -f k >/dev/null 2>&1
+  row "$C" "drupal:$t" "$b" "$u" "$a (exit $e)" "$(verdict "$a")"; k grep -E '"drupal/core-recommended"' composer.json; done; docker rm -f old >/dev/null 2>&1
+
+echo "== 5. Drupal 10: a two-line Dockerfile on top of drupal:10"
+T=$OUT/drupal-10.tsv; row "$T" image drupal verdict "audit names the CVE" "standard install, / answers" "JSON:API on"
+printf "FROM drupal:10\nRUN composer update 'drupal/core-*' --with-all-dependencies --no-interaction\n" >"$W/Dockerfile"; cat "$W/Dockerfile"
+docker build --pull --no-cache -t my-drupal:10 -f "$W/Dockerfile" "$W" >"$W/build" 2>&1 || tail -20 "$W/build"
+for i in drupal:10 my-drupal:10; do v=$(version $i); docker run --rm --pull never -w /opt/drupal --entrypoint composer $i audit --format=json >"$W/audit" 2>/dev/null; u=$(grep -q CVE-2026-154269 "$W/audit" && echo yes || echo no)
+  docker rm -f site >/dev/null 2>&1; docker run -d --name site --pull never -p 8088:80 -v "$W/mod.php:/mod.php:ro" $i >/dev/null; x php -d memory_limit=1G core/scripts/drupal install standard >"$W/inst" 2>&1 || tail -5 "$W/inst"
+  row "$T" $i "$v" "$(verdict "$v")" "$u" "$(code /)" "$(x php /mod.php status 2>/dev/null | tail -1)"; done; docker rm -f site >/dev/null 2>&1
 
 rm -rf "$W"; date -u +"end %FT%TZ"
-echo "== hash of results: $( (cut -f1-3,5 "$I"; cat "$M" "$V" "$C") | sha256sum | cut -c1-16)"
+echo "== hash of results: $( (cut -f1-3,5 "$I"; cat "$M" "$V" "$C" "$T") | sha256sum | cut -c1-16)"
