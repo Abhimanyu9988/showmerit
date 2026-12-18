@@ -2,7 +2,7 @@
 
 Read the write-up: [Count Flink Restarts in Splunk With OpenTelemetry: 3 Pod Deletions, 7 Restarts](https://showmerit.com/abhimanyu/articles/count-flink-restarts-in-splunk-with-opentelemetry-3-pod/) I work at Splunk, part of Cisco.
 
-A Flink 1.20 streaming job (the StateMachine example, checkpoints every 5 s) runs on EKS with a fixed-delay restart
+A Flink 1.20 streaming job (the StateMachine example; its own code asks for a checkpoint every 2 s, which wins over the 5 s in `k8s/10-app.yaml`) runs on EKS with a fixed-delay restart
 strategy, so a lost TaskManager brings it back to RUNNING by itself. The Splunk OTel Collector chart runs on the cluster.
 
 - `reproduce.sh`: Flink, a watcher that reads Flink's REST API once a second, and two TaskManager pod deletions. It

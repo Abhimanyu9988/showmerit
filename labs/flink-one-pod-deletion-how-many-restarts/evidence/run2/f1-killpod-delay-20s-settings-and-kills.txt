@@ -1,0 +1,11 @@
+restart-strategy.type=fixed-delay
+restart-strategy.fixed-delay.attempts=1000
+web.exception-history-size=200
+execution.checkpointing.interval=5s
+restart-strategy.fixed-delay.delay=20s
+checkpoint interval the job really uses (REST /jobs/<id>/checkpoints/config), ms: 2000
+deletion	at	pod	restarts_before
+1	1797545864.927	flink-taskmanager-65d87756c6-9lqvw	0
+2	1797545960.772	flink-taskmanager-65d87756c6-bcbbr	1
+3	1797546059.472	flink-taskmanager-65d87756c6-lgch6	2
+end	1797546156.802	-	3
