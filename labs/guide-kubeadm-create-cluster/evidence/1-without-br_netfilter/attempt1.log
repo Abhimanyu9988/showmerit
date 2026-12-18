@@ -1,0 +1,604 @@
+guide: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/ then .../create-cluster-kubeadm/
+read: 2026-12-18, kubernetes/website main, blobs: container-runtimes.md 43682e1; containerd-getting-started.md 065f934; create-cluster-kubeadm.md 09f988f; install-kubeadm.md 9aabebf; 
+tab: debian; run started 2026-12-18T06:00:41Z
+Ubuntu 26.04.1 LTS
+7.0.0-1024-azure x86_64
+4
+Mem:           15983        1304       13311          40        1707       14678
+cgroup: cgroup2fs
+
+## [ours] make the runner look like a fresh Ubuntu machine: no Docker, no containerd, no Kubernetes tools, no leftover firewall rules
+[purge exit 0]
+br_netfilter loaded: 0; bridge-nf-call-iptables: no such setting; ip_forward: 0
+/etc/modules-load.d:
+modules.conf
+
+/etc/sysctl.d:
+99-cloudimg-ipv6.conf
+99-cloudimg-udp.conf
+99-runner-images.conf
+README.sysctl
+
+#### Installing kubeadm
+
+## step 1 (06:01:11)
+$ uname -r
+7.0.0-1024-azure
+[exit 0]
+
+## step 2 (06:01:11)
+$ ip link
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/ether 00:22:48:26:b5:d8 brd ff:ff:ff:ff:ff:ff
+    altname enx00224826b5d8
+4: enP56589s1: <BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP> mtu 1500 qdisc mq master eth0 state UP mode DEFAULT group default qlen 1000
+    link/ether 00:22:48:26:b5:d8 brd ff:ff:ff:ff:ff:ff
+    altname enP56589p0s2
+[exit 0]
+
+## step 2b (06:01:11)
+$ sudo cat /sys/class/dmi/id/product_uuid | cut -c1-8
+f8b225d5
+[exit 0]
+
+## step 3 (06:01:11)
+$ nc 127.0.0.1 6443 -zv -w 2
+nc: connect to 127.0.0.1 port 6443 (tcp) failed: Connection refused
+[exit 1]
+-> guide says: check if a port is open
+-> happened:   exit 1 (nothing listens yet)
+swap before:
+NAME      TYPE SIZE USED PRIO
+/swapfile file   3G   0B   -1
+
+## step 4 (06:01:11)
+$ sudo swapoff -a
+[exit 0]
+-> guide says: disable swapping temporarily
+-> happened:   swap devices left: 0
+
+#### Container runtimes page: IPv4 forwarding
+
+## step 5 (06:01:11)
+$ cat <<EOT | sudo tee /etc/sysctl.d/k8s.conf
+net.ipv4.ip_forward = 1
+EOT
+net.ipv4.ip_forward = 1
+[exit 0]
+
+## step 5b (06:01:11)
+$ sudo sysctl --system >/dev/null
+[exit 0]
+
+## step 5c (06:01:11)
+$ sysctl net.ipv4.ip_forward
+net.ipv4.ip_forward = 1
+[exit 0]
+-> guide says: net.ipv4.ip_forward is set to 1
+-> happened:   1
+
+#### containerd getting-started, option 1 (official binaries), today's newest releases
+containerd v2.4.3, runc v1.6.0, cni-plugins v1.10.0
+containerd-2.4.3-linux-amd64.tar.gz: OK
+
+## step 6 (06:01:13)
+$ sudo tar Cxzvf /usr/local containerd-2.4.3-linux-amd64.tar.gz
+bin/
+bin/containerd
+bin/containerd-shim-runc-v2
+bin/ctr
+bin/containerd-stress
+[exit 0]
+
+## step 6b (06:01:13)
+$ sudo systemctl daemon-reload; sudo systemctl enable --now containerd
+Created symlink '/etc/systemd/system/multi-user.target.wants/containerd.service' → '/usr/local/lib/systemd/system/containerd.service'.
+[exit 0]
+runc.amd64: OK
+
+## step 7 (06:01:14)
+$ sudo install -m 755 runc.amd64 /usr/local/sbin/runc
+[exit 0]
+cni-plugins-linux-amd64-v1.10.0.tgz: OK
+
+## step 8 (06:01:15)
+$ sudo mkdir -p /opt/cni/bin; sudo tar Cxzf /opt/cni/bin cni-plugins-linux-amd64-v1.10.0.tgz
+[exit 0]
+
+## step 9 (06:01:15)
+$ sudo mkdir -p /etc/containerd; containerd config default | sudo tee /etc/containerd/config.toml >/dev/null
+[exit 0]
+in the default config:
+1:version = 4
+5:disabled_plugins = []
+28:      sandbox = 'registry.k8s.io/pause:3.10.2'
+64:        [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc]
+76:          sandboxer = 'podsandbox'
+80:          [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc.options]
+89:            SystemdCgroup = false
+92:      bin_dirs = ['/opt/cni/bin']
+124:    bin_dir = '/opt/containerd/image-verifier/bin'
+[ours] the edit the guide describes: SystemdCgroup = true under runc.options
+89:            SystemdCgroup = true
+
+## step 10 (06:01:16)
+$ sudo systemctl restart containerd
+[exit 0]
+-> guide says: set SystemdCgroup = true and restart containerd
+-> happened:   containerd active, SystemdCgroup lines: 1
+
+#### Installing kubeadm, kubelet and kubectl, tab: debian
+
+## step 11 (06:01:19)
+$ sudo apt-get update >/dev/null
+# apt-transport-https may be a dummy package; if so, you can skip that package
+sudo apt-get install -y apt-transport-https ca-certificates curl gpg | tail -3
+gpg set to manually installed.
+Solving dependencies...
+0 upgraded, 0 newly installed, 0 to remove and 44 not upgraded.
+[exit 0]
+
+## step 12 (06:01:22)
+$ curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.38/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+[exit 0]
+
+## step 13 (06:01:22)
+$ echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.38/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.38/deb/ /
+[exit 0]
+
+## step 14 (06:01:22)
+$ sudo apt-get update | grep -i k8s
+sudo apt-get install -y kubelet kubeadm kubectl
+sudo apt-mark hold kubelet kubeadm kubectl
+Get:7 https://prod-cdn.packages.k8s.io/repositories/isv:/kubernetes:/core:/stable:/v1.38/deb  InRelease [1227 B]
+Get:8 https://prod-cdn.packages.k8s.io/repositories/isv:/kubernetes:/core:/stable:/v1.38/deb  Packages [2703 B]
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following NEW packages will be installed:
+  kubeadm kubectl kubelet
+0 upgraded, 3 newly installed, 0 to remove and 44 not upgraded.
+Need to get 50.5 MB of archives.
+After this operation, 244 MB of additional disk space will be used.
+Get:1 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 kubectl amd64 1.38.0-ubuntu26.04u2 [25.1 MB]
+Get:2 https://prod-cdn.packages.k8s.io/repositories/isv:/kubernetes:/core:/stable:/v1.38/deb  kubeadm 1.38.0-1.1 [11.1 MB]
+Get:3 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 kubelet amd64 1.38.0-ubuntu26.04u2 [14.3 MB]
+Fetched 50.5 MB in 0s (161 MB/s)
+Selecting previously unselected package kubeadm.
+Preparing to unpack .../kubeadm_1.38.0-1.1_amd64.deb ...
+Unpacking kubeadm (1.38.0-1.1) ...
+Selecting previously unselected package kubectl.
+Preparing to unpack .../kubectl_1.38.0-ubuntu26.04u2_amd64.deb ...
+Unpacking kubectl (1.38.0-ubuntu26.04u2) ...
+Selecting previously unselected package kubelet.
+Preparing to unpack .../kubelet_1.38.0-ubuntu26.04u2_amd64.deb ...
+Unpacking kubelet (1.38.0-ubuntu26.04u2) ...
+Setting up kubeadm (1.38.0-1.1) ...
+Setting up kubectl (1.38.0-ubuntu26.04u2) ...
+Setting up kubelet (1.38.0-ubuntu26.04u2) ...
+Created symlink '/etc/systemd/system/multi-user.target.wants/kubelet.service' → '/usr/lib/systemd/system/kubelet.service'.
+
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+kubelet set on hold.
+kubeadm set on hold.
+kubectl set on hold.
+[exit 0]
+v1.38.0
+Kubernetes v1.38.0
+Client Version: v1.38.0
+Kustomize Version: v5.8.3
+labs/guide-kubeadm-create-cluster/check.sh: line 109: crictl: command not found
+-> guide says: kubelet, kubeadm and kubectl for v1.38
+-> happened:   v1.38.0, Kubernetes v1.38.0, Client Version: v1.38.0
+
+## step 15 (06:01:28)
+$ sudo systemctl enable --now kubelet
+[exit 0]
+-> guide says: The kubelet is now restarting every few seconds
+-> happened:   kubelet ActiveState=activating SubState=auto-restart NRestarts=4 
+
+#### Creating a cluster with kubeadm
+
+## step 16 (06:02:03)
+$ ip route show
+default via 10.1.0.1 dev eth0 proto dhcp src 10.1.0.201 metric 100 
+10.1.0.0/20 dev eth0 proto kernel scope link src 10.1.0.201 metric 100 
+10.1.0.1 dev eth0 proto dhcp scope link src 10.1.0.201 metric 100 
+168.63.129.16 via 10.1.0.1 dev eth0 proto dhcp src 10.1.0.201 metric 100 
+169.254.169.254 via 10.1.0.1 dev eth0 proto dhcp src 10.1.0.201 metric 100 
+[exit 0]
+[ours] images kubeadm wants, next to the pause image in the containerd config and on the runtimes page (3.10)
+registry.k8s.io/kube-apiserver:v1.38.0
+registry.k8s.io/kube-controller-manager:v1.38.0
+registry.k8s.io/kube-scheduler:v1.38.0
+registry.k8s.io/kube-proxy:v1.38.0
+registry.k8s.io/coredns/coredns:v1.15.0
+registry.k8s.io/pause:3.10.2
+registry.k8s.io/etcd:3.7.3-0
+[ours] Flannel is the pod network; its README asks for 10.244.0.0/16. Root because kubeadm needs it.
+
+## step 17 (06:02:03)
+$ sudo kubeadm init --pod-network-cidr=10.244.0.0/16 2>&1 | tee "$OUT/kubeadm-init.txt"
+[init] Using Kubernetes version: v1.38.0
+[preflight] Running pre-flight checks
+[preflight] Pulling images required for setting up a Kubernetes cluster
+[preflight] This might take a minute or two, depending on the speed of your internet connection
+[preflight] You can also perform this action beforehand using 'kubeadm config images pull'
+[certs] Using certificateDir folder "/etc/kubernetes/pki"
+[certs] Generating "ca" certificate and key
+[certs] Generating "apiserver" certificate and key
+[certs] apiserver serving cert is signed for DNS names [kubernetes kubernetes.default kubernetes.default.svc kubernetes.default.svc.cluster.local runnervmee2he] and IPs [10.96.0.1 10.1.0.201]
+[certs] Generating "apiserver-kubelet-client" certificate and key
+[certs] Generating "front-proxy-ca" certificate and key
+[certs] Generating "front-proxy-client" certificate and key
+[certs] Generating "etcd/ca" certificate and key
+[certs] Generating "etcd/server" certificate and key
+[certs] etcd/server serving cert is signed for DNS names [localhost runnervmee2he] and IPs [10.1.0.201 127.0.0.1 ::1]
+[certs] Generating "etcd/peer" certificate and key
+[certs] etcd/peer serving cert is signed for DNS names [localhost runnervmee2he] and IPs [10.1.0.201 127.0.0.1 ::1]
+[certs] Generating "etcd/healthcheck-client" certificate and key
+[certs] Generating "apiserver-etcd-client" certificate and key
+[certs] Generating "sa" key and public key
+[kubeconfig] Using kubeconfig folder "/etc/kubernetes"
+[kubeconfig] Writing "admin.conf" kubeconfig file
+[kubeconfig] Writing "super-admin.conf" kubeconfig file
+[kubeconfig] Writing "kubelet.conf" kubeconfig file
+[kubeconfig] Writing "controller-manager.conf" kubeconfig file
+[kubeconfig] Writing "scheduler.conf" kubeconfig file
+[etcd] Creating static Pod manifest for local etcd in "/etc/kubernetes/manifests"
+[control-plane] Using manifest folder "/etc/kubernetes/manifests"
+[control-plane] Creating static Pod manifest for "kube-apiserver"
+[control-plane] Creating static Pod manifest for "kube-controller-manager"
+[control-plane] Creating static Pod manifest for "kube-scheduler"
+[kubelet-start] Writing kubelet environment file with flags to file "/var/lib/kubelet/kubeadm-flags.env"
+[kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/instance-config.yaml"
+[patches] Applied patch of type "application/strategic-merge-patch+json" to target "kubeletconfiguration"
+[kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
+[kubelet-start] Starting the kubelet
+[wait-control-plane] Waiting for the kubelet to boot up the control plane as static Pods from directory "/etc/kubernetes/manifests"
+[kubelet-check] Waiting for a healthy kubelet at http://127.0.0.1:10248/healthz. This can take up to 4m0s
+[kubelet-check] The kubelet is healthy after 915.945µs
+[control-plane-check] Waiting for healthy control plane components. This can take up to 4m0s
+[control-plane-check] Checking kube-apiserver at https://10.1.0.201:6443/livez
+[control-plane-check] Checking kube-controller-manager at https://127.0.0.1:10257/healthz
+[control-plane-check] Checking kube-scheduler at https://127.0.0.1:10259/livez
+[control-plane-check] kube-controller-manager is healthy after 7.369075ms
+[control-plane-check] kube-scheduler is healthy after 13.72438ms
+[control-plane-check] kube-apiserver is healthy after 500.844155ms
+[upload-config] Storing the configuration used in ConfigMap "kubeadm-config" in the "kube-system" Namespace
+[kubelet] Creating a ConfigMap "kubelet-config" in namespace kube-system with the configuration for the kubelets in the cluster
+[upload-certs] Skipping phase. Please see --upload-certs
+[mark-control-plane] Marking the node runnervmee2he as control-plane by adding the labels: [node-role.kubernetes.io/control-plane node.kubernetes.io/exclude-from-external-load-balancers]
+[mark-control-plane] Marking the node runnervmee2he as control-plane by adding the taints [node-role.kubernetes.io/control-plane:NoSchedule]
+[bootstrap-token] Using token: <token>
+[bootstrap-token] Configuring bootstrap tokens, cluster-info ConfigMap, RBAC Roles
+[bootstrap-token] Configured RBAC rules to allow Node Bootstrap tokens to get nodes
+[bootstrap-token] Configured RBAC rules to allow Node Bootstrap tokens to post CSRs in order for nodes to get long term certificate credentials
+[bootstrap-token] Configured RBAC rules to allow the csrapprover controller automatically approve CSRs from a Node Bootstrap Token
+[bootstrap-token] Configured RBAC rules to allow certificate rotation for all node client certificates in the cluster
+[bootstrap-token] Configured RBAC rules to allow the API server kubelet client certificate to access the kubelet API
+[bootstrap-token] Creating the "cluster-info" ConfigMap in the "kube-public" namespace
+[kubelet-finalize] Updating "/etc/kubernetes/kubelet.conf" to point to a rotatable kubelet client certificate and key
+[addons] Applied essential addon: CoreDNS
+[addons] Applied essential addon: kube-proxy
+
+Your Kubernetes control-plane has initialized successfully!
+
+To start using your cluster, you need to run the following as a regular user:
+
+  mkdir -p $HOME/.kube
+  sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+  sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+Alternatively, if you are the root user, you can run:
+
+  export KUBECONFIG=/etc/kubernetes/admin.conf
+
+You should now deploy a pod network to the cluster.
+Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
+  https://kubernetes.io/docs/concepts/cluster-administration/addons/
+
+Then you can join any number of worker nodes by running the following on each as root:
+
+kubeadm join 10.1.0.201:6443 --token <token> \
+	--discovery-token-ca-cert-hash sha256:dd6683fc0337167dbca5822aa9d392d9eadc84104783bdafd4586d4c6ca204d8 
+[exit 0]
+-> guide says: Your Kubernetes control-plane has initialized successfully!
+-> happened:   Your Kubernetes control-plane has initialized successfully!; warnings: 0
+
+## step 18 (06:02:13)
+$ mkdir -p $HOME/.kube
+sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
+[exit 0]
+Client Version: v1.38.0
+Kustomize Version: v5.8.3
+Server Version: v1.38.0
+NAME            STATUS     ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION             CONTAINER-RUNTIME
+runnervmee2he   NotReady   control-plane   2s    v1.38.0   10.1.0.201    <none>        Ubuntu 26.04.1 LTS   7.0.0-1024-azure (amd64)   containerd://2.4.3
+NAMESPACE     NAME                                    READY   STATUS    RESTARTS   AGE
+kube-system   etcd-runnervmee2he                      0/1     Pending   0          2s
+kube-system   kube-apiserver-runnervmee2he            0/1     Pending   0          2s
+kube-system   kube-controller-manager-runnervmee2he   0/1     Pending   0          2s
+kube-system   kube-scheduler-runnervmee2he            0/1     Pending   0          2s
+-> guide says: Cluster DNS (CoreDNS) will not start up before a network is installed
+-> happened:   CoreDNS: 2 Pending
+br_netfilter loaded: 0; bridge-nf-call-iptables: no such setting; ip_forward: 1
+flannel v0.28.11
+
+## step 19 (06:02:34)
+$ kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+namespace/kube-flannel created
+serviceaccount/flannel created
+clusterrole.rbac.authorization.k8s.io/flannel created
+clusterrolebinding.rbac.authorization.k8s.io/flannel created
+configmap/kube-flannel-cfg created
+daemonset.apps/kube-flannel-ds created
+[exit 0]
+Waiting for daemon set "kube-flannel-ds" rollout to finish: 0 of 1 updated pods are available...
+daemon set "kube-flannel-ds" successfully rolled out
+node/runnervmee2he condition met
+Waiting for deployment "coredns" rollout to finish: 0 of 2 updated replicas are available...
+error: timed out waiting for the condition
+
+## step 20 (06:05:39)
+$ kubectl get pods --all-namespaces
+NAMESPACE      NAME                                    READY   STATUS              RESTARTS      AGE
+kube-flannel   kube-flannel-ds-9fhjj                   0/1     CrashLoopBackOff    4 (77s ago)   3m4s
+kube-system    coredns-5bd47d7fd4-6djvs                0/1     ContainerCreating   0             3m18s
+kube-system    coredns-5bd47d7fd4-fsw7m                0/1     ContainerCreating   0             3m18s
+kube-system    etcd-runnervmee2he                      1/1     Running             0             3m28s
+kube-system    kube-apiserver-runnervmee2he            1/1     Running             0             3m28s
+kube-system    kube-controller-manager-runnervmee2he   1/1     Running             0             3m28s
+kube-system    kube-proxy-24w7v                        1/1     Running             0             3m19s
+kube-system    kube-scheduler-runnervmee2he            1/1     Running             0             3m28s
+[exit 0]
+-> guide says: CoreDNS Pod is Running, then the network works
+-> happened:   CoreDNS: 2 0/1 ContainerCreating
+
+## step 21 (06:05:39)
+$ kubectl taint nodes --all node-role.kubernetes.io/control-plane-
+node/runnervmee2he untainted
+[exit 0]
+-> guide says: node "test-01" untainted
+-> happened:   taints left: 
+
+## step 22 (06:05:39)
+$ kubectl label nodes --all node.kubernetes.io/exclude-from-external-load-balancers-
+node/runnervmee2he unlabeled
+[exit 0]
+-> guide says: removes the label
+-> happened:   label there: 0
+
+## [ours] does the cluster do its job? a pod asks cluster DNS and calls a Service, on this one node
+deployment.apps/web created
+service/web exposed
+pod/tester created
+Waiting for deployment "web" rollout to finish: 0 of 2 updated replicas are available...
+error: timed out waiting for the condition
+error: timed out waiting for the condition on pods/tester
+br_netfilter loaded: 0; bridge-nf-call-iptables: no such setting; ip_forward: 1
+I1218 06:02:21.498031       1 iptables.go:183] "Auto-detected host iptables mode" mode="nft"
+I1218 06:02:21.499458       1 iptables.go:183] "Auto-detected host iptables mode" mode="nft"
+I1218 06:02:21.500964       1 server.go:270] "kube-proxy running in dual-stack mode" primary ipFamily="IPv4"
+I1218 06:02:21.501005       1 server_linux.go:144] "Using iptables Proxier"
+I1218 06:02:21.501011       1 iptables.go:183] "Auto-detected host iptables mode" mode="nft"
+I1218 06:02:21.503527       1 proxier.go:231] "Setting route_localnet=1 to allow node-ports on localhost; to change this either disable iptables.localhostNodePorts (--iptables-localhost-nodeports) or set nodePortAddresses (--nodeport-addresses) to filter loopback addresses" ipFamily="IPv4"
+I1218 06:02:21.503745       1 proxier.go:243] "nf_conntrack_tcp_be_liberal set, not installing DROP rules for INVALID packets" ipFamily="IPv4"
+I1218 06:02:21.507587       1 proxier.go:243] "nf_conntrack_tcp_be_liberal set, not installing DROP rules for INVALID packets" ipFamily="IPv6"
+E1218 06:08:38.394824       1 main.go:292] Failed to check br_netfilter: stat /proc/sys/net/bridge/bridge-nf-call-iptables: no such file or directory
+-> guide says: (not in the guide; the guide only checks that CoreDNS is Running)
+-> happened:   DNS 0/10, Service IP 0/10, pod IP 0/10; br_netfilter loaded: 0; bridge-nf-call-iptables: no such setting; ip_forward: 1
+error: unable to upgrade connection: container not found ("tester")
+
+## [ours] same test with br_netfilter loaded, as the Flannel README asks
+net.bridge.bridge-nf-call-iptables = 1
+-> guide says: (Flannel README)
+-> happened:   DNS 0/10, Service IP 0/10, pod IP 0/10; br_netfilter loaded: 1; bridge-nf-call-iptables: 1; ip_forward: 1
+NAMESPACE      NAME                                    READY   STATUS              RESTARTS        AGE     IP           NODE            NOMINATED NODE   READINESS GATES
+default        tester                                  0/1     ContainerCreating   0               6m12s   <none>       runnervmee2he   <none>           <none>
+default        web-79f99574d6-rx6tq                    0/1     ContainerCreating   0               6m12s   <none>       runnervmee2he   <none>           <none>
+default        web-79f99574d6-tglg5                    0/1     ContainerCreating   0               6m12s   <none>       runnervmee2he   <none>           <none>
+kube-flannel   kube-flannel-ds-9fhjj                   0/1     CrashLoopBackOff    6 (3m14s ago)   9m17s   10.1.0.201   runnervmee2he   <none>           <none>
+kube-system    coredns-5bd47d7fd4-6djvs                0/1     ContainerCreating   0               9m31s   <none>       runnervmee2he   <none>           <none>
+kube-system    coredns-5bd47d7fd4-fsw7m                0/1     ContainerCreating   0               9m31s   <none>       runnervmee2he   <none>           <none>
+kube-system    etcd-runnervmee2he                      1/1     Running             0               9m41s   10.1.0.201   runnervmee2he   <none>           <none>
+kube-system    kube-apiserver-runnervmee2he            1/1     Running             0               9m41s   10.1.0.201   runnervmee2he   <none>           <none>
+kube-system    kube-controller-manager-runnervmee2he   1/1     Running             0               9m41s   10.1.0.201   runnervmee2he   <none>           <none>
+kube-system    kube-proxy-24w7v                        1/1     Running             0               9m32s   10.1.0.201   runnervmee2he   <none>           <none>
+kube-system    kube-scheduler-runnervmee2he            1/1     Running             0               9m41s   10.1.0.201   runnervmee2he   <none>           <none>
+NAME            STATUS   ROLES           AGE     VERSION
+runnervmee2he   Ready    control-plane   9m41s   v1.38.0
+
+#### Clean up
+
+## step 23 (06:11:52)
+$ kubectl drain runnervmee2he --delete-emptydir-data --force --ignore-daemonsets
+node/runnervmee2he cordoned
+Warning: deleting Pods that declare no controller: default/tester; ignoring DaemonSet-managed Pods: kube-flannel/kube-flannel-ds-9fhjj, kube-system/kube-proxy-24w7v
+evicting pod kube-system/coredns-5bd47d7fd4-fsw7m
+evicting pod default/web-79f99574d6-rx6tq
+evicting pod default/tester
+evicting pod kube-system/coredns-5bd47d7fd4-6djvs
+evicting pod default/web-79f99574d6-tglg5
+pod/coredns-5bd47d7fd4-fsw7m evicted
+pod/coredns-5bd47d7fd4-6djvs evicted
+pod/web-79f99574d6-tglg5 evicted
+pod/tester evicted
+pod/web-79f99574d6-rx6tq evicted
+node/runnervmee2he drained
+[exit 0]
+-> guide says: the node is empty
+-> happened:   pods left outside kube-system/kube-flannel: 0
+[ours] --force answers the "are you sure" question
+
+## step 24 (06:11:55)
+$ sudo kubeadm reset --force
+[reset] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
+[reset] Use 'kubeadm init phase upload-config kubeadm --config your-config-file' to re-upload it.
+[preflight] Running pre-flight checks
+[reset] Deleted contents of the etcd data directory: /var/lib/etcd
+[reset] Stopping the kubelet service
+[reset] Unmounting mounted directories in "/var/lib/kubelet"
+[reset] Deleting contents of directories: [/etc/kubernetes/manifests /var/lib/kubelet /etc/kubernetes/pki]
+[reset] Deleting files: [/etc/kubernetes/admin.conf /etc/kubernetes/super-admin.conf /etc/kubernetes/kubelet.conf /etc/kubernetes/bootstrap-kubelet.conf /etc/kubernetes/controller-manager.conf /etc/kubernetes/scheduler.conf]
+
+The reset process does not perform cleanup of CNI plugin configuration,
+network filtering rules and kubeconfig files.
+
+For information on how to perform this cleanup manually, please see:
+    https://k8s.io/docs/reference/setup-tools/kubeadm/kubeadm-reset/
+
+[exit 0]
+-> guide says: best-effort clean up of the control plane
+-> happened:   kube processes left: 0; /etc/kubernetes/manifests: 0 files; /etc/cni/net.d: 10-flannel.conflist
+
+## step 25 (06:11:55)
+$ sudo iptables -F && sudo iptables -t nat -F && sudo iptables -t mangle -F && sudo iptables -X
+[exit 0]
+-> guide says: reset iptables
+-> happened:   filter/nat rules with KUBE left: 11
+
+#### "If you wish to start over, run kubeadm init", this time as the root user with KUBECONFIG=/etc/kubernetes/admin.conf
+
+## step 26 (06:11:55)
+$ sudo kubeadm init --pod-network-cidr=10.244.0.0/16 2>&1 | tee "$OUT/kubeadm-init-again.txt"
+[init] Using Kubernetes version: v1.38.0
+[preflight] Running pre-flight checks
+[preflight] Pulling images required for setting up a Kubernetes cluster
+[preflight] This might take a minute or two, depending on the speed of your internet connection
+[preflight] You can also perform this action beforehand using 'kubeadm config images pull'
+[certs] Using certificateDir folder "/etc/kubernetes/pki"
+[certs] Generating "ca" certificate and key
+[certs] Generating "apiserver" certificate and key
+[certs] apiserver serving cert is signed for DNS names [kubernetes kubernetes.default kubernetes.default.svc kubernetes.default.svc.cluster.local runnervmee2he] and IPs [10.96.0.1 10.1.0.201]
+[certs] Generating "apiserver-kubelet-client" certificate and key
+[certs] Generating "front-proxy-ca" certificate and key
+[certs] Generating "front-proxy-client" certificate and key
+[certs] Generating "etcd/ca" certificate and key
+[certs] Generating "etcd/server" certificate and key
+[certs] etcd/server serving cert is signed for DNS names [localhost runnervmee2he] and IPs [10.1.0.201 127.0.0.1 ::1]
+[certs] Generating "etcd/peer" certificate and key
+[certs] etcd/peer serving cert is signed for DNS names [localhost runnervmee2he] and IPs [10.1.0.201 127.0.0.1 ::1]
+[certs] Generating "etcd/healthcheck-client" certificate and key
+[certs] Generating "apiserver-etcd-client" certificate and key
+[certs] Generating "sa" key and public key
+[kubeconfig] Using kubeconfig folder "/etc/kubernetes"
+[kubeconfig] Writing "admin.conf" kubeconfig file
+[kubeconfig] Writing "super-admin.conf" kubeconfig file
+[kubeconfig] Writing "kubelet.conf" kubeconfig file
+[kubeconfig] Writing "controller-manager.conf" kubeconfig file
+[kubeconfig] Writing "scheduler.conf" kubeconfig file
+[etcd] Creating static Pod manifest for local etcd in "/etc/kubernetes/manifests"
+[control-plane] Using manifest folder "/etc/kubernetes/manifests"
+[control-plane] Creating static Pod manifest for "kube-apiserver"
+[control-plane] Creating static Pod manifest for "kube-controller-manager"
+[control-plane] Creating static Pod manifest for "kube-scheduler"
+[kubelet-start] Writing kubelet environment file with flags to file "/var/lib/kubelet/kubeadm-flags.env"
+[kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/instance-config.yaml"
+[patches] Applied patch of type "application/strategic-merge-patch+json" to target "kubeletconfiguration"
+[kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
+[kubelet-start] Starting the kubelet
+[wait-control-plane] Waiting for the kubelet to boot up the control plane as static Pods from directory "/etc/kubernetes/manifests"
+[kubelet-check] Waiting for a healthy kubelet at http://127.0.0.1:10248/healthz. This can take up to 4m0s
+[kubelet-check] The kubelet is healthy after 580.461µs
+[control-plane-check] Waiting for healthy control plane components. This can take up to 4m0s
+[control-plane-check] Checking kube-apiserver at https://10.1.0.201:6443/livez
+[control-plane-check] Checking kube-controller-manager at https://127.0.0.1:10257/healthz
+[control-plane-check] Checking kube-scheduler at https://127.0.0.1:10259/livez
+[control-plane-check] kube-scheduler is healthy after 4.169063ms
+[control-plane-check] kube-controller-manager is healthy after 4.543099ms
+[control-plane-check] kube-apiserver is healthy after 1.001867281s
+[upload-config] Storing the configuration used in ConfigMap "kubeadm-config" in the "kube-system" Namespace
+[kubelet] Creating a ConfigMap "kubelet-config" in namespace kube-system with the configuration for the kubelets in the cluster
+[upload-certs] Skipping phase. Please see --upload-certs
+[mark-control-plane] Marking the node runnervmee2he as control-plane by adding the labels: [node-role.kubernetes.io/control-plane node.kubernetes.io/exclude-from-external-load-balancers]
+[mark-control-plane] Marking the node runnervmee2he as control-plane by adding the taints [node-role.kubernetes.io/control-plane:NoSchedule]
+[bootstrap-token] Using token: <token>
+[bootstrap-token] Configuring bootstrap tokens, cluster-info ConfigMap, RBAC Roles
+[bootstrap-token] Configured RBAC rules to allow Node Bootstrap tokens to get nodes
+[bootstrap-token] Configured RBAC rules to allow Node Bootstrap tokens to post CSRs in order for nodes to get long term certificate credentials
+[bootstrap-token] Configured RBAC rules to allow the csrapprover controller automatically approve CSRs from a Node Bootstrap Token
+[bootstrap-token] Configured RBAC rules to allow certificate rotation for all node client certificates in the cluster
+[bootstrap-token] Configured RBAC rules to allow the API server kubelet client certificate to access the kubelet API
+[bootstrap-token] Creating the "cluster-info" ConfigMap in the "kube-public" namespace
+[kubelet-finalize] Updating "/etc/kubernetes/kubelet.conf" to point to a rotatable kubelet client certificate and key
+[addons] Applied essential addon: CoreDNS
+[addons] Applied essential addon: kube-proxy
+
+Your Kubernetes control-plane has initialized successfully!
+
+To start using your cluster, you need to run the following as a regular user:
+
+  mkdir -p $HOME/.kube
+  sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+  sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+Alternatively, if you are the root user, you can run:
+
+  export KUBECONFIG=/etc/kubernetes/admin.conf
+
+You should now deploy a pod network to the cluster.
+Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
+  https://kubernetes.io/docs/concepts/cluster-administration/addons/
+
+Then you can join any number of worker nodes by running the following on each as root:
+
+kubeadm join 10.1.0.201:6443 --token <token> \
+	--discovery-token-ca-cert-hash sha256:61c182de5d049e85d1ac52f9fa8208df035eb746ac32ad43df5637202b53b056 
+[exit 0]
+node/runnervmee2he condition met
+Waiting for deployment spec update to be observed...
+Waiting for deployment spec update to be observed...
+Waiting for deployment "coredns" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "coredns" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "coredns" rollout to finish: 1 of 2 updated replicas are available...
+deployment "coredns" successfully rolled out
+-> guide says: start over with kubeadm init
+-> happened:   Your Kubernetes control-plane has initialized successfully!; CoreDNS: 2 1/1 Running
+NAMESPACE      NAME                                    READY   STATUS    RESTARTS   AGE
+kube-flannel   kube-flannel-ds-d4q68                   1/1     Running   0          15s
+kube-system    coredns-5bd47d7fd4-4btcr                1/1     Running   0          15s
+kube-system    coredns-5bd47d7fd4-5q6hq                1/1     Running   0          15s
+kube-system    etcd-runnervmee2he                      1/1     Running   1          26s
+kube-system    kube-apiserver-runnervmee2he            1/1     Running   1          26s
+kube-system    kube-controller-manager-runnervmee2he   1/1     Running   1          26s
+kube-system    kube-proxy-fc848                        1/1     Running   0          15s
+kube-system    kube-scheduler-runnervmee2he            1/1     Running   1          26s
+
+## summary
+step	command	exit	guide_says	what_happened
+3	nc 127.0.0.1 6443	1	check if a port is open	exit 1 (nothing listens yet)
+4	swapoff -a	0	disable swapping temporarily	swap devices left: 0
+5	ip_forward	0	net.ipv4.ip_forward is set to 1	1
+10	containerd with systemd cgroup driver	0	set SystemdCgroup = true and restart containerd	containerd active, SystemdCgroup lines: 1
+14	install kubelet kubeadm kubectl (debian tab)	0	kubelet, kubeadm and kubectl for v1.38	v1.38.0, Kubernetes v1.38.0, Client Version: v1.38.0
+15	systemctl enable --now kubelet	0	The kubelet is now restarting every few seconds	kubelet ActiveState=activating SubState=auto-restart NRestarts=4 
+17	kubeadm init	0	Your Kubernetes control-plane has initialized successfully!	Your Kubernetes control-plane has initialized successfully!; warnings: 0
+18	before the network add-on	0	Cluster DNS (CoreDNS) will not start up before a network is installed	CoreDNS: 2 Pending
+20	kubectl get pods --all-namespaces	0	CoreDNS Pod is Running, then the network works	CoreDNS: 2 0/1 ContainerCreating
+21	kubectl taint	0	node "test-01" untainted	taints left: 
+22	kubectl label	0	removes the label	label there: 0
+O1	[ours] pod to DNS, Service and pod, same node	-	(not in the guide; the guide only checks that CoreDNS is Running)	DNS 0/10, Service IP 0/10, pod IP 0/10; br_netfilter loaded: 0; bridge-nf-call-iptables: no such setting; ip_forward: 1
+O2	[ours] the same with br_netfilter on	-	(Flannel README)	DNS 0/10, Service IP 0/10, pod IP 0/10; br_netfilter loaded: 1; bridge-nf-call-iptables: 1; ip_forward: 1
+23	kubectl drain	0	the node is empty	pods left outside kube-system/kube-flannel: 0
+24	kubeadm reset	0	best-effort clean up of the control plane	kube processes left: 0; /etc/kubernetes/manifests: 0 files; /etc/cni/net.d: 10-flannel.conflist
+25	iptables flush	0	reset iptables	filter/nat rules with KUBE left: 11
+26	kubeadm init again	0	start over with kubeadm init	Your Kubernetes control-plane has initialized successfully!; CoreDNS: 2 1/1 Running
+LAB COMPLETE 2026-12-18T06:12:25Z
