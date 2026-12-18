@@ -72,6 +72,7 @@ read_pooler "CloudNativePG" cnpg cnpg.io/poolerName=db-pooler pgbouncer
 row "CloudNativePG" chart "$(helm -n cnpg list -o json | python3 -c 'import sys,json;d=json.load(sys.stdin)[0];print(d["chart"],d["app_version"])')"
 row "CloudNativePG" "which-version.sh says" "$(bash which-version.sh | grep "^cnpg " | paste -sd'|' -)"
 login "CloudNativePG" before cnpg db-pooler app app db-app password
+row "CloudNativePG" "login rules the operator wrote" "$(kubectl -n cnpg exec "$(find_pod cnpg cnpg.io/poolerName=db-pooler)" -c pgbouncer -- cat /controller/configs/pg_hba.conf 2>/dev/null | sed -E 's/#.*//;s/[[:space:]]+/ /g;s/^ //;s/ $//' | grep . | paste -sd'|' -)"
 newest_fixed "CloudNativePG" ghcr.io/cloudnative-pg/pgbouncer '^1\.[0-9]+\.[0-9]+$'
 if [ -n "$BEST" ]; then kubectl -n cnpg patch pooler db-pooler --type merge -p "{\"spec\":{\"pgbouncer\":{\"image\":\"$BEST\"}}}"
   swap "CloudNativePG" cnpg cnpg.io/poolerName=db-pooler pgbouncer "$BEST"; login "CloudNativePG" after cnpg db-pooler app app db-app password; fi
@@ -101,6 +102,13 @@ login "Zalando" before zal acid-db-pooler app app app.acid-db.credentials.postgr
 newest_fixed "Zalando" ghcr.io/zalando/postgres-operator/pgbouncer '^v?[0-9]+\.[0-9]+\.[0-9]+$'
 if [ -n "$BEST" ]; then kubectl -n zal patch postgresql acid-db --type merge -p "{\"spec\":{\"connectionPooler\":{\"dockerImage\":\"$BEST\"}}}"
   swap "Zalando" zal application=db-connection-pooler connection-pooler "$BEST"; login "Zalando" after zal acid-db-pooler app app app.acid-db.credentials.postgresql.acid.zalan.do password; fi
+# the setting for people who have to wait for an image: session pooling, set on one database cluster
+kubectl -n zal patch postgresql acid-db --type merge -p '{"spec":{"connectionPooler":{"mode":"session"}}}'
+m=""; for t in $(seq 40); do kubectl -n zal rollout status deploy/acid-db-pooler --timeout=60s >/dev/null 2>&1
+  m=$(kubectl -n zal get pods -l application=db-connection-pooler --field-selector=status.phase=Running -o name | while read -r p; do kubectl -n zal exec "$p" -c connection-pooler -- grep -E '^pool_mode' /etc/pgbouncer/pgbouncer.ini </dev/null 2>/dev/null; done | sort -u | paste -sd'|' -)
+  [ "$m" = "pool_mode = session" ] && break; sleep 5; done
+row "Zalando" "pool_mode after mode: session" "${m:-unknown}"; [ "$m" = "pool_mode = session" ] || FAIL=1
+login "Zalando" "with session pooling" zal acid-db-pooler app app app.acid-db.credentials.postgresql.acid.zalan.do password
 kubectl delete ns zal --wait=false >/dev/null
 
 echo "== Percona"
