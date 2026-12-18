@@ -240,6 +240,20 @@ def test_resend_when_key_set():
     assert body["headers"]["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
 
 
+def test_a_second_bug_before_confirming_is_kept():
+    t, m_ = fresh()
+    os.environ["TOPICS"] = "bug-a, bug-b"
+    try:
+        for topic in ("bug-a", "bug-b", "bug-b"):
+            assert http("POST", "/join", {"email": "two@example.com", "topic": topic})["statusCode"] == 200
+        assert len(m_.sent) == 1 and t.items["m#two@example.com"]["topics"] == ["bug-a", "bug-b"]
+        assert t.items["m#two@example.com"]["status"] == "pending" and t.items["m#two@example.com"]["fix_only"]
+        http("GET", "/confirm", query={"t": token_from(m_.sent[0])})
+        assert t.items["m#two@example.com"]["status"] == "confirmed" and t.items["m#two@example.com"]["topics"] == ["bug-a", "bug-b"]
+    finally:
+        del os.environ["TOPICS"]
+
+
 def test_topics_come_from_the_site_and_survive_an_outage():
     real, calls = app.urllib.request.urlopen, []
 
