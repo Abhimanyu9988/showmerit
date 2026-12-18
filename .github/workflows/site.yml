@@ -15,7 +15,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - name: Refresh pull requests, badges and lab rechecks, keeping saved data if a source fails
-        run: python tools/refresh.py
+        run: python tools/refresh.py && python tools/fix_alerts.py --write
         env: { GITHUB_TOKEN: "${{ github.token }}" }
       - run: python build.py
       - run: python tools/check.py

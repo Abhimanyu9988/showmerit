@@ -4,6 +4,8 @@ or, when RESEND_API_KEY is set, through Resend's HTTPS API (no SES production ac
 Public, through the Lambda function URL:
   POST /join      {"email", "name"?, "show_name"?, "note"?, "website"?}   store a pending member, email a confirm link;
                                                                          from a confirmed member, just saves the note
+                                                                         with "topic" (a slug from TOPICS): only tell them
+                                                                         when that one thing is fixed, then forget them
   GET  /confirm?t=TOKEN                                                  confirm, send a welcome, redirect to THANKS_URL
   GET  /leave?t=TOKEN                                                    with LEAVE_PAGE set, send them to a page with a Leave
                                                                          button (mail scanners open links, and must not
@@ -12,7 +14,9 @@ Public, through the Lambda function URL:
   GET  /members                                                          names of confirmed members who chose to show them
 
 Private, only by a direct Lambda invoke with IAM permission (never through the URL):
-  {"action": "send", "id": "...", "subject": "...", "text": "..."}       email every confirmed member, once per id
+  {"action": "send", "id": "...", "subject": "...", "text": "..."}       email every confirmed team member, once per id
+  {"action": "fixed", "topic": "...", "subject": "...", "text": "..."}   email everyone waiting for that topic once, then delete
+                                                                         those who asked for nothing else
   {"action": "count"}                                                    how many members are confirmed and pending
   {"action": "notes"}                                                    what people told the team when joining or after
 
@@ -102,6 +106,16 @@ def link(base, path, token):
     return f"{base}{path}?t={urllib.parse.quote(token)}"
 
 
+def topics_on():
+    """The fixes people can wait for now: TOPICS is a comma-separated list of slugs. Anything else is refused."""
+    return {t for t in re.split(r"[,\s]+", env("TOPICS")) if re.fullmatch(r"[a-z0-9-]{1,60}", t)}
+
+
+def on_team(item):
+    """True for people who joined the team, False for those who only wait for a fix (they get nothing else)."""
+    return not item.get("fix_only")
+
+
 def mail(to, subject, text, leave_url):
     """One plain-text email, with a one-click unsubscribe header so mail apps show an Unsubscribe button."""
     body = f"{text}\n\n--\nLeave anytime: {leave_url}\n"
@@ -143,10 +157,18 @@ def join(body, base):
     email = clean(body.get("email"), 254).lower()
     if not EMAIL.fullmatch(email):
         return reply(400, {"ok": False, "message": "That email doesn't look right."})
+    topic = str(body.get("topic") or "")
+    if topic and topic not in topics_on():
+        return reply(400, {"ok": False, "message": "That one is already fixed, or we aren't watching it."})
     key = {"pk": f"m#{email}"}
     item = table().get_item(Key=key).get("Item")
     now = int(time.time())
-    if item and item.get("status") == "confirmed":
+    confirmed = bool(item and item.get("status") == "confirmed")
+    if confirmed and topic:                            # they proved the address is theirs, so only add the topic
+        if topic not in item.get("topics", []):
+            table().put_item(Item={**item, "topics": sorted({*item.get("topics", []), topic})})
+        return reply(200, {"ok": True, "message": OK})
+    if confirmed and on_team(item):
         note = clean(body.get("note"), 500)
         if note:                                       # a member can come back anytime and tell the team something
             table().put_item(Item={"pk": f"note#{now}#{secrets.token_hex(4)}", "email": email, "note": note, "at": now})
@@ -156,12 +178,25 @@ def join(body, base):
         return reply(200, {"ok": True, "message": OK})
     if not under_hourly_cap():
         return reply(429, {"ok": False, "message": "Lots of people are joining right now. Please try again in an hour."})
-    token = make_token(email)
-    table().put_item(Item={**key, "email": email, "status": "pending", "token": token, "last_mail": now,
-                           "created": (item or {}).get("created", now), "name": clean(body.get("name"), 60),
-                           "show_name": body.get("show_name") is True, "note": clean(body.get("note"), 500),
-                           "expires": now + 7 * DAY})                  # unconfirmed sign-ups clean themselves up
+    if confirmed:                                      # waits for a fix and now wants to join: ask by email first
+        table().put_item(Item={**item, "wants_team": True, "last_mail": now, "name": clean(body.get("name"), 60),
+                               "show_name": body.get("show_name") is True, "note": clean(body.get("note"), 500)})
+        token = item["token"]
+    else:
+        token = make_token(email)
+        old = item or {}
+        table().put_item(Item={**key, "email": email, "status": "pending", "token": token, "last_mail": now,
+                               "created": old.get("created", now), "name": clean(body.get("name"), 60),
+                               "show_name": body.get("show_name") is True, "note": clean(body.get("note"), 500),
+                               "topics": sorted({*old.get("topics", []), *([topic] if topic else [])}),
+                               "fix_only": bool(topic),          # the email they confirm says which of the two it is
+                               "expires": now + 7 * DAY})              # unconfirmed sign-ups clean themselves up
     site = env("SITE_NAME", "the team")
+    if topic:
+        mail(email, f"Confirm: tell me when it's fixed ({site})",
+             f"Tap to confirm. We'll email you once, when the fix is out:\n{link(base, '/confirm', token)}\n\n"
+             "If this wasn't you, ignore this email and nothing happens.", link(base, "/leave", token))
+        return reply(200, {"ok": True, "message": OK})
     mail(email, f"Confirm you're joining {site}",
          f"Tap to confirm and join {site}:\n{link(base, '/confirm', token)}\n\n"
          "If this wasn't you, ignore this email and nothing happens.", link(base, "/leave", token))
@@ -172,10 +207,12 @@ def confirm(token, base):
     item = member_for(token)
     if not item:
         return redirect(env("ERROR_URL", env("THANKS_URL")))
-    if item.get("status") != "confirmed":
-        table().update_item(Key={"pk": item["pk"]}, UpdateExpression="SET #s = :c, confirmed = :now REMOVE expires",
-                            ExpressionAttributeNames={"#s": "status"},
-                            ExpressionAttributeValues={":c": "confirmed", ":now": int(time.time())})
+    if item.get("status") != "confirmed" or item.get("wants_team"):
+        joining = bool(item.get("wants_team")) or on_team(item)
+        keep = {k: v for k, v in item.items() if k not in ("expires", "wants_team")}
+        table().put_item(Item={**keep, "status": "confirmed", "confirmed": int(time.time()), "fix_only": not joining})
+        if not joining:
+            return redirect(env("FIX_URL", env("THANKS_URL")))
         if env("WELCOME"):
             mail(item["email"], f"Welcome to {env('SITE_NAME', 'the team')}", env("WELCOME"), link(base, "/leave", token))
     return redirect(env("THANKS_URL"))
@@ -204,14 +241,14 @@ def confirmed_members():
 
 
 def members():
-    names = sorted({i["name"] for i in confirmed_members() if i.get("show_name") and i.get("name")}, key=str.lower)
+    names = sorted({i["name"] for i in confirmed_members() if on_team(i) and i.get("show_name") and i.get("name")}, key=str.lower)
     return reply(200, {"names": names}, {"Cache-Control": "public, max-age=300"})
 
 
 # ---------- private actions ----------
 
 def send(event, base):
-    """Email every confirmed member. The same id never goes out twice, so a retried job can't double-send."""
+    """Email every confirmed team member. The same id never goes out twice, so a retried job can't double-send."""
     ident, subject, text = clean(event.get("id"), 120), clean(event.get("subject"), 150), str(event.get("text") or "")[:5000]
     if not (ident and subject and text.strip()):
         return {"ok": False, "error": "id, subject and text are required"}
@@ -222,11 +259,37 @@ def send(event, base):
             return {"ok": True, "sent": 0, "note": "already sent"}
         raise
     sent = 0
-    for item in confirmed_members():
+    for item in filter(on_team, confirmed_members()):
         mail(item["email"], subject, text, link(base, "/leave", item["token"]))
         sent += 1
         time.sleep(0.1)              # stays under Amazon SES's default sending rate
     return {"ok": True, "sent": sent}
+
+
+def fixed(event, base):
+    """Tell everyone waiting for one topic, once each. The topic comes off a person right after their email, and someone who
+    asked for nothing else is deleted, so a retry only reaches those the last run missed."""
+    topic, subject, text = str(event.get("topic") or ""), clean(event.get("subject"), 150), str(event.get("text") or "")[:5000]
+    if not (re.fullmatch(r"[a-z0-9-]{1,60}", topic) and subject and text.strip()):
+        return {"ok": False, "error": "topic, subject and text are required"}
+    sent = failed = 0
+    for item in confirmed_members():
+        if topic not in item.get("topics", []):
+            continue
+        left = [t for t in item["topics"] if t != topic]
+        done = not left and not on_team(item) and not item.get("wants_team")
+        try:
+            mail(item["email"], subject, text, link(base, "/leave", item["token"]))
+        except Exception:             # one bad address must not stop the rest; the next run tries it again
+            failed += 1
+            continue
+        if done:
+            table().delete_item(Key={"pk": item["pk"]})
+        else:
+            table().put_item(Item={**item, "topics": left})
+        sent += 1
+        time.sleep(0.1)
+    return {"ok": not failed, "sent": sent, "failed": failed, **({"error": f"{failed} not sent"} if failed else {})}
 
 
 def notes():
@@ -246,16 +309,17 @@ def notes():
 
 
 def count():
-    found, start, pending = 0, None, 0
+    found, start, pending, waiting = 0, None, 0, 0
     while True:
         page = table().scan(**({"ExclusiveStartKey": start} if start else {}))
         for i in page.get("Items", []):
             if str(i.get("pk", "")).startswith("m#"):
-                found += i.get("status") == "confirmed"
+                found += i.get("status") == "confirmed" and on_team(i)
+                waiting += i.get("status") == "confirmed" and bool(i.get("topics"))
                 pending += i.get("status") == "pending"
         start = page.get("LastEvaluatedKey")
         if not start:
-            return {"confirmed": found, "pending": pending}
+            return {"confirmed": found, "pending": pending, "waiting_for_a_fix": waiting}
 
 
 # ---------- entry point ----------
@@ -265,10 +329,10 @@ def handler(event, context=None):
     base = env("BASE_URL").rstrip("/")
     if not http:                                       # a direct invoke: only callers with IAM permission get here
         base = base or str(event.get("base") or "").rstrip("/")   # the function URL, which the caller knows
-        if event.get("action") == "send":
+        if event.get("action") in ("send", "fixed"):
             if not base.startswith("https://"):
                 return {"ok": False, "error": "base (the function URL) is required for leave links"}
-            return send(event, base)
+            return send(event, base) if event["action"] == "send" else fixed(event, base)
         if event.get("action") == "count":
             return count()
         if event.get("action") == "notes":

@@ -22,7 +22,7 @@ Amazon SES at about $0.10 per 1,000 emails. Check current AWS pricing for your r
 
 | Part | Job |
 | --- | --- |
-| `app.py` | One Lambda function: join, confirm, leave, the team list, and private send, count and notes actions |
+| `app.py` | One Lambda function: join, confirm, leave, the team list, fix alerts, and private send, fixed, count and notes actions |
 | `main.tf` | Terraform: the table, the function, an HTTP API in front, and your SES sending domain |
 | `tests/test_app.py` | Runs with no AWS account: `python tests/test_app.py` |
 
@@ -64,6 +64,12 @@ store and why, and for local rules such as the GDPR. The join form should say it
 
 MIT licensed.
 
+
+## "Tell me when it's fixed"
+
+List slugs in `topics` and `POST` `{"email", "topic"}` to `/join`. That person confirms by email and gets nothing else from
+you. When the fix is out, invoke `{"action": "fixed", "topic": "...", "subject": "...", "text": "...", "base": "<endpoint>"}`:
+everyone waiting gets one email, and whoever asked for nothing else is deleted. Running it again reaches only people it missed.
 
 ## Sending through Resend instead of SES
 
