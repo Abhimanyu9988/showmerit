@@ -13,8 +13,8 @@ tar -xzOf charts/common-5.4.0.tgz common/values.schema.json > new.json && mv new
 Two catches:
 
 - The file belongs to one version of `common`. After you change that version, run `helm dependency update` and then the command again.
-- It replaces your whole `values.schema.json`. If yours has rules of its own, or links to `common` from under a key of its
-  own, use [`helm-schema-refs.py`](../helm-4-3-3-external-schema-ref-fixes/) instead.
+- It replaces your whole `values.schema.json`. If yours has rules of its own next to the link, like
+  immich 0.13.4 (`immich.txt`), use [`helm-schema-refs.py`](../helm-4-3-3-external-schema-ref-fixes/) instead.
 
 ## Run the lab
 
@@ -27,7 +27,7 @@ one-line schema and then the file from the package, and renders both on Helm 3.2
 
 ## Results, 18 December 2026 (2 runs on 2 runners, the same in both)
 
-GitHub Actions run [50229493270](https://github.com/Abhimanyu9988/showmerit/actions/runs/50229493270), `common` and
+GitHub Actions run [50236104145](https://github.com/Abhimanyu9988/showmerit/actions/runs/50236104145), `common` and
 `app-template` 5.4.0.
 
 | Schema in the chart | Helm 4.3.2 and 3.22.1 | Helm 4.3.3 and 3.22.2 |
@@ -38,5 +38,5 @@ GitHub Actions run [50229493270](https://github.com/Abhimanyu9988/showmerit/acti
 | The link, with the typo and `--skip-schema-validation` | not run | accepted, manifest unchanged |
 
 The packages of `common` 5.2.0, 5.2.1 and 5.3.0 have a full schema with no outside links too (`packages.txt`). They were only
-looked into, not rendered with. The evidence files come from the run's log; the run used this folder under the name
-`reply-2026-12-18-bjw-s-common-schema-ref`.
+looked into, not rendered with. With a wrong version number the command leaves `values.schema.json` as it was. The
+evidence files are copied from the run's log.

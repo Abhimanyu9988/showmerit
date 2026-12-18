@@ -1,1 +1,1 @@
-date 2026-12-18 05:05:53 UTC, newest Helm v4.3.3, app-template 5.4.0
+date 2026-12-18 05:57:38 UTC, newest Helm v4.3.3, app-template 5.4.0

@@ -1,5 +1,7 @@
 schema in Git, app-template-5.4.0: {"$ref":"https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.4.0/charts/library/common/values.schema.json"}
 common-5.4.0.tgz
+wrong version number in the command: values.schema.json is untouched
+right version number: values.schema.json is now 420173 bytes
 same file in the common and app-template packages
 link on v3.22.1: renders, 5 objects
 link on v3.22.2: refused, external schema $ref resolution is not supported

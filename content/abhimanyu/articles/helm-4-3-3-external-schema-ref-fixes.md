@@ -68,6 +68,8 @@ chart fixed all three, and Helm went back to catching bad values.
 - **Your chart:** copy the definitions into the schema. [A small script](#fix-it-in-your-chart) does it. Validation stays on.
 - **Somebody else's chart:** `--skip-schema-validation` (in Argo CD, `skipSchemaValidation: true`) gets you moving today.
   Take it out when the fixed chart ships.
+- **Your schema is only a link to bjw-s `common`:** the whole schema is already in the package Helm downloads.
+  [One `tar` command](#built-on-bjw-s-common-the-schema-is-already-on-your-disk) puts it in place.
 - **What skipping costs:** with the flag on, a typo (`replicaz: 2`) in the immich chart rendered with no message, and the manifest stayed at 1 replica.
 - **Moving the file next to the schema doesn't help.** That failed on all four Helm versions, old ones included.
 - 2 runs on 2 GitHub runners, the same in both
@@ -195,7 +197,34 @@ file changes, run it again on the original chart.
 It also copies from a file next to the schema, which is how I fixed the `sibling` chart. If a schema uses `$anchor` or
 `$dynamicRef`, it stops and tells you instead of guessing.
 
-**Can't change the chart?** Skip validation for that one app and leave yourself a note:
+### Built on bjw-s `common`? The schema is already on your disk
+
+*Added 18 December 2026.* Is your `values.schema.json` one line, a link to the [bjw-s `common` library](https://github.com/bjw-s-labs/helm-charts)'s
+schema on GitHub? [Somebody asked there](https://github.com/bjw-s-labs/helm-charts/issues/722) what to do with those charts now.
+You don't need the script above. Helm already downloads the `common` package, and the whole schema is in it.
+
+This replaces your schema file, so only do it if the link is all you have in there:
+
+```bash
+helm dependency build mychart/
+cd mychart
+ls charts/        # your version of common, 5.4.0 here
+tar -xzOf charts/common-5.4.0.tgz common/values.schema.json > new.json && mv new.json values.schema.json
+```
+
+My small test chart rendered again on Helm 4.3.3 and 3.22.2, with the same manifest as before those updates, and `replicaz` was
+refused again ([lab](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/helm-bjw-s-common-schema-from-package),
+[run](https://github.com/Abhimanyu9988/showmerit/actions/runs/50236104145)). The copied file
+has no outside links left.
+
+Moving to a newer `common` later? Run `helm dependency update`, then the `tar` line with the new number, because the schema
+changes with the library.
+
+immich is different. Its schema has the link and its own rules in one file, so that one needs the script.
+
+### You can't change the chart
+
+Skip validation for that one app and leave yourself a note:
 
 ```yaml
 spec:
