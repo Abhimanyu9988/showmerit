@@ -22,4 +22,4 @@ for i in range(60):
 else: print("RESULT server", port, "NO ANSWER")
 P
 done
-sleep 3; kill %1 %2; wait; tail -3 /tmp/w.log /tmp/a.log
+sleep 3; kill %1 %2; wait; for f in /tmp/w.log /tmp/a.log; do tail -n 3 $f; done
