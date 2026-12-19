@@ -45,7 +45,7 @@ web "$I:latest with zz-jit-off.ini" $I:latest -v "$OUT/zz-jit-off.ini:/usr/local
 echo "== 3. Their Dockerfile, built today"
 docker build -q --pull -t $N-built /tmp/ninja-src/debian >/dev/null
 row "their Dockerfile built today" image_built ok; web "their Dockerfile built today" $N-built
-ver() { docker run --rm --entrypoint sh "$1" -c 'cat /var/www/html/VERSION.txt /var/www/*/VERSION.txt /app/VERSION.txt 2>/dev/null | head -1'; }
+ver() { docker run --rm --entrypoint cat "$1" /var/www/html/VERSION.txt; }
 row "$I:latest" app_version "$(ver $I:latest)"; row "their Dockerfile built today" app_version "$(ver $N-built)"
 echo "== 4. The way a reader would do it: their README's clone and Compose file, published image first, then rebuilt in place"
 if git clone -q --depth 1 -b debian https://github.com/invoiceninja/dockerfiles /tmp/ninja-readme; then
