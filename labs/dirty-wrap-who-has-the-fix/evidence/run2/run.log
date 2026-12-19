@@ -1,0 +1,272 @@
+== 1. Ubuntu: what its own CVE page says, and the newest kernel apt offers
+ubuntu json: 200
+ubuntu	page updated	2026-12-18T14:20:16.345619+00:00
+ubuntu jammy	linux	needed
+ubuntu noble	linux	needed
+ubuntu resolute	linux	pending 7.0.0-58.58
+ubuntu jammy	linux-aws	needed
+ubuntu noble	linux-aws	needed
+ubuntu resolute	linux-aws	needed
+ubuntu jammy	linux-azure	needed
+ubuntu noble	linux-azure	needed
+ubuntu resolute	linux-azure	needed
+ubuntu jammy	linux-gcp	needed
+ubuntu noble	linux-gcp	needed
+ubuntu resolute	linux-gcp	needed
+ubuntu jammy	linux-gke	needed
+ubuntu noble	linux-gke	needed
+ubuntu resolute	linux-gke	needed
+ubuntu 22.04	newest linux-image-generic	5.15.0.208.180
+ubuntu 22.04	newest linux-image-aws	6.8.0-1073.79~22.04.1
+ubuntu 22.04	newest linux-image-azure	6.8.0-1077.86~22.04.1
+ubuntu 22.04	newest linux-image-gcp	6.8.0-1077.85~22.04.1
+ubuntu 24.04	newest linux-image-generic	6.8.0-155.155
+ubuntu 24.04	newest linux-image-aws	7.0.0-1021.22~24.04.1
+ubuntu 24.04	newest linux-image-azure	7.0.0-1020.21~24.04.2
+ubuntu 24.04	newest linux-image-gcp	7.0.0-1021.23~24.04.1
+ubuntu 26.04	newest linux-image-generic	7.0.0-48.48
+ubuntu 26.04	newest linux-image-aws	7.0.0-1021.22
+ubuntu 26.04	newest linux-image-azure	7.0.0-1024.25
+ubuntu 26.04	newest linux-image-gcp	7.0.0-1021.23
+== 2. Debian: newest kernel, and is it at least the fixed one
+debian 12	newest linux-image-amd64	6.1.195-1 fixed
+debian 13	newest linux-image-amd64	6.12.122-1 fixed
+== 3. RPM systems: newest kernel, and does its changelog or an advisory name the CVE
+almalinux:8	newest kernel-core	4.18.0-553.200.2.el8_10
+almalinux:8	changelog lines read	257
+almalinux:8	changelog names the CVE	yes
+almalinux:8	advisory for the CVE	none
+almalinux:9	newest kernel-core	5.14.0-741.37.2.el9_9
+almalinux:9	changelog lines read	507
+almalinux:9	changelog names the CVE	yes
+almalinux:9	advisory for the CVE	none
+almalinux:10	newest kernel-core	6.12.0-264.28.1.el10_3
+almalinux:10	changelog lines read	932
+almalinux:10	changelog names the CVE	yes
+almalinux:10	advisory for the CVE	none
+rockylinux/rockylinux:8	newest kernel-core	4.18.0-553.200.1.el8_10
+rockylinux/rockylinux:8	changelog lines read	269
+rockylinux/rockylinux:8	changelog names the CVE	no
+rockylinux/rockylinux:8	advisory for the CVE	none
+rockylinux/rockylinux:9	newest kernel-core	5.14.0-741.37.1.el9_9
+rockylinux/rockylinux:9	changelog lines read	604
+rockylinux/rockylinux:9	changelog names the CVE	no
+rockylinux/rockylinux:9	advisory for the CVE	none
+rockylinux/rockylinux:10	newest kernel-core	6.12.0-264.28.1.el10_3
+rockylinux/rockylinux:10	changelog lines read	952
+rockylinux/rockylinux:10	changelog names the CVE	no
+rockylinux/rockylinux:10	advisory for the CVE	none
+amazonlinux:2023	newest kernel	6.1.193-244.421.amzn2023
+amazonlinux:2023	changelog lines read	426
+amazonlinux:2023	changelog names the CVE	no
+amazonlinux:2023	advisory for the CVE	none
+amazonlinux:2023	newest kernel6.12	6.12.120-145.219.amzn2023
+amazonlinux:2023	newest kernel6.18	6.18.65-133.195.amzn2023
+amazonlinux:2023	latest release: newest kernel	6.1.193-244.422.amzn2023
+amazonlinux:2023	latest release: kernel changelog names the CVE	no
+amazonlinux:2023	latest release: newest kernel6.12	6.12.120-145.220.amzn2023
+amazonlinux:2023	latest release: kernel6.12 changelog names the CVE	no
+amazonlinux:2023	latest release: newest kernel6.18	6.18.65-135.195.amzn2023
+amazonlinux:2023	latest release: kernel6.18 changelog names the CVE	no
+== 4. Ready-made node images
+EKS AMI	v20261216 (2026-12-17)	kernels named: none; names the CVE: no
+EKS AMI	v20261210 (2026-12-11)	kernels named: none; names the CVE: no
+Bottlerocket	v1.71.0 (2026-12-07)	kernels named: none; names the CVE: no
+Bottlerocket	v1.70.0 (2026-11-18)	kernels named: none; names the CVE: no
+Talos	v1.13.14 (2026-12-17)	Linux 6.18.68
+Talos	v1.15.0-rc.0 (2026-12-09)	Linux 7.3.8
+Talos	v1.14.8 (2026-12-09)	Linux 6.18.67
+Talos	v1.15.0-beta.1 (2026-11-26)	Linux 7.3.6
+Talos	v1.13.13 (2026-11-26)	Linux 6.18.65
+Talos	v1.14.7 (2026-11-24)	Linux 6.18.65
+Talos	v1.14.6 (2026-11-11)	Linux 6.18.63
+Talos	v1.15.0-beta.0 (2026-11-10)	Linux 7.3.1
+-- v20261216 https://github.com/awslabs/amazon-eks-ami/releases/tag/v20261216
+<!-- Release notes generated using configuration in .github/release.yaml at 48f86a9c65df20a2ec658cc2db24e2e7fda097bf -->
+
+## What's Changed
+* fix(al2023): retry the AWS CLI download on all errors by @kummatty in https://github.com/awslabs/amazon-eks-ami/pull/2914
+* fix(al2023): bring up mlx5_core secondary interfaces at boot by @kummatty in https://github.com/awslabs/amazon-eks-ami/pull/2915
+
+
+**Full Changelog**: https://github.com/awslabs/amazon-eks-ami/compare/v20261210...v20261216
+
+---
+
+<h2>AMI Details</h2>
+
+<table>
+  <tr>
+    <th>AMI Type</th>
+    <th>Source AMI Name (K8s 1.36 – 1.37)</th>
+    <th>Source AMI Name (K8s 1.33 – 1.35)</th>
+    <th>Source AMI Name (K8s 1.32)</th>
+  </tr>
+  <tr>
+    <td>AL2023_ARM_64_NVIDIA</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.18-arm64</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.12-arm64</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.12-arm64</td>
+  </tr>
+  <tr>
+    <td>AL2023_ARM_64_STANDARD</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.18-arm64</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.12-arm64</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.1-arm64</td>
+  </tr>
+  <tr>
+    <td>AL2023_x86_64_NEURON</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.18-x86_64</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.12-x86_64</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.1-x86_64</td>
+  </tr>
+  <tr>
+    <td>AL2023_x86_64_NVIDIA</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.18-x86_64</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.12-x86_64</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.1-x86_64</td>
+  </tr>
+  <tr>
+    <td>AL2023_x86_64_STANDARD</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.18-x86_64</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.12-x86_64</td>
+    <td>al2023-ami-minimal-2023.12.20261215.0-kernel-6.1-x86_64</td>
+  </tr>
+</table>
+
+<details>
+<summary><b>Kubernetes 1.37</b></summary>
+  <table>
+    <tr>
+      <th>AMI Names</th>
+      <th>Release version</th>
+      <th>Included artifacts</th>
+    <tr>
+      <td>amazon-eks-node-al2023-x86_64-nvidia-1.37-v20261216</td>
+      <td rowspan="5">1.37.3-20261216</td>
+      <td rowspan="5">s3://amazon-eks/1.37.3/2026-12-16/</td>
+    </tr>
+    <tr>
+      <td>amazon-eks-node-al2023-x86_64-neuron-1.37-v20261216</td>
+    </tr>
+    <tr>
+      <td>amazon-eks-node-al2023-x86_64-standard-1.37-v20261216</td>
+    </tr>
+    <tr>
+      <td>amazon-eks-node-al2023-arm64-nvidia-1.37-v20261216</td>
+    </tr>
+    <tr>
+      <td>amazon-eks-node-al2023-arm64-standard-1.37-v20261216</td>
+    </tr>
+  </table>
+  <table>
+    <tr>
+      <th>Package</th>
+      <th>AL2023_x86_64_NVIDIA</th>
+      <th>AL2023_x86_64_NEURON</th>
+      <th>AL2023_x86_64_STANDARD</th>
+      <th>AL2023_ARM_64_NVIDIA</th>
+      <th>AL2023_ARM_64_STANDARD</th>
+    </tr>
+    <tr>
+      <td>amazon-ssm-agent</td>
+      <td colspan="5">3.3.5828.0-1.amzn2023</td>
+    </tr>
+    <tr>
+      <td>aws-neuronx-dkms</td>
+      <td colspan="1">—</td>
+      <td colspan="1">2.32.6.0-dkms</td>
+      <td colspan="3">—</td>
+    </tr>
+    <tr>
+      <td>containerd</td>
+      <td colspan="5">2.3.7-1.amzn2023.0.5</td>
+    </tr>
+    <tr>
+      <td>efa</td>
+      <td colspan="5">3.4.0-1.amzn2023</td>
+    </tr>
+    <tr>
+      <td>ena</td>
+      <td colspan="5">2.17.4g</td>
+    </tr>
+    <tr>
+      <td>kernel6.18</td>
+      <td colspan="5">6.18.
+-- v1.71.0 https://github.com/bottlerocket-os/bottlerocket/releases/tag/v1.71.0
+## Security Fixes
+* Update kernel-6.1 and kernel-6.12 to mitigate CVE-2026-99362 ([bottlerocket-kernel-kit#641])
+
+## OS Changes
+
+* Update `bottlerocket-kernel-kit` from 9.8.0 to 9.8.2 [CHANGELOG](https://github.com/bottlerocket-os/bottlerocket-kernel-kit/blob/develop/CHANGELOG.md#v982-2026-12-03) ([commits](https://github.com/bottlerocket-os/bottlerocket-kernel-kit/compare/v9.8.0...v9.8.2)) ([#5021])
+* Update `bottlerocket-core-kit` from 18.1.0 to 18.1.1 [CHANGELOG](https://github.com/bottlerocket-os/bottlerocket-core-kit/blob/develop/CHANGELOG.md#v1811-2026-12-02) ([commits](https://github.com/bottlerocket-os/bottlerocket-core-kit/compare/v18.1.0...v18.1.1)) ([#5021])
+* Remove `aws-k8s-1.31` variants ([#4997])
+
+[#4997]: https://github.com/bottlerocket-os/bottlerocket/pull/4997
+[#5021]: https://github.com/bottlerocket-os/bottlerocket/pull/5021
+[bottlerocket-kernel-kit#641]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/641
+-- v1.13.14
+Linux: 6.18.68
+* siderolabs/pkgs@5673aae feat: update Linux to 6.18.66
+* siderolabs/pkgs@8acd579 feat: update Linux firmware to 20261124
+-- v1.14.8
+Linux: 6.18.67
+* [`ed4d5c3`](https://github.com/siderolabs/pkgs/commit/ed4d5c3462579840f445136567ffdd520d0bcbea) feat: update Linux firmware to 20261124
+* [`5a84a35`](https://github.com/siderolabs/pkgs/commit/5a84a35fee5f6feca4084380d212dc0309f6c793) feat: update Linux to 6.18.66
+Flatcar stable	kernel in the current image	200 sys-kernel/coreos-kernel-6.12.122
+Flatcar lts	kernel in the current image	200 sys-kernel/coreos-kernel-6.6.160
+== 5. The cloud makers' own pages
+AKS	notice last changed	2026-12-17T23:34:03Z
+AKS	says 'no node image has the kernel fix yet'	yes
+AKS	'To be announced' in the table	9
+Amazon Linux	page	HTTP 200, names the CVE: yes
+   [Amazon Linux]  CVE-2026-145930 Amazon Linux Security Center Amazon Linux 2027 Preview Amazon Linux 2023 Amazon Linux 2 (EOS) Explore CVEs Announcements FAQs CVE-2026-145930 Public on 2026-12-16 Modified on 2026-12-17 Description A flaw was found in the Linux kernel's TLS implementation (kTLS). When tls_sw_sendmsg_locked() appended data to an open TLS record, it didn't reset the copy cursor before cloning plaintext space. If file pages were spliced into the record and the clone extended the last scatterlist element, the following copy could wrap around and write into the spliced pages. A local unprivileged user who can open a file read-only, set up a kTLS socket and splice the file into it could change the cached contents of that file. This can lead to privilege escalation and, in some container setups, escape to the host. Severity Important See what this means CVSS v3 Base Score 7.8 See breakdown Continue reading Affected Packages Platform Package Release Date Advisory Status Amazon Linux 2 - Core kernel Not Affected Amazon Linux 2 - Kernel-5.10 Extra kern
+   [Amazon Linux] mazon Linux 2023 kernel6.12 2026-12-18 ALAS2023-2026-3660 Fixed Amazon Linux 2023 kernel6.18 2026-12-18 ALAS2023-2026-3661 Fixed CVSS Scores Score Type Score Vector Amazon Linux CVSSv3 7.8 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H References FAQs regarding Amazon Linux ALAS/CVE Severity Red Hat: CVE-2026-145930 Mitre: CVE-2026-145930 CVE description copyright © 2026 The MITRE Corporation CVE description copyright © 2026 Red Hat, Inc. Per https://access.redhat.com/security/data , RedHat's CVE report is licensed under CC BY 4.0 . Privacy | Site terms apply, and downloading this site or portions of it is permitted | Cookie preferences | © 2026, Amazon Web Services, Inc. or its affiliates. All rights reserved. 
+ CVE-2026-145930 Amazon Linux Security Center Amazon Linux 2027 Preview Amazon Linux 2023 Amazon Linux 2 (EOS) Explore CVEs Announcements FAQs CVE-2026-145930 Public on 2026-12-16 Modified on 2026-12-17 Description A flaw was found in the Linux kernel's TLS implementation (kTLS). When tls_sw_sendmsg_locked() appended data to an open TLS record, it didn't reset the copy cursor before cloning plaintext space. If file pages were spliced into the record and the clone extended the last scatterlist element, the following copy could wrap around and write into the spliced pages. A local unprivileged user who can open a file read-only, set up a kTLS socket and splice the file into it could change the cached contents of that file. This can lead to privilege escalation and, in some container setups, escape to the host. Severity Important See what this means CVSS v3 Base Score 7.8 See breakdown Continue reading Affected Packages Platform Package Release Date Advisory Status Amazon Linux 2 - Core kernel Not Affected Amazon Linux 2 - Kernel-5.10 Extra kernel 2026-12-18 ALAS2KERNEL-5.10-2026-143 Fixed Amazon Linux 2 - Kernel-5.15 Extra kernel 2026-12-18 ALAS2KERNEL-5.15-2026-126 Fixed Amazon Linux 2 - Kernel-5.4 Extra kernel 2026-12-18 ALAS2KERNEL-5.4-2026-143 Fixed Amazon Linux 2023 kernel 2026-12-18 ALAS2023-2026-3658 Fixed Amazon Linux 2023 kernel6.12 2026-12-18 ALAS2023-2026-3660 Fixed Amazon Linux 2023 kernel6.18 2026-12-18 ALAS2023-2026-3661 Fixed CVSS Scores Score Type Score Vector Amazon Linux CVSSv3 7.8 CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H References FAQs regarding Amazon Linux ALAS/CVE Severity Red Hat: CVE-2026-145930 Mitre: CVE-2026-145930 CVE description copyright © 2026 The MITRE Corporation CVE description copyright © 2026 Red Hat, Inc. Per https://access.redhat.com/security/data , RedHat's CVE report is licensed under CC BY 4.0 . Privacy | Site terms apply, and downloading this site or portions of it is permitted | Cookie preferences | © 2026, Amazon Web Services, Inc. or its affiliates. All rights reserved. 
+AWS bulletins	page	HTTP 200, names the CVE: no
+GKE bulletins	page	HTTP 200, names the CVE: no
+Container-Optimized OS notes	page	HTTP 200, names the CVE: no
+Red Hat	page	HTTP 200, names the CVE: yes
+   [Red Hat] : "openshift/ose-rhel-coreos-10", "cpe" : "cpe:/a:redhat:openshift:5" }, { "product_name" : "Red Hat OpenShift Container Platform 5", "fix_state" : "Affected", "package_name" : "openshift/ose-rhel-coreos-9", "cpe" : "cpe:/a:redhat:openshift:5" } ], "references" : [ "https://www.cve.org/CVERecord?id=CVE-2026-145930\nhttps://nvd.nist.gov/vuln/detail/CVE-2026-145930\nhttps://git.kernel.org/stable/c/6d1faf94e3126a07d23a9de37452ec41a5944988\nhttps://git.kernel.org/stable/c/755292ce52d3f58ca2b120a6ced0b5148aeeb3d2\nhttps://git.kernel.org/stable/c/77c9d3270972304ee0b961fd1f83a99b53999b2c\nhttps://git.kernel.org/stable/c/80a141905909ae1f46938180e7fb8c7291363c9a\nhttps://git.kernel.org/stable/c/8e14e50420794e31475a25531b0fd63a87fabf3e\nhttps://git.kernel.org/stable/c/97ae4cfa3f287c2e5ed151a3e3de77f79bab975d" ], "name" : "CVE-2026-145930", "mitigation" : { "value" : "See the security bulletin for a detailed mitigation procedure.", "lang" : "en:us" }, "csaw" : false }
+{
+  "threat_severity" : "Important",
+  "public_date" : "2026-12-16T15:12:16Z",
+  "bugzilla" : {
+    "description" : "kernel: kernel: Unauthorized modification of read-only file cache contents via improper TLS buffer cursor tracking",
+    "id" : "2600731",
+    "url" : "https://bugzilla.redhat.com/show_bug.cgi?id=2600731"
+  },
+  "cvss3" : {
+    "cvss3_base_score" : "7.8",
+    "cvss3_scoring_vector" : "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "status" : "draft"
+  },
+  "cwe" : "CWE-787",
+  "details" : [ "In the Linux kernel, the following vulnerability has been resolved:\ntls: set the copy cursor before cloning plaintext\ntls_sw_sendmsg_locked() copies into the open record by cloning space\nwith tls_clone_plaintext_msg() and filling it with\nsk_msg_memcopy_from_iter(), which starts at sg.curr and sg.copybreak\nas left by whatever last added to the record. The copy trusts other\npaths to leave that cursor in the right state, and they have not.\nSince commit d829e9c4112b (\"tls: convert to generic sk_msg interface\"),\nthe path that adds the caller's own pages (sendpage, later splice) did\nnot move sg.curr, so the next copy wrote into those pages. Commit\nc5a595000e26 (\"net: tls, update curr on splice as well\") fixed that by\nmaking the splice path leave sg.curr at sg.end with copybreak 0. That\nis only correct if the clone adds a new element. sk_msg_clone() instead\ngrows the last element when the cloned range is contiguous with it, so\nsg.end does not move, and the copy starts at an unused slot, wraps\naround the ring and writes from sg.start, into the spliced pages again.\nThe spliced pages can be page cache pages of a file the caller opened\nread-only, so an unprivileged user can change the cached contents of a\nfile it cannot write.\nThe copy path always appends after the data already in the record, so\nset the cursor there before cloning: on the last element with copybreak\nat its length, or at sg.start when the record is empty, as\nsk_msg_reset_curr() does. That holds whether the clone grows the last\nelement or adds a new one, and it covers every path that adds to the\nrecord, whatever state it left the cursor in.\nThis is where the cursor should have been set all along. With it set\nhere, the copy never depended on the splice path moving sg.curr, so\nneither the original bug nor the one introduced by its fix would\nhave existed.\nI found this bug during an LLM-based audit. Kyle Zeng and Eddy\nTsalolikhin independently reported it before and are credited below.", "A flaw was found in the Linux kernel's Transport Layer Security (TLS) subsystem. An unprivileged local user can modify the cached contents of read-only files by triggering improper buffer cursor handling during message cloning over a TLS socket connection. This allows an attacker to alter file system page caches for files they do not have write permission to modify, leading to local data integrity compromise." ],
+  "statement" : "This vulnerability is rated as an Important severity issue because an unprivileged local attacker can corrupt the page cache of read-only files, bypassing standard file permission controls to compromise system data integrity. The flaw requires local access and relies on specific zero-copy operations on kernel TLS (kTLS) sockets. Systems where untrusted local users lack interactive shell access or execution privileges face reduced operational risk.",
+  "package_state" : [ {
+    "product_name" : "Red Hat Enterprise Linux 10",
+    "fix_state" : "Affected",
+    "package_name" : "kernel",
+    "cpe" : "cpe:/o:redhat:enterprise_linux:10"
+  }, {
+    "product_name" : "Red Hat Enterprise Linux 6",
+    "fix_state" : "Not affected",
+    "package_name" : "kernel",
+    "cpe" : "cpe:/o:redhat:rhel_els:6"
+  }, {
+    "product_name" : "Red Hat Enterprise Linux 7",
+    "fix_state" : "Not affected",
+    "package_name" : "kernel",
+    "cpe" : "cpe:/o:redhat:rhel_els:7"
+  }, {
+    "product_name" : "Red Hat Enterprise Linux 7",
+    "fix_state" : "NotAmazon Linux 2023	Amazon's CVE page, kernel	2026-12-18 ALAS2023-2026-3658 Fixed
+Amazon Linux 2023	Amazon's CVE page, kernel6.12	2026-12-18 ALAS2023-2026-3660 Fixed
+Amazon Linux 2023	Amazon's CVE page, kernel6.18	2026-12-18 ALAS2023-2026-3661 Fixed
+Amazon Linux 2023	ALAS2023-2026-3658, packages	6.1.193-244.422.amzn2023
+Amazon Linux 2023	ALAS2023-2026-3660, packages	6.12.120-145.220.amzn2023
+Amazon Linux 2023	ALAS2023-2026-3661, packages	6.18.65-135.195.amzn2023
+== done
+52986644c94973e613070a85951e5d488d164d373366ac96bfbb6025b74a4c42  /home/runner/work/showmerit/showmerit/labs/dirty-wrap-who-has-the-fix/evidence/run2/results.tsv
