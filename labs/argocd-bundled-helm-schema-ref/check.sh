@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Which Helm comes with each Argo CD release, and does it still render a chart whose schema has a $ref to a URL?
+# Runs the helm binary that is inside each Argo CD image. No cluster, no cloud account. Needs Docker, curl and tar.
+set -uo pipefail
+export LC_ALL=C
+cd "$(dirname "$0")"
+OUT=${OUT:-evidence/local}
+CHARTS=$(cd ../helm-4-3-3-external-schema-ref-fixes/charts && pwd)
+mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
+exec > >(tee "$OUT/run.log") 2>&1
+WORK=$(mktemp -d); chmod 755 "$WORK"; BAD=0
+KUBE=1.34.0
+VERSIONS=${VERSIONS:-"v3.4.16 v3.4.17 v3.4.18 v3.4.19 v3.5.10 v3.5.11 v3.5.12 v3.5.13 v3.6.4 v3.6.5 v3.6.6 v3.6.7 v3.7.0-rc1"}
+IMG=quay.io/argoproj/argocd
+echo "started $(date -u +%FT%TZ), $(docker version --format '{{.Server.Version}}')"
+
+echo "== two public charts, as released"
+docker pull -q $IMG:v3.6.4 >/dev/null || exit 1
+mkdir -p "$WORK/dl"; chmod 777 "$WORK/dl"
+docker run --rm -v "$WORK/dl:/dl" -e HOME=/tmp --entrypoint helm $IMG:v3.6.4 pull oci://ghcr.io/immich-app/immich-charts/immich --version 0.13.4 -d /dl 2>&1 | grep -i digest
+docker run --rm -v "$WORK/dl:/dl" -e HOME=/tmp --entrypoint helm $IMG:v3.6.4 pull authelia --repo https://charts.authelia.com --version 0.11.23 -d /dl
+mkdir -p "$WORK/charts"; for f in "$WORK"/dl/*.tgz; do (cd "$WORK/dl" && sha256sum "$(basename "$f")"); tar -xzf "$f" -C "$WORK/charts"; done
+[ -d "$WORK/charts/immich" ] && [ -d "$WORK/charts/authelia" ] || { echo "CHECK FAILED: public charts not downloaded"; exit 1; }
+chmod -R a+rX "$WORK/charts"
+
+printf 'argo_cd\tbundled_helm\timage_digest\timage_created\n' > "$OUT/versions.tsv"
+printf 'argo_cd\tchart\tvalues\texit\tresult\n' > "$OUT/render.tsv"
+for v in $VERSIONS; do
+  echo; echo "== Argo CD $v"
+  if ! docker pull -q $IMG:$v > "$WORK/pull" 2>&1; then
+    printf '%s\tNO IMAGE\t-\t-\n' "$v" | tee -a "$OUT/versions.tsv"; cut -c1-200 "$WORK/pull"; continue
+  fi
+  hv=$(docker run --rm --entrypoint helm $IMG:$v version --template '{{.Version}}' 2>/dev/null)
+  [ -n "$hv" ] || { echo "CHECK FAILED: no helm version in $v"; BAD=1; }
+  printf '%s\t%s\t%s\t%s\n' "$v" "$hv" "$(docker image inspect -f '{{index .RepoDigests 0}}' $IMG:$v | cut -d@ -f2)" "$(docker image inspect -f '{{.Created}}' $IMG:$v)" | tee -a "$OUT/versions.tsv"
+  for c in remote inlined bundled immich authelia; do
+    dir=$CHARTS/$c; [ -d "$dir" ] || dir=$WORK/charts/$c
+    for case in good typo skip; do
+      args=()
+      [ $c = immich ] && args+=(--set immich.persistence.library.existingClaim=library)
+      if [ $case != good ]; then case $c in immich) args+=(--set server.controllers.main.replicaz=2);; authelia) args+=(--set pod.autoscaling.behavior=fast);; *) args+=(--set logLevel=verbos);; esac; fi
+      [ $case = skip ] && args+=(--skip-schema-validation)
+      docker run --rm -v "$dir:/c:ro" -e HOME=/tmp --entrypoint helm $IMG:$v template web /c --kube-version $KUBE "${args[@]}" > "$WORK/o" 2> "$WORK/e"; rc=$?
+      if [ $rc = 0 ]; then said="renders"
+      elif grep -q 'external schema \$ref resolution is not supported' "$WORK/e"; then said="refused: external schema \$ref resolution is not supported"
+      else said="refused: $(grep -v '^ *$' "$WORK/e" | tail -1 | tr '\t' ' ' | sed 's/^ *//' | cut -c1-200)"; fi
+      printf '%s\t%s\t%s\t%s\t%s\n' "$v" "$c" "$case" "$rc" "$said" | tee -a "$OUT/render.tsv"
+      [ $c = remote ] && [ $case = good ] && { echo "\$ helm template web remote   (Helm in Argo CD $v)"; echo "exit $rc"; cat "$WORK/e"; } > "$OUT/remote-$v.txt"
+    done
+  done
+  docker image rm -f $IMG:$v >/dev/null 2>&1
+done
+rm -rf "$WORK" 2>/dev/null
+echo; echo "sha256 of render.tsv:   $(sha256sum < "$OUT/render.tsv")"; echo "sha256 of versions.tsv: $(sha256sum < "$OUT/versions.tsv")"
+[ $BAD = 0 ] && echo "DONE" || { echo "CHECK FAILED"; exit 1; }
