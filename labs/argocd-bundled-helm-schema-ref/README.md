@@ -29,4 +29,4 @@ the hashes in each `run.log` match.
 bash check.sh
 ```
 
-Needs Docker, kind, kubectl, jq, curl and tar on Linux amd64, and took about 5 minutes on a GitHub runner. No cloud account.
+Needs Docker, kind, kubectl, jq, curl and tar on Linux amd64, and took about 7 minutes on a GitHub runner. No cloud account.
