@@ -23,7 +23,8 @@ THROWAWAY_VM=1 bash check.sh   # only on a VM you will delete: it installs k3s a
 ## Results, 18 December 2026
 
 [Run 50300218388](https://github.com/Abhimanyu9988/showmerit/actions/runs/50300218388), two separate machines, the same `results.tsv` and the same generated profile on both.
-k3s v1.37.4, containerd 2.3.8, Ubuntu 26.04, kernel 7.0.0-1024-azure, `tls` loaded.
+k3s v1.37.4, containerd 2.3.8, Ubuntu 26.04, kernel 7.0.0-1024-azure, `tls` loaded. Run again on 19 December on two more machines, with the same results and the same profile:
+[run 50490012966](https://github.com/Abhimanyu9988/showmerit/actions/runs/50490012966).
 
 | Pod | Kernel TLS | io_uring, unshare, add_key, keyctl, userfaultfd | 7 everyday socket options, HTTPS to the internet |
 | --- | --- | --- | --- |

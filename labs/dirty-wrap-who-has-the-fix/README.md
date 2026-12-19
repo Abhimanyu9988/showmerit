@@ -31,7 +31,7 @@ bash check.sh   # about 5 minutes
 
 - **The kernel number alone misleads.** Amazon's fixed 6.12.120-145.220 is lower than 6.12.122, where the fix went into Linux itself, and 6.12.120-145.219 isn't in the advisory.
   Ubuntu's 7.0 is higher than 6.18.68 and not fixed. AlmaLinux 10 and Rocky 10 both show 6.12.0-264.28.1.el10_3, and only AlmaLinux's changelog names the CVE.
-- **An Amazon Linux container or node is locked to its own release,** so a plain `dnf` in `amazonlinux:2023` showed the kernels without the fix. `--releasever=latest` showed the fixed ones.
+- **The Amazon Linux container is locked to its own release,** so a plain `dnf` in `amazonlinux:2023` showed the kernels without the fix. `--releasever=latest` showed the fixed ones.
 - Amazon's changelogs don't name the CVE, only its advisories do. So for Rocky a missing name isn't proof that the fix is missing.
 
 Not tested: whether any of these kernels really stops the bug. No node was started on EKS, AKS or GKE. The evidence files were copied from the job logs.
