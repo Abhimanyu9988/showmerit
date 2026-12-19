@@ -1,0 +1,50 @@
+Fri Dec 18 01:13:36 UTC 2026
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+7.0.0-1024-azure
+network drivers: hv_netvsc 
+tls at the start: not loaded
+Server Version: v1.37.4+k3s1
+node	tls module	loaded
+== 1. A pod that names the profile before the file is on the node
+missing-file	pod state	CreateContainerError
+  Warning  Failed     0s (x2 over 1s)  kubelet            spec.containers{c}: Error: failed to create containerd container: cannot load seccomp profile "/var/lib/kubelet/seccomp/profiles/no-ktls.json": open /var/lib/kubelet/seccomp/profiles/no-ktls.j
+== 2. The file is there
+pod/early condition met
+pod/none condition met
+pod/profile condition met
+pod/profile-restricted condition met
+pod/restricted condition met
+pod/runtimedefault condition met
+early	TCP_NODELAY	yes
+early	kernel TLS	no EPERM
+early	io_uring	no EPERM
+early	HTTPS to the internet	yes
+none	TCP_NODELAY	yes
+none	kernel TLS	yes
+none	io_uring	yes
+none	HTTPS to the internet	yes
+runtimedefault	TCP_NODELAY	yes
+runtimedefault	kernel TLS	yes
+runtimedefault	io_uring	no EPERM
+runtimedefault	HTTPS to the internet	yes
+restricted	TCP_NODELAY	yes
+restricted	kernel TLS	yes
+restricted	io_uring	no EPERM
+restricted	HTTPS to the internet	yes
+profile	TCP_NODELAY	yes
+profile	kernel TLS	no EPERM
+profile	io_uring	no EPERM
+profile	HTTPS to the internet	yes
+profile-restricted	TCP_NODELAY	yes
+profile-restricted	kernel TLS	no EPERM
+profile-restricted	io_uring	no EPERM
+profile-restricted	HTTPS to the internet	yes
+== 3. nginx with kernel TLS switched on, without and with the profile
+nginx-plain	HTTPS	ok
+nginx-plain	used kernel TLS	yes
+nginx-profile	HTTPS	ok
+nginx-profile	used kernel TLS	no
+node	tls module at the end	loaded
+node	card driver mlx5_core untouched	loaded
+== done
+8bcdfdbef2a281a89ca43ad108fe6e42c1eb2517de03c7ea8b6a697333b2a400  -
