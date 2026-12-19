@@ -1,0 +1,6 @@
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+total 8
+-rw-r--r-- 1 root root 443 Nov  4 21:23 debian.sources
+-rw-r--r-- 1 root root 106 Nov 20 11:57 redis.list
+/etc/apt/sources.list.d/redis.list:deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb bookworm main
+/usr/bin/gpg

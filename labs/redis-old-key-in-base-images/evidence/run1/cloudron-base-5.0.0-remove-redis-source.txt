@@ -1,0 +1,51 @@
+ded.
+#5 4.670 Need to get 209 kB of archives.
+#5 4.670 After this operation, 6144 B of additional disk space will be used.
+#5 4.670 Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 jq amd64 1.7.1-3ubuntu0.24.04.3 [65.8 kB]
+#5 5.008 Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libjq1 amd64 1.7.1-3ubuntu0.24.04.3 [143 kB]
+#5 5.295 debconf: delaying package configuration, since apt-utils is not installed
+#5 5.331 Fetched 209 kB in 1s (284 kB/s)
+#5 5.345 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 49037 files and directories currently installed.)
+#5 5.373 Preparing to unpack .../jq_1.7.1-3ubuntu0.24.04.3_amd64.deb ...
+#5 5.375 Unpacking jq (1.7.1-3ubuntu0.24.04.3) over (1.7.1-3build1) ...
+#5 5.396 Preparing to unpack .../libjq1_1.7.1-3ubuntu0.24.04.3_amd64.deb ...
+#5 5.398 Unpacking libjq1:amd64 (1.7.1-3ubuntu0.24.04.3) over (1.7.1-3build1) ...
+#5 5.427 Setting up libjq1:amd64 (1.7.1-3ubuntu0.24.04.3) ...
+#5 5.428 Setting up jq (1.7.1-3ubuntu0.24.04.3) ...
+#5 5.430 Processing triggers for man-db (2.12.0-4build2) ...
+#5 5.461 Processing triggers for libc-bin (2.39-0ubuntu8.4) ...
+#5 5.516 jq-1.7
+#5 DONE 5.7s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 1.6s done
+#6 exporting manifest sha256:2fc0492a40132ffb8c3f6e063b87fe2f6acae5ec1b07f675f5781a7ee85a830b done
+#6 exporting config sha256:bbf017d830a059ba68b7c94b523e6fdf053385c49391a6e3af2f8b568d064f6e done
+#6 exporting attestation manifest sha256:d89e4d88b3ff1bdf6e312daeed6869c3f520cf35388732dabe68ff132f823ace done
+#6 exporting manifest list sha256:4718968e1091290060d46cfa25234632d5be4b9d49838e372c7b41615916688f done
+#6 naming to moby-dangling@sha256:4718968e1091290060d46cfa25234632d5be4b9d49838e372c7b41615916688f done
+#6 unpacking to moby-dangling@sha256:4718968e1091290060d46cfa25234632d5be4b9d49838e372c7b41615916688f
+#6 unpacking to moby-dangling@sha256:4718968e1091290060d46cfa25234632d5be4b9d49838e372c7b41615916688f 0.3s done
+#6 DONE 1.9s

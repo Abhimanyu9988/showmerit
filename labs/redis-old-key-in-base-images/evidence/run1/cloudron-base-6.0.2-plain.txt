@@ -1,0 +1,32 @@
+ackages [20.1 MB]
+#5 2.320 Get:13 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+#5 2.330 Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
+#5 2.351 Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1027 kB]
+#5 2.385 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1260 kB]
+#5 2.437 Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [40.9 kB]
+#5 2.438 Get:18 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+#5 2.901 Reading package lists...
+#5 3.457 W: OpenPGP signature verification failed: https://packages.redis.io/deb resolute InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+#5 3.457 E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed.
+#5 ERROR: process "/bin/bash -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100
+------
+ > [2/2] RUN apt-get update && apt-get install -y jq && jq --version:
+1.577 Get:12 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+2.320 Get:13 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+2.330 Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
+2.351 Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1027 kB]
+2.385 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1260 kB]
+2.437 Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [40.9 kB]
+2.438 Get:18 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+
+3.457 W: OpenPGP signature verification failed: https://packages.redis.io/deb resolute InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+3.457 E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed.
+------
+Dockerfile:3
+--------------------
+   1 |     FROM cloudron/base:6.0.2
+   2 |     USER root
+   3 | >>> RUN apt-get update && apt-get install -y jq && jq --version
+   4 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/bash -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100

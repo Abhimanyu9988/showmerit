@@ -1,0 +1,8 @@
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+total 16
+-rw-r--r-- 1 root root 133 Dec 14 12:08 mongodb-org-7.0.list
+-rw-r--r-- 1 root root 116 Dec 14 12:08 nginx.list
+-rw-r--r-- 1 root root 110 Dec 14 12:08 nodesource.list
+-rw-r--r-- 1 root root 103 Dec 14 12:08 redis.list
+/etc/apt/sources.list.d/redis.list:deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb jammy main
+/usr/bin/gpg

@@ -1,0 +1,33 @@
+ages [17.5 MB]
+#5 2.425 Get:19 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+#5 2.426 Get:20 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8613 kB]
+#5 2.500 Get:21 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4980 kB]
+#5 2.529 Get:22 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
+#5 2.530 Get:23 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1679 kB]
+#5 2.539 Get:24 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+#5 2.539 Get:25 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+#5 3.529 Reading package lists...
+#5 4.609 W: GPG error: https://packages.redis.io/deb jammy InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+#5 4.609 E: The repository 'https://packages.redis.io/deb jammy InRelease' is not signed.
+#5 ERROR: process "/bin/sh -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100
+------
+ > [2/2] RUN apt-get update && apt-get install -y jq && jq --version:
+2.425 Get:19 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+2.426 Get:20 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8613 kB]
+2.500 Get:21 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4980 kB]
+2.529 Get:22 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
+2.530 Get:23 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1679 kB]
+2.539 Get:24 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+2.539 Get:25 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+
+4.609 W: GPG error: https://packages.redis.io/deb jammy InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+4.609 E: The repository 'https://packages.redis.io/deb jammy InRelease' is not signed.
+------
+Dockerfile:3
+--------------------
+   1 |     FROM lowcoderorg/lowcoder-ce:latest
+   2 |     USER root
+   3 | >>> RUN apt-get update && apt-get install -y jq && jq --version
+   4 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100

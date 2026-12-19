@@ -1,0 +1,7 @@
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+total 12
+-rw-r--r-- 1 root root 443 Feb 24  2025 debian.sources
+-rw-r--r-- 1 root root 120 Mar 11  2025 elastic-8.x.list
+-rw-r--r-- 1 root root 106 Mar 11  2025 redis.list
+/etc/apt/sources.list.d/redis.list:deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb bookworm main
+/usr/bin/gpg

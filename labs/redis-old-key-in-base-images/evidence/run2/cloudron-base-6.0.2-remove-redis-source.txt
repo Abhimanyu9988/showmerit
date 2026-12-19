@@ -1,0 +1,53 @@
+s will be installed:
+#5 5.632   libjq1
+#5 5.655 The following packages will be upgraded:
+#5 5.656   jq libjq1
+#5 5.959 2 upgraded, 0 newly installed, 0 to remove and 104 not upgraded.
+#5 5.959 Need to get 221 kB of archives.
+#5 5.959 After this operation, 4096 B of additional disk space will be used.
+#5 5.959 Get:1 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 jq amd64 1.8.1-4ubuntu2.2 [72.5 kB]
+#5 6.203 Get:2 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libjq1 amd64 1.8.1-4ubuntu2.2 [148 kB]
+#5 7.181 Fetched 221 kB in 1s (342 kB/s)
+#5 7.195 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 28311 files and directories currently installed.)
+#5 7.215 Preparing to unpack .../jq_1.8.1-4ubuntu2.2_amd64.deb ...
+#5 7.217 Unpacking jq (1.8.1-4ubuntu2.2) over (1.8.1-4ubuntu2.1) ...
+#5 7.236 Preparing to unpack .../libjq1_1.8.1-4ubuntu2.2_amd64.deb ...
+#5 7.239 Unpacking libjq1:amd64 (1.8.1-4ubuntu2.2) over (1.8.1-4ubuntu2.1) ...
+#5 7.266 Setting up libjq1:amd64 (1.8.1-4ubuntu2.2) ...
+#5 7.268 Setting up jq (1.8.1-4ubuntu2.2) ...
+#5 7.270 Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+#5 7.318 jq-1.8.1
+#5 DONE 7.3s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 1.7s done
+#6 exporting manifest sha256:b9bf7bae00de4d76740d19edb8edd4f7dfbd7328def3751c5619c3d57ad12f75 done
+#6 exporting config sha256:e16e165f03be96fd13305c9be42719cff5c6c1c77e06cc5eeb063ca2477c6823 done
+#6 exporting attestation manifest sha256:c05891bdc8828d5cb65622423f9e1eb24371e4b021b065eed961e74246eaf5ee done
+#6 exporting manifest list sha256:a22bc61e7924eeae3c0a252376404b33c7e056dd6bf32929ac0730f9c4c34137 done
+#6 naming to moby-dangling@sha256:a22bc61e7924eeae3c0a252376404b33c7e056dd6bf32929ac0730f9c4c34137 done
+#6 unpacking to moby-dangling@sha256:a22bc61e7924eeae3c0a252376404b33c7e056dd6bf32929ac0730f9c4c34137
+#6 unpacking to moby-dangling@sha256:a22bc61e7924eeae3c0a252376404b33c7e056dd6bf32929ac0730f9c4c34137 0.3s done
+#6 DONE 2.1s

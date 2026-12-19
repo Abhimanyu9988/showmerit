@@ -1,0 +1,5 @@
+PRETTY_NAME="Ubuntu 22.04.3 LTS"
+total 4
+-rw-r--r-- 1 root root 103 Sep 19  2023 redis.list
+/etc/apt/sources.list.d/redis.list:deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb jammy main
+/usr/bin/gpg

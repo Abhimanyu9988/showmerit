@@ -1,0 +1,3 @@
+Installed: 6:7.4.2-1rl1~bookworm1 Candidate: 6:7.4.2-1rl1~bookworm1
+update-exit 100
+Installed: 6:7.4.2-1rl1~bookworm1 Candidate: 6:7.4.2-1rl1~bookworm1

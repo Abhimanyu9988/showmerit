@@ -1,0 +1,6 @@
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
+total 8
+-rw-r--r-- 1 root root  103 Feb 27  2025 redis.list
+-rw-r--r-- 1 root root 2552 Jan 27  2025 ubuntu.sources
+/etc/apt/sources.list.d/redis.list:deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb noble main
+/usr/bin/gpg

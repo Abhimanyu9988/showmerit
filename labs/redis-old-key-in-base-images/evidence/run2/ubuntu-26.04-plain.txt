@@ -1,0 +1,54 @@
+g back to frontend: Teletype
+#5 8.438 debconf: unable to initialize frontend: Teletype
+#5 8.438 debconf: (This frontend requires a controlling tty.)
+#5 8.438 debconf: falling back to frontend: Noninteractive
+#5 9.231 Fetched 395 kB in 1s (710 kB/s)
+#5 9.387 Selecting previously unselected package libonig5:amd64.
+#5 9.387 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 7789 files and directories currently installed.)
+#5 9.563 Preparing to unpack .../libonig5_6.9.10-1build1_amd64.deb ...
+#5 9.565 Unpacking libonig5:amd64 (6.9.10-1build1) ...
+#5 9.586 Selecting previously unselected package libjq1:amd64.
+#5 9.587 Preparing to unpack .../libjq1_1.8.1-4ubuntu2.2_amd64.deb ...
+#5 9.588 Unpacking libjq1:amd64 (1.8.1-4ubuntu2.2) ...
+#5 9.601 Selecting previously unselected package jq.
+#5 9.602 Preparing to unpack .../jq_1.8.1-4ubuntu2.2_amd64.deb ...
+#5 9.603 Unpacking jq (1.8.1-4ubuntu2.2) ...
+#5 9.630 Setting up libonig5:amd64 (6.9.10-1build1) ...
+#5 9.632 Setting up libjq1:amd64 (1.8.1-4ubuntu2.2) ...
+#5 9.634 Setting up jq (1.8.1-4ubuntu2.2) ...
+#5 9.637 Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+#5 10.24 jq-1.8.1
+#5 DONE 10.3s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 1.7s done
+#6 exporting manifest sha256:dc9eda6ceaf53ed47b85b97762c2215c350d2910295c04cb94bf7e3eb6de3886 done
+#6 exporting config sha256:f3802e45f8953bda8de45444574ff42b4de414251ff3194130c35c8dd2da12ac done
+#6 exporting attestation manifest sha256:eb1ff2dc2e5c3afab084ce18512f7088f78872334c7e7f4d17b7a6c8633801cf done
+#6 exporting manifest list sha256:2077e9ccb145be50115b541a690215714f23810d8d3150a52b28a058b0afed13 done
+#6 naming to moby-dangling@sha256:2077e9ccb145be50115b541a690215714f23810d8d3150a52b28a058b0afed13 done
+#6 unpacking to moby-dangling@sha256:2077e9ccb145be50115b541a690215714f23810d8d3150a52b28a058b0afed13
+#6 unpacking to moby-dangling@sha256:2077e9ccb145be50115b541a690215714f23810d8d3150a52b28a058b0afed13 0.3s done
+#6 DONE 2.1s

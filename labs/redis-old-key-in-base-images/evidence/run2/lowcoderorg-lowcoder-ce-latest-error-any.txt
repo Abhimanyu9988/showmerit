@@ -1,0 +1,30 @@
+Get:1 https://deb.nodesource.com/node_26.x nodistro InRelease [12.1 kB]
+Get:2 http://nginx.org/packages/mainline/ubuntu jammy InRelease [4034 B]
+Get:3 https://deb.nodesource.com/node_26.x nodistro/main amd64 Packages [6147 B]
+Get:4 https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 InRelease [3005 B]
+Get:5 http://nginx.org/packages/mainline/ubuntu jammy/nginx amd64 Packages [102 kB]
+Get:6 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+Get:7 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Get:8 https://packages.redis.io/deb jammy InRelease [3825 B]
+Get:9 https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0/multiverse amd64 Packages [147 kB]
+Err:8 https://packages.redis.io/deb jammy InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+Get:10 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4664 kB]
+Get:11 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:12 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Get:13 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+Get:14 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+Get:15 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [8311 kB]
+Get:16 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1382 kB]
+Get:17 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [110 kB]
+Get:18 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1792 kB]
+Get:19 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+Get:20 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4980 kB]
+Get:21 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8613 kB]
+Get:22 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
+Get:23 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1679 kB]
+Get:24 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+Get:25 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+Reading package lists...
+W: GPG error: https://packages.redis.io/deb jammy InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+E: The repository 'https://packages.redis.io/deb jammy InRelease' is not signed.

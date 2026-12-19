@@ -1,0 +1,4 @@
+FROM baserow/baserow:latest
+USER root
+ADD https://packages.redis.io/keys/deb /tmp/redis.asc
+RUN gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.asc /tmp/redis.asc && chmod 644 /usr/share/keyrings/redis-archive-keyring.asc && apt-get update && apt-get install -y jq && jq --version && apt-cache policy redis-tools | grep -m1 Candidate

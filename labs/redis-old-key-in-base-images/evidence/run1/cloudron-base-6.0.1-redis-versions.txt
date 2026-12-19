@@ -1,0 +1,3 @@
+Installed: (none) Candidate: (none)
+update-exit 100
+Installed: (none) Candidate: 5:8.0.5-1ubuntu0.1

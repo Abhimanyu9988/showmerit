@@ -1,0 +1,52 @@
+amd64 libonig5 amd64 6.9.8-1 [188 kB]
+#5 1.514 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libjq1 amd64 1.6-2.1+deb12u3 [136 kB]
+#5 1.516 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 jq amd64 1.6-2.1+deb12u3 [64.4 kB]
+#5 1.626 debconf: delaying package configuration, since apt-utils is not installed
+#5 1.652 Fetched 389 kB in 0s (3803 kB/s)
+#5 1.667 Selecting previously unselected package libonig5:amd64.
+#5 1.667 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 33263 files and directories currently installed.)
+#5 1.692 Preparing to unpack .../libonig5_6.9.8-1_amd64.deb ...
+#5 1.693 Unpacking libonig5:amd64 (6.9.8-1) ...
+#5 1.719 Selecting previously unselected package libjq1:amd64.
+#5 1.721 Preparing to unpack .../libjq1_1.6-2.1+deb12u3_amd64.deb ...
+#5 1.722 Unpacking libjq1:amd64 (1.6-2.1+deb12u3) ...
+#5 1.744 Selecting previously unselected package jq.
+#5 1.746 Preparing to unpack .../jq_1.6-2.1+deb12u3_amd64.deb ...
+#5 1.747 Unpacking jq (1.6-2.1+deb12u3) ...
+#5 1.773 Setting up libonig5:amd64 (6.9.8-1) ...
+#5 1.774 Setting up libjq1:amd64 (1.6-2.1+deb12u3) ...
+#5 1.776 Setting up jq (1.6-2.1+deb12u3) ...
+#5 1.778 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#5 1.834 jq-1.6
+#5 DONE 1.9s
+
+#6 exporting to image
+#6 exporting layers 0.1s done
+#6 exporting manifest sha256:8a1d9b493894410096764b749c9f3aa27de3b618253705bd8b2f0df1a7b824a0 done
+#6 exporting config sha256:f4e734d686aa8d3cb22943d74d89ea7e1bdee0d7f6993ba7f68324893d2c9855 done
+#6 exporting attestation manifest sha256:dfa7a3a99a2c965f56c063227593a45176bfccd27ca00374e078791b2a1a1c2a done
+#6 exporting manifest list sha256:c2764955c117d8d0cef0fe821157c2f543357848ec23baf87366a4044f4edf8d done
+#6 naming to moby-dangling@sha256:c2764955c117d8d0cef0fe821157c2f543357848ec23baf87366a4044f4edf8d done
+#6 unpacking to moby-dangling@sha256:c2764955c117d8d0cef0fe821157c2f543357848ec23baf87366a4044f4edf8d 0.0s done
+#6 DONE 0.2s

@@ -1,0 +1,3 @@
+Installed: 6:8.12.2-1rl1~trixie1 Candidate: 6:8.12.2-1rl1~trixie1
+update-exit 0
+Installed: 6:8.12.2-1rl1~trixie1 Candidate: 6:8.12.2-1rl1~trixie1

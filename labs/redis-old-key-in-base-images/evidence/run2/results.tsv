@@ -1,0 +1,87 @@
+image	case	exit	what it said
+ubuntu:26.04	image	-	built 1970-01-01T00:00:00Z ubuntu@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd user= 
+ubuntu:26.04	Redis's package address in it	no	none key file: none 
+ubuntu:26.04	docker build: plain	0	jq-1.8.1 
+cloudron/base:6.0.2	image	-	built 2026-12-02T11:03:04.76334992+01:00 cloudron/base@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b user= 
+cloudron/base:6.0.2	Redis's package address in it	yes	/etc/apt/sources.list.d/redis.list key file: /usr/share/keyrings/redis-archive-keyring.gpg 
+cloudron/base:6.0.2	key inside it	old	54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C 48263292D8DFBB86A26755E63EC92F655F459FA5 
+cloudron/base:6.0.2	docker build: plain	1	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 #5 ERROR: process "/bin/bash -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100 4.978 E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed. 4.978 W: OpenPGP signature verification failed: https://pack
+cloudron/base:6.0.2	docker build: remove-redis-source	0	jq-1.8.1 
+cloudron/base:6.0.2	docker build: new-key	0	jq-1.8.1 
+cloudron/base:6.0.2	Redis package lists left in the image	-	0 
+cloudron/base:6.0.2	redis-server before and after a plain apt-get update	-	Installed: (none) Candidate: (none) update-exit 100 Installed: (none) Candidate: 5:8.0.5-1ubuntu0.1 
+cloudron/base:6.0.2	apt-get update after the lists are deleted	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed. W: OpenPGP signature verification failed: https://packages.redis.io/deb resolute InRelease: The following signatures cou 
+cloudron/base:6.0.2	apt-get -o APT::Update::Error-Mode=any update	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed. W: OpenPGP signature verification failed: https://packages.redis.io/deb resolute InRelease: The following signatures cou 
+cloudron/base:6.0.1	image	-	built 2026-10-21T16:02:49.660907474+02:00 cloudron/base@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee user= 
+cloudron/base:6.0.1	Redis's package address in it	yes	/etc/apt/sources.list.d/redis.list key file: /usr/share/keyrings/redis-archive-keyring.gpg 
+cloudron/base:6.0.1	key inside it	old	54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C 48263292D8DFBB86A26755E63EC92F655F459FA5 
+cloudron/base:6.0.1	docker build: plain	1	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 #5 ERROR: process "/bin/bash -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100 4.516 E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed. 4.516 W: OpenPGP signature verification failed: https://pack
+cloudron/base:6.0.1	docker build: remove-redis-source	0	jq-1.8.1 
+cloudron/base:6.0.1	docker build: new-key	0	jq-1.8.1 
+cloudron/base:6.0.1	Redis package lists left in the image	-	0 
+cloudron/base:6.0.1	redis-server before and after a plain apt-get update	-	Installed: (none) Candidate: (none) update-exit 100 Installed: (none) Candidate: 5:8.0.5-1ubuntu0.1 
+cloudron/base:6.0.1	apt-get update after the lists are deleted	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed. W: OpenPGP signature verification failed: https://packages.redis.io/deb resolute InRelease: The following signatures cou 
+cloudron/base:6.0.1	apt-get -o APT::Update::Error-Mode=any update	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed. W: OpenPGP signature verification failed: https://packages.redis.io/deb resolute InRelease: The following signatures cou 
+cloudron/base:5.0.0	image	-	built 2025-02-27T14:11:16.66315716+01:00 cloudron/base@sha256:04fd70dbd8ad6149c19de39e35718e024417c3e01dc9c6637eaf4a41ec4e596c user= 
+cloudron/base:5.0.0	Redis's package address in it	yes	/etc/apt/sources.list.d/redis.list key file: /usr/share/keyrings/redis-archive-keyring.gpg 
+cloudron/base:5.0.0	key inside it	old	54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C 48263292D8DFBB86A26755E63EC92F655F459FA5 
+cloudron/base:5.0.0	docker build: plain	1	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 #5 ERROR: process "/bin/bash -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100 4.411 E: The repository 'https://packages.redis.io/deb noble InRelease' is not signed. 4.411 W: GPG error: https://packages.redis.io/deb noble InRelea
+cloudron/base:5.0.0	docker build: remove-redis-source	0	jq-1.7 
+cloudron/base:5.0.0	docker build: new-key	0	jq-1.7 
+cloudron/base:5.0.0	Redis package lists left in the image	-	0 
+cloudron/base:5.0.0	redis-server before and after a plain apt-get update	-	Installed: (none) Candidate: (none) update-exit 100 Installed: (none) Candidate: 5:7.0.15-1ubuntu0.24.04.6 
+cloudron/base:5.0.0	apt-get update after the lists are deleted	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb noble InRelease' is not signed. W: GPG error: https://packages.redis.io/deb noble InRelease: The following signatures couldn't be verified because the p 
+cloudron/base:5.0.0	apt-get -o APT::Update::Error-Mode=any update	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb noble InRelease' is not signed. W: GPG error: https://packages.redis.io/deb noble InRelease: The following signatures couldn't be verified because the p 
+cloudron/base:4.2.0	image	-	built 2023-09-27T15:41:03.031695349Z cloudron/base@sha256:46da2fffb36353ef714f97ae8e962bd2c212ca091108d768ba473078319a47f4 user= 
+cloudron/base:4.2.0	Redis's package address in it	yes	/etc/apt/sources.list.d/redis.list key file: /usr/share/keyrings/redis-archive-keyring.gpg 
+cloudron/base:4.2.0	key inside it	old	54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C 48263292D8DFBB86A26755E63EC92F655F459FA5 
+cloudron/base:4.2.0	docker build: plain	1	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 #5 ERROR: process "/bin/bash -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100 4.879 E: The repository 'https://packages.redis.io/deb jammy InRelease' is not signed. 4.879 W: GPG error: https://packages.redis.io/deb jammy InRelea
+cloudron/base:4.2.0	docker build: remove-redis-source	0	jq-1.6 
+cloudron/base:4.2.0	docker build: new-key	0	jq-1.6 
+cloudron/base:4.2.0	Redis package lists left in the image	-	0 
+cloudron/base:4.2.0	redis-server before and after a plain apt-get update	-	Installed: (none) Candidate: (none) update-exit 100 Installed: (none) Candidate: 5:6.0.16-1ubuntu1.2 
+cloudron/base:4.2.0	apt-get update after the lists are deleted	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb jammy InRelease' is not signed. W: GPG error: https://packages.redis.io/deb jammy InRelease: The following signatures couldn't be verified because the p 
+cloudron/base:4.2.0	apt-get -o APT::Update::Error-Mode=any update	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb jammy InRelease' is not signed. W: GPG error: https://packages.redis.io/deb jammy InRelease: The following signatures couldn't be verified because the p 
+unclecode/crawl4ai:latest	image	-	built 2026-11-20T12:00:13.012256471Z unclecode/crawl4ai@sha256:4603d7c4d69769673dfa1214fa9abbcac2a874d4d9af07d784782af528b65c68 user=appuser 
+unclecode/crawl4ai:latest	Redis's package address in it	yes	/etc/apt/sources.list.d/redis.list key file: /usr/share/keyrings/redis-archive-keyring.gpg 
+unclecode/crawl4ai:latest	key inside it	old	54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C 48263292D8DFBB86A26755E63EC92F655F459FA5 
+unclecode/crawl4ai:latest	docker build: plain	0	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 W: An error occurred during the signature verification. The repository is not updated and the previous index files will be used. GPG error: https://packages.redis.io/deb bookworm InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKE
+unclecode/crawl4ai:latest	docker build: remove-redis-source	0	jq-1.6 
+unclecode/crawl4ai:latest	docker build: new-key	0	jq-1.6 
+unclecode/crawl4ai:latest	Redis package lists left in the image	-	3 
+unclecode/crawl4ai:latest	redis-server before and after a plain apt-get update	-	Installed: 6:8.10.3-1rl1~bookworm1 Candidate: 6:8.10.3-1rl1~bookworm1 update-exit 0 Installed: 6:8.10.3-1rl1~bookworm1 Candidate: 6:8.10.3-1rl1~bookworm1 
+unclecode/crawl4ai:latest	apt-get update after the lists are deleted	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb bookworm InRelease' is not signed. W: GPG error: https://packages.redis.io/deb bookworm InRelease: The following signatures couldn't be verified because th 
+unclecode/crawl4ai:latest	apt-get -o APT::Update::Error-Mode=any update	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: Failed to fetch https://packages.redis.io/deb/dists/bookworm/InRelease The following signatures couldn't be verified E: Some index files failed to download. They have been ignored, or old ones used instead. W: An error occurred during the signature verification. The repository is n
+baserow/baserow:latest	image	-	built 2026-12-17T19:55:07.67271439Z baserow/baserow@sha256:0e69c80d50a508ad39b12837523b02ed86c95fd707ab757c9defcadf04411977 user= 
+baserow/baserow:latest	Redis's package address in it	yes	/etc/apt/sources.list.d/redis.list key file: /usr/share/keyrings/redis-archive-keyring.asc 
+baserow/baserow:latest	key inside it	not-old	7D18B3118601AE8E7164060C1DAFBC586C45B649 
+baserow/baserow:latest	docker build: plain	0	jq-1.7 
+baserow/baserow:latest	docker build: remove-redis-source	0	jq-1.7 
+baserow/baserow:latest	docker build: new-key	1	#7 ERROR: process "/bin/bash -o pipefail -c gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.asc /tmp/redis.asc && chmod 644 /usr/share/keyrings/redis-archive-keyring.asc && apt-get update && apt-get install -y jq && jq --version && apt-cache policy redis-tools | grep -m1 Candidate" did not complete successfully: exit code: 127 ERROR: failed to build: failed to solve: process "/bin
+baserow/baserow:latest	Redis package lists left in the image	-	0 
+baserow/baserow:latest	redis-server before and after a plain apt-get update	-	Installed: 6:8.12.2-1rl1~trixie1 Candidate: 6:8.12.2-1rl1~trixie1 update-exit 0 Installed: 6:8.12.2-1rl1~trixie1 Candidate: 6:8.12.2-1rl1~trixie1 
+baserow/baserow:latest	apt-get update after the lists are deleted	0	 
+baserow/baserow:latest	apt-get -o APT::Update::Error-Mode=any update	0	 
+lowcoderorg/lowcoder-ce:latest	image	-	built 2026-12-14T12:21:37.660025169Z lowcoderorg/lowcoder-ce@sha256:734f5e59db95efbc0aeec12e66b3f52e17ceadb83ab4db80c1b9a8c41b2446a2 user= 
+lowcoderorg/lowcoder-ce:latest	Redis's package address in it	yes	/etc/apt/sources.list.d/redis.list key file: /usr/share/keyrings/redis-archive-keyring.gpg 
+lowcoderorg/lowcoder-ce:latest	key inside it	old	54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C 48263292D8DFBB86A26755E63EC92F655F459FA5 
+lowcoderorg/lowcoder-ce:latest	docker build: plain	1	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 #5 ERROR: process "/bin/sh -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100 4.609 E: The repository 'https://packages.redis.io/deb jammy InRelease' is not signed. 4.609 W: GPG error: https://packages.redis.io/deb jammy InRelease
+lowcoderorg/lowcoder-ce:latest	docker build: remove-redis-source	0	jq-1.6 
+lowcoderorg/lowcoder-ce:latest	docker build: new-key	0	jq-1.6 
+lowcoderorg/lowcoder-ce:latest	Redis package lists left in the image	-	0 
+lowcoderorg/lowcoder-ce:latest	redis-server before and after a plain apt-get update	-	Installed: 6:8.12.1-1rl1~jammy1 Candidate: 6:8.12.1-1rl1~jammy1 update-exit 100 Installed: 6:8.12.1-1rl1~jammy1 Candidate: 6:8.12.1-1rl1~jammy1 
+lowcoderorg/lowcoder-ce:latest	apt-get update after the lists are deleted	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb jammy InRelease' is not signed. W: GPG error: https://packages.redis.io/deb jammy InRelease: The following signatures couldn't be verified because the p 
+lowcoderorg/lowcoder-ce:latest	apt-get -o APT::Update::Error-Mode=any update	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb jammy InRelease' is not signed. W: GPG error: https://packages.redis.io/deb jammy InRelease: The following signatures couldn't be verified because the p 
+roboflow/roboflow-inference-server-cpu:latest	image	-	built 2026-12-18T22:42:34.332637102Z roboflow/roboflow-inference-server-cpu@sha256:0659d9c9a7f144ab29f0e35e84681d408c6e0ae2360cafd64b751c243c71a697 user= 
+roboflow/roboflow-inference-server-cpu:latest	Redis's package address in it	no	none key file: none 
+roboflow/roboflow-inference-server-cpu:latest	docker build: plain	0	jq-1.6 
+argilla/argilla-hf-spaces:latest	image	-	built 2025-03-11T08:49:15.817555401Z argilla/argilla-hf-spaces@sha256:5a557fe74f304556ff497a8011576c8892bc94930716ee126ae3aadc482502ab user=argilla 
+argilla/argilla-hf-spaces:latest	Redis's package address in it	yes	/etc/apt/sources.list.d/redis.list key file: /usr/share/keyrings/redis-archive-keyring.gpg 
+argilla/argilla-hf-spaces:latest	key inside it	old	54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C 48263292D8DFBB86A26755E63EC92F655F459FA5 
+argilla/argilla-hf-spaces:latest	docker build: plain	1	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 #5 ERROR: process "/bin/sh -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100 0.578 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 1.582 E: The repository 'https:/
+argilla/argilla-hf-spaces:latest	docker build: remove-redis-source	0	jq-1.6 
+argilla/argilla-hf-spaces:latest	docker build: new-key	0	jq-1.6 
+argilla/argilla-hf-spaces:latest	Redis package lists left in the image	-	0 
+argilla/argilla-hf-spaces:latest	redis-server before and after a plain apt-get update	-	Installed: 6:7.4.2-1rl1~bookworm1 Candidate: 6:7.4.2-1rl1~bookworm1 update-exit 100 Installed: 6:7.4.2-1rl1~bookworm1 Candidate: 6:7.4.2-1rl1~bookworm1 
+argilla/argilla-hf-spaces:latest	apt-get update after the lists are deleted	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb bookworm InRelease' is not signed. W: GPG error: https://packages.redis.io/deb bookworm InRelease: The following signatures couldn't be verified because th 
+argilla/argilla-hf-spaces:latest	apt-get -o APT::Update::Error-Mode=any update	100	 The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649 E: The repository 'https://packages.redis.io/deb bookworm InRelease' is not signed. W: GPG error: https://packages.redis.io/deb bookworm InRelease: The following signatures couldn't be verified because th

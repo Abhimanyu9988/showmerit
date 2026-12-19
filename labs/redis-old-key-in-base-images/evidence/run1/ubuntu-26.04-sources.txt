@@ -1,0 +1,3 @@
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+total 4
+-rw-r--r-- 1 root root 2564 Nov 23 15:48 ubuntu.sources

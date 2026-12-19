@@ -1,0 +1,39 @@
+Dockerfile
+#1 transferring dockerfile: 390B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/baserow/baserow:latest
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/baserow/baserow:latest@sha256:0e69c80d50a508ad39b12837523b02ed86c95fd707ab757c9defcadf04411977
+#4 resolve docker.io/baserow/baserow:latest@sha256:0e69c80d50a508ad39b12837523b02ed86c95fd707ab757c9defcadf04411977 done
+#4 CACHED
+
+#5 [2/3] ADD https://packages.redis.io/keys/deb /tmp/redis.asc
+#5 DONE 0.1s
+
+#5 [2/3] ADD https://packages.redis.io/keys/deb /tmp/redis.asc
+#5 DONE 0.1s
+
+#6 [2/3] ADD https://packages.redis.io/keys/deb /tmp/redis.asc
+#6 DONE 0.3s
+
+#7 [3/3] RUN gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.asc /tmp/redis.asc && chmod 644 /usr/share/keyrings/redis-archive-keyring.asc && apt-get update && apt-get install -y jq && jq --version && apt-cache policy redis-tools | grep -m1 Candidate
+#7 0.122 /bin/bash: line 1: gpg: command not found
+#7 ERROR: process "/bin/bash -o pipefail -c gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.asc /tmp/redis.asc && chmod 644 /usr/share/keyrings/redis-archive-keyring.asc && apt-get update && apt-get install -y jq && jq --version && apt-cache policy redis-tools | grep -m1 Candidate" did not complete successfully: exit code: 127
+------
+ > [3/3] RUN gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.asc /tmp/redis.asc && chmod 644 /usr/share/keyrings/redis-archive-keyring.asc && apt-get update && apt-get install -y jq && jq --version && apt-cache policy redis-tools | grep -m1 Candidate:
+0.122 /bin/bash: line 1: gpg: command not found
+------
+Dockerfile:4
+--------------------
+   2 |     USER root
+   3 |     ADD https://packages.redis.io/keys/deb /tmp/redis.asc
+   4 | >>> RUN gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.asc /tmp/redis.asc && chmod 644 /usr/share/keyrings/redis-archive-keyring.asc && apt-get update && apt-get install -y jq && jq --version && apt-cache policy redis-tools | grep -m1 Candidate
+   5 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/bash -o pipefail -c gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.asc /tmp/redis.asc && chmod 644 /usr/share/keyrings/redis-archive-keyring.asc && apt-get update && apt-get install -y jq && jq --version && apt-cache policy redis-tools | grep -m1 Candidate" did not complete successfully: exit code: 127

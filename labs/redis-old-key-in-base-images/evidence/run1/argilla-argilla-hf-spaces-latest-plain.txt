@@ -1,0 +1,33 @@
+:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#5 0.320 Get:5 https://artifacts.elastic.co/packages/8.x/apt stable InRelease [3249 B]
+#5 0.342 Get:6 https://packages.redis.io/deb bookworm InRelease [3831 B]
+#5 0.362 Get:7 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#5 0.377 Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
+#5 0.437 Get:9 https://artifacts.elastic.co/packages/8.x/apt stable/main amd64 Packages [119 kB]
+#5 0.438 Err:6 https://packages.redis.io/deb bookworm InRelease
+#5 0.438   The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+#5 1.002 Reading package lists...
+#5 1.331 W: GPG error: https://packages.redis.io/deb bookworm InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+#5 1.331 E: The repository 'https://packages.redis.io/deb bookworm InRelease' is not signed.
+#5 ERROR: process "/bin/sh -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100
+------
+ > [2/2] RUN apt-get update && apt-get install -y jq && jq --version:
+0.320 Get:5 https://artifacts.elastic.co/packages/8.x/apt stable InRelease [3249 B]
+0.342 Get:6 https://packages.redis.io/deb bookworm InRelease [3831 B]
+0.362 Get:7 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+0.377 Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
+0.437 Get:9 https://artifacts.elastic.co/packages/8.x/apt stable/main amd64 Packages [119 kB]
+0.438 Err:6 https://packages.redis.io/deb bookworm InRelease
+0.438   The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+
+1.331 W: GPG error: https://packages.redis.io/deb bookworm InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+1.331 E: The repository 'https://packages.redis.io/deb bookworm InRelease' is not signed.
+------
+Dockerfile:3
+--------------------
+   1 |     FROM argilla/argilla-hf-spaces:latest
+   2 |     USER root
+   3 | >>> RUN apt-get update && apt-get install -y jq && jq --version
+   4 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100

@@ -1,0 +1,53 @@
+u3.4 [136 kB]
+#5 5.921 Get:3 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 jq amd64 1.6-2.1ubuntu3.4 [52.6 kB]
+#5 6.067 debconf: delaying package configuration, since apt-utils is not installed
+#5 6.106 Fetched 361 kB in 1s (403 kB/s)
+#5 6.122 Selecting previously unselected package libonig5:amd64.
+#5 6.122 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 16136 files and directories currently installed.)
+#5 6.135 Preparing to unpack .../libonig5_6.9.7.1-2build1_amd64.deb ...
+#5 6.137 Unpacking libonig5:amd64 (6.9.7.1-2build1) ...
+#5 6.152 Selecting previously unselected package libjq1:amd64.
+#5 6.153 Preparing to unpack .../libjq1_1.6-2.1ubuntu3.4_amd64.deb ...
+#5 6.154 Unpacking libjq1:amd64 (1.6-2.1ubuntu3.4) ...
+#5 6.168 Selecting previously unselected package jq.
+#5 6.169 Preparing to unpack .../jq_1.6-2.1ubuntu3.4_amd64.deb ...
+#5 6.170 Unpacking jq (1.6-2.1ubuntu3.4) ...
+#5 6.191 Setting up libonig5:amd64 (6.9.7.1-2build1) ...
+#5 6.193 Setting up libjq1:amd64 (1.6-2.1ubuntu3.4) ...
+#5 6.195 Setting up jq (1.6-2.1ubuntu3.4) ...
+#5 6.197 Processing triggers for libc-bin (2.35-0ubuntu3.19) ...
+#5 6.236 jq-1.6
+#5 DONE 6.6s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 2.3s done
+#6 exporting manifest sha256:d7eb6479770a64882c6cd91fd157db0485cfbc79ed8bab29983eb1e6285b084e done
+#6 exporting config sha256:18826484453fc00d03a59fb7389ece866d4c755c1cf217f973bb05ef6221deb9 done
+#6 exporting attestation manifest sha256:d11b33220217cb86043fecee566ca523991e53a99114bfa2988abc1c907a5474 done
+#6 exporting manifest list sha256:9f4c5cf3dd8156d779e554736472979723aa3597b05d46ed81fa94e6263b0d00 done
+#6 naming to moby-dangling@sha256:9f4c5cf3dd8156d779e554736472979723aa3597b05d46ed81fa94e6263b0d00 done
+#6 unpacking to moby-dangling@sha256:9f4c5cf3dd8156d779e554736472979723aa3597b05d46ed81fa94e6263b0d00
+#6 unpacking to moby-dangling@sha256:9f4c5cf3dd8156d779e554736472979723aa3597b05d46ed81fa94e6263b0d00 0.4s done
+#6 DONE 2.8s

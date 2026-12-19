@@ -1,0 +1,6 @@
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+total 8
+-rw-r--r-- 1 root root  106 Dec  2 10:02 redis.list
+-rw-r--r-- 1 root root 2564 Nov 23 15:48 ubuntu.sources
+/etc/apt/sources.list.d/redis.list:deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb resolute main
+/usr/bin/gpg

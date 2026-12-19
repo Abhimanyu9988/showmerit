@@ -1,0 +1,6 @@
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+total 12
+-rw-r--r-- 1 root root 437 Oct 20 21:32 debian.sources
+-rw-r--r-- 1 root root 103 Dec 17 19:54 pgdg.list
+-rw-r--r-- 1 root root 104 Dec 17 19:54 redis.list
+/etc/apt/sources.list.d/redis.list:deb [signed-by=/usr/share/keyrings/redis-archive-keyring.asc] https://packages.redis.io/deb trixie main
