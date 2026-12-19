@@ -1,0 +1,38 @@
+icinga/icingaweb2:latest	php_package	8.2.36-1~deb12u1
+icinga/icingaweb2:latest	icingaweb_version	Icinga Web 2 2.14.1 
+icinga/icingaweb2:latest	debian	Debian GNU/Linux 12 (bookworm)
+icinga/icingaweb2:2	php_package	8.2.36-1~deb12u1
+icinga/icingaweb2:2	icingaweb_version	Icinga Web 2 2.14.1 
+icinga/icingaweb2:2	debian	Debian GNU/Linux 12 (bookworm)
+icinga/icingaweb2:2.14	php_package	8.2.36-1~deb12u1
+icinga/icingaweb2:2.14	icingaweb_version	Icinga Web 2 2.14.1 
+icinga/icingaweb2:2.14	debian	Debian GNU/Linux 12 (bookworm)
+icinga/icingaweb2:2.14.1	php_package	8.2.36-1~deb12u1
+icinga/icingaweb2:2.14.1	icingaweb_version	Icinga Web 2 2.14.1 
+icinga/icingaweb2:2.14.1	debian	Debian GNU/Linux 12 (bookworm)
+icinga/icingaweb2:main	php_package	8.2.37-1~deb12u1
+icinga/icingaweb2:main	icingaweb_version	Icinga Web 2 2.14.1 
+icinga/icingaweb2:main	debian	Debian GNU/Linux 12 (bookworm)
+icinga/icingaweb2:latest	same_content_as_2.14.1	yes
+icinga/icingaweb2:2	same_content_as_2.14.1	yes
+icinga/icingaweb2:2.14	same_content_as_2.14.1	yes
+published 2.14.1	web_process_version	8.2.36
+published 2.14.1	web_process_sapi	apache2handler
+published 2.14.1	php_package	8.2.36-1~deb12u1
+published 2.14.1	runs_as	www-data
+published 2.14.1	login_right_password	inside
+published 2.14.1	login_wrong_password	refused
+patched	build	ok
+patched	web_process_version	8.2.37
+patched	web_process_sapi	apache2handler
+patched	php_package	8.2.37-1~deb12u1
+patched	runs_as	www-data
+patched	login_right_password	inside
+patched	login_wrong_password	refused
+patched	file_on_volume	kept
+patched	php_extensions_changed	0
+patched	app_files	16003
+patched	app_files_changed	0
+patched	start_settings_changed	no
+patched	packages_changed	60
+build again without no-cache	apt_layer	from the cache

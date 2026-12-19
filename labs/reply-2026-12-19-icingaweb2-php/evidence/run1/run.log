@@ -1,0 +1,145 @@
+start 2026-12-19T17:50:16Z
+== 1. What is in each tag
+icinga/icingaweb2:latest icinga/icingaweb2@sha256:a3d068f0dc69cc0cc0702e340f13f4e203362efd4c53695f8036accab68088f0 created 2026-11-25T15:05:48.073244179Z
+icinga/icingaweb2:latest	php_package	8.2.36-1~deb12u1
+icinga/icingaweb2:latest	icingaweb_version	Icinga Web 2 2.14.1 
+icinga/icingaweb2:latest	debian	Debian GNU/Linux 12 (bookworm)
+icinga/icingaweb2:2 icinga/icingaweb2@sha256:8a623a1d1c5c54a92ea48556c2e7866a07a82df87033f5bb85286158037239ae created 2026-11-25T15:05:48.073244179Z
+icinga/icingaweb2:2	php_package	8.2.36-1~deb12u1
+icinga/icingaweb2:2	icingaweb_version	Icinga Web 2 2.14.1 
+icinga/icingaweb2:2	debian	Debian GNU/Linux 12 (bookworm)
+icinga/icingaweb2:2.14 icinga/icingaweb2@sha256:292731371dd0f4d628ed20b506db12c39ae01827b971b373b5c69acdbc1b5a6f created 2026-11-25T15:05:48.073244179Z
+icinga/icingaweb2:2.14	php_package	8.2.36-1~deb12u1
+icinga/icingaweb2:2.14	icingaweb_version	Icinga Web 2 2.14.1 
+icinga/icingaweb2:2.14	debian	Debian GNU/Linux 12 (bookworm)
+icinga/icingaweb2:2.14.1 icinga/icingaweb2@sha256:6dbbe718703dd5ea6051ca5b630304f99f17fcd75970b78c31f91b2c2d759d2f created 2026-11-25T15:05:48.073244179Z
+icinga/icingaweb2:2.14.1	php_package	8.2.36-1~deb12u1
+icinga/icingaweb2:2.14.1	icingaweb_version	Icinga Web 2 2.14.1 
+icinga/icingaweb2:2.14.1	debian	Debian GNU/Linux 12 (bookworm)
+icinga/icingaweb2:main icinga/icingaweb2@sha256:a5f78350f377b91ee45105f97d28f434d278e54bd491dc5c6953c9e6594c5d94 created 2026-12-19T03:36:04.189751732Z
+icinga/icingaweb2:main	php_package	8.2.37-1~deb12u1
+icinga/icingaweb2:main	icingaweb_version	Icinga Web 2 2.14.1 
+icinga/icingaweb2:main	debian	Debian GNU/Linux 12 (bookworm)
+icinga/icingaweb2:latest	same_content_as_2.14.1	yes
+icinga/icingaweb2:2	same_content_as_2.14.1	yes
+icinga/icingaweb2:2.14	same_content_as_2.14.1	yes
+== 2. What Debian offers that image today
+libapache2-mod-php8.2:
+  Installed: 8.2.36-1~deb12u1
+  Candidate: 8.2.37-1~deb12u1
+  Version table:
+     8.2.37-1~deb12u1 500
+        500 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages
+ *** 8.2.36-1~deb12u1 100
+        100 /var/lib/dpkg/status
+     8.2.32-1~deb12u1 500
+        500 http://deb.debian.org/debian bookworm/main amd64 Packages
+packages an upgrade would change: 60
+php8.2 (8.2.37-1~deb12u1) bookworm-security; urgency=high
+
+  * Non-maintainer upload by the LTS Team.
+  * New upstream version 8.2.37:
+    + [Apache] Fix CVE-2026-151113: Use-after-free during internal redirects.
+    + [Apache] Fix CVE-2026-150630: Memory corruption after an included script
+      is aborted.
+    + Fix CVE-2024-8928: Temporary files left behind by aborted requests can
+      fill the disk.
+    + Fix zend_mm_alloc_pages() not retrying the allocation after zend_mm_gc()
+      freed pages.
+    + [Date] Fix CVE-2026-150739: Denial of Service via unbounded loop in
+      DateTimeZone::getTransitions().
+    + [FPM] Fix CVE-2026-150387: Sample status page XSS via status values
+      inserted as HTML.
+    + [MySQLnd] Fix CVE-2026-151070: MySQL string escaping bypass with the
+      gb18030 charset can lead to SQL injection.
+    + [MySQLnd] Fix CVE-2026-151083: Mysqlnd over-reads in greeting and column
+      definition packets.
+    + [Opcache] Fix CVE-2026-150691: JIT memory corruption after a process is
+      terminated during a compilation.
+    + [Opcache] Fix CVE-2026-150690: OPcache shared cache type confusion can
+      crash PHP workers.
+    + [PDO_Firebird] Fix CVE-2026-151112: PDO Firebird BLOB fetch can return
+      uninitialized memory.
+    + [Session] Fix CVE-2026-150728: Session files handler leaks path
+      existence in strict mode.
+    + [SOAP] Fix regression crash when importing the XMLDSIG schema.
+    + [SOAP] Fix CVE-2026-151055: WSDL schema attribute that refers to itself
+      can crash PHP.
+    + [SOAP] Fix CVE-2026-151056: WSDL schema group references resolved
+      without a depth limit can crash PHP.
+    + Fix CVE-2026-128988: Shell escaping bypass with legacy charsets can lead
+      to command injection.
+    + Fix CVE-2026-150185: Stale multibyte state in shell escaping can hang
+      requests on ZTS builds.
+  * Refresh d/patches.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Wed, 16 Dec 2026 07:59:11 +0100
+
+php8.2 (8.2.36-1~deb12u1) bookworm-security; urgency=high
+
+  * Non-maintainer upload by the LTS Team.
+  * New upstream version 8.2.36:
+    + [CGI] Fix CVE-2026-129538: PHP-CGI out-of-bounds read and write during
+      PATH_INFO correction.
+    + [Date] Fix CVE-2026-129496: Timezone cache use-after-free can lead to
+      remote code execution.
+    + [FPM] Fix CVE-2026-129289: PHP-FPM request smuggling through an unread
+      HTTP request body.
+    + [FPM] Fix CVE-2026-129292: PHP-FPM status endpoint XSS via unescaped
+      user and script fields.
+    + [FPM] Fix CVE-2026-129291: PHP-FPM epoll use-after-free can lead to
+      local privilege escalation.
+    + [Phar] Fix CVE-2026-128090: PHAR OpenSSL signature bypass via algorithm
+      downgrade.
+    + [Session] Fix CVE-2026-126714: Partially overwritten session files can
+      lead to remote code execution.
+    + [Session] Fix CVE-2026-115560: Session serializer mismatch can lead to
+      remote code execution.
+== 3. Icinga Web 2.14.1 as published
+mysql:8.4 mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac created 2026-12-14T22:12:40.462452125Z
+published 2.14.1	web_process_version	8.2.36
+published 2.14.1	web_process_sapi	apache2handler
+published 2.14.1	php_package	8.2.36-1~deb12u1
+published 2.14.1	runs_as	www-data
+published 2.14.1	login_right_password	inside
+published 2.14.1	login_wrong_password	refused
+== 4. The Dockerfile on top of it
+FROM icinga/icingaweb2:2.14.1
+USER root
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+USER www-data
+patched	build	ok
+#7 exporting manifest list sha256:69f70e32ae617739087c49d0194130f51cd83895263d2cf90aa222823be8a70c done
+#7 naming to docker.io/library/icingaweb2-patched:2.14.1 done
+#7 unpacking to docker.io/library/icingaweb2-patched:2.14.1
+#7 unpacking to docker.io/library/icingaweb2-patched:2.14.1 1.5s done
+#7 DONE 11.5s
+patched	web_process_version	8.2.37
+patched	web_process_sapi	apache2handler
+patched	php_package	8.2.37-1~deb12u1
+patched	runs_as	www-data
+patched	login_right_password	inside
+patched	login_wrong_password	refused
+patched	file_on_volume	kept
+patched	php_extensions_changed	0
+patched	app_files	16003
+patched	app_files_changed	0
+www-data [/entrypoint] [bash -eo pipefail -c . /etc/apache2/envvars; exec apache2 -DFOREGROUND] map[8080/tcp:{}]
+patched	start_settings_changed	no
+patched	packages_changed	60
+== 5. Control: the same build without --no-cache keeps the old layer, so the date matters
+#5 CACHED
+build again without no-cache	apt_layer	from the cache
+-- container log, last lines
+172.18.0.1 - - [19/Dec/2026:17:52:04 +0000] "GET /authentication/login HTTP/1.1" 200 5362 "-" "Python-urllib/3.14"
+172.18.0.1 - - [19/Dec/2026:17:52:04 +0000] "POST /authentication/login HTTP/1.1" 302 598 "-" "Python-urllib/3.14"
+172.18.0.1 - - [19/Dec/2026:17:52:04 +0000] "GET /dashboard HTTP/1.1" 200 9369 "-" "Python-urllib/3.14"
+172.18.0.1 - - [19/Dec/2026:17:52:04 +0000] "GET /account HTTP/1.1" 200 48819 "-" "Python-urllib/3.14"
+172.18.0.1 - - [19/Dec/2026:17:52:04 +0000] "GET /authentication/login HTTP/1.1" 302 416 "-" "Python-urllib/3.14"
+172.18.0.1 - - [19/Dec/2026:17:52:04 +0000] "GET /authentication/login?_checkCookie=1 HTTP/1.1" 302 381 "-" "Python-urllib/3.14"
+172.18.0.1 - - [19/Dec/2026:17:52:04 +0000] "GET /authentication/login HTTP/1.1" 200 5362 "-" "Python-urllib/3.14"
+172.18.0.1 - - [19/Dec/2026:17:52:04 +0000] "POST /authentication/login HTTP/1.1" 200 5445 "-" "Python-urllib/3.14"
+172.18.0.1 - - [19/Dec/2026:17:52:04 +0000] "GET /account HTTP/1.1" 302 398 "-" "Python-urllib/3.14"
+172.18.0.1 - - [19/Dec/2026:17:52:04 +0000] "GET /authentication/login?redirect=account HTTP/1.1" 200 5395 "-" "Python-urllib/3.14"
+end 2026-12-19T17:52:09Z
+b89705554f86f948e96bb367d7427d14c899df1d7fb2f2199a63e03630a4b002  /home/runner/work/showmerit/showmerit/labs/reply-2026-12-19-icingaweb2-php/evidence/run1/results.tsv

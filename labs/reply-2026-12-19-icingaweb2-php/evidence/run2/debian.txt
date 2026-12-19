@@ -1,0 +1,71 @@
+libapache2-mod-php8.2:
+  Installed: 8.2.36-1~deb12u1
+  Candidate: 8.2.37-1~deb12u1
+  Version table:
+     8.2.37-1~deb12u1 500
+        500 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages
+ *** 8.2.36-1~deb12u1 100
+        100 /var/lib/dpkg/status
+     8.2.32-1~deb12u1 500
+        500 http://deb.debian.org/debian bookworm/main amd64 Packages
+packages an upgrade would change: 60
+php8.2 (8.2.37-1~deb12u1) bookworm-security; urgency=high
+
+  * Non-maintainer upload by the LTS Team.
+  * New upstream version 8.2.37:
+    + [Apache] Fix CVE-2026-151113: Use-after-free during internal redirects.
+    + [Apache] Fix CVE-2026-150630: Memory corruption after an included script
+      is aborted.
+    + Fix CVE-2024-8928: Temporary files left behind by aborted requests can
+      fill the disk.
+    + Fix zend_mm_alloc_pages() not retrying the allocation after zend_mm_gc()
+      freed pages.
+    + [Date] Fix CVE-2026-150739: Denial of Service via unbounded loop in
+      DateTimeZone::getTransitions().
+    + [FPM] Fix CVE-2026-150387: Sample status page XSS via status values
+      inserted as HTML.
+    + [MySQLnd] Fix CVE-2026-151070: MySQL string escaping bypass with the
+      gb18030 charset can lead to SQL injection.
+    + [MySQLnd] Fix CVE-2026-151083: Mysqlnd over-reads in greeting and column
+      definition packets.
+    + [Opcache] Fix CVE-2026-150691: JIT memory corruption after a process is
+      terminated during a compilation.
+    + [Opcache] Fix CVE-2026-150690: OPcache shared cache type confusion can
+      crash PHP workers.
+    + [PDO_Firebird] Fix CVE-2026-151112: PDO Firebird BLOB fetch can return
+      uninitialized memory.
+    + [Session] Fix CVE-2026-150728: Session files handler leaks path
+      existence in strict mode.
+    + [SOAP] Fix regression crash when importing the XMLDSIG schema.
+    + [SOAP] Fix CVE-2026-151055: WSDL schema attribute that refers to itself
+      can crash PHP.
+    + [SOAP] Fix CVE-2026-151056: WSDL schema group references resolved
+      without a depth limit can crash PHP.
+    + Fix CVE-2026-128988: Shell escaping bypass with legacy charsets can lead
+      to command injection.
+    + Fix CVE-2026-150185: Stale multibyte state in shell escaping can hang
+      requests on ZTS builds.
+  * Refresh d/patches.
+
+ -- Guilhem Moulin <guilhem@debian.org>  Wed, 16 Dec 2026 07:59:11 +0100
+
+php8.2 (8.2.36-1~deb12u1) bookworm-security; urgency=high
+
+  * Non-maintainer upload by the LTS Team.
+  * New upstream version 8.2.36:
+    + [CGI] Fix CVE-2026-129538: PHP-CGI out-of-bounds read and write during
+      PATH_INFO correction.
+    + [Date] Fix CVE-2026-129496: Timezone cache use-after-free can lead to
+      remote code execution.
+    + [FPM] Fix CVE-2026-129289: PHP-FPM request smuggling through an unread
+      HTTP request body.
+    + [FPM] Fix CVE-2026-129292: PHP-FPM status endpoint XSS via unescaped
+      user and script fields.
+    + [FPM] Fix CVE-2026-129291: PHP-FPM epoll use-after-free can lead to
+      local privilege escalation.
+    + [Phar] Fix CVE-2026-128090: PHAR OpenSSL signature bypass via algorithm
+      downgrade.
+    + [Session] Fix CVE-2026-126714: Partially overwritten session files can
+      lead to remote code execution.
+    + [Session] Fix CVE-2026-115560: Session serializer mismatch can lead to
+      remote code execution.
