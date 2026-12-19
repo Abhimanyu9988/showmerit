@@ -7,8 +7,8 @@ https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability
 in six of them, which puts 26.15.1 over the old one with the checksum from nodejs.org. It reads version numbers only.
 Nothing here triggers the bug.
 
-## Result, 19 December 2026, 12:14 to 12:36 UTC
-Two machines, all three files identical on both: https://github.com/Abhimanyu9988/showmerit/actions/runs/50486022617
+## Result, 19 December 2026, 18:02 to 18:22 UTC
+Two machines, all three files identical on both: https://github.com/Abhimanyu9988/showmerit/actions/runs/50520839903
 
 | Tags | Node.js inside |
 |---|---|
