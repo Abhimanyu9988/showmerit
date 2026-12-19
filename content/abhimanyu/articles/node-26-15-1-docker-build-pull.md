@@ -1,7 +1,7 @@
 ---
 title: "docker build Didn't Pick Up the Node.js 26.15.1 Fix"
-description: 'Rebuilding FROM node:26 can leave you on 26.15.0, even with --no-cache. docker build --pull gets 26.15.1. Plus the image tags that still had an old version.'
-date: '2026-12-22'
+description: 'docker build can keep the old node:26, even with --no-cache. docker build --pull gets 26.15.1. Plus what was in each Node.js image on 19 December.'
+date: '2026-12-19'
 author: Abhimanyu Bajaj
 tags:
 - nodejs
@@ -9,39 +9,37 @@ tags:
 - security
 - upgrades
 lab_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/node-26-15-1-docker-image-check
-evidence_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/node-26-15-1-docker-image-check/evidence/2026-12-18
+evidence_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/node-26-15-1-docker-image-check/evidence/2026-12-19
 laptop_text: Pulls 23 Node.js image tags and reads the version inside, then rebuilds an old node:26 five ways to see which ones get
   the fix. Reads version numbers only, no exploit code. Free, no cloud account. Needs Docker, curl and Python 3; took
   under 7 minutes on a GitHub runner.
 ---
 
-If you have `FROM node:26` in a Dockerfile and rebuild it today to get the `JSON.parse()` fix, check the version before you deploy. Mine still had 26.15.0 in it after `docker build`, after `docker build --no-cache` and after `docker compose up --build`, because the older `node:26` was already on the machine (I put it there for this test, yours would be from an earlier build) and Docker doesn't go looking for a newer one unless you ask:
+docker build will happily use the `node:26` you already have. I ran it with an older one on the machine and still had 26.15.0 after, with `--no-cache` too. With `--pull` it's 26.15.1, that's the one with the [JSON.parse fix](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability).
 
 ```bash
 docker build --pull -t my-app .
-docker compose build --pull     # then: docker compose up -d
 ```
 
-Both gave me 26.15.1. `--no-cache` only reruns the steps in your Dockerfile, which is in [Docker's docs](https://docs.docker.com/build/building/best-practices/) but easy to get wrong from the name.
+Same for Compose, `docker compose build --pull` and then `up -d`.
 
-A container that's already running has to be replaced as well. I pulled the new image and did a `docker restart` and it was still on 26.15.0.
+CircleCI's `cimg/node:lts` didn't have the fix at all, no idea when they update that one. Microsoft's dev container for 26 didn't either.
 
-```bash
-docker exec my-app node --version
-```
+What was in them on 19 December:
 
-What it fixes: someone who can send JSON to your app can crash it, and in some setups run code on the server. It's every 26 before 26.15.1, and 24 and 22 don't have the bug ([Node.js](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability)).
+| Image | Node.js |
+| --- | --- |
+| `node:26`, `node:lts`, `node:latest` | 26.15.1 |
+| `node:26-slim`, `node:26-alpine` | 26.15.1 |
+| `node:26.14` | 26.14.0, old |
+| `node:26.13` | 26.13.1, old |
+| `cimg/node:current`, `cimg/node:26.15.1` | 26.15.1 |
+| `cimg/node:lts` | 26.13.1, old |
+| `mcr.microsoft.com/devcontainers/javascript-node:26` | 26.13.1, old |
+| `mcr.microsoft.com/devcontainers/typescript-node:26` | 26.13.1, old |
+| `public.ecr.aws/lambda/nodejs:26` | 26.15.1 |
+| `gcr.io/distroless/nodejs26-debian13` | 26.15.1 |
+| `cgr.dev/chainguard/node:latest` | 26.15.1 |
+| `node:24`, `node:22` | don't have the bug |
 
-## Tags where --pull doesn't help
-
-Looked at on 18 December, so try yours again:
-
-- `cimg/node:lts` from CircleCI had 26.13.1, use `cimg/node:26.15.1`
-- `mcr.microsoft.com/devcontainers/javascript-node:26` and `typescript-node:26` had 26.13.1
-- `node:26.14` and `node:26.13` stay on 26.14.0 and 26.13.1 since they're pinned, so change the number
-
-The normal ones were fine: `node:26`, `node:lts`, slim, alpine, AWS Lambda's `nodejs:26`, distroless, Chainguard.
-
-One more if you have a script or a bot that decides which updates are urgent. Node's [release list](https://nodejs.org/dist/index.json) has 26.15.1 down as `"security": false`, so a script that goes by that field can skip it. There's [an issue open](https://github.com/nodejs/nodejs-dist-indexer/issues/123).
-
-[Script](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/node-26-15-1-docker-image-check) and [run](https://github.com/Abhimanyu9988/showmerit/actions/runs/50354910242). It only reads version numbers.
+[What I ran](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/node-26-15-1-docker-image-check)
