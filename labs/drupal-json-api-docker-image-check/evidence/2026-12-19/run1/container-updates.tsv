@@ -1,0 +1,6 @@
+what is kept in a volume	before	after the new image	composer says	composer audit names the CVE	repair command in the container	after it
+nothing	11.5.0	11.5.1	11.5.1	no	-	-
+modules, profiles, themes, sites (the example on Docker Hub)	11.5.0	11.5.1	11.5.1	no	-	-
+data:/var/www/html/sites	11.5.0	11.5.1	11.5.1	no	-	-
+data:/var/www/html	11.5.0	11.5.0	11.5.1	no	composer reinstall drupal/core --no-interaction	11.5.1
+data:/opt/drupal	11.5.0	11.5.0	11.5.0	yes	composer update 'drupal/core-*' --with-all-dependencies --no-interaction	11.5.1

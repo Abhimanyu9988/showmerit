@@ -1,0 +1,3 @@
+image	drupal	verdict	audit names the CVE	standard install, / answers	JSON:API on
+drupal:10	10.6.24	fixed	no	200	off
+my-drupal:10	10.6.24	fixed	no	200	off

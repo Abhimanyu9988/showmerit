@@ -1,0 +1,4 @@
+step	drupal in the code	composer show	composer audit names the CVE	edit in .htaccess
+old image	11.5.0	11.5.0	yes	there
+new image	11.5.0	11.5.1	no	there
+after the repair	11.5.1	11.5.1	no	gone
