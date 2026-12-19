@@ -11,9 +11,8 @@ last() { grep -aE 'NO_PUBKEY|Missing key|not signed|did not complete|^E:|ERROR:|
 date -u +%FT%TZ | tee "$OUT/date.txt"; docker --version | tee -a "$OUT/date.txt"
 
 IMAGES="ubuntu:26.04 cloudron/base:6.0.2 cloudron/base:6.0.1 cloudron/base:5.0.0 cloudron/base:4.2.0
-unclecode/crawl4ai:latest baserow/baserow:latest tooljet/tooljet-ce:latest lowcoderorg/lowcoder-ce:latest
-roboflow/roboflow-inference-server-cpu:latest argilla/argilla-hf-spaces:latest matrixdotorg/synapse-workers:latest
-makeplane/plane-aio-community:latest"
+unclecode/crawl4ai:latest baserow/baserow:latest lowcoderorg/lowcoder-ce:latest
+roboflow/roboflow-inference-server-cpu:latest argilla/argilla-hf-spaces:latest"
 
 for i in $IMAGES; do
   n=$(tr '/:' '--' <<<"$i"); echo "::group::$i"
@@ -37,6 +36,15 @@ for i in $IMAGES; do
     if [ -n "$file" ]; then
       build remove-redis-source "RUN rm $file && apt-get update && apt-get install -y jq && jq --version"
       [ -z "$key" ] || build new-key "ADD https://packages.redis.io/keys/deb /tmp/redis.asc\nRUN gpg --dearmor --yes -o $key /tmp/redis.asc && chmod 644 $key && apt-get update && apt-get install -y jq && jq --version && apt-cache policy redis-tools | grep -m1 Candidate"
+    fi
+    # why does "plain" stop in one image and only warn in another? Look at the package lists left in the image, then take them away.
+    if [ -n "$file" ]; then
+      cand='apt-cache policy redis-server | sed -n "2,3p" | xargs'
+      r=$(sh_ 'ls /var/lib/apt/lists | grep -c redis'); row "$i" "Redis package lists left in the image" - "$r"
+      sh_ "$cand; apt-get update >/tmp/u 2>&1; echo update-exit \$?; $cand" > "$OUT/$n-redis-versions.txt" 2>&1
+      row "$i" "redis-server before and after a plain apt-get update" - "$(cat "$OUT/$n-redis-versions.txt")"
+      sh_ 'rm -rf /var/lib/apt/lists/*; apt-get update' > "$OUT/$n-no-lists.txt" 2>&1; row "$i" "apt-get update after the lists are deleted" $? "$(last "$OUT/$n-no-lists.txt" | cut -c1-120)"
+      sh_ 'apt-get -o APT::Update::Error-Mode=any update' > "$OUT/$n-error-any.txt" 2>&1; row "$i" "apt-get -o APT::Update::Error-Mode=any update" $? "$(last "$OUT/$n-error-any.txt" | cut -c1-120)"
     fi
   else row "$i" "apt-get" no "not a Debian or Ubuntu image"; fi
   docker image rm -f "$i" >/dev/null 2>&1; docker image prune -af >/dev/null 2>&1; docker builder prune -af >/dev/null 2>&1
