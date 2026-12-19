@@ -25,11 +25,9 @@ I went from the 11.5.0 image to 11.5.1 and that still printed 11.5.0, and `compo
 
 You want 12.0.1, 11.5.1, 11.4.15 or 10.6.24 (nothing for 11.0 to 11.3). Or turn JSON:API off if you don't use it, the bug is only in there.
 
-What got it updated, after a backup:
+What got it updated is below. Make a backup first. The last line deletes Drupal's core folder and downloads it again, and it puts Drupal's own `.htaccess` and `robots.txt` back, so the first two lines keep a copy of yours.
 
 ```bash
-# the last line deletes Drupal's core folder and downloads it again
-# it also puts Drupal's own .htaccess and robots.txt back, so keep yours
 docker compose cp drupal:/opt/drupal/web/.htaccess old.htaccess
 docker compose cp drupal:/opt/drupal/web/robots.txt old.robots.txt
 docker compose exec -e COMPOSER_ALLOW_SUPERUSER=1 -w /opt/drupal drupal composer reinstall drupal/core
