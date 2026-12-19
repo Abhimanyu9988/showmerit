@@ -27,7 +27,7 @@ start() { docker rm -f $N-app >/dev/null 2>&1 || true
     -e icingaweb.resources.icingaweb_db.username=icingaweb -e icingaweb.resources.icingaweb_db.password=lab-only \
     -e icingaweb.resources.icingaweb_db.charset=utf8mb4 \
     -e icingaweb.roles.Administrators.users=icingaadmin -e icingaweb.roles.Administrators.permissions='*' "$1" >/dev/null
-  for _ in $(seq 90); do [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 $U/authentication/login)" = 200 ] && return 0; sleep 1; done
+  for _ in $(seq 90); do [ "$(curl -sL -c "$W/jar" -b "$W/jar" -o /dev/null -w '%{http_code}' --max-time 10 $U/authentication/login)" = 200 ] && return 0; sleep 1; done
   docker logs --tail 40 $N-app; return 1; }
 login() { # a real login through the form. A wrong password must fail (control).
   PASS=$1 URL=$U python3 - <<'P'
@@ -60,7 +60,7 @@ for t in latest 2 2.14 2.14.1 main; do pull $I:$t
   row "$I:$t" php_package "$(in_image $I:$t "dpkg-query -W -f '\${Version}' libapache2-mod-php8.2 2>/dev/null || php -r 'echo PHP_VERSION;'")"
   row "$I:$t" icingaweb_version "$(in_image $I:$t "icingacli version 2>/dev/null | grep -m1 -iE 'icinga web' | tr -s ' ' || true")"
   row "$I:$t" debian "$(in_image $I:$t '. /etc/os-release; echo $PRETTY_NAME')"; done
-for t in latest 2 2.14; do row "$I:$t" same_image_as_2.14.1 "$([ "$(docker image inspect -f '{{.Id}}' $I:$t)" = "$(docker image inspect -f '{{.Id}}' $I:2.14.1)" ] && echo yes || echo no)"; done
+for t in latest 2 2.14; do row "$I:$t" same_content_as_2.14.1 "$([ "$(docker image inspect -f '{{.RootFS.Layers}}' $I:$t)" = "$(docker image inspect -f '{{.RootFS.Layers}}' $I:2.14.1)" ] && echo yes || echo no)"; done
 
 echo "== 2. What Debian offers that image today"
 docker run --rm -u root --entrypoint bash $I:2.14.1 -c 'apt-get update -qq; apt-cache policy libapache2-mod-php8.2; echo "packages an upgrade would change: $(apt-get -s upgrade | grep -c ^Inst)"; cd /tmp; apt-get download -qq php8.2-common 2>/dev/null; dpkg-deb -x php8.2-common_*.deb x; zcat x/usr/share/doc/php8.2-common/changelog.Debian.gz | head -60' | tee "$OUT/debian.txt"
