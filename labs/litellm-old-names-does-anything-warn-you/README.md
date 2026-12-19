@@ -1,6 +1,6 @@
 # On an old LiteLLM image name, does anything warn you?
 
-LiteLLM fixed five proxy advisories on 18 December 2026. The images `litellm-database` and `litellm-non_root` stopped at 1.110.4 in November, which is in the affected range ([the other lab](../litellm-old-image-names-stay-on-1-110-4)). This one asks whether you'd notice.
+LiteLLM fixed five proxy advisories on 18 December 2026. The `latest` and `main-stable` tags of `litellm-database` and `litellm-non_root` stopped at 1.110.4 in November, which is in the affected range (only the 1.108 LTS line still comes out under these names) ([the other lab](../litellm-old-image-names-stay-on-1-110-4)). This one asks whether you'd notice.
 
 Run on 19 December 2026, 15:03 to 15:08 UTC, on two machines, every result table the same: https://github.com/Abhimanyu9988/showmerit/actions/runs/50502396045
 
