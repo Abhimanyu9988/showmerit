@@ -9,6 +9,7 @@ description: Run AWS Emulator as its own Docker Compose service, and a test cont
 date: '2026-12-15'
 linkedin_date: '2026-12-15'
 author: Abhimanyu Bajaj
+read_next: terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23
 tags:
 - aws
 - aws-emulator
