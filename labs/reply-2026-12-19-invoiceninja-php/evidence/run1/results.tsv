@@ -1,0 +1,51 @@
+php:8.5.14-fpm	image_built	2026-12-19T02:24
+control: php:8.5.14-fpm	version	8.5.14
+control: php:8.5.14-fpm	sapi	fpm-fcgi
+control: php:8.5.14-fpm	jit	off
+control: php:8.5.14-fpm	opcache.jit	disable
+control: php:8.5.14-fpm	opcache.jit_buffer_size	64M
+control: php:8.5.14-fpm	one_line_check	8.5.14 JIT off
+control: php:8.5.14-fpm, JIT on	version	8.5.14
+control: php:8.5.14-fpm, JIT on	sapi	fpm-fcgi
+control: php:8.5.14-fpm, JIT on	jit	on
+control: php:8.5.14-fpm, JIT on	opcache.jit	tracing
+control: php:8.5.14-fpm, JIT on	opcache.jit_buffer_size	8M
+control: php:8.5.14-fpm, JIT on	one_line_check	8.5.14 JIT on
+invoiceninja/invoiceninja-debian:latest	image_built	2026-11-27T20:34
+invoiceninja/invoiceninja-debian:latest	version	8.5.13
+invoiceninja/invoiceninja-debian:latest	sapi	fpm-fcgi
+invoiceninja/invoiceninja-debian:latest	jit	on
+invoiceninja/invoiceninja-debian:latest	opcache.jit	tracing
+invoiceninja/invoiceninja-debian:latest	opcache.jit_buffer_size	64M
+invoiceninja/invoiceninja-debian:latest	one_line_check	8.5.13 JIT on
+invoiceninja/invoiceninja-debian:latest with zz-jit-off.ini	version	8.5.13
+invoiceninja/invoiceninja-debian:latest with zz-jit-off.ini	sapi	fpm-fcgi
+invoiceninja/invoiceninja-debian:latest with zz-jit-off.ini	jit	off
+invoiceninja/invoiceninja-debian:latest with zz-jit-off.ini	opcache.jit	disable
+invoiceninja/invoiceninja-debian:latest with zz-jit-off.ini	opcache.jit_buffer_size	64M
+invoiceninja/invoiceninja-debian:latest with zz-jit-off.ini	one_line_check	8.5.13 JIT off
+their Dockerfile built today	image_built	ok
+their Dockerfile built today	version	8.5.14
+their Dockerfile built today	sapi	fpm-fcgi
+their Dockerfile built today	jit	on
+their Dockerfile built today	opcache.jit	tracing
+their Dockerfile built today	opcache.jit_buffer_size	64M
+their Dockerfile built today	one_line_check	8.5.14 JIT on
+invoiceninja/invoiceninja-debian:latest	app_version	5.14.1
+their Dockerfile built today	app_version	5.14.1
+README clone, -b debian	branch	exists
+Compose, published image	app_health	healthy
+Compose, published image	site_answers	{"status":"ok","message":"API is healthy"}
+Compose, published image	php_and_jit	8.5.13 JIT on
+Compose, published image	app_version	5.14.1
+Compose, published image	users	1 admin@example.com
+Compose, after build --pull and up -d	app_health	healthy
+Compose, after build --pull and up -d	site_answers	{"status":"ok","message":"API is healthy"}
+Compose, after build --pull and up -d	php_and_jit	8.5.14 JIT on
+Compose, after build --pull and up -d	app_version	5.14.1
+Compose, after build --pull and up -d	users	1 admin@example.com
+Compose, same image plus the JIT off file	app_health	healthy
+Compose, same image plus the JIT off file	site_answers	{"status":"ok","message":"API is healthy"}
+Compose, same image plus the JIT off file	php_and_jit	8.5.14 JIT off
+Compose, same image plus the JIT off file	app_version	5.14.1
+Compose, same image plus the JIT off file	users	1 admin@example.com

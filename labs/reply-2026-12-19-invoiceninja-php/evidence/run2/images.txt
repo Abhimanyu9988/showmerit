@@ -1,0 +1,2 @@
+php:8.5.14-fpm php@sha256:acd31a8ddc6c37131bf7c329f919ab9d343415ad9a000953cac4e5fd0c43d0b5 created 2026-12-19T02:24:30.935146727Z
+invoiceninja/invoiceninja-debian:latest invoiceninja/invoiceninja-debian@sha256:e1b63474b7d95268eb82430b78d759ca5872e8cf626d15cbb76e5d078c577f7f created 2026-11-27T20:34:34.832027327Z
