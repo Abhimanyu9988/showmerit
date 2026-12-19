@@ -129,6 +129,30 @@
    "reported_by": "us"
   },
   {
+   "id": "python-urllib3-presigned-url",
+   "project": "OpenTelemetry Python",
+   "date": "2026-12-19",
+   "title": "Signed S3 links show up in urllib3 traces",
+   "what": "Since 0.66b3 the requests, httpx, aiohttp and urllib instrumentations hide the signed values of a presigned S3 link in the URL fields. The urllib3 one still writes them in clear on every request, also on 0.67b2.",
+   "seen": "2 of 2 lab runs, on 0.66b2, 0.66b3 and 0.67b2",
+   "help": "A rule in the OpenTelemetry Collector took them out in both runs. It's in the lab.",
+   "proof": [
+    {
+     "label": "The run",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50473772605"
+    }
+   ],
+   "article": "presigned-s3-urls-in-splunk-apm-what-opentelemetry-python-0",
+   "upstream": [
+    {
+     "label": "Open fix by someone else: python-contrib #5270",
+     "url": "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5270"
+    }
+   ],
+   "track": "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5270",
+   "reported_by": "others"
+  },
+  {
    "id": "python-presigned-url-in-exceptions",
    "project": "OpenTelemetry Python",
    "date": "2026-12-03",
