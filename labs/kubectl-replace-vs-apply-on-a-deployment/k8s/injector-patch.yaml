@@ -1,0 +1,29 @@
+# What an agent installer does when it patches a Deployment in place
+# (applied with: kubectl patch --type strategic --field-manager agent-injector).
+# Your Git file never declares any of this, except JAVA_TOOL_OPTIONS.
+metadata:
+  annotations:
+    example.com/agent-state: instrumented
+spec:
+  template:
+    spec:
+      volumes:
+      - name: agent
+        emptyDir: {}
+      initContainers:
+      - name: agent-init
+        image: busybox:1.37.0
+        command: ["sh", "-c", "echo stand-in-agent > /agent/agent.jar"]
+        volumeMounts:
+        - name: agent
+          mountPath: /agent
+      containers:
+      - name: app
+        volumeMounts:
+        - name: agent
+          mountPath: /agent
+        env:
+        - name: JAVA_TOOL_OPTIONS              # declared in Git too
+          value: "-Xmx256m -javaagent:/agent/agent.jar"
+        - name: _JAVA_OPTIONS                  # not in Git
+          value: "-javaagent:/agent/agent.jar"

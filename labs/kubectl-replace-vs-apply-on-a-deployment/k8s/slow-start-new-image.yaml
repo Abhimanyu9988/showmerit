@@ -1,0 +1,27 @@
+# slow-start.yaml with busybox 1.37.0.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: orders-api
+  template:
+    metadata:
+      labels:
+        app: orders-api
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+      - name: app
+        image: busybox:1.37.0
+        command: ["sh", "-c", "sleep 36000"]
+        readinessProbe:            # a stand-in for an app that needs some seconds to start
+          exec: {command: ["true"]}
+          initialDelaySeconds: 8
+          periodSeconds: 1
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xmx256m"

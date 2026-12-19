@@ -1,0 +1,27 @@
+# base.yaml with a readiness probe that passes after 8 seconds.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: orders-api
+  template:
+    metadata:
+      labels:
+        app: orders-api
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+      - name: app
+        image: busybox:1.36.1
+        command: ["sh", "-c", "sleep 36000"]
+        readinessProbe:            # a stand-in for an app that needs some seconds to start
+          exec: {command: ["true"]}
+          initialDelaySeconds: 8
+          periodSeconds: 1
+        env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Xmx256m"
