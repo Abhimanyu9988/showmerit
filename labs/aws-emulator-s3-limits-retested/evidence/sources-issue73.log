@@ -1,0 +1,30 @@
+# aws/aws-emulator issue 73, read 2026-12-10T13:14:52Z with gh api search/issues: https://github.com/aws/aws-emulator/issues/73
+# state=open reactions=8 comments=2 created=2026-11-12T13:24:26Z
+# S3: PutObject is refused once a bucket holds 64 MiB, or all buckets hold 128 MiB, of objects
+
+## What happened (quoted)
+We stored a few objects of 15 MiB each in one bucket. The emulator refused the fifth PutObject when the bucket would pass 64 MiB:
+
+```
+An error occurred (ValidationException) when calling the PutObject operation: storing "obj5" would leave the bucket "demo-one" holding 78643695 bytes of objects, past the 67108864 bytes this emulator keeps per bucket
+```
+
+After that, we spread the objects over more buckets. The emulator refused the first PutObject that would take all buckets together past 128 MiB:
+
+```
+An error occurred (ValidationException) when calling the PutObject operation: storing "obj1" would leave this emulator holding 141558651 bytes of objects across every bucket, past the 134217728 bytes it keeps in total
+```
+
+Each object is under the 16 MiB request limit in #67.
+
+## What you expected (quoted)
+All PutObject calls succeed, as on S3. The S3 User Guide says that there is no maximum bucket size and no limit to the number of objects in a bucket, and a single PUT uploads an object of up to 5 GB. PutObject does not return `ValidationException` on AWS, so client code has no handling for it.
+
+## Emulator version (quoted)
+```text
+Built from source at tag v1.0.322 (commit 7753983). aws-emulator -v prints 0.1.0-dev because the build is not stamped.
+```
+
+## Impact and workaround (quoted)
+Integration tests that store several files of tens of MB (for example, document snapshots or build artifacts) pass on AWS and fail on the emulator. The limits are constants (`MAX_OBJECT_BYTES_PER_BUCKET` and `MAX_OBJECT_BYTES_TOTAL` in the S3 crate's `src/state.rs`), so the only workaround is a patched build. A setting for these limits, for example an environment variable, would let the operator bound the store with the process memory limit instead. #30 asks the same for the number of objects in a bucket.
+
