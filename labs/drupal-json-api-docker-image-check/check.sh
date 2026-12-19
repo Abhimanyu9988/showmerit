@@ -105,7 +105,20 @@ keeps() { local from=$1 to=$2 dc="docker compose -p k -f $W/k/compose.yaml"; mkd
   e sh -c 'cd /opt/drupal && COMPOSER_ALLOW_SUPERUSER=1 composer reinstall drupal/core --no-interaction' >"$W/fix" 2>&1 || { echo "-- reinstall ended with an error:"; tail -8 "$W/fix"; }; st "after composer reinstall drupal/core"
   echo "-- what reinstall printed:"; cut -c1-140 "$W/fix" | head -12
   TAG=$to $dc up -d --force-recreate >/dev/null 2>&1; sleep 3; st "container made again"; TAG=$to $dc down -v >/dev/null 2>&1; }
-keeps 11.5.0 11.5.1; keeps 11.4.14 11.4.15; keeps 12.0.0 12.0.1
+keeps 10.6.23 10.6.24; keeps 11.5.0 11.5.1; keeps 11.4.14 11.4.15; keeps 12.0.0 12.0.1
+
+echo "== 7. The commands as the article prints them, on the same setup (11.5.0, then 11.5.1)"
+R=$OUT/article-commands.tsv; row "$R" step "drupal in the code" "composer show" "composer audit names the CVE" "edit in .htaccess"
+mkdir -p "$W/a"; printf 'services:\n  drupal:\n    image: drupal:${TAG}\n    volumes:\n      - data:/var/www/html\nvolumes:\n  data:\n' >"$W/a/compose.yaml"; cd "$W/a"
+see() { docker compose exec -T -w /opt/drupal drupal composer audit --format=json >"$W/audit" 2>/dev/null
+  row "$R" "$1" "$(docker compose exec -T drupal php -r 'include "/opt/drupal/web/core/lib/Drupal.php"; echo Drupal::VERSION;')" "$(docker compose exec -T -w /opt/drupal drupal composer show drupal/core 2>/dev/null | awk '/^versions/{print $NF}')" \
+    "$(grep -q CVE-2026-154269 "$W/audit" && echo yes || echo no)" "$(docker compose exec -T drupal grep -q '# my line' /opt/drupal/web/.htaccess && echo there || echo gone)"; }
+export TAG=11.5.0; docker compose up -d >/dev/null 2>&1; docker compose exec -T drupal sh -c 'echo "# my line" >>/opt/drupal/web/.htaccess'; see "old image"
+export TAG=11.5.1; docker compose pull -q >/dev/null 2>&1; docker compose up -d >/dev/null 2>&1; see "new image"
+docker compose cp drupal:/opt/drupal/web/.htaccess old.htaccess; docker compose cp drupal:/opt/drupal/web/robots.txt old.robots.txt
+echo "copies: .htaccess with my line $(grep -c '# my line' old.htaccess), robots.txt lines $(wc -l <old.robots.txt)"
+docker compose exec -T -e COMPOSER_ALLOW_SUPERUSER=1 -w /opt/drupal drupal composer reinstall drupal/core; echo "exit $?"; see "after the repair"
+docker compose down -v >/dev/null 2>&1; unset TAG; cd /
 
 rm -rf "$W"; date -u +"end %FT%TZ"
-echo "== hash of results: $( (cut -f1-3,5 "$I"; cat "$M" "$V" "$C" "$T" "$S") | sha256sum | cut -c1-16)"
+echo "== hash of results: $( (cut -f1-3,5 "$I"; cat "$M" "$V" "$C" "$T" "$S" "$R") | sha256sum | cut -c1-16)"
