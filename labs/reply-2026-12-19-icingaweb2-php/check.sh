@@ -33,7 +33,6 @@ login() { # a real login through the form. A wrong password must fail (control).
   PASS=$1 URL=$U python3 - <<'P'
 import os,re,html,http.cookiejar,urllib.request as r,urllib.parse as u
 b=os.environ["URL"]; op=r.build_opener(r.HTTPCookieProcessor(http.cookiejar.CookieJar()))
-op.open(b+"/authentication/login?_checkCookie=1",timeout=20).read()
 p=op.open(b+"/authentication/login",timeout=20).read().decode()
 f={}
 for t in re.findall(r"<input[^>]*>",p):
