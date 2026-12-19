@@ -1,0 +1,28 @@
+warn: LLAMA_ARG_HOST environment variable is set, but will be overwritten by command line argument --host
+warn: LLAMA_ARG_PORT environment variable is set, but will be overwritten by command line argument --port
+0.00.007.961 I srv  llama_server: initializing ...
+0.00.072.321 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.078.614 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.085.740 I srv    load_model: loading model '/m/m.gguf'
+0.00.619.711 W load: setting token '<|message|>' (200023) attribute to USER_DEFINED (16), old attributes: 8
+0.00.621.798 W load: setting token '<|start|>' (200022) attribute to USER_DEFINED (16), old attributes: 8
+0.26.780.217 I cmn          init: llama threadpool init, n_threads = 4
+0.32.197.099 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.32.197.220 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.32.214.442 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.32.214.509 I srv  server_run_i: model loaded
+0.32.214.751 I srv  server_on_li: listening on http://0.0.0.0:8080
+0.32.536.452 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.32.536.527 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+1.07.385.884 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    146, progress = 0.89, t =  34.85 s / 4.19 tokens per second
+1.13.992.890 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    160, progress = 0.98, t =  41.46 s / 3.86 tokens per second
+4.04.190.707 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =   0.60 t/s, tg_3s =   0.61 t/s
+4.07.532.959 I slot print_timing: id  0 | task 0 | n_gen =    102, tg =   0.60 t/s, tg_3s =   0.60 t/s
+4.10.697.112 I slot print_timing: id  0 | task 0 | n_gen =    104, tg =   0.60 t/s, tg_3s =   0.63 t/s
+4.14.055.565 I slot print_timing: id  0 | task 0 | n_gen =    106, tg =   0.60 t/s, tg_3s =   0.60 t/s
+4.17.383.592 I slot print_timing: id  0 | task 0 | n_gen =    108, tg =   0.60 t/s, tg_3s =   0.60 t/s
+4.20.534.076 I slot print_timing: id  0 | task 0 | n_gen =    110, tg =   0.60 t/s, tg_3s =   0.63 t/s
+4.24.827.363 I slot print_timing: id  0 | task 0 | n_gen =    112, tg =   0.60 t/s, tg_3s =   0.47 t/s
+4.28.003.473 I slot print_timing: id  0 | task 0 | n_gen =    114, tg =   0.60 t/s, tg_3s =   0.63 t/s
+4.31.357.253 I slot print_timing: id  0 | task 0 | n_gen =    116, tg =   0.60 t/s, tg_3s =   0.60 t/s
+4.32.613.336 W srv          stop: cancel task, id_task = 0
