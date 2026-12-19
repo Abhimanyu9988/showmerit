@@ -42,6 +42,13 @@ AWS Emulator 1.0.1046, Terraform v1.17.3. Cases 2 and 3 failed on `S3 Control: L
 Run again on 17 December 2026 on AWS Emulator 1.0.1299, released that day, with the same Terraform and provider versions:
 every exit code the same, 2 of 2 runs ([run 50120708067](https://github.com/Abhimanyu9988/showmerit/actions/runs/50120708067), `evidence/2026-12-17-emulator-1.0.1299/`).
 
+And on 19 December 2026 on 1.0.1320, the newest that day, four times: every exit code the same, 4 of 4
+([run 50428257978](https://github.com/Abhimanyu9988/showmerit/actions/runs/50428257978) and
+[run 50428722085](https://github.com/Abhimanyu9988/showmerit/actions/runs/50428722085), `evidence/2026-12-19-emulator-1.0.1320/`).
+One log line did differ. In case 4 the provider's debug log shows the S3 Control request in all four, but the response only in
+two of them. The apply, the second plan and the destroy worked in all four. We don't know why the line is missing; in the
+earlier runs on 1.0.1046 and 1.0.1299 it was always there.
+
 Case 4 turns TLS verification off (`insecure = true`) and adds an `/etc/hosts` entry inside the throwaway container. It
 is for a local emulator only; never use `insecure = true` against AWS.
 
