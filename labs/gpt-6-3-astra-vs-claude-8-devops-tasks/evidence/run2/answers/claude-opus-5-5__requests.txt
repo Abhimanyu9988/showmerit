@@ -1,0 +1,25 @@
+Total across all 3 replicas: **3000 millicores CPU and 4608 MiB memory**.
+
+**Rule:** For each resource, the scheduler takes a pod's effective request as the larger of:
+- the sum of the regular containers' requests, and
+- the largest single init container's request.
+
+Init containers run one at a time and before the app containers, so their requests are not added to the app containers'. Limits do not affect scheduling.
+
+**CPU per pod**
+- Regular containers: 250m + 500m = 750m
+- Largest init container: 1000m
+- Effective request: max(750m, 1000m) = **1000m**
+
+**Memory per pod**
+- Regular containers: 512Mi + 1024Mi = 1536Mi
+- Largest init container: 256Mi
+- Effective request: max(1536Mi, 256Mi) = **1536Mi**
+
+**Across 3 replicas**
+- CPU: 3 × 1000m = 3000m
+- Memory: 3 × 1536Mi = 4608Mi
+
+No pod overhead is added because no RuntimeClass is set.
+
+<answer>{"cpu_millicores": 3000, "memory_mib": 4608}</answer>

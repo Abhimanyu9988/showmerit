@@ -1,0 +1,65 @@
+start 2026-12-19T21:46:51+00:00 | mock=False | python 3.14.4 | runner GitHub Actions 1000014779 | run 50543759632
+model gpt-6.3-astra | listed: gpt-6.3-astra | created_at: 1796595975
+model claude-fable-5-2 | listed: Claude Fable 5.2 | created_at: 2026-11-09T18:30:00Z
+model claude-opus-5-5 | listed: Claude Opus 5.5 | created_at: 2026-09-21T16:24:00Z
+model claude-sonnet-5-5 | listed: Claude Sonnet 5.5 | created_at: 2026-09-28T00:00:00Z
+model claude-haiku-5-5 | listed: Claude Haiku 5.5 | created_at: 2026-10-07T18:00:00Z
+claude-haiku-5-5   cidr        PASS  out=   455 $0.0003    1.9s  overlap=['10.20.128.0/20', '10.20.160.0/21', '10.20.191.0/26'] usable=251
+claude-fable-5-2   cidr        PASS  out=   247 $0.0118    2.4s  overlap=['10.20.128.0/20', '10.20.160.0/21', '10.20.191.0/26'] usable=251
+gpt-6.3-astra      cidr        PASS  out=    77 $0.0045    3.0s  overlap=['10.20.128.0/20', '10.20.160.0/21', '10.20.191.0/26'] usable=251
+claude-sonnet-5-5  cidr        PASS  out=   454 $0.0050    3.3s  overlap=['10.20.128.0/20', '10.20.160.0/21', '10.20.191.0/26'] usable=251
+claude-haiku-5-5   jq          PASS  out=   438 $0.0004    2.0s  exit=0 got=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'bill
+claude-haiku-5-5   regex       PASS  out=   168 $0.0001    1.2s  wrong on 0: []
+claude-fable-5-2   jq          PASS  out=   278 $0.0219    2.7s  exit=0 got=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'bill
+gpt-6.3-astra      jq          PASS  out=    62 $0.0102    2.5s  exit=0 got=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'bill
+claude-opus-5-5    cidr        PASS  out=   721 $0.0154    5.9s  overlap=['10.20.128.0/20', '10.20.160.0/21', '10.20.191.0/26'] usable=251
+claude-haiku-5-5   cron        PASS  out=   171 $0.0001    1.1s  '0,15,30,45 9-17 * * 1-5' fires 720 times in Feb 2027, want 720
+claude-fable-5-2   regex       PASS  out=   158 $0.0076    1.8s  wrong on 0: []
+claude-sonnet-5-5  jq          PASS  out=   410 $0.0068    3.6s  exit=0 got=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'bill
+claude-fable-5-2   cron        PASS  out=    83 $0.0044    1.2s  '*/15 9-17 * * 1-5' fires 720 times in Feb 2027, want 720
+gpt-6.3-astra      regex       PASS  out=    68 $0.0035    3.4s  wrong on 0: []
+claude-opus-5-5    jq          PASS  out=   301 $0.0114    3.0s  exit=0 got=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'bill
+claude-haiku-5-5   python_fix  PASS  out=   914 $0.0005    3.7s  ALLPASS
+gpt-6.3-astra      cron        PASS  out=    22 $0.0016    1.7s  '*/15 9-17 * * 1-5' fires 720 times in Feb 2027, want 720
+claude-sonnet-5-5  regex       PASS  out=   476 $0.0051    3.7s  wrong on 0: []
+claude-sonnet-5-5  cron        PASS  out=   140 $0.0017    1.3s  '*/15 9-17 * * 1-5' fires 720 times in Feb 2027, want 720
+claude-opus-5-5    regex       PASS  out=   386 $0.0083    3.5s  wrong on 0: []
+claude-haiku-5-5   logs        PASS  out=  1068 $0.0018    3.4s  got {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'} want {'pod': '
+gpt-6.3-astra      python_fix  PASS  out=   178 $0.0085    3.7s  ALLPASS
+claude-opus-5-5    cron        PASS  out=   186 $0.0043    2.0s  '*/15 9-17 * * 1-5' fires 720 times in Feb 2027, want 720
+claude-haiku-5-5   requests    PASS  out=   463 $0.0003    2.4s  got {'cpu_millicores': 3000, 'memory_mib': 4608} want {'cpu_millicores': 3000, 'memory_mib
+claude-fable-5-2   python_fix  PASS  out=   883 $0.0371    8.2s  ALLPASS
+gpt-6.3-astra      logs        PASS  out=    61 $0.0841    2.2s  got {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'} want {'pod': '
+claude-haiku-5-5   yaml_fix    PASS  out=   595 $0.0003    2.5s  all 7 checks pass
+gpt-6.3-astra      requests    PASS  out=    25 $0.0034    1.7s  got {'cpu_millicores': 3000, 'memory_mib': 4608} want {'cpu_millicores': 3000, 'memory_mib
+claude-sonnet-5-5  python_fix  PASS  out=   698 $0.0074    6.5s  ALLPASS
+gpt-6.3-astra      yaml_fix    PASS  out=   134 $0.0069    2.7s  all 7 checks pass
+claude-fable-5-2   logs        PASS  out=   685 $0.1325    5.3s  got {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'} want {'pod': '
+claude-sonnet-5-5  logs        PASS  out=   448 $0.0308    3.3s  got {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'} want {'pod': '
+claude-opus-5-5    python_fix  PASS  out=   828 $0.0175    7.2s  ALLPASS
+claude-sonnet-5-5  requests    PASS  out=   305 $0.0040    2.9s  got {'cpu_millicores': 3000, 'memory_mib': 4608} want {'cpu_millicores': 3000, 'memory_mib
+claude-fable-5-2   requests    PASS  out=   379 $0.0188    3.4s  got {'cpu_millicores': 3000, 'memory_mib': 4608} want {'cpu_millicores': 3000, 'memory_mib
+claude-opus-5-5    logs        PASS  out=   451 $0.0616    3.6s  got {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'} want {'pod': '
+claude-sonnet-5-5  yaml_fix    PASS  out=   373 $0.0043    3.1s  all 7 checks pass
+claude-fable-5-2   yaml_fix    PASS  out=   500 $0.0223    4.7s  all 7 checks pass
+claude-opus-5-5    requests    PASS  out=   502 $0.0119    4.7s  got {'cpu_millicores': 3000, 'memory_mib': 4608} want {'cpu_millicores': 3000, 'memory_mib
+claude-opus-5-5    yaml_fix    PASS  out=   541 $0.0120    4.5s  all 7 checks pass
+model              correct    cost $ $ per correct out tokens median s
+gpt-6.3-astra          8/8    0.1228        0.0153        627      2.6
+claude-fable-5-2       8/8    0.2565        0.0321       3213      3.0
+claude-opus-5-5        8/8    0.1423        0.0178       3916      4.0
+claude-sonnet-5-5      8/8    0.0650        0.0081       3304      3.3
+claude-haiku-5-5       8/8    0.0037        0.0005       4272      2.2
+
+task grid (P = correct, F = wrong):
+task        astra  fable  opus   sonnet haiku 
+cidr        P      P      P      P      P     
+jq          P      P      P      P      P     
+regex       P      P      P      P      P     
+cron        P      P      P      P      P     
+python_fix  P      P      P      P      P     
+logs        P      P      P      P      P     
+requests    P      P      P      P      P     
+yaml_fix    P      P      P      P      P     
+
+total cost this run: $0.5903 (list prices x the usage each response reported)

@@ -1,0 +1,5 @@
+The run times are 09:00, 09:15, ..., 17:45. That covers hours 9 through 17 at minutes 0, 15, 30, and 45. Hour 17 includes 17:00, 17:15, 17:30, and 17:45, and no run is needed after 17:45, so hours 9-17 with minutes 0,15,30,45 fit exactly.
+
+The 5 fields are minute, hour, day of month, month, and day of week.
+
+<answer>0,15,30,45 9-17 * * 1-5</answer>

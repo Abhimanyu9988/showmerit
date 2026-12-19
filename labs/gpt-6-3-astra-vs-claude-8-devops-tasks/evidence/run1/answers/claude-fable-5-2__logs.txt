@@ -1,0 +1,3 @@
+Counting the OOMKilled lines per pod, etl-bb3b9-1db2 leads with 13 (api-a5cd6-4d3c is next with 6), and its earliest one is at 2026-12-03T06:08:47Z.
+
+<answer>{"pod": "etl-bb3b9-1db2", "count": 13, "first": "2026-12-03T06:08:47Z"}</answer>

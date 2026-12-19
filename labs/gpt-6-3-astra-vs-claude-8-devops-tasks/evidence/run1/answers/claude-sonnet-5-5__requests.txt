@@ -1,0 +1,17 @@
+The scheduler's effective pod request is the larger of two values: the sum of all regular container requests, and the highest single init container request. This is computed per resource.
+
+**Per pod, CPU:**
+- Regular containers: 250m + 500m = 750m.
+- The init container (non-sidecar) requests 1000m.
+- The maximum of the two is 1000m.
+
+**Per pod, memory:**
+- Regular containers: 512Mi + 1Gi = 1536Mi.
+- The init container requests 256Mi.
+- The maximum of the two is 1536Mi.
+
+**Across 3 replicas:**
+- CPU: 3 × 1000m = 3000m.
+- Memory: 3 × 1536Mi = 4608Mi.
+
+<answer>{"cpu_millicores": 3000, "memory_mib": 4608}</answer>
