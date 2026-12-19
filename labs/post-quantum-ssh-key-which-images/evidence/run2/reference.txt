@@ -1,0 +1,3 @@
+image: debian:testing debian@sha256:5577ffd0387024c3b3a6491d2c33d9895caccfd545ceb113adb6ec9cda03c785
+OpenSSH_10.6p2 Debian-1, OpenSSL 3.6.5 29 Sep 2026
+public key starts with: ssh-mldsa44-ed25519, line length 1848; ed25519 line length 80

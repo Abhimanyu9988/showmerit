@@ -1,0 +1,8 @@
+## debian:testing
+Good "git" signature for lab with MLDSA44-ED25519 key SHA256:(differs per run)
+## debian:13
+sshsig_wrap_verify: parse signature object: unknown or unsupported key type
+Could not verify signature.
+## ubuntu:24.04
+sshsig_wrap_verify: parse signature object: unknown or unsupported key type
+Could not verify signature.

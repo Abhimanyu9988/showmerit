@@ -1,0 +1,9 @@
+name in the file: ssh-mldsa44-ed25519@openssh.com
+10.6, ssh-keygen -l on the public key:
+/tmp/exp.pub is not a public key file.
+exit 255
+10.6, ssh-keygen -y on the private key:
+Load key "/tmp/exp": invalid format
+login from Ubuntu 26.10 with that key to a 10.6 server:
+root@sshd: Permission denied (publickey,password).
+exit 255
