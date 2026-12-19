@@ -34,6 +34,7 @@ push() { docker exec git1 su git -c "cd ~/work; sed -i 's/value: .*/value: $1/' 
 scan() { docker run --rm --network kind $NEW sh -c "apk add -q openssh-client; ssh-keyscan $* 2>/dev/null" | grep -v '^#'; }
 scan git1.lab git2.lab | sort > "$K/A"
 scan newhost.lab | sort > "$K/new-all"; scan -t ed25519 newhost.lab > "$K/new-ed"
+scan gitlab.com | sort > "$K/gitlab-scan"; echo "ssh-keyscan gitlab.com: $(types "$K/gitlab-scan")" >> "$OUT/versions.txt"
 cat "$K/A" "$K/new-all" > "$K/B"; cat "$K/A" "$K/new-ed" > "$K/C"; chmod 644 "$K"/*
 { for f in A B C; do echo "$f: $(types "$K/$f")"; done; } > "$OUT/files.txt"; cat "$OUT/files.txt"
 grep -q 'ssh-mldsa44-ed25519' "$K/B" || { echo "no new line in B: run doesn't count" | tee -a "$OUT/files.txt"; }
@@ -47,7 +48,7 @@ go() { rm -f ~/.ssh/known_hosts*; [ -n "$2" ] && ssh-keyscan -t ed25519 "$1" 2>/
   printf '%s\t%s\t%s\t%s\n' "$1" "${b:-(no file)}" "${x:-no login}" "$(t)"; }
 printf 'server\tkey types in known_hosts before\tlogin\tafter one connection\n'
 go newhost.lab ""; go newhost.lab old; go gitlab.com ""; go gitlab.com old
-printf '\nssh-keyscan with no options\n'; for h in gitlab.com hf.co github.com newhost.lab; do printf '%s\t%s\n' $h "$(ssh-keyscan -T 15 $h 2>/dev/null | grep -v '^#' | cut -d' ' -f2 | sort | tr '\n' ' ')"; done
+printf '\nssh-keyscan with no options\n'; for h in gitlab.com hf.co github.com newhost.lab; do [ $h = hf.co ] && ssh-keyscan -T 15 hf.co 2>&1 | grep -v AAAA | head -4 >&2; printf '%s\t%s\n' $h "$(ssh-keyscan -T 15 $h 2>/dev/null | grep -v '^#' | cut -d' ' -f2 | sort | tr '\n' ' ')"; done
 S
 docker run --rm --network kind -v "$K:/k:ro" $NEW sh /k/auto.sh > "$OUT/how-it-gets-in.tsv" 2>>"$LOG"
 
@@ -71,7 +72,7 @@ docker run -d --name pod1 --hostname pod1 --network kind --network-alias pod1.la
 docker exec pod1 sh -c 'dnf install -yq openssh-server; ssh-keygen -q -t ed25519 -N "" -f /etc/ssh/ssh_host_ed25519_key; mkdir -p /root/.ssh /run/podman; cp /k/ctl.pub /root/.ssh/authorized_keys; chmod 700 /root/.ssh; chmod 600 /root/.ssh/authorized_keys
   printf "HostKey /etc/ssh/ssh_host_ed25519_key\nPermitRootLogin yes\n" > /tmp/c; cat /etc/ssh/sshd_config >> /tmp/c; /usr/sbin/sshd -f /tmp/c; nohup podman system service -t 0 unix:///run/podman/podman.sock >/tmp/svc 2>&1 &' >> "$LOG" 2>&1; sleep 5
 scan -t ed25519 pod1.lab > "$K/pod"
-podm() { docker run --rm --network kind --privileged -v "$K:/k:ro" --entrypoint sh $PI -c "mkdir -p /root/.ssh; cat /k/pod /k/$1 > /root/.ssh/known_hosts; cp /k/ctl /root/ctl; chmod 600 /root/ctl; podman --remote --url ssh://root@pod1.lab:22/run/podman/podman.sock --identity /root/ctl info --format 'WORKS, server {{.Version.Version}}'"; }
+podm() { docker run --rm --network kind --privileged -v "$K:/k:ro" --entrypoint sh $PI -c "mkdir -p /root/.ssh; cat /k/pod /k/$1 > /root/.ssh/known_hosts; cp /k/ctl /root/ctl; chmod 600 /root/ctl; podman --remote --url ssh://root@pod1.lab:22/run/podman/podman.sock --identity /root/ctl info --format 'WORKS, server {{.Version.Version}}'" 2>&1 | grep -E 'WORKS|^Error'; }
 row "Podman $PODMAN (remote)" podm
 docker rm -f pod1 >/dev/null 2>&1
 
@@ -85,7 +86,7 @@ flx() { kubectl -n flux-system create secret generic lab --from-file=identity="$
   for i in $(seq 30); do sleep 2; m=$(kubectl -n flux-system get gitrepository lab -o jsonpath='Ready={.status.conditions[?(@.type=="Ready")].status} {.status.conditions[?(@.type=="Ready")].reason}: {.status.conditions[?(@.type=="Ready")].message}'); case $m in "Ready=True"*|"Ready=False"*) break;; esac; done
   echo "$m" | sed -E 's/sha1:[0-9a-f]+/sha1:(id)/'; }
 row "Flux $FLUX (GitRepository over SSH)" flx
-{ echo "# flux create secret git --url=ssh://git@gitlab.com/... : key types it puts in known_hosts"; /tmp/flux create secret git x --url=ssh://git@gitlab.com/a/b --export 2>&1 | grep -oE '(ssh|ecdsa)-[a-z0-9-]+ AAAA' | sort | uniq -c; } > "$OUT/flux-secret.txt"
+{ echo "# flux create secret git --url=ssh://git@gitlab.com/... : key types it puts in known_hosts"; /tmp/flux create secret git x --url=ssh://git@gitlab.com/a/b --export 2>&1 | sed -E '/PRIVATE KEY/,/END/d' | grep -iE 'known_hosts|gitlab.com|error|✗' | sed -E 's/(AAAA.{20})[^ ]*/\1.../g' | cut -c1-300; } > "$OUT/flux-secret.txt"
 
 # 5. Argo CD. Three apps: git1 and git2 over SSH with old keys, one public repository over HTTPS. Only the known_hosts ConfigMap changes.
 AR=$OUT/argocd.tsv; printf 'Argo CD\tstep\tapp on git1 (SSH)\tapp on git2 (SSH)\tapp on github.com (HTTPS)\n' > "$AR"
@@ -102,7 +103,7 @@ refresh() { # hard|normal
   for a in app1 app2 web; do for i in $(seq 45); do [ -z "$(n get app $a -o jsonpath='{.metadata.annotations.argocd\.argoproj\.io/refresh}')" ] && break; sleep 2; done; done; sleep 3; }
 rec() { printf '%s\t%s\t%s\t%s\t%s\n' "$V" "$1" "$(st app1)" "$(st app2)" "$(st web)" | tee -a "$AR"; }
 val() { echo "$V $1: $(kubectl -n default get cm from-git1 -o jsonpath='{.data.value}')" >> "$OUT/argocd-deploys.txt"; }
-for V in $ARGO; do
+for V in $ARGO; do docker pull -q quay.io/argoproj/argocd:$V >/dev/null 2>>"$LOG"; dig quay.io/argoproj/argocd:$V
   push one-$V; kubectl create ns argocd >> "$LOG" 2>&1; kubectl -n default delete cm from-git1 from-git2 --ignore-not-found >> "$LOG" 2>&1
   curl -fsSL "https://raw.githubusercontent.com/argoproj/argo-cd/$V/manifests/install.yaml" -o /tmp/argo.yaml
   n apply --server-side --force-conflicts -f /tmp/argo.yaml >> "$LOG" 2>&1
@@ -116,17 +117,19 @@ for V in $ARGO; do
   sleep 15; refresh hard; sleep 8; refresh hard; rec "1. old lines only"; val "value in the cluster after step 1"
   # the way Argo CD's own docs add a host: ssh-keyscan piped into argocd cert add-ssh
   kind get kubeconfig --name kh --internal > "$K/kc"; kubectl --kubeconfig "$K/kc" config set-context --current --namespace argocd >/dev/null; chmod 644 "$K/kc"
-  { echo "## $V: ssh-keyscan newhost.lab | argocd cert add-ssh --batch"; docker run --rm -i --network kind -v "$K:/k:ro" -e KUBECONFIG=/k/kc --entrypoint argocd quay.io/argoproj/argocd:$V --core cert add-ssh --batch < "$K/new-all" 2>&1 | clean; echo
+  { echo "## $V: ssh-keyscan newhost.lab | argocd cert add-ssh --batch"; docker run --rm -i --network kind -v "$K:/k:ro" -e KUBECONFIG=/k/kc --entrypoint argocd quay.io/argoproj/argocd:$V --core cert add-ssh --batch < "$K/new-all" 2>&1 | sed -E "s/time=\"?[^ ]+ ?//" | clean; echo
     cmdata > "$K/after"; echo "lines for newhost.lab in the ConfigMap now: $(awk '$1 ~ /newhost/ {print $2}' "$K/after" | sort | tr '\n' ' ')"; } >> "$OUT/argocd-cli.txt"
   waitkh; refresh hard; rec "2. after argocd cert add-ssh"
   kh "$K/argo-B"; refresh hard; rec "3. new line written with kubectl, hard refresh"
   push two-$V; refresh normal; sleep 10; rec "4. new commit pushed to git1, normal refresh"; val "value after a new commit (two-$V expected if deploys work)"
+  { grep -v gitlab.com "$K/argo-A"; cat "$K/gitlab-scan"; } > "$K/argo-G"; kh "$K/argo-A"; refresh hard; kh "$K/argo-G"; refresh hard; rec "4b. only GitLab's own lines renewed with: ssh-keyscan gitlab.com"
   kh "$K/argo-C"; refresh hard; sleep 8; refresh normal; sleep 5; rec "5. way out: that host with its ed25519 line only"; val "value after the way out"
   echo "Argo CD $V: $(n get deploy argocd-repo-server -o jsonpath='{.spec.template.spec.containers[0].image}')" >> "$OUT/versions.txt"
   n logs deploy/argocd-repo-server --tail=2000 2>/dev/null | grep -m1 'unknown key algorithm' | cut -c1-700 >> "$LOG"
   n delete app --all >> "$LOG" 2>&1; kubectl delete ns argocd >> "$LOG" 2>&1
   date -u +"$V done %T" >> "$OUT/when.txt"
 done
+{ helm repo add argo https://argoproj.github.io/argo-helm >/dev/null; helm show chart argo/argo-cd | grep -E '^(version|appVersion)'; helm show values argo/argo-cd > /tmp/v.yaml; echo "new key type in its values: $(grep -c mldsa44 /tmp/v.yaml) lines"; } > "$OUT/argocd-helm-chart.txt" 2>&1
 docker rm -f git1 git2 newhost >/dev/null 2>&1; kind delete cluster --name kh >/dev/null 2>&1; rm -rf "$K" 2>/dev/null || sudo rm -rf "$K"
 cd "$OUT"; sha256sum files.txt how-it-gets-in.tsv tools.tsv flux-secret.txt argocd.tsv argocd-cli.txt argocd-deploys.txt argocd-shipped-file.txt > hashes.txt; date -u +"end %F %T UTC" >> when.txt; cat hashes.txt
 [ "$(wc -l < argocd.tsv)" -ge 16 ]
