@@ -1,0 +1,2 @@
+immich 0.13.4: external $ref at /$defs/common
+immich 0.13.4: top-level keys in its schema: $schema, title, description, type, $defs, properties, allOf | properties: immich, server, machine-learning, valkey

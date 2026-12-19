@@ -37,3 +37,5 @@ It helps, but you still have to look. Trezor explains that malware on your compu
 ## What should I check before I send?
 
 Check every character, not just the start and the end. Reading the address in groups of four makes that easier.
+
+Read next: [What is quantum cryptography?](/explained/what-is-quantum-cryptography/)

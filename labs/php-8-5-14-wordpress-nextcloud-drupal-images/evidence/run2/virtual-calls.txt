@@ -1,0 +1,10 @@
+control: everything on	/var/www/html/index.php:2:virtual("/part.php");
+phpmyadmin:latest	/var/www/html/vendor/thecodingmachine/safe/generated/apache.php:173:    $result = \virtual($filename);
+mediawiki:latest	/var/www/html/includes/libs/Rdbms/LoadBalancer/LoadBalancerDisabled.php:49:	 * @param int $i Specific (overrides $groups) or virtual (DB_PRIMARY/DB_REPLICA) server index
+mediawiki:latest	/var/www/html/includes/libs/Rdbms/LoadBalancer/LoadBalancerDisabled.php:62:	 * @param int $i Specific (overrides $groups) or virtual (DB_PRIMARY/DB_REPLICA) server index
+mediawiki:latest	/var/www/html/includes/libs/Rdbms/LoadBalancer/LoadBalancerDisabled.php:73:	 * @param int $i Specific (overrides $groups) or virtual (DB_PRIMARY/DB_REPLICA) server index
+mediawiki:latest	/var/www/html/includes/libs/Rdbms/LoadBalancer/ILoadBalancer.php:193:	 * Get a lazy-connecting database handle for a specific or virtual (DB_PRIMARY/DB_REPLICA) server index
+mediawiki:latest	/var/www/html/includes/libs/Rdbms/LoadBalancer/ILoadBalancer.php:230:	 * @param int $i Specific (overrides $groups) or virtual (DB_PRIMARY/DB_REPLICA) server index
+mediawiki:latest	/var/www/html/includes/libs/Rdbms/LoadBalancer/ILoadBalancer.php:262:	 * @param int $i Specific (overrides $groups) or virtual (DB_PRIMARY/DB_REPLICA) server index
+mediawiki:latest	/var/www/html/includes/libs/Rdbms/LoadBalancer/ILoadBalancer.php:282:	 * @param int $i Specific or virtual (DB_PRIMARY/DB_REPLICA) server index
+mediawiki:latest	/var/www/html/includes/libs/Rdbms/Database/DBConnRef.php:1008:	 * @param int $i Specific or virtual (DB_PRIMARY/DB_REPLICA) server index

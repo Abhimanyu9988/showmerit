@@ -1,0 +1,15 @@
+Collector contrib versions: 0.165.0 0.167.0 (newest release looked up 2026-12-17T18:57:30Z)
+otelcol-contrib version 0.165.0
+Feature: pdata.useProtoPooling
+Enabled: false
+Stage: Alpha
+Description: When enabled, enable using local memory pools for underlying data that the pdata messages are pushed to.
+From Version: v0.133.0
+To Version: v<nil>
+otelcol-contrib version 0.167.0
+Feature: pdata.useProtoPooling
+Enabled: false
+Stage: Alpha
+Description: When enabled, enable using local memory pools for underlying data that the pdata messages are pushed to.
+From Version: v0.133.0
+To Version: v<nil>

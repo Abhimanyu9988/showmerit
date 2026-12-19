@@ -1,0 +1,2 @@
+===== BACKEND IS UP =====
+2026-12-17T15:57:34.895Z	error	internal/queue_sender.go:57	Exporting failed. Dropping data.	{"otelcol.component.id": "otlp", "otelcol.component.kind": "exporter", "otelcol.signal": "traces", "error": "not retryable error: Permanent error: rpc error: code = ResourceExhausted desc = grpc: received message after decompression larger than max 4194304", "dropped_items": 8200}

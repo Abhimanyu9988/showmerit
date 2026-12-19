@@ -23,11 +23,13 @@ I work a lot with the OpenTelemetry Collector in Kubernetes, and I reproduce pro
 
 Here is how it works, and how to build it yourself.
 
+*Updated 17 December 2026: KEDA 2.21.2 is a security release, and this lab installs 2.21.0. I tested that upgrade in a separate, free lab: [what changes, and the one setting that stops scaling](#keda-2212-upgrade-first-and-check-one-setting). The Splunk run below is unchanged.*
+
 > **TL;DR**
 > - **What you get:** an EKS Deployment whose replica count follows request latency, not CPU.
 > - **The trick:** the app exposes `app_request_latency_ms`, the Splunk OpenTelemetry Collector sends it to Splunk Observability Cloud, and KEDA feeds that value into an HPA.
 > - **The proof:** before, replicas stayed at `1`; after, they went `1 -> 5` under load and back to `1` after load stopped.
-> - **Time and cost:** the README estimates about `40` minutes and well under `1 USD`; my recorded reproduced-and-fixed run took `31.3` minutes.
+> - **Time and cost:** about `40` minutes and well under `1 USD`, my estimate from the README.
 
 ## Why CPU autoscaling misses this slow EKS service
 
@@ -106,6 +108,8 @@ This deploys the namespace, app, Service, and a load generator with 60 concurren
 
 The second script installs the Splunk OpenTelemetry Collector chart `0.163.1` and KEDA chart `2.21.0`. It also creates the Secret, TriggerAuthentication, and ScaledObject.
 
+`2.21.0` is the version of my recorded run. KEDA has since fixed three security problems in [2.21.2](https://github.com/kedacore/keda/releases/tag/v2.21.2), so change `--version 2.21.0` to `2.21.2` in `fix.sh` before you run it.
+
 ```bash
 bash reproduce.sh
 bash fix.sh
@@ -173,6 +177,45 @@ Summary: 1 -> 5 replicas in 48s under load; back to 1 in 72s after load stopped 
 
 That is the point of the lab: Kubernetes scaled on the symptom users feel, not on a resource that stayed quiet.
 
+## KEDA 2.21.2: upgrade first, and check one setting
+
+KEDA [2.21.2](https://github.com/kedacore/keda/releases/tag/v2.21.2) (December 2026) fixes three security advisories. One of the fixes changes which Secrets KEDA will read, and this lab keeps its Splunk token in a Secret. So I ran the upgrade from 2.21.0 to 2.21.2 on a throwaway kind cluster, twice, with three small apps that all scale on the same metric behind an API key ([run 50061588130](https://github.com/Abhimanyu9988/showmerit/actions/runs/50061588130), [lab](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/keda-2-21-2-upgrade-restricted-secrets)). The metric came from a small test server, not from Splunk.
+
+| Where the key lives | Default install, after the upgrade | `restrict.secret=true`, on 2.21.0 | `restrict.secret=true`, on 2.21.2 |
+|---|---|---|---|
+| TriggerAuthentication and Secret in the app's namespace (this lab) | scales | doesn't scale | doesn't scale |
+| TriggerAuthentication in the app's namespace, Secret in the `keda` namespace | doesn't scale, same as before | scales | **stops scaling** |
+| ClusterTriggerAuthentication, Secret in the `keda` namespace | scales | scales | scales |
+
+**On a default install, the setup in this article keeps working.** The app went from 3 to 6 replicas on 2.21.2 when I doubled the metric, with no change to the YAML.
+
+**With `permissions.operator.restrict.secret=true` in your Helm values, check before you upgrade.** In the middle row, `helm upgrade --wait` finished without an error and the pods kept running. But the ScaledObject went to `Ready=False` within about 30 seconds, and when the metric doubled, the app stayed at 3 replicas while the working one went to 6. I found the reason only in the KEDA operator's log:
+
+```text
+refusing to resolve secret for an authentication outside the cluster object namespace, use ClusterTriggerAuthentication instead
+```
+
+The event on the ScaledObject doesn't say that. It only says the scaler has no key (`apiKey is required when apiKey auth is enabled` in my test), which looks like a missing or wrong Secret.
+
+The fix is the one in the release notes: a `ClusterTriggerAuthentication`, with the Secret in the `keda` namespace.
+
+```yaml
+apiVersion: keda.sh/v1alpha1
+kind: ClusterTriggerAuthentication
+metadata:
+  name: splunk-observability-auth
+spec:
+  secretTargetRef:
+    - parameter: accessToken
+      name: splunk-observability
+      key: accessToken
+    - parameter: realm
+      name: splunk-observability
+      key: realm
+```
+
+In the ScaledObject, add `kind: ClusterTriggerAuthentication` under `authenticationRef`. In my test the stuck app went from 3 to 6 replicas after that one change. I tested it with the API key, not with a Splunk token.
+
 ## Use it for services where CPU is the wrong proxy
 
 - **I/O-bound APIs:** if your service waits on databases, downstream HTTP calls, or storage, latency may rise long before CPU does.
@@ -194,6 +237,8 @@ The lab cleanup removed the Helm releases and namespaces, and the final destroy 
 
 ## What I did not test
 
+- I did not rerun the Splunk part on KEDA 2.21.2. The upgrade test used KEDA's `metrics-api` scaler with an API key, on kind.
+- I did not test the other two fixes in KEDA 2.21.2 (MySQL connection strings, and your own TLS certificates).
 - I did not test scale-to-zero. This lab keeps `minReplicaCount: 1`.
 - I did not compare latency scaling against a CPU HPA on the same Deployment.
 - I did not deploy this with Argo CD. In a separate lab with a CPU HPA I looked at why [Argo CD shows Degraded after a healthy rollout](https://showmerit.com/abhimanyu/articles/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/).
@@ -217,6 +262,9 @@ Everything above runs from these files. Open any of them to copy it, or clone th
 ## Sources
 
 - [KEDA Splunk Observability scaler](https://keda.sh/docs/latest/scalers/splunk-observability/)
+- [KEDA 2.21.2 release notes](https://github.com/kedacore/keda/releases/tag/v2.21.2)
+- [KEDA docs: restrict Secret access](https://keda.sh/docs/2.21/operate/cluster/#restrict-secret-access)
+- [KEDA 2.21.2 upgrade lab and raw output](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/keda-2-21-2-upgrade-restricted-secrets)
 - [Lab code and raw output](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/eks-app-slow-cpu-fine-scale-on-splunk-latency-with-keda)
 
 Disclosure: I work at Splunk, part of Cisco. This is my personal writing; the post isn't sponsored or reviewed by my employer.

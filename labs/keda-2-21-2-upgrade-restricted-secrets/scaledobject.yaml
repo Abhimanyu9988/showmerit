@@ -1,0 +1,21 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: web
+spec:
+  scaleTargetRef: { name: web }
+  minReplicaCount: 1
+  maxReplicaCount: 10
+  pollingInterval: 15
+  triggers:
+    - type: metrics-api
+      metadata:
+        url: http://metrics.metrics.svc.cluster.local:8080/
+        valueLocation: value
+        targetValue: "10"
+        authMode: apiKey
+        method: header
+        keyParamName: X-API-Key
+      authenticationRef:
+        name: api-key
+        kind: __KIND__

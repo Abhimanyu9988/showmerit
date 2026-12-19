@@ -2,7 +2,7 @@
 title: 'What Is AI? Artificial Intelligence Explained Simply'
 question: What is AI?
 answer: AI (artificial intelligence) means a computer doing jobs that usually need a smart brain. Many AI systems learn from lots of examples, then use what they learned on new things.
-description: 'What is AI? A computer doing jobs that usually need a smart brain. How it learns from examples, three Google products where Google says it uses AI, how chatbots guess the next word, and why you should still double-check.'
+description: 'What is AI? A computer doing jobs that usually need a smart brain, like catching spam in Gmail. How it learns, how chatbots work, and why to double-check.'
 date: '2026-12-13'
 video: 1fbGZGWB9Rg
 video_title: What is AI? Explained Simply
@@ -17,6 +17,10 @@ sources:
 related:
 - claude-fable-5-2-vs-opus-sonnet-haiku-8-devops-tasks
 ---
+
+## What does AI mean, and what does AI do?
+
+AI stands for artificial intelligence. It does jobs that usually need a smart brain, such as catching spam in Gmail, giving traffic updates in Google Maps, or finding a photo in Google Photos by what's in it.
 
 ## How does AI learn?
 
@@ -33,3 +37,5 @@ Today's popular chatbots are built on large language models, which play a guessi
 ## Is AI always right?
 
 No. AI can sound very sure and still be wrong, so double-check anything important before you rely on it.
+
+Read next: [What is Claude Duet?](/explained/what-is-claude-duet/) and [What is GPT-6.3 Astra?](/explained/what-is-gpt-6-3-astra/)

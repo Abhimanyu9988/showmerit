@@ -5,10 +5,10 @@ name: join
 on:
   push:
     branches: [main]
-    paths: ["join/**", "deploy/join/**", "tools/join_*.py", ".github/workflows/join.yml"]
+    paths: ["join/**", "deploy/join/**", "tools/join_*.py", "tools/fix_alerts.py", "data/fix-alerts.json", ".github/workflows/join.yml"]
   pull_request:
-    paths: ["join/**", "deploy/join/**", "tools/join_*.py", ".github/workflows/join.yml"]
-  schedule: [{ cron: "41 6 * * *" }]   # after the site's daily refresh
+    paths: ["join/**", "deploy/join/**", "tools/join_*.py", "tools/fix_alerts.py", "data/fix-alerts.json", ".github/workflows/join.yml"]
+  schedule: [{ cron: "41 */6 * * *" }]   # 06:41 is after the site's daily refresh; a fix is looked for four times a day
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: join, cancel-in-progress: false }
@@ -24,6 +24,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python join/tests/test_app.py
       - run: python tests/test_join_alerts.py
+      - run: python tests/test_fix_alerts.py
       - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd  # v3.1.2
         with: { terraform_wrapper: false }
       - run: terraform -chdir=deploy/join init -backend=false && terraform -chdir=deploy/join validate
@@ -127,3 +128,7 @@ jobs:
         with: { role-to-assume: "${{ vars.JOIN_ROLE_ARN }}", aws-region: "${{ env.AWS_REGION }}" }
       - if: steps.ready.outputs.go == 'true'
         run: python tools/join_alerts.py showmerit-join "$ENDPOINT"
+      - if: "!cancelled() && steps.ready.outputs.go == 'true'"
+        name: Email people whose fix is out
+        run: python tools/fix_alerts.py showmerit-join "$ENDPOINT"
+        env: { GITHUB_TOKEN: "${{ github.token }}" }

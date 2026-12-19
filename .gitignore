@@ -2,3 +2,4 @@ _site/
 _preview/
 __pycache__/
 .share.html
+data/fix-status.json

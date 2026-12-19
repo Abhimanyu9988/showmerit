@@ -1,6 +1,6 @@
 ---
 title: '43 Seconds of "Degraded" on a Healthy Kubernetes Rollout: Argo CD 3.5.10 Shows It, Argo CD 3.4.16 Doesn''t'
-description: 'Argo CD shows Degraded after a healthy rollout? On 3.5.10 its HPA check did that in 3 of 3 rollouts, for 13 to 43 seconds. On 3.4.16 it was 0 of 3.'
+description: 'Argo CD shows Degraded after a healthy rollout? The fix is in 3.5.12 and 3.6.6. Same app, 3 rollouts: 3.5.10 went Degraded in 3 of 3, 3.5.12 in 0 of 3.'
 date: '2026-12-07'
 linkedin_date: '2026-12-07'
 author: Abhimanyu Bajaj
@@ -12,7 +12,7 @@ lab_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/argocd-app-wa
 evidence_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/evidence
 keep_share_image: true
 laptop_text: Makes a throwaway kind cluster with metrics-server, installs Argo CD 3.4.16, 3.5.10 and 3.6.4 one after
-  another, rolls the same Deployment three times on each, and deletes the cluster. Free, needs Docker, kind, kubectl, jq,
+  another, rolls the same Deployment three times on each, and deletes the cluster. Needs Docker, kind, kubectl, jq,
   curl and Python 3, and took about 40 minutes on a GitHub runner. No cloud account.
 linkedin: 'My deploy finished. Kubernetes said 1 of 1 pods ready.
 
@@ -64,17 +64,26 @@ I counted how often that happens. Same Deployment, same HorizontalPodAutoscaler 
 Argo CD versions, three rollouts each, two separate runs. **Argo CD 3.4.16 never showed it. Argo CD 3.5.10 showed it in
 every rollout, for 13 to 43 seconds.**
 
+**The fix is out: upgrade to 3.5.12 or newer, or to 3.6.6 or newer.** On 17 December I ran the same lab on the fixed
+releases, twice. 3.5.12, 3.5.13 and 3.6.7 went Degraded in none of their rollouts. 3.5.10, run next to them, still did
+in all of its rollouts.
+
+*Updated 17 December 2026: this article first said the fix was merged but not released. The first lab (3.4.16, 3.5.10,
+3.6.4) is unchanged below; the [new runs](#the-fix-on-3512-3513-and-367) have their own section.*
+
 That number is *not* downtime. The Deployment reported 1 of 1 pods ready in every Degraded sample. What turned red was
 Argo CD's opinion of the HPA, while the HPA briefly reported that it couldn't get its CPU metric
 (`FailedGetResourceMetric`).
 
 **TL;DR**
-- Tested: Argo CD **3.4.16**, **3.5.10** and **3.6.4** (tag commits dated 1 Dec 2026), Kubernetes 1.34.0 on kind,
+- **Fixed in 3.5.12 and 3.6.6.** Tested on 3.5.12, 3.5.13 and 3.6.7: Degraded in 0 rollouts, in both runs. The app shows
+  **Progressing** for those seconds instead.
+- First lab: Argo CD **3.4.16**, **3.5.10** and **3.6.4** (tag commits dated 1 Dec 2026), Kubernetes 1.34.0 on kind,
   metrics-server 0.9.1, a 1-replica nginx Deployment with a CPU HPA.
 - App went Degraded during a normal rollout: **0 of 3** on 3.4.16, **3 of 3** on 3.5.10, in **both runs**. On 3.6.4,
   in every rollout that could be counted (2 of 2, both runs; see below for the one that couldn't).
 - The HPA said `ScalingActive=False / FailedGetResourceMetric` during **every** rollout on **every** version, 3.4.16
-  included. Only 3.5 and 3.6 turn that into Degraded.
+  included. Only 3.5.10 and 3.6.4 turned that into Degraded.
 - `argocd app wait --health` passed after every 3.5.10 rollout (6 of 6). But on a *fresh install* of 3.5.10 it failed
   with "transitioned from Progressing to Degraded" in 2 of 2 runs. 3.4.16 installed Healthy in 2 of 2.
 - Cause: a one-loop change in Argo CD's HPA health check in 3.5. Fix: [PR 31114](https://github.com/argoproj/argo-cd/pull/31114)
@@ -157,13 +166,38 @@ part isn't proven here). 3.5 treats both the same.
 `FailedGet…Metric` reason now shows **Progressing** for the first 2 minutes after the condition changed, and only then
 **Degraded**. It was cherry-picked to 3.6 (PR 31434) and to 3.5 (PR 31435).
 
-The v3.5.10 and v3.6.4 tags point to commits dated 1 Dec, a day before the merge, so neither has it. As of 6 Dec there is
-no newer 3.5 or 3.6 tag.
+The v3.5.10 and v3.6.4 tags point to commits dated 1 Dec, a day before the merge, so neither has it. I read `health_hpa.go`
+at every later tag: 3.5.11, 3.5.12 and 3.5.13 have the 2-minute window, and so do 3.6.5, 3.6.6 and 3.6.7
+([list](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/evidence/fixed-releases-2026-12-17/run1/fix-in-tags.tsv)).
+The Argo CD maintainers name **3.5.12 and 3.6.6** as the first *published releases* with it; 3.5.11 and 3.6.5 are source tags
+([PR 31730](https://github.com/argoproj/argo-cd/pull/31730)).
+
+## The fix on 3.5.12, 3.5.13 and 3.6.7
+
+Same cluster setup, same app, same three rollouts, on two new GitHub runners on 17 December 2026
+([run 50047254820](https://github.com/Abhimanyu9988/showmerit/actions/runs/50047254820)). 3.5.10 ran first, to check that the
+problem still shows up.
+
+| | 3.5.10 | 3.5.12 | 3.5.13 | 3.6.7 (rollouts 2 and 3) |
+| --- | --- | --- | --- | --- |
+| App went Degraded during a rollout | 3 of 3, 3 of 3 | 0 of 3, 0 of 3 | 0 of 3, 0 of 3 | 0 of 2, 0 of 2 |
+| HPA `ScalingActive=False` during the rollout | 3 of 3, 3 of 3 | 3 of 3, 3 of 3 | 3 of 3, 3 of 3 | 2 of 2, 2 of 2 |
+| What Argo CD showed in those seconds | Degraded, 13 to 28 s | Progressing, 13 to 28 s | Progressing, 13 to 43 s | Progressing, 13 to 28 s |
+| `argocd app wait --health` after a rollout | passed 3 of 3, 3 of 3 | passed 3 of 3, 3 of 3 | passed 3 of 3, 3 of 3 | passed 2 of 2, 2 of 2 |
+| First install, `argocd app wait --health` | failed: "Progressing to Degraded", 2 of 2 | Healthy, 2 of 2 | Healthy, 2 of 2 | didn't sync in 300 s, 2 of 2 |
+
+Two things to know before you upgrade:
+
+- **The HPA still can't read its metric for a moment.** The fix changes what Argo CD calls it. The app still leaves Healthy
+  for 13 to 43 seconds after a rollout, now as Progressing. A check that insists on Healthy has to wait that long.
+- **A metric that stays broken still turns the app Degraded,** after 2 minutes. That's how the code reads; I didn't break
+  metrics-server to time it.
 
 ## What you can do now
 
-- **Upgrade when the fix ships.** Look for PR 31114 in the release notes, or its cherry-picks: PR 31435 for 3.5.x, PR 31434 for 3.6.x.
-- **If you alert on Degraded, give it time.** Only alert when an app stays Degraded for more than 2 minutes, the same
+- **Upgrade.** 3.5.12 or newer, or 3.6.6 or newer. On 17 December the newest tags were 3.5.13 and 3.6.7, and neither went Degraded
+  during a rollout here.
+- **Can't upgrade yet, and you alert on Degraded?** Only alert when an app stays Degraded for more than 2 minutes, the same
   window the upstream fix uses. In this lab no Degraded window lasted longer than 43 seconds, across all four configs (the longest outside 3.5.10 was 30.1 s). (Not tested with Argo CD
   Notifications here.)
 - **Know what your deploy gate sees.** `argocd app wait --health` passed after every 3.5.10 rollout but failed on every
@@ -174,13 +208,17 @@ no newer 3.5 or 3.6 tag.
 
 In this lab it was the HPA. Right after a rollout the HPA reported `ScalingActive=False / FailedGetResourceMetric` for a moment. Argo CD 3.5.10 turned that into Degraded for 13 to 43 seconds while the Deployment said 1 of 1 pods ready. Argo CD 3.4.16 saw the same HPA report and stayed Healthy.
 
+## Which Argo CD version fixes the HPA Degraded status?
+
+3.5.12 and 3.6.6 are the first published releases with the fix. In this lab 3.5.12, 3.5.13 and 3.6.7 never went Degraded during a rollout; they showed Progressing for 13 to 43 seconds instead.
+
 ## How long should an Argo CD app stay Degraded before I alert on it?
 
 More than 2 minutes, the same window the upstream fix uses. No Degraded window in this lab lasted longer than 43 seconds. I didn't test that with Argo CD Notifications.
 
 ## Does argocd app wait fail because of a Degraded HPA?
 
-It depends on when it runs. On 3.5.10, `argocd app wait --health` passed after 6 of 6 rollouts, and on a fresh install it failed in 2 of 2 runs with "transitioned from Progressing to Degraded".
+It depends on when it runs. On 3.5.10, `argocd app wait --health` passed after 6 of 6 rollouts, and on a fresh install it failed in 2 of 2 runs with "transitioned from Progressing to Degraded". On 3.5.12 and 3.5.13 the fresh install passed in 2 of 2 runs.
 
 ## Try it yourself
 
@@ -192,13 +230,16 @@ bash check.sh
 
 Needs Docker, kind, kubectl, jq, curl and Python 3. Your results land in `evidence/local/`: `run.log`, `results.tsv` and one
 `timeline-<config>.tsv` per version. To test only one version: `CONFIGS="v3.5.10:app" bash check.sh`.
+For the 17 December runs: `CONFIGS="v3.5.10:app v3.5.12:app v3.5.13:app v3.6.7:app" bash check.sh`. `bash fix-in-tags.sh` lists
+which tags have the fix, without a cluster.
 
 ## What I didn't get a clean answer on
 
 - **The first rollout on 3.6.4.** In both runs, the first sync on 3.6.4 left the app OutOfSync and Missing after 300 s
   ([first-sync file](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/evidence/run1/first-sync-v3.6.4-app.txt)).
   The first "rollout" was really the install, and that's the one where `argocd app wait` failed. I left it out of the
-  3.6.4 counts. Why the first sync didn't finish is still open.
+  3.6.4 counts. 3.6.7 did the same in both of its runs, so I left out its first rollout too. Why the first sync doesn't
+  finish is still open.
 - **`minReadySeconds: 60` as a workaround.** The lab also ran a fourth config with it. Its rollouts 2 and 3 show no
   Degraded, but the watcher never saw a second pod (`x/2`), which a 60-second rollout would show. So those rollouts
   most likely didn't change the Deployment at all, and the config says nothing either way.
@@ -210,18 +251,21 @@ Needs Docker, kind, kubectl, jq, curl and Python 3. Your results land in `eviden
 - [`README.md`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/README.md)
 - [`check.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/check.sh)
 - [`run.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/run.sh)
+- [`fix-in-tags.sh`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/fix-in-tags.sh)
 - [`kind.yaml`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/kind.yaml)
 - [`app/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/app) and
   [`app-minready/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/app-minready)
-- [`evidence/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/evidence): the raw output of both runs
+- [`evidence/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/evidence): the raw output of the first two runs, and
+  [`fixed-releases-2026-12-17/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/evidence/fixed-releases-2026-12-17): the two runs on the fixed releases
 
 ## Sources
 
 - [argoproj/argo-cd PR 31114: grace window for transient HPA metric failures](https://github.com/argoproj/argo-cd/pull/31114)
 - [argoproj/argo-cd issue 31044](https://github.com/argoproj/argo-cd/issues/31044)
+- [argoproj/argo-cd PR 31730: which releases have the grace window](https://github.com/argoproj/argo-cd/pull/31730)
 - [`health_hpa.go` in Argo CD v3.4.16](https://github.com/argoproj/argo-cd/blob/v3.4.16/gitops-engine/pkg/health/health_hpa.go) and [v3.5.10](https://github.com/argoproj/argo-cd/blob/v3.5.10/gitops-engine/pkg/health/health_hpa.go)
-- [Kubernetes: Horizontal Pod Autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)
+- [Kubernetes: Horizontal Pod Autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)
 - [metrics-server](https://github.com/kubernetes-sigs/metrics-server)
 
 ---
-_I reproduced this on two GitHub-hosted runners. The lab code and raw output are in the repo. Drafted with AI assistance and reviewed by me._
+_I reproduced this on GitHub-hosted runners, twice per lab. The lab code and raw output are in the repo. Drafted with AI assistance and reviewed by me._

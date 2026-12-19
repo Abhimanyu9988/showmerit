@@ -1,0 +1,43 @@
+== argocd app get after the first sync (v3.5.10-app)
+Name:               argocd/web
+Project:            default
+Server:             https://kubernetes.default.svc
+Namespace:          web
+URL:                http://localhost:43851/applications/web
+Source:
+- Repo:             https://github.com/Abhimanyu9988/showmerit
+  Target:           recheck-argocd-hpa-fix
+  Path:             labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/app
+SyncWindow:         Sync Allowed
+Sync Policy:        Manual
+Sync Status:        Synced to recheck-argocd-hpa-fix (36845ca)
+Health Status:      Degraded
+
+GROUP        KIND                     NAMESPACE  NAME  STATUS   HEALTH    HOOK  MESSAGE
+             Namespace                           web   Running  Synced          namespace/web created
+apps         Deployment               web        web   Synced   Healthy         deployment.apps/web created
+autoscaling  HorizontalPodAutoscaler  web        web   Synced   Degraded        horizontalpodautoscaler.autoscaling/web created
+
+== Application status.sync, status.health, status.conditions
+{
+  "sync": {
+    "comparedTo": {
+      "destination": {
+        "namespace": "web",
+        "server": "https://kubernetes.default.svc"
+      },
+      "source": {
+        "path": "labs/argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded/app",
+        "repoURL": "https://github.com/Abhimanyu9988/showmerit",
+        "targetRevision": "recheck-argocd-hpa-fix"
+      }
+    },
+    "revision": "36845caafed40894a7baf7bb940c28a035129873",
+    "status": "Synced"
+  },
+  "health": {
+    "lastTransitionTime": "2026-12-17T11:59:32Z",
+    "status": "Degraded"
+  },
+  "conditions": null
+}

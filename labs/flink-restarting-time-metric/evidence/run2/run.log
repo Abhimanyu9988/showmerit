@@ -1,0 +1,106 @@
+== 1. Which release accepts flink.job.restarting.time
+0.165.0 refused: Error: failed to get config: cannot unmarshal the configuration: decoding failed due to the following error(s):  'receivers' error reading configuration for "flink_metrics": decoding failed due to the following error(s):  'metrics' has invalid keys: flink.job.restarting.time 
+0.166.0 refused: Error: failed to get config: cannot unmarshal the configuration: decoding failed due to the following error(s):  'receivers' error reading configuration for "flink_metrics": decoding failed due to the following error(s):  'metrics' has invalid keys: flink.job.restarting.time 
+0.167.0 accepted
+== 2. Flink 1.20, TOTAL_TIME on
+Unable to find image 'flink:1.20-java17' locally
+1.20-java17: Pulling from library/flink
+756b3314eb2d: Pulling fs layer
+e673e7b84c19: Pulling fs layer
+03a119f84f61: Pulling fs layer
+ac700408aa47: Pulling fs layer
+0e298c33f508: Pulling fs layer
+b194208270cd: Pulling fs layer
+1f9edf0135ec: Pulling fs layer
+c9d5474fbbdf: Pulling fs layer
+f39191638c34: Pulling fs layer
+e9fde0b13b7f: Pulling fs layer
+f73c2e05602a: Pulling fs layer
+e673e7b84c19: Download complete
+f73c2e05602a: Download complete
+ac700408aa47: Download complete
+0e298c33f508: Download complete
+1f9edf0135ec: Download complete
+fac770fcd8fa: Download complete
+756b3314eb2d: Download complete
+b194208270cd: Download complete
+035db5a546ed: Download complete
+c9d5474fbbdf: Download complete
+03a119f84f61: Download complete
+f39191638c34: Download complete
+c9d5474fbbdf: Pull complete
+03a119f84f61: Pull complete
+e673e7b84c19: Pull complete
+f73c2e05602a: Pull complete
+f39191638c34: Pull complete
+ac700408aa47: Pull complete
+0e298c33f508: Pull complete
+1f9edf0135ec: Pull complete
+b194208270cd: Pull complete
+e9fde0b13b7f: Download complete
+756b3314eb2d: Pull complete
+e9fde0b13b7f: Pull complete
+Digest: sha256:f2d7d9cdf625dfa94b068f2357c2473c02ca0d240611d673ca2ec6b587b111ba
+Status: Downloaded newer image for flink:1.20-java17
+flink 1.20.6, setting: metrics.job.status.enable: [CURRENT_TIME, TOTAL_TIME]
+receiver sent flink.job.restarting.time: 24 points, unit/type/monotonic/temporality: ('ms', 'sum', True, 2) | scrapes (restart count points): 24
+loss  how   left RUNNING after  RESTARTING by the log  REST total +  receiver +  restarts +  seconds REST state said RESTARTING  10 s scrapes inside RESTARTING
+1	stop	0.1 s	5.01 + 5.00 s	5010 ms	5010 ms	1	3	2
+2	stop	-	 s	5002 ms	5002 ms	1	6	0
+3	stop	0.1 s	5.00 s	5002 ms	5002 ms	1	3	0
+4	kill	12.2 s	5.00 s	5003 ms	5003 ms	1	6	1
+end: REST restartingTimeTotal 20017 ms | receiver's last point 20017 ms | sum of the log's stretches 20016 ms
+== 3. Flink 1.20, default
+flink 1.20.6, setting: none
+receiver sent flink.job.restarting.time: 0 points, unit/type/monotonic/temporality: None | scrapes (restart count points): 24
+loss  how   left RUNNING after  RESTARTING by the log  REST total +  receiver +  restarts +  seconds REST state said RESTARTING  10 s scrapes inside RESTARTING
+1	stop	0.1 s	5.01 s	None ms	None ms	1	3	1
+2	stop	0.1 s	5.00 s	None ms	None ms	1	6	1
+3	stop	0.1 s	5.00 s	None ms	None ms	1	3	0
+4	kill	12.7 s	5.00 s	None ms	None ms	1	6	1
+end: restartingTimeTotal in Flink's REST API: absent | receiver points: 0
+== 4. newest Flink, TOTAL_TIME on
+Unable to find image 'flink:java17' locally
+java17: Pulling from library/flink
+f3ee4405f7ac: Pulling fs layer
+497d04c49a94: Pulling fs layer
+bb8f51e5e395: Pulling fs layer
+a2b64facb286: Pulling fs layer
+e50bf82e5869: Pulling fs layer
+3d39d4a42127: Pulling fs layer
+973cd1c1109b: Pulling fs layer
+4cc50738230a: Pulling fs layer
+478c6ddb9f36: Pulling fs layer
+ad9ef4ca83ea: Pulling fs layer
+478c6ddb9f36: Download complete
+ad9ef4ca83ea: Download complete
+a2b64facb286: Download complete
+3d39d4a42127: Download complete
+f3ee4405f7ac: Download complete
+e50bf82e5869: Download complete
+bb8f51e5e395: Download complete
+973cd1c1109b: Download complete
+d93f15d093c1: Download complete
+ac7fff25ebc2: Download complete
+4cc50738230a: Download complete
+973cd1c1109b: Pull complete
+bb8f51e5e395: Pull complete
+478c6ddb9f36: Pull complete
+4cc50738230a: Pull complete
+a2b64facb286: Pull complete
+3d39d4a42127: Pull complete
+f3ee4405f7ac: Pull complete
+e50bf82e5869: Pull complete
+497d04c49a94: Download complete
+497d04c49a94: Pull complete
+ad9ef4ca83ea: Pull complete
+Digest: sha256:d2241f443a23b2283a8e95286cc604f48a6d6e3d721157c65f758e49d321bf11
+Status: Downloaded newer image for flink:java17
+flink 2.3.1, setting: metrics.job.status.enable: [CURRENT_TIME, TOTAL_TIME]
+receiver sent flink.job.restarting.time: 24 points, unit/type/monotonic/temporality: ('ms', 'sum', True, 2) | scrapes (restart count points): 24
+loss  how   left RUNNING after  RESTARTING by the log  REST total +  receiver +  restarts +  seconds REST state said RESTARTING  10 s scrapes inside RESTARTING
+1	stop	0.1 s	5.01 s	5013 ms	5013 ms	1	3	1
+2	stop	0.1 s	5.00 s	5004 ms	5004 ms	1	6	1
+3	stop	0.1 s	5.00 s	5003 ms	5003 ms	1	3	0
+4	kill	12.6 s	5.00 s	5002 ms	5002 ms	1	6	0
+end: REST restartingTimeTotal 20022 ms | receiver's last point 20022 ms | sum of the log's stretches 20021 ms

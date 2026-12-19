@@ -1,0 +1,13 @@
+median startup, seconds
+  cpus=all none=1.88 2.33.1=4.92 2.34.0=4.81
+  cpus=1 none=6.07 2.33.1=15.72 2.34.0=15.26
+  cpus=0.5 none=12.77 2.33.1=31.44 2.34.0=32.57
+errors in all rounds: 0 | jar unchanged: True
+  agent 2.33.1: orders memory added, MiB, round 1 and 2: 167.7 170.9
+  agent 2.33.1: inventory memory added, MiB, round 1 and 2: 154.1 170.0
+  agent 2.33.1 round 1: spans per request (spans: requests): {4: 1777, 6: 1} | metric names: 25
+  agent 2.33.1 round 2: spans per request (spans: requests): {4: 1777, 6: 1} | metric names: 25
+  agent 2.34.0: orders memory added, MiB, round 1 and 2: 160.9 160.0
+  agent 2.34.0: inventory memory added, MiB, round 1 and 2: 155.2 181.1
+  agent 2.34.0 round 1: spans per request (spans: requests): {4: 1778, 6: 1} | metric names: 25
+  agent 2.34.0 round 2: spans per request (spans: requests): {4: 1778, 6: 1} | metric names: 25

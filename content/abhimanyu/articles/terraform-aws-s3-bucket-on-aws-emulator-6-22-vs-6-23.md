@@ -52,6 +52,10 @@ linkedin: 'My Terraform test made an S3 bucket. Then it failed anyway.
 
 
   #Terraform #AWS #DevOps #InfrastructureAsCode #showmerit'
+fix_alert:
+  bug: https://github.com/aws/aws-emulator/issues/56
+  name: "aws_s3_bucket fails on AWS Emulator with Terraform AWS provider 6.23.0 and later"
+  product: AWS Emulator
 ---
 
 You write a Terraform test, point it at an AWS emulator so it costs nothing, and run `terraform apply`. The S3 bucket
