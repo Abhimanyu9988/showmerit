@@ -29,6 +29,7 @@ guestbook() {  # steps 6 and 7
   run "$1.6a" 'kubectl config set-context --current --namespace=argocd'
   run "$1.6b" 'argocd app create guestbook --repo https://github.com/argoproj/argocd-example-apps.git --path guestbook --dest-server https://kubernetes.default.svc --dest-namespace default'
   note "$1.6" 'argocd app create' $RC 'creates the example guestbook application' "exit $RC"
+  sleep 10 # [ours] let Argo CD compare once; asked in the same second, the status lines were still empty (run 1)
   run "$1.7a" 'argocd app get guestbook'
   J=$(argocd app get guestbook -o json 2>/dev/null)
   note "$1.7a" 'argocd app get (before sync)' $RC 'OutOfSync, Missing' "$(jq -r '.status.sync.status+", "+.status.health.status' <<<"$J")"
@@ -45,6 +46,30 @@ echo "guide: https://argo-cd.readthedocs.io/en/stable/getting_started/"; echo "r
 echo "same as the stable file now? $(curl -fsSL https://raw.githubusercontent.com/argoproj/argo-cd/stable/docs/getting_started.md | cmp -s - guide-as-read/getting_started.md && echo yes || echo NO); stable VERSION now: $(curl -fsSL https://raw.githubusercontent.com/argoproj/argo-cd/stable/VERSION)"
 echo "run started $(date -u +%FT%TZ)"
 { kind version; kubectl version --client; docker version --format 'docker {{.Server.Version}}'; uname -m; } 2>&1 | tee "$OUT/versions.txt"
+
+[ -f rerun.env ] && . ./rerun.env
+if [ -n "${NOTE_ONLY:-}" ]; then
+echo; echo '######## NOTE ONLY: step 1, then step 4 the way its note says, nothing of ours in the login commands, CLI from Homebrew'
+cluster; kubectl version | tee -a "$OUT/versions.txt"; install_argocd N
+run N.1c 'kubectl config set-context --current --namespace=argocd'
+BREW=$(command -v brew || echo /home/linuxbrew/.linuxbrew/bin/brew); run N.2 "$BREW install argocd"; export PATH="$($BREW --prefix)/bin:$PATH"; hash -r
+command -v argocd; argocd version --client --short | tee -a "$OUT/versions.txt"; ready
+P=$(argocd admin initial-password -n argocd | head -1); echo "s|$P|<initial-password>|g" >> /tmp/mask.sed; export PW="$P" NEWPW="Guide-check-$RANDOM$RANDOM"; echo "s|$NEWPW|<new-password>|g" >> /tmp/mask.sed
+SVC=$(kubectl get svc argocd-server -n argocd -o jsonpath='{.spec.clusterIP}')
+n=0; for s in "" localhost:8080 argocd-server "$SVC"; do n=$((n+1))
+  ask "N.4flag$n" "argocd login${s:+ $s} --port-forward-namespace argocd"; note "N.4flag$n" "argocd login ${s:-(no server)} --port-forward-namespace argocd" $RC 'the CLI reaches the server by port forwarding' "exit $RC"
+  export ARGOCD_OPTS='--port-forward-namespace argocd'; ask "N.4env$n" "argocd login${s:+ $s}"; unset ARGOCD_OPTS; note "N.4env$n" "ARGOCD_OPTS set, argocd login ${s:-(no server)}" $RC 'the CLI reaches the server by port forwarding' "exit $RC"
+done
+echo '[ours] way past it: --port-forward as well, with and without --insecure'
+ask N.W1 'argocd login --port-forward --port-forward-namespace argocd'; note N.W1 'argocd login --port-forward --port-forward-namespace argocd' $RC '(not in the guide)' "exit $RC"
+ask N.W2 'argocd login --port-forward --port-forward-namespace argocd --insecure'; note N.W2 'the same with --insecure' $RC '(not in the guide)' "exit $RC"
+echo "then the note's own setting for the commands after login"
+export ARGOCD_OPTS='--port-forward-namespace argocd'
+ask N.4c 'argocd account update-password'; note N.4c 'ARGOCD_OPTS as in the note, argocd account update-password' $RC 'changes the password' "exit $RC"
+run N.6 'argocd app create guestbook --repo https://github.com/argoproj/argocd-example-apps.git --path guestbook --dest-server https://kubernetes.default.svc --dest-namespace default'; sleep 10
+run N.7 'argocd app get guestbook'; note N.7 'app create and get with ARGOCD_OPTS as in the note' $RC 'OutOfSync, Missing' "$(argocd app get guestbook -o json 2>/dev/null | jq -r '.status.sync.status+", "+.status.health.status')"
+echo; echo '## summary'; cat "$OUT/steps.tsv"; echo "LAB COMPLETE $(date -u +%FT%TZ)"; kind delete cluster; sleep 2; exit 0
+fi
 
 echo; echo '######## ROUTE A: steps 1 to 7, port forwarding'
 cluster; kubectl version | tee -a "$OUT/versions.txt"

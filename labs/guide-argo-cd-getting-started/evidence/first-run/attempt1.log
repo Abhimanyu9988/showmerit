@@ -1,0 +1,1465 @@
+guide: https://argo-cd.readthedocs.io/en/stable/getting_started/
+read: 2026-12-19, argoproj/argo-cd stable (VERSION 3.6.7), file blob c6da77455cdb3b6fb857bbe3797529c8223aeb4b
+same as the stable file now? yes; stable VERSION now: 3.6.7
+run started 2026-12-19T05:59:14Z
+kind v0.33.0 go1.26.7 linux/amd64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+docker 29.4.2
+x86_64
+
+######## ROUTE A: steps 1 to 7, port forwarding
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Have a nice day! 👋
+node/kind-control-plane condition met
+deployment.apps/coredns condition met
+Warning: version difference between client (1.34) and server (1.37) exceeds the supported minor version skew of +/-1
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.37.0
+
+## step A.1a (05:59:57)
+$ kubectl create namespace argocd
+namespace/argocd created
+[exit 0]
+
+## step A.1b (05:59:57)
+$ kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/applicationsets.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io serverside-applied
+serviceaccount/argocd-application-controller serverside-applied
+serviceaccount/argocd-applicationset-controller serverside-applied
+serviceaccount/argocd-dex-server serverside-applied
+serviceaccount/argocd-notifications-controller serverside-applied
+serviceaccount/argocd-redis serverside-applied
+serviceaccount/argocd-repo-server serverside-applied
+serviceaccount/argocd-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-redis serverside-applied
+role.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-redis serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+configmap/argocd-cm serverside-applied
+configmap/argocd-cmd-params-cm serverside-applied
+configmap/argocd-gpg-keys-cm serverside-applied
+configmap/argocd-notifications-cm serverside-applied
+configmap/argocd-rbac-cm serverside-applied
+configmap/argocd-ssh-known-hosts-cm serverside-applied
+configmap/argocd-tls-certs-cm serverside-applied
+secret/argocd-notifications-secret serverside-applied
+secret/argocd-secret serverside-applied
+service/argocd-application-controller serverside-applied
+service/argocd-applicationset-controller serverside-applied
+service/argocd-dex-server serverside-applied
+service/argocd-metrics serverside-applied
+service/argocd-notifications-controller-metrics serverside-applied
+service/argocd-redis serverside-applied
+service/argocd-repo-server serverside-applied
+service/argocd-server serverside-applied
+service/argocd-server-metrics serverside-applied
+deployment.apps/argocd-applicationset-controller serverside-applied
+deployment.apps/argocd-dex-server serverside-applied
+deployment.apps/argocd-notifications-controller serverside-applied
+deployment.apps/argocd-redis serverside-applied
+deployment.apps/argocd-repo-server serverside-applied
+deployment.apps/argocd-server serverside-applied
+statefulset.apps/argocd-application-controller serverside-applied
+networkpolicy.networking.k8s.io/argocd-application-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-applicationset-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-dex-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-notifications-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-redis-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-repo-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-server-network-policy serverside-applied
+[exit 0]
+-> guide says: a new argocd namespace with all Argo CD services
+-> happened:   exit 0, image quay.io/argoproj/argocd:v3.6.7
+
+## step A.1c (05:59:59)
+$ kubectl config set-context --current --namespace=argocd
+Context "kind-kind" modified.
+[exit 0]
+
+## step A.2: both ways the guide names
+
+## step A.2brew (05:59:59)
+$ /home/linuxbrew/.linuxbrew/bin/brew install argocd
+[32m==>[0m [1mDownloading Homebrew API data[0m
+✔︎ JSON API packages.x86_64_linux.jws.json
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest argocd (3.6.7)
+[32m==>[0m [1mFetching downloads for: [32margocd[39m[0m
+##[warning]Landlock ABI 10 or later is required to deny all network access; found ABI 8. Applying the network restrictions supported by this kernel.
+✔︎ Bottle argocd (3.6.7)
+[34m==>[0m [1mPouring argocd--3.6.7.x86_64_linux.bottle.tar.gz[0m
+🍺  /home/linuxbrew/.linuxbrew/Cellar/argocd/3.6.7: 10 files, 284MB
+[32m==>[0m [1mCaveats[0m
+Bash completion has been installed to:
+  /home/linuxbrew/.linuxbrew/etc/bash_completion.d
+[exit 0]
+-> guide says: the argocd CLI
+-> happened:   argocd: v3.6.7
+
+## step A.2curl (06:00:15)
+$ curl -sSL -o argocd-linux-amd64 https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
+sudo install -m 555 argocd-linux-amd64 /usr/local/bin/argocd
+rm argocd-linux-amd64
+[exit 0]
+-> guide says: the latest argocd CLI
+-> happened:   argocd: v3.6.7+803c55c
+curl: argocd: v3.6.7+803c55c; brew: argocd: v3.6.7
+[ours] wait for Argo CD; pods when we got here:
+argocd-application-controller-0                     0/1   Running           0     18s
+argocd-applicationset-controller-66bb86dc56-dpn78   1/1   Running           0     18s
+argocd-dex-server-6b9fc4dcb5-jjhlz                  0/1   PodInitializing   0     18s
+argocd-notifications-controller-b9879b4f4-825ts     1/1   Running           0     18s
+argocd-redis-858d85dc4f-2dd5x                       0/1   PodInitializing   0     18s
+argocd-repo-server-bbbd46774-bn6l5                  0/1   PodInitializing   0     18s
+argocd-server-5d696b767d-gdbnk                      0/1   Running           0     18s
+deployment.apps/argocd-applicationset-controller condition met
+deployment.apps/argocd-dex-server condition met
+deployment.apps/argocd-notifications-controller condition met
+deployment.apps/argocd-redis condition met
+deployment.apps/argocd-repo-server condition met
+deployment.apps/argocd-server condition met
+partitioned roll out complete: 1 new pods have been updated...
+
+## step A.3pf (06:00:42)
+$ kubectl port-forward svc/argocd-server -n argocd 8080:443 > /tmp/pf.log 2>&1 &
+[exit 0]
+-> guide says: the API server can be accessed using https://localhost:8080
+-> happened:   HTTP 200
+
+## step A.4a (06:00:47)
+$ argocd admin initial-password -n argocd
+<initial-password>
+
+ This password must be only used for first time login. We strongly recommend you update the password using `argocd account update-password`.
+[exit 0]
+-> guide says: prints the initial admin password
+-> happened:   a 16-character password
+
+## step A.4b (06:00:47)
+$ argocd login localhost:8080 --insecure
+Username: admin
+Password: 
+'admin:login' logged in successfully
+Context 'localhost:8080' updated
+[exit 0]
+-> guide says: log in as admin with that password
+-> happened:   exit 0, user: Username: admin
+
+## step A.4c (06:00:48)
+$ argocd account update-password
+*** Enter password of currently logged in user (admin): 
+*** Enter new password for user admin: 
+*** Confirm new password for user admin: 
+Password updated
+Context 'localhost:8080' updated
+[exit 0]
+-> guide says: changes the password
+-> happened:   exit 0
+
+## step A.4d (06:00:50)
+$ kubectl delete secret argocd-initial-admin-secret -n argocd
+secret "argocd-initial-admin-secret" deleted from argocd namespace
+[exit 0]
+
+## step A.4e (06:00:50)
+$ argocd login localhost:8080 --insecure
+Username: admin
+Password: 
+'admin:login' logged in successfully
+Context 'localhost:8080' updated
+[exit 0]
+-> guide says: the secret can safely be deleted
+-> happened:   exit 0
+
+## [ours] a second kind cluster to register, reachable from the first by its Docker address
+Creating cluster "external" ...
+ • Ensuring node image (kindest/node:v1.34.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-external"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-external --kubeconfig ext.yaml
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+Cluster "kind-external" set.
+
+## step A.5a (06:01:15)
+$ kubectl config get-contexts -o name
+kind-external
+kind-kind
+[exit 0]
+
+## step A.5b (06:01:15)
+$ argocd cluster add kind-external
+WARNING: This will create a service account `argocd-manager` on the cluster referenced by context `kind-external` with full cluster level privileges. Do you want to continue [y/N]? y
+{"level":"info","msg":"ServiceAccount \"argocd-manager\" created in namespace \"kube-system\"","time":"2026-12-19T06:01:15Z"}
+{"level":"info","msg":"ClusterRole \"argocd-manager-role\" created","time":"2026-12-19T06:01:15Z"}
+{"level":"info","msg":"ClusterRoleBinding \"argocd-manager-role-binding\" created","time":"2026-12-19T06:01:15Z"}
+{"level":"info","msg":"Created bearer token secret \"argocd-manager-long-lived-token\" for ServiceAccount \"argocd-manager\"","time":"2026-12-19T06:01:15Z"}
+Cluster 'https://172.18.0.3:6443' added
+[exit 0]
+-> guide says: registers the cluster, adds the argocd-manager ServiceAccount
+-> happened:   exit 0, serviceaccount/argocd-manager
+[ours] deploy the same example app to it
+application 'guestbook-ext' created
+-> guide says: (not in the guide)
+-> happened:   guestbook-ui 1/1 1 1 24s
+[ours] for information: the same command with the context of the cluster Argo CD runs in
+
+## step A.5x (06:01:42)
+$ argocd cluster add kind-kind
+WARNING: This will create a service account `argocd-manager` on the cluster referenced by context `kind-kind` with full cluster level privileges. Do you want to continue [y/N]? y
+{"level":"info","msg":"ServiceAccount \"argocd-manager\" created in namespace \"kube-system\"","time":"2026-12-19T06:01:42Z"}
+{"level":"info","msg":"ClusterRole \"argocd-manager-role\" created","time":"2026-12-19T06:01:42Z"}
+{"level":"info","msg":"ClusterRoleBinding \"argocd-manager-role-binding\" created","time":"2026-12-19T06:01:42Z"}
+{"level":"info","msg":"Created bearer token secret \"argocd-manager-long-lived-token\" for ServiceAccount \"argocd-manager\"","time":"2026-12-19T06:01:42Z"}
+{"level":"fatal","msg":"rpc error: code = Unknown desc = error getting server version: failed to get server version: Get \"https://127.0.0.1:39619/version?timeout=32s\": dial tcp 127.0.0.1:39619: connect: connection refused","time":"2026-12-19T06:01:42Z"}
+[exit 20]
+
+## step A.6a (06:01:42)
+$ kubectl config set-context --current --namespace=argocd
+Context "kind-kind" modified.
+[exit 0]
+
+## step A.6b (06:01:42)
+$ argocd app create guestbook --repo https://github.com/argoproj/argocd-example-apps.git --path guestbook --dest-server https://kubernetes.default.svc --dest-namespace default
+application 'guestbook' created
+[exit 0]
+-> guide says: creates the example guestbook application
+-> happened:   exit 0
+
+## step A.7a (06:01:43)
+$ argocd app get guestbook
+Name:               argocd/guestbook
+Project:            default
+Server:             https://kubernetes.default.svc
+Namespace:          default
+URL:                https://localhost:8080/applications/guestbook
+Source:
+- Repo:             https://github.com/argoproj/argocd-example-apps.git
+  Target:           
+  Path:             guestbook
+SyncWindow:         Sync Allowed
+Sync Policy:        Manual
+Sync Status:        
+Health Status:      
+[exit 0]
+-> guide says: OutOfSync, Missing
+-> happened:   , 
+
+## step A.7b (06:01:43)
+$ argocd app sync guestbook
+TIMESTAMP  GROUP        KIND   NAMESPACE                  NAME    STATUS   HEALTH        HOOK  MESSAGE
+2026-12-19T06:01:43+00:00   apps  Deployment     default          guestbook-ui   Running   Synced              deployment.apps/guestbook-ui created
+2026-12-19T06:01:43+00:00            Service     default          guestbook-ui   Running   Synced              service/guestbook-ui created
+
+Name:               argocd/guestbook
+Project:            default
+Server:             https://kubernetes.default.svc
+Namespace:          default
+URL:                https://localhost:8080/applications/guestbook
+Source:
+- Repo:             https://github.com/argoproj/argocd-example-apps.git
+  Target:           
+  Path:             guestbook
+SyncWindow:         Sync Allowed
+Sync Policy:        Manual
+Sync Status:        Synced to  (8088f4c)
+Health Status:      Progressing
+
+Operation:          Sync
+Sync Revision:      8088f4c0d970abb09e250248cc97e35623447cb5
+Phase:              Succeeded
+Start:              2026-12-19 06:01:43 +0000 UTC
+Finished:           2026-12-19 06:01:43 +0000 UTC
+Duration:           0s
+Message:            successfully synced (all tasks run)
+
+GROUP  KIND        NAMESPACE  NAME          STATUS  HEALTH       HOOK  MESSAGE
+       Service     default    guestbook-ui  Synced  Healthy            service/guestbook-ui created
+apps   Deployment  default    guestbook-ui  Synced  Progressing        deployment.apps/guestbook-ui created
+[exit 0]
+[ours] wait for the app to be healthy
+[exit 0]
+-> guide says: the guestbook app is now running
+-> happened:   Synced, Healthy; page HTTP 200, title <title>Guestbook</title>
+
+## step A.7c (06:01:57)
+$ argocd app resources guestbook
+GROUP  KIND        NAMESPACE  NAME          ORPHANED
+       Service     default    guestbook-ui  No
+apps   Deployment  default    guestbook-ui  No
+[exit 0]
+
+## step A.7d (06:01:57)
+$ argocd app logs guestbook --tail 3
+[Sat Dec 19 06:01:52.708280 2026] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.38 (Debian) PHP/7.4.33 configured -- resuming normal operations
+[Sat Dec 19 06:01:52.708353 2026] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+127.0.0.1 - - [19/Dec/2026:06:01:57 +0000] "GET / HTTP/1.1" 200 1172 "-" "curl/8.18.0"
+[exit 0]
+-> guide says: you can view its resource components, logs
+-> happened:   exit 0
+
+## step 4, note: "If it isnt directly accessible ... you can tell the CLI to access it using port forwarding": a flag on every command, or ARGOCD_OPTS
+
+## step A.4note1-flag (06:01:58)
+$ argocd login --insecure --port-forward-namespace argocd | head -12; exit ${PIPESTATUS[0]}
+Log in to Argo CD
+
+A client certificate given with --client-crt and --client-crt-key is recorded in the context, so that
+subsequent commands reuse it without having to specify the flags again. The certificate is referenced
+by path and read on every invocation, which means certificates rotated by an external tool are picked
+up automatically.
+
+Usage:
+  argocd login SERVER [flags]
+
+Examples:
+# Login to Argo CD using a username and password
+[exit 1]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 1
+
+## step A.4note1-env (06:01:58)
+$ argocd login --insecure | head -12; exit ${PIPESTATUS[0]}
+Log in to Argo CD
+
+A client certificate given with --client-crt and --client-crt-key is recorded in the context, so that
+subsequent commands reuse it without having to specify the flags again. The certificate is referenced
+by path and read on every invocation, which means certificates rotated by an external tool are picked
+up automatically.
+
+Usage:
+  argocd login SERVER [flags]
+
+Examples:
+# Login to Argo CD using a username and password
+[exit 1]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 1
+
+## step A.4note2-flag (06:01:58)
+$ argocd login localhost:8080 --insecure --port-forward-namespace argocd | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp [::1]:8080: connect: connection refused","time":"2026-12-19T06:01:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step A.4note2-env (06:01:58)
+$ argocd login localhost:8080 --insecure | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp [::1]:8080: connect: connection refused","time":"2026-12-19T06:01:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step A.4note3-flag (06:01:58)
+$ argocd login argocd-server --insecure --port-forward-namespace argocd | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp: lookup argocd-server on 127.0.0.53:53: server misbehaving","time":"2026-12-19T06:01:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step A.4note3-env (06:01:58)
+$ argocd login argocd-server --insecure | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp: lookup argocd-server on 127.0.0.53:53: server misbehaving","time":"2026-12-19T06:01:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step A.4note4-flag (06:01:58)
+$ argocd login argocd-server.argocd.svc.cluster.local --insecure --port-forward-namespace argocd | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp: lookup argocd-server.argocd.svc.cluster.local on 127.0.0.53:53: server misbehaving","time":"2026-12-19T06:01:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step A.4note4-env (06:01:58)
+$ argocd login argocd-server.argocd.svc.cluster.local --insecure | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp: lookup argocd-server.argocd.svc.cluster.local on 127.0.0.53:53: server misbehaving","time":"2026-12-19T06:01:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step A.4note5-flag (06:01:58)
+$ argocd login 10.96.251.62 --insecure --port-forward-namespace argocd | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp 10.96.251.62:443: i/o timeout","time":"2026-12-19T06:02:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step A.4note5-env (06:02:58)
+$ argocd login 10.96.251.62 --insecure | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp 10.96.251.62:443: i/o timeout","time":"2026-12-19T06:03:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+[ours] way past it: add --port-forward as well
+
+## step W1 (06:03:58)
+$ argocd login --insecure --port-forward --port-forward-namespace argocd
+{"error":"readfrom tcp4 127.0.0.1:44311-\u003e127.0.0.1:56392: write tcp4 127.0.0.1:44311-\u003e127.0.0.1:56392: write: broken pipe","level":"error","localPort":44311,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:03:59Z"}
+Username: admin
+Password: 
+'admin:login' logged in successfully
+Context 'port-forward' updated
+{"error":"readfrom tcp4 127.0.0.1:44311-\u003e127.0.0.1:56408: write tcp4 127.0.0.1:44311-\u003e127.0.0.1:56408: write: broken pipe","level":"error","localPort":44311,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:03:59Z"}
+[exit 0]
+-> guide says: (not in the guide)
+-> happened:   exit 0
+
+## step W1b (06:03:59)
+$ argocd app list --port-forward-namespace argocd --insecure
+{"error":"readfrom tcp4 127.0.0.1:33787-\u003e127.0.0.1:52766: write tcp4 127.0.0.1:33787-\u003e127.0.0.1:52766: write: broken pipe","level":"error","localPort":33787,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:03:59Z"}
+NAME                  CLUSTER                         NAMESPACE  PROJECT  STATUS  HEALTH   SYNCPOLICY  CONDITIONS  REPO                                                 PATH       TARGET
+argocd/guestbook      https://kubernetes.default.svc  default    default  Synced  Healthy  Manual      <none>      https://github.com/argoproj/argocd-example-apps.git  guestbook  
+argocd/guestbook-ext  https://172.18.0.3:6443         default    default  Synced  Healthy  Manual      <none>      https://github.com/argoproj/argocd-example-apps.git  guestbook  
+[exit 0]
+-> guide says: works through port forwarding
+-> happened:   exit 0
+
+## step W1c (06:03:59)
+$ export ARGOCD_OPTS='--port-forward-namespace argocd'; argocd app list --insecure
+{"error":"readfrom tcp4 127.0.0.1:39039-\u003e127.0.0.1:39006: write tcp4 127.0.0.1:39039-\u003e127.0.0.1:39006: write: broken pipe","level":"error","localPort":39039,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:03:59Z"}
+NAME                  CLUSTER                         NAMESPACE  PROJECT  STATUS  HEALTH   SYNCPOLICY  CONDITIONS  REPO                                                 PATH       TARGET
+argocd/guestbook      https://kubernetes.default.svc  default    default  Synced  Healthy  Manual      <none>      https://github.com/argoproj/argocd-example-apps.git  guestbook  
+argocd/guestbook-ext  https://172.18.0.3:6443         default    default  Synced  Healthy  Manual      <none>      https://github.com/argoproj/argocd-example-apps.git  guestbook  
+[exit 0]
+-> guide says: works through port forwarding
+-> happened:   exit 0
+
+## step W2 (06:04:00)
+$ argocd login --insecure
+Username: admin
+Password: 
+'admin:login' logged in successfully
+Context 'port-forward' updated
+[exit 0]
+-> guide says: (not in the guide)
+-> happened:   exit 0
+
+## step 3, the LoadBalancer way. kind has no load balancer, so [ours] MetalLB plays the cloud provider
+MetalLB v0.16.2
+deployment.apps/controller condition met
+Waiting for daemon set "speaker" rollout to finish: 0 of 1 updated pods are available...
+daemon set "speaker" successfully rolled out
+ipaddresspool.metallb.io/pool created
+l2advertisement.metallb.io/l2 created
+
+## step A.3lb1 (06:04:20)
+$ kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "LoadBalancer"}}'
+service/argocd-server patched
+[exit 0]
+
+## step A.3lb2 (06:04:35)
+$ kubectl get svc argocd-server -n argocd -o=jsonpath='{.status.loadBalancer.ingress[0].ip}'
+172.18.255.200[exit 0]
+-> guide says: an external IP address
+-> happened:   172.18.255.200
+
+## step A.4lb (06:04:35)
+$ argocd login 172.18.255.200
+WARNING: server certificate had error: error creating connection: tls: failed to verify certificate: x509: cannot validate certificate for 172.18.255.200 because it doesn't contain any IP SANs. Proceed insecurely (y/n)? y
+Username: admin
+Password: 
+'admin:login' logged in successfully
+Context '172.18.255.200' updated
+[exit 0]
+-> guide says: log in to the IP
+-> happened:   exit 0
+Deleting cluster "external" ...
+Deleted nodes: ["external-control-plane"]
+Deleting cluster "kind" ...
+Deleted nodes: ["kind-control-plane"]
+
+######## ROUTE B: step 1, then "Use argocd login --core ... and skip steps 3-5" (CLI from Homebrew)
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.34.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+node/kind-control-plane condition met
+deployment.apps/coredns condition met
+[ours] the note says client-side apply cannot install the CRDs; a server dry run without --server-side:
+The CustomResourceDefinition "applicationsets.argoproj.io" is invalid: metadata.annotations: Too long: may not be more than 262144 bytes
+
+## step B.1a (06:05:21)
+$ kubectl create namespace argocd
+namespace/argocd created
+[exit 0]
+
+## step B.1b (06:05:21)
+$ kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+Warning: unrecognized format "int64"
+customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/applicationsets.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io serverside-applied
+serviceaccount/argocd-application-controller serverside-applied
+serviceaccount/argocd-applicationset-controller serverside-applied
+serviceaccount/argocd-dex-server serverside-applied
+serviceaccount/argocd-notifications-controller serverside-applied
+serviceaccount/argocd-redis serverside-applied
+serviceaccount/argocd-repo-server serverside-applied
+serviceaccount/argocd-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-redis serverside-applied
+role.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-redis serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+configmap/argocd-cm serverside-applied
+configmap/argocd-cmd-params-cm serverside-applied
+configmap/argocd-gpg-keys-cm serverside-applied
+configmap/argocd-notifications-cm serverside-applied
+configmap/argocd-rbac-cm serverside-applied
+configmap/argocd-ssh-known-hosts-cm serverside-applied
+configmap/argocd-tls-certs-cm serverside-applied
+secret/argocd-notifications-secret serverside-applied
+secret/argocd-secret serverside-applied
+Warning: spec.SessionAffinity is ignored for headless services
+service/argocd-application-controller serverside-applied
+service/argocd-applicationset-controller serverside-applied
+service/argocd-dex-server serverside-applied
+service/argocd-metrics serverside-applied
+service/argocd-notifications-controller-metrics serverside-applied
+service/argocd-redis serverside-applied
+service/argocd-repo-server serverside-applied
+service/argocd-server serverside-applied
+service/argocd-server-metrics serverside-applied
+deployment.apps/argocd-applicationset-controller serverside-applied
+deployment.apps/argocd-dex-server serverside-applied
+deployment.apps/argocd-notifications-controller serverside-applied
+deployment.apps/argocd-redis serverside-applied
+deployment.apps/argocd-repo-server serverside-applied
+deployment.apps/argocd-server serverside-applied
+statefulset.apps/argocd-application-controller serverside-applied
+networkpolicy.networking.k8s.io/argocd-application-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-applicationset-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-dex-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-notifications-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-redis-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-repo-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-server-network-policy serverside-applied
+[exit 0]
+-> guide says: a new argocd namespace with all Argo CD services
+-> happened:   exit 0, image quay.io/argoproj/argocd:v3.6.7
+
+## step B.1c (06:05:23)
+$ kubectl config set-context --current --namespace=argocd
+Context "kind-kind" modified.
+[exit 0]
+/home/linuxbrew/.linuxbrew/bin/argocd
+[ours] wait for Argo CD; pods when we got here:
+argocd-application-controller-0                     0/1   ContainerCreating   0     0s
+argocd-applicationset-controller-5f846bcd56-bk2nn   0/1   ContainerCreating   0     0s
+argocd-dex-server-588cf778d7-dbjfg                  0/1   Init:0/1            0     0s
+argocd-notifications-controller-6565c6fc46-7nhw4    0/1   ContainerCreating   0     0s
+argocd-redis-788c64995c-p7ptj                       0/1   Init:0/1            0     0s
+argocd-repo-server-5457977c44-4tcpx                 0/1   Init:0/1            0     0s
+argocd-server-8c58596c4-m5zlc                       0/1   ContainerCreating   0     0s
+deployment.apps/argocd-applicationset-controller condition met
+deployment.apps/argocd-dex-server condition met
+deployment.apps/argocd-notifications-controller condition met
+deployment.apps/argocd-redis condition met
+deployment.apps/argocd-repo-server condition met
+deployment.apps/argocd-server condition met
+partitioned roll out complete: 1 new pods have been updated...
+
+## step B.1d (06:05:52)
+$ argocd login --core
+Context 'kubernetes' updated
+[exit 0]
+-> guide says: configures CLI access, skip steps 3-5
+-> happened:   exit 0
+
+## step B.6a (06:05:52)
+$ kubectl config set-context --current --namespace=argocd
+Context "kind-kind" modified.
+[exit 0]
+
+## step B.6b (06:05:52)
+$ argocd app create guestbook --repo https://github.com/argoproj/argocd-example-apps.git --path guestbook --dest-server https://kubernetes.default.svc --dest-namespace default
+application 'guestbook' created
+[exit 0]
+-> guide says: creates the example guestbook application
+-> happened:   exit 0
+
+## step B.7a (06:05:57)
+$ argocd app get guestbook
+Name:               argocd/guestbook
+Project:            default
+Server:             https://kubernetes.default.svc
+Namespace:          default
+URL:                http://localhost:42651/applications/guestbook
+Source:
+- Repo:             https://github.com/argoproj/argocd-example-apps.git
+  Target:           
+  Path:             guestbook
+SyncWindow:         Sync Allowed
+Sync Policy:        Manual
+Sync Status:        
+Health Status:      
+[exit 0]
+-> guide says: OutOfSync, Missing
+-> happened:   OutOfSync, Missing
+
+## step B.7b (06:05:59)
+$ argocd app sync guestbook
+TIMESTAMP                  GROUP        KIND   NAMESPACE                  NAME    STATUS    HEALTH        HOOK  MESSAGE
+2026-12-19T06:05:59+00:00            Service     default          guestbook-ui  OutOfSync  Missing              
+2026-12-19T06:05:59+00:00   apps  Deployment     default          guestbook-ui  OutOfSync  Missing              
+2026-12-19T06:05:59+00:00            Service     default          guestbook-ui  OutOfSync  Missing              service/guestbook-ui created
+2026-12-19T06:05:59+00:00   apps  Deployment     default          guestbook-ui  OutOfSync  Missing              deployment.apps/guestbook-ui created
+
+Name:               argocd/guestbook
+Project:            default
+Server:             https://kubernetes.default.svc
+Namespace:          default
+URL:                http://localhost:39105/applications/guestbook
+Source:
+- Repo:             https://github.com/argoproj/argocd-example-apps.git
+  Target:           
+  Path:             guestbook
+SyncWindow:         Sync Allowed
+Sync Policy:        Manual
+Sync Status:        Synced to  (8088f4c)
+Health Status:      Progressing
+
+Operation:          Sync
+Sync Revision:      8088f4c0d970abb09e250248cc97e35623447cb5
+Phase:              Succeeded
+Start:              2026-12-19 06:05:59 +0000 UTC
+Finished:           2026-12-19 06:05:59 +0000 UTC
+Duration:           0s
+Message:            successfully synced (all tasks run)
+
+GROUP  KIND        NAMESPACE  NAME          STATUS  HEALTH       HOOK  MESSAGE
+       Service     default    guestbook-ui  Synced  Healthy            service/guestbook-ui created
+apps   Deployment  default    guestbook-ui  Synced  Progressing        deployment.apps/guestbook-ui created
+[exit 0]
+[ours] wait for the app to be healthy
+[exit 0]
+-> guide says: the guestbook app is now running
+-> happened:   Synced, Healthy; page HTTP 200, title <title>Guestbook</title>
+
+## step B.7c (06:06:14)
+$ argocd app resources guestbook
+GROUP  KIND        NAMESPACE  NAME          ORPHANED
+       Service     default    guestbook-ui  No
+apps   Deployment  default    guestbook-ui  No
+[exit 0]
+
+## step B.7d (06:06:14)
+$ argocd app logs guestbook --tail 3
+[Sat Dec 19 06:06:08.650847 2026] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.38 (Debian) PHP/7.4.33 configured -- resuming normal operations
+[Sat Dec 19 06:06:08.650877 2026] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+127.0.0.1 - - [19/Dec/2026:06:06:14 +0000] "GET / HTTP/1.1" 200 1172 "-" "curl/8.18.0"
+[exit 0]
+-> guide says: you can view its resource components, logs
+-> happened:   exit 0
+
+## summary
+step	command	exit	guide_says	what_happened
+A.1	kubectl apply install.yaml	0	a new argocd namespace with all Argo CD services	exit 0, image quay.io/argoproj/argocd:v3.6.7
+A.2brew	brew install argocd	0	the argocd CLI	argocd: v3.6.7
+A.2curl	download latest with curl	0	the latest argocd CLI	argocd: v3.6.7+803c55c
+A.3pf	kubectl port-forward	0	the API server can be accessed using https://localhost:8080	HTTP 200
+A.4a	argocd admin initial-password	0	prints the initial admin password	a 16-character password
+A.4b	argocd login localhost:8080 --insecure	0	log in as admin with that password	exit 0, user: Username: admin
+A.4c	argocd account update-password	0	changes the password	exit 0
+A.4e	delete the secret, log in with the new password	0	the secret can safely be deleted	exit 0
+A.5b	argocd cluster add CONTEXTNAME	0	registers the cluster, adds the argocd-manager ServiceAccount	exit 0, serviceaccount/argocd-manager
+A.5c	[ours] deploy an app to the registered cluster	0	(not in the guide)	guestbook-ui 1/1 1 1 24s
+A.6	argocd app create	0	creates the example guestbook application	exit 0
+A.7a	argocd app get (before sync)	0	OutOfSync, Missing	, 
+A.7b	argocd app sync	0	the guestbook app is now running	Synced, Healthy; page HTTP 200, title <title>Guestbook</title>
+A.7c	argocd app logs	0	you can view its resource components, logs	exit 0
+A.4note1-flag	argocd login (no server) --port-forward-namespace argocd	1	the CLI reaches the server by port forwarding	exit 1
+A.4note1-env	ARGOCD_OPTS set, argocd login (no server)	1	the CLI reaches the server by port forwarding	exit 1
+A.4note2-flag	argocd login localhost:8080 --port-forward-namespace argocd	20	the CLI reaches the server by port forwarding	exit 20
+A.4note2-env	ARGOCD_OPTS set, argocd login localhost:8080	20	the CLI reaches the server by port forwarding	exit 20
+A.4note3-flag	argocd login argocd-server --port-forward-namespace argocd	20	the CLI reaches the server by port forwarding	exit 20
+A.4note3-env	ARGOCD_OPTS set, argocd login argocd-server	20	the CLI reaches the server by port forwarding	exit 20
+A.4note4-flag	argocd login argocd-server.argocd.svc.cluster.local --port-forward-namespace argocd	20	the CLI reaches the server by port forwarding	exit 20
+A.4note4-env	ARGOCD_OPTS set, argocd login argocd-server.argocd.svc.cluster.local	20	the CLI reaches the server by port forwarding	exit 20
+A.4note5-flag	argocd login 10.96.251.62 --port-forward-namespace argocd	20	the CLI reaches the server by port forwarding	exit 20
+A.4note5-env	ARGOCD_OPTS set, argocd login 10.96.251.62	20	the CLI reaches the server by port forwarding	exit 20
+W1	argocd login --port-forward --port-forward-namespace argocd	0	(not in the guide)	exit 0
+W1b	argocd app list with only the namespace flag, after that login	0	works through port forwarding	exit 0
+W1c	argocd app list with ARGOCD_OPTS, after that login	0	works through port forwarding	exit 0
+W2	ARGOCD_OPTS with --port-forward added, argocd login	0	(not in the guide)	exit 0
+A.3lb	patch to LoadBalancer, get the IP	0	an external IP address	172.18.255.200
+A.4lb	argocd login <IP>, answering y to the certificate question	0	log in to the IP	exit 0
+B.1	kubectl apply install.yaml	0	a new argocd namespace with all Argo CD services	exit 0, image quay.io/argoproj/argocd:v3.6.7
+B.1d	argocd login --core	0	configures CLI access, skip steps 3-5	exit 0
+B.6	argocd app create	0	creates the example guestbook application	exit 0
+B.7a	argocd app get (before sync)	0	OutOfSync, Missing	OutOfSync, Missing
+B.7b	argocd app sync	0	the guestbook app is now running	Synced, Healthy; page HTTP 200, title <title>Guestbook</title>
+B.7c	argocd app logs	0	you can view its resource components, logs	exit 0
+LAB COMPLETE 2026-12-19T06:06:16Z
+guide: https://argo-cd.readthedocs.io/en/stable/getting_started/
+read: 2026-12-19, argoproj/argo-cd stable (VERSION 3.6.7), file blob c6da77455cdb3b6fb857bbe3797529c8223aeb4b
+same as the stable file now? yes; stable VERSION now: 3.6.7
+run started 2026-12-19T05:59:14Z
+kind v0.33.0 go1.26.7 linux/amd64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+docker 29.4.2
+x86_64
+
+######## ROUTE A: steps 1 to 7, port forwarding
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Have a nice day! 👋
+node/kind-control-plane condition met
+deployment.apps/coredns condition met
+Warning: version difference between client (1.34) and server (1.37) exceeds the supported minor version skew of +/-1
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.37.0
+
+## step A.1a (05:59:57)
+$ kubectl create namespace argocd
+namespace/argocd created
+[exit 0]
+
+## step A.1b (05:59:57)
+$ kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/applicationsets.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io serverside-applied
+serviceaccount/argocd-application-controller serverside-applied
+serviceaccount/argocd-applicationset-controller serverside-applied
+serviceaccount/argocd-dex-server serverside-applied
+serviceaccount/argocd-notifications-controller serverside-applied
+serviceaccount/argocd-redis serverside-applied
+serviceaccount/argocd-repo-server serverside-applied
+serviceaccount/argocd-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-redis serverside-applied
+role.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-redis serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+configmap/argocd-cm serverside-applied
+configmap/argocd-cmd-params-cm serverside-applied
+configmap/argocd-gpg-keys-cm serverside-applied
+configmap/argocd-notifications-cm serverside-applied
+configmap/argocd-rbac-cm serverside-applied
+configmap/argocd-ssh-known-hosts-cm serverside-applied
+configmap/argocd-tls-certs-cm serverside-applied
+secret/argocd-notifications-secret serverside-applied
+secret/argocd-secret serverside-applied
+service/argocd-application-controller serverside-applied
+service/argocd-applicationset-controller serverside-applied
+service/argocd-dex-server serverside-applied
+service/argocd-metrics serverside-applied
+service/argocd-notifications-controller-metrics serverside-applied
+service/argocd-redis serverside-applied
+service/argocd-repo-server serverside-applied
+service/argocd-server serverside-applied
+service/argocd-server-metrics serverside-applied
+deployment.apps/argocd-applicationset-controller serverside-applied
+deployment.apps/argocd-dex-server serverside-applied
+deployment.apps/argocd-notifications-controller serverside-applied
+deployment.apps/argocd-redis serverside-applied
+deployment.apps/argocd-repo-server serverside-applied
+deployment.apps/argocd-server serverside-applied
+statefulset.apps/argocd-application-controller serverside-applied
+networkpolicy.networking.k8s.io/argocd-application-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-applicationset-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-dex-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-notifications-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-redis-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-repo-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-server-network-policy serverside-applied
+[exit 0]
+-> guide says: a new argocd namespace with all Argo CD services
+-> happened:   exit 0, image quay.io/argoproj/argocd:v3.6.7
+
+## step A.1c (05:59:59)
+$ kubectl config set-context --current --namespace=argocd
+Context "kind-kind" modified.
+[exit 0]
+
+## step A.2: both ways the guide names
+
+## step A.2brew (05:59:59)
+$ /home/linuxbrew/.linuxbrew/bin/brew install argocd
+[32m==>[0m [1mDownloading Homebrew API data[0m
+✔︎ JSON API packages.x86_64_linux.jws.json
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest argocd (3.6.7)
+[32m==>[0m [1mFetching downloads for: [32margocd[39m[0m
+##[warning]Landlock ABI 10 or later is required to deny all network access; found ABI 8. Applying the network restrictions supported by this kernel.
+✔︎ Bottle argocd (3.6.7)
+[34m==>[0m [1mPouring argocd--3.6.7.x86_64_linux.bottle.tar.gz[0m
+🍺  /home/linuxbrew/.linuxbrew/Cellar/argocd/3.6.7: 10 files, 284MB
+[32m==>[0m [1mCaveats[0m
+Bash completion has been installed to:
+  /home/linuxbrew/.linuxbrew/etc/bash_completion.d
+[exit 0]
+-> guide says: the argocd CLI
+-> happened:   argocd: v3.6.7
+
+## step A.2curl (06:00:15)
+$ curl -sSL -o argocd-linux-amd64 https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
+sudo install -m 555 argocd-linux-amd64 /usr/local/bin/argocd
+rm argocd-linux-amd64
+[exit 0]
+-> guide says: the latest argocd CLI
+-> happened:   argocd: v3.6.7+803c55c
+curl: argocd: v3.6.7+803c55c; brew: argocd: v3.6.7
+[ours] wait for Argo CD; pods when we got here:
+argocd-application-controller-0                     0/1   Running           0     18s
+argocd-applicationset-controller-66bb86dc56-dpn78   1/1   Running           0     18s
+argocd-dex-server-6b9fc4dcb5-jjhlz                  0/1   PodInitializing   0     18s
+argocd-notifications-controller-b9879b4f4-825ts     1/1   Running           0     18s
+argocd-redis-858d85dc4f-2dd5x                       0/1   PodInitializing   0     18s
+argocd-repo-server-bbbd46774-bn6l5                  0/1   PodInitializing   0     18s
+argocd-server-5d696b767d-gdbnk                      0/1   Running           0     18s
+deployment.apps/argocd-applicationset-controller condition met
+deployment.apps/argocd-dex-server condition met
+deployment.apps/argocd-notifications-controller condition met
+deployment.apps/argocd-redis condition met
+deployment.apps/argocd-repo-server condition met
+deployment.apps/argocd-server condition met
+partitioned roll out complete: 1 new pods have been updated...
+
+## step A.3pf (06:00:42)
+$ kubectl port-forward svc/argocd-server -n argocd 8080:443 > /tmp/pf.log 2>&1 &
+[exit 0]
+-> guide says: the API server can be accessed using https://localhost:8080
+-> happened:   HTTP 200
+
+## step A.4a (06:00:47)
+$ argocd admin initial-password -n argocd
+<initial-password>
+
+ This password must be only used for first time login. We strongly recommend you update the password using `argocd account update-password`.
+[exit 0]
+-> guide says: prints the initial admin password
+-> happened:   a 16-character password
+
+## step A.4b (06:00:47)
+$ argocd login localhost:8080 --insecure
+Username: admin
+Password: 
+'admin:login' logged in successfully
+Context 'localhost:8080' updated
+[exit 0]
+-> guide says: log in as admin with that password
+-> happened:   exit 0, user: Username: admin
+
+## step A.4c (06:00:48)
+$ argocd account update-password
+*** Enter password of currently logged in user (admin): 
+*** Enter new password for user admin: 
+*** Confirm new password for user admin: 
+Password updated
+Context 'localhost:8080' updated
+[exit 0]
+-> guide says: changes the password
+-> happened:   exit 0
+
+## step A.4d (06:00:50)
+$ kubectl delete secret argocd-initial-admin-secret -n argocd
+secret "argocd-initial-admin-secret" deleted from argocd namespace
+[exit 0]
+
+## step A.4e (06:00:50)
+$ argocd login localhost:8080 --insecure
+Username: admin
+Password: 
+'admin:login' logged in successfully
+Context 'localhost:8080' updated
+[exit 0]
+-> guide says: the secret can safely be deleted
+-> happened:   exit 0
+
+## [ours] a second kind cluster to register, reachable from the first by its Docker address
+Creating cluster "external" ...
+ • Ensuring node image (kindest/node:v1.34.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-external"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-external --kubeconfig ext.yaml
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+Cluster "kind-external" set.
+
+## step A.5a (06:01:15)
+$ kubectl config get-contexts -o name
+kind-external
+kind-kind
+[exit 0]
+
+## step A.5b (06:01:15)
+$ argocd cluster add kind-external
+WARNING: This will create a service account `argocd-manager` on the cluster referenced by context `kind-external` with full cluster level privileges. Do you want to continue [y/N]? y
+{"level":"info","msg":"ServiceAccount \"argocd-manager\" created in namespace \"kube-system\"","time":"2026-12-19T06:01:15Z"}
+{"level":"info","msg":"ClusterRole \"argocd-manager-role\" created","time":"2026-12-19T06:01:15Z"}
+{"level":"info","msg":"ClusterRoleBinding \"argocd-manager-role-binding\" created","time":"2026-12-19T06:01:15Z"}
+{"level":"info","msg":"Created bearer token secret \"argocd-manager-long-lived-token\" for ServiceAccount \"argocd-manager\"","time":"2026-12-19T06:01:15Z"}
+Cluster 'https://172.18.0.3:6443' added
+[exit 0]
+-> guide says: registers the cluster, adds the argocd-manager ServiceAccount
+-> happened:   exit 0, serviceaccount/argocd-manager
+[ours] deploy the same example app to it
+application 'guestbook-ext' created
+-> guide says: (not in the guide)
+-> happened:   guestbook-ui 1/1 1 1 24s
+[ours] for information: the same command with the context of the cluster Argo CD runs in
+
+## step A.5x (06:01:42)
+$ argocd cluster add kind-kind
+WARNING: This will create a service account `argocd-manager` on the cluster referenced by context `kind-kind` with full cluster level privileges. Do you want to continue [y/N]? y
+{"level":"info","msg":"ServiceAccount \"argocd-manager\" created in namespace \"kube-system\"","time":"2026-12-19T06:01:42Z"}
+{"level":"info","msg":"ClusterRole \"argocd-manager-role\" created","time":"2026-12-19T06:01:42Z"}
+{"level":"info","msg":"ClusterRoleBinding \"argocd-manager-role-binding\" created","time":"2026-12-19T06:01:42Z"}
+{"level":"info","msg":"Created bearer token secret \"argocd-manager-long-lived-token\" for ServiceAccount \"argocd-manager\"","time":"2026-12-19T06:01:42Z"}
+{"level":"fatal","msg":"rpc error: code = Unknown desc = error getting server version: failed to get server version: Get \"https://127.0.0.1:39619/version?timeout=32s\": dial tcp 127.0.0.1:39619: connect: connection refused","time":"2026-12-19T06:01:42Z"}
+[exit 20]
+
+## step A.6a (06:01:42)
+$ kubectl config set-context --current --namespace=argocd
+Context "kind-kind" modified.
+[exit 0]
+
+## step A.6b (06:01:42)
+$ argocd app create guestbook --repo https://github.com/argoproj/argocd-example-apps.git --path guestbook --dest-server https://kubernetes.default.svc --dest-namespace default
+application 'guestbook' created
+[exit 0]
+-> guide says: creates the example guestbook application
+-> happened:   exit 0
+
+## step A.7a (06:01:43)
+$ argocd app get guestbook
+Name:               argocd/guestbook
+Project:            default
+Server:             https://kubernetes.default.svc
+Namespace:          default
+URL:                https://localhost:8080/applications/guestbook
+Source:
+- Repo:             https://github.com/argoproj/argocd-example-apps.git
+  Target:           
+  Path:             guestbook
+SyncWindow:         Sync Allowed
+Sync Policy:        Manual
+Sync Status:        
+Health Status:      
+[exit 0]
+-> guide says: OutOfSync, Missing
+-> happened:   , 
+
+## step A.7b (06:01:43)
+$ argocd app sync guestbook
+TIMESTAMP  GROUP        KIND   NAMESPACE                  NAME    STATUS   HEALTH        HOOK  MESSAGE
+2026-12-19T06:01:43+00:00   apps  Deployment     default          guestbook-ui   Running   Synced              deployment.apps/guestbook-ui created
+2026-12-19T06:01:43+00:00            Service     default          guestbook-ui   Running   Synced              service/guestbook-ui created
+
+Name:               argocd/guestbook
+Project:            default
+Server:             https://kubernetes.default.svc
+Namespace:          default
+URL:                https://localhost:8080/applications/guestbook
+Source:
+- Repo:             https://github.com/argoproj/argocd-example-apps.git
+  Target:           
+  Path:             guestbook
+SyncWindow:         Sync Allowed
+Sync Policy:        Manual
+Sync Status:        Synced to  (8088f4c)
+Health Status:      Progressing
+
+Operation:          Sync
+Sync Revision:      8088f4c0d970abb09e250248cc97e35623447cb5
+Phase:              Succeeded
+Start:              2026-12-19 06:01:43 +0000 UTC
+Finished:           2026-12-19 06:01:43 +0000 UTC
+Duration:           0s
+Message:            successfully synced (all tasks run)
+
+GROUP  KIND        NAMESPACE  NAME          STATUS  HEALTH       HOOK  MESSAGE
+       Service     default    guestbook-ui  Synced  Healthy            service/guestbook-ui created
+apps   Deployment  default    guestbook-ui  Synced  Progressing        deployment.apps/guestbook-ui created
+[exit 0]
+[ours] wait for the app to be healthy
+[exit 0]
+-> guide says: the guestbook app is now running
+-> happened:   Synced, Healthy; page HTTP 200, title <title>Guestbook</title>
+
+## step A.7c (06:01:57)
+$ argocd app resources guestbook
+GROUP  KIND        NAMESPACE  NAME          ORPHANED
+       Service     default    guestbook-ui  No
+apps   Deployment  default    guestbook-ui  No
+[exit 0]
+
+## step A.7d (06:01:57)
+$ argocd app logs guestbook --tail 3
+[Sat Dec 19 06:01:52.708280 2026] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.38 (Debian) PHP/7.4.33 configured -- resuming normal operations
+[Sat Dec 19 06:01:52.708353 2026] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+127.0.0.1 - - [19/Dec/2026:06:01:57 +0000] "GET / HTTP/1.1" 200 1172 "-" "curl/8.18.0"
+[exit 0]
+-> guide says: you can view its resource components, logs
+-> happened:   exit 0
+
+## step 4, note: "If it isnt directly accessible ... you can tell the CLI to access it using port forwarding": a flag on every command, or ARGOCD_OPTS
+
+## step A.4note1-flag (06:01:58)
+$ argocd login --insecure --port-forward-namespace argocd | head -12; exit ${PIPESTATUS[0]}
+Log in to Argo CD
+
+A client certificate given with --client-crt and --client-crt-key is recorded in the context, so that
+subsequent commands reuse it without having to specify the flags again. The certificate is referenced
+by path and read on every invocation, which means certificates rotated by an external tool are picked
+up automatically.
+
+Usage:
+  argocd login SERVER [flags]
+
+Examples:
+# Login to Argo CD using a username and password
+[exit 1]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 1
+
+## step A.4note1-env (06:01:58)
+$ argocd login --insecure | head -12; exit ${PIPESTATUS[0]}
+Log in to Argo CD
+
+A client certificate given with --client-crt and --client-crt-key is recorded in the context, so that
+subsequent commands reuse it without having to specify the flags again. The certificate is referenced
+by path and read on every invocation, which means certificates rotated by an external tool are picked
+up automatically.
+
+Usage:
+  argocd login SERVER [flags]
+
+Examples:
+# Login to Argo CD using a username and password
+[exit 1]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 1
+
+## step A.4note2-flag (06:01:58)
+$ argocd login localhost:8080 --insecure --port-forward-namespace argocd | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp [::1]:8080: connect: connection refused","time":"2026-12-19T06:01:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step A.4note2-env (06:01:58)
+$ argocd login localhost:8080 --insecure | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp [::1]:8080: connect: connection refused","time":"2026-12-19T06:01:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step A.4note3-flag (06:01:58)
+$ argocd login argocd-server --insecure --port-forward-namespace argocd | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp: lookup argocd-server on 127.0.0.53:53: server misbehaving","time":"2026-12-19T06:01:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step A.4note3-env (06:01:58)
+$ argocd login argocd-server --insecure | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp: lookup argocd-server on 127.0.0.53:53: server misbehaving","time":"2026-12-19T06:01:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step A.4note4-flag (06:01:58)
+$ argocd login argocd-server.argocd.svc.cluster.local --insecure --port-forward-namespace argocd | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp: lookup argocd-server.argocd.svc.cluster.local on 127.0.0.53:53: server misbehaving","time":"2026-12-19T06:01:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step A.4note4-env (06:01:58)
+$ argocd login argocd-server.argocd.svc.cluster.local --insecure | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp: lookup argocd-server.argocd.svc.cluster.local on 127.0.0.53:53: server misbehaving","time":"2026-12-19T06:01:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step A.4note5-flag (06:01:58)
+$ argocd login 10.96.251.62 --insecure --port-forward-namespace argocd | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp 10.96.251.62:443: i/o timeout","time":"2026-12-19T06:02:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step A.4note5-env (06:02:58)
+$ argocd login 10.96.251.62 --insecure | head -12; exit ${PIPESTATUS[0]}
+{"level":"fatal","msg":"error dial proxy: dial tcp 10.96.251.62:443: i/o timeout","time":"2026-12-19T06:03:58Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+[ours] way past it: add --port-forward as well
+
+## step W1 (06:03:58)
+$ argocd login --insecure --port-forward --port-forward-namespace argocd
+{"error":"readfrom tcp4 127.0.0.1:44311-\u003e127.0.0.1:56392: write tcp4 127.0.0.1:44311-\u003e127.0.0.1:56392: write: broken pipe","level":"error","localPort":44311,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:03:59Z"}
+Username: admin
+Password: 
+'admin:login' logged in successfully
+Context 'port-forward' updated
+{"error":"readfrom tcp4 127.0.0.1:44311-\u003e127.0.0.1:56408: write tcp4 127.0.0.1:44311-\u003e127.0.0.1:56408: write: broken pipe","level":"error","localPort":44311,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:03:59Z"}
+[exit 0]
+-> guide says: (not in the guide)
+-> happened:   exit 0
+
+## step W1b (06:03:59)
+$ argocd app list --port-forward-namespace argocd --insecure
+{"error":"readfrom tcp4 127.0.0.1:33787-\u003e127.0.0.1:52766: write tcp4 127.0.0.1:33787-\u003e127.0.0.1:52766: write: broken pipe","level":"error","localPort":33787,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:03:59Z"}
+NAME                  CLUSTER                         NAMESPACE  PROJECT  STATUS  HEALTH   SYNCPOLICY  CONDITIONS  REPO                                                 PATH       TARGET
+argocd/guestbook      https://kubernetes.default.svc  default    default  Synced  Healthy  Manual      <none>      https://github.com/argoproj/argocd-example-apps.git  guestbook  
+argocd/guestbook-ext  https://172.18.0.3:6443         default    default  Synced  Healthy  Manual      <none>      https://github.com/argoproj/argocd-example-apps.git  guestbook  
+[exit 0]
+-> guide says: works through port forwarding
+-> happened:   exit 0
+
+## step W1c (06:03:59)
+$ export ARGOCD_OPTS='--port-forward-namespace argocd'; argocd app list --insecure
+{"error":"readfrom tcp4 127.0.0.1:39039-\u003e127.0.0.1:39006: write tcp4 127.0.0.1:39039-\u003e127.0.0.1:39006: write: broken pipe","level":"error","localPort":39039,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:03:59Z"}
+NAME                  CLUSTER                         NAMESPACE  PROJECT  STATUS  HEALTH   SYNCPOLICY  CONDITIONS  REPO                                                 PATH       TARGET
+argocd/guestbook      https://kubernetes.default.svc  default    default  Synced  Healthy  Manual      <none>      https://github.com/argoproj/argocd-example-apps.git  guestbook  
+argocd/guestbook-ext  https://172.18.0.3:6443         default    default  Synced  Healthy  Manual      <none>      https://github.com/argoproj/argocd-example-apps.git  guestbook  
+[exit 0]
+-> guide says: works through port forwarding
+-> happened:   exit 0
+
+## step W2 (06:04:00)
+$ argocd login --insecure
+Username: admin
+Password: 
+'admin:login' logged in successfully
+Context 'port-forward' updated
+[exit 0]
+-> guide says: (not in the guide)
+-> happened:   exit 0
+
+## step 3, the LoadBalancer way. kind has no load balancer, so [ours] MetalLB plays the cloud provider
+MetalLB v0.16.2
+deployment.apps/controller condition met
+Waiting for daemon set "speaker" rollout to finish: 0 of 1 updated pods are available...
+daemon set "speaker" successfully rolled out
+ipaddresspool.metallb.io/pool created
+l2advertisement.metallb.io/l2 created
+
+## step A.3lb1 (06:04:20)
+$ kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "LoadBalancer"}}'
+service/argocd-server patched
+[exit 0]
+
+## step A.3lb2 (06:04:35)
+$ kubectl get svc argocd-server -n argocd -o=jsonpath='{.status.loadBalancer.ingress[0].ip}'
+172.18.255.200[exit 0]
+-> guide says: an external IP address
+-> happened:   172.18.255.200
+
+## step A.4lb (06:04:35)
+$ argocd login 172.18.255.200
+WARNING: server certificate had error: error creating connection: tls: failed to verify certificate: x509: cannot validate certificate for 172.18.255.200 because it doesn't contain any IP SANs. Proceed insecurely (y/n)? y
+Username: admin
+Password: 
+'admin:login' logged in successfully
+Context '172.18.255.200' updated
+[exit 0]
+-> guide says: log in to the IP
+-> happened:   exit 0
+Deleting cluster "external" ...
+Deleted nodes: ["external-control-plane"]
+Deleting cluster "kind" ...
+Deleted nodes: ["kind-control-plane"]
+
+######## ROUTE B: step 1, then "Use argocd login --core ... and skip steps 3-5" (CLI from Homebrew)
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.34.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+node/kind-control-plane condition met
+deployment.apps/coredns condition met
+[ours] the note says client-side apply cannot install the CRDs; a server dry run without --server-side:
+The CustomResourceDefinition "applicationsets.argoproj.io" is invalid: metadata.annotations: Too long: may not be more than 262144 bytes
+
+## step B.1a (06:05:21)
+$ kubectl create namespace argocd
+namespace/argocd created
+[exit 0]
+
+## step B.1b (06:05:21)
+$ kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+Warning: unrecognized format "int64"
+customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/applicationsets.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io serverside-applied
+serviceaccount/argocd-application-controller serverside-applied
+serviceaccount/argocd-applicationset-controller serverside-applied
+serviceaccount/argocd-dex-server serverside-applied
+serviceaccount/argocd-notifications-controller serverside-applied
+serviceaccount/argocd-redis serverside-applied
+serviceaccount/argocd-repo-server serverside-applied
+serviceaccount/argocd-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-redis serverside-applied
+role.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-redis serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+configmap/argocd-cm serverside-applied
+configmap/argocd-cmd-params-cm serverside-applied
+configmap/argocd-gpg-keys-cm serverside-applied
+configmap/argocd-notifications-cm serverside-applied
+configmap/argocd-rbac-cm serverside-applied
+configmap/argocd-ssh-known-hosts-cm serverside-applied
+configmap/argocd-tls-certs-cm serverside-applied
+secret/argocd-notifications-secret serverside-applied
+secret/argocd-secret serverside-applied
+Warning: spec.SessionAffinity is ignored for headless services
+service/argocd-application-controller serverside-applied
+service/argocd-applicationset-controller serverside-applied
+service/argocd-dex-server serverside-applied
+service/argocd-metrics serverside-applied
+service/argocd-notifications-controller-metrics serverside-applied
+service/argocd-redis serverside-applied
+service/argocd-repo-server serverside-applied
+service/argocd-server serverside-applied
+service/argocd-server-metrics serverside-applied
+deployment.apps/argocd-applicationset-controller serverside-applied
+deployment.apps/argocd-dex-server serverside-applied
+deployment.apps/argocd-notifications-controller serverside-applied
+deployment.apps/argocd-redis serverside-applied
+deployment.apps/argocd-repo-server serverside-applied
+deployment.apps/argocd===== FILE steps.tsv
+step	command	exit	guide_says	what_happened
+A.1	kubectl apply install.yaml	0	a new argocd namespace with all Argo CD services	exit 0, image quay.io/argoproj/argocd:v3.6.7
+A.2brew	brew install argocd	0	the argocd CLI	argocd: v3.6.7
+A.2curl	download latest with curl	0	the latest argocd CLI	argocd: v3.6.7+803c55c
+A.3pf	kubectl port-forward	0	the API server can be accessed using https://localhost:8080	HTTP 200
+A.4a	argocd admin initial-password	0	prints the initial admin password	a 16-character password
+A.4b	argocd login localhost:8080 --insecure	0	log in as admin with that password	exit 0, user: Username: admin
+A.4c	argocd account update-password	0	changes the password	exit 0
+A.4e	delete the secret, log in with the new password	0	the secret can safely be deleted	exit 0
+A.5b	argocd cluster add CONTEXTNAME	0	registers the cluster, adds the argocd-manager ServiceAccount	exit 0, serviceaccount/argocd-manager
+A.5c	[ours] deploy an app to the registered cluster	0	(not in the guide)	guestbook-ui 1/1 1 1 24s
+A.6	argocd app create	0	creates the example guestbook application	exit 0
+A.7a	argocd app get (before sync)	0	OutOfSync, Missing	, 
+A.7b	argocd app sync	0	the guestbook app is now running	Synced, Healthy; page HTTP 200, title <title>Guestbook</title>
+A.7c	argocd app logs	0	you can view its resource components, logs	exit 0
+A.4note1-flag	argocd login (no server) --port-forward-namespace argocd	1	the CLI reaches the server by port forwarding	exit 1
+A.4note1-env	ARGOCD_OPTS set, argocd login (no server)	1	the CLI reaches the server by port forwarding	exit 1
+A.4note2-flag	argocd login localhost:8080 --port-forward-namespace argocd	20	the CLI reaches the server by port forwarding	exit 20
+A.4note2-env	ARGOCD_OPTS set, argocd login localhost:8080	20	the CLI reaches the server by port forwarding	exit 20
+A.4note3-flag	argocd login argocd-server --port-forward-namespace argocd	20	the CLI reaches the server by port forwarding	exit 20
+A.4note3-env	ARGOCD_OPTS set, argocd login argocd-server	20	the CLI reaches the server by port forwarding	exit 20
+A.4note4-flag	argocd login argocd-server.argocd.svc.cluster.local --port-forward-namespace argocd	20	the CLI reaches the server by port forwarding	exit 20
+A.4note4-env	ARGOCD_OPTS set, argocd login argocd-server.argocd.svc.cluster.local	20	the CLI reaches the server by port forwarding	exit 20
+A.4note5-flag	argocd login 10.96.251.62 --port-forward-namespace argocd	20	the CLI reaches the server by port forwarding	exit 20
+A.4note5-env	ARGOCD_OPTS set, argocd login 10.96.251.62	20	the CLI reaches the server by port forwarding	exit 20
+W1	argocd login --port-forward --port-forward-namespace argocd	0	(not in the guide)	exit 0
+W1b	argocd app list with only the namespace flag, after that login	0	works through port forwarding	exit 0
+W1c	argocd app list with ARGOCD_OPTS, after that login	0	works through port forwarding	exit 0
+W2	ARGOCD_OPTS with --port-forward added, argocd login	0	(not in the guide)	exit 0
+A.3lb	patch to LoadBalancer, get the IP	0	an external IP address	172.18.255.200
+A.4lb	argocd login <IP>, answering y to the certificate question	0	log in to the IP	exit 0
+B.1	kubectl apply install.yaml	0	a new argocd namespace with all Argo CD services	exit 0, image quay.io/argoproj/argocd:v3.6.7
+B.1d	argocd login --core	0	configures CLI access, skip steps 3-5	exit 0
+B.6	argocd app create	0	creates the example guestbook application	exit 0
+B.7a	argocd app get (before sync)	0	OutOfSync, Missing	OutOfSync, Missing
+B.7b	argocd app sync	0	the guestbook app is now running	Synced, Healthy; page HTTP 200, title <title>Guestbook</title>
+B.7c	argocd app logs	0	you can view its resource components, logs	exit 0
+===== FILE versions.txt
+kind v0.33.0 go1.26.7 linux/amd64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+docker 29.4.2
+x86_64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.37.0
+curl: argocd: v3.6.7+803c55c; brew: argocd: v3.6.7
+MetalLB v0.16.2
+##[group]Run actions/upload-artifact@v4
+with:
+  name: evidence-run1
+  path: labs/guide-argo-cd-getting-started/evidence/run1/
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+env:
+  LAB: guide-argo-cd-getting-started
+  REVISION: lab/guide-2026-12-19-argo-cd-getting-started
+  GITHUB_TOKEN: ***
+  SCREENSHOTS: 1
+##[endgroup]
+(node:16541) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+With the provided path, there will be 5 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Beginning upload of artifact content to blob storage
+(node:16541) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Uploaded bytes 9891
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact zip is 36e3f381f0ab25d59dbe3e4adf39dd3e26b820279e9b2865433c1e769e79adfe
+Finalizing artifact upload
+Artifact evidence-run1.zip successfully finalized. Artifact ID 17295536132
+Artifact evidence-run1 has been successfully uploaded! Final size is 9891 bytes. Artifact ID is 17295536132
+Artifact download URL: https://github.com/Abhimanyu9988/showmerit/actions/runs/50451708114/artifacts/17295536132
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/b328d12a-9941-495a-8c51-da34bf6586e7' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/showmerit/showmerit
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
