@@ -22,6 +22,9 @@ Needs Docker and curl, and about 15 minutes on GitHub's `ubuntu-latest`. Output 
 GitHub Actions run [50257060311](https://github.com/Abhimanyu9988/showmerit/actions/runs/50257060311), 18 December 2026, 08:28
 to 08:43 UTC. `results.tsv` has the same SHA-256 in both runs (`dbf8559c...`).
 
+Run again on 19 December (18 December 23:54 UTC), run [50413949972](https://github.com/Abhimanyu9988/showmerit/actions/runs/50413949972): the same in both runs, and the
+same as below. Only `drupal:fpm` had been rebuilt since.
+
 - **PHP version:** 21 images of 12 apps ship a fixed PHP. All were built on 17 December between 15:11 and 15:43 UTC.
 - **JIT on:** Nextcloud (`latest`, `34-apache`, `33-apache`, `fpm`) and Friendica (`latest`, `fpm`). Both set it in
   `/usr/local/etc/php/conf.d/opcache-recommended.ini`. Off in the other 15. A `zz-jit-off.ini` with `opcache.jit=disable`
