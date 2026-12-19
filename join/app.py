@@ -186,6 +186,8 @@ def join(body, base):
             return reply(200, {"ok": True, "message": "Thanks, the team will read it."})
         return reply(200, {"ok": True, "message": OK})
     if item and now - int(item.get("last_mail", 0)) < DAY:   # one confirm email a day per address
+        if topic and topic not in item.get("topics", []):     # a second bug before confirming: the link they have covers both
+            table().put_item(Item={**item, "topics": sorted({*item.get("topics", []), topic})})
         return reply(200, {"ok": True, "message": OK})
     if not under_hourly_cap():
         return reply(429, {"ok": False, "message": "Lots of people are joining right now. Please try again in an hour."})

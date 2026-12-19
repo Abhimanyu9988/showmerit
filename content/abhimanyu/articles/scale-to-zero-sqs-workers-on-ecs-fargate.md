@@ -4,6 +4,7 @@ description: I reproduced an ECS Fargate scale-to-zero SQS worker and got it sca
   0).
 date: '2026-10-18'
 author: Abhimanyu Bajaj
+read_next: eks-canary-releases-alb
 tags:
 - aws
 - ecs

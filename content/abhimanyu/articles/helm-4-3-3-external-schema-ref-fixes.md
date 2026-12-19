@@ -4,6 +4,7 @@ description: 'Helm 4.3.3 and 3.22.2 refuse charts with an external schema $ref. 
 date: '2026-12-17'
 linkedin_date: '2026-12-17'
 author: Abhimanyu Bajaj
+read_next: argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded
 tags:
 - helm
 - kubernetes
@@ -61,6 +62,8 @@ Nothing was wrong with my values. Argo CD 3.6.6 comes with Helm 4.3.3, and Helm 
 You can get past the error with one flag, and the flag turns off every check the chart has on your values. So I tried the
 other ways out too, on four Helm versions and three charts people are stuck on right now. Copying the schema into the
 chart fixed all three, and Helm went back to catching bad values.
+
+*Updated 19 December 2026: if you're here for Dagster, upgrade the chart to 1.13.35 and take the skip flag out. They [put the definitions in the schema](https://github.com/dagster-io/dagster/pull/34557) and it [renders on 4.3.3 again](https://github.com/Abhimanyu9988/showmerit/actions/runs/50406717568). Still waiting on immich and authelia.*
 
 **TL;DR**
 - **Who gets this:** anyone on Helm **4.3.3** or **3.22.2**, or Argo CD **3.6.6**, with a chart whose `values.schema.json`
@@ -169,6 +172,8 @@ automated sync on:
 *The kind of error you want: it names the field and lists what's allowed.*
 
 ## Fix it in your chart
+
+*Added 19 December 2026: if you're on bjw-s `common` and that link is your whole schema file, don't bother with the script. The full one is in the package Helm already downloaded, [here's the `tar` line](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/helm-bjw-s-common-schema-from-package).*
 
 The script is one Python file with nothing to install (Python 3.12 or newer):
 [`helm-schema-refs.py`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/helm-4-3-3-external-schema-ref-fixes/helm-schema-refs.py).

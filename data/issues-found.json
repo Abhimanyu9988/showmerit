@@ -238,6 +238,30 @@
    "reported_by": "us"
   },
   {
+   "id": "python-urllib3-presigned-url",
+   "project": "OpenTelemetry Python",
+   "date": "2026-12-19",
+   "title": "Signed S3 links show up in urllib3 traces",
+   "what": "Since 0.66b3 the requests, httpx, aiohttp and urllib instrumentations hide the signed values of a presigned S3 link in the URL fields. The urllib3 one still writes them in clear on every request, also on 0.67b2.",
+   "seen": "2 of 2 lab runs, on 0.66b2, 0.66b3 and 0.67b2",
+   "help": "A rule in the OpenTelemetry Collector took them out in both runs. It's in the lab.",
+   "proof": [
+    {
+     "label": "The run",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50473772605"
+    }
+   ],
+   "article": "presigned-s3-urls-in-splunk-apm-what-opentelemetry-python-0",
+   "upstream": [
+    {
+     "label": "Open fix by someone else: python-contrib #5270",
+     "url": "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5270"
+    }
+   ],
+   "track": "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5270",
+   "reported_by": "others"
+  },
+  {
    "id": "python-presigned-url-in-exceptions",
    "project": "OpenTelemetry Python",
    "date": "2026-12-03",
@@ -288,6 +312,29 @@
    "track": "https://github.com/open-telemetry/opentelemetry-java-instrumentation/pull/21503",
    "fixed": true,
    "reported_by": "backport"
+  },
+  {
+   "id": "node-release-list-security-flag",
+   "project": "Node.js",
+   "date": "2026-12-18",
+   "title": "The release list doesn't mark 26.15.1 as a security release",
+   "what": "Node.js 26.15.1 fixes a critical bug in JSON.parse, CVE-2026-143945. In dist/index.json, the list that scripts read, its security field says false, while 26.15.0 says true.",
+   "seen": "2 of 2 attempts on 2 machines, 19 December 2026",
+   "help": "Don't rely on that field alone. On Node.js 26, go to 26.15.1 or later.",
+   "proof": [
+    {
+     "label": "Run",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50473449957"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "Already reported: nodejs-dist-indexer #123",
+     "url": "https://github.com/nodejs/nodejs-dist-indexer/issues/123"
+    }
+   ],
+   "track": "https://github.com/nodejs/nodejs-dist-indexer/issues/123",
+   "reported_by": "others"
   }
  ]
 }

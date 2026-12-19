@@ -1,0 +1,14 @@
+app-template 5.4.0: schema 420173 bytes, external refs 0
+app-template 5.3.0: schema 418441 bytes, external refs 0
+app-template 5.2.1: schema 795951 bytes, external refs 0
+app-template 5.2.0: schema 795951 bytes, external refs 0
+app-template 5.1.0: schema 735005 bytes, external refs 0
+app-template 5.0.0: schema 727174 bytes, external refs 0
+app-template 4.6.2: schema 755707 bytes, external refs 0
+common 5.4.0: schema 420173 bytes, external refs 0
+common 5.3.0: schema 418441 bytes, external refs 0
+common 5.2.1: schema 795951 bytes, external refs 0
+common 5.2.0: schema 795951 bytes, external refs 0
+common 5.1.0: no such package
+common 5.0.0: no such package
+common 4.6.2: no such package
