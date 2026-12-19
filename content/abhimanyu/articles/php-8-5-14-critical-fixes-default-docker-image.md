@@ -1,6 +1,7 @@
 ---
 title: 'PHP 8.5.14 Critical Fixes: Is Your Docker Image Affected?'
 description: 'PHP 8.5.14 fixes five critical bugs. On their own, the 20 official fpm and apache images I checked meet the conditions for none. Your settings still can.'
+read_next: circleci-images-old-node-26
 date: '2026-12-18'
 author: Abhimanyu Bajaj
 tags:
