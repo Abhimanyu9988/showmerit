@@ -4,6 +4,7 @@ description: 'kubectl apply vs rollout restart on one Kubernetes Deployment: 5 o
 date: '2026-12-04'
 linkedin_date: '2026-12-04'
 author: Abhimanyu Bajaj
+read_next: argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded
 tags:
 - kubernetes
 - gitops
