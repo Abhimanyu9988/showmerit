@@ -237,8 +237,7 @@ In the lab, the test service also waits for the emulator's health check, uses th
 - Other SDKs (Java's trust store, Go, JavaScript) and Testcontainers. Only `curl`, AWS CLI v2 and boto3.
 - Services other than S3 and SQS.
 - GitHub Actions service containers and Kubernetes sidecars, which the issue groups with Compose.
-- Emulator versions other than 1.0.1166, 1.0.1299 and 1.0.1320, macOS and ARM64. Check `aws-emulator --help` on newer ones for
-  certificate options.
+- Emulator versions other than 1.0.1166, 1.0.1299 and 1.0.1320, macOS and ARM64.
 - A reverse proxy other than socat, and a proxy that terminates TLS with its own certificate for `aws`.
 
 ## Every file in this lab
