@@ -6,6 +6,7 @@ description: Ingress NGINX is retired, and ingress2gateway converts its Ingress 
   it (4 of 4). Three small differences had no warning, and they're easy to test for.
 date: '2026-12-10'
 author: Abhimanyu Bajaj
+read_next: kubernetes-1-38-upgrade-checks-rc-1-vs-1-37
 tags:
 - kubernetes
 - gateway-api

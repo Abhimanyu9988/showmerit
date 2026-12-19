@@ -472,6 +472,21 @@ def article_row(a):
             f'<span>{short(a["date"])}, {a["minutes"]} min read</span></a></li>')
 
 
+def read_next(article, articles):
+    """The article under "Read next": the one named in `read_next`, else the next older one."""
+    if "read_next" not in article:
+        return articles[(articles.index(article) + 1) % len(articles)]
+    found = [a for a in articles if a["slug"] == article["read_next"] and a is not article]
+    if not found:
+        raise SystemExit(f'{article["slug"]}: read_next names {article["read_next"]}, which is not another live article')
+    return found[0]
+
+
+def counted(row):
+    """Count a click on "Read next" in GoatCounter, like its page counts: no cookie, nothing about the reader."""
+    return row.replace("<a ", '<a data-goatcounter-click="read-next" ')
+
+
 ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "ShowMerit", "url": SITE + "/",
        "logo": SITE + "/favicon.svg", "description": "Tech guides run in a real lab before they are published. Lab results link to their run.",
        "sameAs": ["https://www.youtube.com/@showmeritlabs", "https://bsky.app/profile/showmerit.bsky.social",
@@ -911,7 +926,7 @@ def gates_page(gates):
     return made.replace('<meta charset="utf-8">', f'<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{policy}">', 1)
 
 
-def article_page(profile, article, others, rechecks=None, findings=None):
+def article_page(profile, article, following, rechecks=None, findings=None):
     ticket = [f'<b><a href="/{profile["slug"]}/articles/">{e(profile["name"])}</a></b>', f'<span>Published {full(article["date"])}</span>',
               f'<span>{article["minutes"]} min read</span>']
     if article.get("region"):
@@ -934,7 +949,7 @@ def article_page(profile, article, others, rechecks=None, findings=None):
 <article class="prose wrap{' boxed' if boxes else ''}">{with_boxes(article['body'], boxes)}</article>
 {'<script src="/fixes.js" defer></script>' if boxes else ''}
 {run_box(article)}
-<section class="next wrap"><h2>Read next</h2><ul class="ledger">{article_row(others[0])}</ul>
+<section class="next wrap"><h2>Read next</h2><ul class="ledger">{counted(article_row(following))}</ul>
 <p class="more"><a href="/{profile['slug']}/articles/">All articles</a></p>
 {follow(profile)}</section></main>"""
     modified = recheck_date((rechecks or {}).get(article["slug"]) or {}) or article["date"]
@@ -1001,8 +1016,8 @@ def main():
     write(f"/{slug}/articles/", articles_page(profile, articles))
     write(f"/{slug}/rechecks/", rechecks_page(profile, articles, rechecks, findings))
     write(f"/{slug}/verified/", verified_page(profile, verified))
-    for i, article in enumerate(articles):
-        write(article["url"], article_page(profile, article, articles[(i + 1) % len(articles):] + articles, rechecks, findings))
+    for article in articles:
+        write(article["url"], article_page(profile, article, read_next(article, articles), rechecks, findings))
         source = frontmatter.load(ROOT / "content" / slug / "articles" / f"{article['slug']}.md")
         write(article["url"] + "article.md", f"# {article['title']}\n\n{article['description']}\n\nBy {profile['name']}. "
               f"Published {article['date']}. Page: {SITE}{article['url']}\n\n{source.content}")

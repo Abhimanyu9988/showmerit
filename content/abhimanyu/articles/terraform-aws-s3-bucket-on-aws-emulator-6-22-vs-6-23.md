@@ -4,6 +4,7 @@ description: 'I still get "no such host" from terraform destroy with one aws_s3_
 date: '2026-12-08'
 linkedin_date: '2026-12-08'
 author: Abhimanyu Bajaj
+read_next: aws-emulator-docker-compose-service-name-tls
 tags:
 - terraform
 - aws
