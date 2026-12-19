@@ -114,16 +114,25 @@ for v in EV:
     rows.append((v, (n.get('published_at') or '?'), i.get('v8', '?'), i.get('chrome', '?'), pc[v], 'yes' if re.search(r'json|143945|c00d450|\bv8\b', b, re.I) else 'no'))
 write('electron.tsv', rows)
 
-# 2. VS Code's own build: what its source says, tag by tag
-rows = [('vscode tag', '.npmrc target', 'ms_build_id')]
-for v in ['1.150.0', '1.151.0', '1.151.1']:
-    t = text(f'https://raw.githubusercontent.com/microsoft/vscode/{v}/.npmrc')
-    rows.append((v, *[(re.search(k + r'="?([^"\n]+)', t) or [0, '?'])[1] for k in ('target', 'ms_build_id')]))
-write('vscode-source.tsv', rows)
+# 2. VS Code's own build: everything that changed in the source between the two versions
+c = js('https://api.github.com/repos/microsoft/vscode/compare/1.151.0...1.151.1', True)
+with open(f'{OUT}/vscode-1.151.0-to-1.151.1.txt', 'w') as f:
+    for k in c.get('commits', []): f.write('commit ' + k['sha'][:12] + ' ' + k['commit']['message'].splitlines()[0] + '\n')
+    for k in c.get('files', []): f.write('\nfile ' + k['filename'] + '\n' + (k.get('patch') or '')[:3000] + '\n')
+n = js('https://api.github.com/repos/microsoft/vscode/releases/tags/1.151.1', True)
+with open(f'{OUT}/vscode-notes-1.151.1.md', 'w') as f: f.write(f"{n.get('published_at')}\n{n.get('body') or ''}\n")
+
+# 2b. is the version we read really the newest release? The last five of each, drafts and previews marked
+rows = [('repository', 'newest releases')]
+for repo in ['VSCodium/vscodium', 'obsidianmd/obsidian-releases', 'laurent22/joplin', 'signalapp/Signal-Desktop', 'bitwarden/clients']:
+    rel = js(f'https://api.github.com/repos/{repo}/releases?per_page=60', True); rel = rel if isinstance(rel, list) else []
+    if 'bitwarden' in repo: rel = [r for r in rel if r['tag_name'].startswith('desktop')]
+    rows.append((repo, ', '.join(f"{r['tag_name']} {r['published_at'][:10]}{' (preview)' if r['prerelease'] else ''} {len(r['assets'])} files" for r in rel[:5])))
+write('newest.tsv', rows)
 
 # 3. the apps, each from its maker's own address
 A = []
-for v in ['1.151.0', '1.151.1', 'latest']: A.append((f'VS Code {v}', f'https://update.code.visualstudio.com/{v}/linux-x64/stable'))
+for v in ['1.151.0', 'latest']: A.append((f'VS Code {v}', f'https://update.code.visualstudio.com/{v}/linux-x64/stable'))
 t, u = latest('VSCodium/vscodium', r'^VSCodium-linux-x64-.*\.tar\.gz$'); A.append((f'VSCodium {t}', u))
 c = js('https://www.cursor.com/api/download?platform=linux-x64&releaseTrack=stable'); A.append((f"Cursor {c.get('version','')}", c.get('debUrl') or c.get('downloadUrl', '')))
 w = js('https://windsurf-stable.codeium.com/api/update/linux-x64/stable/latest'); A.append((f"Windsurf {w.get('windsurfVersion') or w.get('productVersion','')}", w.get('url', '')))
@@ -138,12 +147,10 @@ else: A.append(('Signal', ''))
 t, u = latest('obsidianmd/obsidian-releases', r'_amd64\.deb$'); A.append((f'Obsidian {t}', u))
 t, u = latest('bitwarden/clients', r'amd64\.deb$', r'desktop-v'); A.append((f'Bitwarden {t}', u))
 t, u = latest('laurent22/joplin', r'^Joplin-[\d.]+\.AppImage$'); A.append((f'Joplin {t}', u))
-A += [('Postman', 'https://dl.pstmn.io/download/latest/linux64'), ('Discord', 'https://discord.com/api/download?platform=linux&format=tar.gz'),
-      ('1Password', 'https://downloads.1password.com/linux/tar/stable/x86_64/1password-latest.tar.gz'),
+A += [('Postman', 'https://dl.pstmn.io/download/latest/linux64'), ('1Password', 'https://downloads.1password.com/linux/tar/stable/x86_64/1password-latest.tar.gz'),
       ('GitHub Desktop (Mac)', 'https://central.github.com/deployments/desktop/desktop/latest/darwin-arm64'),
       ('Docker Desktop', 'https://desktop.docker.com/linux/main/amd64/docker-desktop-amd64.deb'),
-      ('Notion (Mac)', 'https://www.notion.so/desktop/mac-universal/download'), ('Figma (Mac)', 'https://desktop.figma.com/mac-arm/Figma.zip'),
-      ('Claude (Mac)', 'https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect')]
+      ('Notion (Mac)', 'https://www.notion.so/desktop/mac-universal/download'), ('Figma (Mac)', 'https://desktop.figma.com/mac-arm/Figma.zip')]
 got = []
 for n, u in A:
     r = look(n, u) if u else None
@@ -176,11 +183,10 @@ rows = [('source', 'json-parser.h has JsonContinuations (the fix)', 'parser line
 src = [('node v24.24.0', 'nodejs/node/v24.24.0/deps/v8'), ('node v26.15.0', 'nodejs/node/v26.15.0/deps/v8'), ('node v26.15.1', 'nodejs/node/v26.15.1/deps/v8')]
 v8s |= {byv[v]['v8'].split('-')[0] for v in EV if v in byv and byv[v].get('v8')}
 src += [(f'v8 {x}', f'v8/v8/{x}') for x in sorted(v8s, key=lambda x: [int(y) for y in re.findall(r'\d+', x)]) if x.count('.') >= 2]
-os.makedirs(f'{OUT}/v8', exist_ok=True)
 for n, p in src:
     h = text(f'https://raw.githubusercontent.com/{p}/src/json/json-parser.h'); c = text(f'https://raw.githubusercontent.com/{p}/src/json/json-parser.cc')
     k = [l.strip() for l in (h + c).splitlines() if re.search(r'cont_stack|JsonContinuation|HandleScope', l)]
-    open(f"{OUT}/v8/{n.replace(' ', '-')}.txt", 'w').write('\n'.join(k) + '\n')
+    open(f"{OUT}/parser-{n.replace(' ', '-')}.txt", 'w').write('\n'.join(k) + '\n')
     rows.append((n, ('yes' if 'JsonContinuations' in h + c else 'no') if h and c else '?', hashlib.sha256('\n'.join(k).encode()).hexdigest()[:10] + f' ({len(k)} lines)'))
 write('v8-source.tsv', rows)
 say('end', datetime.datetime.now(datetime.timezone.utc).strftime('%F %T UTC'))
