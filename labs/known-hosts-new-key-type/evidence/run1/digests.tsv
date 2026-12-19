@@ -1,0 +1,9 @@
+alpine:3.25	alpine@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+debian:13	debian@sha256:a6a49c76a9f57125e5351d1fabd20e68b6ee5a0d4a2346dc95e793f240f081c9
+ubuntu:24.04	ubuntu@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18
+rclone/rclone:1.76.1	rclone/rclone@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
+kopia/kopia:0.23.1	kopia/kopia@sha256:89fd95ee2942880ca00eae964266958a394421ddbdf69bca62e38afc55f5900e
+quay.io/podman/stable:v6.2.1	quay.io/podman/stable@sha256:41fe0c05e78b416fada8402536017d51ce7c5425a5993e75ea294a936bede595
+quay.io/argoproj/argocd:v3.5.13	quay.io/argoproj/argocd@sha256:bf61ae6c97dfdacaaf7744ca31f86076af9ff29107f1bd69200d3c3d9e0136e6
+quay.io/argoproj/argocd:v3.6.7	quay.io/argoproj/argocd@sha256:a7a33ec4006a976e962585ba7333777e5c065ba92e7860b4d5f8a91f6e826910
+quay.io/argoproj/argocd:v3.7.0-rc1	quay.io/argoproj/argocd@sha256:fe619f3c0d0e6404a464040e7cd0c79d4c521883270ba8c3d2c27d958bfc1330

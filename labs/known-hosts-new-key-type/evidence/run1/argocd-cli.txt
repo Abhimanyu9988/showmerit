@@ -1,0 +1,12 @@
+## v3.5.13: ssh-keyscan newhost.lab | argocd cert add-ssh --batch
+Enter SSH known hosts entries, one per line. Press CTRL-D when finished. {"level":"fatal","msg":"ssh: unknown key algorithm: ssh-mldsa44-ed25519","time":"2026-12-19T17:17:16Z"}
+
+lines for newhost.lab in the ConfigMap now: 
+## v3.6.7: ssh-keyscan newhost.lab | argocd cert add-ssh --batch
+{"level":"fatal","msg":"ssh: unknown key algorithm: ssh-mldsa44-ed25519","time":"2026-12-19T17:20:20Z"} Enter SSH known hosts entries, one per line. Press CTRL-D when finished.
+
+lines for newhost.lab in the ConfigMap now: 
+## v3.7.0-rc1: ssh-keyscan newhost.lab | argocd cert add-ssh --batch
+Enter SSH known hosts entries, one per line. Press CTRL-D when finished. Successfully created 2 SSH known host entries
+
+lines for newhost.lab in the ConfigMap now: ssh-ed25519 ssh-mldsa44-ed25519 
