@@ -11,4 +11,7 @@ authelia 0.11.23. Good values, one wrong value, and the wrong value with `--skip
 bash check.sh
 ```
 
-Needs Docker, curl and tar. No cluster, no cloud account.
+It then runs plain Helm 4.2.4 and 3.19.5 on the same charts, and upgrades one Argo CD on a throwaway kind cluster from 3.5.10
+to 3.5.13 to 3.6.7, with a hard refresh each time.
+
+Needs Docker, kind, kubectl, jq, curl and tar. No cloud account.
