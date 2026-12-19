@@ -108,7 +108,11 @@ export MOUNT18=1
 for k in tag pinned; do take base18 "from PostgreSQL 18, $k"; files v3.4.3; i=$([ $k = tag ] && echo "$TAG" || echo "$PIN"); dbimg "$i"; up database
   for _ in $(seq 30); do docker logs immich_postgres 2>&1 | grep -qE 'Major upgrade .* complete|init process complete' && break; sleep 2; done; waitdb; docker logs immich_postgres > "$OUT/from18-$k-upgrade.log" 2>&1
   row from18 "the same step from PostgreSQL 18, $k" "$(grep -q 'Major upgrade 18 -> 19 complete' "$OUT/from18-$k-upgrade.log" && echo done || echo 'NOT UPGRADED')" "pictures in the database it started: $(sql 'select count(*) from asset' | head -1); old folder: $(sudo sh -c 'cat postgres/18/docker/PG_VERSION postgres/18/docker.bak/PG_VERSION 2>/dev/null' | xargs) still there"; down
-  new; look from18 "$k, then 4.0.0"; fin; done; unset MOUNT18
+  new; look from18 "$k, then 4.0.0"
+  if [ $k = pinned ]; then # Immich looks empty. Is today's image enough, or does the new empty folder have to go first?
+    down; files v3.4.3; dbimg "$TAG"; up database; waitdb; docker logs immich_postgres > "$OUT/from18-again-upgrade.log" 2>&1; row from18 "today's image on top of that" "$(grep -q 'Major upgrade 18 -> 19 complete' "$OUT/from18-again-upgrade.log" && echo done || echo 'STILL EMPTY')" "pictures: $(sql 'select count(*) from asset' | head -1)"; down
+    sudo mv postgres/data empty-19; files v3.4.3; upgrade from18 "tag-after-moving-the-empty-folder-away" "$TAG" && { new; look from18 "empty folder moved away, then 4.0.0"; }
+  fi; fin; done; unset MOUNT18
 
 # somebody who pulled the tag on release day still has that image: "up" doesn't ask for a newer one
 docker tag "$PIN" "$TAG"; take base "tag pulled on release day"; up database; waitdb; sleep 3; sql 'CREATE EXTENSION vectors' >/dev/null; down
