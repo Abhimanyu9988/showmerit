@@ -1,0 +1,26 @@
+image	version inside	state	fix code in image
+ghcr.io/berriai/litellm:latest	1.114.2	fixed	yes
+ghcr.io/berriai/litellm:main-latest	1.116.0.dev1	-	yes
+ghcr.io/berriai/litellm:main-stable	1.114.2	fixed	yes
+ghcr.io/berriai/litellm:v1.114.1	1.114.1	fixed	yes
+ghcr.io/berriai/litellm:v1.114.2	1.114.2	fixed	yes
+ghcr.io/berriai/litellm-database:latest	1.110.4	affected	no
+ghcr.io/berriai/litellm-database:main-latest	1.110.0	affected	no
+ghcr.io/berriai/litellm-database:main-stable	1.110.4	affected	no
+ghcr.io/berriai/litellm-database:v1.114.1	no such tag	-	-
+ghcr.io/berriai/litellm-database:v1.114.2	no such tag	-	-
+ghcr.io/berriai/litellm-non_root:latest	1.110.4	affected	no
+ghcr.io/berriai/litellm-non_root:main-latest	1.110.0	affected	no
+ghcr.io/berriai/litellm-non_root:main-stable	1.110.4	affected	no
+ghcr.io/berriai/litellm-non_root:v1.114.1	no such tag	-	-
+ghcr.io/berriai/litellm-non_root:v1.114.2	no such tag	-	-
+docker.litellm.ai/berriai/litellm:latest	1.114.2	fixed	yes
+docker.litellm.ai/berriai/litellm:main-latest	1.116.0.dev1	-	yes
+docker.litellm.ai/berriai/litellm:main-stable	1.114.2	fixed	yes
+docker.litellm.ai/berriai/litellm:v1.114.1	1.114.1	fixed	yes
+docker.litellm.ai/berriai/litellm:v1.114.2	1.114.2	fixed	yes
+docker.io/litellm/litellm:latest	1.114.2	fixed	yes
+docker.io/litellm/litellm:main-latest	1.116.0.dev1	-	yes
+docker.io/litellm/litellm:main-stable	1.114.2	fixed	yes
+docker.io/litellm/litellm:v1.114.1	1.114.1	fixed	yes
+docker.io/litellm/litellm:v1.114.2	1.114.2	fixed	yes

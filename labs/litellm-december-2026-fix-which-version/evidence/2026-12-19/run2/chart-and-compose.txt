@@ -1,0 +1,13 @@
+appVersion: 1.110.4
+name: litellm-helm
+version: 1.110.4
+          image: "ghcr.io/berriai/litellm:1.110.4"
+          image: docker.io/bitnamilegacy/postgresql:16.2.0-debian-12-r6
+      image: busybox
+## docker-compose.yml on main
+curl: (22) The requested URL returned error: 404
+## README.md on main
+106:python -m pip install dist/core/litellm_core-*.whl
+133:uv tool install 'litellm[proxy]'
+536:cd litellm/litellm/deploy/terraform/litellm/aws/examples/default
+681:  ghcr.io/berriai/litellm:<release-tag>

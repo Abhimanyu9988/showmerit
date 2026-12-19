@@ -1,0 +1,26 @@
+image	digest	created
+ghcr.io/berriai/litellm:latest	sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3	2026-12-19T02:31:10.990001554Z
+ghcr.io/berriai/litellm:main-latest	sha256:abf2a5f7d023696afeeafd623d9524225f65deb977b531da9304cd130e6958be	2026-12-18T07:34:59.969545686Z
+ghcr.io/berriai/litellm:main-stable	sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3	2026-12-19T02:31:10.990001554Z
+ghcr.io/berriai/litellm:v1.114.1	sha256:978a6546f3789c5632eed2416c3fd9e908632d7ce330ab9ba3d48fe1022029d6	2026-12-18T04:06:59.656865335Z
+ghcr.io/berriai/litellm:v1.114.2	sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3	2026-12-19T02:31:10.990001554Z
+ghcr.io/berriai/litellm-database:latest	sha256:d8cd8c5b8bde7e3959b22f5adbd5492d5a12be143173ebb1c7a4f30d07028005	2026-11-25T00:19:44.843020957Z
+ghcr.io/berriai/litellm-database:main-latest	sha256:eb7a0adff81ce89de44a8985d411b89d628f96d2dfb69e3d55eaf61dd4db143a	2026-11-12T01:45:36.812925941Z
+ghcr.io/berriai/litellm-database:main-stable	sha256:d8cd8c5b8bde7e3959b22f5adbd5492d5a12be143173ebb1c7a4f30d07028005	2026-11-25T00:19:44.843020957Z
+ghcr.io/berriai/litellm-database:v1.114.1	ERROR: ghcr.io/berriai/litellm-database:v1.114.1: not found 	-
+ghcr.io/berriai/litellm-database:v1.114.2	ERROR: ghcr.io/berriai/litellm-database:v1.114.2: not found 	-
+ghcr.io/berriai/litellm-non_root:latest	sha256:c626bac46847bc539118c252a63c430728088e1cd0707ca39ff4ed5f7868057a	2026-11-25T00:17:45.416014449Z
+ghcr.io/berriai/litellm-non_root:main-latest	sha256:3ff94ea4b287098346f18864ddcc6bb4d5c02324ccbe729a4dc5d20a86239f1f	2026-11-12T01:44:57.094599307Z
+ghcr.io/berriai/litellm-non_root:main-stable	sha256:c626bac46847bc539118c252a63c430728088e1cd0707ca39ff4ed5f7868057a	2026-11-25T00:17:45.416014449Z
+ghcr.io/berriai/litellm-non_root:v1.114.1	ERROR: ghcr.io/berriai/litellm-non_root:v1.114.1: not found 	-
+ghcr.io/berriai/litellm-non_root:v1.114.2	ERROR: ghcr.io/berriai/litellm-non_root:v1.114.2: not found 	-
+docker.litellm.ai/berriai/litellm:latest	sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3	2026-12-19T02:31:10.990001554Z
+docker.litellm.ai/berriai/litellm:main-latest	sha256:abf2a5f7d023696afeeafd623d9524225f65deb977b531da9304cd130e6958be	2026-12-18T07:34:59.969545686Z
+docker.litellm.ai/berriai/litellm:main-stable	sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3	2026-12-19T02:31:10.990001554Z
+docker.litellm.ai/berriai/litellm:v1.114.1	sha256:978a6546f3789c5632eed2416c3fd9e908632d7ce330ab9ba3d48fe1022029d6	2026-12-18T04:06:59.656865335Z
+docker.litellm.ai/berriai/litellm:v1.114.2	sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3	2026-12-19T02:31:10.990001554Z
+docker.io/litellm/litellm:latest	sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3	2026-12-19T02:31:10.990001554Z
+docker.io/litellm/litellm:main-latest	sha256:abf2a5f7d023696afeeafd623d9524225f65deb977b531da9304cd130e6958be	2026-12-18T07:34:59.969545686Z
+docker.io/litellm/litellm:main-stable	sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3	2026-12-19T02:31:10.990001554Z
+docker.io/litellm/litellm:v1.114.1	sha256:978a6546f3789c5632eed2416c3fd9e908632d7ce330ab9ba3d48fe1022029d6	2026-12-18T04:06:59.656865335Z
+docker.io/litellm/litellm:v1.114.2	sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3	2026-12-19T02:31:10.990001554Z

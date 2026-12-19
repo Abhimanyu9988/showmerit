@@ -1,0 +1,6 @@
+name on ghcr.io	newest x.y.z tag	newest 1.108.x tag	has 1.114.1 or 1.114.2
+berriai/litellm	1.114.2	1.108.33	yes
+berriai/litellm-database	1.110.4	1.108.33	no
+berriai/litellm-non_root	1.110.4	1.108.33	no
+berriai/litellm-helm	1.110.4	1.108.33	no
+berriai/litellm/chart/litellm	1.114.2	1.108.33	yes
