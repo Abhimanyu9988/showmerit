@@ -1,6 +1,6 @@
 # Do WordPress, Nextcloud, Drupal and other official app images meet a condition of the five critical PHP fixes of 17 December 2026?
 
-Read the write-up: [PHP 8.5.14 Critical Fixes: Is Your Docker Image Affected?](https://showmerit.com/abhimanyu/articles/php-8-5-14-critical-fixes-default-docker-image/#wordpress-nextcloud-and-other-app-images)
+Read the write-up: [PHP 8.5.14 Critical Fixes: Is Your Docker Image Affected?](https://showmerit.com/abhimanyu/articles/php-8-5-14-critical-fixes-default-docker-image/)
 
 A no-cloud lab that **only reads settings**. It contains no exploit code and doesn't test whether the bugs or the fixes work.
 It starts official app images that are built on PHP, asks each one, through its web server, for the settings the five fixes
