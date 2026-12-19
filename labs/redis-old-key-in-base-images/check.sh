@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Redis changed the key that signs packages.redis.io on 16 December 2026. Which published images still have Redis's package
+# address with the OLD key inside, so that "FROM <image>" plus "apt-get update" stops? And which two-line fix works?
+# Docker on Linux, no cloud, $0. Nothing is started from the images except sh, ls, grep and apt.
+set -uo pipefail
+cd "$(dirname "$0")"; OUT=${OUT:-evidence/local}; mkdir -p "$OUT"; OUT=$(realpath "$OUT"); W=$(mktemp -d); T="$OUT/results.tsv"
+OLD=54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C
+printf 'image\tcase\texit\twhat it said\n' > "$T"
+row() { printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$(tr '\t\n' '  ' <<<"$4" | sed 's/  */ /g' | cut -c1-400)" | tee -a "$T"; }
+last() { grep -aE 'NO_PUBKEY|Missing key|not signed|did not complete|^E:|ERROR:|jq-[0-9]' "$1" | sed -E 's/^#[0-9]+ [0-9.]+ //' | sort -u | head -4; }
+date -u +%FT%TZ | tee "$OUT/date.txt"; docker --version | tee -a "$OUT/date.txt"
+
+IMAGES="ubuntu:26.04 cloudron/base:6.0.2 cloudron/base:6.0.1 cloudron/base:5.0.0 cloudron/base:4.2.0
+unclecode/crawl4ai:latest baserow/baserow:latest tooljet/tooljet-ce:latest lowcoderorg/lowcoder-ce:latest
+roboflow/roboflow-inference-server-cpu:latest argilla/argilla-hf-spaces:latest matrixdotorg/synapse-workers:latest
+makeplane/plane-aio-community:latest"
+
+for i in $IMAGES; do
+  n=$(tr '/:' '--' <<<"$i"); echo "::group::$i"
+  timeout 400 docker pull -q "$i" > "$W/p" 2>&1 || { row "$i" "pull" - "can't be pulled: $(tail -1 "$W/p")"; echo "::endgroup::"; continue; }
+  row "$i" "image" - "built $(docker image inspect -f '{{.Created}} {{index .RepoDigests 0}} user={{.Config.User}}' "$i")"
+  sh_() { docker run --rm -u 0 --entrypoint sh "$i" -c "$1"; }
+  sh_ 'cat /etc/os-release | grep PRETTY; ls -l /etc/apt/sources.list.d; grep -rHs redis.io /etc/apt/sources.list /etc/apt/sources.list.d; command -v gpg curl wget' > "$OUT/$n-sources.txt" 2>&1
+  file=$(sh_ 'grep -rls packages.redis.io /etc/apt/sources.list /etc/apt/sources.list.d 2>/dev/null' | head -1)
+  key=$(sh_ "sed -nE 's/.*signed-by=([^] ]+).*/\1/Ip; s/^Signed-By: *(.+)/\1/Ip' $file /dev/null" 2>/dev/null | head -1)
+  row "$i" "Redis's package address in it" "$([ -n "$file" ] && echo yes || echo no)" "${file:-none} key file: ${key:-none}"
+  if [ -n "$key" ]; then
+    c=$(docker create "$i"); rm -f "$W/key"; docker cp -L "$c:$key" "$W/key" >/dev/null 2>&1; docker rm "$c" >/dev/null
+    fpr=$(gpg --show-keys --with-colons "$W/key" 2>/dev/null | awk -F: '/^fpr/{print $10}' | xargs)
+    row "$i" "key inside it" "$(grep -q $OLD <<<"$fpr" && echo old || echo not-old)" "$fpr"
+  fi
+  build() { # name, then the Dockerfile lines after FROM
+    d="$W/b"; rm -rf "$d"; mkdir -p "$d"; { echo "FROM $i"; echo "USER root"; printf '%b\n' "$2"; } > "$d/Dockerfile"; cp "$d/Dockerfile" "$OUT/$n-$1.Dockerfile"
+    timeout 300 docker build --no-cache --progress=plain "$d" > "$W/log" 2>&1; e=$?; tail -c 2500 "$W/log" > "$OUT/$n-$1.txt"; row "$i" "docker build: $1" $e "$(last "$W/log")"; }
+  if sh_ 'command -v apt-get' >/dev/null 2>&1; then
+    build plain 'RUN apt-get update && apt-get install -y jq && jq --version'
+    if [ -n "$file" ]; then
+      build remove-redis-source "RUN rm $file && apt-get update && apt-get install -y jq && jq --version"
+      [ -z "$key" ] || build new-key "ADD https://packages.redis.io/keys/deb /tmp/redis.asc\nRUN gpg --dearmor --yes -o $key /tmp/redis.asc && chmod 644 $key && apt-get update && apt-get install -y jq && jq --version && apt-cache policy redis-tools | grep -m1 Candidate"
+    fi
+  else row "$i" "apt-get" no "not a Debian or Ubuntu image"; fi
+  docker image rm -f "$i" >/dev/null 2>&1; docker image prune -af >/dev/null 2>&1; docker builder prune -af >/dev/null 2>&1
+  echo "::endgroup::"
+done
+echo; cat "$T"
