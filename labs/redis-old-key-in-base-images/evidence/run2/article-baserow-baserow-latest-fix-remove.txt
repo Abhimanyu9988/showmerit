@@ -1,0 +1,47 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 169B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/baserow/baserow:latest
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/baserow/baserow:latest@sha256:0e69c80d50a508ad39b12837523b02ed86c95fd707ab757c9defcadf04411977
+#4 resolve docker.io/baserow/baserow:latest@sha256:0e69c80d50a508ad39b12837523b02ed86c95fd707ab757c9defcadf04411977 done
+#4 CACHED
+
+#5 [2/3] RUN rm /etc/apt/sources.list.d/redis.list
+#5 DONE 0.2s
+
+#6 [3/3] RUN apt-get -o APT::Update::Error-Mode=any update
+#6 0.246 Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+#6 0.263 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#6 0.268 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#6 0.281 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#6 0.321 Get:5 https://apt.postgresql.org/pub/repos/apt trixie-pgdg InRelease [241 kB]
+#6 0.335 Get:6 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#6 0.336 Get:7 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [331 kB]
+#6 0.377 Get:8 https://apt.postgresql.org/pub/repos/apt trixie-pgdg/main amd64 Packages [1340 kB]
+#6 1.073 Fetched 11.8 MB in 1s (13.9 MB/s)
+#6 1.073 Reading package lists...
+#6 DONE 1.6s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 0.8s done
+#7 exporting manifest sha256:157f660eef4351bfe3782ef9a1a033bcaa1e384fa49889712eaa66234f33a30f done
+#7 exporting config sha256:e087f4c5d53adef8604c19e79c11852121b7f71427157033ca40832e4086454e done
+#7 exporting attestation manifest sha256:75f70ceb9ff9896a787bc9c8d3bfc9c890df54b0bab03753468ed1dd3ae5df38 done
+#7 exporting manifest list sha256:bffb270ff154908e48ed9bd664cc4d673aea63fd6709b46da94d7667728ff4dc done
+#7 naming to moby-dangling@sha256:bffb270ff154908e48ed9bd664cc4d673aea63fd6709b46da94d7667728ff4dc done
+#7 unpacking to moby-dangling@sha256:bffb270ff154908e48ed9bd664cc4d673aea63fd6709b46da94d7667728ff4dc
+#7 unpacking to moby-dangling@sha256:bffb270ff154908e48ed9bd664cc4d673aea63fd6709b46da94d7667728ff4dc 0.2s done
+#7 DONE 1.0s

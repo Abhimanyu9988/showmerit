@@ -1,11 +1,11 @@
 not upgraded.
-#7 7.062 Need to get 189 kB of archives.
-#7 7.062 After this operation, 2048 B of additional disk space will be used.
-#7 7.062 Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 jq amd64 1.6-2.1ubuntu3.4 [52.6 kB]
-#7 7.276 Get:2 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libjq1 amd64 1.6-2.1ubuntu3.4 [136 kB]
-#7 7.558 debconf: delaying package configuration, since apt-utils is not installed
-#7 7.596 Fetched 189 kB in 0s (391 kB/s)
-#7 7.616 (Reading database ... 
+#7 4.598 Need to get 189 kB of archives.
+#7 4.598 After this operation, 2048 B of additional disk space will be used.
+#7 4.598 Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 jq amd64 1.6-2.1ubuntu3.4 [52.6 kB]
+#7 4.923 Get:2 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libjq1 amd64 1.6-2.1ubuntu3.4 [136 kB]
+#7 5.307 debconf: delaying package configuration, since apt-utils is not installed
+#7 5.341 Fetched 189 kB in 1s (262 kB/s)
+#7 5.358 (Reading database ... 
 (Reading database ... 5%
 (Reading database ... 10%
 (Reading database ... 15%
@@ -27,26 +27,26 @@ not upgraded.
 (Reading database ... 95%
 (Reading database ... 100%
 (Reading database ... 52478 files and directories currently installed.)
-#7 7.653 Preparing to unpack .../jq_1.6-2.1ubuntu3.4_amd64.deb ...
-#7 7.655 Unpacking jq (1.6-2.1ubuntu3.4) over (1.6-2.1ubuntu3) ...
-#7 7.681 Preparing to unpack .../libjq1_1.6-2.1ubuntu3.4_amd64.deb ...
-#7 7.684 Unpacking libjq1:amd64 (1.6-2.1ubuntu3.4) over (1.6-2.1ubuntu3) ...
-#7 7.724 Setting up libjq1:amd64 (1.6-2.1ubuntu3.4) ...
-#7 7.726 Setting up jq (1.6-2.1ubuntu3.4) ...
-#7 7.729 Processing triggers for man-db (2.10.2-1) ...
-#7 7.764 Processing triggers for libc-bin (2.35-0ubuntu3.1) ...
-#7 7.833 jq-1.6
-#7 8.913   Candidate: 6:8.12.2-1rl1~jammy1
-#7 DONE 9.0s
+#7 5.392 Preparing to unpack .../jq_1.6-2.1ubuntu3.4_amd64.deb ...
+#7 5.393 Unpacking jq (1.6-2.1ubuntu3.4) over (1.6-2.1ubuntu3) ...
+#7 5.415 Preparing to unpack .../libjq1_1.6-2.1ubuntu3.4_amd64.deb ...
+#7 5.417 Unpacking libjq1:amd64 (1.6-2.1ubuntu3.4) over (1.6-2.1ubuntu3) ...
+#7 5.458 Setting up libjq1:amd64 (1.6-2.1ubuntu3.4) ...
+#7 5.459 Setting up jq (1.6-2.1ubuntu3.4) ...
+#7 5.462 Processing triggers for man-db (2.10.2-1) ...
+#7 5.491 Processing triggers for libc-bin (2.35-0ubuntu3.1) ...
+#7 5.551 jq-1.6
+#7 6.500   Candidate: 6:8.12.2-1rl1~jammy1
+#7 DONE 6.9s
 
 #8 exporting to image
 #8 exporting layers
-#8 exporting layers 3.1s done
-#8 exporting manifest sha256:bc2701a0e708dfad933e721efcf49b993dfcb87242fda901197a3d3a1144b649 done
-#8 exporting config sha256:7fa6c6e89841f4bf97a8d4c493c21e442bd20db3347430ade2962f0183a2293a done
-#8 exporting attestation manifest sha256:1ee45b208cfde5bd915c7c7356d1424d4717dd98a0b74e342ab659fbb0633da2 done
-#8 exporting manifest list sha256:1707bd153aad6dcf3f135438a36b51d6101974c3138f0e90a44a4f688c149f3b done
-#8 naming to moby-dangling@sha256:1707bd153aad6dcf3f135438a36b51d6101974c3138f0e90a44a4f688c149f3b done
-#8 unpacking to moby-dangling@sha256:1707bd153aad6dcf3f135438a36b51d6101974c3138f0e90a44a4f688c149f3b
-#8 unpacking to moby-dangling@sha256:1707bd153aad6dcf3f135438a36b51d6101974c3138f0e90a44a4f688c149f3b 0.5s done
-#8 DONE 3.7s
+#8 exporting layers 2.9s done
+#8 exporting manifest sha256:4f9774ae0c4228537bc9aabb6aec2d3dfa726d05754ef3f81d9fa3a1d39b2c8d done
+#8 exporting config sha256:517c53fdd2e1dd010ce27e7fe711945c8abdd6b17b2bb332dc39fa22f6e136e1 done
+#8 exporting attestation manifest sha256:3c3dc178e3ec2dbc32ad61943dc9163427e874449723d24efdc1871612693492 done
+#8 exporting manifest list sha256:654798a34e2035a062ca673b71e3694641c5f90d9991194d46d84c93f9c29f8f done
+#8 naming to moby-dangling@sha256:654798a34e2035a062ca673b71e3694641c5f90d9991194d46d84c93f9c29f8f done
+#8 unpacking to moby-dangling@sha256:654798a34e2035a062ca673b71e3694641c5f90d9991194d46d84c93f9c29f8f
+#8 unpacking to moby-dangling@sha256:654798a34e2035a062ca673b71e3694641c5f90d9991194d46d84c93f9c29f8f 0.5s done
+#8 DONE 3.4s

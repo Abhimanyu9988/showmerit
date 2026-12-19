@@ -1,0 +1,53 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 155B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/baserow/baserow:latest
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/baserow/baserow:latest@sha256:0e69c80d50a508ad39b12837523b02ed86c95fd707ab757c9defcadf04411977
+#4 resolve docker.io/baserow/baserow:latest@sha256:0e69c80d50a508ad39b12837523b02ed86c95fd707ab757c9defcadf04411977 done
+#4 DONE 0.2s
+
+#5 [2/2] RUN apt-get update && apt-get install -y redis-server && redis-server --version
+#5 0.164 Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+#5 0.181 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#5 0.184 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#5 0.200 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#5 0.253 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#5 0.254 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [331 kB]
+#5 0.298 Get:7 https://apt.postgresql.org/pub/repos/apt trixie-pgdg InRelease [241 kB]
+#5 0.335 Get:8 https://packages.redis.io/deb trixie InRelease [3827 B]
+#5 0.358 Get:9 https://apt.postgresql.org/pub/repos/apt trixie-pgdg/main amd64 Packages [1340 kB]
+#5 0.410 Get:10 https://packages.redis.io/deb trixie/main amd64 Packages [63.2 kB]
+#5 0.515 Get:11 https://packages.redis.io/deb trixie/main all Packages [9058 B]
+#5 1.016 Fetched 11.9 MB in 1s (13.5 MB/s)
+#5 1.016 Reading package lists...
+#5 1.483 Reading package lists...
+#5 1.946 Building dependency tree...
+#5 2.068 Reading state information...
+#5 2.216 redis-server is already the newest version (6:8.12.2-1rl1~trixie1).
+#5 2.216 redis-server set to manually installed.
+#5 2.216 0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+#5 2.221 Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=66950827263a2302
+#5 DONE 2.4s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 1.0s done
+#6 exporting manifest sha256:f1e521a37dd317b58fb6c0a621c0cc6c2b8a61c93f011cfe919b059bd7bc3071 done
+#6 exporting config sha256:0e39b50f6e3dc15bb5280fd8b42cbdcc2bea7a9612c70dfb1184af50d698f4e0 done
+#6 exporting attestation manifest sha256:11ad0ea65ab6dac93cd91744f23975148ee2e03ed07cb125b990b0f7c621f658
+#6 exporting attestation manifest sha256:11ad0ea65ab6dac93cd91744f23975148ee2e03ed07cb125b990b0f7c621f658 0.2s done
+#6 exporting manifest list sha256:af525d9ccbcef3d91625e546f048e0e1bfa7ef9a6c02a426f3fd36ca61e7afcb
+#6 exporting manifest list sha256:af525d9ccbcef3d91625e546f048e0e1bfa7ef9a6c02a426f3fd36ca61e7afcb 0.0s done
+#6 naming to moby-dangling@sha256:af525d9ccbcef3d91625e546f048e0e1bfa7ef9a6c02a426f3fd36ca61e7afcb done
+#6 unpacking to moby-dangling@sha256:af525d9ccbcef3d91625e546f048e0e1bfa7ef9a6c02a426f3fd36ca61e7afcb
+#6 unpacking to moby-dangling@sha256:af525d9ccbcef3d91625e546f048e0e1bfa7ef9a6c02a426f3fd36ca61e7afcb 0.4s done
+#6 DONE 1.6s

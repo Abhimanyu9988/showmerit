@@ -1,0 +1,93 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 392B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/unclecode/crawl4ai:latest
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/unclecode/crawl4ai:latest@sha256:4603d7c4d69769673dfa1214fa9abbcac2a874d4d9af07d784782af528b65c68
+#4 resolve docker.io/unclecode/crawl4ai:latest@sha256:4603d7c4d69769673dfa1214fa9abbcac2a874d4d9af07d784782af528b65c68 done
+#4 CACHED
+
+#5 [2/4] ADD https://packages.redis.io/keys/deb /tmp/redis.asc
+#5 DONE 0.1s
+
+#6 [2/4] ADD https://packages.redis.io/keys/deb /tmp/redis.asc
+#6 DONE 0.0s
+
+#7 [3/4] RUN gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.gpg /tmp/redis.asc && chmod 644 /usr/share/keyrings/redis-archive-keyring.gpg
+#7 DONE 0.1s
+
+#8 [4/4] RUN apt-get -o APT::Update::Error-Mode=any update && apt-get install -y redis-server && redis-server --version
+#8 0.219 Hit:1 http://deb.debian.org/debian bookworm InRelease
+#8 0.219 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#8 0.229 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#8 0.287 Get:4 https://packages.redis.io/deb bookworm InRelease [3831 B]
+#8 0.353 Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
+#8 0.451 Get:6 https://packages.redis.io/deb bookworm/main amd64 Packages [106 kB]
+#8 0.547 Get:7 https://packages.redis.io/deb bookworm/main all Packages [15.2 kB]
+#8 0.556 Fetched 610 kB in 0s (1446 kB/s)
+#8 0.556 Reading package lists...
+#8 0.859 Reading package lists...
+#8 1.160 Building dependency tree...
+#8 1.246 Reading state information...
+#8 1.327 The following additional packages will be installed:
+#8 1.327   redis-tools
+#8 1.342 The following packages will be upgraded:
+#8 1.342   redis-server redis-tools
+#8 1.502 2 upgraded, 0 newly installed, 0 to remove and 35 not upgraded.
+#8 1.502 Need to get 8951 kB of archives.
+#8 1.502 After this operation, 3988 kB of additional disk space will be used.
+#8 1.502 Get:1 https://packages.redis.io/deb bookworm/main amd64 redis-server amd64 6:8.12.2-1rl1~bookworm1 [8443 kB]
+#8 1.715 Get:2 https://packages.redis.io/deb bookworm/main amd64 redis-tools amd64 6:8.12.2-1rl1~bookworm1 [507 kB]
+#8 1.844 debconf: delaying package configuration, since apt-utils is not installed
+#8 1.866 Fetched 8951 kB in 0s (22.5 MB/s)
+#8 1.881 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 33263 files and directories currently installed.)
+#8 1.906 Preparing to unpack .../redis-server_6%3a8.12.2-1rl1~bookworm1_amd64.deb ...
+#8 1.935 Unpacking redis-server (6:8.12.2-1rl1~bookworm1) over (6:8.10.3-1rl1~bookworm1) ...
+#8 2.540 Preparing to unpack .../redis-tools_6%3a8.12.2-1rl1~bookworm1_amd64.deb ...
+#8 2.543 Unpacking redis-tools (6:8.12.2-1rl1~bookworm1) over (6:8.10.3-1rl1~bookworm1) ...
+#8 2.606 Setting up redis-tools (6:8.12.2-1rl1~bookworm1) ...
+#8 2.637 Setting up redis-server (6:8.12.2-1rl1~bookworm1) ...
+#8 2.640 Installing new version of config file /etc/redis/redis.conf ...
+#8 2.750 Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=38907e35b08e5976
+#8 DONE 2.8s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 1.0s done
+#9 exporting manifest sha256:fc5a3426daabd48b8d6c176ccb25ff7da22b7c429a8eb964deab3b4c710813cc done
+#9 exporting config sha256:e719279f65038d1107f2b3163da0602c06bbeb00d3fe4557f2111e77f44f8896 done
+#9 exporting attestation manifest sha256:9e4fc0359cba912d6e635137925bdc1df10d5452224193c40129bb2c28045288 done
+#9 exporting manifest list sha256:33d12c501603042e3b749cf13a41292c5099c94411e68e7db9336281452aa9d3 done
+#9 naming to moby-dangling@sha256:33d12c501603042e3b749cf13a41292c5099c94411e68e7db9336281452aa9d3 done
+#9 unpacking to moby-dangling@sha256:33d12c501603042e3b749cf13a41292c5099c94411e68e7db9336281452aa9d3
+#9 unpacking to moby-dangling@sha256:33d12c501603042e3b749cf13a41292c5099c94411e68e7db9336281452aa9d3 0.2s done
+#9 DONE 1.1s

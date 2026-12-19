@@ -1,27 +1,28 @@
-:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
-#5 0.295 Get:5 https://artifacts.elastic.co/packages/8.x/apt stable InRelease [3249 B]
-#5 0.327 Get:6 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
-#5 0.380 Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
-#5 0.430 Get:8 https://artifacts.elastic.co/packages/8.x/apt stable/main amd64 Packages [119 kB]
-#5 0.534 Get:9 https://packages.redis.io/deb bookworm InRelease [3831 B]
-#5 0.578 Err:9 https://packages.redis.io/deb bookworm InRelease
-#5 0.578   The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
-#5 1.127 Reading package lists...
-#5 1.582 W: GPG error: https://packages.redis.io/deb bookworm InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
-#5 1.582 E: The repository 'https://packages.redis.io/deb bookworm InRelease' is not signed.
+ [119 kB]
+#5 0.273 Get:4 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#5 0.279 Get:5 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#5 0.294 Get:6 https://packages.redis.io/deb bookworm InRelease [3831 B]
+#5 0.321 Get:7 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#5 0.369 Get:8 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#5 0.405 Get:9 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
+#5 0.434 Err:6 https://packages.redis.io/deb bookworm InRelease
+#5 0.434   The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+#5 1.039 Reading package lists...
+#5 1.415 W: GPG error: https://packages.redis.io/deb bookworm InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+#5 1.415 E: The repository 'https://packages.redis.io/deb bookworm InRelease' is not signed.
 #5 ERROR: process "/bin/sh -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100
 ------
  > [2/2] RUN apt-get update && apt-get install -y jq && jq --version:
-0.295 Get:5 https://artifacts.elastic.co/packages/8.x/apt stable InRelease [3249 B]
-0.327 Get:6 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
-0.380 Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
-0.430 Get:8 https://artifacts.elastic.co/packages/8.x/apt stable/main amd64 Packages [119 kB]
-0.534 Get:9 https://packages.redis.io/deb bookworm InRelease [3831 B]
-0.578 Err:9 https://packages.redis.io/deb bookworm InRelease
-0.578   The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+0.279 Get:5 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+0.294 Get:6 https://packages.redis.io/deb bookworm InRelease [3831 B]
+0.321 Get:7 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+0.369 Get:8 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+0.405 Get:9 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
+0.434 Err:6 https://packages.redis.io/deb bookworm InRelease
+0.434   The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
 
-1.582 W: GPG error: https://packages.redis.io/deb bookworm InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
-1.582 E: The repository 'https://packages.redis.io/deb bookworm InRelease' is not signed.
+1.415 W: GPG error: https://packages.redis.io/deb bookworm InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+1.415 E: The repository 'https://packages.redis.io/deb bookworm InRelease' is not signed.
 ------
 Dockerfile:3
 --------------------

@@ -1,0 +1,48 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 158B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/unclecode/crawl4ai:latest
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/unclecode/crawl4ai:latest@sha256:4603d7c4d69769673dfa1214fa9abbcac2a874d4d9af07d784782af528b65c68
+#4 resolve docker.io/unclecode/crawl4ai:latest@sha256:4603d7c4d69769673dfa1214fa9abbcac2a874d4d9af07d784782af528b65c68 0.0s done
+#4 DONE 0.4s
+
+#5 [2/2] RUN apt-get update && apt-get install -y redis-server && redis-server --version
+#5 0.175 Hit:1 http://deb.debian.org/debian bookworm InRelease
+#5 0.175 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#5 0.185 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#5 0.325 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
+#5 0.341 Get:5 https://packages.redis.io/deb bookworm InRelease [3831 B]
+#5 0.378 Err:5 https://packages.redis.io/deb bookworm InRelease
+#5 0.378   The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+#5 0.383 Fetched 489 kB in 0s (2032 kB/s)
+#5 0.383 Reading package lists...
+#5 0.773 W: An error occurred during the signature verification. The repository is not updated and the previous index files will be used. GPG error: https://packages.redis.io/deb bookworm InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+#5 0.773 W: Failed to fetch https://packages.redis.io/deb/dists/bookworm/InRelease  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+#5 0.773 W: Some index files failed to download. They have been ignored, or old ones used instead.
+#5 0.779 Reading package lists...
+#5 1.149 Building dependency tree...
+#5 1.266 Reading state information...
+#5 1.370 redis-server is already the newest version (6:8.10.3-1rl1~bookworm1).
+#5 1.370 0 upgraded, 0 newly installed, 0 to remove and 35 not upgraded.
+#5 1.376 Redis server v=8.10.3 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=e27999a1417e7251
+#5 DONE 1.4s
+
+#6 exporting to image
+#6 exporting layers 0.1s done
+#6 exporting manifest sha256:8d986c0b205751270614face444b30a6770dbef6563102b0ce8846efd51535e1 done
+#6 exporting config sha256:17bae27469117b6eb0e7aecb9919f9ab4033b5bebe805097591ef23a5763af5c done
+#6 exporting attestation manifest sha256:6ffd194487e43cc6b5411c2ffac7d4942c9ebfb8584fe6f5c6db7404152d49ab done
+#6 exporting manifest list sha256:7b5528bdb866068c54ba9aa5cf4bc289c5450dfb46ae39e3a03ded4202829008 done
+#6 naming to moby-dangling@sha256:7b5528bdb866068c54ba9aa5cf4bc289c5450dfb46ae39e3a03ded4202829008 done
+#6 unpacking to moby-dangling@sha256:7b5528bdb866068c54ba9aa5cf4bc289c5450dfb46ae39e3a03ded4202829008
+#6 unpacking to moby-dangling@sha256:7b5528bdb866068c54ba9aa5cf4bc289c5450dfb46ae39e3a03ded4202829008 0.2s done
+#6 DONE 0.3s

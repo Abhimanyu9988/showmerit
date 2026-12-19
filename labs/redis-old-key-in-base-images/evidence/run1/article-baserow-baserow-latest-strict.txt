@@ -1,0 +1,94 @@
+Unable to find image 'baserow/baserow:latest' locally
+latest: Pulling from baserow/baserow
+f7b73fdc8de3: Pulling fs layer
+f2be67225471: Pulling fs layer
+7dcab2cbd757: Pulling fs layer
+151756465db0: Pulling fs layer
+77be27415a1b: Pulling fs layer
+b2be809827c9: Pulling fs layer
+ac7730f4ce1f: Pulling fs layer
+a2f7b5e4fb6e: Pulling fs layer
+82a60621211f: Pulling fs layer
+6b349da8e38b: Pulling fs layer
+e6169f7a1d7b: Pulling fs layer
+2c18b89bf38e: Pulling fs layer
+b816815a6824: Pulling fs layer
+150262ec230f: Pulling fs layer
+0af1e1a864be: Pulling fs layer
+9efba92eec48: Pulling fs layer
+9e4e350100af: Pulling fs layer
+2546578a5777: Pulling fs layer
+36d16727caf4: Pulling fs layer
+1dfe6416c39d: Pulling fs layer
+4d2b232f4b74: Pulling fs layer
+dd80837b8da2: Pulling fs layer
+cd456f792d9c: Pulling fs layer
+9643e1e3553a: Pulling fs layer
+40097b4654e2: Pulling fs layer
+44136fa355b3: Download complete
+f7b73fdc8de3: Download complete
+77be27415a1b: Download complete
+4d2b232f4b74: Download complete
+dd4c102e3452: Download complete
+82a60621211f: Download complete
+9efba92eec48: Download complete
+2546578a5777: Download complete
+dd80837b8da2: Download complete
+1dfe6416c39d: Download complete
+36d16727caf4: Download complete
+9e4e350100af: Download complete
+f2be67225471: Download complete
+6b349da8e38b: Download complete
+2c18b89bf38e: Download complete
+40097b4654e2: Download complete
+151756465db0: Download complete
+ac7730f4ce1f: Download complete
+7dcab2cbd757: Download complete
+cd456f792d9c: Download complete
+b816815a6824: Download complete
+b2be809827c9: Download complete
+e6169f7a1d7b: Download complete
+0af1e1a864be: Download complete
+f2be67225471: Pull complete
+9643e1e3553a: Download complete
+a2f7b5e4fb6e: Download complete
+150262ec230f: Download complete
+77be27415a1b: Pull complete
+82a60621211f: Pull complete
+ac7730f4ce1f: Pull complete
+e6169f7a1d7b: Pull complete
+b816815a6824: Pull complete
+9e4e350100af: Pull complete
+0af1e1a864be: Pull complete
+4d2b232f4b74: Pull complete
+36d16727caf4: Pull complete
+40097b4654e2: Pull complete
+cd456f792d9c: Pull complete
+151756465db0: Pull complete
+7dcab2cbd757: Pull complete
+9643e1e3553a: Pull complete
+b2be809827c9: Pull complete
+6b349da8e38b: Pull complete
+a2f7b5e4fb6e: Pull complete
+2c18b89bf38e: Pull complete
+f7b73fdc8de3: Pull complete
+9efba92eec48: Pull complete
+2546578a5777: Pull complete
+dd80837b8da2: Pull complete
+1dfe6416c39d: Pull complete
+150262ec230f: Pull complete
+Digest: sha256:0e69c80d50a508ad39b12837523b02ed86c95fd707ab757c9defcadf04411977
+Status: Downloaded newer image for baserow/baserow:latest
+Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+Get:5 https://packages.redis.io/deb trixie InRelease [3827 B]
+Get:6 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+Get:7 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [331 kB]
+Get:8 https://packages.redis.io/deb trixie/main amd64 Packages [63.2 kB]
+Get:9 https://apt.postgresql.org/pub/repos/apt trixie-pgdg InRelease [241 kB]
+Get:10 https://packages.redis.io/deb trixie/main all Packages [9058 B]
+Get:11 https://apt.postgresql.org/pub/repos/apt trixie-pgdg/main amd64 Packages [1340 kB]
+Fetched 11.9 MB in 1s (14.9 MB/s)
+Reading package lists...

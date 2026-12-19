@@ -2,13 +2,13 @@ Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
-Get:5 https://packages.redis.io/deb bookworm InRelease [3831 B]
-Get:6 https://artifacts.elastic.co/packages/8.x/apt stable InRelease [3249 B]
-Get:7 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
-Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
-Err:5 https://packages.redis.io/deb bookworm InRelease
+Get:5 https://artifacts.elastic.co/packages/8.x/apt stable InRelease [3249 B]
+Get:6 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
+Get:8 https://artifacts.elastic.co/packages/8.x/apt stable/main amd64 Packages [119 kB]
+Get:9 https://packages.redis.io/deb bookworm InRelease [3831 B]
+Err:9 https://packages.redis.io/deb bookworm InRelease
   The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
-Get:9 https://artifacts.elastic.co/packages/8.x/apt stable/main amd64 Packages [119 kB]
 Reading package lists...
 W: GPG error: https://packages.redis.io/deb bookworm InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
 E: The repository 'https://packages.redis.io/deb bookworm InRelease' is not signed.

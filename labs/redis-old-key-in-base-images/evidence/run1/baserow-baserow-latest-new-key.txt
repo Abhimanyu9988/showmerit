@@ -1,4 +1,6 @@
-Dockerfile
+ault" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
 #1 transferring dockerfile: 390B done
 #1 DONE 0.0s
 
@@ -16,18 +18,15 @@ Dockerfile
 #5 [2/3] ADD https://packages.redis.io/keys/deb /tmp/redis.asc
 #5 DONE 0.1s
 
-#5 [2/3] ADD https://packages.redis.io/keys/deb /tmp/redis.asc
-#5 DONE 0.1s
-
 #6 [2/3] ADD https://packages.redis.io/keys/deb /tmp/redis.asc
-#6 DONE 0.3s
+#6 DONE 0.1s
 
 #7 [3/3] RUN gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.asc /tmp/redis.asc && chmod 644 /usr/share/keyrings/redis-archive-keyring.asc && apt-get update && apt-get install -y jq && jq --version && apt-cache policy redis-tools | grep -m1 Candidate
-#7 0.122 /bin/bash: line 1: gpg: command not found
+#7 0.100 /bin/bash: line 1: gpg: command not found
 #7 ERROR: process "/bin/bash -o pipefail -c gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.asc /tmp/redis.asc && chmod 644 /usr/share/keyrings/redis-archive-keyring.asc && apt-get update && apt-get install -y jq && jq --version && apt-cache policy redis-tools | grep -m1 Candidate" did not complete successfully: exit code: 127
 ------
  > [3/3] RUN gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.asc /tmp/redis.asc && chmod 644 /usr/share/keyrings/redis-archive-keyring.asc && apt-get update && apt-get install -y jq && jq --version && apt-cache policy redis-tools | grep -m1 Candidate:
-0.122 /bin/bash: line 1: gpg: command not found
+0.100 /bin/bash: line 1: gpg: command not found
 ------
 Dockerfile:4
 --------------------

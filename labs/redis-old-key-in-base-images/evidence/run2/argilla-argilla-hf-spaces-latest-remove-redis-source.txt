@@ -1,13 +1,9 @@
-kages will be upgraded:
-#5 2.249   jq libjq1
-#5 2.320 2 upgraded, 0 newly installed, 0 to remove and 75 not upgraded.
-#5 2.320 Need to get 201 kB of archives.
-#5 2.320 After this operation, 5120 B of additional disk space will be used.
-#5 2.320 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 jq amd64 1.6-2.1+deb12u3 [64.4 kB]
-#5 2.331 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libjq1 amd64 1.6-2.1+deb12u3 [136 kB]
-#5 2.439 debconf: delaying package configuration, since apt-utils is not installed
-#5 2.468 Fetched 201 kB in 0s (2367 kB/s)
-#5 2.480 (Reading database ... 
+al disk space will be used.
+#5 1.931 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 jq amd64 1.6-2.1+deb12u3 [64.4 kB]
+#5 1.942 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libjq1 amd64 1.6-2.1+deb12u3 [136 kB]
+#5 2.096 debconf: delaying package configuration, since apt-utils is not installed
+#5 2.343 Fetched 201 kB in 0s (5355 kB/s)
+#5 2.422 (Reading database ... 
 (Reading database ... 5%
 (Reading database ... 10%
 (Reading database ... 15%
@@ -29,24 +25,26 @@ kages will be upgraded:
 (Reading database ... 95%
 (Reading database ... 100%
 (Reading database ... 8586 files and directories currently installed.)
-#5 2.490 Preparing to unpack .../jq_1.6-2.1+deb12u3_amd64.deb ...
-#5 2.492 Unpacking jq (1.6-2.1+deb12u3) over (1.6-2.1) ...
-#5 2.512 Preparing to unpack .../libjq1_1.6-2.1+deb12u3_amd64.deb ...
-#5 2.515 Unpacking libjq1:amd64 (1.6-2.1+deb12u3) over (1.6-2.1) ...
-#5 2.541 Setting up libjq1:amd64 (1.6-2.1+deb12u3) ...
-#5 2.542 Setting up jq (1.6-2.1+deb12u3) ...
-#5 2.544 Processing triggers for libc-bin (2.36-9+deb12u9) ...
-#5 2.567 jq-1.6
-#5 DONE 2.6s
+#5 2.434 Preparing to unpack .../jq_1.6-2.1+deb12u3_amd64.deb ...
+#5 2.751 Unpacking jq (1.6-2.1+deb12u3) over (1.6-2.1) ...
+#5 2.768 Preparing to unpack .../libjq1_1.6-2.1+deb12u3_amd64.deb ...
+#5 2.770 Unpacking libjq1:amd64 (1.6-2.1+deb12u3) over (1.6-2.1) ...
+#5 2.795 Setting up libjq1:amd64 (1.6-2.1+deb12u3) ...
+#5 2.797 Setting up jq (1.6-2.1+deb12u3) ...
+#5 2.799 Processing triggers for libc-bin (2.36-9+deb12u9) ...
+#5 2.822 jq-1.6
+#5 DONE 2.9s
 
 #6 exporting to image
 #6 exporting layers
 #6 exporting layers 0.7s done
-#6 exporting manifest sha256:20fbb6e91eacbbcc254ae79eac244723466e7fa604f3edba854b079213684bda done
-#6 exporting config sha256:a4315fa47b8693cd7e39f5f95ad7e9641ffe364a17f2de5b815ecfe5d857c2af done
-#6 exporting attestation manifest sha256:3d1b6607c95f8300207f437648a97bb4363c4a6db04ce0cfffafca3213b30313 done
-#6 exporting manifest list sha256:d20f515e2b0673be00536f5934c93266fcaae287213c61e5576ff756cc992362 done
-#6 naming to moby-dangling@sha256:d20f515e2b0673be00536f5934c93266fcaae287213c61e5576ff756cc992362 done
-#6 unpacking to moby-dangling@sha256:d20f515e2b0673be00536f5934c93266fcaae287213c61e5576ff756cc992362
-#6 unpacking to moby-dangling@sha256:d20f515e2b0673be00536f5934c93266fcaae287213c61e5576ff756cc992362 0.2s done
-#6 DONE 1.0s
+#6 exporting manifest sha256:998f125f244f58e663b1d0a468baccf4b2734f31fb8b0f5696220a98436068c8 done
+#6 exporting config sha256:204b6ff57734d188749f1cb6be7296d55fb75c1dfc02aa3a301179ffd7612f3a
+#6 exporting config sha256:204b6ff57734d188749f1cb6be7296d55fb75c1dfc02aa3a301179ffd7612f3a 0.2s done
+#6 exporting attestation manifest sha256:2aa5262c699a4e24a3be305938604ad63161ef8328922d32411d614a41b17e9b
+#6 exporting attestation manifest sha256:2aa5262c699a4e24a3be305938604ad63161ef8328922d32411d614a41b17e9b 0.0s done
+#6 exporting manifest list sha256:38fc6416335e3440eeae0e1dd4eb53cd0440511c0c94f7390010f2bc33d4a7d3 done
+#6 naming to moby-dangling@sha256:38fc6416335e3440eeae0e1dd4eb53cd0440511c0c94f7390010f2bc33d4a7d3 done
+#6 unpacking to moby-dangling@sha256:38fc6416335e3440eeae0e1dd4eb53cd0440511c0c94f7390010f2bc33d4a7d3
+#6 unpacking to moby-dangling@sha256:38fc6416335e3440eeae0e1dd4eb53cd0440511c0c94f7390010f2bc33d4a7d3 0.8s done
+#6 DONE 1.8s

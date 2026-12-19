@@ -1,0 +1,63 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 152B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/cloudron/base:6.0.2
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b
+#4 resolve docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b done
+#4 DONE 0.1s
+
+#5 [2/2] RUN apt-get update && apt-get install -y redis-server && redis-server --version
+#5 0.261 Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+#5 0.294 Get:2 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+#5 0.324 Get:3 https://packages.redis.io/deb resolute InRelease [3831 B]
+#5 0.336 Err:3 https://packages.redis.io/deb resolute InRelease
+#5 0.336   The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+#5 0.379 Get:4 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
+#5 0.416 Get:5 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1061 kB]
+#5 0.499 Get:6 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [779 kB]
+#5 0.518 Get:7 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
+#5 0.653 Get:8 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+#5 0.790 Get:9 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+#5 0.917 Get:10 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+#5 0.977 Get:11 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+#5 1.215 Get:12 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+#5 1.785 Get:13 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+#5 1.791 Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
+#5 1.813 Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1027 kB]
+#5 1.841 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1260 kB]
+#5 1.874 Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [40.9 kB]
+#5 1.874 Get:18 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+#5 2.425 Reading package lists...
+#5 3.045 W: OpenPGP signature verification failed: https://packages.redis.io/deb resolute InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+#5 3.045 E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed.
+#5 ERROR: process "/bin/bash -c apt-get update && apt-get install -y redis-server && redis-server --version" did not complete successfully: exit code: 100
+------
+ > [2/2] RUN apt-get update && apt-get install -y redis-server && redis-server --version:
+1.215 Get:12 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+1.785 Get:13 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+1.791 Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
+1.813 Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1027 kB]
+1.841 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1260 kB]
+1.874 Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [40.9 kB]
+1.874 Get:18 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+
+3.045 W: OpenPGP signature verification failed: https://packages.redis.io/deb resolute InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+3.045 E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed.
+------
+Dockerfile:3
+--------------------
+   1 |     FROM cloudron/base:6.0.2
+   2 |     USER root
+   3 | >>> RUN apt-get update && apt-get install -y redis-server && redis-server --version
+   4 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/bash -c apt-get update && apt-get install -y redis-server && redis-server --version" did not complete successfully: exit code: 100

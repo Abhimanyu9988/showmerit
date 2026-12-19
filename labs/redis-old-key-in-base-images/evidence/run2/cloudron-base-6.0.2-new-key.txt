@@ -1,12 +1,12 @@
-3 The following packages will be upgraded:
-#7 6.354   jq libjq1
-#7 6.652 2 upgraded, 0 newly installed, 0 to remove and 105 not upgraded.
-#7 6.652 Need to get 221 kB of archives.
-#7 6.652 After this operation, 4096 B of additional disk space will be used.
-#7 6.652 Get:1 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 jq amd64 1.8.1-4ubuntu2.2 [72.5 kB]
-#7 7.144 Get:2 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libjq1 amd64 1.8.1-4ubuntu2.2 [148 kB]
-#7 8.339 Fetched 221 kB in 1s (220 kB/s)
-#7 8.354 (Reading database ... 
+ following packages will be upgraded:
+#7 4.503   jq libjq1
+#7 4.722 2 upgraded, 0 newly installed, 0 to remove and 105 not upgraded.
+#7 4.722 Need to get 221 kB of archives.
+#7 4.722 After this operation, 4096 B of additional disk space will be used.
+#7 4.722 Get:1 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 jq amd64 1.8.1-4ubuntu2.2 [72.5 kB]
+#7 5.072 Get:2 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libjq1 amd64 1.8.1-4ubuntu2.2 [148 kB]
+#7 6.007 Fetched 221 kB in 1s (308 kB/s)
+#7 6.020 (Reading database ... 
 (Reading database ... 5%
 (Reading database ... 10%
 (Reading database ... 15%
@@ -28,25 +28,25 @@
 (Reading database ... 95%
 (Reading database ... 100%
 (Reading database ... 28311 files and directories currently installed.)
-#7 8.376 Preparing to unpack .../jq_1.8.1-4ubuntu2.2_amd64.deb ...
-#7 8.378 Unpacking jq (1.8.1-4ubuntu2.2) over (1.8.1-4ubuntu2.1) ...
-#7 8.398 Preparing to unpack .../libjq1_1.8.1-4ubuntu2.2_amd64.deb ...
-#7 8.401 Unpacking libjq1:amd64 (1.8.1-4ubuntu2.2) over (1.8.1-4ubuntu2.1) ...
-#7 8.431 Setting up libjq1:amd64 (1.8.1-4ubuntu2.2) ...
-#7 8.433 Setting up jq (1.8.1-4ubuntu2.2) ...
-#7 8.435 Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
-#7 8.487 jq-1.8.1
-#7 9.184   Candidate: 6:8.12.2-1rl1~resolute1
-#7 DONE 9.2s
+#7 6.038 Preparing to unpack .../jq_1.8.1-4ubuntu2.2_amd64.deb ...
+#7 6.039 Unpacking jq (1.8.1-4ubuntu2.2) over (1.8.1-4ubuntu2.1) ...
+#7 6.056 Preparing to unpack .../libjq1_1.8.1-4ubuntu2.2_amd64.deb ...
+#7 6.058 Unpacking libjq1:amd64 (1.8.1-4ubuntu2.2) over (1.8.1-4ubuntu2.1) ...
+#7 6.100 Setting up libjq1:amd64 (1.8.1-4ubuntu2.2) ...
+#7 6.101 Setting up jq (1.8.1-4ubuntu2.2) ...
+#7 6.103 Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+#7 6.163 jq-1.8.1
+#7 6.792   Candidate: 6:8.12.2-1rl1~resolute1
+#7 DONE 7.0s
 
 #8 exporting to image
 #8 exporting layers
-#8 exporting layers 1.8s done
-#8 exporting manifest sha256:b67c2c19821ec716afcb06efb2216b2b875f020af510dbcb3318db66acd432b3 done
-#8 exporting config sha256:457058e068568f7275cd1b0cb50008ad7a8f8a3d6dbfdbb397e175823e710433 done
-#8 exporting attestation manifest sha256:45af5c5e4cc143c102e3302a848463fd238a8d9e68c94c95a71db0d282932d53 done
-#8 exporting manifest list sha256:3396c2875df3059416ead49dcc69664f3049904ab87b707519d0618c0fc9b5e8 done
-#8 naming to moby-dangling@sha256:3396c2875df3059416ead49dcc69664f3049904ab87b707519d0618c0fc9b5e8 done
-#8 unpacking to moby-dangling@sha256:3396c2875df3059416ead49dcc69664f3049904ab87b707519d0618c0fc9b5e8
-#8 unpacking to moby-dangling@sha256:3396c2875df3059416ead49dcc69664f3049904ab87b707519d0618c0fc9b5e8 0.3s done
-#8 DONE 2.2s
+#8 exporting layers 1.5s done
+#8 exporting manifest sha256:3233bffd00c8c244afcc713b653be19847f26b2e22024d83d2c8d1422ffb5b50 0.0s done
+#8 exporting config sha256:ee209b5e3c12738490600b2e934e6a63216efe68670a99a62465fdca0b072fed done
+#8 exporting attestation manifest sha256:a0cab734820069ab41673e7fe18c473bc2a862f9c0ecbd6b59e08e4232018a9c done
+#8 exporting manifest list sha256:051e10ff0f4704ddf78d16744f90c692cf7781bfa8e8046ae7cd193ab2bf206d done
+#8 naming to moby-dangling@sha256:051e10ff0f4704ddf78d16744f90c692cf7781bfa8e8046ae7cd193ab2bf206d done
+#8 unpacking to moby-dangling@sha256:051e10ff0f4704ddf78d16744f90c692cf7781bfa8e8046ae7cd193ab2bf206d
+#8 unpacking to moby-dangling@sha256:051e10ff0f4704ddf78d16744f90c692cf7781bfa8e8046ae7cd193ab2bf206d 0.3s done
+#8 DONE 1.9s

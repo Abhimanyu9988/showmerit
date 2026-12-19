@@ -1,0 +1,69 @@
+Unable to find image 'cloudron/base:6.0.2' locally
+6.0.2: Pulling from cloudron/base
+f39e23f7a52a: Pulling fs layer
+780ffdc9088b: Pulling fs layer
+8a54828192b7: Pulling fs layer
+f555990e8c0b: Pulling fs layer
+adf4f413883c: Pulling fs layer
+5608292b0376: Pulling fs layer
+d99df4f4db79: Pulling fs layer
+061e132f6062: Pulling fs layer
+07873f573b71: Pulling fs layer
+bbdd06b6cb20: Pulling fs layer
+3aa2192ef6e0: Pulling fs layer
+9eb498c1d4de: Pulling fs layer
+44c66438ad87: Pulling fs layer
+1611c0247ea9: Pulling fs layer
+061e132f6062: Download complete
+3aa2192ef6e0: Download complete
+1611c0247ea9: Download complete
+f39e23f7a52a: Download complete
+adf4f413883c: Download complete
+d99df4f4db79: Download complete
+9eb498c1d4de: Download complete
+8a54828192b7: Download complete
+f555990e8c0b: Download complete
+780ffdc9088b: Download complete
+5608292b0376: Download complete
+44c66438ad87: Download complete
+07873f573b71: Download complete
+061e132f6062: Pull complete
+9eb498c1d4de: Pull complete
+07873f573b71: Pull complete
+bbdd06b6cb20: Download complete
+3aa2192ef6e0: Pull complete
+bbdd06b6cb20: Pull complete
+1611c0247ea9: Pull complete
+f39e23f7a52a: Pull complete
+adf4f413883c: Pull complete
+d99df4f4db79: Pull complete
+8a54828192b7: Pull complete
+f555990e8c0b: Pull complete
+780ffdc9088b: Pull complete
+5608292b0376: Pull complete
+44c66438ad87: Pull complete
+Digest: sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b
+Status: Downloaded newer image for cloudron/base:6.0.2
+Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:2 https://packages.redis.io/deb resolute InRelease [3831 B]
+Get:3 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
+Err:2 https://packages.redis.io/deb resolute InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+Get:4 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1061 kB]
+Get:5 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
+Get:6 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [779 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:9 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:10 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1027 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [40.9 kB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1260 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
+Get:18 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+Reading package lists...
+W: OpenPGP signature verification failed: https://packages.redis.io/deb resolute InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+E: The repository 'https://packages.redis.io/deb resolute InRelease' is not signed.

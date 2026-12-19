@@ -32,3 +32,11 @@ Two separate GitHub runners, the same exit codes in all 87 rows ([run](https://g
 
 This is about builds that stop. It says nothing about the applications being unsafe. Not tested: arm64, other tags, other images, upgrading Redis inside a running container.
 The first run, 50434546510, had two image names that don't exist and tooljet/tooljet-ce, whose build fails for another reason (old Debian packages answer 404).
+
+## Second run, 19 Dec 2026, with the article's own commands
+
+[Run 50440771702](https://github.com/Abhimanyu9988/showmerit/actions/runs/50440771702), two runners, the same exit codes in all 102 rows; the rows from the first run didn't change. `evidence/run1` and `evidence/run2` are from this run, copied from its log.
+
+- crawl4ai, `apt-get update && apt-get install -y redis-server`: exit 0, `redis-server is already the newest version (6:8.10.3-1rl1~bookworm1)`, with the `NO_PUBKEY` warning a few lines above it. With the new key in place the same install gives 8.12.2.
+- `docker run --rm -u 0 --entrypoint apt-get <image> -o APT::Update::Error-Mode=any update`: exit 100 for cloudron/base 6.0.2 and crawl4ai, exit 0 for baserow and ubuntu:26.04.
+- Not tested: whether older apt versions (Ubuntu 20.04, Debian 11) know that option.

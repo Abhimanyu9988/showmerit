@@ -1,0 +1,112 @@
+Unable to find image 'unclecode/crawl4ai:latest' locally
+latest: Pulling from unclecode/crawl4ai
+e8f9cd505b97: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+0790a50e2cb1: Pulling fs layer
+ad74db8c6f2e: Pulling fs layer
+27efee4268d3: Pulling fs layer
+78fa83ede782: Pulling fs layer
+3f795deabd93: Pulling fs layer
+dd051e1b8c92: Pulling fs layer
+04d50d559e02: Pulling fs layer
+b1ae1d24bb6f: Pulling fs layer
+a47be7bff94f: Pulling fs layer
+2e26d6c304ac: Pulling fs layer
+b5ff97114cab: Pulling fs layer
+8691b22c22a3: Pulling fs layer
+bdc4a5408069: Pulling fs layer
+88d156875409: Pulling fs layer
+e8262a769dbc: Pulling fs layer
+3fb21444dbdd: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+eecba0efb6d3: Pulling fs layer
+7f28250907fb: Pulling fs layer
+ba355ec21dd7: Pulling fs layer
+1d21f570fc98: Pulling fs layer
+1b8a2d030ae9: Pulling fs layer
+dbcce85732ac: Pulling fs layer
+43a3b93e070a: Pulling fs layer
+e9eee78d50db: Pulling fs layer
+abf55cea0769: Pulling fs layer
+142eb4630257: Pulling fs layer
+62a99b86a3b9: Pulling fs layer
+593c69aac81b: Pulling fs layer
+2c40c29c8a2d: Pulling fs layer
+2e26d6c304ac: Download complete
+3fb21444dbdd: Download complete
+43a3b93e070a: Download complete
+88d156875409: Download complete
+44136fa355b3: Download complete
+ad74db8c6f2e: Download complete
+142eb4630257: Download complete
+dbcce85732ac: Download complete
+abf55cea0769: Download complete
+62a99b86a3b9: Download complete
+b5ff97114cab: Download complete
+bdc4a5408069: Download complete
+7f28250907fb: Download complete
+3fed7ab1c1a0: Download complete
+eecba0efb6d3: Download complete
+1b8a2d030ae9: Download complete
+2c40c29c8a2d: Download complete
+4f4fb700ef54: Download complete
+3f795deabd93: Download complete
+e8f9cd505b97: Download complete
+a47be7bff94f: Download complete
+8691b22c22a3: Download complete
+e8262a769dbc: Download complete
+04d50d559e02: Download complete
+dd051e1b8c92: Download complete
+0790a50e2cb1: Download complete
+ba355ec21dd7: Download complete
+e9eee78d50db: Download complete
+dd051e1b8c92: Pull complete
+78fa83ede782: Download complete
+27efee4268d3: Download complete
+a47be7bff94f: Pull complete
+1d21f570fc98: Download complete
+593c69aac81b: Download complete
+8691b22c22a3: Pull complete
+b1ae1d24bb6f: Download complete
+88d156875409: Pull complete
+e8f9cd505b97: Pull complete
+eecba0efb6d3: Pull complete
+78fa83ede782: Pull complete
+e8262a769dbc: Pull complete
+04d50d559e02: Pull complete
+2e26d6c304ac: Pull complete
+3fb21444dbdd: Pull complete
+bdc4a5408069: Pull complete
+7f28250907fb: Pull complete
+ba355ec21dd7: Pull complete
+dbcce85732ac: Pull complete
+e9eee78d50db: Pull complete
+43a3b93e070a: Pull complete
+4f4fb700ef54: Pull complete
+0790a50e2cb1: Pull complete
+27efee4268d3: Pull complete
+3f795deabd93: Pull complete
+b1ae1d24bb6f: Pull complete
+1d21f570fc98: Pull complete
+593c69aac81b: Pull complete
+abf55cea0769: Pull complete
+62a99b86a3b9: Pull complete
+1b8a2d030ae9: Pull complete
+2c40c29c8a2d: Pull complete
+142eb4630257: Pull complete
+b5ff97114cab: Pull complete
+ad74db8c6f2e: Pull complete
+Digest: sha256:4603d7c4d69769673dfa1214fa9abbcac2a874d4d9af07d784782af528b65c68
+Status: Downloaded newer image for unclecode/crawl4ai:latest
+Hit:1 http://deb.debian.org/debian bookworm InRelease
+Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
+Get:5 https://packages.redis.io/deb bookworm InRelease [3831 B]
+Err:5 https://packages.redis.io/deb bookworm InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+Fetched 489 kB in 0s (1617 kB/s)
+Reading package lists...
+W: An error occurred during the signature verification. The repository is not updated and the previous index files will be used. GPG error: https://packages.redis.io/deb bookworm InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+E: Failed to fetch https://packages.redis.io/deb/dists/bookworm/InRelease  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+E: Some index files failed to download. They have been ignored, or old ones used instead.

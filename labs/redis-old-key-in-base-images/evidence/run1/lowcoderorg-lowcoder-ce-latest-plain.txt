@@ -1,27 +1,26 @@
-ckages [1792 kB]
-#5 1.792 Get:19 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
-#5 2.599 Get:20 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8613 kB]
-#5 2.898 Get:21 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4980 kB]
-#5 3.098 Get:22 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1679 kB]
-#5 3.195 Get:23 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
-#5 3.196 Get:24 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
-#5 3.197 Get:25 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
-#5 3.508 Reading package lists...
-#5 4.364 W: GPG error: https://packages.redis.io/deb jammy InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
-#5 4.364 E: The repository 'https://packages.redis.io/deb jammy InRelease' is not signed.
+t:19 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8613 kB]
+#5 1.602 Get:20 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1382 kB]
+#5 1.618 Get:21 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [110 kB]
+#5 1.619 Get:22 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4664 kB]
+#5 1.647 Get:23 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1679 kB]
+#5 1.657 Get:24 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+#5 1.657 Get:25 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+#5 2.770 Reading package lists...
+#5 3.459 W: GPG error: https://packages.redis.io/deb jammy InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+#5 3.459 E: The repository 'https://packages.redis.io/deb jammy InRelease' is not signed.
 #5 ERROR: process "/bin/sh -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100
 ------
  > [2/2] RUN apt-get update && apt-get install -y jq && jq --version:
-1.792 Get:19 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
-2.599 Get:20 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8613 kB]
-2.898 Get:21 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4980 kB]
-3.098 Get:22 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1679 kB]
-3.195 Get:23 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
-3.196 Get:24 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
-3.197 Get:25 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+1.592 Get:19 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8613 kB]
+1.602 Get:20 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1382 kB]
+1.618 Get:21 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [110 kB]
+1.619 Get:22 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4664 kB]
+1.647 Get:23 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1679 kB]
+1.657 Get:24 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+1.657 Get:25 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
 
-4.364 W: GPG error: https://packages.redis.io/deb jammy InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
-4.364 E: The repository 'https://packages.redis.io/deb jammy InRelease' is not signed.
+3.459 W: GPG error: https://packages.redis.io/deb jammy InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+3.459 E: The repository 'https://packages.redis.io/deb jammy InRelease' is not signed.
 ------
 Dockerfile:3
 --------------------

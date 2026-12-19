@@ -1,11 +1,10 @@
-ed, 0 newly installed, 0 to remove and 390 not upgraded.
-#5 5.861 Need to get 189 kB of archives.
-#5 5.861 After this operation, 2048 B of additional disk space will be used.
-#5 5.861 Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 jq amd64 1.6-2.1ubuntu3.4 [52.6 kB]
-#5 6.300 Get:2 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libjq1 amd64 1.6-2.1ubuntu3.4 [136 kB]
-#5 6.711 debconf: delaying package configuration, since apt-utils is not installed
-#5 6.753 Fetched 189 kB in 1s (194 kB/s)
-#5 6.772 (Reading database ... 
+es.
+#5 5.549 After this operation, 2048 B of additional disk space will be used.
+#5 5.549 Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 jq amd64 1.6-2.1ubuntu3.4 [52.6 kB]
+#5 5.903 Get:2 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libjq1 amd64 1.6-2.1ubuntu3.4 [136 kB]
+#5 6.236 debconf: delaying package configuration, since apt-utils is not installed
+#5 6.268 Fetched 189 kB in 1s (240 kB/s)
+#5 6.285 (Reading database ... 
 (Reading database ... 5%
 (Reading database ... 10%
 (Reading database ... 15%
@@ -27,25 +26,26 @@ ed, 0 newly installed, 0 to remove and 390 not upgraded.
 (Reading database ... 95%
 (Reading database ... 100%
 (Reading database ... 52478 files and directories currently installed.)
-#5 6.809 Preparing to unpack .../jq_1.6-2.1ubuntu3.4_amd64.deb ...
-#5 6.812 Unpacking jq (1.6-2.1ubuntu3.4) over (1.6-2.1ubuntu3) ...
-#5 6.837 Preparing to unpack .../libjq1_1.6-2.1ubuntu3.4_amd64.deb ...
-#5 6.840 Unpacking libjq1:amd64 (1.6-2.1ubuntu3.4) over (1.6-2.1ubuntu3) ...
-#5 6.879 Setting up libjq1:amd64 (1.6-2.1ubuntu3.4) ...
-#5 6.882 Setting up jq (1.6-2.1ubuntu3.4) ...
-#5 6.884 Processing triggers for man-db (2.10.2-1) ...
-#5 6.920 Processing triggers for libc-bin (2.35-0ubuntu3.1) ...
-#5 6.990 jq-1.6
-#5 DONE 7.0s
+#5 6.318 Preparing to unpack .../jq_1.6-2.1ubuntu3.4_amd64.deb ...
+#5 6.320 Unpacking jq (1.6-2.1ubuntu3.4) over (1.6-2.1ubuntu3) ...
+#5 6.342 Preparing to unpack .../libjq1_1.6-2.1ubuntu3.4_amd64.deb ...
+#5 6.345 Unpacking libjq1:amd64 (1.6-2.1ubuntu3.4) over (1.6-2.1ubuntu3) ...
+#5 6.392 Setting up libjq1:amd64 (1.6-2.1ubuntu3.4) ...
+#5 6.394 Setting up jq (1.6-2.1ubuntu3.4) ...
+#5 6.396 Processing triggers for man-db (2.10.2-1) ...
+#5 6.439 Processing triggers for libc-bin (2.35-0ubuntu3.1) ...
+#5 6.505 jq-1.6
+#5 DONE 6.8s
 
 #6 exporting to image
 #6 exporting layers
-#6 exporting layers 3.1s done
-#6 exporting manifest sha256:b6a4fb60398d7e97efd2df335412e14ac8a0f2dfba2a4662205679c60352f1ca done
-#6 exporting config sha256:adcef7fac9ad7bb764d68dd3f67c1e065ccfa7ccdcd4c28fcf803656e8291789 done
-#6 exporting attestation manifest sha256:2a9a9f101e2d9e4667dff4faa81b9c96cdac45f96688753ac826ae9fafbd9699 done
-#6 exporting manifest list sha256:3c3983b74affc526a2ee4aedba8ba8bea50854640299beab0bafb440017bb609 done
-#6 naming to moby-dangling@sha256:3c3983b74affc526a2ee4aedba8ba8bea50854640299beab0bafb440017bb609 done
-#6 unpacking to moby-dangling@sha256:3c3983b74affc526a2ee4aedba8ba8bea50854640299beab0bafb440017bb609
-#6 unpacking to moby-dangling@sha256:3c3983b74affc526a2ee4aedba8ba8bea50854640299beab0bafb440017bb609 0.5s done
-#6 DONE 3.6s
+#6 exporting layers 2.7s done
+#6 exporting manifest sha256:a83c9c7012305c68e80b1b2160d8d92d9e26c16a37f153778f989d88d55ff7bd
+#6 exporting manifest sha256:a83c9c7012305c68e80b1b2160d8d92d9e26c16a37f153778f989d88d55ff7bd done
+#6 exporting config sha256:db28a83d390c84ab38a8dd40ce1ad4eb38f568ffe514dd173d7575040ceed213 done
+#6 exporting attestation manifest sha256:2621c9ae45e39e7f349a49b55f325743facbced0a610cae6747ef95d82ff7b52 done
+#6 exporting manifest list sha256:52e6e4d8c4f148dce08b0adf564edb2ed8a889cc6602066fca307ac5c010e9ec done
+#6 naming to moby-dangling@sha256:52e6e4d8c4f148dce08b0adf564edb2ed8a889cc6602066fca307ac5c010e9ec done
+#6 unpacking to moby-dangling@sha256:52e6e4d8c4f148dce08b0adf564edb2ed8a889cc6602066fca307ac5c010e9ec
+#6 unpacking to moby-dangling@sha256:52e6e4d8c4f148dce08b0adf564edb2ed8a889cc6602066fca307ac5c010e9ec 0.4s done
+#6 DONE 3.2s

@@ -1,0 +1,113 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 386B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/cloudron/base:6.0.2
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [1/4] FROM docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b
+#4 resolve docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b done
+#4 CACHED
+
+#5 [2/4] ADD https://packages.redis.io/keys/deb /tmp/redis.asc
+#5 DONE 0.3s
+
+#5 [2/4] ADD https://packages.redis.io/keys/deb /tmp/redis.asc
+#5 DONE 0.3s
+
+#6 [2/4] ADD https://packages.redis.io/keys/deb /tmp/redis.asc
+#6 DONE 0.3s
+
+#7 [3/4] RUN gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.gpg /tmp/redis.asc && chmod 644 /usr/share/keyrings/redis-archive-keyring.gpg
+#7 DONE 0.4s
+
+#8 [4/4] RUN apt-get -o APT::Update::Error-Mode=any update && apt-get install -y redis-server && redis-server --version
+#8 0.383 Get:1 https://packages.redis.io/deb resolute InRelease [3831 B]
+#8 0.418 Get:2 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+#8 0.464 Get:3 https://packages.redis.io/deb resolute/main amd64 Packages [9584 B]
+#8 0.514 Get:4 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+#8 0.535 Get:5 https://packages.redis.io/deb resolute/main all Packages [2529 B]
+#8 0.538 Get:6 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [779 kB]
+#8 0.637 Get:7 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1061 kB]
+#8 0.664 Get:8 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
+#8 0.666 Get:9 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
+#8 0.873 Get:10 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+#8 1.010 Get:11 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+#8 1.137 Get:12 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+#8 1.250 Get:13 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+#8 1.299 Get:14 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+#8 1.452 Get:15 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+#8 2.012 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
+#8 2.027 Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1260 kB]
+#8 2.058 Get:18 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [40.9 kB]
+#8 2.067 Get:19 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1027 kB]
+#8 2.117 Get:20 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+#8 2.644 Fetched 29.0 MB in 2s (12.3 MB/s)
+#8 2.644 Reading package lists...
+#8 3.286 Reading package lists...
+#8 3.960 Building dependency tree...
+#8 4.125 Reading state information...
+#8 4.154 Solving dependencies...
+#8 4.305 The following additional packages will be installed:
+#8 4.305   redis-tools
+#8 4.323 The following NEW packages will be installed:
+#8 4.323   redis-server
+#8 4.324 The following packages will be upgraded:
+#8 4.324   redis-tools
+#8 4.488 1 upgraded, 1 newly installed, 0 to remove and 106 not upgraded.
+#8 4.488 Need to get 9500 kB of archives.
+#8 4.488 After this operation, 32.6 MB of additional disk space will be used.
+#8 4.488 Get:1 https://packages.redis.io/deb resolute/main amd64 redis-tools amd64 6:8.12.2-1rl1~resolute1 [576 kB]
+#8 4.628 Get:2 https://packages.redis.io/deb resolute/main amd64 redis-server amd64 6:8.12.2-1rl1~resolute1 [8924 kB]
+#8 5.449 Fetched 9500 kB in 0s (25.6 MB/s)
+#8 5.472 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 28311 files and directories currently installed.)
+#8 5.489 Preparing to unpack .../redis-tools_6%3a8.12.2-1rl1~resolute1_amd64.deb ...
+#8 5.491 Unpacking redis-tools (6:8.12.2-1rl1~resolute1) over (6:8.12.0-1rl1~resolute1) ...
+#8 5.530 Selecting previously unselected package redis-server.
+#8 5.532 Preparing to unpack .../redis-server_6%3a8.12.2-1rl1~resolute1_amd64.deb ...
+#8 5.550 Unpacking redis-server (6:8.12.2-1rl1~resolute1) ...
+#8 5.662 Setting up redis-tools (6:8.12.2-1rl1~resolute1) ...
+#8 5.797 Setting up redis-server (6:8.12.2-1rl1~resolute1) ...
+#8 5.905 Created symlink '/etc/systemd/system/redis.service' → '/usr/lib/systemd/system/redis-server.service'.
+#8 5.905 Created symlink '/etc/systemd/system/multi-user.target.wants/redis-server.service' → '/usr/lib/systemd/system/redis-server.service'.
+#8 5.940 Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=e55a6c3c4163f4b3
+#8 DONE 6.3s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 2.7s done
+#9 exporting manifest sha256:f7fb576d2957f1b7ba147fb93fd716fd2f93a456a9125743b92c0a465d5f00a7 done
+#9 exporting config sha256:058e677ed60fa180507c03e5c4a5f41b88c5838b113aada71f50d7f14b2771a3 done
+#9 exporting attestation manifest sha256:998103151738e1e68c86fa677e2a47dc561b84d89ba7cbee1daa3ac0ff086a00 done
+#9 exporting manifest list sha256:821d5075c0cdd9899e0732d79d0f18d9056eca63a82b0d604e04625e43821fcd done
+#9 naming to moby-dangling@sha256:821d5075c0cdd9899e0732d79d0f18d9056eca63a82b0d604e04625e43821fcd done
+#9 unpacking to moby-dangling@sha256:821d5075c0cdd9899e0732d79d0f18d9056eca63a82b0d604e04625e43821fcd
+#9 unpacking to moby-dangling@sha256:821d5075c0cdd9899e0732d79d0f18d9056eca63a82b0d604e04625e43821fcd 0.5s done
+#9 DONE 3.2s

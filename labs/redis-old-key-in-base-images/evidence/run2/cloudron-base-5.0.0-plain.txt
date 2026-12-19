@@ -1,27 +1,26 @@
-]
-#5 2.686 Get:14 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2240 kB]
-#5 2.703 Get:15 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2565 kB]
-#5 2.728 Get:16 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.2 kB]
-#5 2.729 Get:17 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1922 kB]
-#5 2.745 Get:18 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
-#5 2.746 Get:19 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
-#5 2.746 Get:20 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
-#5 3.556 Reading package lists...
-#5 4.411 W: GPG error: https://packages.redis.io/deb noble InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
-#5 4.411 E: The repository 'https://packages.redis.io/deb noble InRelease' is not signed.
+http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
+#5 0.714 Get:15 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+#5 0.714 Get:16 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
+#5 0.838 Get:17 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1639 kB]
+#5 1.265 Get:18 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2442 kB]
+#5 1.375 Get:19 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [68.4 kB]
+#5 1.376 Get:20 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1621 kB]
+#5 1.524 Reading package lists...
+#5 2.242 W: GPG error: https://packages.redis.io/deb noble InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+#5 2.242 E: The repository 'https://packages.redis.io/deb noble InRelease' is not signed.
 #5 ERROR: process "/bin/bash -c apt-get update && apt-get install -y jq && jq --version" did not complete successfully: exit code: 100
 ------
  > [2/2] RUN apt-get update && apt-get install -y jq && jq --version:
-2.686 Get:14 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2240 kB]
-2.703 Get:15 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2565 kB]
-2.728 Get:16 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.2 kB]
-2.729 Get:17 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1922 kB]
-2.745 Get:18 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
-2.746 Get:19 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
-2.746 Get:20 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+0.708 Get:13 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2240 kB]
+0.714 Get:14 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
+0.714 Get:15 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+0.714 Get:16 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
+0.838 Get:17 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1639 kB]
+1.265 Get:18 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2442 kB]
+1.375 Get:19 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [68.4 kB]
 
-4.411 W: GPG error: https://packages.redis.io/deb noble InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
-4.411 E: The repository 'https://packages.redis.io/deb noble InRelease' is not signed.
+2.242 W: GPG error: https://packages.redis.io/deb noble InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 1DAFBC586C45B649
+2.242 E: The repository 'https://packages.redis.io/deb noble InRelease' is not signed.
 ------
 Dockerfile:3
 --------------------
