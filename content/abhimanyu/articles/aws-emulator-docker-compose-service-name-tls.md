@@ -66,6 +66,8 @@ reasons in a row.** By default the emulator listens on 127.0.0.1 only, so nothin
 hostname check. Putting the test container in the emulator's network namespace passed 15 of 15 with certificate checks
 on. The socat front from the issue also passed 15 of 15, over plain HTTP between the containers.
 
+*Updated 19 December 2026: tried it again on 1.0.1320 and `https://aws:9297` [still fails](https://github.com/Abhimanyu9988/showmerit/actions/runs/50428256358) with certificate checks on, so keep `network_mode: "service:aws"`. If you're here because of `aws_s3_bucket` in Terraform, that's [a different article](https://showmerit.com/abhimanyu/articles/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/).*
+
 **TL;DR**
 - **Default start:** `https://aws:9297` → 0 of 15. `Could not connect to the endpoint URL`; the emulator listens on
   `127.0.0.1:9297` only (`aws-emulator --help`: "Default: 127.0.0.1").
@@ -235,8 +237,7 @@ In the lab, the test service also waits for the emulator's health check, uses th
 - Other SDKs (Java's trust store, Go, JavaScript) and Testcontainers. Only `curl`, AWS CLI v2 and boto3.
 - Services other than S3 and SQS.
 - GitHub Actions service containers and Kubernetes sidecars, which the issue groups with Compose.
-- Other emulator versions, macOS and ARM64. Only 1.0.1166 was tested, on 9 Dec 2026. Check `aws-emulator --help` on
-  newer versions for certificate options.
+- Emulator versions other than 1.0.1166, 1.0.1299 and 1.0.1320, macOS and ARM64.
 - A reverse proxy other than socat, and a proxy that terminates TLS with its own certificate for `aws`.
 
 ## Every file in this lab
