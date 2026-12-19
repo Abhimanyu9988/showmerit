@@ -41,14 +41,16 @@ look() { # case, step
   local ok=no v= got= tk= ; for _ in $(seq 75); do curl -fs -m 3 $API/server/ping >/dev/null 2>&1 && { ok=yes; break; }
     [ "$(docker inspect -f '{{.RestartCount}}' immich_server 2>/dev/null || echo 0)" -ge 3 ] && break
     [ "$(docker inspect -f '{{.RestartCount}}' immich_postgres 2>/dev/null || echo 0)" -ge 4 ] && break; sleep 2; done
-  sleep 8; docker logs immich_server > "$OUT/$1-$(tr ' ,' '--' <<<"$2")-server.log" 2>&1; docker logs immich_postgres > "$OUT/$1-$(tr ' ,' '--' <<<"$2")-database.log" 2>&1
+  # the plugin is loaded some seconds after the web server answers: wait until it is either updated or refused
+  if [ $ok = yes ]; then for _ in $(seq 45); do docker logs immich_server 2>&1 | grep -q plugin_name_uq && break; grep -q 'v4' .env && [ "$(sql "select version from plugin where name='immich-plugin-core'")" != 2.0.1 ] && break; grep -q 'v3.4.3' .env && break; sleep 2; done; fi
+  sleep 4; docker logs immich_server > "$OUT/$1-$(tr ' ,' '--' <<<"$2")-server.log" 2>&1; docker logs immich_postgres > "$OUT/$1-$(tr ' ,' '--' <<<"$2")-database.log" 2>&1
   curl -fs -m 3 $API/server/ping >/dev/null 2>&1 || ok=no
   if [ $ok = yes ]; then
     v=$(curl -fs $API/server/version | jq -r '"\(.major).\(.minor).\(.patch)"'); tk=$(curl -fs $API/auth/login -H 'content-type: application/json' -d '{"email":"a@example.com","password":"lab-password-1"}' | jq -r .accessToken)
     got=$(curl -fs -H "Authorization: Bearer $tk" "$API/assets/$(cat asset)/original" | sha256sum | cut -d' ' -f1)
     row "$1" "$2" starts "Immich $v, PostgreSQL $(sql 'show server_version' | cut -d. -f1 | cut -d' ' -f1), picture $([ "$got" = "$SUM" ] && echo same || echo MISSING)"
   else row "$1" "$2" "DOES NOT START" "$(err)"; fi
-  local n; n=$(docker logs immich_server 2>&1 | grep -c plugin_name_uq); [ "$n" = 0 ] || row "$1" "$2: plugin_name_uq in the server log" yes "plugins in the database: $(sql 'select name, version from plugin order by 1,2' | xargs). $(docker logs immich_server 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g; s/.*(AM|PM) +//' | grep -m1 plugin_name_uq)"
+  [ $ok = no ] || row "$1" "$2: plugin" "$(sql "select name, version from plugin order by 1,2" | xargs)" "$(docker logs immich_server 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g; s/.*(AM|PM) +//' | grep -m1 plugin_name_uq)"
 }
 err() { { docker logs immich_server 2>&1; docker logs immich_postgres 2>&1; } | sed -E 's/\x1b\[[0-9;]*m//g' | grep -aE 'FATAL|PostgresError|PANIC|fatal|is not the install user|could not (access|load)|incompatible|holds no|out of range|Migrations failed' | sed -E 's/[0-9-]{10} [0-9:.]+ (UTC|GMT) \[[0-9]+\] //g; s/\[Nest\] [0-9]+ +- [0-9/, :]+[AP]M//' | sort | uniq -c | sort -rn | sed -E 's/^ *[0-9]+ //' | head -3; }
 upgrade() { # case, label, image: the database step of the guide
