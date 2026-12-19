@@ -22,13 +22,29 @@ start() { docker rm -f $N-app >/dev/null 2>&1 || true
   for _ in $(seq 120); do [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 $U/up)" = 200 ] && return 0; sleep 1; done
   docker logs --tail 40 $N-app; return 1; }
 login() { # a real login through the form, then the first page behind it. A wrong password must fail (control).
-  local c=$W/c x code; rm -f "$c"; curl -s -c "$c" -o /dev/null $U/login
-  x=$(awk '$6=="XSRF-TOKEN"{print $7}' "$c" | python3 -c 'import sys,urllib.parse as u;print(u.unquote(sys.stdin.read().strip()))')
-  code=$(curl -s -b "$c" -c "$c" -o "$W/l" -w '%{http_code} %{redirect_url}' -H "X-XSRF-TOKEN: $x" -H 'Accept: text/html' --data-urlencode email=lab@example.com --data-urlencode "password=$1" $U/login)
-  echo "-- login answered: $code" >&2
-  curl -s -b "$c" -o /dev/null -w '%{http_code}' $U/dashboard; }
+  PASS=$1 URL=$U python3 - <<'P'
+import os,re,urllib.request as r,urllib.parse as u
+base=os.environ["URL"]; jar={}
+class No(r.HTTPRedirectHandler):
+    def redirect_request(*a): return None
+op=r.build_opener(No)
+def go(path,data=None,**h):
+    # cookies by hand, because curl doesn't send "Secure" cookies over plain http
+    h["Cookie"]="; ".join(f"{k}={v}" for k,v in jar.items())
+    try: a=op.open(r.Request(base+path,data,h),timeout=20)
+    except r.HTTPError as e: a=e
+    for c in a.headers.get_all("Set-Cookie") or []:
+        k,v=c.split(";")[0].split("=",1); jar[k]=v
+    return a.status if hasattr(a,"status") else a.code, (a.headers.get("Location") or "").replace(base,"")
+go("/login"); import sys
+print("-- cookies:",sorted(jar),file=sys.stderr)
+t=u.unquote(next((v for k,v in jar.items() if "XSRF" in k.upper()),""))
+p=go("/login",u.urlencode({"email":"lab@example.com","password":os.environ["PASS"]}).encode(),**{"X-XSRF-TOKEN":t,"Accept":"text/html","Referer":base+"/login"})
+d=go("/dashboard"); print("login",p[0],p[1],"then dashboard",d[0],d[1])
+P
+}
 look() { # label
-  row "$1" php_in_the_web_process "$(docker exec $N-app sh -c 'cat >public/lab-probe.php' <probe.php; curl -s $U/lab-probe.php >"$W/p"; docker exec $N-app rm public/lab-probe.php; awk -F'\t' '$1=="version"{print $2}' "$W/p")"
+  row "$1" php_in_the_web_process "$(docker exec -i $N-app sh -c 'cat >public/lab-probe.php' <probe.php; curl -s $U/lab-probe.php >"$W/p"; docker exec $N-app rm public/lab-probe.php; awk -F'\t' '$1=="version"{print $2}' "$W/p")"
   for k in sapi jit lc_ctype virtual_function; do row "$1" $k "$(awk -F'\t' -v k=$k '$1==k{print $2}' "$W/p")"; done
   row "$1" alpine "$(docker exec $N-app cat /etc/alpine-release)"
   row "$1" mysql_connection_charset "$(docker exec -u www-data $N-app php -r 'require "vendor/autoload.php"; $a=require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); echo Illuminate\Support\Facades\DB::selectOne("select @@character_set_client c")->c;' 2>&1 | tail -1)"
@@ -53,7 +69,7 @@ git clone -q --depth 1 -b v$V https://github.com/projectsend/projectsend src 2>/
 (cd src && git log -1 --format='source %H %cd %D'); grep -nE '^FROM|^ARG' src/docker/production/Dockerfile
 docker create --name $N-src $I:$V >/dev/null; docker cp -q $N-src:/var/www/html app; mv src/docker .; ls -A
 echo "-- control: the Dockerfile's own version guard refuses a PHP that is too old"
-if docker build -q -f docker/production/Dockerfile --build-arg PHP_MIN_VERSION=8.4.99 . >"$W/g" 2>&1; then row "guard at 8.4.99" build "went through"; else row "guard at 8.4.99" build refused; grep -m1 'is below' "$W/g" || true; fi
+if docker build -q -f docker/production/Dockerfile --build-arg PHP_MIN_VERSION=8.4.99 . >"$W/g" 2>&1; then row "guard at 8.4.99" build "went through"; else row "guard at 8.4.99" build refused; grep -m1 'PHP [0-9.]* is below' "$W/g" || true; fi
 if docker build --pull --no-cache -f docker/production/Dockerfile --build-arg PHP_MIN_VERSION=$FIXED -t $NEW . >"$W/b" 2>&1; then row rebuilt build ok; else row rebuilt build failed; tail -40 "$W/b"; exit 1; fi
 cd "$OLDPWD"
 
