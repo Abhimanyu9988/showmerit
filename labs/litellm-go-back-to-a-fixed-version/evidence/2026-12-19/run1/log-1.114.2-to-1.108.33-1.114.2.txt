@@ -1,0 +1,15 @@
+     45     └─ migration.sql
+      1 migrations/
+      1 The following migrations have been applied:
+      1 Applying migration `20261209000000_add_heartbeat_newest_migration`
+      1 Applying migration `20261204000000_add_forward_client_meta_to_mcp_servers`
+      1 Applying migration `20261203170000_add_lens_user_privacy`
+      1 Applying migration `20261203000000_drop_ai_tool_spend`
+      1 Applying migration `20261203000000_add_mcp_tool_search_ranking`
+      1 Applying migration `20261201000001_add_team_ai_tool_spend`
+      1 Applying migration `20261201000000_provider_daily_billed_spend`
+      1 Applying migration `20261201000000_add_team_member_ai_tool_spend`
+      1 Applying migration `20261129000000_agent_identity_workload_principal_id`
+      1 Applying migration `20261122000000_add_background_response_creator`
+      1 Applying migration `20261121010000_mcp_auth_profile_storage`
+      1 Applying migration `20261121000001_mcp_server_events`

@@ -1,0 +1,15 @@
+    233     └─ migration.sql
+      1 migrations/
+      1 The following migrations have been applied:
+      1 Applying migration `20261105094500_add_skill_download_history`
+      1 Applying migration `20261105020000_skill_scanning`
+      1 Applying migration `20261105010000_skill_submissions`
+      1 Applying migration `20261105000000_skill_version_history`
+      1 Applying migration `20261104020000_spendlogs_delivery_id_drop_default`
+      1 Applying migration `20261104010000_drop_accounting_event_tables`
+      1 Applying migration `20261104000000_skill_zip_upload`
+      1 Applying migration `20261103010000_spendlogs_accounting_delivery`
+      1 Applying migration `20261028000000_subscription_accounts`
+      1 Applying migration `20261027000000_add_accounting_ledger_tables`
+      1 Applying migration `20261021000000_managed_file_created_by_created_at_index`
+      1 Applying migration `20261016000000_background_interaction_settlement_settled_at_index`

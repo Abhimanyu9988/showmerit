@@ -1,0 +1,58 @@
+path	step	result
+1.114.2 to 1.113.7	1.110.4 starts	yes, litellm 1.110.4, db connected
+1.114.2 to 1.113.7	make a key here	HTTP 200
+1.114.2 to 1.113.7	key from 1.110.4: list models	HTTP 200
+1.114.2 to 1.113.7	key from 1.110.4: chat through the mock	HTTP 200
+1.114.2 to 1.113.7	1.114.2 starts	yes, litellm 1.114.2, db connected
+1.114.2 to 1.113.7	key from 1.110.4: list models	HTTP 200
+1.114.2 to 1.113.7	key from 1.110.4: chat through the mock	HTTP 200
+1.114.2 to 1.113.7	make a key here	HTTP 200
+1.114.2 to 1.113.7	1.113.7 starts	yes, litellm 1.113.7, db connected
+1.114.2 to 1.113.7	key from 1.110.4: list models	HTTP 200
+1.114.2 to 1.113.7	key from 1.110.4: chat through the mock	HTTP 200
+1.114.2 to 1.113.7	key from 1.114.2: list models	HTTP 200
+1.114.2 to 1.113.7	key from 1.114.2: chat through the mock	HTTP 200
+1.114.2 to 1.113.7	make a key here	HTTP 200
+1.114.2 to 1.113.7	key made after going back: list models	HTTP 200
+1.114.2 to 1.113.7	key made after going back: chat through the mock	HTTP 200
+1.114.2 to 1.113.7	1.114.2 again starts	yes, litellm 1.114.2, db connected
+1.114.2 to 1.113.7	key made after going back: list models	HTTP 200
+1.114.2 to 1.113.7	key made after going back: chat through the mock	HTTP 200
+1.114.2 to 1.112.9	1.110.4 starts	yes, litellm 1.110.4, db connected
+1.114.2 to 1.112.9	make a key here	HTTP 200
+1.114.2 to 1.112.9	key from 1.110.4: list models	HTTP 200
+1.114.2 to 1.112.9	key from 1.110.4: chat through the mock	HTTP 200
+1.114.2 to 1.112.9	1.114.2 starts	yes, litellm 1.114.2, db connected
+1.114.2 to 1.112.9	key from 1.110.4: list models	HTTP 200
+1.114.2 to 1.112.9	key from 1.110.4: chat through the mock	HTTP 200
+1.114.2 to 1.112.9	make a key here	HTTP 200
+1.114.2 to 1.112.9	1.112.9 starts	yes, litellm 1.112.9, db connected
+1.114.2 to 1.112.9	key from 1.110.4: list models	HTTP 200
+1.114.2 to 1.112.9	key from 1.110.4: chat through the mock	HTTP 200
+1.114.2 to 1.112.9	key from 1.114.2: list models	HTTP 200
+1.114.2 to 1.112.9	key from 1.114.2: chat through the mock	HTTP 200
+1.114.2 to 1.112.9	make a key here	HTTP 200
+1.114.2 to 1.112.9	key made after going back: list models	HTTP 200
+1.114.2 to 1.112.9	key made after going back: chat through the mock	HTTP 200
+1.114.2 to 1.112.9	1.114.2 again starts	yes, litellm 1.114.2, db connected
+1.114.2 to 1.112.9	key made after going back: list models	HTTP 200
+1.114.2 to 1.112.9	key made after going back: chat through the mock	HTTP 200
+1.114.2 to 1.108.33	1.110.4 starts	yes, litellm 1.110.4, db connected
+1.114.2 to 1.108.33	make a key here	HTTP 200
+1.114.2 to 1.108.33	key from 1.110.4: list models	HTTP 200
+1.114.2 to 1.108.33	key from 1.110.4: chat through the mock	HTTP 200
+1.114.2 to 1.108.33	1.114.2 starts	yes, litellm 1.114.2, db connected
+1.114.2 to 1.108.33	key from 1.110.4: list models	HTTP 200
+1.114.2 to 1.108.33	key from 1.110.4: chat through the mock	HTTP 200
+1.114.2 to 1.108.33	make a key here	HTTP 200
+1.114.2 to 1.108.33	1.108.33 starts	yes, litellm 1.108.33, db connected
+1.114.2 to 1.108.33	key from 1.110.4: list models	HTTP 200
+1.114.2 to 1.108.33	key from 1.110.4: chat through the mock	HTTP 200
+1.114.2 to 1.108.33	key from 1.114.2: list models	HTTP 200
+1.114.2 to 1.108.33	key from 1.114.2: chat through the mock	HTTP 200
+1.114.2 to 1.108.33	make a key here	HTTP 200
+1.114.2 to 1.108.33	key made after going back: list models	HTTP 200
+1.114.2 to 1.108.33	key made after going back: chat through the mock	HTTP 200
+1.114.2 to 1.108.33	1.114.2 again starts	yes, litellm 1.114.2, db connected
+1.114.2 to 1.108.33	key made after going back: list models	HTTP 200
+1.114.2 to 1.108.33	key made after going back: chat through the mock	HTTP 200
