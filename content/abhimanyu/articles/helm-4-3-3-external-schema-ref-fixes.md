@@ -172,6 +172,8 @@ automated sync on:
 
 ## Fix it in your chart
 
+*Added 19 December 2026: if you're on bjw-s `common` and that link is your whole schema file, don't bother with the script. The full one is in the package Helm already downloaded, [here's the `tar` line](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/helm-bjw-s-common-schema-from-package).*
+
 The script is one Python file with nothing to install (Python 3.12 or newer):
 [`helm-schema-refs.py`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/helm-4-3-3-external-schema-ref-fixes/helm-schema-refs.py).
 
