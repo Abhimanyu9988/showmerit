@@ -1,0 +1,7 @@
+kubernetes	command	fewest_ready_pods_of_3	same_deployment_object	revisions_before	revisions_after	rollout_undo
+v1.34.0	kubectl apply	3	yes	1	2	deployment.apps/orders-api rolled back 
+v1.34.0	kubectl replace	3	yes	1	2	deployment.apps/orders-api rolled back 
+v1.34.0	kubectl replace --force	0	no	1	1	error: no rollout history found for deployment "orders-api" 
+v1.38.0	kubectl apply	3	yes	1	2	Warning: resource deployments/orders-api was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead. deployment.apps/orders-api rolled back 
+v1.38.0	kubectl replace	3	yes	1	2	deployment.apps/orders-api rolled back 
+v1.38.0	kubectl replace --force	0	no	1	1	error: no rollout history found for deployment "orders-api" 

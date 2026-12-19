@@ -1,0 +1,7 @@
+kubernetes	command	seconds_with_no_ready_pod
+v1.34.0	kubectl apply	0
+v1.34.0	kubectl replace	0
+v1.34.0	kubectl replace --force	8.7
+v1.38.0	kubectl apply	0
+v1.38.0	kubectl replace	0
+v1.38.0	kubectl replace --force	8.6
