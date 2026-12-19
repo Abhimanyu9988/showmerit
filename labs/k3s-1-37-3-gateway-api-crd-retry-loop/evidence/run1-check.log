@@ -1,0 +1,149 @@
+== run 1: packaged manifest
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: gateway-api-crd
+  namespace: kube-system
+spec:
+  forceConflicts: true
+  failurePolicy: retry
+  takeOwnership: true
+  chart: https://%{KUBERNETES_API}%/static/charts/gateway-api-crd-1.7.1.tgz
+== releases kept while looping
+{"v":1,"s":"deployed"} {"v":70,"s":"failed"} {"v":71,"s":"failed"} {"v":72,"s":"failed"} {"v":73,"s":"failed"} {"v":74,"s":"failed"} {"v":75,"s":"failed"} {"v":76,"s":"failed"} {"v":77,"s":"failed"} {"v":78,"s":"failed"} 
+== helm pods: 2
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-kk76r
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-6qqrf
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-7hdgk
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-956bn
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+== helm pods: patch
+# pod/helm-install-gateway-api-crd-ms2gb
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 100
+== helm pods: skip-only
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-mlrdp
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-j7pz2
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-99s8l
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-h55fd
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+== helm pods: skip-and-patch
+# pod/helm-install-gateway-api-crd-j5n6r
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-89n9w
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 100
+== helm pods: config-retry
+# pod/helm-install-gateway-api-crd-46qm7
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-qxvlp
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 100
+== helm pods: config-removed
+# pod/helm-install-gateway-api-crd-w8jvv
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 101
+# pod/helm-install-gateway-api-crd-t8jt8
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 102
+== helm pods: config-no-policy
+# pod/helm-install-gateway-api-crd-dfgct
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-qsgkd
++ helm uninstall gateway-api-crd --namespace kube-system --wait
+release "gateway-api-crd" uninstalled
+Deleted
++ helm install --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 1
+== helm pods: disable
+# pod/helm-delete-gateway-api-crd-djlv2
++ helm uninstall gateway-api-crd --namespace kube-system --wait
+release "gateway-api-crd" uninstalled
+== helm pods: fixed
+# pod/helm-install-gateway-api-crd-ccfnj
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false
+STATUS: deployed
+REVISION: 95
+== helm pods: fresh
+# pod/helm-install-gateway-api-crd-lg9l5
++ helm install --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true
+STATUS: deployed
+REVISION: 1
+== helm pods: fresh-docs-config
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true --values <values>
+Error: UPGRADE FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-tfsnc
++ helm uninstall gateway-api-crd --namespace kube-system --wait
+release "gateway-api-crd" uninstalled
+Deleted
++ helm install --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true --values <values>
+Error: INSTALLATION FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-2xcmq
++ helm uninstall gateway-api-crd --namespace kube-system --wait
+release "gateway-api-crd" uninstalled
+Deleted
++ helm install --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true --values <values>
+Error: INSTALLATION FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+== helm pods: fresh-docs-config-fixed
+# pod/helm-install-gateway-api-crd-2xcmq
++ helm uninstall gateway-api-crd --namespace kube-system --wait
+release "gateway-api-crd" uninstalled
+Deleted
++ helm install --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=true --values <values>
+Error: INSTALLATION FAILED: invalid client update option(s): forceConflicts enabled when serverSideApply disabled
+# pod/helm-install-gateway-api-crd-7gvvf
++ helm upgrade --take-ownership gateway-api-crd gateway-api-crd-1.7.1.tgz --server-side=false --force-conflicts=false --values <values>
+STATUS: deployed
+REVISION: 2
+== kubectl -n kube-system get helmchartconfig gateway-api-crd -o jsonpath='{.spec}' after applying config-retry, config-no-policy and the docs config
+{"failurePolicy":"retry","forceConflicts":false}
+{"failurePolicy":"reinstall","forceConflicts":false}
+{"failurePolicy":"reinstall","valuesContent":"experimental:\n  enabled: true"}
+== config-no-policy: the CRDs, their keep annotation and creation time
+backendtlspolicies.gateway.networking.k8s.io	keep	2026-12-16T19:25:39Z
+gatewayclasses.gateway.networking.k8s.io	keep	2026-12-16T19:25:39Z
+gateways.gateway.networking.k8s.io	keep	2026-12-16T19:25:39Z
+grpcroutes.gateway.networking.k8s.io	keep	2026-12-16T19:25:39Z
+httproutes.gateway.networking.k8s.io	keep	2026-12-16T19:25:39Z
+listenersets.gateway.networking.k8s.io	keep	2026-12-16T19:25:39Z
+referencegrants.gateway.networking.k8s.io	keep	2026-12-16T19:25:39Z
+tcproutes.gateway.networking.k8s.io	keep	2026-12-16T19:25:39Z
+tlsroutes.gateway.networking.k8s.io	keep	2026-12-16T19:25:39Z
+udproutes.gateway.networking.k8s.io	keep	2026-12-16T19:25:39Z
+NAME                                             CONTROLLER                      ACCEPTED   AGE
+gatewayclass.gateway.networking.k8s.io/traefik   traefik.io/gateway-controller   True       29m
+
+NAMESPACE     NAME                                                CLASS     ADDRESS        PROGRAMMED   AGE
+kube-system   gateway.gateway.networking.k8s.io/traefik-gateway   traefik   172.31.99.10   True         29m
+shop          gateway.gateway.networking.k8s.io/shop              traefik   172.31.99.10   True         29m
+
+NAMESPACE   NAME                                       HOSTNAMES          AGE
+shop        httproute.gateway.networking.k8s.io/shop   ["shop.example"]   29m

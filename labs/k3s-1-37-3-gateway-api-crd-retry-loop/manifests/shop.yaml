@@ -1,0 +1,42 @@
+# A small app published with the Gateway API: if its Gateway or HTTPRoute disappears, the page stops answering.
+apiVersion: v1
+kind: Namespace
+metadata: { name: shop }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: shop, namespace: shop }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: shop } }
+  template:
+    metadata: { labels: { app: shop } }
+    spec:
+      containers:
+        - name: web
+          image: traefik/whoami:v1.11.0
+          ports: [{ containerPort: 80 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: shop, namespace: shop }
+spec:
+  selector: { app: shop }
+  ports: [{ port: 80, targetPort: 80 }]
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata: { name: shop, namespace: shop }
+spec:
+  gatewayClassName: traefik
+  listeners:
+    - { name: web, port: 8000, protocol: HTTP }
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: { name: shop, namespace: shop }
+spec:
+  parentRefs: [{ name: shop }]
+  hostnames: ["shop.example"]
+  rules:
+    - backendRefs: [{ name: shop, port: 80 }]

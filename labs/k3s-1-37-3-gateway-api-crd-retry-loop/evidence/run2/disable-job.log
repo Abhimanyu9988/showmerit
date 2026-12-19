@@ -1,0 +1,3 @@
+# pod/helm-delete-gateway-api-crd-g5ng5
++ helm uninstall gateway-api-crd --namespace kube-system --wait
+release "gateway-api-crd" uninstalled

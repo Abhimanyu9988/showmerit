@@ -1,0 +1,10 @@
+{"v":1,"s":"deployed"}
+{"v":103,"s":"failed"}
+{"v":104,"s":"failed"}
+{"v":105,"s":"failed"}
+{"v":106,"s":"failed"}
+{"v":107,"s":"failed"}
+{"v":108,"s":"failed"}
+{"v":109,"s":"failed"}
+{"v":110,"s":"failed"}
+{"v":111,"s":"failed"}
