@@ -1,0 +1,17 @@
+app	Electron	V8	Chrome	Node	microsoft-build	whose build	V8 patch in that Electron tag	package sha256 (first 16)
+VS Code 1.151.0	43.8.13	15.0.245.31-electron.0	150.0.7871.250	24.22.3	16141353	own build	no	ce460d23c1e556c9
+VS Code latest	43.8.13	15.0.245.31-electron.0	150.0.7871.250	24.22.3	16373930	own build	no	c1deb877948ed2fc
+VSCodium 1.143.17232	43.7.7	15.0.245.31-electron.0	150.0.7871.250	24.21.0	-	official build	no	ca1895aa040bd91a
+Cursor 3.35.11	43.8.9	15.0.245.31-electron.0	150.0.7871.250	24.22.1	-	official build	no	9a9a79d349bd3c88
+Windsurf 3.17.22	43.8.8	15.0.245.31-electron.0	150.0.7871.250	24.22.1	-	official build	no	1e7f6ed659148673
+Signal 8.39.3	45.8.2	?	156.0.8078.159	-	-	official build	yes	83b99e062dc52598
+Obsidian v1.15.1	43.8.9	15.0.245.31-electron.0	150.0.7871.250	-	-	official build	no	f77b6dfc8c040214
+Bitwarden desktop-v2026.11.2	45.4.1	?	156.0.8078.100	-	-	official build	no	8b74ca4a30f2e2c0
+Joplin v3.7.24	42.11.18	14.8.178.38-electron.0	148.0.7778.280	24.19.0	-	official build	no	64d544b8c865b53d
+Postman	38.8.6	14.0.365.10-electron.0	140.0.7339.249	22.22.0	-	own build	no	dd4ee057735a44a6
+1Password	43.8.13	15.0.245.31-electron.0	150.0.7871.250	-	-	official build	no	d39d87831d254da4
+GitHub Desktop (Mac)	44.11.2	15.2.124.45-electron.0	152.0.7977.169	-	-	official build	no	4c1540be04b81537
+Docker Desktop	44.9.1	15.2.124.43-electron.0	152.0.7977.167	-	-	official build	no	fb26576409a815f8
+Notion (Mac)	45.3.1	15.6.75.50-electron.0	156.0.8078.96	-	-	official build	no	5978e1c33a9967b6
+Figma (Mac)	45.8.0	15.6.75.103-electron.0	156.0.8078.149	-	-	official build	no	1a79d5ba9ee81b4a
+

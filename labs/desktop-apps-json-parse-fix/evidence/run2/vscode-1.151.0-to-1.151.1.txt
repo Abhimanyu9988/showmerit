@@ -1,0 +1,34 @@
+commit 5237191588c6 Bump version to 1.151.1
+commit b2b4521f53c6 [release/1.151] Bump version to 1.151.1 (#354306)
+commit 5333c1dd6782 fix: cherry-pick c00d450dc609 from v8 (#354320)
+
+file extensions/copilot/package.json
+@@ -22,7 +22,7 @@
+   "icon": "assets/copilot.png",
+   "pricing": "Trial",
+   "engines": {
+-    "vscode": "^1.151.0",
++    "vscode": "^1.151.1",
+     "npm": ">=9.0.0",
+     "node": ">=22.14.0"
+   },
+
+file package.json
+@@ -1,13 +1,13 @@
+ {
+   "name": "code-oss-dev",
+-  "version": "1.151.0",
++  "version": "1.151.1",
+   "packageManager": "pnpm@12.26.0",
+-  "distro": "1fb53f712bdf49f79d6e05cca6f41e4379d77a42",
++  "distro": "12a6f19e3171a5cc47967c67f3dd07ab0c70523b",
+   "nativeBuild": {
+     "runtime": "electron",
+     "target": "43.8.13",
+     "disturl": "https://electronjs.org/headers",
+-    "msBuildId": "16141353",
++    "msBuildId": "16373930",
+     "buildFromSource": true
+   },
+   "author": {
+
