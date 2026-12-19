@@ -24,6 +24,8 @@ meets all the conditions of any of the five. Your app, your config or your MySQL
 Upgrade anyway. There are [15 security fixes](https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/) in this release and
 I only looked at what the five critical ones need. I ran no exploits, so none of this proves your server is safe.
 
+*Updated 19 December 2026: if you're here for Nextcloud or Friendica, get the new image first. They [turn the JIT on](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/php-8-5-14-wordpress-nextcloud-drupal-images), PHP itself doesn't. WordPress has it off.*
+
 ## Upgrade first
 
 1. Pull the new image and recreate your containers.
