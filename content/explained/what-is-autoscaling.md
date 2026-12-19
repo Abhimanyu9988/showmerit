@@ -25,7 +25,7 @@ In Kubernetes, a HorizontalPodAutoscaler sets the rules. In our Argo CD lab it s
 
 ## What does the autoscaler need to decide?
 
-It needs readings from the app's copies, such as how busy their CPU is. Right after an update, a new copy replaces the old one, and for a short while there may be no reading yet. In our lab that was normal and nothing was broken.
+It needs readings from the app's copies, such as how busy their CPU is. Right after an update, [a new copy replaces the old one](/explained/when-does-kubectl-apply-restart-pods/), and for a short while there may be no reading yet. In our lab that was normal and nothing was broken.
 
 ## What did our lab find?
 

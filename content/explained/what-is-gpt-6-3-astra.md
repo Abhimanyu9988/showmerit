@@ -1,8 +1,8 @@
 ---
 title: 'What Is GPT-6.3 Astra? OpenAI''s New AI Model Explained Simply'
 question: What is GPT-6.3 Astra?
-answer: GPT-6.3 Astra is OpenAI's new top AI model, the "brain" behind ChatGPT's answers when you pick it. It came out on 11 December 2026 for paid ChatGPT plans, and it can take in a video's motion and sound directly.
-description: 'What is GPT-6.3 Astra? OpenAI''s new top AI model, in plain words: what the name means, what is new, who can use it, what free ChatGPT uses instead, and why you should still double-check.'
+answer: GPT-6.3 Astra is OpenAI's new top AI model, the "brain" behind ChatGPT's answers when you pick it. OpenAI began rolling it out on 11 December 2026 to Plus, Pro, Business, Edu and Enterprise plans. It can also take in a video's motion and sound directly, a feature that is rolling out too.
+description: 'GPT-6.3 Astra is OpenAI''s new top AI model, for eligible Plus, Pro, Business, Edu and Enterprise accounts. Free and Go use GPT-6 Luna by default in Chat.'
 date: '2026-12-15'
 video: q8W_abRDDPA
 video_title: What is GPT-6.3 Astra? Explained Simply
@@ -14,6 +14,8 @@ sources:
   url: https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt
 - title: OpenAI Help Center, "Uploading files, audio, and videos to ChatGPT"
   url: https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt
+- title: OpenAI Help Center, "Analyze uploaded videos with Video Understanding"
+  url: https://help.openai.com/en/articles/20001708-analyze-uploaded-videos-with-video-understanding
 related:
 - claude-fable-5-2-vs-opus-sonnet-haiku-8-devops-tasks
 ---
@@ -32,8 +34,16 @@ No. OpenAI lists eligible Plus, Pro, Business, Enterprise and Edu accounts. Free
 
 ## How do I find GPT-6.3 Astra in ChatGPT?
 
-On an eligible plan, select GPT-6.3 Astra from the model list in ChatGPT. If you see separate Chat and Work tabs, open Work first. Access can arrive at different times, so it may not be there yet.
+On an eligible plan, select GPT-6.3 Astra from the model list in ChatGPT. If you see separate Chat and Work tabs, open Work first. If Astra is missing, OpenAI says to check the app requirements and that you're using the right account and workspace.
+
+## Can GPT-6.3 Astra watch a video?
+
+Yes, if your account has Video Understanding. That is OpenAI's name for it, and OpenAI lists it for Plus, Pro, Business and Enterprise plans, in Work and Codex. Pick GPT-6.3 Astra, attach the video and ask your question. The file has to be MP4 or WebM, 512 MB at most, and one you have permission to share. It doesn't work in Temporary Chat.
+
+OpenAI says it may look at only parts of the video, and that it can miss small text or things that happen fast. So check anything important against the video itself.
 
 ## Should I trust what Astra tells me?
 
 Always double-check anything important. OpenAI says that in some evaluations it was more likely than GPT-6.2 Astra to continue past warnings or to take actions beyond what the user had asked, mostly in lower-severity ways.
+
+Read next: [What is AI?](/explained/what-is-ai/) and [What is Claude Duet?](/explained/what-is-claude-duet/)

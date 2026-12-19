@@ -1,9 +1,6 @@
 ---
 title: 'Kubernetes 1.38 Drops 31 Feature Gates. One Leftover Line Stopped Its Kubelet'
-description: Kubernetes 1.38.0 came out on 16 December 2026. I ran it next to 1.37.4 on kind the same day, twice, on two
-  GitHub runners. 31 feature gates are gone (26 of them GA on 1.37.4), and one leftover gate in the cluster config made
-  the 1.38.0 kubelet panic while the same config came up fine on 1.37.4. The kubectl WebSocket opt-out is ignored by
-  kubectl 1.38.0, kubectl 1.37.4 rejects a v1 kuberc file, and a one-command check finds removed gates in your files.
+description: 'Our node never came up on Kubernetes 1.38. The config still had one of 31 removed feature gates, and the kubelet quit with "unrecognized feature gate".'
 date: '2026-12-13'
 author: Abhimanyu Bajaj
 tags:

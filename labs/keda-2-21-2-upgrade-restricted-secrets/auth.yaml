@@ -1,0 +1,17 @@
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata: { name: api-key, namespace: app-own }
+spec:
+  secretTargetRef: [{ parameter: apiKey, name: own-key, key: apiKey }]
+---
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata: { name: api-key, namespace: app-shared }
+spec:
+  secretTargetRef: [{ parameter: apiKey, name: shared-key, key: apiKey }]
+---
+apiVersion: keda.sh/v1alpha1
+kind: ClusterTriggerAuthentication
+metadata: { name: api-key }
+spec:
+  secretTargetRef: [{ parameter: apiKey, name: shared-key, key: apiKey }]
