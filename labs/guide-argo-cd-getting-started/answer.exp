@@ -1,0 +1,17 @@
+#!/usr/bin/expect -f
+# [ours] types the answers a reader would type at argocd's prompts. The command itself is run unchanged (env CMD).
+set timeout 120
+spawn -noecho bash -c $env(CMD)
+expect {
+  -re {Username: $} { send -- "admin\r"; exp_continue }
+  -re {Password: $} { send -- "$env(PW)\r"; exp_continue }
+  -re {currently logged in user[^:]*: $} { send -- "$env(PW)\r"; exp_continue }
+  -re {Enter new password[^:]*: $} { send -- "$env(NEWPW)\r"; exp_continue }
+  -re {Confirm new password[^:]*: $} { send -- "$env(NEWPW)\r"; exp_continue }
+  -re {\(y/n\)\? $} { send -- "y\r"; exp_continue }
+  -re {\[y/N\]\? $} { send -- "y\r"; exp_continue }
+  timeout { puts "\n\[ours\] no answer after 120 s"; exit 124 }
+  eof
+}
+catch wait r
+exit [lindex $r 3]
