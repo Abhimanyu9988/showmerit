@@ -1,6 +1,6 @@
 # Which desktop apps have the fix for the JSON.parse bug (CVE-2026-143945)?
 
-19 December 2026, 18:05 to 18:13 UTC, two machines, same results: https://github.com/Abhimanyu9988/showmerit/actions/runs/50521321358
+19 December 2026, started 18:06 UTC, two machines, same results: https://github.com/Abhimanyu9988/showmerit/actions/runs/50521321358
 
 The bug sits in V8, the JavaScript engine. Desktop apps built with Electron bring their own copy of V8, so updating Node.js doesn't change them. We downloaded each app from its maker and read which Electron is inside. Nothing was attacked, and no exploit code was run.
 
@@ -33,4 +33,4 @@ Electron's releases with the fix are 45.8.2, 44.13.3 and 43.10.1, all of 18 Dece
 ## Not tested
 Whether the bug can be triggered in any of these apps. Windows packages. Discord and Claude's desktop app, whose packages couldn't be read this way. Slack, Teams, Zoom and Webex weren't looked at.
 
-`check.sh` is the whole lab, `evidence/run1` and `evidence/run2` the results.
+`check.sh` is the whole lab, `evidence/run1` and `evidence/run2` the results. The two `log.txt` files are cut off at 20,000 characters; the tables are complete.
