@@ -16,7 +16,7 @@ laptop_text: Reads the Node.js version inside 31 image tags, then puts 26.15.1 o
 
 If your CircleCI job runs on a cimg image ending in `-node`, look at the Node.js in it, also when you never picked 26 yourself. I pulled the current Python, PHP, Java, Go, Ruby and Android ones on 19 December and got 26.13.1 every time. `cimg/node:lts` has it too. You want 26.15.1 ([what it fixes](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability)).
 
-CircleCI has [a fix open](https://github.com/CircleCI-Public/cimg-node/pull/562), so run `node -v` in your job first. If it's still the old one, this step got me to 26.15.1:
+CircleCI has [a fix open](https://github.com/CircleCI-Public/cimg-node/pull/562), so run `node -v` in your job first. If it's still the old one, this got me to 26.15.1 in six of the images. It's for x64, and I ran it with docker, not in a real CircleCI job:
 
 ```bash
 cd /tmp
