@@ -1,0 +1,165 @@
+== build the image (Amazon Linux 2023, AWS Emulator from AWS's latest-release link, AWS CLI v2, emupersist)
+   built in 169.6 s
+   Version: 1.0.1295
+   Release date: 2026.12.17
+   Commit: a85a21d0147aa60a3149af74c0b8ec2727271ae7
+   aws-cli/2.38.0
+   emupersist 0.1.0
+   EMUPERSIST_REV=255ef4ec4d12d16de6f119be662bc18aa7949663
+   docker 29.4.2
+   GitHub run: 50006212523 | started 2026-12-17T08:06:13Z
+
+== stop: docker stop (SIGTERM), then docker start, home folder on a volume
+   stop         seed                                         9.3 s
+   stop         before                                       s3=101 big=ok sqs=15 ddb=50 o007=paid
+   stop         container exit code                          0
+   stop         files left in ~/.aws/emulator/9297           (none)
+      aws: [ERROR]: An error occurred (NoSuchBucket) when calling the ListObjectsV2 operation: The specified bucket does not exist
+      aws: [ERROR]: An error occurred (AWS.SimpleQueueService.NonExistentQueue) when calling the GetQueueUrl operation: The specified queue does not exist.
+      aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the Scan operation: Requested resource not found
+   stop         after                                        s3=gone big=gone sqs=gone ddb=gone o007=gone
+   stop         certificate                                  new
+   stop         access keys                                  new
+   stop         client with the old keys                     An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.
+   stop         client with the old certificate              SSL validation failed for https://127.0.0.1:9297/ [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1152)
+
+== kill: docker kill (SIGKILL), then docker start, home folder on a volume
+   kill         seed                                         9.4 s
+   kill         before                                       s3=101 big=ok sqs=15 ddb=50 o007=paid
+   kill         container exit code                          137
+   kill         files left in ~/.aws/emulator/9297           ca.pem config emulator_credentials truststore.p12
+      aws: [ERROR]: An error occurred (NoSuchBucket) when calling the ListObjectsV2 operation: The specified bucket does not exist
+      aws: [ERROR]: An error occurred (AWS.SimpleQueueService.NonExistentQueue) when calling the GetQueueUrl operation: The specified queue does not exist.
+      aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the Scan operation: Requested resource not found
+   kill         after                                        s3=gone big=gone sqs=gone ddb=gone o007=gone
+   kill         certificate                                  new
+   kill         access keys                                  new
+   kill         client with the old keys                     An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.
+   kill         client with the old certificate              SSL validation failed for https://127.0.0.1:9297/ [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1152)
+
+== restart: docker restart, home folder on a volume
+   restart      seed                                         9.1 s
+   restart      before                                       s3=101 big=ok sqs=15 ddb=50 o007=paid
+      aws: [ERROR]: An error occurred (NoSuchBucket) when calling the ListObjectsV2 operation: The specified bucket does not exist
+      aws: [ERROR]: An error occurred (AWS.SimpleQueueService.NonExistentQueue) when calling the GetQueueUrl operation: The specified queue does not exist.
+      aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the Scan operation: Requested resource not found
+   restart      after                                        s3=gone big=gone sqs=gone ddb=gone o007=gone
+   restart      certificate                                  new
+   restart      access keys                                  new
+   restart      client with the old keys                     An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.
+   restart      client with the old certificate              SSL validation failed for https://127.0.0.1:9297/ [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1152)
+
+== idle: --idle-timeout 20, then docker start
+   idle         seed                                         9.2 s
+   idle         before                                       s3=101 big=ok sqs=15 ddb=50 o007=paid
+   idle         last call to exit, --idle-timeout 20         19.9 s
+   idle         container exit code                          0
+   idle         files left in ~/.aws/emulator/9297           (none)
+      aws: [ERROR]: An error occurred (NoSuchBucket) when calling the ListObjectsV2 operation: The specified bucket does not exist
+      aws: [ERROR]: An error occurred (AWS.SimpleQueueService.NonExistentQueue) when calling the GetQueueUrl operation: The specified queue does not exist.
+      aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the Scan operation: Requested resource not found
+   idle         after                                        s3=gone big=gone sqs=gone ddb=gone o007=gone
+   idle         certificate                                  new
+   idle         access keys                                  new
+   idle         client with the old keys                     An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.
+   idle         client with the old certificate              SSL validation failed for https://127.0.0.1:9297/ [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1152)
+
+== pause: docker pause for 60 s, then docker unpause
+   pause        seed                                         9.2 s
+   pause        before                                       s3=101 big=ok sqs=15 ddb=50 o007=paid
+   pause        after                                        s3=101 big=ok sqs=15 ddb=50 o007=paid
+   pause        certificate                                  same
+   pause        access keys                                  same
+   pause        client with the old keys                     ok
+   pause        client with the old certificate              ok
+
+== reseed: docker restart, then the same seed script
+   reseed       first seed                                   9.3 s
+   reseed       seed again after the restart                 9.3 s
+   reseed       after                                        s3=101 big=ok sqs=15 ddb=50 o007=paid
+
+== export: S3 and DynamoDB to files, docker restart, import
+   export       seed                                         9.2 s
+   export       before                                       s3=101 big=ok sqs=15 ddb=50 o007=paid
+   export       export                                       1.6 s
+   export       import                                       4.5 s
+      aws: [ERROR]: An error occurred (AWS.SimpleQueueService.NonExistentQueue) when calling the GetQueueUrl operation: The specified queue does not exist.
+   export       after                                        s3=101 big=ok sqs=gone ddb=50 o007=paid
+
+== emupersist: record the writes, replay them at the next start
+   emupersist   seed                                         9.3 s
+   emupersist   before                                       s3=101 big=ok sqs=15 ddb=50 o007=paid
+   journal: 14139934 bytes, 118 requests
+   emupersist   start and replay after docker stop           4.2 s
+   emupersist   after docker stop                            s3=101 big=ok sqs=15 ddb=50 o007=paid
+   journal: 14139934 bytes, 118 requests
+   emupersist   start and replay after docker kill           4.2 s
+   emupersist   after docker kill                            s3=101 big=ok sqs=15 ddb=50 o007=paid
+   emupersist   one more object, then docker restart         s3=102 big=ok sqs=15 ddb=50 o007=paid
+   emupersist   journal requests                             119
+   journal at the end: 14140948 bytes
+
+== SUMMARY
+   case        step                                  result
+   stop        before                                s3=101 big=ok sqs=15 ddb=50 o007=paid
+   stop        container exit code                   0
+   stop        files left in ~/.aws/emulator/9297    (none)
+   stop        after                                 s3=gone big=gone sqs=gone ddb=gone o007=gone
+   stop        certificate                           new
+   stop        access keys                           new
+   stop        client with the old keys              An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.
+   stop        client with the old certificate       SSL validation failed for https://127.0.0.1:9297/ [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1152)
+   kill        before                                s3=101 big=ok sqs=15 ddb=50 o007=paid
+   kill        container exit code                   137
+   kill        files left in ~/.aws/emulator/9297    ca.pem config emulator_credentials truststore.p12
+   kill        after                                 s3=gone big=gone sqs=gone ddb=gone o007=gone
+   kill        certificate                           new
+   kill        access keys                           new
+   kill        client with the old keys              An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.
+   kill        client with the old certificate       SSL validation failed for https://127.0.0.1:9297/ [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1152)
+   restart     before                                s3=101 big=ok sqs=15 ddb=50 o007=paid
+   restart     after                                 s3=gone big=gone sqs=gone ddb=gone o007=gone
+   restart     certificate                           new
+   restart     access keys                           new
+   restart     client with the old keys              An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.
+   restart     client with the old certificate       SSL validation failed for https://127.0.0.1:9297/ [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1152)
+   idle        before                                s3=101 big=ok sqs=15 ddb=50 o007=paid
+   idle        container exit code                   0
+   idle        files left in ~/.aws/emulator/9297    (none)
+   idle        after                                 s3=gone big=gone sqs=gone ddb=gone o007=gone
+   idle        certificate                           new
+   idle        access keys                           new
+   idle        client with the old keys              An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.
+   idle        client with the old certificate       SSL validation failed for https://127.0.0.1:9297/ [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1152)
+   pause       before                                s3=101 big=ok sqs=15 ddb=50 o007=paid
+   pause       after                                 s3=101 big=ok sqs=15 ddb=50 o007=paid
+   pause       certificate                           same
+   pause       access keys                           same
+   pause       client with the old keys              ok
+   pause       client with the old certificate       ok
+   reseed      after                                 s3=101 big=ok sqs=15 ddb=50 o007=paid
+   export      before                                s3=101 big=ok sqs=15 ddb=50 o007=paid
+   export      after                                 s3=101 big=ok sqs=gone ddb=50 o007=paid
+   emupersist  before                                s3=101 big=ok sqs=15 ddb=50 o007=paid
+   emupersist  after docker stop                     s3=101 big=ok sqs=15 ddb=50 o007=paid
+   emupersist  after docker kill                     s3=101 big=ok sqs=15 ddb=50 o007=paid
+   emupersist  one more object, then docker restart  s3=102 big=ok sqs=15 ddb=50 o007=paid
+   emupersist  journal requests                      119
+
+== TIMINGS
+   case        step                                  seconds
+   stop        seed                                  9.3
+   kill        seed                                  9.4
+   restart     seed                                  9.1
+   idle        seed                                  9.2
+   idle        last call to exit, --idle-timeout 20  19.9
+   pause       seed                                  9.2
+   reseed      first seed                            9.3
+   reseed      seed again after the restart          9.3
+   export      seed                                  9.2
+   export      export                                1.6
+   export      import                                4.5
+   emupersist  seed                                  9.3
+   emupersist  start and replay after docker stop    4.2
+   emupersist  start and replay after docker kill    4.2
+== done 2026-12-17T08:10:23Z

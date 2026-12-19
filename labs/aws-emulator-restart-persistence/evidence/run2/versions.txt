@@ -1,0 +1,8 @@
+Version: 1.0.1295
+Release date: 2026.12.17
+Commit: a85a21d0147aa60a3149af74c0b8ec2727271ae7
+aws-cli/2.38.0
+emupersist 0.1.0
+EMUPERSIST_REV=255ef4ec4d12d16de6f119be662bc18aa7949663
+docker 29.4.2
+   journal at the end: 14140939 bytes

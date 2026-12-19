@@ -1,0 +1,45 @@
+case	step	result
+stop	before	s3=101 big=ok sqs=15 ddb=50 o007=paid
+stop	container exit code	0
+stop	files left in ~/.aws/emulator/9297	(none)
+stop	after	s3=gone big=gone sqs=gone ddb=gone o007=gone
+stop	certificate	new
+stop	access keys	new
+stop	client with the old keys	An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.
+stop	client with the old certificate	SSL validation failed for https://127.0.0.1:9297/ [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1152)
+kill	before	s3=101 big=ok sqs=15 ddb=50 o007=paid
+kill	container exit code	137
+kill	files left in ~/.aws/emulator/9297	ca.pem config emulator_credentials truststore.p12
+kill	after	s3=gone big=gone sqs=gone ddb=gone o007=gone
+kill	certificate	new
+kill	access keys	new
+kill	client with the old keys	An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.
+kill	client with the old certificate	SSL validation failed for https://127.0.0.1:9297/ [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1152)
+restart	before	s3=101 big=ok sqs=15 ddb=50 o007=paid
+restart	after	s3=gone big=gone sqs=gone ddb=gone o007=gone
+restart	certificate	new
+restart	access keys	new
+restart	client with the old keys	An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.
+restart	client with the old certificate	SSL validation failed for https://127.0.0.1:9297/ [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1152)
+idle	before	s3=101 big=ok sqs=15 ddb=50 o007=paid
+idle	container exit code	0
+idle	files left in ~/.aws/emulator/9297	(none)
+idle	after	s3=gone big=gone sqs=gone ddb=gone o007=gone
+idle	certificate	new
+idle	access keys	new
+idle	client with the old keys	An error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The AWS Access Key Id you provided does not exist in our records.
+idle	client with the old certificate	SSL validation failed for https://127.0.0.1:9297/ [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1152)
+pause	before	s3=101 big=ok sqs=15 ddb=50 o007=paid
+pause	after	s3=101 big=ok sqs=15 ddb=50 o007=paid
+pause	certificate	same
+pause	access keys	same
+pause	client with the old keys	ok
+pause	client with the old certificate	ok
+reseed	after	s3=101 big=ok sqs=15 ddb=50 o007=paid
+export	before	s3=101 big=ok sqs=15 ddb=50 o007=paid
+export	after	s3=101 big=ok sqs=gone ddb=50 o007=paid
+emupersist	before	s3=101 big=ok sqs=15 ddb=50 o007=paid
+emupersist	after docker stop	s3=101 big=ok sqs=15 ddb=50 o007=paid
+emupersist	after docker kill	s3=101 big=ok sqs=15 ddb=50 o007=paid
+emupersist	one more object, then docker restart	s3=102 big=ok sqs=15 ddb=50 o007=paid
+emupersist	journal requests	119
