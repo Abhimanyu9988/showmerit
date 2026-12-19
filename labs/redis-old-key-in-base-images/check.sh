@@ -3,7 +3,7 @@
 # address with the OLD key inside, so that "FROM <image>" plus "apt-get update" stops? And which two-line fix works?
 # Docker on Linux, no cloud, $0. Nothing is started from the images except sh, ls, grep and apt.
 set -uo pipefail
-cd "$(dirname "$0")"; OUT=${OUT:-evidence/local}; mkdir -p "$OUT"; OUT=$(realpath "$OUT"); W=$(mktemp -d); T="$OUT/results.tsv"
+cd "$(dirname "$0")"; OUT=${OUT:-evidence/local}; mkdir -p "$OUT"; OUT=$(realpath "$OUT"); W=$(mktemp -d); mkdir -p "$W/b"; T="$OUT/results.tsv"
 OLD=54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C
 printf 'image\tcase\texit\twhat it said\n' > "$T"
 row() { printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$(tr '\t\n' '  ' <<<"$4" | sed 's/  */ /g' | cut -c1-400)" | tee -a "$T"; }
@@ -49,5 +49,20 @@ for i in $IMAGES; do
   else row "$i" "apt-get" no "not a Debian or Ubuntu image"; fi
   docker image rm -f "$i" >/dev/null 2>&1; docker image prune -af >/dev/null 2>&1; docker builder prune -af >/dev/null 2>&1
   echo "::endgroup::"
+done
+# --- the article's own commands, typed the way they are printed there
+for i in cloudron/base:6.0.2 unclecode/crawl4ai:latest baserow/baserow:latest ubuntu:26.04; do
+  n=article-$(tr '/:' '--' <<<"$i"); echo "::group::article commands on $i"
+  docker run --rm -u 0 --entrypoint apt-get "$i" -o APT::Update::Error-Mode=any update > "$OUT/$n-strict.txt" 2>&1; row "$i" "article: docker run ... apt-get -o APT::Update::Error-Mode=any update" $? "$(last "$OUT/$n-strict.txt" | cut -c1-120)"
+  docker run --rm -u 0 --entrypoint grep "$i" -rs packages.redis.io /etc/apt > "$OUT/$n-grep.txt" 2>&1; row "$i" "article: grep for Redis's address in /etc/apt" $? "$(cat "$OUT/$n-grep.txt")"
+  grep -q redis.io "$OUT/$n-grep.txt" || { echo "::endgroup::"; continue; }
+  # what somebody sees who wants the newest Redis on top of the image and doesn't read the warnings
+  printf 'FROM %s\nUSER root\nRUN apt-get update && apt-get install -y redis-server && redis-server --version\n' "$i" > "$W/b/Dockerfile"
+  docker build --no-cache --progress=plain "$W/b" > "$OUT/$n-install-redis.txt" 2>&1; row "$i" "article: apt-get update && apt-get install -y redis-server" $? "$(grep -aE 'already the newest|Redis server v=|previous index files|not signed' "$OUT/$n-install-redis.txt" | sed -E 's/^#[0-9]+ [0-9.]+ //' | cut -c1-200 | sort -u)"
+  printf 'FROM %s\nUSER root\nRUN rm /etc/apt/sources.list.d/redis.list\nRUN apt-get -o APT::Update::Error-Mode=any update\n' "$i" > "$W/b/Dockerfile"
+  docker build --no-cache --progress=plain "$W/b" > "$OUT/$n-fix-remove.txt" 2>&1; row "$i" "article: fix, take the Redis list out" $? "$(last "$OUT/$n-fix-remove.txt")"
+  printf 'FROM %s\nUSER root\nADD https://packages.redis.io/keys/deb /tmp/redis.asc\nRUN gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.gpg /tmp/redis.asc && chmod 644 /usr/share/keyrings/redis-archive-keyring.gpg\nRUN apt-get -o APT::Update::Error-Mode=any update && apt-get install -y redis-server && redis-server --version\n' "$i" > "$W/b/Dockerfile"
+  docker build --no-cache --progress=plain "$W/b" > "$OUT/$n-fix-new-key.txt" 2>&1; row "$i" "article: fix, new key, then install redis-server" $? "$(grep -aE 'Redis server v=|not signed|gpg:|not found' "$OUT/$n-fix-new-key.txt" | sed -E 's/^#[0-9]+ [0-9.]+ //' | cut -c1-200 | sort -u)"
+  docker image rm -f "$i" >/dev/null 2>&1; docker builder prune -af >/dev/null 2>&1; echo "::endgroup::"
 done
 echo; cat "$T"
