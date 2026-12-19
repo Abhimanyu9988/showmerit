@@ -20,8 +20,15 @@ echo "started $(date -u +%FT%TZ), $(docker version --format '{{.Server.Version}}
 echo "== two public charts, as released"
 docker pull -q $IMG:v3.6.4 >/dev/null || exit 1
 mkdir -p "$WORK/dl"; chmod 777 "$WORK/dl"
-docker run --rm -v "$WORK/dl:/dl" -e HOME=/tmp --entrypoint helm $IMG:v3.6.4 pull oci://ghcr.io/immich-app/immich-charts/immich --version 0.13.4 -d /dl 2>&1 | grep -i digest
-docker run --rm -v "$WORK/dl:/dl" -e HOME=/tmp --entrypoint helm $IMG:v3.6.4 pull authelia --repo https://charts.authelia.com --version 0.11.23 -d /dl
+pull() { # <chart> <helm pull args...>: up to 5 tries, and the error is shown
+  local n=$1; shift
+  for try in 1 2 3 4 5; do
+    docker run --rm -v "$WORK/dl:/dl" -e HOME=/tmp --entrypoint helm $IMG:v3.6.4 pull "$@" -d /dl > "$WORK/p" 2>&1 && return 0
+    echo "   $n, try $try: $(tail -1 "$WORK/p" | cut -c1-300)"; sleep 15
+  done
+}
+pull immich oci://ghcr.io/immich-app/immich-charts/immich --version 0.13.4
+pull authelia authelia --repo https://charts.authelia.com --version 0.11.23
 mkdir -p "$WORK/charts"; for f in "$WORK"/dl/*.tgz; do (cd "$WORK/dl" && sha256sum "$(basename "$f")"); tar -xzf "$f" -C "$WORK/charts"; done
 [ -d "$WORK/charts/immich" ] && [ -d "$WORK/charts/authelia" ] || { echo "CHECK FAILED: public charts not downloaded"; exit 1; }
 chmod -R a+rX "$WORK/charts"
