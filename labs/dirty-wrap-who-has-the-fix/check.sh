@@ -87,4 +87,17 @@ python3 -c "import json,sys; print((json.load(open(sys.argv[1])).get('body') or 
 for x in "Amazon Linux|https://explore.alas.aws.amazon.com/$CVE.html" "AWS bulletins|https://aws.amazon.com/security/security-bulletins/" "GKE bulletins|https://cloud.google.com/kubernetes-engine/security-bulletins" "Container-Optimized OS notes|https://cloud.google.com/container-optimized-os/docs/release-notes" "Red Hat|https://access.redhat.com/hydra/rest/securitydata/cve/$CVE.json"; do
   n=${x%%|*}; c=$(get "${x#*|}" "$W/p"); text "$W/p" > "$W/t"; rec "$n" "page" "HTTP $c, names the CVE: $(grep -q "$CVE" "$W/t" && echo yes || echo no)"
   grep -o ".\{0,300\}$CVE.\{0,900\}" "$W/t" | head -3 | sed "s/^/   [$n] /"; [ "$n" = "Amazon Linux" ] && cut -c1-6000 "$W/t"; [ "$n" = "Red Hat" ] && head -c 4000 "$W/p"; done
+python3 - "$W" <<'PY' | while IFS=$'\t' read -r a b c; do rec "$a" "$b" "$c"; done
+import html, re, subprocess, sys
+def page(u):
+    t = subprocess.run(["curl", "-sSL", "-m", "60", "-A", "Mozilla/5.0 (showmerit lab, one read)", u], capture_output=True, text=True).stdout
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(script|style).*?</\1>", " ", t))))
+t = page("https://explore.alas.aws.amazon.com/CVE-2026-145930.html")
+part = t.split("Affected Packages", 1)[-1].split("CVSS Scores")[0]
+for m in re.finditer(r"Amazon Linux 2023 (kernel[\d.]*) (?:(\d{4}-\d\d-\d\d) (ALAS2023-\d+-\d+) )?([A-Z][A-Za-z ]*?)(?= Amazon Linux|\s*$)", part):
+    print(f"Amazon Linux 2023\tAmazon's CVE page, {m[1]}\t{' '.join(x for x in m.groups()[1:] if x)}")
+for a in sorted(set(re.findall(r"ALAS2023-\d+-\d+", part))):
+    q = page(f"https://alas.aws.amazon.com/AL2023/{a}.html"); v = sorted(set(re.findall(r"\bkernel(?:6\.\d+)?-(\d[\w.]*-[\w.]+?)\.x86_64", q)))
+    print(f"Amazon Linux 2023\t{a}, packages\t{', '.join(v) or 'not readable'}")
+PY
 echo "== done"; sha256sum "$R"
