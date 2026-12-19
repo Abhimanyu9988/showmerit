@@ -1,0 +1,6 @@
+name	version in the file	Renovate offers	warnings	deprecated
+ghcr.io/berriai/litellm	v1.110.4	minor 1.114.2	-	-
+ghcr.io/berriai/litellm-database	v1.110.3	patch 1.110.4	-	-
+ghcr.io/berriai/litellm-database	v1.110.4	nothing	-	-
+ghcr.io/berriai/litellm-non_root	v1.110.4	nothing	-	-
+litellm-helm	1.110.4	nothing	-	-
