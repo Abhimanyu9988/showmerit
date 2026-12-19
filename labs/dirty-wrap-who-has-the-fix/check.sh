@@ -41,6 +41,14 @@ for i in almalinux:8 almalinux:9 almalinux:10 rockylinux/rockylinux:8 rockylinux
     for k in kernel6.12 kernel6.18; do x=$(dnf -q repoquery --latest-limit=1 --qf "%{version}-%{release}" $k 2>/dev/null | tail -1); [ -n "$x" ] && echo "newest $k|$x"; done; true' 2>/dev/null |
   while IFS='|' read -r a b; do rec "$i" "$a" "$b"; done; done
 
+docker run --rm -e CVE=$CVE amazonlinux:2023 bash -c '
+  D="dnf -q --releasever=latest"; $D -y install dnf-plugins-core >/dev/null 2>&1
+  for k in kernel kernel6.12 kernel6.18; do
+    echo "latest release: newest $k|$($D repoquery --latest-limit=1 --qf "%{version}-%{release}" $k 2>/dev/null | tail -1)"
+    echo "latest release: $k changelog names the CVE|$($D repoquery --latest-limit=1 --changelogs $k 2>/dev/null | grep -q "$CVE" && echo yes || echo no)"; done
+  $D updateinfo list --all --cve "$CVE" 2>/dev/null | awk "{print \$1, \$3}" | grep -E " kernel(6\.[0-9]+)?-[0-9]" | sort -u | while read -r i k; do echo "latest release: advisory $i|$k"; done' 2>/dev/null |
+while IFS='|' read -r a b; do rec "amazonlinux:2023" "$a" "$b"; done
+
 echo "== 4. Ready-made node images"
 gha(){ curl -sS -m 60 -H "Authorization: Bearer ${GH_TOKEN:-}" -H "Accept: application/vnd.github+json" "https://api.github.com/$1"; }
 gha "repos/awslabs/amazon-eks-ami/releases?per_page=2" > "$W/eks.json"; gha "repos/bottlerocket-os/bottlerocket/releases?per_page=2" > "$W/br.json"; gha "repos/siderolabs/talos/releases?per_page=8" > "$W/talos.json"
@@ -53,14 +61,14 @@ for n, f in (("EKS AMI", "eks"), ("Bottlerocket", "br"), ("Talos", "talos")):
     for r in rel:
         b = r["body"] or ""
         k = sorted(set(re.findall(r"(?i)(?:linux|kernel)[^\n|]{0,40}?\|?[^\n]{0,30}?\b([4-7]\.\d{1,2}\.\d{1,3}[-\w.]*)", b)))
+        if n == "Talos":
+            m = re.search(r"(?m)^Linux: ([\d.]+)", b); print(f"Talos\t{r['tag_name']} ({r['published_at'][:10]})\tLinux {m.group(1) if m else 'not named'}"); continue
         print(f"{n}\t{r['tag_name']} ({r['published_at'][:10]})\tkernels named: {', '.join(k[:12]) or 'none'}; names the CVE: {'yes' if cve in b else 'no'}")
 PY
-for v in v1.14.8 v1.13.14 v1.12.0; do # the kernel inside the Talos installer image itself, not what the notes say
-  k=""; for img in ghcr.io/siderolabs/installer-base:$v ghcr.io/siderolabs/installer:$v; do
-    id=$(docker create $img x 2>/dev/null) || continue; docker cp "$id:/usr/install/amd64/vmlinuz" "$W/vmlinuz" >/dev/null 2>&1 && k=$(file -L "$W/vmlinuz" | grep -oE 'version [^ ]+' | head -1); docker rm "$id" >/dev/null 2>&1; [ -n "$k" ] && break; done
-  rec "Talos $v" "kernel in the installer image" "${k:-not found}"; done
-python3 - "$W/talos.json" <<'PY'
+python3 - "$W/talos.json" "$W/eks.json" "$W/br.json" <<'PY'
 import json, sys
+for f in sys.argv[2:]:
+    r = json.load(open(f))[0]; print("--", r["tag_name"], r["html_url"]); print(r["body"][:3500])
 for r in json.load(open(sys.argv[1])):
     if r["tag_name"] in ("v1.14.8", "v1.13.14"): print("--", r["tag_name"]); print("\n".join(l[:200] for l in r["body"].splitlines() if "inux" in l or "ernel" in l))
 PY
@@ -78,5 +86,5 @@ PY
 python3 -c "import json,sys; print((json.load(open(sys.argv[1])).get('body') or '')[:6000])" "$W/aks.json" > "$OUT/aks-notice.txt"
 for x in "Amazon Linux|https://explore.alas.aws.amazon.com/$CVE.html" "AWS bulletins|https://aws.amazon.com/security/security-bulletins/" "GKE bulletins|https://cloud.google.com/kubernetes-engine/security-bulletins" "Container-Optimized OS notes|https://cloud.google.com/container-optimized-os/docs/release-notes" "Red Hat|https://access.redhat.com/hydra/rest/securitydata/cve/$CVE.json"; do
   n=${x%%|*}; c=$(get "${x#*|}" "$W/p"); text "$W/p" > "$W/t"; rec "$n" "page" "HTTP $c, names the CVE: $(grep -q "$CVE" "$W/t" && echo yes || echo no)"
-  grep -o ".\{0,300\}$CVE.\{0,900\}" "$W/t" | head -3 | sed "s/^/   [$n] /"; [ "$n" = "Red Hat" ] && head -c 4000 "$W/p"; done
+  grep -o ".\{0,300\}$CVE.\{0,900\}" "$W/t" | head -3 | sed "s/^/   [$n] /"; [ "$n" = "Amazon Linux" ] && cut -c1-6000 "$W/t"; [ "$n" = "Red Hat" ] && head -c 4000 "$W/p"; done
 echo "== done"; sha256sum "$R"
