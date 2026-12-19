@@ -28,8 +28,6 @@ web() { # label, image, extra docker args: what the PHP web process says, throug
 echo "== 0. Their repository today, and the tags on Docker Hub"
 rm -rf /tmp/ninja-src; git clone -q --depth 1 https://github.com/invoiceninja/dockerfiles /tmp/ninja-src
 git -C /tmp/ninja-src log -1 --format='repo %H %cI'; ls /tmp/ninja-src /tmp/ninja-src/debian
-for f in README.md debian/Dockerfile debian/php/php.ini debian/docker-compose.yml debian/.env .github/workflows/publish-image-debian.yaml; do [ -f "/tmp/ninja-src/$f" ] && { echo "----- $f"; cat "/tmp/ninja-src/$f"; }; done
-ls /tmp/ninja-src/.github /tmp/ninja-src/CONTRIBUTING.md /tmp/ninja-src/AGENTS.md 2>&1 || true
 curl -fsS "https://hub.docker.com/v2/repositories/$I/tags?page_size=15" | jq -r '.results[]|[.name,.tag_last_pushed,.digest]|@tsv' | tee "$OUT/tags.txt"
 curl -fsS "https://hub.docker.com/v2/repositories/invoiceninja/invoiceninja/tags?page_size=5" | jq -r '.results[]|["alpine repo",.name,.tag_last_pushed]|@tsv' | tee -a "$OUT/tags.txt" || true
 
@@ -49,4 +47,25 @@ docker build -q --pull -t $N-built /tmp/ninja-src/debian >/dev/null
 row "their Dockerfile built today" image_built ok; web "their Dockerfile built today" $N-built
 ver() { docker run --rm --entrypoint sh "$1" -c 'cat /var/www/html/VERSION.txt /var/www/*/VERSION.txt /app/VERSION.txt 2>/dev/null | head -1'; }
 row "$I:latest" app_version "$(ver $I:latest)"; row "their Dockerfile built today" app_version "$(ver $N-built)"
+echo "== 4. The way a reader would do it: their README's clone and Compose file, published image first, then rebuilt in place"
+if git clone -q --depth 1 -b debian https://github.com/invoiceninja/dockerfiles /tmp/ninja-readme; then
+  row "README clone, -b debian" branch "exists"; git -C /tmp/ninja-readme log -1 --format='debian branch %H %cI'
+  echo "-- debian branch against main:"; diff -rq -x .git /tmp/ninja-readme /tmp/ninja-src || true
+else row "README clone, -b debian" branch "does not exist"; cp -r /tmp/ninja-src /tmp/ninja-readme; fi
+grep -n '^ARG PHP\|^FROM' /tmp/ninja-readme/debian/Dockerfile || true
+cd /tmp/ninja-readme/debian; export COMPOSE_PROJECT_NAME=$N
+dc() { docker compose --progress quiet "$@"; }
+state() { # label: what the running site says
+  local u; for _ in $(seq 60); do [ "$(docker inspect -f '{{.State.Health.Status}}' "$(dc ps -q app)")" = healthy ] && break; sleep 5; done
+  row "$1" app_health "$(docker inspect -f '{{.State.Health.Status}}' "$(dc ps -q app)")"
+  row "$1" site_answers "$(curl -s --max-time 30 http://127.0.0.1/health)"
+  row "$1" php_and_jit "$(dc exec -T app php -r 'echo PHP_VERSION, " JIT ", (opcache_get_status(false)["jit"]["on"] ?? false) ? "on" : "off";' 2>/dev/null)"
+  row "$1" app_version "$(dc exec -T app cat VERSION.txt)"
+  row "$1" users "$(dc exec -T mysql mysql -uninja -pninja ninja -N -e 'select count(*), min(email) from users' 2>/dev/null | tr '\t' ' ')"; }
+dc pull -q; dc up -d --no-build >/dev/null; state "Compose, published image"
+dc build --pull -q app >/dev/null; dc up -d >/dev/null; state "Compose, after build --pull and up -d"
+cp "$OUT/zz-jit-off.ini" ./zz-jit-off.ini
+printf 'services:\n  app:\n    volumes:\n      - ./zz-jit-off.ini:/usr/local/etc/php/conf.d/zz-jit-off.ini:ro\n' >docker-compose.override.yml
+dc up -d >/dev/null; state "Compose, same image plus the JIT off file"
+dc config --images | sort -u; dc down -v >/dev/null 2>&1 || true; cd - >/dev/null
 rm -f "$OUT/t"; date -u +"end %FT%TZ"; sha256sum "$R"
