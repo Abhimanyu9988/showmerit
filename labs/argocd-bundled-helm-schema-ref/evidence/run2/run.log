@@ -1,0 +1,233 @@
+started 2026-12-19T11:07:10Z, 29.4.2
+== two public charts, as released
+df65cfeab39768fdc0d2ad7492389a95f1fb48296f3a7d94c3768e72e8d0cb3b  authelia-0.11.23.tgz
+a7743d433fe99d23503c7ba7a749799dd97e32cb517d14b5976fc23e2e901f2b  immich-0.13.4.tgz
+
+== Argo CD v3.4.16
+v3.4.16	v3.19.4	sha256:7362cdd8d87651c878f3c7159f4efab9dc8452f031bb6497d345232cf424bc91	2026-12-01T21:23:36.717468656Z
+v3.4.16	remote	good	0	renders
+v3.4.16	remote	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.16	remote	skip	0	renders
+v3.4.16	inlined	good	0	renders
+v3.4.16	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.16	inlined	skip	0	renders
+v3.4.16	bundled	good	0	renders
+v3.4.16	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.16	bundled	skip	0	renders
+v3.4.16	immich	good	0	renders
+v3.4.16	immich	typo	1	refused: - at '/server/controllers/main/replicaz': false schema
+v3.4.16	immich	skip	0	renders
+v3.4.16	authelia	good	0	renders
+v3.4.16	authelia	typo	1	refused: - at '/pod/autoscaling/behavior': got string, want object
+v3.4.16	authelia	skip	0	renders
+
+== Argo CD v3.4.17
+v3.4.17	NO IMAGE	-	-
+Error response from daemon: failed to resolve reference "quay.io/argoproj/argocd:v3.4.17": quay.io/argoproj/argocd:v3.4.17: not found
+
+== Argo CD v3.4.18
+v3.4.18	v3.19.4	sha256:489e7eac02275d7ebfcce090e2b005fc894165b539aa8a816fca1a4b63607aa2	2026-12-09T23:20:33.689308935Z
+v3.4.18	remote	good	0	renders
+v3.4.18	remote	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.18	remote	skip	0	renders
+v3.4.18	inlined	good	0	renders
+v3.4.18	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.18	inlined	skip	0	renders
+v3.4.18	bundled	good	0	renders
+v3.4.18	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.18	bundled	skip	0	renders
+v3.4.18	immich	good	0	renders
+v3.4.18	immich	typo	1	refused: - at '/server/controllers/main/replicaz': false schema
+v3.4.18	immich	skip	0	renders
+v3.4.18	authelia	good	0	renders
+v3.4.18	authelia	typo	1	refused: - at '/pod/autoscaling/behavior': got string, want object
+v3.4.18	authelia	skip	0	renders
+
+== Argo CD v3.4.19
+v3.4.19	v3.19.4	sha256:5522c7d325415e8bcc55296d68aef9780da03679e019562ddfdf161ee2728d56	2026-12-15T17:32:59.452616676Z
+v3.4.19	remote	good	0	renders
+v3.4.19	remote	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.19	remote	skip	0	renders
+v3.4.19	inlined	good	0	renders
+v3.4.19	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.19	inlined	skip	0	renders
+v3.4.19	bundled	good	0	renders
+v3.4.19	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.19	bundled	skip	0	renders
+v3.4.19	immich	good	0	renders
+v3.4.19	immich	typo	1	refused: - at '/server/controllers/main/replicaz': false schema
+v3.4.19	immich	skip	0	renders
+v3.4.19	authelia	good	0	renders
+v3.4.19	authelia	typo	1	refused: - at '/pod/autoscaling/behavior': got string, want object
+v3.4.19	authelia	skip	0	renders
+
+== Argo CD v3.5.10
+v3.5.10	v4.2.1	sha256:52675e8e9ba9d5958ff49a24ebd1595776be8c3aca538f4eb2fe7a6afce47864	2026-12-01T21:23:02.21119197Z
+v3.5.10	remote	good	0	renders
+v3.5.10	remote	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.10	remote	skip	0	renders
+v3.5.10	inlined	good	0	renders
+v3.5.10	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.10	inlined	skip	0	renders
+v3.5.10	bundled	good	0	renders
+v3.5.10	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.10	bundled	skip	0	renders
+v3.5.10	immich	good	0	renders
+v3.5.10	immich	typo	1	refused: - at '/server/controllers/main/replicaz': false schema
+v3.5.10	immich	skip	0	renders
+v3.5.10	authelia	good	0	renders
+v3.5.10	authelia	typo	1	refused: - at '/pod/autoscaling/behavior': got string, want object
+v3.5.10	authelia	skip	0	renders
+
+== Argo CD v3.5.11
+v3.5.11	NO IMAGE	-	-
+Error response from daemon: failed to resolve reference "quay.io/argoproj/argocd:v3.5.11": quay.io/argoproj/argocd:v3.5.11: not found
+
+== Argo CD v3.5.12
+v3.5.12	v4.2.1	sha256:3282bae2823f0ffb6d822c4dfcb227c485e92322a5666807729cee3a0a403e53	2026-12-09T23:17:56.994612548Z
+v3.5.12	remote	good	0	renders
+v3.5.12	remote	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.12	remote	skip	0	renders
+v3.5.12	inlined	good	0	renders
+v3.5.12	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.12	inlined	skip	0	renders
+v3.5.12	bundled	good	0	renders
+v3.5.12	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.12	bundled	skip	0	renders
+v3.5.12	immich	good	0	renders
+v3.5.12	immich	typo	1	refused: - at '/server/controllers/main/replicaz': false schema
+v3.5.12	immich	skip	0	renders
+v3.5.12	authelia	good	0	renders
+v3.5.12	authelia	typo	1	refused: - at '/pod/autoscaling/behavior': got string, want object
+v3.5.12	authelia	skip	0	renders
+
+== Argo CD v3.5.13
+v3.5.13	v4.2.1	sha256:bf61ae6c97dfdacaaf7744ca31f86076af9ff29107f1bd69200d3c3d9e0136e6	2026-12-15T17:37:05.100659887Z
+v3.5.13	remote	good	0	renders
+v3.5.13	remote	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.13	remote	skip	0	renders
+v3.5.13	inlined	good	0	renders
+v3.5.13	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.13	inlined	skip	0	renders
+v3.5.13	bundled	good	0	renders
+v3.5.13	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.13	bundled	skip	0	renders
+v3.5.13	immich	good	0	renders
+v3.5.13	immich	typo	1	refused: - at '/server/controllers/main/replicaz': false schema
+v3.5.13	immich	skip	0	renders
+v3.5.13	authelia	good	0	renders
+v3.5.13	authelia	typo	1	refused: - at '/pod/autoscaling/behavior': got string, want object
+v3.5.13	authelia	skip	0	renders
+
+== Argo CD v3.6.4
+v3.6.4	v4.3.2	sha256:49f36ec5292e8009ef43e6404bdc123d59c0d52f992f9a6c9ec85e011a735121	2026-12-02T02:22:40.406637592Z
+v3.6.4	remote	good	0	renders
+v3.6.4	remote	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.6.4	remote	skip	0	renders
+v3.6.4	inlined	good	0	renders
+v3.6.4	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.6.4	inlined	skip	0	renders
+v3.6.4	bundled	good	0	renders
+v3.6.4	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.6.4	bundled	skip	0	renders
+v3.6.4	immich	good	0	renders
+v3.6.4	immich	typo	1	refused: - at '/server/controllers/main/replicaz': false schema
+v3.6.4	immich	skip	0	renders
+v3.6.4	authelia	good	0	renders
+v3.6.4	authelia	typo	1	refused: - at '/pod/autoscaling/behavior': got string, want object
+v3.6.4	authelia	skip	0	renders
+
+== Argo CD v3.6.5
+v3.6.5	NO IMAGE	-	-
+Error response from daemon: failed to resolve reference "quay.io/argoproj/argocd:v3.6.5": quay.io/argoproj/argocd:v3.6.5: not found
+
+== Argo CD v3.6.6
+v3.6.6	v4.3.3	sha256:f9e5538c04b2939ba54b4b880af4eeefd5cd8a87b4c64c8eb7bafb2e7fa057dc	2026-12-09T23:33:42.647696801Z
+v3.6.6	remote	good	1	refused: external schema $ref resolution is not supported
+v3.6.6	remote	typo	1	refused: external schema $ref resolution is not supported
+v3.6.6	remote	skip	0	renders
+v3.6.6	inlined	good	0	renders
+v3.6.6	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.6.6	inlined	skip	0	renders
+v3.6.6	bundled	good	0	renders
+v3.6.6	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.6.6	bundled	skip	0	renders
+v3.6.6	immich	good	1	refused: external schema $ref resolution is not supported
+v3.6.6	immich	typo	1	refused: external schema $ref resolution is not supported
+v3.6.6	immich	skip	0	renders
+v3.6.6	authelia	good	1	refused: external schema $ref resolution is not supported
+v3.6.6	authelia	typo	1	refused: external schema $ref resolution is not supported
+v3.6.6	authelia	skip	0	renders
+
+== Argo CD v3.6.7
+v3.6.7	v4.3.3	sha256:a7a33ec4006a976e962585ba7333777e5c065ba92e7860b4d5f8a91f6e826910	2026-12-15T17:35:05.230701128Z
+v3.6.7	remote	good	1	refused: external schema $ref resolution is not supported
+v3.6.7	remote	typo	1	refused: external schema $ref resolution is not supported
+v3.6.7	remote	skip	0	renders
+v3.6.7	inlined	good	0	renders
+v3.6.7	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.6.7	inlined	skip	0	renders
+v3.6.7	bundled	good	0	renders
+v3.6.7	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.6.7	bundled	skip	0	renders
+v3.6.7	immich	good	1	refused: external schema $ref resolution is not supported
+v3.6.7	immich	typo	1	refused: external schema $ref resolution is not supported
+v3.6.7	immich	skip	0	renders
+v3.6.7	authelia	good	1	refused: external schema $ref resolution is not supported
+v3.6.7	authelia	typo	1	refused: external schema $ref resolution is not supported
+v3.6.7	authelia	skip	0	renders
+
+== Argo CD v3.7.0-rc1
+v3.7.0-rc1	v4.3.3	sha256:fe619f3c0d0e6404a464040e7cd0c79d4c521883270ba8c3d2c27d958bfc1330	2026-12-16T15:41:14.734279336Z
+v3.7.0-rc1	remote	good	1	refused: external schema $ref resolution is not supported
+v3.7.0-rc1	remote	typo	1	refused: external schema $ref resolution is not supported
+v3.7.0-rc1	remote	skip	0	renders
+v3.7.0-rc1	inlined	good	0	renders
+v3.7.0-rc1	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.7.0-rc1	inlined	skip	0	renders
+v3.7.0-rc1	bundled	good	0	renders
+v3.7.0-rc1	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.7.0-rc1	bundled	skip	0	renders
+v3.7.0-rc1	immich	good	1	refused: external schema $ref resolution is not supported
+v3.7.0-rc1	immich	typo	1	refused: external schema $ref resolution is not supported
+v3.7.0-rc1	immich	skip	0	renders
+v3.7.0-rc1	authelia	good	1	refused: external schema $ref resolution is not supported
+v3.7.0-rc1	authelia	typo	1	refused: external schema $ref resolution is not supported
+v3.7.0-rc1	authelia	skip	0	renders
+
+== 2. plain Helm
+v4.2.1	remote	0	renders
+v4.2.1	inlined	0	renders
+v4.2.1	immich	0	renders
+v4.2.1	authelia	0	renders
+v4.2.4	remote	0	renders
+v4.2.4	inlined	0	renders
+v4.2.4	immich	0	renders
+v4.2.4	authelia	0	renders
+v3.19.4	remote	0	renders
+v3.19.4	inlined	0	renders
+v3.19.4	immich	0	renders
+v3.19.4	authelia	0	renders
+v3.19.5	remote	0	renders
+v3.19.5	inlined	0	renders
+v3.19.5	immich	0	renders
+v3.19.5	authelia	0	renders
+v4.3.3	remote	1	refused: external schema $ref resolution is not supported
+v4.3.3	inlined	0	renders
+v4.3.3	immich	1	refused: external schema $ref resolution is not supported
+v4.3.3	authelia	1	refused: external schema $ref resolution is not supported
+
+== 3. the same upgrade in a running Argo CD
+v3.5.10	v4.2.1	remote	Synced	Healthy	1	none
+v3.5.10	v4.2.1	inlined	Synced	Healthy	1	none
+v3.5.13	v4.2.1	remote	Synced	Healthy	1	none
+v3.5.13	v4.2.1	inlined	Synced	Healthy	1	none
+v3.6.7	v4.3.3	remote	Unknown	Healthy	1	external schema $ref resolution is not supported
+v3.6.7	v4.3.3	inlined	Synced	Healthy	1	none
+
+sha256 of versions.tsv: 90375d7b06741516bb4c0e58e8bd9a1c7a2848ae310601038eb220c4a7b82c2e  -
+sha256 of render.tsv: a9d5ad8b872d16f3105da35991fab641379461655bcdda1e1fa5ce3a03f1b41e  -
+sha256 of plain-helm.tsv: 569806e5cfe60f0a9b0f0a17846ebf9104aca16edc7a02082d9fa37b8897c775  -
+sha256 of cluster.tsv: 7a8dd92f86e43becf629ce5c01a97118a02a53b9f3f69113174562b8bbccd508  -
+DONE
+

@@ -1,0 +1,3 @@
+$ helm template web remote   (Helm in Argo CD v3.4.18)
+exit 0
+

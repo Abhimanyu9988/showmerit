@@ -1,0 +1,21 @@
+helm	chart	exit	result
+v4.2.1	remote	0	renders
+v4.2.1	inlined	0	renders
+v4.2.1	immich	0	renders
+v4.2.1	authelia	0	renders
+v4.2.4	remote	0	renders
+v4.2.4	inlined	0	renders
+v4.2.4	immich	0	renders
+v4.2.4	authelia	0	renders
+v3.19.4	remote	0	renders
+v3.19.4	inlined	0	renders
+v3.19.4	immich	0	renders
+v3.19.4	authelia	0	renders
+v3.19.5	remote	0	renders
+v3.19.5	inlined	0	renders
+v3.19.5	immich	0	renders
+v3.19.5	authelia	0	renders
+v4.3.3	remote	1	refused: external schema $ref resolution is not supported
+v4.3.3	inlined	0	renders
+v4.3.3	immich	1	refused: external schema $ref resolution is not supported
+v4.3.3	authelia	1	refused: external schema $ref resolution is not supported

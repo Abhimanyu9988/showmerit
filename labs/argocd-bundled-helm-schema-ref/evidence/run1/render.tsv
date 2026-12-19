@@ -1,0 +1,151 @@
+argo_cd	chart	values	exit	result
+v3.4.16	remote	good	0	renders
+v3.4.16	remote	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.16	remote	skip	0	renders
+v3.4.16	inlined	good	0	renders
+v3.4.16	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.16	inlined	skip	0	renders
+v3.4.16	bundled	good	0	renders
+v3.4.16	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.16	bundled	skip	0	renders
+v3.4.16	immich	good	0	renders
+v3.4.16	immich	typo	1	refused: - at '/server/controllers/main/replicaz': false schema
+v3.4.16	immich	skip	0	renders
+v3.4.16	authelia	good	0	renders
+v3.4.16	authelia	typo	1	refused: - at '/pod/autoscaling/behavior': got string, want object
+v3.4.16	authelia	skip	0	renders
+v3.4.18	remote	good	0	renders
+v3.4.18	remote	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.18	remote	skip	0	renders
+v3.4.18	inlined	good	0	renders
+v3.4.18	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.18	inlined	skip	0	renders
+v3.4.18	bundled	good	0	renders
+v3.4.18	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.18	bundled	skip	0	renders
+v3.4.18	immich	good	0	renders
+v3.4.18	immich	typo	1	refused: - at '/server/controllers/main/replicaz': false schema
+v3.4.18	immich	skip	0	renders
+v3.4.18	authelia	good	0	renders
+v3.4.18	authelia	typo	1	refused: - at '/pod/autoscaling/behavior': got string, want object
+v3.4.18	authelia	skip	0	renders
+v3.4.19	remote	good	0	renders
+v3.4.19	remote	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.19	remote	skip	0	renders
+v3.4.19	inlined	good	0	renders
+v3.4.19	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.19	inlined	skip	0	renders
+v3.4.19	bundled	good	0	renders
+v3.4.19	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.4.19	bundled	skip	0	renders
+v3.4.19	immich	good	0	renders
+v3.4.19	immich	typo	1	refused: - at '/server/controllers/main/replicaz': false schema
+v3.4.19	immich	skip	0	renders
+v3.4.19	authelia	good	0	renders
+v3.4.19	authelia	typo	1	refused: - at '/pod/autoscaling/behavior': got string, want object
+v3.4.19	authelia	skip	0	renders
+v3.5.10	remote	good	0	renders
+v3.5.10	remote	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.10	remote	skip	0	renders
+v3.5.10	inlined	good	0	renders
+v3.5.10	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.10	inlined	skip	0	renders
+v3.5.10	bundled	good	0	renders
+v3.5.10	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.10	bundled	skip	0	renders
+v3.5.10	immich	good	0	renders
+v3.5.10	immich	typo	1	refused: - at '/server/controllers/main/replicaz': false schema
+v3.5.10	immich	skip	0	renders
+v3.5.10	authelia	good	0	renders
+v3.5.10	authelia	typo	1	refused: - at '/pod/autoscaling/behavior': got string, want object
+v3.5.10	authelia	skip	0	renders
+v3.5.12	remote	good	0	renders
+v3.5.12	remote	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.12	remote	skip	0	renders
+v3.5.12	inlined	good	0	renders
+v3.5.12	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.12	inlined	skip	0	renders
+v3.5.12	bundled	good	0	renders
+v3.5.12	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.12	bundled	skip	0	renders
+v3.5.12	immich	good	0	renders
+v3.5.12	immich	typo	1	refused: - at '/server/controllers/main/replicaz': false schema
+v3.5.12	immich	skip	0	renders
+v3.5.12	authelia	good	0	renders
+v3.5.12	authelia	typo	1	refused: - at '/pod/autoscaling/behavior': got string, want object
+v3.5.12	authelia	skip	0	renders
+v3.5.13	remote	good	0	renders
+v3.5.13	remote	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.13	remote	skip	0	renders
+v3.5.13	inlined	good	0	renders
+v3.5.13	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.13	inlined	skip	0	renders
+v3.5.13	bundled	good	0	renders
+v3.5.13	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.5.13	bundled	skip	0	renders
+v3.5.13	immich	good	0	renders
+v3.5.13	immich	typo	1	refused: - at '/server/controllers/main/replicaz': false schema
+v3.5.13	immich	skip	0	renders
+v3.5.13	authelia	good	0	renders
+v3.5.13	authelia	typo	1	refused: - at '/pod/autoscaling/behavior': got string, want object
+v3.5.13	authelia	skip	0	renders
+v3.6.4	remote	good	0	renders
+v3.6.4	remote	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.6.4	remote	skip	0	renders
+v3.6.4	inlined	good	0	renders
+v3.6.4	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.6.4	inlined	skip	0	renders
+v3.6.4	bundled	good	0	renders
+v3.6.4	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.6.4	bundled	skip	0	renders
+v3.6.4	immich	good	0	renders
+v3.6.4	immich	typo	1	refused: - at '/server/controllers/main/replicaz': false schema
+v3.6.4	immich	skip	0	renders
+v3.6.4	authelia	good	0	renders
+v3.6.4	authelia	typo	1	refused: - at '/pod/autoscaling/behavior': got string, want object
+v3.6.4	authelia	skip	0	renders
+v3.6.6	remote	good	1	refused: external schema $ref resolution is not supported
+v3.6.6	remote	typo	1	refused: external schema $ref resolution is not supported
+v3.6.6	remote	skip	0	renders
+v3.6.6	inlined	good	0	renders
+v3.6.6	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.6.6	inlined	skip	0	renders
+v3.6.6	bundled	good	0	renders
+v3.6.6	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.6.6	bundled	skip	0	renders
+v3.6.6	immich	good	1	refused: external schema $ref resolution is not supported
+v3.6.6	immich	typo	1	refused: external schema $ref resolution is not supported
+v3.6.6	immich	skip	0	renders
+v3.6.6	authelia	good	1	refused: external schema $ref resolution is not supported
+v3.6.6	authelia	typo	1	refused: external schema $ref resolution is not supported
+v3.6.6	authelia	skip	0	renders
+v3.6.7	remote	good	1	refused: external schema $ref resolution is not supported
+v3.6.7	remote	typo	1	refused: external schema $ref resolution is not supported
+v3.6.7	remote	skip	0	renders
+v3.6.7	inlined	good	0	renders
+v3.6.7	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.6.7	inlined	skip	0	renders
+v3.6.7	bundled	good	0	renders
+v3.6.7	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.6.7	bundled	skip	0	renders
+v3.6.7	immich	good	1	refused: external schema $ref resolution is not supported
+v3.6.7	immich	typo	1	refused: external schema $ref resolution is not supported
+v3.6.7	immich	skip	0	renders
+v3.6.7	authelia	good	1	refused: external schema $ref resolution is not supported
+v3.6.7	authelia	typo	1	refused: external schema $ref resolution is not supported
+v3.6.7	authelia	skip	0	renders
+v3.7.0-rc1	remote	good	1	refused: external schema $ref resolution is not supported
+v3.7.0-rc1	remote	typo	1	refused: external schema $ref resolution is not supported
+v3.7.0-rc1	remote	skip	0	renders
+v3.7.0-rc1	inlined	good	0	renders
+v3.7.0-rc1	inlined	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.7.0-rc1	inlined	skip	0	renders
+v3.7.0-rc1	bundled	good	0	renders
+v3.7.0-rc1	bundled	typo	1	refused: - at '/logLevel': value must be one of 'debug', 'info', 'warn', 'error'
+v3.7.0-rc1	bundled	skip	0	renders
+v3.7.0-rc1	immich	good	1	refused: external schema $ref resolution is not supported
+v3.7.0-rc1	immich	typo	1	refused: external schema $ref resolution is not supported
+v3.7.0-rc1	immich	skip	0	renders
+v3.7.0-rc1	authelia	good	1	refused: external schema $ref resolution is not supported
+v3.7.0-rc1	authelia	typo	1	refused: external schema $ref resolution is not supported
+v3.7.0-rc1	authelia	skip	0	renders
