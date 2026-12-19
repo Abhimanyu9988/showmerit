@@ -2,6 +2,91 @@
  "_about": "Problems our own tests found in other people's software and docs. Shown on /issues-found/ and counted on the main page. An entry needs: seen at least twice in our runs (or confirmed by the project's own fix), a public proof link, and a link to the project's issue or pull request, ours or someone else's. fixed turns true here by hand, or by itself when tools/refresh.py sees that the track link was merged or closed as completed.",
  "found": [
   {
+   "id": "otel-collector-grpc-batch-over-4-mib",
+   "project": "OpenTelemetry Collector",
+   "date": "2026-12-17",
+   "title": "After an outage, the exporter can send one batch the next Collector refuses, and drop it",
+   "what": "With batching turned on in the exporter's queue and no maximum size, the spans that waited went out over gRPC as one batch of about 8 MiB. The receiving Collector's default limit is 4 MiB, so 8,200 of 12,000 spans were dropped for good.",
+   "seen": "24 of 24 tries on 2 machines, Collector contrib 0.165.0 and 0.167.0",
+   "help": "Give the batch a maximum size: sizer: bytes, min_size: 1000000, max_size: 3000000. It lost nothing in 16 of 16 tries.",
+   "proof": [
+    {
+     "label": "Run, both machines",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50094687980"
+    }
+   ],
+   "article": "opentelemetry-collector-restarts-mid-outage-file-storage",
+   "upstream": [
+    {
+     "label": "The same loss, already reported: collector #16705",
+     "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/16705"
+    },
+    {
+     "label": "The same error, reported in 2024: #10025",
+     "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/10025"
+    }
+   ],
+   "track": "https://github.com/open-telemetry/opentelemetry-collector/issues/16705",
+   "reported_by": "others"
+  },
+  {
+   "id": "otel-collector-batch-split-proto-pooling",
+   "project": "OpenTelemetry Collector",
+   "date": "2026-12-17",
+   "title": "With one alpha feature gate on, splitting a batch loses spans without an error",
+   "what": "With the feature gate pdata.useProtoPooling on (it is off by default), a max_size on the batch and the queue in memory, 885 to 1,362 of 37,200 spans never arrived with one batch size, and 3,600 to 6,500 of 69,000 with another. The Collector logged no error.",
+   "seen": "16 of 16 tries on 2 machines, with two batch sizes, Collector contrib 0.165.0 and 0.167.0. With the gate off, 0 spans lost in 16 of 16",
+   "help": "Leave the gate off, as it is by default. With the queue on disk we saw no loss with the gate on either, in 8 of 8 tries.",
+   "proof": [
+    {
+     "label": "Run, both machines",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50132164062"
+    }
+   ],
+   "article": "opentelemetry-collector-restarts-mid-outage-file-storage",
+   "upstream": [
+    {
+     "label": "Already reported: collector #16692",
+     "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/16692"
+    }
+   ],
+   "track": "https://github.com/open-telemetry/opentelemetry-collector/issues/16692",
+   "reported_by": "others"
+  },
+  {
+   "id": "dagster-helm-charts-remote-schema",
+   "project": "Dagster",
+   "date": "2026-12-17",
+   "title": "Both Helm charts were refused by the newest Helm",
+   "what": "Helm 4.3.3 no longer fetches a schema from another site when it checks a chart's values. Dagster's two charts, version 1.13.34, still pointed to one, so Helm stopped with \"external schema $ref resolution is not supported\". Helm 4.3.2 renders them.",
+   "seen": "Both charts, in 2 of 2 runs on 2 machines",
+   "help": "Upgrade to chart 1.13.35. Both charts rendered on Helm 4.3.3 and 3.22.2 when we tried it. Our guide has a script that does the same for a chart you can't upgrade.",
+   "proof": [
+    {
+     "label": "Run, both machines",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50082221004"
+    },
+    {
+     "label": "Run with the fixed charts, both machines",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50406717568"
+    }
+   ],
+   "article": "helm-4-3-3-external-schema-ref-fixes",
+   "upstream": [
+    {
+     "label": "Already reported: dagster #34556",
+     "url": "https://github.com/dagster-io/dagster/issues/34556"
+    },
+    {
+     "label": "The fix: #34557",
+     "url": "https://github.com/dagster-io/dagster/pull/34557"
+    }
+   ],
+   "track": "https://github.com/dagster-io/dagster/pull/34557",
+   "fixed": true,
+   "reported_by": "others"
+  },
+  {
    "id": "envoy-gateway-quickstart-clean-up",
    "project": "Envoy Gateway",
    "date": "2026-12-17",
@@ -27,6 +112,30 @@
    ],
    "track": "https://github.com/envoyproxy/gateway/issues/11001",
    "reported_by": "us"
+  },
+  {
+   "id": "k3s-gateway-api-crd-retry-loop",
+   "project": "k3s",
+   "date": "2026-12-16",
+   "title": "After an upgrade to 1.37.3, a built-in job fails every five seconds and keeps trying",
+   "what": "We upgraded a cluster from 1.37.2 to 1.37.3. The job that updates the Gateway API CRDs then failed 63 times in 310 seconds on one machine and 62 times on the other, and k3s used more than one CPU core while it did.",
+   "seen": "2 of 2 runs on 2 machines",
+   "help": "Upgrade to 1.37.4. It ended the loop in both runs.",
+   "proof": [
+    {
+     "label": "Run, both machines",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/49883979452"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "Already reported: k3s #15097",
+     "url": "https://github.com/k3s-io/k3s/issues/15097"
+    }
+   ],
+   "track": "https://github.com/k3s-io/k3s/issues/15097",
+   "fixed": true,
+   "reported_by": "others"
   },
   {
    "id": "otel-kubernetes-getting-started-kubelet-metrics",
