@@ -8,7 +8,7 @@ checks every answer with code, not with a model. The tasks, prompts and checks a
 
 Two runs on two separate GitHub runners, `evidence/run1` and `evidence/run2`
 ([the workflow run](https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/50543759632)).
-`run1` here is that workflow's attempt 2, and `run2` its attempt 1. All five models got 8 of 8 in both runs.
+`run1` is the job "run (2)" there, and `run2` is the job "run (1)". All five models got 8 of 8 in both runs.
 
 | Model | List price, in / out per million tokens | Cost of all 8, run 1 / run 2 | Output tokens, run 1 / run 2 | Sum of answer times, run 1 / run 2 |
 | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ MOCK=1 bash check.sh                                          # no keys, no call
 ```
 
 Fair by design: every model gets the same prompt and the same output limit (16,000 tokens) and nothing else is set, so each
-one thinks as much as its maker's default says. Speed is the time one call took from a GitHub runner, so it includes the
-network. Cost is the usage each API reported times the list price.
+one thinks as much as its maker's default says. Answer time is measured around each call from a GitHub runner, network
+included, and the table adds up the 8 calls. Cost is the usage each API reported times the list price.
 
 The lab was written and run with Claude's help.
