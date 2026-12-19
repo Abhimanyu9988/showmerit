@@ -1,0 +1,24 @@
+-- cimg/python:3.14-node
+before: v26.13.1 at /usr/local/bin/node
+node-v26.15.1-linux-x64.tar.xz: OK
+after: v26.15.1 at /usr/local/bin/node, npm 11.21.3
+-- cimg/php:8.5-node
+before: v26.13.1 at /usr/local/bin/node
+node-v26.15.1-linux-x64.tar.xz: OK
+after: v26.15.1 at /usr/local/bin/node, npm 11.21.3
+-- cimg/openjdk:21.0-node
+before: v26.13.1 at /usr/local/bin/node
+node-v26.15.1-linux-x64.tar.xz: OK
+after: v26.15.1 at /usr/local/bin/node, npm 11.21.3
+-- cimg/ruby:3.4-node
+before: v26.13.1 at /usr/local/bin/node
+node-v26.15.1-linux-x64.tar.xz: OK
+after: v26.15.1 at /usr/local/bin/node, npm 11.21.3
+-- cimg/go:1.27-node
+before: v26.13.1 at /usr/local/bin/node
+node-v26.15.1-linux-x64.tar.xz: OK
+after: v26.15.1 at /usr/local/bin/node, npm 11.21.3
+-- cimg/node:lts
+before: v26.13.1 at /usr/local/bin/node
+node-v26.15.1-linux-x64.tar.xz: OK
+after: v26.15.1 at /usr/local/bin/node, npm 11.21.3
