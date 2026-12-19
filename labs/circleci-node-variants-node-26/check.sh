@@ -4,7 +4,7 @@
 # Reads version numbers only. Nothing here triggers the bug. Needs Docker, curl, python3. No cloud account.
 set -uo pipefail
 cd "$(dirname "$0")"
-OUT=${OUT:-evidence/local}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
+HERE=$PWD; OUT=${OUT:-evidence/local}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 R=$OUT/images.tsv; W=$(mktemp -d); T0=$SECONDS
 exec > >(tee "$OUT/run.log") 2>&1
 date -u +"start %FT%TZ"; docker version -f 'docker {{.Server.Version}}'
@@ -12,33 +12,22 @@ date -u +"start %FT%TZ"; docker version -f 'docker {{.Server.Version}}'
 echo "== 1. the lts line in CircleCI's own ALIASES file"
 curl -fsS --retry 3 https://raw.githubusercontent.com/CircleCI-Public/cimg-node/main/ALIASES | tee "$OUT/aliases.txt"; echo
 
-echo "== 2. newest -node tags per image (Docker Hub, by last push)"
-python3 - "$OUT/tags.tsv" <<'P'
-import json,re,sys,time,urllib.request
-def get(u):
-    for t in range(4):
-        try: return json.load(urllib.request.urlopen(u,timeout=30))
-        except Exception as e: err=e; time.sleep(5*(t+1))
-    print("not read:",u,err); return {}
-rows=[]
-for repo in "python go php openjdk ruby rust elixir android clojure deploy".split():
-    d=get(f"https://hub.docker.com/v2/repositories/cimg/{repo}/tags?page_size=100&name=-node&ordering=last_updated")
-    tags=[(x["name"],x["last_updated"][:10]) for x in d.get("results",[])]
-    # short tags (3.14-node) move with every patch release, so they are what a config usually names
-    short=[t for t in tags if re.fullmatch(r"v?\d+\.\d+-node",t[0])]
-    if not short: short=[t for t in tags if re.fullmatch(r"v?[\d.]+-node",t[0])]
-    print(repo,"tags seen",len(tags),"picked",short[:2])
-    rows+=[(f"cimg/{repo}:{n}",u) for n,u in short[:2]]
-open(sys.argv[1],"w").write("".join(f"{a}\t{b}\n" for a,b in rows))
-P
+# The tags CircleCI's own rebuild pull requests of 18 Dec name, as the short tags a config uses, and the images built on them.
+TAGS="cimg/node:lts cimg/node:lts-browsers cimg/node:current cimg/node:26.15.1
+cimg/python:3.15-node cimg/python:3.14-node cimg/python:3.14-browsers cimg/go:1.27-node cimg/go:1.26-node
+cimg/php:8.6-node cimg/php:8.5-node cimg/php:8.4-node cimg/php:8.3-node cimg/php:8.2-node
+cimg/openjdk:27.0-node cimg/openjdk:25.0-node cimg/openjdk:21.0-node cimg/openjdk:17.0-node cimg/openjdk:11.0-node cimg/openjdk:8.0-node
+cimg/ruby:4.0-node cimg/ruby:3.4-node cimg/ruby:3.3-node cimg/rust:1.100-node cimg/android:2026.12-node
+cimg/deploy:2026.12-node cimg/aws:2026.11 cimg/gcp:2026.11 cimg/azure:2026.11
+mcr.microsoft.com/devcontainers/javascript-node:26 mcr.microsoft.com/devcontainers/typescript-node:26"
 
 ver() { timeout 60 docker run --rm --pull never --network none --entrypoint bash "$1" -lc 'node -p process.version' 2>/dev/null | tail -1; }
 verdict() { local a b c; IFS=. read -r a b c <<<"${1#v}"
   case $a in 26) if [ "$b" -gt 15 ] || { [ "$b" -eq 15 ] && [ "${c%%-*}" -ge 1 ]; }; then echo fixed; else echo AFFECTED; fi;;
     22|24) echo not-affected;; *) echo look-by-hand;; esac; }
-echo "== 3. Node.js inside"
+echo "== 2. Node.js inside"
 printf 'image\tnode\tverdict\tcreated\tdigest\n' >"$R"
-for i in cimg/node:lts cimg/node:current cimg/node:lts-browsers mcr.microsoft.com/devcontainers/javascript-node:26 mcr.microsoft.com/devcontainers/typescript-node:26 $(cut -f1 "$OUT/tags.tsv"); do
+for i in $TAGS; do
   [ $((SECONDS-T0)) -gt 1440 ] && { printf '%s\t-\tskipped, out of time\t-\t-\n' "$i" | tee -a "$R"; continue; }
   for t in 1 2 3; do timeout 400 docker pull -q "$i" >"$W/pull" 2>&1 && break; sleep $((t*8)); done
   if docker image inspect "$i" >/dev/null 2>&1; then v=$(ver "$i"); v=${v:--}
@@ -46,4 +35,9 @@ for i in cimg/node:lts cimg/node:current cimg/node:lts-browsers mcr.microsoft.co
   else printf '%s\t-\tnot pulled: %s\t-\t-\n' "$i" "$(tail -1 "$W/pull" | cut -c1-120)" | tee -a "$R"; fi
   docker rmi -f "$i" >/dev/null 2>&1
 done
-sha256sum "$R"; date -u +"end %FT%TZ"
+echo "== 3. step.sh: 26.15.1 over the old one"
+for i in cimg/python:3.14-node cimg/php:8.5-node cimg/openjdk:21.0-node cimg/ruby:3.4-node cimg/go:1.27-node cimg/node:lts; do
+  docker pull -q "$i" >/dev/null 2>&1
+  echo "-- $i"; timeout 200 docker run --rm --pull never -v "$HERE/step.sh:/step.sh:ro" --entrypoint bash "$i" -l /step.sh 2>&1 | tail -4; docker rmi -f "$i" >/dev/null 2>&1
+done | tee "$OUT/workaround.txt"
+cd "$OUT"; sha256sum images.tsv workaround.txt aliases.txt; date -u +"end %FT%TZ"
