@@ -30,7 +30,8 @@ P
 SUM=$(sha256sum < "$W/pic.png" | cut -d' ' -f1)
 dbimg() { sed -i -E "s#^( *image: )ghcr.io/immich-app/postgres:.*#\1$1#" docker-compose.yml; }
 ver() { sed -i "s/^IMMICH_VERSION=.*/IMMICH_VERSION=$1/" .env; }
-files() { cp "$OUT/$1-docker-compose.yml" docker-compose.yml; }
+# MOUNT18=1: the data folder is mounted one level higher, as PostgreSQL 18 images want it
+files() { cp "$OUT/$1-docker-compose.yml" docker-compose.yml; [ -z "${MOUNT18:-}" ] || sed -i 's#:/var/lib/postgresql/data$#:/var/lib/postgresql#' docker-compose.yml; }
 up() { docker compose up -d "$@" >>"$W/up.log" 2>&1; }
 down() { docker compose down >/dev/null 2>&1; }
 sql() { docker exec -i immich_postgres psql -X -At -v ON_ERROR_STOP=1 -U "${DBU:-postgres}" -d "${2:-immich}" -c "$1" 2>&1; }
@@ -47,22 +48,22 @@ look() { # case, step
     got=$(curl -fs -H "Authorization: Bearer $tk" "$API/assets/$(cat asset)/original" | sha256sum | cut -d' ' -f1)
     row "$1" "$2" starts "Immich $v, PostgreSQL $(sql 'show server_version' | cut -d. -f1 | cut -d' ' -f1), picture $([ "$got" = "$SUM" ] && echo same || echo MISSING)"
   else row "$1" "$2" "DOES NOT START" "$(err)"; fi
-  local n; n=$(docker logs immich_server 2>&1 | grep -c plugin_name_uq); [ "$n" = 0 ] || row "$1" "$2: plugin_name_uq in the server log" yes "plugins in the database: $(sql 'select name, version from plugin order by 1,2' | xargs)"
+  local n; n=$(docker logs immich_server 2>&1 | grep -c plugin_name_uq); [ "$n" = 0 ] || row "$1" "$2: plugin_name_uq in the server log" yes "plugins in the database: $(sql 'select name, version from plugin order by 1,2' | xargs). $(docker logs immich_server 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g; s/.*(AM|PM) +//' | grep -m1 plugin_name_uq)"
 }
-err() { { docker logs immich_server 2>&1; docker logs immich_postgres 2>&1; } | sed -E 's/\x1b\[[0-9;]*m//g' | grep -aE 'FATAL|PostgresError|PANIC|fatal|is not the install user|could not (access|load)|incompatible|holds no|out of range|[Mm]igration .*failed' | sed -E 's/^[0-9-]+ [0-9:.]+ [A-Z]+ \[[0-9]+\] //; s/\[Nest\] [0-9]+ +- [0-9/, :]+[AP]M//' | sort | uniq -c | sort -rn | sed -E 's/^ *[0-9]+ //' | head -3; }
+err() { { docker logs immich_server 2>&1; docker logs immich_postgres 2>&1; } | sed -E 's/\x1b\[[0-9;]*m//g' | grep -aE 'FATAL|PostgresError|PANIC|fatal|is not the install user|could not (access|load)|incompatible|holds no|out of range|Migrations failed' | sed -E 's/[0-9-]{10} [0-9:.]+ (UTC|GMT) \[[0-9]+\] //g; s/\[Nest\] [0-9]+ +- [0-9/, :]+[AP]M//' | sort | uniq -c | sort -rn | sed -E 's/^ *[0-9]+ //' | head -3; }
 upgrade() { # case, label, image: the database step of the guide
   dbimg "$3"; up database; local ok=no
   for _ in $(seq 90); do docker logs immich_postgres 2>&1 | grep -q 'Major upgrade .* complete' && { ok=yes; break; }; [ "$(docker inspect -f '{{.RestartCount}}' immich_postgres 2>/dev/null || echo 0)" -ge 2 ] && break; sleep 2; done
   docker logs immich_postgres > "$OUT/$1-$2-upgrade.log" 2>&1
   if [ $ok = yes ]; then waitdb; row "$1" "database 14 to 19, $2" done "$(docker logs immich_postgres 2>&1 | grep -aoE 'retrying with --copy' | head -1)"
-  else row "$1" "database 14 to 19, $2" FAILS "$(docker logs immich_postgres 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g' | grep -aE 'fatal|FATAL|ERROR|not the install user|could not' | sed -E 's/[0-9]{8}T[0-9.]+/TIME/g' | awk '!s[$0]++' | head -4)"; fi
+  else row "$1" "database 14 to 19, $2" FAILS "$(docker logs immich_postgres 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g' | grep -aE 'fatal|FATAL|ERROR|not the install user|could not' | sed -E 's/[0-9]{8}T[0-9.]+/TIME/g; s/[0-9-]{10} [0-9:.]+ (UTC|GMT) \[[0-9]+\] //g' | awk '!s[$0]++' | head -4)"; fi
   down; [ $ok = yes ]; }
 new() { files v4.0.0; ver v4; up immich-server; }              # 4.0.0's own compose file, as it can be downloaded today
 old() { files v3.4.3; ver v3.4.3; up immich-server; }          # back to 3.4.3's own file and image
 take() { down; cd "$W"; sudo rm -rf c; sudo cp -a "$1" c; cd c; DBU=$(sed -n 's/^DB_USERNAME=//p' .env); echo "::group::$1 $2"; }
 fin() { down; echo "::endgroup::"; }
 base() { # folder, database user: a normal 3.4.3 with one user and one picture
-  mkdir -p "$W/$1"; cd "$W/$1"; cp "$OUT/v3.4.3-example.env" .env; ver v3.4.3; sed -i "s/^DB_USERNAME=.*/DB_USERNAME=$2/" .env; DBU=$2; files v3.4.3; up immich-server
+  mkdir -p "$W/$1"; cd "$W/$1"; cp "$OUT/v3.4.3-example.env" .env; ver v3.4.3; sed -i "s/^DB_USERNAME=.*/DB_USERNAME=$2/" .env; DBU=$2; files v3.4.3; [ -z "${OLDIMG:-}" ] || dbimg "$OLDIMG"; up immich-server
   for _ in $(seq 90); do curl -fs $API/server/ping >/dev/null 2>&1 && break; sleep 2; done
   curl -s $API/auth/admin-sign-up -H 'content-type: application/json' -d '{"email":"a@example.com","password":"lab-password-1","name":"Lab"}' > "$OUT/$1-signup.json"
   tk=$(curl -s $API/auth/login -H 'content-type: application/json' -d '{"email":"a@example.com","password":"lab-password-1"}' | jq -r .accessToken)
@@ -71,6 +72,7 @@ base() { # folder, database user: a normal 3.4.3 with one user and one picture
 
 base base postgres
 base userimmich immich
+PG18=$PG:18-vectorchord0.5.3-pgvector0.8.1; docker pull -q $PG18 >/dev/null; MOUNT18=1 OLDIMG=$PG18 base base18 postgres
 
 take base "guide"; upgrade guide tag "$TAG" && { new; look guide "then 4.0.0"
   # the way back that the upgrade image prints at the end
@@ -100,4 +102,13 @@ Q='select count(*) from face_search where exists (select 1 from unnest(embedding
 row face "rows with a value too big, found on 3.4.3" "$(sql "$Q")" "$(tail -1 "$OUT/face-insert.txt")"; down
 files v4.0.0; dbimg "$OLDPG"; ver v4; up immich-server; look face "4.0.0"
 row face "delete that one row" "$(sql 'delete from face_search where exists (select 1 from unnest(embedding::real[]) x where abs(x) > 65504)' | tail -1)"; docker compose restart immich-server >/dev/null 2>&1; down; up immich-server; look face "4.0.0 after the delete"; fin
+export MOUNT18=1
+for k in tag pinned; do take base18 "from PostgreSQL 18, $k"; files v3.4.3; i=$([ $k = tag ] && echo "$TAG" || echo "$PIN"); dbimg "$i"; up database
+  for _ in $(seq 30); do docker logs immich_postgres 2>&1 | grep -qE 'Major upgrade .* complete|init process complete' && break; sleep 2; done; waitdb; docker logs immich_postgres > "$OUT/from18-$k-upgrade.log" 2>&1
+  row from18 "the same step from PostgreSQL 18, $k" "$(grep -q 'Major upgrade 18 -> 19 complete' "$OUT/from18-$k-upgrade.log" && echo done || echo 'NOT UPGRADED')" "pictures in the database it started: $(sql 'select count(*) from asset' | head -1); old folder: $(sudo sh -c 'cat postgres/18/docker/PG_VERSION postgres/18/docker.bak/PG_VERSION 2>/dev/null' | xargs) still there"; down
+  new; look from18 "$k, then 4.0.0"; fin; done; unset MOUNT18
+
+# somebody who pulled the tag on release day still has that image: "up" doesn't ask for a newer one
+docker tag "$PIN" "$TAG"; take base "tag pulled on release day"; up database; waitdb; sleep 3; sql 'CREATE EXTENSION vectors' >/dev/null; down
+upgrade staletag "release-day-copy" "$TAG"; dbimg "$TAG"; docker compose pull -q database 2>/dev/null; upgrade staletag "after-docker-compose-pull" "$TAG" && { new; look staletag "then 4.0.0"; }; fin
 echo; column -t -s$'\t' "$T" | cut -c1-260
