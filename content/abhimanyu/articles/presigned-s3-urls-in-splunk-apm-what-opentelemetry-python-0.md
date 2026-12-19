@@ -69,6 +69,8 @@ fix_alert:
 
 OpenTelemetry Python contrib 0.66b3 keeps the secret parts of an S3 presigned URL out of the URL attributes Splunk APM stores. I ran the same downloads through a zero-code Flask service on 0.66b2 and on 0.66b3 and read every trace back from Splunk APM: on 0.66b3, `X-Amz-Signature`, `X-Amz-Credential` and `X-Amz-Security-Token` read `REDACTED` in all four URL attributes of every download that reached S3, while the bucket, object key, `X-Amz-Date` and `X-Amz-Expires` stayed readable.
 
+*Updated 19 December 2026: if you use `urllib3` with the OpenTelemetry instrumentation, 0.67b2 still writes the signature in clear into `url.full` and `http.url`. Add [this collector rule](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/presigned-s3-urls-opentelemetry-python-http-clients/collector.yaml) and it's gone. [Our run](https://github.com/Abhimanyu9988/showmerit/actions/runs/50473772605) has the rest.*
+
 **TL;DR**
 - 0.66b2: in all 10 download traces, the client span's `url.full` held all three in clear, and the server span's `url.query` and `http.target` each held a signed value.
 - 0.66b3: in all 10 download traces that reached S3 (which answered 403 to the placeholder key), all four URL attributes read `REDACTED` for all three, and no field of either span held one.
@@ -148,7 +150,7 @@ The second runs, b2-2 and b3-2, listed the same fields. Where a signed value sat
 | client: `exception.message`, `exception.stacktrace` | yes | yes |
 | client: `otel.status_description` | yes | yes |
 
-I didn't test a way to mask these fields. What you can do today is check: read a failed request's trace by ID from Splunk APM's trace API (`/v2/apm/trace/{id}`; the lab's `splunk.sh` reads its `latest` segment and each other segment), and look in `exception.message`, `exception.stacktrace` and `otel.status_description` for `X-Amz-Signature=`, `X-Amz-Credential=` or `X-Amz-Security-Token=` followed by anything other than `REDACTED`.
+On 19 December 2026 I tested [a Collector rule](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/presigned-s3-urls-opentelemetry-python-http-clients/collector.yaml) that masks these fields too. To check your own traces: read a failed request's trace by ID from Splunk APM's trace API (`/v2/apm/trace/{id}`; the lab's `splunk.sh` reads its `latest` segment and each other segment), and look in `exception.message`, `exception.stacktrace` and `otel.status_description` for `X-Amz-Signature=`, `X-Amz-Credential=` or `X-Amz-Security-Token=` followed by anything other than `REDACTED`.
 
 ## Do OpenTelemetry traces expose S3 presigned URL signatures?
 
@@ -156,7 +158,7 @@ On OpenTelemetry Python contrib 0.66b2 they did in this lab: in all 10 download 
 
 ## Which OpenTelemetry Python version redacts X-Amz-Signature?
 
-Contrib 0.66b3, which goes with version 1.45.3 of the API, SDK and exporter. Move every OpenTelemetry package together, then check pip inside the running container.
+For `requests`, contrib 0.66b3, which goes with version 1.45.3 of the API, SDK and exporter. The `urllib3` instrumentation doesn't redact it on 0.66b3 or on 0.67b2. Move every OpenTelemetry package together, then check pip inside the running container.
 
 ## Does upgrading clean up signatures in traces already stored?
 
@@ -180,7 +182,7 @@ The raw output of my run is in the lab's evidence folder.
 
 ## What I didn't test
 
-- httpx, ASGI and AWS Lambda, which the same release lists.
+- AWS Lambda, which the same release lists.
 - Other WSGI servers such as uWSGI or waitress.
 - Real credentials: S3 answered 403 to the placeholder key every time.
 
