@@ -1,0 +1,78 @@
+case	step	result	detail
+base	3.4.3 before	starts	Immich 3.4.3, PostgreSQL 14, picture same
+base	3.4.3 before: plugin	immich-plugin-core|2.0.1	
+userimmich	3.4.3 before	starts	Immich 3.4.3, PostgreSQL 14, picture same
+userimmich	3.4.3 before: plugin	immich-plugin-core|2.0.1	
+base18	3.4.3 before	starts	Immich 3.4.3, PostgreSQL 18, picture same
+base18	3.4.3 before: plugin	immich-plugin-core|2.0.1	
+guide	database 14 to 19, tag	done	
+guide	then 4.0.0	starts	Immich 4.0.0, PostgreSQL 19, picture same
+guide	then 4.0.0: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"
+guide	way back as the log says	starts	Immich 3.4.3, PostgreSQL 14, picture same
+guide	way back as the log says: plugin	immich-plugin-core|2.0.1	
+guide	database 14 to 19, pinned	done	
+guide	pinned, then 4.0.0	starts	Immich 4.0.0, PostgreSQL 19, picture same
+guide	pinned, then 4.0.0: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"
+skip	4.0.0 file, upgrade step skipped	DOES NOT START	[immich-docker-entrypoint] FATAL: To upgrade that cluster, use the -upgrade variant of this image. Otherwise, set PGDATA to the cluster to run, or move the other one out of the volume. [immich-docker-entrypoint] FATAL: Found PostgreSQL 14 in /var/lib/postgresql/data, but no cluster in /var/lib/postgresql/data/19. A new cluster is not created next to an existing one.
+skip	back to the 3.4.3 file	starts	Immich 3.4.3, PostgreSQL 14, picture same
+skip	back to the 3.4.3 file: plugin	immich-plugin-core|2.0.1	
+keep14	4.0.0 on the old PostgreSQL 14	starts	Immich 4.0.0, PostgreSQL 14, picture same
+keep14	4.0.0 on the old PostgreSQL 14: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"
+keep14	3.4.3 again on that database	DOES NOT START	 ERROR [Microservices:DatabaseRepository] Migrations failed: Error: corrupted migrations: previously executed migration 1795125596774-AddAssetVideoIsFragmented is missing
+later	4.0.0 on the old PostgreSQL 14	starts	Immich 4.0.0, PostgreSQL 14, picture same
+later	4.0.0 on the old PostgreSQL 14: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"
+later	database 14 to 19, tag	done	
+later	then PostgreSQL 19	starts	Immich 4.0.0, PostgreSQL 19, picture same
+later	then PostgreSQL 19: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"
+vectors-immich	leftover put in the immich database	0.2.0	CREATE EXTENSION
+vectors-immich	database 14 to 19, tag	done	
+vectors-immich	tag, then 4.0.0	starts	Immich 4.0.0, PostgreSQL 19, picture same
+vectors-immich	tag, then 4.0.0: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"
+vectors-immich	leftover put in the immich database	0.2.0	CREATE EXTENSION
+vectors-immich	database 14 to 19, pinned	FAILS	Checking for presence of required libraries fatal ERROR: could not access file "vectors": No such file or directory could not load library "vectors": ERROR: could not access file "vectors": No such file or directory [major-upgrade] FATAL: pg_upgrade failed; try again after addressing the above issues
+vectors-immich	pinned failed, back to the 3.4.3 file	starts	Immich 3.4.3, PostgreSQL 14, picture same
+vectors-immich	pinned failed, back to the 3.4.3 file: plugin	immich-plugin-core|2.0.1	
+vectors-immich	fix on the old image: DROP EXTENSION vectors	DROP EXTENSION	
+vectors-immich	database 14 to 19, pinned-after-drop	done	
+vectors-immich	pinned after drop, then 4.0.0	starts	Immich 4.0.0, PostgreSQL 19, picture same
+vectors-immich	pinned after drop, then 4.0.0: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"
+vectors-postgres	leftover put in the postgres database	0.2.0	CREATE EXTENSION
+vectors-postgres	database 14 to 19, tag	done	
+vectors-postgres	tag, then 4.0.0	starts	Immich 4.0.0, PostgreSQL 19, picture same
+vectors-postgres	tag, then 4.0.0: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"
+vectors-postgres	leftover put in the postgres database	0.2.0	CREATE EXTENSION
+vectors-postgres	database 14 to 19, pinned	FAILS	Checking for presence of required libraries fatal ERROR: could not access file "vectors": No such file or directory could not load library "vectors": ERROR: could not access file "vectors": No such file or directory [major-upgrade] FATAL: pg_upgrade failed; try again after addressing the above issues
+vectors-postgres	pinned failed, back to the 3.4.3 file	starts	Immich 3.4.3, PostgreSQL 14, picture same
+vectors-postgres	pinned failed, back to the 3.4.3 file: plugin	immich-plugin-core|2.0.1	
+vectors-postgres	fix on the old image: DROP EXTENSION vectors	DROP EXTENSION	
+vectors-postgres	database 14 to 19, pinned-after-drop	done	
+vectors-postgres	pinned after drop, then 4.0.0	starts	Immich 4.0.0, PostgreSQL 19, picture same
+vectors-postgres	pinned after drop, then 4.0.0: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"
+userimmich	database 14 to 19, tag	done	
+userimmich	then 4.0.0	starts	Immich 4.0.0, PostgreSQL 19, picture same
+userimmich	then 4.0.0: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"
+userlater	3.4.3 with DB_USERNAME=immich	starts	Immich 3.4.3, PostgreSQL 14, picture same
+userlater	3.4.3 with DB_USERNAME=immich: plugin	immich-plugin-core|2.0.1	
+userlater	database 14 to 19, tag	FAILS	database user "immich" is not the install user Checking database user is the install user database user "immich" is not the install user FATAL: terminating connection due to administrator command [major-upgrade] FATAL: pg_upgrade failed; try again after addressing the above issues
+userlater	database 14 to 19, POSTGRES_USER-postgres-for-this-step	done	
+userlater	then 4.0.0 with DB_USERNAME=immich	starts	Immich 4.0.0, PostgreSQL 19, picture same
+userlater	then 4.0.0 with DB_USERNAME=immich: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"
+face	rows with a value too big, found on 3.4.3	1	INSERT 0 1
+face	4.0.0	DOES NOT START	microservices worker error: PostgresError: "-1.580917e+12" is out of range for type halfvec, stack: PostgresError: "-1.580917e+12" is out of range for type halfvec PostgresError: "-1.580917e+12" is out of range for type halfvec ERROR: "-1.580917e+12" is out of range for type halfvec
+face	delete that one row	DELETE 1	
+face	4.0.0 after the delete	starts	Immich 4.0.0, PostgreSQL 14, picture same
+face	4.0.0 after the delete: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"
+from18	the same step from PostgreSQL 18, tag	done	pictures in the database it started: 1; old folder: 18 still there
+from18	tag, then 4.0.0	starts	Immich 4.0.0, PostgreSQL 19, picture same
+from18	tag, then 4.0.0: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"
+from18	the same step from PostgreSQL 18, pinned	NOT UPGRADED	pictures in the database it started: ERROR: relation "asset" does not exist; old folder: 18 still there
+from18	pinned, then 4.0.0	starts	Immich 4.0.0, PostgreSQL 19, picture MISSING
+from18	pinned, then 4.0.0: plugin		
+from18	today's image on top of that	STILL EMPTY	pictures: 0
+from18	database 14 to 19, tag-after-moving-the-empty-folder-away	done	
+from18	empty folder moved away, then 4.0.0	starts	Immich 4.0.0, PostgreSQL 19, picture same
+from18	empty folder moved away, then 4.0.0: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"
+staletag	database 14 to 19, release-day-copy	FAILS	Checking for presence of required libraries fatal ERROR: could not access file "vectors": No such file or directory could not load library "vectors": ERROR: could not access file "vectors": No such file or directory [major-upgrade] FATAL: pg_upgrade failed; try again after addressing the above issues
+staletag	database 14 to 19, after-docker-compose-pull	done	
+staletag	then 4.0.0	starts	Immich 4.0.0, PostgreSQL 19, picture same
+staletag	then 4.0.0: plugin	immich-plugin-core|2.0.1	 error: PostgresError: duplicate key value violates unique constraint "plugin_name_uq"

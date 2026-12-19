@@ -1,0 +1,14 @@
+2026-12-19T08:27:59Z
+Docker version 29.4.2, build 055a478
+Docker Compose version v5.1.3
+7.0.0-1021-aws
+release v4.0.0 2026-12-18T14:12:14Z prerelease=false
+release v4.0.0-rc.3 2026-12-16T19:43:04Z prerelease=true
+release v3.4.3 2026-12-16T17:30:38Z prerelease=false
+release v4.0.0-rc.2 2026-12-15T05:41:21Z prerelease=true
+image ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23 | built 2025-10-07T12:09:13.605869304Z | ghcr.io/immich-app/postgres@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23 | revision c5095615488fa07469b5df48a3c3e5cebeed7296
+image ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade | built 2026-12-18T21:47:28.421593485Z | ghcr.io/immich-app/postgres@sha256:2f889bba4bae8f4dea738d6211339cd062a9ff59793d8eeafc820e2874c4d5ed | revision 977791ed97563c400f9265ff9c6b29d4064af19b
+image ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade@sha256:0ea64a51f0357fe92ddcc1883c5a84787de27624000d0557c781bff3fad46e1e | built 2026-12-03T20:33:52.072638827Z | ghcr.io/immich-app/postgres@sha256:0ea64a51f0357fe92ddcc1883c5a84787de27624000d0557c781bff3fad46e1e | revision 4a9a027f051a0f8940e0415a5ad40daf05242054
+image ghcr.io/immich-app/postgres:19-vectorchord1.5.0 | built 2026-12-18T21:47:20.537614587Z | ghcr.io/immich-app/postgres@sha256:a1c18549fff597b92a7b7dbe25aac3f0a284195b2ca49d89a5fb15a1a226e0c3 | revision 977791ed97563c400f9265ff9c6b29d4064af19b
+image ghcr.io/immich-app/immich-server:v3.4.3 | built 2026-12-16T17:33:41.340676114Z | ghcr.io/immich-app/immich-server@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440 | revision 3cda48cf1587ab1d7bece6a52418bc78b4f98789
+image ghcr.io/immich-app/immich-server:v4 | built 2026-12-18T14:18:38.634126333Z | ghcr.io/immich-app/immich-server@sha256:88829492f94adbfd74200408039fb0be870ebeff1c374976a55a8bfdc7f90ed0 | revision 5442733f593aea9b5e826e476fc23ec2e21408da
