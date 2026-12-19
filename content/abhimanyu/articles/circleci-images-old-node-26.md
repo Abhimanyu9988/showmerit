@@ -1,6 +1,6 @@
 ---
 title: "CircleCI's Python, PHP and Java Images: Is Your Node.js 26 Fixed?"
-description: 'The cimg -node images had Node.js 26.13.1 on 19 December, without the fix for CVE-2026-143945 in JSON.parse. How to check yours, and a step that gets you 26.15.1.'
+description: 'The cimg -node images I pulled for Python, PHP, Java, Ruby and Go had Node.js 26.13.1 on 19 December, without the fix for CVE-2026-143945. How to check yours, and a step that gets you 26.15.1.'
 date: '2026-12-19'
 author: Abhimanyu Bajaj
 tags:
