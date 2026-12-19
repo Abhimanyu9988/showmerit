@@ -1,0 +1,143 @@
+start 2026-12-19T07:41:38Z
+== 1. The published image
+projectsend/projectsend:2.10.0 projectsend/projectsend@sha256:0bfc683524714f9d655efc683214052c4581a01e13a63c95fbb9c2c9819bfeef created 2026-11-24T01:08:29.291515935Z
+projectsend/projectsend:latest projectsend/projectsend@sha256:0bfc683524714f9d655efc683214052c4581a01e13a63c95fbb9c2c9819bfeef created 2026-11-24T01:08:29.291515935Z
+mysql:8.4 mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac created 2026-12-14T22:12:40.462452125Z
+redis:7-alpine redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe created 2026-11-09T20:09:32.419853068Z
+projectsend/projectsend:latest	same_as	2.10.0
+published 2.10.0	php_in_the_web_process	8.4.28
+published 2.10.0	sapi	fpm-fcgi
+published 2.10.0	jit	off
+published 2.10.0	lc_ctype	C.UTF-8
+published 2.10.0	virtual_function	no
+published 2.10.0	alpine	3.24.4
+published 2.10.0	mysql_connection_charset	utf8mb4
+published 2.10.0	projectsend	2.10.0
+-- cookies: ['projectsend_session', 'projectsend_xsrf']
+published 2.10.0	login_right_password	login 302 /dashboard then dashboard 302 /system/getting-started
+-- cookies: ['projectsend_session', 'projectsend_xsrf']
+published 2.10.0	login_wrong_password	login 302 /login then dashboard 302 /login
+== 2. Rebuild it the way the Dockerfile describes: release zip unpacked as app/, the docker files beside it
+projectsend-2.10.0.zip: OK
+release zip	checksum	ok
+  12896 vendor
+    724 app
+    382 resources
+    258 public
+    129 lang
+    101 database
+     25 storage
+     20 config
+      6 routes
+      6 bootstrap
+      4 docs
+      1 update.sh
+      1 composer.lock
+      1 composer.json
+      1 artisan
+      1 UPDATE.md
+      1 SECURITY.md
+      1 README.md
+      1 MIGRATING-FROM-V1.md
+      1 LICENSING.md
+      1 LICENSE
+      1 INSTALL.md
+      1 DOCKER.md
+      1 CONTRIBUTING.md
+      1 CLA-INDIVIDUAL.md
+      1 CLA-ENTITY.md
+      1 CHANGELOG.md
+      1 .env.example
+28
+warning: refs/tags/v2.10.0 db7d233c4e24a67e19686100dc01552ac5852ebb is not a commit!
+Note: switching to '4b4eeb17074ec0ae2c5e04637aabd670729f69b5'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+source 4b4eeb17074ec0ae2c5e04637aabd670729f69b5 Mon Nov 23 17:52:23 2026 -0300 grafted, HEAD, tag: v2.10.0
+19:FROM php:8.4-fpm-alpine
+28:ARG PHP_MIN_VERSION=8.4.28
+app
+docker
+projectsend-2.10.0.zip
+src
+.env.example
+CHANGELOG.md
+CLA-ENTITY.md
+CLA-INDIVIDUAL.md
+CONTRIBUTING.md
+DOCKER.md
+INSTALL.md
+LICENSE
+LICENSING.md
+MIGRATING-FROM-V1.md
+README.md
+SECURITY.md
+UPDATE.md
+app
+artisan
+bootstrap
+composer.json
+composer.lock
+config
+database
+docs
+lang
+public
+resources
+routes
+storage
+update.sh
+vendor
+-- control: the Dockerfile's own version guard refuses a PHP that is too old
+guard at 8.4.99	build	refused
+rebuilt	build	ok
+== 3. The rebuilt image on the same database and the same volume
+rebuilt	php_in_the_web_process	8.4.29
+rebuilt	sapi	fpm-fcgi
+rebuilt	jit	off
+rebuilt	lc_ctype	C.UTF-8
+rebuilt	virtual_function	no
+rebuilt	alpine	3.25.1
+rebuilt	mysql_connection_charset	utf8mb4
+rebuilt	projectsend	2.10.0
+-- cookies: ['projectsend_session', 'projectsend_xsrf']
+rebuilt	login_right_password	login 302 /dashboard then dashboard 302 /system/getting-started
+-- cookies: ['projectsend_session', 'projectsend_xsrf']
+rebuilt	login_wrong_password	login 302 /login then dashboard 302 /login
+rebuilt	file_still_there	kept
+rebuilt	same_app_key	yes
+rebuilt	php_extensions_changed	0
+rebuilt	app_files_changed	0
+rebuilt	docker_health	healthy
+-- container log, last lines
+[19-Dec-2026 07:44:53] NOTICE: fpm is running, pid 24
+[19-Dec-2026 07:44:53] NOTICE: ready to handle connections
+2026-12-19 07:44:54,566 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-19 07:44:54,567 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-19 07:44:54,567 INFO success: queue entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-19 07:44:54,567 INFO success: queue-zips entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-19 07:44:54,567 INFO success: queue-scans entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-19 07:44:54,567 INFO success: scheduler entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+172.18.0.1 - - [19/Dec/2026:07:44:54 +0000] "GET /lab-probe.php HTTP/1.1" 200 278 "-" "curl/8.18.0" "-"
+172.18.0.1 - - [19/Dec/2026:07:44:55 +0000] "GET /login HTTP/1.1" 200 62291 "-" "Python-urllib/3.14" "-"
+172.18.0.1 - - [19/Dec/2026:07:44:55 +0000] "GET /dashboard HTTP/1.1" 302 434 "-" "Python-urllib/3.14" "-"
+172.18.0.1 - - [19/Dec/2026:07:44:55 +0000] "POST /login HTTP/1.1" 302 382 "http://127.0.0.1:8080/login" "Python-urllib/3.14" "-"
+172.18.0.1 - - [19/Dec/2026:07:44:55 +0000] "GET /login HTTP/1.1" 200 62252 "-" "Python-urllib/3.14" "-"
+172.18.0.1 - - [19/Dec/2026:07:44:56 +0000] "GET /dashboard HTTP/1.1" 302 366 "-" "Python-urllib/3.14" "-"
+172.18.0.1 - - [19/Dec/2026:07:44:56 +0000] "POST /login HTTP/1.1" 302 366 "http://127.0.0.1:8080/login" "Python-urllib/3.14" "-"
+end 2026-12-19T07:44:59Z
+65fb62822d32cfe9cd88e90e4831bdb284d2b3b575a114c2c0de919d6b0ffb07  /home/runner/work/showmerit/showmerit/labs/reply-2026-12-19-projectsend-zip/evidence/run1/results.tsv
