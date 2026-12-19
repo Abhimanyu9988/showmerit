@@ -1,4 +1,4 @@
-"""Ask GPT-6.3 Astra and three Claude models the same 8 DevOps tasks and check every answer with code.
+"""Ask GPT-6.3 Astra and four Claude models the same 8 DevOps tasks and check every answer with code.
 
 The tasks, prompts and checks are the ones of labs/claude-fable-5-2-vs-opus-sonnet-haiku-8-devops-tasks, unchanged.
 
@@ -34,11 +34,11 @@ KEY = os.environ.get("CLAUDE_LAB_API_KEY", "")
 OPENAI_KEY = os.environ.get("OPENAI_LAB_API_KEY", "")
 API = "https://api.anthropic.com/v1"
 OPENAI_API = "https://api.openai.com/v1"
-MODELS = ["gpt-6.3-astra", "claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5"]
-SHORT = {"gpt-6.3-astra": "astra", "claude-fable-5-2": "fable", "claude-opus-5-5": "opus", "claude-sonnet-5-5": "sonnet"}
+MODELS = ["gpt-6.3-astra", "claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]
+SHORT = {"gpt-6.3-astra": "astra", "claude-fable-5-2": "fable", "claude-opus-5-5": "opus", "claude-sonnet-5-5": "sonnet", "claude-haiku-5-5": "haiku"}
 # USD per million tokens: input, output (standard tier; every prompt here is far below the long-context tier)
 PRICE = {"gpt-6.3-astra": (8.0, 40.0), "claude-fable-5-2": (8.0, 40.0), "claude-opus-5-5": (4.0, 20.0),
-         "claude-sonnet-5-5": (2.0, 10.0)}
+         "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
 MAX_TOKENS = 16000
 FORMAT = "\n\nPut only your final answer inside <answer></answer> tags, with nothing else inside them."
 

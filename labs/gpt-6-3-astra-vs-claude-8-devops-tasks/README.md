@@ -1,6 +1,6 @@
 # GPT-6.3 Astra vs Claude: the same 8 DevOps tasks
 
-Asks GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5 and Sonnet 5.5 the same 8 everyday DevOps tasks, once each per run, and
+Asks GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 the same 8 everyday DevOps tasks, once each per run, and
 checks every answer with code, not with a model. The tasks, prompts and checks are the ones of
 [our Claude test of December 2026](../claude-fable-5-2-vs-opus-sonnet-haiku-8-devops-tasks/), unchanged.
 
