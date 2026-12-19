@@ -4,6 +4,7 @@ description: 'Argo CD shows Degraded after a healthy rollout? The fix is in 3.5.
 date: '2026-12-07'
 linkedin_date: '2026-12-07'
 author: Abhimanyu Bajaj
+read_next: helm-4-3-3-external-schema-ref-fixes
 tags:
 - kubernetes
 - argo-cd

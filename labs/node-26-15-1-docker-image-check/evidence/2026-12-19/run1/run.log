@@ -1,0 +1,50 @@
+start 2026-12-19T09:57:53Z
+docker 29.4.2
+github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+Docker Compose version v5.1.3
+== 1. images
+node:26	v26.15.1	fixed	2026-12-19T05:16:32	sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+node:26-slim	v26.15.1	fixed	2026-12-19T02:45:08	sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
+node:26-alpine	v26.15.1	fixed	2026-12-17T18:21:34	sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
+node:26-trixie	v26.15.1	fixed	2026-12-19T05:16:32	sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+node:26-bookworm	v26.15.1	fixed	2026-12-19T05:16:21	sha256:7c3962174e5880a36b74e44dccae51732f84818f4223577994084ffbcb2dc9da
+node:latest	v26.15.1	fixed	2026-12-19T05:16:32	sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+node:lts	v26.15.1	fixed	2026-12-19T05:16:32	sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+node:24	v24.24.0	not-affected	2026-12-19T05:17:07	sha256:4263982f73a031278ff65ad6b3ddcc9d1c636d841d09cc827b291030995dec3b
+node:22	v22.24.0	not-affected	2026-12-19T05:17:33	sha256:78986d44d38eda7b1824a770632130453fdaab178657be1f7e61b6de5d70f8ad
+node:26.15	v26.15.1	fixed	2026-12-19T05:16:32	sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+node:26.14	v26.14.0	AFFECTED	2026-12-04T22:11:53	sha256:7cac8c49096be811e6fd4b965ace0998580f863837b09ad882cc236c461ac48a
+node:26.13	v26.13.1	AFFECTED	2026-11-24T07:19:07	sha256:f8e5d4bb28fa55c74f1345166a082a10b7c68f22304350c1ce0d18358ae94996
+public.ecr.aws/docker/library/node:26	v26.15.1	fixed	2026-12-19T05:16:32	sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+public.ecr.aws/lambda/nodejs:26	v26.15.1	fixed	2026-12-18T06:19:52	sha256:2d58cedb1f7e8006e034aafb31cc9321dedd3ebf8d9d35d47b0ace7a236a9136
+gcr.io/distroless/nodejs26-debian13	v26.15.1	fixed	1970-01-01T00:00:00	sha256:351a33934f885827006929ac6195ad0b6dacd860f039285affa9ff7f23daa578
+cgr.dev/chainguard/node:latest	v26.15.1	fixed	2026-12-17T18:02:33	sha256:7cd060aa046702da869311ee1e03489472f985498a810ccd2bd5d926215ce21c
+mcr.microsoft.com/devcontainers/javascript-node:26	v26.13.1	AFFECTED	2026-11-20T15:45:02	sha256:294bebcbbc229249a8eb0867cf305e82aee9c307e95d46b02518c3335a663b51
+mcr.microsoft.com/devcontainers/javascript-node:latest	v24.22.3	not-affected	2026-11-20T15:45:44	sha256:56a7d5570b644ed88c4ab3529f46bd662d656ebe9e73de06076af91a75fa8f3e
+mcr.microsoft.com/devcontainers/typescript-node:26	v26.13.1	AFFECTED	2026-11-20T16:16:07	sha256:fa6520fb01b8971e78312715c39672e7299f6abdb040e4b444b42ea0b7cd44d9
+cimg/node:current	v26.15.1	fixed	2026-12-18T07:15:37	sha256:2c82624604da9cc0fc67ab744e913c72c15a7bd65ad2f1add6fa41ae272781da
+cimg/node:lts	v26.13.1	AFFECTED	2026-11-12T15:19:47	sha256:1530b603ed546e61bc7e7f892a32c8fd67a34cde7067bb088442e072d0728077
+cimg/node:26.15	v26.15.1	fixed	2026-12-18T07:15:37	sha256:2c82624604da9cc0fc67ab744e913c72c15a7bd65ad2f1add6fa41ae272781da
+cimg/node:26.15.1	v26.15.1	fixed	2026-12-18T07:15:37	sha256:2c82624604da9cc0fc67ab744e913c72c15a7bd65ad2f1add6fa41ae272781da
+== 2. an old node:26 is already on the machine: which command gets the fix?
+before (docker run --pull never node:26)	v26.15.0
+docker run node:26	v26.15.0
+docker build	v26.15.0
+docker build --no-cache	v26.15.0
+docker compose up --build	v26.15.0
+docker compose build --pull	v26.15.1
+docker build --pull	v26.15.1
+running container after docker pull	v26.15.0
+the same container after docker restart	v26.15.0
+== 3. Node.js release list
+version	date	security
+v26.15.1	2026-12-17	false
+v26.15.0	2026-12-07	true
+v26.14.0	2026-11-30	false
+v26.13.1	2026-11-10	true
+v26.13.0	2026-10-28	false
+== 4. Node.js 26 already on this GitHub runner
+runner image: ubuntu26 20261214.36.1
+26.15.0
+end 2026-12-19T10:06:48Z
+== hash of versions: 0efc8931eb10cd17

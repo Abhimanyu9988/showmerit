@@ -4,6 +4,7 @@ description: 'Helm 4.3.3 and 3.22.2 refuse charts with an external schema $ref. 
 date: '2026-12-17'
 linkedin_date: '2026-12-17'
 author: Abhimanyu Bajaj
+read_next: argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded
 tags:
 - helm
 - kubernetes

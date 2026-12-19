@@ -203,6 +203,29 @@
    "track": "https://github.com/open-telemetry/opentelemetry-java-instrumentation/pull/21503",
    "fixed": true,
    "reported_by": "backport"
+  },
+  {
+   "id": "node-release-list-security-flag",
+   "project": "Node.js",
+   "date": "2026-12-18",
+   "title": "The release list doesn't mark 26.15.1 as a security release",
+   "what": "Node.js 26.15.1 fixes a critical bug in JSON.parse, CVE-2026-143945. In dist/index.json, the list that scripts read, its security field says false, while 26.15.0 says true.",
+   "seen": "2 of 2 attempts on 2 machines, 19 December 2026",
+   "help": "Don't rely on that field alone. On Node.js 26, go to 26.15.1 or later.",
+   "proof": [
+    {
+     "label": "Run",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50473449957"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "Already reported: nodejs-dist-indexer #123",
+     "url": "https://github.com/nodejs/nodejs-dist-indexer/issues/123"
+    }
+   ],
+   "track": "https://github.com/nodejs/nodejs-dist-indexer/issues/123",
+   "reported_by": "others"
   }
  ]
 }
