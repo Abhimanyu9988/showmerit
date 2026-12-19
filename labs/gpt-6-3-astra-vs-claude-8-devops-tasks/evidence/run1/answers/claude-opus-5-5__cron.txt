@@ -1,0 +1,9 @@
+Every 15 minutes in hours 9 through 17 gives 09:00 up to 17:45. Hour 17 contributes 17:00, 17:15, 17:30 and 17:45, so the last run is 17:45, as required.
+
+- **Minute:** `*/15` gives 0, 15, 30, 45.
+- **Hour:** `9-17` covers 9 through 17 inclusive.
+- **Day of month:** `*`
+- **Month:** `*`
+- **Day of week:** `1-5` covers Monday to Friday.
+
+<answer>*/15 9-17 * * 1-5</answer>

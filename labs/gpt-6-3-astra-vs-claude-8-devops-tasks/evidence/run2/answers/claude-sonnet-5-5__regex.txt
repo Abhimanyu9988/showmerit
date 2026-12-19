@@ -1,0 +1,13 @@
+A DNS-1123 label allows 1 to 63 characters. The first and last characters must be a lowercase letter or digit, and any characters between them may also be `-`.
+
+The pattern uses a lookahead to enforce the length limit:
+
+`(?=.{1,63})[a-z0-9]([-a-z0-9]*[a-z0-9])?`
+
+One problem is that `.` does not match a newline, and `re.fullmatch` requires the whole string to match anyway. Because of that, the lookahead is safe: it checks that the string has at least 1 and at most 63 characters up to the point where the lookahead stops. A lookahead of `.{1,63}` without an end anchor would not by itself prevent longer strings, so it needs `$` or `\Z` after it. I use `\Z` for strictness, since `$` can match before a trailing newline, although `fullmatch` would still reject that newline.
+
+Final pattern: `(?=.{1,63}\Z)[a-z0-9]([-a-z0-9]*[a-z0-9])?`
+
+An alternative avoids the lookahead: `[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?`. This allows a single character, or a first character, 0 to 61 middle characters, and a last character, so the total is at most 63. This version is simpler and exact.
+
+<answer>[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?</answer>

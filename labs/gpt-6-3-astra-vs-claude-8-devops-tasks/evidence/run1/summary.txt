@@ -1,0 +1,19 @@
+model              correct    cost $ $ per correct out tokens median s
+gpt-6.3-astra          8/8    0.1214        0.0152        593      1.9
+claude-fable-5-2       8/8    0.2586        0.0323       3265      3.1
+claude-opus-5-5        8/8    0.1348        0.0169       3543      3.5
+claude-sonnet-5-5      8/8    0.0636        0.0079       3161      3.2
+claude-haiku-5-5       8/8    0.0038        0.0005       4383      2.3
+
+task grid (P = correct, F = wrong):
+task        astra  fable  opus   sonnet haiku 
+cidr        P      P      P      P      P     
+jq          P      P      P      P      P     
+regex       P      P      P      P      P     
+cron        P      P      P      P      P     
+python_fix  P      P      P      P      P     
+logs        P      P      P      P      P     
+requests    P      P      P      P      P     
+yaml_fix    P      P      P      P      P     
+
+total cost this run: $0.5822 (list prices x the usage each response reported)

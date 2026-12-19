@@ -1,0 +1,36 @@
+The manifest had four errors:
+
+1. **Selector/label mismatch.** `spec.selector.matchLabels` is `app: checkout`, but the pod template label was `app: check-out`. The API server rejects a Deployment whose selector doesn't match its template labels. I changed the template label to `app: checkout`. That also matches what the Service selects, so the Service keeps routing to these pods.
+2. **`containerPort` must be an integer.** The quoted `"8080"` is a string, so I changed it to `8080`.
+3. **`env[].value` must be a string.** `4` is parsed as an integer, so I quoted it as `"4"`.
+4. **Same rule for `DEBUG`.** `false` is parsed as a boolean, so I quoted it as `"false"`.
+
+The image, replica count, and the extra `tier: web` label are unchanged.
+
+<answer>
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+        tier: web
+    spec:
+      containers:
+      - name: app
+        image: ghcr.io/example/checkout:1.4.2
+        ports:
+        - containerPort: 8080
+        env:
+        - name: WORKERS
+          value: "4"
+        - name: DEBUG
+          value: "false"
+</answer>

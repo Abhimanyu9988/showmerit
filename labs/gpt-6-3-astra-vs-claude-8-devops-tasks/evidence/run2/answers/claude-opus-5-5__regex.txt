@@ -1,0 +1,7 @@
+Every valid name starts with a letter or digit. If it is longer than one character, it must also end with a letter or digit. Anything in between can be a lowercase letter, digit or '-'.
+
+- `[a-z0-9]` matches the required first character.
+- `(?:[-a-z0-9]{0,61}[a-z0-9])?` is an optional group for names longer than one character. It allows up to 61 middle characters followed by a final letter or digit. That gives a maximum length of 1 + 61 + 1 = 63 characters.
+- `re.fullmatch` requires the whole string to match, so no anchors are needed. It also rejects a trailing newline.
+
+<answer>[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?</answer>

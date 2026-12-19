@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One command: ask GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 the same 8 DevOps tasks, check every answer
 # with code (run the jq filter, the regex, the cron schedule, the Python fix; parse the YAML; compare exact numbers),
-# and price every call from the usage the API returns. Needs python3 and jq. Costs about $1 in model calls per run (estimate until the first run).
+# and price every call from the usage the API returns. Needs python3 and jq. Costs about $0.60 in model calls per run (measured: $0.582 and $0.590).
 #
 #   CLAUDE_LAB_API_KEY=... OPENAI_LAB_API_KEY=... bash check.sh   # separate keys with a spend limit, not your main ones
 #   MOCK=1 bash check.sh                              # no key, no calls: checks the checkers with canned answers
