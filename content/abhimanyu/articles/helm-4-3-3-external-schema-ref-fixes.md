@@ -62,14 +62,14 @@ You can get past the error with one flag, and the flag turns off every check the
 other ways out too, on four Helm versions and three charts people are stuck on right now. Copying the schema into the
 chart fixed all three, and Helm went back to catching bad values.
 
+*Updated 19 December 2026: if you're here for Dagster, upgrade the chart to 1.13.35 and take the skip flag out. They [put the definitions in the schema](https://github.com/dagster-io/dagster/pull/34557) and it [renders on 4.3.3 again](https://github.com/Abhimanyu9988/showmerit/actions/runs/50406717568). Still waiting on immich and authelia.*
+
 **TL;DR**
 - **Who gets this:** anyone on Helm **4.3.3** or **3.22.2**, or Argo CD **3.6.6**, with a chart whose `values.schema.json`
   has a `$ref` to another file or a URL.
 - **Your chart:** copy the definitions into the schema. [A small script](#fix-it-in-your-chart) does it. Validation stays on.
 - **Somebody else's chart:** `--skip-schema-validation` (in Argo CD, `skipSchemaValidation: true`) gets you moving today.
   Take it out when the fixed chart ships.
-- **Your schema is only a link to bjw-s `common`:** the whole schema is already in the package Helm downloads, checked for `common` 5.2.0, 5.2.1, 5.3.0 and 5.4.0.
-  [One `tar` command](#built-on-bjw-s-common-the-schema-is-already-on-your-disk) puts it in place.
 - **What skipping costs:** with the flag on, a typo (`replicaz: 2`) in the immich chart rendered with no message, and the manifest stayed at 1 replica.
 - **Moving the file next to the schema doesn't help.** That failed on all four Helm versions, old ones included.
 - 2 runs on 2 GitHub runners, the same in both
@@ -172,6 +172,8 @@ automated sync on:
 
 ## Fix it in your chart
 
+*Added 19 December 2026: if you're on bjw-s `common` and that link is your whole schema file, don't bother with the script. The full one is in the package Helm already downloaded, [here's the `tar` line](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/helm-bjw-s-common-schema-from-package).*
+
 The script is one Python file with nothing to install (Python 3.12 or newer):
 [`helm-schema-refs.py`](https://github.com/Abhimanyu9988/showmerit/blob/main/labs/helm-4-3-3-external-schema-ref-fixes/helm-schema-refs.py).
 
@@ -197,35 +199,7 @@ file changes, run it again on the original chart.
 It also copies from a file next to the schema, which is how I fixed the `sibling` chart. If a schema uses `$anchor` or
 `$dynamicRef`, it stops and tells you instead of guessing.
 
-### Built on bjw-s `common`? The schema is already on your disk
-
-*Added 18 December 2026.* Is your `values.schema.json` one line, a link to the [bjw-s `common` library](https://github.com/bjw-s-labs/helm-charts)'s
-schema on GitHub? [Somebody asked the library's authors](https://github.com/bjw-s-labs/helm-charts/issues/722) what to do with those charts now.
-You don't need the script above. Helm already downloads the `common` package, and the whole schema is in it. I checked
-5.2.0, 5.2.1, 5.3.0 and 5.4.0. My lab found no `common` package for the older versions I tried (5.1.0, 5.0.0 and 4.6.2), so those aren't checked.
-
-This replaces your schema file, so only do it if the link is all you have in there:
-
-```bash
-helm dependency build mychart/
-cd mychart
-ls charts/        # shows your version of common: use it instead of 5.4.0 below
-tar -xzOf charts/common-5.4.0.tgz common/values.schema.json > new.json && mv new.json values.schema.json
-```
-
-My small test chart rendered again on Helm 4.3.3 and 3.22.2, with the same manifest as before those updates, and the
-`replicaz` typo was refused again ([lab](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/helm-bjw-s-common-schema-from-package),
-[run](https://github.com/Abhimanyu9988/showmerit/actions/runs/50236104145)). The copied file
-has no outside links left.
-
-Moving to a newer `common` later? Change its version in `Chart.yaml`, run `helm dependency update` in the chart's folder, then the
-`tar` line with the new number. The schema changes with the library.
-
-immich is different. Its schema has the link and its own rules in one file, so that one needs the script.
-
-### You can't change the chart
-
-Skip validation for that one app and leave yourself a note:
+**Can't change the chart?** Skip validation for that one app and leave yourself a note:
 
 ```yaml
 spec:
