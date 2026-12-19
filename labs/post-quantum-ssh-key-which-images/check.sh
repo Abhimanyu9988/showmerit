@@ -35,7 +35,9 @@ one "debian:13 + trixie-backports" debian:13 -e BACKPORTS=trixie-backports
 for i in debian:testing fedora:44 fedora:45 almalinux:9 almalinux:10 amazonlinux:2023 alpine:3.23 alpine:latest alpine:edge archlinux:latest \
   alpine/git:latest docker:cli buildpack-deps:scm node:lts python:3 golang:latest cimg/base:current gitlab/gitlab-runner:latest gitlab/gitlab-runner:alpine \
   registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-latest jenkins/inbound-agent:latest hashicorp/terraform:latest \
-  quay.io/argoproj/argocd:latest mcr.microsoft.com/devcontainers/base:ubuntu ghcr.io/renovatebot/renovate:latest bitnami/git:latest; do one $i $i; done
+  quay.io/argoproj/argocd:latest mcr.microsoft.com/devcontainers/base:ubuntu ghcr.io/renovatebot/renovate:latest \
+  cimg/node:lts atlassian/default-image:latest jenkins/jenkins:lts; do one $i $i; done
+one "node:lts + trixie-backports" node:lts -e BACKPORTS=trixie-backports
 printf 'the GitHub runner itself (%s)\t%s\n' "${ImageOS:-unknown}" "$(ssh -V 2>&1 | cut -d, -f1)" > "$OUT/runner.txt"
 
 # 3. the key Ubuntu 26.10 makes: does OpenSSH 10.6 take it?
@@ -43,12 +45,13 @@ printf 'the GitHub runner itself (%s)\t%s\n' "${ImageOS:-unknown}" "$(ssh -V 2>&
     echo "name in the file: $(cut -d' ' -f1 "$X/new.pub")"
     docker cp "$X/new.pub" sshd:/tmp/exp.pub >/dev/null; docker cp "$X/new" sshd:/tmp/exp >/dev/null
     docker exec sshd sh -c 'chown root /tmp/exp; chmod 600 /tmp/exp; echo "10.6, ssh-keygen -l on the public key:"; ssh-keygen -lf /tmp/exp.pub 2>&1; echo "exit $?"; echo "10.6, ssh-keygen -y on the private key:"; ssh-keygen -y -f /tmp/exp 2>&1 | cut -c1-120; cat /tmp/exp.pub >> /root/.ssh/authorized_keys'
+    docker pull -q ubuntu:26.10 >/dev/null 2>&1
     echo "login from Ubuntu 26.10 with that key to a 10.6 server:"
     docker run --rm --network pq -v "$X:/x:ro" ubuntu:26.10 sh -c 'apt-get update -q >/dev/null 2>&1; apt-get install -yq --no-install-recommends openssh-client >/dev/null 2>&1; cp /x/new /tmp/n; chown root /tmp/n; chmod 600 /tmp/n; ssh -F /dev/null -i /tmp/n -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR root@sshd echo ok; echo "exit $?"' 2>&1
   else echo "no key was made on Ubuntu 26.10"; fi; } > "$OUT/ubuntu-26-10-key.txt"
 
 # 4. signing, as git does it for commits: new client signs, older client checks
-docker exec sshd sh -c 'cd /k; echo hello > msg; ssh-keygen -q -Y sign -f good -n git msg; echo "lab $(cat good.pub)" > signers; chmod 644 *' >/dev/null 2>&1
+docker exec sshd sh -c 'cd /k; echo hello > msg; cp good /root/sk; cp good.pub /root/sk.pub; chmod 600 /root/sk; ssh-keygen -q -Y sign -f /root/sk -n git msg; echo "lab $(cat good.pub)" > signers; chmod 644 *' >/dev/null 2>&1
 { for i in debian:testing debian:13 ubuntu:24.04; do echo "## $i"; docker run --rm -v "$K:/k:ro" "$i" sh -c 'apt-get update -q >/dev/null 2>&1; apt-get install -yq --no-install-recommends openssh-client >/dev/null 2>&1; ssh-keygen -Y verify -f /k/signers -I lab -n git -s /k/msg.sig < /k/msg 2>&1 | sed "s/SHA256:.*/SHA256:(differs per run)/"'; done; } > "$OUT/signing.txt"
 
 # 5. reading only: which host keys and which key types do the two sites name? No user key is offered, nobody logs in.
