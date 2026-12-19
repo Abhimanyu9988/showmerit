@@ -90,5 +90,22 @@ for i in drupal:10 my-drupal:10; do v=$(version $i); docker run --rm --pull neve
   docker rm -f site >/dev/null 2>&1; docker run -d --name site --pull never -p 8088:80 -v "$W/mod.php:/mod.php:ro" $i >/dev/null; x php -d memory_limit=1G core/scripts/drupal install standard >"$W/inst" 2>&1 || tail -5 "$W/inst"
   row "$T" $i "$v" "$(verdict "$v")" "$u" "$(code /)" "$(x php /mod.php status 2>/dev/null | tail -1)"; done; docker rm -f site >/dev/null 2>&1
 
+echo "== 6. A working site with /var/www/html in a volume: what does the repair keep?"
+S=$OUT/repair-keeps.tsv; row "$S" "from, to" step "drupal in the code" "composer says" "/ answers" "own module folder" "uploaded file" "settings.php" "edited .htaccess" "edited robots.txt"
+keeps() { local from=$1 to=$2 dc="docker compose -p k -f $W/k/compose.yaml"; mkdir -p "$W/k"
+  printf 'services:\n  drupal:\n    image: drupal:${TAG}\n    ports: ["8088:80"]\n    volumes:\n      - data:/var/www/html\nvolumes:\n  data:\n' >"$W/k/compose.yaml"
+  pull "drupal:$from"; pull "drupal:$to"; TAG=$from $dc up -d >/dev/null 2>&1
+  e() { TAG=$T6 $dc exec -T -w /opt/drupal/web drupal "$@"; }; local T6=$from
+  e sh -c 'if [ -f core/scripts/drupal ]; then runuser -u www-data -- php -d memory_limit=1G core/scripts/drupal install standard; else runuser -u www-data -- php -d memory_limit=1G ../vendor/bin/dr install standard; fi' >"$W/inst" 2>&1 || tail -5 "$W/inst"
+  e sh -c 'mkdir -p modules/custom/mine && echo mine >modules/custom/mine/a.txt; echo up >sites/default/files/up.txt; echo "# my line" >>.htaccess; echo "# my line" >>robots.txt; sha256sum sites/default/settings.php >/tmp/s; cp /tmp/s /opt/drupal/web/sites/.sum'
+  st() { row "$S" "$from, $to" "$1" "$(e php -r "$VER")" "$(e sh -c 'cd /opt/drupal && composer show drupal/core 2>/dev/null' | awk '/^versions/{print $NF}')" "$(code /)" \
+    "$(e sh -c 'test -f modules/custom/mine/a.txt && echo there || echo GONE')" "$(e sh -c 'test -f sites/default/files/up.txt && echo there || echo GONE')" \
+    "$(e sh -c 'sha256sum -c sites/.sum >/dev/null 2>&1 && echo same || echo CHANGED')" "$(e sh -c 'grep -q "# my line" .htaccess && echo kept || echo OVERWRITTEN')" "$(e sh -c 'grep -q "# my line" robots.txt && echo kept || echo OVERWRITTEN')"; }
+  st "installed"; TAG=$to $dc up -d >/dev/null 2>&1; T6=$to; sleep 3; st "new image"
+  e sh -c 'cd /opt/drupal && COMPOSER_ALLOW_SUPERUSER=1 composer reinstall drupal/core --no-interaction' >"$W/fix" 2>&1 || { echo "-- reinstall ended with an error:"; tail -8 "$W/fix"; }; st "after composer reinstall drupal/core"
+  echo "-- what reinstall printed:"; cut -c1-140 "$W/fix" | head -12
+  TAG=$to $dc up -d --force-recreate >/dev/null 2>&1; sleep 3; st "container made again"; TAG=$to $dc down -v >/dev/null 2>&1; }
+keeps 11.5.0 11.5.1; keeps 11.4.14 11.4.15; keeps 12.0.0 12.0.1
+
 rm -rf "$W"; date -u +"end %FT%TZ"
-echo "== hash of results: $( (cut -f1-3,5 "$I"; cat "$M" "$V" "$C" "$T") | sha256sum | cut -c1-16)"
+echo "== hash of results: $( (cut -f1-3,5 "$I"; cat "$M" "$V" "$C" "$T" "$S") | sha256sum | cut -c1-16)"
