@@ -1,0 +1,13 @@
+image	drupal	install profile	JSON:API after install	/ answers	/jsonapi answers	after switching it on	after uninstalling it
+drupal:12.0	12.0.1	standard	off	403	404	on, 200	off, 404
+drupal:12.0	12.0.1	minimal	off	200	404	on, 200	off, 404
+drupal:12.0	12.0.1	demo_umami	off	200	404	on, 200	off, 404
+drupal:11.5	11.5.1	standard	off	403	404	on, 200	off, 404
+drupal:11.5	11.5.1	minimal	off	200	404	on, 200	off, 404
+drupal:11.5	11.5.1	demo_umami	off	200	404	on, 200	off, 404
+drupal:11.4	11.4.15	standard	off	200	404	on, 200	off, 404
+drupal:11.4	11.4.15	minimal	off	200	404	on, 200	off, 404
+drupal:11.4	11.4.15	demo_umami	off	200	404	on, 200	off, 404
+drupal:10.6	10.6.24	standard	off	200	404	on, 200	off, 404
+drupal:10.6	10.6.24	minimal	off	200	404	on, 200	off, 404
+drupal:10.6	10.6.24	demo_umami	off	200	404	on, 200	off, 404
