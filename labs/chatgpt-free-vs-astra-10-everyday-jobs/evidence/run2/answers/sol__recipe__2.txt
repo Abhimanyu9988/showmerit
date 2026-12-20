@@ -1,0 +1,9 @@
+<answer>
+{
+  "flour_g": 612.5,
+  "milk_ml": 1050,
+  "eggs": 3.5,
+  "butter_g": 105,
+  "sugar_tbsp": 5.25
+}
+</answer>
