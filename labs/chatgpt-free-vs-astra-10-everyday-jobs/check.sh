@@ -4,7 +4,7 @@
 #   MOCK=1 bash check.sh                     no key, no calls: checks the checkers
 set -euo pipefail
 cd "$(dirname "$0")"
-[ -n "${MOCK:-}" ] || [ -n "${OPENAI_LAB_API_KEY:-}" ] || { echo "set OPENAI_LAB_API_KEY, or MOCK=1"; exit 1; }
+[ -n "${MOCK:-}" ] || [ -n "${OPENAI_LAB_API_KEY:-}" ] || { echo "cannot run here: set OPENAI_LAB_API_KEY (a key with a spend limit), or MOCK=1 to test without calls"; exit 1; }
 OUT=${OUT:-evidence/local}; mkdir -p "$OUT"; R=0
 python3 run.py "$OUT" 2>&1 | tee "$OUT/run.log" || R=$?
 if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "EVIDENCE_TGZ_BEGIN"; tar -czf - -C "$OUT" . | base64 -w0; echo; echo "EVIDENCE_TGZ_END"; fi
