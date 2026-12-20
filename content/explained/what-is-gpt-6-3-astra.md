@@ -17,6 +17,7 @@ sources:
 - title: OpenAI Help Center, "Analyze uploaded videos with Video Understanding"
   url: https://help.openai.com/en/articles/20001708-analyze-uploaded-videos-with-video-understanding
 related:
+- gpt-6-3-astra-vs-claude-8-devops-tasks
 - claude-fable-5-2-vs-opus-sonnet-haiku-8-devops-tasks
 ---
 
