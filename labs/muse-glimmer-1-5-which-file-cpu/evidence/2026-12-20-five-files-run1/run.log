@@ -1,0 +1,64 @@
+== the machine, 2026-12-20T06:55:24Z
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+Thread(s) per core:                      2
+no VNNI
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1316       13299          40        1709       14666
+Swap:           3071           0        3071
+NAME      TYPE SIZE USED PRIO
+/swapfile file   3G   0B   -1
+graphics card: none
+ghcr.io/ggml-org/llama.cpp@sha256:1643806f19c11bb7fbc84716d09ca3a7ee66b39b944e53d05e84e7e8d04340c6
+version: 1.2.0-dev (build 13499, commit 79513e8fb)
+built with GNU 15.2.0 for Linux x86_64
+newest revision today: ed6648bec6218743a833b54606b4ab8a6fce0d87, changed 2026-12-19T23:57:40.000Z
+used here: 2f2d818a542e31d00203291df69713c8fbbf11bf
+order: UD-Q2_K_XL UD-IQ4_XS UD-Q4_K_XL UD-IQ2_XXS UD-Q3_K_XL
+== UD-Q2_K_XL
+downloaded in 28 s, 12439331104 bytes
+ready after 40 s
+1.16.858.735 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    146, progress = 0.89, t =  36.14 s / 4.04 tokens per second
+1.23.303.689 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    160, progress = 0.98, t =  42.59 s / 3.76 tokens per second
+2.50.291.664 I slot print_timing: id  0 | task 0 | prompt eval time =   48708.95 ms /   164 tokens (  297.01 ms per token,     3.37 tokens per second)
+2.50.291.898 I slot print_timing: id  0 | task 0 |        eval time =   80864.18 ms /    48 tokens ( 1720.51 ms per token,     0.58 tokens per second)
+state running exit 0 oom false
+== UD-IQ4_XS
+downloaded in 44 s, 15678766368 bytes
+ready after 103 s
+2.23.003.111 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    146, progress = 0.89, t =  40.67 s / 3.59 tokens per second
+2.29.248.744 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    160, progress = 0.98, t =  46.92 s / 3.41 tokens per second
+3.10.728.363 I slot print_timing: id  0 | task 0 | prompt eval time =   50986.47 ms /   164 tokens (  310.89 ms per token,     3.22 tokens per second)
+3.10.728.774 I slot print_timing: id  0 | task 0 |        eval time =   37407.09 ms /    48 tokens (  795.90 ms per token,     1.26 tokens per second)
+state running exit 0 oom false
+== UD-Q4_K_XL
+downloaded in 37 s, 15686273120 bytes
+ready after 86 s
+2.13.829.658 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    146, progress = 0.89, t =  47.65 s / 3.06 tokens per second
+2.19.661.341 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    160, progress = 0.98, t =  53.48 s / 2.99 tokens per second
+2.49.760.366 I slot print_timing: id  0 | task 0 | prompt eval time =   55235.76 ms /   164 tokens (  336.80 ms per token,     2.97 tokens per second)
+2.49.760.530 I slot print_timing: id  0 | task 0 |        eval time =   28341.82 ms /    48 tokens (  603.02 ms per token,     1.66 tokens per second)
+state running exit 0 oom false
+== UD-IQ2_XXS
+downloaded in 24 s, 10740580128 bytes
+ready after 33 s
+1.08.304.996 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    146, progress = 0.89, t =  35.70 s / 4.09 tokens per second
+1.14.624.027 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    160, progress = 0.98, t =  42.02 s / 3.81 tokens per second
+2.38.333.255 I slot print_timing: id  0 | task 0 | prompt eval time =   47666.67 ms /   164 tokens (  290.65 ms per token,     3.44 tokens per second)
+2.38.333.308 I slot print_timing: id  0 | task 0 |        eval time =   78058.80 ms /    48 tokens ( 1660.83 ms per token,     0.60 tokens per second)
+state running exit 0 oom false
+== UD-Q3_K_XL
+downloaded in 33 s, 14115152160 bytes
+ready after 74 s
+1.53.425.565 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    146, progress = 0.89, t =  38.88 s / 3.76 tokens per second
+1.59.677.472 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    160, progress = 0.98, t =  45.13 s / 3.55 tokens per second
+3.06.914.164 I slot print_timing: id  0 | task 0 | prompt eval time =   49673.25 ms /   164 tokens (  302.89 ms per token,     3.30 tokens per second)
+3.06.914.213 I slot print_timing: id  0 | task 0 |        eval time =   62693.51 ms /    48 tokens ( 1333.90 ms per token,     0.75 tokens per second)
+state running exit 0 oom false
+== result, fastest first, 1108 s in all
+file        gb     ready_s  ended   prompt_tokens  prompt_tok_s  answer_tokens  answer_tok_s  mem_available_min_mb  swap_used_max_mb
+UD-Q4_K_XL  15.69  86       length  164            2.97          48             1.66          710                   3071
+UD-IQ4_XS   15.68  103      length  164            3.22          48             1.26          3600                  3071
+UD-Q3_K_XL  14.12  74       length  164            3.3           48             0.75          8452                  1628
+UD-IQ2_XXS  10.74  33       length  164            3.44          48             0.6           14237                 0
+UD-Q2_K_XL  12.44  40       length  164            3.37          48             0.58          12039                 43
