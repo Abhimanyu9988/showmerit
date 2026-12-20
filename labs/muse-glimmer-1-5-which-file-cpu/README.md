@@ -48,7 +48,7 @@ take it as something to try on your own computer.
 - A Mac, a graphics card, a real laptop, or another program than llama.cpp.
 - Why the 2-bit and 3-bit files are slower.
 - How good the answers are. Nothing was checked here, the answers stop after 48 tokens.
-- Small differences. Each number is one measurement, and the same file differs up to twofold between machines, so
+- Small differences. Each number is one measurement, and the same file can be twice as fast on one machine as on another, so
   compare inside one column only.
 
 ## Run it
