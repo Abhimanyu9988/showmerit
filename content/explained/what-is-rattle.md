@@ -52,7 +52,7 @@ Building programs 10 times faster than in Rust is a goal, and only for debug bui
 
 ## Can I install Rattle on Windows or a Mac?
 
-No, it only supports x86-64 Linux. There you build the compiler from source, four to six hours on 12 cores with 32 GB of memory according to Anthropic. We didn't do that. We haven't built or run any of it, only read the documentation and counted.
+No, it only supports x86-64 Linux. There you build the compiler from source, four to six hours on 12 cores with 32 GiB of memory according to Anthropic. We didn't do that. We haven't built or run any of it, only read the documentation and counted.
 
 Something we did run: [GPT-6.3 Astra and four Claude models on the same 8 jobs](/explained/astra-6-3-vs-claude-which-one-for-what/).
 
