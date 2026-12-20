@@ -1,0 +1,27 @@
+The original function had four problems:
+
+- **Single digits only:** `(\d)` matched one digit, so `"90m"` was read as `"0m"`.
+- **No validation:** `findall` skipped any text it couldn't match. Inputs like `"abc"`, `"5x"` or `"1h junk"` were silently accepted, often returning 0.
+- **Order and repeats not enforced:** `"30m1h"` and `"1h1h"` were accepted.
+- **Empty input:** `""` returned 0 instead of raising `ValueError`.
+
+The fix checks the whole string against `h`, then `m`, then `s`, each optional and allowed once. It uses `re.fullmatch` so nothing can come before, after or between the parts. It then requires at least one part to be present.
+
+Two assumptions about "anything else": non-string inputs also raise `ValueError`, and only ASCII digits 0–9 are accepted.
+
+<answer>
+import re
+
+_DURATION_RE = re.compile(r"(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?")
+
+
+def parse_duration(s):
+    """'1h30m15s' -> 5415. Units h, m, s, each at most once, in that order. Raise ValueError on anything else."""
+    if not isinstance(s, str):
+        raise ValueError(f"invalid duration: {s!r}")
+    match = _DURATION_RE.fullmatch(s)
+    if match is None or not any(g is not None for g in match.groups()):
+        raise ValueError(f"invalid duration: {s!r}")
+    hours, minutes, seconds = (int(g) if g is not None else 0 for g in match.groups())
+    return hours * 3600 + minutes * 60 + seconds
+</answer>

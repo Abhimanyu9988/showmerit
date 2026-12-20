@@ -2,11 +2,8 @@
 title: 'What Is Quantum Cryptography? Explained Simply (and Post-Quantum Too)'
 question: What is quantum cryptography?
 answer: Quantum cryptography uses the rules of quantum physics to protect messages. One early kind sends the secret key as tiny particles of light. In theory, if a spy copies the key on the way, it is destroyed and both sides know.
-description: 'What is quantum cryptography? In plain words: how a secret key can travel as light, why copying it breaks it, its limits, and how it differs from post-quantum cryptography, the kind already in iMessage.'
+description: 'Quantum cryptography can send a secret key as single particles of light. In theory, copying the key on the way destroys it and both sides notice.'
 date: '2026-12-17'
-video: 63RElB5yCrk
-video_title: What is Quantum Cryptography? Explained Simply
-video_date: '2026-12-17'
 sources:
 - title: NIST, "What Is Quantum Cryptography?"
   url: https://www.nist.gov/cybersecurity-and-privacy/what-quantum-cryptography
@@ -20,7 +17,7 @@ related:
 
 ## How does quantum cryptography work?
 
-To lock a message, both sides need the same secret key. One early kind of quantum cryptography, called quantum key distribution, sends that key as single particles of light, called photons. Each one can stand for a 0 or a 1. Think of a soap bubble: touch it, and it pops. In theory, anyone who tries to copy the key on its way destroys it, and that warns the sender and the receiver.
+To lock a message, both sides need the same secret key. One early kind of quantum cryptography, called quantum key distribution, sends that key as single particles of light, called photons. Each one can stand for a 0 or a 1. Think of a soap bubble: touch it, and it pops. In theory, anyone who tries to copy the key on its way destroys it, and that warns the sender and the receiver. Quantum cryptography is sometimes called quantum encryption too.
 
 ## Has quantum cryptography been used for real?
 

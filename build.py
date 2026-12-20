@@ -76,23 +76,27 @@ VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 
 
 def load_explained():
-    """Plain-language "What is X?" pages, one per Explained Simply video (content/explained/<slug>.md)."""
+    """Plain-language answer pages (content/explained/<slug>.md). `video` is optional; `video_long: true` for a 16:9 video."""
     pages = []
     for path in sorted((ROOT / "content" / "explained").glob("*.md")):
         post = frontmatter.load(path)
-        if not VIDEO_ID.fullmatch(str(post.get("video", ""))):
+        if post.get("video") and not VIDEO_ID.fullmatch(str(post["video"])):
             raise SystemExit(f"{path.name}: video must be a YouTube video id")
         if any(not str(src.get("url", "")).startswith("https://") for src in post.get("sources", [])):
             raise SystemExit(f"{path.name}: every source needs an https:// link")
-        body = markdown.markdown(post.content, extensions=["sane_lists", "toc"])
+        body = markdown.markdown(post.content, extensions=["tables", "sane_lists", "toc"])
         pages.append({**post.metadata, "slug": path.stem, "body": body, "source": post.content, "date": str(post["date"]),
-                      "video_date": str(post["video_date"]), "url": f"/explained/{path.stem}/"})
+                      "video_date": str(post.get("video_date", "")), "url": f"/explained/{path.stem}/"})
     return sorted(pages, key=lambda x: x["question"].lower())
 
 
-def video_html(vid, title):
+def watch_url(vid, long=False):
+    return f"https://www.youtube.com/watch?v={vid}" if long else f"https://www.youtube.com/shorts/{vid}"
+
+
+def video_html(vid, title, long=False):
     """A click-to-play YouTube player: only a thumbnail image (sent without a referrer) until the reader clicks, then a youtube-nocookie player."""
-    return (f'<figure class="video"><a class="play" href="https://www.youtube.com/shorts/{vid}" data-video="{vid}" '
+    return (f'<figure class="video{" wide" if long else ""}"><a class="play" href="{watch_url(vid, long)}" data-video="{vid}" '
             f'aria-label="Play the video: {e(title)}"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" '
             f'width="480" height="360" loading="lazy" referrerpolicy="no-referrer"><span>Play the video</span></a>'
             f'<figcaption>{e(title)} (ShowMerit Labs on YouTube)</figcaption></figure>')
@@ -104,10 +108,10 @@ def upload_time(day):
     return datetime.datetime(d.year, d.month, d.day, tzinfo=ZoneInfo("Europe/Brussels")).isoformat()
 
 
-def video_schema(vid, title, description, uploaded):
+def video_schema(vid, title, description, uploaded, long=False):
     return {"@type": "VideoObject", "name": title, "description": description,
             "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "uploadDate": upload_time(uploaded),
-            "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "url": f"https://www.youtube.com/shorts/{vid}",
+            "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "url": watch_url(vid, long),
             "publisher": {"@id": f"{SITE}/#org"}}
 
 def load_rechecks():
@@ -472,6 +476,21 @@ def article_row(a):
             f'<span>{short(a["date"])}, {a["minutes"]} min read</span></a></li>')
 
 
+def read_next(article, articles):
+    """The article under "Read next": the one named in `read_next`, else the next older one."""
+    if "read_next" not in article:
+        return articles[(articles.index(article) + 1) % len(articles)]
+    found = [a for a in articles if a["slug"] == article["read_next"] and a is not article]
+    if not found:
+        raise SystemExit(f'{article["slug"]}: read_next names {article["read_next"]}, which is not another live article')
+    return found[0]
+
+
+def counted(row):
+    """Count a click on "Read next" in GoatCounter, like its page counts: no cookie, nothing about the reader."""
+    return row.replace("<a ", '<a data-goatcounter-click="read-next" ')
+
+
 ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "ShowMerit", "url": SITE + "/",
        "logo": SITE + "/favicon.svg", "description": "Tech guides run in a real lab before they are published. Lab results link to their run.",
        "sameAs": ["https://www.youtube.com/@showmeritlabs", "https://bsky.app/profile/showmerit.bsky.social",
@@ -515,6 +534,61 @@ def feed(profile, articles):
     return ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ShowMerit articles</title>'
             f"<link>{SITE}/{profile['slug']}/articles/</link><description>Articles by {e(profile['name'])}</description>"
             f"{items}</channel></rss>\n")
+
+
+FIXES_PATH = "/fixed-yet/"
+
+
+def load_fix_alerts():
+    """The bugs readers can wait for, from articles' front matter and data/fix-alerts.json (tools/fix_alerts.py)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import fix_alerts
+    return fix_alerts.load()
+
+
+def fix_form(a):
+    """One bug's sign-up: one email when the official fix is out, nothing else."""
+    if a.get("fixed"):
+        return (f'<div class="fix-alert"><p>The fix is out since {full(a["fixed"]["date"])}. '
+                f'<a href="{e(a["fixed"].get("url") or a["url"])}">See the release</a></p></div>')
+    if not JOIN:
+        return ""
+    i = f'fix-{a["id"]}'
+    return f"""<div class="fix-alert"><form class="try join fix-form" data-api="{JOIN}" data-topic="{e(a['id'])}" autocomplete="on">
+<label for="{i}">Email me when the fix is out</label>
+<div><input id="{i}" name="email" type="email" maxlength="254" required placeholder="you@example.com"><button class="button" type="submit">Tell me</button></div>
+<div class="trap" aria-hidden="true"><label for="{i}-website">Leave this empty</label><input id="{i}-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="note">We're waiting for {e(a['waiting_for'])}. You confirm once and get that one email. Then we delete your address, unless you've joined the team.</p>
+</form><p class="join-state" aria-live="polite" hidden></p></div>"""
+
+
+def fix_box(a):
+    """The box next to an article's text: what's broken, the project's own link, and the sign-up."""
+    state = "Fixed" if a.get("fixed") else "Not fixed yet"
+    return (f'<aside class="fix-box" aria-label="{state}"><p class="state">{state}</p><p class="bug">{e(a["name"])}. '
+            f'<a href="{e(a["url"])}">{e(a["url_label"])}</a></p>{fix_form(a)}</aside>')
+
+
+def with_boxes(body, boxes):
+    """The article's HTML with its boxes after the intro. CSS moves them into a column on the right when there's room."""
+    if not boxes:
+        return body
+    heads = [m.start() for m in re.finditer(r"<h2\b", body)]
+    cut = next((h for h in heads if body[:h].strip()), len(body))
+    return f'<div class="part">{body[:cut]}</div><div class="boxes">{boxes}</div><div class="part">{body[cut:]}</div>'
+
+
+def fixes_page(alerts):
+    blocks = "".join(f'<div class="finding issue" id="{e(a["id"])}"><h3>{e(a["title"])}</h3>'
+                     f'<p class="when"><span class="status">{"Fixed" if a.get("fixed") else "Not fixed yet"}</span>. <a href="{e(a["url"])}">{e(a["url_label"])}</a>'
+                     + "".join(f' · <a href="{e(x["url"])}">What to do until then</a>' for x in a["articles"][:1]) + f"</p>{fix_form(a)}</div>" for a in alerts)
+    content = f"""<main><section class="person wrap"><h1>Fixed yet?</h1>
+<p>Some bugs are public before there's an update for them. Leave your email and we'll tell you when the real fix is out.</p>
+<p id="fix-state" class="join-state" aria-live="polite" hidden></p></section>
+<section class="wrap found-list"><h2>We're watching</h2>{blocks}</section></main>
+<script src="/fixes.js" defer></script>"""
+    return page("Fixed yet? One email when the real fix is out | ShowMerit", "Waiting for an official fix, like the one for Dirty Wrap on Ubuntu? Leave your email and get one message when it's out.",
+                FIXES_PATH, content)
 
 
 def join_page():
@@ -663,7 +737,7 @@ def home(profile, articles, explained, verified, findings, issues=()):
         used |= {a["slug"] for a in picks}
         topics += f'<section class="topic wrap" id="{name.lower()}"><h2>{name}</h2><ul class="cards">{"".join(map(card, picks))}</ul></section>\n'
     videos = "".join(f'<li class="card"><a href="{x["url"]}"><span class="pic"><img src="https://i.ytimg.com/vi/{x["video"]}/hqdefault.jpg" alt="" width="480" height="360" '
-                     f'loading="lazy" referrerpolicy="no-referrer"></span><span class="words"><b>{e(x["question"])}</b><small>Video and short answer</small></span></a></li>' for x in explained[:4])
+                     f'loading="lazy" referrerpolicy="no-referrer"></span><span class="words"><b>{e(x["question"])}</b><small>Video and short answer</small></span></a></li>' for x in [x for x in explained if x.get("video")][:4])
     content = f"""<main>
 <section class="top"><div class="wrap"><h1>Enough with outdated docs.</h1>
 <p>We run every guide in a real lab and show you the run.</p>
@@ -744,7 +818,7 @@ def follow(profile):
     ways.append('<a href="/feed.xml">RSS feed</a>')
     join = (f'<p class="follow join-cta"><b>Join the team:</b> hear first when a lab we proved breaks on a newer version, and tell us what to test next. '
             f'<a class="button" href="/join/">Join the team</a></p>') if JOIN else ""
-    youtube = (f'<p class="follow yt-cta"><b>New tech, explained simply:</b> short videos with Cherry, Aru and Tanu. '
+    youtube = (f'<p class="follow yt-cta"><b>AI tools, tested:</b> we run the test first, then make the video. '
                f'<a class="button" href="{YOUTUBE_SUB}">Subscribe on YouTube</a></p>')
     return f'<p class="follow">Get the next lab-tested article: {" · ".join(ways)}</p>{youtube}{join}'
 
@@ -755,11 +829,11 @@ def explained_row(x):
 
 def explained_index(explained):
     content = f"""<main><section class="person wrap"><h1>Explained simply</h1>
-<p>Short answers to tech questions, each with a one-minute video. Where we ran a lab on the topic, the page links it.</p></section>
+<p>Short answers to tech questions, some with a video. Where we ran a lab on the topic, the page links it.</p></section>
 <section class="wrap"><ul class="ledger">{''.join(explained_row(x) for x in explained)}</ul>
 <p class="follow yt-cta"><b>Watch them all on YouTube:</b> <a class="button" href="{YOUTUBE_SUB}">Subscribe on YouTube</a></p></section></main>"""
-    return page("Tech explained simply: short answers with a one-minute video", "Short answers to tech questions like "
-                + " ".join(x["question"] for x in explained[:3]) + " Each comes with a one-minute video and its sources.",
+    return page("Tech explained simply: short answers with sources", "Short answers to tech questions like "
+                + " ".join(x["question"] for x in explained[:3]) + " Each comes with its sources.",
                 "/explained/", content, schema={"@context": "https://schema.org", "@type": "CollectionPage", "name": "Explained simply",
                 "url": SITE + "/explained/", "publisher": ORG,
                 "hasPart": [{"@type": "WebPage", "name": x["question"], "url": SITE + x["url"]} for x in explained]})
@@ -773,7 +847,7 @@ def explained_page(profile, x, by_slug):
     content = f"""<main><section class="head"><div class="wrap">
 <div><h1>{e(x['question'])}</h1><p class="desc answer">{e(x['answer'])}</p></div>
 <div class="ticket"><b><a href="/explained/">Explained simply</a></b><span>Updated {full(x['date'])}</span></div></div></section>
-<article class="prose wrap">{video_html(x['video'], x['video_title'])}{x['body']}
+<article class="prose wrap">{video_html(x['video'], x['video_title'], x.get('video_long')) if x.get('video') else ''}{x['body']}
 <h2>Sources</h2><ul class="sources">{sources}</ul></article>
 {labs}<section class="next wrap"><p class="more"><a href="/explained/">More tech explained simply</a></p>{follow(profile)}</section></main>
 <script src="/video.js" defer></script>"""
@@ -784,8 +858,8 @@ def explained_page(profile, x, by_slug):
         {"@type": "ListItem", "position": 1, "name": "ShowMerit", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "Explained", "item": SITE + "/explained/"},
         {"@type": "ListItem", "position": 3, "name": x["question"], "item": SITE + x["url"]}]}
-    video = video_schema(x["video"], x["video_title"], x["answer"], x["video_date"])
-    graph = [web, crumbs, video] + ([faq(x["body"])] if faq(x["body"]) else [])
+    video = [video_schema(x["video"], x["video_title"], x["answer"], x["video_date"], x.get("video_long"))] if x.get("video") else []
+    graph = [web, crumbs] + video + ([faq(x["body"])] if faq(x["body"]) else [])
     return page(x["title"], x["description"], x["url"], content, schema={"@context": "https://schema.org", "@graph": graph})
 
 GATES_PATH = "/tools/kubernetes-1-38-feature-gates/"
@@ -856,7 +930,7 @@ def gates_page(gates):
     return made.replace('<meta charset="utf-8">', f'<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{policy}">', 1)
 
 
-def article_page(profile, article, others, rechecks=None, findings=None):
+def article_page(profile, article, following, rechecks=None, findings=None):
     ticket = [f'<b><a href="/{profile["slug"]}/articles/">{e(profile["name"])}</a></b>', f'<span>Published {full(article["date"])}</span>',
               f'<span>{article["minutes"]} min read</span>']
     if article.get("region"):
@@ -868,6 +942,7 @@ def article_page(profile, article, others, rechecks=None, findings=None):
     mine = [f for f in findings or [] if f["article"] == article["slug"]]
     found = (f'<section class="found wrap"><h2>What a recheck found</h2>{"".join(finding_html(f) for f in mine)}'
              f'<p class="more"><a href="/{profile["slug"]}/rechecks/">All rechecks</a></p></section>') if mine else ""
+    boxes = "".join(fix_box(a) for a in load_fix_alerts() if article["slug"] in [x["slug"] for x in a["articles"]])
     line = recheck_html((rechecks or {}).get(article["slug"]))
     if mine:                                       # the cause is written up below, so the line points there
         line = line.replace(", investigating", ", see what a recheck found below")
@@ -875,9 +950,10 @@ def article_page(profile, article, others, rechecks=None, findings=None):
 <div><h1>{e(article['title'])}</h1><p class="desc">{e(article['description'])}</p>{line}</div>
 <div class="ticket">{''.join(ticket)}</div></div></section>
 {found}
-<article class="prose wrap">{article['body']}</article>
+<article class="prose wrap{' boxed' if boxes else ''}">{with_boxes(article['body'], boxes)}</article>
+{'<script src="/fixes.js" defer></script>' if boxes else ''}
 {run_box(article)}
-<section class="next wrap"><h2>Read next</h2><ul class="ledger">{article_row(others[0])}</ul>
+<section class="next wrap"><h2>Read next</h2><ul class="ledger">{counted(article_row(following))}</ul>
 <p class="more"><a href="/{profile['slug']}/articles/">All articles</a></p>
 {follow(profile)}</section></main>"""
     modified = recheck_date((rechecks or {}).get(article["slug"]) or {}) or article["date"]
@@ -944,8 +1020,8 @@ def main():
     write(f"/{slug}/articles/", articles_page(profile, articles))
     write(f"/{slug}/rechecks/", rechecks_page(profile, articles, rechecks, findings))
     write(f"/{slug}/verified/", verified_page(profile, verified))
-    for i, article in enumerate(articles):
-        write(article["url"], article_page(profile, article, articles[(i + 1) % len(articles):] + articles, rechecks, findings))
+    for article in articles:
+        write(article["url"], article_page(profile, article, read_next(article, articles), rechecks, findings))
         source = frontmatter.load(ROOT / "content" / slug / "articles" / f"{article['slug']}.md")
         write(article["url"] + "article.md", f"# {article['title']}\n\n{article['description']}\n\nBy {profile['name']}. "
               f"Published {article['date']}. Page: {SITE}{article['url']}\n\n{source.content}")
@@ -967,7 +1043,7 @@ def main():
     for x in explained:
         write(x["url"], explained_page(profile, x, by_slug))
         write(x["url"] + "explained.md", f"# {x['question']}\n\n{x['answer']}\n\nShowMerit. Updated {x['date']}. Page: {SITE}{x['url']}\n"
-              f"Video: https://www.youtube.com/shorts/{x['video']}\n\n{x['source']}\n\n## Sources\n\n"
+              + (f"Video: {watch_url(x['video'], x.get('video_long'))}\n\n" if x.get("video") else "\n") + f"{x['source']}\n\n## Sources\n\n"
               + "".join(f"- [{src['title']}]({src['url']})\n" for src in x.get("sources", [])))
     gates = load_gates()
     write(GATES_PATH, gates_page(gates))
@@ -977,6 +1053,9 @@ def main():
         (OUT / "claude/pinned.json").write_text(pinned.read_text())
     if JOIN:
         write("/join/", join_page())
+        alerts = load_fix_alerts()              # /fixed-yet/ is where a confirm link lands; readers sign up in the articles
+        write(FIXES_PATH, fixes_page(alerts).replace("<title>", '<meta name="robots" content="noindex"><title>', 1))
+        (OUT / "fixed-yet/topics.json").write_text(json.dumps([a["id"] for a in alerts if not a.get("fixed")]))   # join/app.py reads this
     write("/llms.txt", llms(profile, articles, explained))
     write("/feed.xml", feed(profile, articles))
     urls = [("/", today.isoformat()), (f"/{slug}/articles/", articles[0]["date"]),

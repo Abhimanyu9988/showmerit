@@ -2,6 +2,263 @@
  "_about": "Problems our own tests found in other people's software and docs. Shown on /issues-found/ and counted on the main page. An entry needs: seen at least twice in our runs (or confirmed by the project's own fix), a public proof link, and a link to the project's issue or pull request, ours or someone else's. fixed turns true here by hand, or by itself when tools/refresh.py sees that the track link was merged or closed as completed.",
  "found": [
   {
+   "id": "mcp-memory-server-lost-on-update",
+   "project": "MCP servers",
+   "date": "2026-12-20",
+   "title": "The official MCP memory server lost its memory after an update",
+   "what": "We added it to Claude Code with the plain npx command and saved one fact. Version 2.2.3 still knew it in a new session. Then npx updated the server to 2.2.4 and the memory was empty. By default the file sits inside npx's own folder, and after the update it was gone from the disk.",
+   "seen": "4 of 4 attempts, each on its own machine, 20 December 2026",
+   "help": "Keep the file somewhere else. In Claude Code, put -e MEMORY_FILE_PATH=/home/you/memory.jsonl right after the server's name in claude mcp add, with your own path in it. Ours was still there after the same update. If you already have memories, copy the old memory.jsonl (ours was under ~/.npm/_npx) to that path first. The README warns about this, and the project decided to keep the default.",
+   "proof": [
+    {
+     "label": "First run",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50588731050"
+    },
+    {
+     "label": "Second run",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50589084309"
+    },
+    {
+     "label": "Lab",
+     "url": "https://github.com/Abhimanyu9988/showmerit/tree/lab/claude-mcp-official-servers/labs/claude-mcp-official-servers"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "The project's decision: servers #5346",
+     "url": "https://github.com/modelcontextprotocol/servers/issues/5346"
+    }
+   ],
+   "track": "https://github.com/modelcontextprotocol/servers/issues/5346",
+   "reported_by": "others"
+  },
+  {
+   "id": "go-known-hosts-new-key-type",
+   "project": "Go",
+   "date": "2026-12-19",
+   "title": "One ssh-mldsa44-ed25519 line in known_hosts stops every SSH repository in Argo CD",
+   "what": "gitlab.com now has a host key of this type, so refreshing its lines with ssh-keyscan from OpenSSH 10.6 brings it in. With one such line in the file, Argo CD 3.5.13 and 3.6.7 couldn't read either of our SSH repositories, and those are on other servers. A new commit wasn't deployed. HTTPS kept working. Flux 2.10.2, rclone 1.76.1, Podman 6.2.1 and Kopia 0.23.1 refused the file too.",
+   "seen": "4 of 4 attempts, each on its own machine, 19 and 20 December 2026",
+   "help": "Take out the ssh-mldsa44-ed25519 line and keep that server's ed25519 line. Argo CD then deployed the commit that was waiting. If you use ssh-keyscan, add -t ed25519. Argo CD 3.7.0-rc1 reads the file as it is.",
+   "proof": [
+    {
+     "label": "Run, 19 December",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50515648904"
+    },
+    {
+     "label": "Run, 20 December",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50561938743"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "The cause, already reported: go #82871",
+     "url": "https://github.com/golang/go/issues/82871"
+    }
+   ],
+   "track": "https://github.com/golang/go/issues/82871",
+   "reported_by": "others"
+  },
+  {
+   "id": "immich-4-upgrade-empty-database",
+   "project": "Immich",
+   "date": "2026-12-19",
+   "title": "Coming from PostgreSQL 18, Immich 4.0.0 started without any pictures",
+   "what": "The PostgreSQL upgrade image from release day didn't move our PostgreSQL 18 database. It made a new, empty one, and Immich started on that. The old data wasn't gone. It was still in the folder 18/docker.",
+   "seen": "4 of 4 attempts, each on its own machine, 19 and 20 December 2026",
+   "help": "Take the @sha256 part off the upgrade image's name and pull it again. The newer image moved the data. If Immich already started empty, stop it first. You'll see a new folder called data next to the one called 18. Move data somewhere else, leave 18 alone, and run the upgrade again with the newer image. Don't delete either of them.",
+   "proof": [
+    {
+     "label": "Run, 19 December",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50465273025"
+    },
+    {
+     "label": "Run, 20 December",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50561942272"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "Already reported: immich #34219",
+     "url": "https://github.com/immich-app/immich/issues/34219"
+    }
+   ],
+   "track": "https://github.com/immich-app/immich/issues/34219",
+   "fixed": true,
+   "reported_by": "others"
+  },
+  {
+   "id": "immich-4-upgrade-changed-user",
+   "project": "Immich",
+   "date": "2026-12-19",
+   "title": "The PostgreSQL 19 upgrade stops if you changed DB_USERNAME after the install",
+   "what": "We installed Immich 3.4.3 as postgres and changed DB_USERNAME to immich later. The upgrade image then stopped with: database user \"immich\" is not the install user.",
+   "seen": "4 of 4 attempts, each on its own machine, 19 and 20 December 2026",
+   "help": "For the upgrade step only, set POSTGRES_USER on the database service to the user you installed with. Ours was postgres, and that's the only one we tried. The upgrade went through, and 4.0.0 then ran as immich.",
+   "proof": [
+    {
+     "label": "Run, 19 December",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50465273025"
+    },
+    {
+     "label": "Run, 20 December",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50561942272"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "Already reported: immich #34228",
+     "url": "https://github.com/immich-app/immich/issues/34228"
+    }
+   ],
+   "track": "https://github.com/immich-app/immich/issues/34228",
+   "reported_by": "others"
+  },
+  {
+   "id": "immich-4-face-value-too-big",
+   "project": "Immich",
+   "date": "2026-12-19",
+   "title": "One face value that's too big keeps Immich 4.0.0 from starting",
+   "what": "If a number in the face search table is above 65,504, or below -65,504, Immich 4.0.0 doesn't start. The error is \"out of range for type halfvec\". We put one in by hand to test it.",
+   "seen": "4 of 4 attempts, each on its own machine, 19 and 20 December 2026",
+   "help": "Check on 3.4.3, before you upgrade. The query is in our lab and only looks, it changes nothing. We deleted the bad row and 4.0.0 started, but that was a test library with one picture. Back up your database before you delete anything.",
+   "proof": [
+    {
+     "label": "Lab with the query",
+     "url": "https://github.com/Abhimanyu9988/showmerit/tree/lab/immich-4-0-0-upgrade/labs/immich-4-0-0-upgrade"
+    },
+    {
+     "label": "Run, 19 December",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50465273025"
+    },
+    {
+     "label": "Run, 20 December",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50561942272"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "Already reported: immich #34236",
+     "url": "https://github.com/immich-app/immich/issues/34236"
+    }
+   ],
+   "track": "https://github.com/immich-app/immich/issues/34236",
+   "reported_by": "others"
+  },
+  {
+   "id": "lowcoder-image-old-redis-key",
+   "project": "Lowcoder",
+   "date": "2026-12-19",
+   "title": "Building on lowcoder-ce:latest stops at apt-get update",
+   "what": "Redis changed its signing key on 16 December, and the image still has the old one. So a Dockerfile that starts from it stops with NO_PUBKEY 1DAFBC586C45B649. Lowcoder changed the key in its code on 17 December, but on 20 December latest was still the image from 14 December.",
+   "seen": "4 of 4 attempts, each on its own machine, 19 and 20 December 2026",
+   "help": "If you don't install anything from Redis, put this before the first apt-get update: RUN rm /etc/apt/sources.list.d/redis.list",
+   "proof": [
+    {
+     "label": "Run, 19 December",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50435684695"
+    },
+    {
+     "label": "Run, 20 December",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50562023077"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "Lowcoder's fix: #2253",
+     "url": "https://github.com/lowcoder-org/lowcoder/pull/2253"
+    }
+   ],
+   "track": "https://github.com/lowcoder-org/lowcoder/pull/2253",
+   "fixed": true,
+   "reported_by": "others"
+  },
+  {
+   "id": "otel-collector-grpc-batch-over-4-mib",
+   "project": "OpenTelemetry Collector",
+   "date": "2026-12-17",
+   "title": "After an outage, the exporter can send one batch the next Collector refuses, and drop it",
+   "what": "With batching turned on in the exporter's queue and no maximum size, the spans that waited went out over gRPC as one batch of about 8 MiB. The receiving Collector's default limit is 4 MiB, so 8,200 of 12,000 spans were dropped for good.",
+   "seen": "24 of 24 tries on 2 machines, Collector contrib 0.165.0 and 0.167.0",
+   "help": "Give the batch a maximum size: sizer: bytes, min_size: 1000000, max_size: 3000000. It lost nothing in 16 of 16 tries.",
+   "proof": [
+    {
+     "label": "Run, both machines",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50094687980"
+    }
+   ],
+   "article": "opentelemetry-collector-restarts-mid-outage-file-storage",
+   "upstream": [
+    {
+     "label": "The same loss, already reported: collector #16705",
+     "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/16705"
+    },
+    {
+     "label": "The same error, reported in 2024: #10025",
+     "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/10025"
+    }
+   ],
+   "track": "https://github.com/open-telemetry/opentelemetry-collector/issues/16705",
+   "reported_by": "others"
+  },
+  {
+   "id": "otel-collector-batch-split-proto-pooling",
+   "project": "OpenTelemetry Collector",
+   "date": "2026-12-17",
+   "title": "With one alpha feature gate on, splitting a batch loses spans without an error",
+   "what": "With the feature gate pdata.useProtoPooling on (it is off by default), a max_size on the batch and the queue in memory, 885 to 1,362 of 37,200 spans never arrived with one batch size, and 3,600 to 6,500 of 69,000 with another. The Collector logged no error.",
+   "seen": "16 of 16 tries on 2 machines, with two batch sizes, Collector contrib 0.165.0 and 0.167.0. With the gate off, 0 spans lost in 16 of 16",
+   "help": "Leave the gate off, as it is by default. With the queue on disk we saw no loss with the gate on either, in 8 of 8 tries.",
+   "proof": [
+    {
+     "label": "Run, both machines",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50132164062"
+    }
+   ],
+   "article": "opentelemetry-collector-restarts-mid-outage-file-storage",
+   "upstream": [
+    {
+     "label": "Already reported: collector #16692",
+     "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/16692"
+    }
+   ],
+   "track": "https://github.com/open-telemetry/opentelemetry-collector/issues/16692",
+   "reported_by": "others"
+  },
+  {
+   "id": "dagster-helm-charts-remote-schema",
+   "project": "Dagster",
+   "date": "2026-12-17",
+   "title": "Both Helm charts were refused by the newest Helm",
+   "what": "Helm 4.3.3 no longer fetches a schema from another site when it checks a chart's values. Dagster's two charts, version 1.13.34, still pointed to one, so Helm stopped with \"external schema $ref resolution is not supported\". Helm 4.3.2 renders them.",
+   "seen": "Both charts, in 2 of 2 runs on 2 machines",
+   "help": "Upgrade to chart 1.13.35. Both charts rendered on Helm 4.3.3 and 3.22.2 when we tried it. Our guide has a script that does the same for a chart you can't upgrade.",
+   "proof": [
+    {
+     "label": "Run, both machines",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50082221004"
+    },
+    {
+     "label": "Run with the fixed charts, both machines",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50406717568"
+    }
+   ],
+   "article": "helm-4-3-3-external-schema-ref-fixes",
+   "upstream": [
+    {
+     "label": "Already reported: dagster #34556",
+     "url": "https://github.com/dagster-io/dagster/issues/34556"
+    },
+    {
+     "label": "The fix: #34557",
+     "url": "https://github.com/dagster-io/dagster/pull/34557"
+    }
+   ],
+   "track": "https://github.com/dagster-io/dagster/pull/34557",
+   "fixed": true,
+   "reported_by": "others"
+  },
+  {
    "id": "envoy-gateway-quickstart-clean-up",
    "project": "Envoy Gateway",
    "date": "2026-12-17",
@@ -27,6 +284,30 @@
    ],
    "track": "https://github.com/envoyproxy/gateway/issues/11001",
    "reported_by": "us"
+  },
+  {
+   "id": "k3s-gateway-api-crd-retry-loop",
+   "project": "k3s",
+   "date": "2026-12-16",
+   "title": "After an upgrade to 1.37.3, a built-in job fails every five seconds and keeps trying",
+   "what": "We upgraded a cluster from 1.37.2 to 1.37.3. The job that updates the Gateway API CRDs then failed 63 times in 310 seconds on one machine and 62 times on the other, and k3s used more than one CPU core while it did.",
+   "seen": "2 of 2 runs on 2 machines",
+   "help": "Upgrade to 1.37.4. It ended the loop in both runs.",
+   "proof": [
+    {
+     "label": "Run, both machines",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/49883979452"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "Already reported: k3s #15097",
+     "url": "https://github.com/k3s-io/k3s/issues/15097"
+    }
+   ],
+   "track": "https://github.com/k3s-io/k3s/issues/15097",
+   "fixed": true,
+   "reported_by": "others"
   },
   {
    "id": "otel-kubernetes-getting-started-kubelet-metrics",
@@ -129,6 +410,30 @@
    "reported_by": "us"
   },
   {
+   "id": "python-urllib3-presigned-url",
+   "project": "OpenTelemetry Python",
+   "date": "2026-12-19",
+   "title": "Signed S3 links show up in urllib3 traces",
+   "what": "Since 0.66b3 the requests, httpx, aiohttp and urllib instrumentations hide the signed values of a presigned S3 link in the URL fields. The urllib3 one still writes them in clear on every request, also on 0.67b2.",
+   "seen": "2 of 2 lab runs, on 0.66b2, 0.66b3 and 0.67b2",
+   "help": "A rule in the OpenTelemetry Collector took them out in both runs. It's in the lab.",
+   "proof": [
+    {
+     "label": "The run",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50473772605"
+    }
+   ],
+   "article": "presigned-s3-urls-in-splunk-apm-what-opentelemetry-python-0",
+   "upstream": [
+    {
+     "label": "Open fix by someone else: python-contrib #5270",
+     "url": "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5270"
+    }
+   ],
+   "track": "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5270",
+   "reported_by": "others"
+  },
+  {
    "id": "python-presigned-url-in-exceptions",
    "project": "OpenTelemetry Python",
    "date": "2026-12-03",
@@ -179,6 +484,29 @@
    "track": "https://github.com/open-telemetry/opentelemetry-java-instrumentation/pull/21503",
    "fixed": true,
    "reported_by": "backport"
+  },
+  {
+   "id": "node-release-list-security-flag",
+   "project": "Node.js",
+   "date": "2026-12-18",
+   "title": "The release list doesn't mark 26.15.1 as a security release",
+   "what": "Node.js 26.15.1 fixes a critical bug in JSON.parse, CVE-2026-143945. In dist/index.json, the list that scripts read, its security field says false, while 26.15.0 says true.",
+   "seen": "2 of 2 attempts on 2 machines, 19 December 2026",
+   "help": "Don't rely on that field alone. On Node.js 26, go to 26.15.1 or later.",
+   "proof": [
+    {
+     "label": "Run",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50473449957"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "Already reported: nodejs-dist-indexer #123",
+     "url": "https://github.com/nodejs/nodejs-dist-indexer/issues/123"
+    }
+   ],
+   "track": "https://github.com/nodejs/nodejs-dist-indexer/issues/123",
+   "reported_by": "others"
   }
  ]
 }

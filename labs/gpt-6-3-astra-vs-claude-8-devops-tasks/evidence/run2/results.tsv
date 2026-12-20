@@ -1,0 +1,41 @@
+model	task	correct	detail	input_tokens	output_tokens	cost_usd	seconds	stop_reason	attempts	served_model
+gpt-6.3-astra	cidr	True	overlap=['10.20.128.0/20', '10.20.160.0/21', '10.20.191.0/26'] usable=251	179	77	0.004512	3.0	completed	1	gpt-6.3-astra
+gpt-6.3-astra	jq	True	exit=0 got=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'billing-0333a', 'mailer-dbec5', 'media-3447e', 'geo-3bff9', 'web-4b61c'] want=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'billing-0333a', 'mailer-dbec5', 'media-3447e', 'geo-3bff9', 'web-4b61c']	966	62	0.010208	2.5	completed	1	gpt-6.3-astra
+gpt-6.3-astra	regex	True	wrong on 0: []	99	68	0.003512	3.4	completed	1	gpt-6.3-astra
+gpt-6.3-astra	cron	True	'*/15 9-17 * * 1-5' fires 720 times in Feb 2027, want 720	93	22	0.001624	1.7	completed	1	gpt-6.3-astra
+gpt-6.3-astra	python_fix	True	ALLPASS	169	178	0.008472	3.7	completed	1	gpt-6.3-astra
+gpt-6.3-astra	logs	True	got {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'} want {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'}	10210	61	0.08412	2.2	completed	1	gpt-6.3-astra
+gpt-6.3-astra	requests	True	got {'cpu_millicores': 3000, 'memory_mib': 4608} want {'cpu_millicores': 3000, 'memory_mib': 4608}	302	25	0.003416	1.7	completed	1	gpt-6.3-astra
+gpt-6.3-astra	yaml_fix	True	all 7 checks pass	195	134	0.00692	2.7	completed	1	gpt-6.3-astra
+claude-fable-5-2	cidr	True	overlap=['10.20.128.0/20', '10.20.160.0/21', '10.20.191.0/26'] usable=251	235	247	0.01176	2.4	end_turn	1	claude-fable-5-2
+claude-fable-5-2	jq	True	exit=0 got=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'billing-0333a', 'mailer-dbec5', 'media-3447e', 'geo-3bff9', 'web-4b61c'] want=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'billing-0333a', 'mailer-dbec5', 'media-3447e', 'geo-3bff9', 'web-4b61c']	1350	278	0.02192	2.7	end_turn	1	claude-fable-5-2
+claude-fable-5-2	regex	True	wrong on 0: []	156	158	0.007568	1.8	end_turn	1	claude-fable-5-2
+claude-fable-5-2	cron	True	'*/15 9-17 * * 1-5' fires 720 times in Feb 2027, want 720	138	83	0.004424	1.2	end_turn	1	claude-fable-5-2
+claude-fable-5-2	python_fix	True	ALLPASS	225	883	0.03712	8.2	end_turn	1	claude-fable-5-2
+claude-fable-5-2	logs	True	got {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'} want {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'}	13140	685	0.13252	5.3	end_turn	1	claude-fable-5-2
+claude-fable-5-2	requests	True	got {'cpu_millicores': 3000, 'memory_mib': 4608} want {'cpu_millicores': 3000, 'memory_mib': 4608}	458	379	0.018824	3.4	end_turn	1	claude-fable-5-2
+claude-fable-5-2	yaml_fix	True	all 7 checks pass	292	500	0.022336	4.7	end_turn	1	claude-fable-5-2
+claude-opus-5-5	cidr	True	overlap=['10.20.128.0/20', '10.20.160.0/21', '10.20.191.0/26'] usable=251	235	721	0.01536	5.9	end_turn	1	claude-opus-5-5
+claude-opus-5-5	jq	True	exit=0 got=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'billing-0333a', 'mailer-dbec5', 'media-3447e', 'geo-3bff9', 'web-4b61c'] want=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'billing-0333a', 'mailer-dbec5', 'media-3447e', 'geo-3bff9', 'web-4b61c']	1350	301	0.01142	3.0	end_turn	1	claude-opus-5-5
+claude-opus-5-5	regex	True	wrong on 0: []	156	386	0.008344	3.5	end_turn	1	claude-opus-5-5
+claude-opus-5-5	cron	True	'*/15 9-17 * * 1-5' fires 720 times in Feb 2027, want 720	138	186	0.004272	2.0	end_turn	1	claude-opus-5-5
+claude-opus-5-5	python_fix	True	ALLPASS	225	828	0.01746	7.2	end_turn	1	claude-opus-5-5
+claude-opus-5-5	logs	True	got {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'} want {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'}	13140	451	0.06158	3.6	end_turn	1	claude-opus-5-5
+claude-opus-5-5	requests	True	got {'cpu_millicores': 3000, 'memory_mib': 4608} want {'cpu_millicores': 3000, 'memory_mib': 4608}	458	502	0.011872	4.7	end_turn	1	claude-opus-5-5
+claude-opus-5-5	yaml_fix	True	all 7 checks pass	292	541	0.011988	4.5	end_turn	1	claude-opus-5-5
+claude-sonnet-5-5	cidr	True	overlap=['10.20.128.0/20', '10.20.160.0/21', '10.20.191.0/26'] usable=251	235	454	0.00501	3.3	end_turn	1	claude-sonnet-5-5
+claude-sonnet-5-5	jq	True	exit=0 got=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'billing-0333a', 'mailer-dbec5', 'media-3447e', 'geo-3bff9', 'web-4b61c'] want=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'billing-0333a', 'mailer-dbec5', 'media-3447e', 'geo-3bff9', 'web-4b61c']	1350	410	0.0068	3.6	end_turn	1	claude-sonnet-5-5
+claude-sonnet-5-5	regex	True	wrong on 0: []	156	476	0.005072	3.7	end_turn	1	claude-sonnet-5-5
+claude-sonnet-5-5	cron	True	'*/15 9-17 * * 1-5' fires 720 times in Feb 2027, want 720	138	140	0.001676	1.3	end_turn	1	claude-sonnet-5-5
+claude-sonnet-5-5	python_fix	True	ALLPASS	225	698	0.00743	6.5	end_turn	1	claude-sonnet-5-5
+claude-sonnet-5-5	logs	True	got {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'} want {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'}	13140	448	0.03076	3.3	end_turn	1	claude-sonnet-5-5
+claude-sonnet-5-5	requests	True	got {'cpu_millicores': 3000, 'memory_mib': 4608} want {'cpu_millicores': 3000, 'memory_mib': 4608}	458	305	0.003966	2.9	end_turn	1	claude-sonnet-5-5
+claude-sonnet-5-5	yaml_fix	True	all 7 checks pass	292	373	0.004314	3.1	end_turn	1	claude-sonnet-5-5
+claude-haiku-5-5	cidr	True	overlap=['10.20.128.0/20', '10.20.160.0/21', '10.20.191.0/26'] usable=251	235	455	0.000251	1.9	end_turn	1	claude-haiku-5-5
+claude-haiku-5-5	jq	True	exit=0 got=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'billing-0333a', 'mailer-dbec5', 'media-3447e', 'geo-3bff9', 'web-4b61c'] want=['cart-54adc', 'worker-37bf2', 'search-36535', 'api-9a01e', 'auth-20499', 'billing-0333a', 'mailer-dbec5', 'media-3447e', 'geo-3bff9', 'web-4b61c']	1350	438	0.000354	2.0	end_turn	1	claude-haiku-5-5
+claude-haiku-5-5	regex	True	wrong on 0: []	156	168	0.0001	1.2	end_turn	1	claude-haiku-5-5
+claude-haiku-5-5	cron	True	'0,15,30,45 9-17 * * 1-5' fires 720 times in Feb 2027, want 720	138	171	9.9e-05	1.1	end_turn	1	claude-haiku-5-5
+claude-haiku-5-5	python_fix	True	ALLPASS	225	914	0.00048	3.7	end_turn	1	claude-haiku-5-5
+claude-haiku-5-5	logs	True	got {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'} want {'pod': 'etl-bb3b9-1db2', 'count': 13, 'first': '2026-12-03T06:08:47Z'}	13140	1068	0.001848	3.4	end_turn	1	claude-haiku-5-5
+claude-haiku-5-5	requests	True	got {'cpu_millicores': 3000, 'memory_mib': 4608} want {'cpu_millicores': 3000, 'memory_mib': 4608}	458	463	0.000277	2.4	end_turn	1	claude-haiku-5-5
+claude-haiku-5-5	yaml_fix	True	all 7 checks pass	292	595	0.000327	2.5	end_turn	1	claude-haiku-5-5

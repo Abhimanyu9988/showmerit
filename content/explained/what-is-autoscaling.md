@@ -4,9 +4,6 @@ question: What is autoscaling?
 answer: Autoscaling means an app adds copies of itself when lots of people show up and removes them when it gets quiet, so it only uses what it needs.
 description: 'What is autoscaling? How an app adds copies of itself on busy days and removes them when it is quiet, shown with a real Kubernetes HorizontalPodAutoscaler from our lab: at least 1 copy, at most 3, add one above 80% CPU.'
 date: '2026-12-13'
-video: fuxcOpLgE70
-video_title: What Is Autoscaling? Kubernetes Autoscaling Explained in Simple Words
-video_date: '2026-12-06'
 sources:
 - title: Kubernetes documentation, "Horizontal Pod Autoscaling"
   url: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/

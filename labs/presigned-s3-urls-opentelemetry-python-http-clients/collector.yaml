@@ -1,0 +1,22 @@
+# The same spans go out twice: as they came (raw) and through the mask (masked).
+receivers:
+  otlp:
+    protocols:
+      http: { endpoint: 0.0.0.0:4318 }
+processors:
+  transform/mask:
+    error_mode: ignore
+    trace_statements:
+      - statements:
+          - replace_all_patterns(span.attributes, "value", "(X-Amz-(?:Signature|Credential|Security-Token)=)[^&\\s\"')]+", "$${1}REDACTED")
+          - replace_pattern(span.status.message, "(X-Amz-(?:Signature|Credential|Security-Token)=)[^&\\s\"')]+", "$${1}REDACTED")
+      - statements:
+          - replace_all_patterns(spanevent.attributes, "value", "(X-Amz-(?:Signature|Credential|Security-Token)=)[^&\\s\"')]+", "$${1}REDACTED")
+exporters:
+  file/raw: { path: /data/raw.json }
+  file/masked: { path: /data/masked.json }
+service:
+  telemetry: { logs: { level: warn } }
+  pipelines:
+    traces/raw: { receivers: [otlp], exporters: [file/raw] }
+    traces/masked: { receivers: [otlp], processors: [transform/mask], exporters: [file/masked] }

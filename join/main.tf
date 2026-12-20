@@ -33,6 +33,19 @@ variable "max_per_hour" {
   description = "Most confirm emails sent in one hour, so a flood of fake sign-ups can't make you email strangers."
   default     = 60
 }
+variable "topics" {
+  description = "Slugs of the fixes people can wait for (POST /join with \"topic\"). Empty turns that off."
+  type        = list(string)
+  default     = []
+}
+variable "topics_url" {
+  description = "A JSON list of those slugs on your site, read when someone signs up, so a new one needs no deploy. 'topics' is the fallback."
+  default     = ""
+}
+variable "fix_url" {
+  description = "Where a confirm link lands for someone who only waits for a fix. Empty uses thanks_url."
+  default     = ""
+}
 variable "resend_api_key" {
   description = "Optional Resend API key. When set, email goes through Resend's API instead of Amazon SES."
   default     = ""
@@ -113,6 +126,9 @@ resource "aws_lambda_function" "fn" {
       LEAVE_PAGE   = var.leave_page
       WELCOME      = var.welcome
       MAX_PER_HOUR = tostring(var.max_per_hour)
+      TOPICS       = join(",", var.topics)
+      TOPICS_URL   = var.topics_url
+      FIX_URL      = var.fix_url != "" ? var.fix_url : var.thanks_url
       RESEND_API_KEY = var.resend_api_key
     }
   }
