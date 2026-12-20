@@ -2,6 +2,37 @@
  "_about": "Problems our own tests found in other people's software and docs. Shown on /issues-found/ and counted on the main page. An entry needs: seen at least twice in our runs (or confirmed by the project's own fix), a public proof link, and a link to the project's issue or pull request, ours or someone else's. fixed turns true here by hand, or by itself when tools/refresh.py sees that the track link was merged or closed as completed.",
  "found": [
   {
+   "id": "mcp-memory-server-lost-on-update",
+   "project": "MCP servers",
+   "date": "2026-12-20",
+   "title": "The official MCP memory server lost its memory after an update",
+   "what": "We added it to Claude Code with the plain npx command and saved one fact. Version 2.2.3 still knew it in a new session. Then npx updated the server to 2.2.4 and the memory was empty. By default the file sits inside npx's own folder, and after the update it was gone from the disk.",
+   "seen": "4 of 4 attempts, each on its own machine, 20 December 2026",
+   "help": "Keep the file somewhere else. In Claude Code, put -e MEMORY_FILE_PATH=/home/you/memory.jsonl right after the server's name in claude mcp add, with your own path in it. Ours was still there after the same update. If you already have memories, copy the old memory.jsonl (ours was under ~/.npm/_npx) to that path first. The README warns about this, and the project decided to keep the default.",
+   "proof": [
+    {
+     "label": "First run",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50588731050"
+    },
+    {
+     "label": "Second run",
+     "url": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50589084309"
+    },
+    {
+     "label": "Lab",
+     "url": "https://github.com/Abhimanyu9988/showmerit/tree/lab/claude-mcp-official-servers/labs/claude-mcp-official-servers"
+    }
+   ],
+   "upstream": [
+    {
+     "label": "The project's decision: servers #5346",
+     "url": "https://github.com/modelcontextprotocol/servers/issues/5346"
+    }
+   ],
+   "track": "https://github.com/modelcontextprotocol/servers/issues/5346",
+   "reported_by": "others"
+  },
+  {
    "id": "go-known-hosts-new-key-type",
    "project": "Go",
    "date": "2026-12-19",
