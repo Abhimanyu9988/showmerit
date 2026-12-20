@@ -1,0 +1,16 @@
+server	runs on	claude mcp list	the job	answer	tools	characters of tool definitions	what the server itself says, if it did not connect
+everything	24	✔ Connected 	get-sum	OK: The sum of 2 and 3 is 5. 	23	14244	
+filesystem	24	✔ Connected 	read_text_file	OK: {"content":"hello from the lab\n"} 	18	16924	
+memory	24	✔ Connected 	create_entities	OK: {"entities":[{"name":"Abhi","entityType":"person","observations":["drinks black coffee"]}]} 	9	8876	
+sequential-thinking	24	✔ Connected 	sequentialthinking	OK: {"thoughtNumber":1,"totalThoughts":2,"nextThoughtNeeded":true,"branches":[],"thoughtHistoryLength":1} 	1	2333	
+everything	22	✔ Connected 	get-sum	OK: The sum of 2 and 3 is 5. 	23	14244	
+filesystem	22	✔ Connected 	read_text_file	OK: {"content":"hello from the lab\n"} 	18	16924	
+memory	22	✔ Connected 	create_entities	OK: {"entities":[{"name":"Abhi","entityType":"person","observations":["drinks black coffee"]}]} 	9	8876	
+sequential-thinking	22	✔ Connected 	sequentialthinking	OK: {"thoughtNumber":1,"totalThoughts":2,"nextThoughtNeeded":true,"branches":[],"thoughtHistoryLength":1} 	1	2333	
+everything	20	✔ Connected 	get-sum	OK: The sum of 2 and 3 is 5. 	23	14244	
+filesystem	20	✘ Failed to connect — CONNECTION_CLOSED: Connection closed 	read_text_file	NOT OK: error: <tool_use_error>Error: No such tool available: mcp__filesystem__read_text_file</tool_use_error> 	0	0	import { getSystemErrorMessage } from "util"; SyntaxError: The requested module 'util' does not provide an export named 'getSystemErrorMessage' 
+memory	20	✔ Connected 	create_entities	OK: {"entities":[{"name":"Abhi","entityType":"person","observations":["drinks black coffee"]}]} 	9	8876	
+sequential-thinking	20	✔ Connected 	sequentialthinking	OK: {"thoughtNumber":1,"totalThoughts":2,"nextThoughtNeeded":true,"branches":[],"thoughtHistoryLength":1} 	1	2333	
+fetch	uvx	✔ Connected 	fetch	OK: Contents of https://example.com/: # Example Domain This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. 	1	1388	
+git	uvx	✔ Connected 	git_log	OK: Commit history: Commit: 4d7d4df40d1e2d898d2384bf00a344dba15e7dec Author: Lab Date: 2026-12-20 06:04:26+00:00 Message: the first commit of the lab 	15	8591	
+time	uvx	✔ Connected 	convert_time	OK: {"source":{"timezone":"Europe/Brussels","datetime":"2026-12-20T16:30:00+01:00","day_of_week":"Sunday","is_dst":false},"target":{"timezone":"Asia/Kolkata","datetime":"2026-12-20T21:00:00+05:30","day_of_week":"Sunday","is_dst":false},"time_difference":"+4.5h","later_occurrence":null} 	3	2285	

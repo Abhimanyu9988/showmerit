@@ -1,0 +1,5 @@
+question	answer
+filesystem: which folders may it touch? (we allowed W/files, Claude was started in W/p/filesystem-24)	{"content":"Allowed directories:\nW/files"} 
+filesystem: read a file outside the allowed folder	error: Access denied - path outside allowed directories: /etc/hostname not in W/files 
+fetch: a page on this machine (127.0.0.1)	error: Error executing tool fetch: Refused to fetch http://127.0.0.1:8377/robots.txt: 127.0.0.1 resolves to 127.0.0.1, which is not a public address. Start the server with --allow-private-ips to allow private, loopback and link-local addresses. 
+filesystem added without a folder says Connected. And a call?	error: Server cannot operate: No allowed directories available. Server was started without command-line directories, and on protocol version 2026-07-28 the client cannot provide them through MCP Roots. Restart the server with the directories it may access as command-line arguments. 
