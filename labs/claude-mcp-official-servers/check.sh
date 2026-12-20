@@ -59,24 +59,26 @@ m = {k: v for k, v in t.items() if k.startswith(f"mcp__{sys.argv[2]}__")}
 print(f"{len(m)}\t{sum(m.values())}")
 P
 }
+own_words() { (HOME=$H timeout 25 "$@" </dev/null) 2>&1 | grep -vE '^\s*$|npm notice' | grep -E 'Error|error|not|missing|Usage|required|deprecat|running' | head -4 | clean 420; }
 bindir() { [ "$1" = uvx ] && echo "$W/uv:$BASE" || echo "$W/node$1/bin:$BASE"; }
 
 # --- 1. every official server, README command with the version pinned; the npm ones on Node 20, 22 and 24
-printf 'server\truns on\tclaude mcp list\tthe job\tanswer\ttools\tcharacters of tool definitions\n' >"$OUT/servers.tsv"
+printf 'server\truns on\tclaude mcp list\tthe job\tanswer\ttools\tcharacters of tool definitions\twhat the server itself says, if it did not connect\n' >"$OUT/servers.tsv"
 job() { # server runs-on tool json expected -- command...
   SERVER=$1; local on=$2 tool=$3 json=$4 want=$5; shift 6
   newcase "$SERVER-$on" "$(bindir "$on")"
   cc mcp add "$SERVER" -- "$@" >"$OUT/raw/$NAME-add.txt" 2>&1
   local s a ok; s=$(list ""); a=$(call "mcp__${SERVER}__$tool" "$json")
   case $a in *"$want"*) ok="OK";; *) ok="NOT OK"; [ "$on" = 20 ] || [ "$on" = 22 ] || fail=1;; esac
-  printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$SERVER" "$on" "$s" "$tool" "$ok: $a" "$(tools)" | tee -a "$OUT/servers.tsv"
+  local d=""; case $s in *Connected*) ;; *) d=$(own_words "$@");; esac
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$SERVER" "$on" "$s" "$tool" "$ok: $a" "$(tools)" "$d" | tee -a "$OUT/servers.tsv"
 }
 WANT_TIME=$(python3 -c 'from datetime import datetime as d;from zoneinfo import ZoneInfo as z;print(d.now(z("Europe/Brussels")).replace(hour=16,minute=30).astimezone(z("Asia/Kolkata")).strftime("T%H:%M"))')
 for n in 24 22 20; do
   job everything $n get-sum '{"a":2,"b":3}' "is 5" -- npx -y $EVERYTHING
   job filesystem $n read_text_file "{\"path\":\"$W/files/hello.txt\"}" "hello from the lab" -- npx -y $FILESYSTEM "$W/files"
   job memory $n create_entities '{"entities":[{"name":"Abhi","entityType":"person","observations":["drinks black coffee"]}]}' "drinks black coffee" -- npx -y $MEMORY
-  job sequential-thinking $n sequentialthinking '{"thought":"First step","thoughtNumber":1,"totalThoughts":2,"nextThoughtNeeded":true}' '"thoughtNumber": 1' -- npx -y $THINKING
+  job sequential-thinking $n sequentialthinking '{"thought":"First step","thoughtNumber":1,"totalThoughts":2,"nextThoughtNeeded":true}' '"thoughtNumber":1' -- npx -y $THINKING
 done
 job fetch uvx fetch '{"url":"https://example.com/"}' "Example Domain" -- uvx $FETCH
 job git uvx git_log "{\"repo_path\":\"$W/repo\",\"max_count\":1}" "the first commit of the lab" -- uvx $GIT --repository "$W/repo"
@@ -92,29 +94,32 @@ SERVER=fetch; newcase fetch-uvx "$(bindir uvx)"
 row "fetch: a page on this machine (127.0.0.1)" "$(call mcp__fetch__fetch "{\"url\":\"http://127.0.0.1:$PORT/page.html\"}" -private)"
 
 # --- 3. does the memory survive an update of the server?
-printf 'where the memory is kept\tversion before\tremembers in a new session\tversion after\tremembers after the update\n' >"$OUT/memory.tsv"
+printf 'where the memory is kept\tversion before\tremembers in a new session\tversion after\tremembers after the update\tmemory files on the disk before\tafter\n' >"$OUT/memory.tsv"
 ver() { find "$H/.npm/_npx" -path '*server-memory/package.json' -exec python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["version"])' {} \; 2>/dev/null | sort -u | paste -sd,; }
+files() { find "$H" -name 'memory.jsonl*' -printf '%P (%s bytes) ' | sed -E 's#_npx/[0-9a-f]+#_npx/HASH#g'; }
 SERVER=memory
 for where in default own-file; do
   newcase "memory-update-$where" "$(bindir 24)"; E=(); [ $where = own-file ] && E=(-e "MEMORY_FILE_PATH=$H/memory.jsonl")
   # "before" makes npm install what was the newest on 10 December, so the next start finds an update, as it does for a user
   cc mcp add memory -e npm_config_before=2026-12-10 "${E[@]}" -- npx -y $M/server-memory >"$OUT/raw/$NAME-add.txt" 2>&1; list -before >/dev/null
   call mcp__memory__create_entities '{"entities":[{"name":"Abhi","entityType":"person","observations":["drinks black coffee"]}]}' -write >/dev/null
-  a=$(call mcp__memory__read_graph '{}' -read1); v1=$(ver)
+  a=$(call mcp__memory__read_graph '{}' -read1); v1=$(ver); f1=$(files)
   cc mcp remove memory >>"$OUT/raw/$NAME-add.txt" 2>&1; cc mcp add memory "${E[@]}" -- npx -y $M/server-memory >>"$OUT/raw/$NAME-add.txt" 2>&1; list -after >/dev/null
-  b=$(call mcp__memory__read_graph '{}' -read2); v2=$(ver)
+  b=$(call mcp__memory__read_graph '{}' -read2); v2=$(ver); f2=$(files)
   y() { case $1 in *"black coffee"*) echo yes;; *) echo "NO: $1";; esac; }
-  printf '%s\t%s\t%s\t%s\t%s\n' "$where" "$v1" "$(y "$a")" "$v2" "$(y "$b")" | tee -a "$OUT/memory.tsv"
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$where" "$v1" "$(y "$a")" "$v2" "$(y "$b")" "$f1" "$f2" | tee -a "$OUT/memory.tsv"
 done
 
 # --- 4. the usual mistakes, what Claude Code says, and the way out
-printf 'case\tclaude mcp add said\tclaude mcp list\tclaude mcp get\twhat the server itself says\n' >"$OUT/mistakes.tsv"
+printf 'case\tclaude mcp add said\tclaude mcp list\tclaude mcp get\twhat the server itself says\twith --debug-file\n' >"$OUT/mistakes.tsv"
 mistake() { # case path server -- args of "claude mcp add"
-  local c=$1 p=$2 add s g d; SERVER=$3; shift 4; newcase "x-$c" "$p"
+  local c=$1 p=$2 add s g d e; SERVER=$3; shift 4; newcase "x-$c" "$p"
   add=$(cc mcp add "$@" 2>&1 | clean 200); s=$(list ""); g=$(cc mcp get "$SERVER" 2>&1 | tee "$OUT/raw/$NAME-get.txt" | grep -iE "status|error|issue|reason|stderr" | clean 300)
   while [ $# -gt 0 ] && [ "$1" != -- ]; do shift; done; shift 2>/dev/null
-  if [ $# -gt 0 ]; then d=$( (HOME=$H timeout 25 "$@" </dev/null) 2>&1 | grep -vE '^\s*$|npm notice' | head -4 | clean 420); fi
-  printf '%s\t%s\t%s\t%s\t%s\n' "$c" "$add" "${s:-not in the list}" "$g" "${d:-}" | tee -a "$OUT/mistakes.tsv"
+  if [ $# -gt 0 ]; then d=$(own_words "$@"); fi
+  case $s in *Failed*) HOME=$H timeout 60 "$CLAUDE" --debug-file "$OUT/raw/$NAME-debug.txt" mcp list </dev/null >"$OUT/raw/$NAME-debug-screen.txt" 2>&1
+    e=$(grep -hiE "stderr|$SERVER.*(error|fail)" "$OUT/raw/$NAME-debug.txt" 2>/dev/null | sed -E 's/^[0-9TZ:. -]+//' | head -4 | clean 420); e=${e:-nothing about it};; *) e="";; esac
+  printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$c" "$add" "${s:-not in the list}" "$g" "${d:-}" "$e" | tee -a "$OUT/mistakes.tsv"
 }
 N24=$W/node24/bin:$BASE
 mistake no-dashes "$N24" memory -- memory npx -y $MEMORY
@@ -131,6 +136,9 @@ mistake folder-is-not-a-repo "$W/uv:$BASE" git -- git -- uvx $GIT --repository "
 mistake old-guide-github "$N24" github -- github -e GITHUB_PERSONAL_ACCESS_TOKEN=made-up -- npx -y $M/server-github@2025.4.8
 mistake old-guide-puppeteer "$N24" puppeteer -- puppeteer -e PUPPETEER_SKIP_DOWNLOAD=true -- npx -y $M/server-puppeteer@2025.5.12
 mistake old-guide-brave-no-key "$N24" brave -- brave -- npx -y $M/server-brave-search@0.6.2
+SERVER=filesystem; newcase x-folder-missing-in-command "$N24"
+row "filesystem added without a folder says Connected. And a call?" "$(call mcp__filesystem__list_directory "{\"path\":\"$W/files\"}" -nofolder)"
+{ echo "what npm says about the packages in old guides:"; for s in github puppeteer postgres brave-search slack gdrive; do echo "  server-$s: $(npm view $M/server-$s deprecated)"; done; } | tee -a "$OUT/versions.txt"
 echo; for f in servers limits memory mistakes; do echo "## $f"; column -t -s$'\t' "$OUT/$f.tsv" | cut -c1-400; done
 rm -f "$OUT"/raw/*.log.tmp
 exit $fail
