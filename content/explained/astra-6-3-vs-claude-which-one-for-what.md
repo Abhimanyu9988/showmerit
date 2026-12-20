@@ -4,6 +4,10 @@ question: Astra 6.3 or Claude, which one should I use?
 answer: For a short job where you can check the answer, start with the cheapest one. GPT-6.3 Astra and four Claude models all got our 8 jobs right, twice. If you pay per use, Astra's bill was about 12 cents, and Claude Haiku 5.5 stayed under half a cent.
 description: 'GPT-6.3 Astra and four Claude models got the same 8 short jobs, twice. All right, very different bills. Plus how to get Astra, and a free AI on 16 GB.'
 date: '2026-12-20'
+video: VWcO8hw_Paw
+video_long: true
+video_title: 'Astra 6.3 vs Claude: Same 8 Jobs, Very Different Bills'
+video_date: '2026-12-20'
 sources:
 - title: Our test, prompts and all 80 answers
   url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/gpt-6-3-astra-vs-claude-8-devops-tasks
