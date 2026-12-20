@@ -61,7 +61,18 @@ for n in 0 7; do
   run "gateway-$AFTER-$n-servers" $AFTER $n
 done
 ALWAYS=filesystem run "always-load-filesystem-7-servers" $NEW 7
-# --- 3. whole jobs: one MCP call, and ten plain commands that use no MCP server at all
+# --- 3. the way back: an administrator's settings file on this machine, while the switch stays on
+managed() { sudo mkdir -p /etc/claude-code; echo "$1" | sudo tee /etc/claude-code/managed-settings.json >/dev/null; }
+if sudo -n true 2>/dev/null && [ ! -e /etc/claude-code/managed-settings.json ]; then
+  managed '{"env":{"ENABLE_TOOL_SEARCH":"true"}}'
+  run "no-betas-managed-env-tool-search-7-servers" $NEW 7 CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1
+  managed '{"toolSearchEnabled":true}'
+  run "no-betas-managed-toolSearchEnabled-7-servers" $NEW 7 CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1
+  managed '{"env":{"ENABLE_TOOL_SEARCH":"true","CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS":"1"}}'
+  run "both-in-managed-env-7-servers" $NEW 7
+  sudo rm /etc/claude-code/managed-settings.json
+fi
+# --- 4. whole jobs: one MCP call, and ten plain commands that use no MCP server at all
 FACT='{"entities":[{"name":"Abhi","entityType":"person","observations":["drinks black coffee"]}]}'
 STEPS="[[\"ToolSearch\",{\"query\":\"select:mcp__memory__create_entities\",\"max_results\":5}],[\"mcp__memory__create_entities\",$FACT]]" run job-one-mcp-call-default $NEW 7
 grep -q "black coffee" "$W/memory.jsonl" || { echo "the memory server wrote nothing (default)"; fail=1; }
