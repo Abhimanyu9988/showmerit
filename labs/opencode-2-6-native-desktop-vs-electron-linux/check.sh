@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# OpenCode 2.5.1 (the last Electron desktop app) against 2.6.4 (the native one) on Linux: installer size, installed
+# OpenCode 2.5.1 (the last Electron desktop app) against 2.6.6 (the native one, newest on 20 Dec 2026) on Linux: installer size, installed
 # size, whether the .deb opens a window on a clean system, memory of every process the app starts, and whether that
 # memory grows while nobody touches it. No model key, no sign-in, no prompt is sent. Needs an Ubuntu machine you can
 # throw away, with sudo, Docker, curl, jq and python3. A GitHub runner has no graphics card, so the window is drawn by
@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 OUT=${OUT:-evidence/local}; mkdir -p "$OUT/shots"; OUT=$(cd "$OUT" && pwd)
-OLD=${OLD:-2.5.1}; NEW=${NEW:-2.6.4}; REPO=anomalyco/opencode; ROUNDS=${ROUNDS:-3}; WAIT=${WAIT:-60}; IDLE=${IDLE:-180}
+OLD=${OLD:-2.5.1}; NEW=${NEW:-2.6.6}; REPO=anomalyco/opencode; ROUNDS=${ROUNDS:-3}; WAIT=${WAIT:-60}; IDLE=${IDLE:-180}
 W=$(mktemp -d); chmod 755 "$W"; R=$OUT/results.tsv; M=$OUT/measured.tsv; : >"$R"; : >"$M"; : >"$OUT/clean-system.txt"
 exec > >(tee "$OUT/run.log") 2>&1
 row() { printf '%s\t%s\t%s\n' "$1" "$2" "$3" | tee -a "$R"; }      # must be the same in both runs
@@ -122,6 +122,7 @@ for v in $OLD $NEW; do
     read -r n a s c1 p < <(total "$tag")
     mea "v$v round $i" processes "$n"; mea "v$v round $i" window_pss_mb "$a"; mea "v$v round $i" server_pss_mb "$s"; mea "v$v round $i" all_pss_mb "$((a+s))"; mea "v$v round $i" window_private_mb "$p"
     sudo python3 "$W/tree.py" "$tag" list "$W" | tee "$OUT/processes-$v-round$i.txt" || true
+    if [ "$i" = 1 ]; then { echo "\$ ps -eo rss,comm | awk '/opencode/ {print int(\$1/1024) \" MB  \" \$2}'"; ps -eo rss,comm | awk '/opencode/ {print int($1/1024) " MB  " $2}'; } | tee "$OUT/reader-ps-$v.txt"; fi
     sleep 20; read -r _ _ _ c2 _ < <(total "$tag"); mea "v$v round $i" idle_cpu_percent_of_one_core "$(python3 -c "print(round(($c2-$c1)/20,1))")"
     if [ "$i" = "$ROUNDS" ]; then sleep "$IDLE"; read -r _ a2 s2 _ _ < <(total "$tag"); mea "v$v round $i" "window_pss_mb_after_$((20+IDLE))_more_seconds" "$a2"; mea "v$v round $i" "server_pss_mb_after_$((20+IDLE))_more_seconds" "$s2"; fi
     mea "v$v round $i" written_to_home_mb "$(du -sm "$h" | cut -f1)"
