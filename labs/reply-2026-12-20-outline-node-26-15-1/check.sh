@@ -11,7 +11,7 @@ date -u +"start %FT%TZ"; docker version -f 'docker {{.Server.Version}}'; docker 
 row() { printf '%s\t%s\t%s\n' "$1" "$2" "$3" | tee -a "$R"; }
 pull() { local t; for t in 1 2 3 4 5; do docker pull -q "$1" >/dev/null && break; [ $t = 5 ] && exit 1; sleep $((t*10)); done
   docker image inspect -f "$1 {{index .RepoDigests 0}} created {{.Created}}" "$1" | tee -a "$OUT/images.txt"; }
-W=$(mktemp -d); cd "$W"; export COMPOSE_PROJECT_NAME=outline-lab
+W=$(mktemp -d); cd "$W"; export COMPOSE_PROJECT_NAME=outline-lab IMG=outlinewiki/outline:1.13.0
 trap 'docker compose down -v >/dev/null 2>&1 || true' EXIT
 
 echo "== 1. What the published tags have today"
@@ -67,7 +67,7 @@ Y
 export S1=$(openssl rand -hex 32) S2=$(openssl rand -hex 32)
 B=http://localhost:3000
 api() { curl -sS --max-time 60 -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d "$2" "$B/api/$1"; }
-up() { IMG=$1 docker compose --progress quiet up -d >/dev/null
+up() { IMG=$1 docker compose --progress quiet up -d ${BUILD:-} >/dev/null
   for _ in $(seq 100); do [ "$(curl -s --max-time 5 $B/_health || true)" = OK ] && break; sleep 3; done
   row "$2" health "$(curl -s --max-time 5 $B/_health || echo none)"
   row "$2" node_of_running_server "$(docker compose exec -T outline node -e 'const fs=require("fs");for(const p of fs.readdirSync("/proc").filter(x=>/^\d+$/.test(x))){try{const c=fs.readFileSync("/proc/"+p+"/cmdline","utf8");if(c.includes("build/server/index.js")){console.log(require("child_process").execFileSync("/proc/"+p+"/exe",["-p","process.version"]).toString().trim());break}}catch(e){}}')"
@@ -81,12 +81,17 @@ TOKEN=$(awk '$6=="accessToken"{print $7}' jar); [ -n "$TOKEN" ] || { echo "no se
 COL=$(api collections.create '{"name":"Lab"}' | jq -r .data.id)
 DOC=$(api documents.create "{\"title\":\"Before the swap\",\"text\":\"a walrus\",\"collectionId\":\"$COL\",\"publish\":true}" | jq -r .data.id)
 look "published, running"
-up $P "patched, same data"
+echo "-- the way a reader would do it: Dockerfile next to the compose file, build: . instead of image:"
+row "$P" NODE_VERSION_env "$(docker image inspect -f '{{range .Config.Env}}{{println .}}{{end}}' $P | grep ^NODE_VERSION)"
+cp docker-compose.yml image.yml; sed -i 's|^    image: ${IMG}|    build: .|' docker-compose.yml; grep -n 'build: .' docker-compose.yml
+BUILD=--build up $P "patched, same data"
 look "patched, same data"
+row "patched, same data" node_v_in_container "$(docker compose exec -T outline node -v)"
+row "patched, same data" old_document_count "$(api documents.list '{}' | jq -r '.data|length')"
 D2=$(api documents.create "{\"title\":\"After the swap\",\"text\":\"second\",\"collectionId\":\"$COL\",\"publish\":true}" | jq -r '.data.title // .error'); row "patched, same data" new_document "$D2"
 sleep 75; row "patched, same data" docker_health "$(docker inspect -f '{{.State.Health.Status}}' "$(docker compose ps -q outline)")"
 row "patched, same data" restarts "$(docker inspect -f '{{.RestartCount}}' "$(docker compose ps -q outline)")"
 docker compose logs --no-color outline >o.log 2>&1 || true
 row "patched, same data" error_lines_in_log "$(grep -ciE '"level":"error"|unhandled|ERR_DLOPEN' o.log || true)"; grep -iE '"level":"error"|unhandled|ERR_DLOPEN' o.log | head -5 | cut -c1-300 || true
-up outlinewiki/outline:1.13.0 "back to published"; look "back to published"
+cp image.yml docker-compose.yml; up outlinewiki/outline:1.13.0 "back to published"; look "back to published"
 date -u +"end %FT%TZ"; sha256sum "$R"
