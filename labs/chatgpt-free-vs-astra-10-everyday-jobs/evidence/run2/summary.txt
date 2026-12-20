@@ -1,0 +1,17 @@
+              right  cost $   seconds (all)
+luna-quick    13/20  0.0009  16.5   effort none  served gpt-6-luna
+luna-thinking 20/20  0.0031  43.1   effort medium  served gpt-6-luna
+sol           20/20  0.0317  39.0   effort medium  served gpt-6.2-sol
+astra         20/20  0.1206  44.1   effort medium  served gpt-6.3-astra
+
+job            luna-quick  luna-thinking            sol          astra
+bill                   WW             RR             RR             RR
+cancel                 RR             RR             RR             RR
+call                   RR             RR             RR             RR
+message                WW             RR             RR             RR
+chat                   RR             RR             RR             RR
+guests                 RR             RR             RR             RR
+recipe                 RR             RR             RR             RR
+spending               WW             RR             RR             RR
+phone                  RR             RR             RR             RR
+seating                WR             RR             RR             RR

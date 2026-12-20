@@ -1,0 +1,98 @@
+start 2026-12-20T04:25:02+00:00  run 50580603239
+luna-quick    bill      1 WRONG    0.9s     34 tok  wrong: ['Ana', 'Ben']
+luna-quick    cancel    1 RIGHT    0.6s     16 tok  2027-02-23
+sol           bill      1 RIGHT    1.7s    105 tok  all right
+luna-thinking bill      1 RIGHT    2.1s    194 tok  all right
+luna-quick    call      1 RIGHT    0.6s     13 tok  11:30
+astra         bill      1 RIGHT    2.2s     86 tok  all right
+sol           cancel    1 RIGHT    1.4s     55 tok  2027-02-23
+luna-thinking cancel    1 RIGHT    1.1s     80 tok  2027-02-23
+luna-quick    message   1 WRONG    1.2s     63 tok  41 words, not 40; has an exclamation mark
+astra         cancel    1 RIGHT    1.3s     38 tok  2027-02-23
+luna-quick    chat      1 RIGHT    0.6s     29 tok  all right
+sol           call      1 RIGHT    1.2s     45 tok  11:30
+luna-thinking call      1 RIGHT    1.4s    101 tok  11:30
+astra         call      1 RIGHT    1.4s     35 tok  11:30
+luna-quick    guests    1 RIGHT    1.1s    101 tok  all right
+luna-quick    recipe    1 RIGHT    0.8s     45 tok  all right
+luna-quick    spending  1 WRONG    0.7s     40 tok  wrong: ['food', 'fun']
+luna-quick    phone     1 RIGHT    0.7s     27 tok  all right
+astra         message   1 RIGHT    2.8s    145 tok  40 words
+sol           message   1 RIGHT    3.3s    224 tok  40 words
+luna-quick    seating   1 WRONG    0.9s     23 tok  Chloe, Aunt May, Finn, Bob, Dan, Emma
+sol           chat      1 RIGHT    1.1s     43 tok  all right
+luna-quick    bill      2 WRONG    0.7s     34 tok  wrong: ['Ana', 'Ben']
+astra         chat      1 RIGHT    1.3s     29 tok  all right
+luna-quick    cancel    2 RIGHT    0.7s     16 tok  2027-02-23
+luna-thinking message   1 RIGHT    5.7s    900 tok  40 words
+sol           guests    1 RIGHT    1.7s    101 tok  all right
+luna-quick    call      2 RIGHT    1.0s     13 tok  11:30
+luna-thinking chat      1 RIGHT    0.9s     62 tok  all right
+luna-quick    message   2 WRONG    1.0s     60 tok  has an exclamation mark
+astra         guests    1 RIGHT    2.7s    130 tok  all right
+sol           recipe    1 RIGHT    1.3s     63 tok  all right
+luna-quick    chat      2 RIGHT    1.3s     29 tok  all right
+astra         recipe    1 RIGHT    1.4s     45 tok  all right
+luna-thinking guests    1 RIGHT    1.8s    229 tok  all right
+luna-quick    guests    2 RIGHT    1.0s    101 tok  all right
+luna-thinking recipe    1 RIGHT    1.5s    105 tok  all right
+luna-quick    recipe    2 RIGHT    0.9s     45 tok  all right
+luna-quick    spending  2 WRONG    0.7s     40 tok  wrong: ['food', 'fun']
+luna-quick    phone     2 RIGHT    0.6s     27 tok  all right
+luna-quick    seating   2 WRONG    0.7s     23 tok  Chloe, Dan, Finn, Emma, Aunt May, Bob
+sol           spending  1 RIGHT    5.5s    419 tok  all right
+astra         spending  1 RIGHT    5.2s    394 tok  all right
+sol           phone     1 RIGHT    1.4s     53 tok  all right
+astra         phone     1 RIGHT    1.5s     27 tok  all right
+sol           seating   1 RIGHT    1.2s     53 tok  Aunt May, Bob, Finn, Chloe, Dan, Emma
+luna-thinking spending  1 RIGHT    5.5s    827 tok  all right
+luna-thinking phone     1 RIGHT    0.8s     77 tok  all right
+astra         seating   1 RIGHT    1.6s     48 tok  Aunt May, Bob, Finn, Chloe, Dan, Emma
+sol           bill      2 RIGHT    1.6s     90 tok  all right
+luna-thinking seating   1 RIGHT    1.6s    189 tok  Aunt May, Bob, Finn, Chloe, Dan, Emma
+sol           cancel    2 RIGHT    1.1s     37 tok  2027-02-23
+astra         bill      2 RIGHT    2.0s     86 tok  all right
+sol           call      2 RIGHT    1.3s     44 tok  11:30
+luna-thinking bill      2 RIGHT    1.8s    182 tok  all right
+astra         cancel    2 RIGHT    1.4s     38 tok  2027-02-23
+luna-thinking cancel    2 RIGHT    0.7s     58 tok  2027-02-23
+luna-thinking call      2 RIGHT    1.0s     87 tok  11:30
+astra         call      2 RIGHT    1.8s     36 tok  11:30
+sol           message   2 RIGHT    2.9s    191 tok  40 words
+sol           chat      2 RIGHT    1.1s     30 tok  all right
+luna-thinking message   2 RIGHT    2.6s    388 tok  40 words
+astra         message   2 RIGHT    2.6s    145 tok  40 words
+luna-thinking chat      2 RIGHT    1.0s     81 tok  all right
+sol           guests    2 RIGHT    1.8s    101 tok  all right
+astra         chat      2 RIGHT    1.4s     29 tok  all right
+sol           recipe    2 RIGHT    1.4s     63 tok  all right
+luna-thinking guests    2 RIGHT    1.8s    233 tok  all right
+luna-thinking recipe    2 RIGHT    1.3s    110 tok  all right
+astra         guests    2 RIGHT    2.4s    131 tok  all right
+astra         recipe    2 RIGHT    1.7s     45 tok  all right
+sol           spending  2 RIGHT    5.6s    418 tok  all right
+sol           phone     2 RIGHT    1.0s     28 tok  all right
+luna-thinking spending  2 WRONG    5.2s    851 tok  wrong: ['food']
+luna-thinking phone     2 RIGHT    0.9s     87 tok  all right
+sol           seating   2 RIGHT    1.2s     54 tok  Aunt May, Bob, Finn, Chloe, Dan, Emma
+astra         spending  2 RIGHT    5.6s    405 tok  all right
+luna-thinking seating   2 RIGHT    2.1s    255 tok  Aunt May, Bob, Finn, Chloe, Dan, Emma
+astra         phone     2 RIGHT    1.6s     27 tok  all right
+astra         seating   2 RIGHT    1.8s     53 tok  Aunt May, Bob, Finn, Chloe, Dan, Emma
+              right  cost $   seconds (all)
+luna-quick    12/20  0.0009  16.7   effort none  served gpt-6-luna
+luna-thinking 19/20  0.0031  40.8   effort medium  served gpt-6-luna
+sol           20/20  0.0328  38.8   effort medium  served gpt-6.2-sol
+astra         20/20  0.1213  43.7   effort medium  served gpt-6.3-astra
+
+job            luna-quick  luna-thinking            sol          astra
+bill                   WW             RR             RR             RR
+cancel                 RR             RR             RR             RR
+call                   RR             RR             RR             RR
+message                WW             RR             RR             RR
+chat                   RR             RR             RR             RR
+guests                 RR             RR             RR             RR
+recipe                 RR             RR             RR             RR
+spending               WW             RW             RR             RR
+phone                  RR             RR             RR             RR
+seating                WW             RR             RR             RR

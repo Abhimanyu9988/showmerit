@@ -1,0 +1,24 @@
+<answer>
+Anna Novak
+Ben Dubois
+Carla Garcia
+David Rossi
+Eva Peeters
+Farid Smith
+Grace Rossi
+Hugo Dubois
+Ines Dubois
+Jonas Peeters
+Kim Dubois
+Lena Garcia
+Marco Dubois
+Nina Novak
+Omar Peeters
+Paula Khan
+Quentin Smith
+Rosa Garcia
+Sven Rossi
+Tara Peeters
+Umar Dubois
+Vera Garcia
+</answer>

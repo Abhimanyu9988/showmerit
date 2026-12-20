@@ -1,11 +1,6 @@
 ---
 title: 'AWS Emulator in Docker Compose: Why https://aws:9297 Fails, What Works'
-description: Run AWS Emulator as its own Docker Compose service, and a test container can't call it at https://aws:9297
-  with certificate checks on.
-  I ran five setups on AWS Emulator 1.0.1166, the same 15 checks in each (a health check, then S3 and SQS calls with AWS
-  CLI v2 and again with boto3), on two GitHub runners.
-  The default start listens on 127.0.0.1 only; --bind 0.0.0.0 gets past that but the certificate has no name for aws.
-  network_mode service:aws passed 15 of 15 with certificate checks on; a socat front passed 15 of 15 over plain HTTP.
+description: 'SSL validation failed on https://aws:9297, AWS Emulator in Docker Compose. With network_mode: "service:aws", https://127.0.0.1:9297 worked, checks on.'
 date: '2026-12-15'
 linkedin_date: '2026-12-15'
 author: Abhimanyu Bajaj
@@ -67,7 +62,7 @@ reasons in a row.** By default the emulator listens on 127.0.0.1 only, so nothin
 hostname check. Putting the test container in the emulator's network namespace passed 15 of 15 with certificate checks
 on. The socat front from the issue also passed 15 of 15, over plain HTTP between the containers.
 
-*Updated 19 December 2026: tried it again on 1.0.1320 and `https://aws:9297` [still fails](https://github.com/Abhimanyu9988/showmerit/actions/runs/50428256358) with certificate checks on, so keep `network_mode: "service:aws"`. If you're here because of `aws_s3_bucket` in Terraform, that's [a different article](https://showmerit.com/abhimanyu/articles/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/).*
+*Updated 20 December 2026: tried it again on 1.0.1336 and `https://aws:9297` [still fails](https://github.com/Abhimanyu9988/showmerit/actions/runs/50602813597) with certificate checks on, so keep `network_mode: "service:aws"`. If you're here because of `aws_s3_bucket` in Terraform, that's [a different article](https://showmerit.com/abhimanyu/articles/terraform-aws-s3-bucket-on-aws-emulator-6-22-vs-6-23/).*
 
 **TL;DR**
 - **Default start:** `https://aws:9297` → 0 of 15. `Could not connect to the endpoint URL`; the emulator listens on
@@ -81,8 +76,6 @@ on. The socat front from the issue also passed 15 of 15, over plain HTTP between
 - **The CA certificate changed on a restart** of the emulator container, even on the same volume.
 - **Setup:** AWS Emulator **1.0.1166** (released 9 Dec 2026), AWS CLI **2.38.0**, boto3 **1.42.97**, Amazon Linux 2023
   images, Docker Compose, two GitHub runners, same results on both.
-
-New to this? Here's a one-minute explainer first: **[What is localhost? (YouTube Short)](https://youtube.com/shorts/p6rbugMof5U)**.
 
 ## Which setup to use on 1.0.1166
 
@@ -238,7 +231,7 @@ In the lab, the test service also waits for the emulator's health check, uses th
 - Other SDKs (Java's trust store, Go, JavaScript) and Testcontainers. Only `curl`, AWS CLI v2 and boto3.
 - Services other than S3 and SQS.
 - GitHub Actions service containers and Kubernetes sidecars, which the issue groups with Compose.
-- Emulator versions other than 1.0.1166, 1.0.1299 and 1.0.1320, macOS and ARM64.
+- Emulator versions other than 1.0.1166, 1.0.1299, 1.0.1320 and 1.0.1336, macOS and ARM64.
 - A reverse proxy other than socat, and a proxy that terminates TLS with its own certificate for `aws`.
 
 ## Every file in this lab

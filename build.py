@@ -76,23 +76,27 @@ VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 
 
 def load_explained():
-    """Plain-language "What is X?" pages, one per Explained Simply video (content/explained/<slug>.md)."""
+    """Plain-language answer pages (content/explained/<slug>.md). `video` is optional; `video_long: true` for a 16:9 video."""
     pages = []
     for path in sorted((ROOT / "content" / "explained").glob("*.md")):
         post = frontmatter.load(path)
-        if not VIDEO_ID.fullmatch(str(post.get("video", ""))):
+        if post.get("video") and not VIDEO_ID.fullmatch(str(post["video"])):
             raise SystemExit(f"{path.name}: video must be a YouTube video id")
         if any(not str(src.get("url", "")).startswith("https://") for src in post.get("sources", [])):
             raise SystemExit(f"{path.name}: every source needs an https:// link")
-        body = markdown.markdown(post.content, extensions=["sane_lists", "toc"])
+        body = markdown.markdown(post.content, extensions=["tables", "sane_lists", "toc"])
         pages.append({**post.metadata, "slug": path.stem, "body": body, "source": post.content, "date": str(post["date"]),
-                      "video_date": str(post["video_date"]), "url": f"/explained/{path.stem}/"})
+                      "video_date": str(post.get("video_date", "")), "url": f"/explained/{path.stem}/"})
     return sorted(pages, key=lambda x: x["question"].lower())
 
 
-def video_html(vid, title):
+def watch_url(vid, long=False):
+    return f"https://www.youtube.com/watch?v={vid}" if long else f"https://www.youtube.com/shorts/{vid}"
+
+
+def video_html(vid, title, long=False):
     """A click-to-play YouTube player: only a thumbnail image (sent without a referrer) until the reader clicks, then a youtube-nocookie player."""
-    return (f'<figure class="video"><a class="play" href="https://www.youtube.com/shorts/{vid}" data-video="{vid}" '
+    return (f'<figure class="video{" wide" if long else ""}"><a class="play" href="{watch_url(vid, long)}" data-video="{vid}" '
             f'aria-label="Play the video: {e(title)}"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" '
             f'width="480" height="360" loading="lazy" referrerpolicy="no-referrer"><span>Play the video</span></a>'
             f'<figcaption>{e(title)} (ShowMerit Labs on YouTube)</figcaption></figure>')
@@ -104,10 +108,10 @@ def upload_time(day):
     return datetime.datetime(d.year, d.month, d.day, tzinfo=ZoneInfo("Europe/Brussels")).isoformat()
 
 
-def video_schema(vid, title, description, uploaded):
+def video_schema(vid, title, description, uploaded, long=False):
     return {"@type": "VideoObject", "name": title, "description": description,
             "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "uploadDate": upload_time(uploaded),
-            "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "url": f"https://www.youtube.com/shorts/{vid}",
+            "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "url": watch_url(vid, long),
             "publisher": {"@id": f"{SITE}/#org"}}
 
 def load_rechecks():
@@ -733,7 +737,7 @@ def home(profile, articles, explained, verified, findings, issues=()):
         used |= {a["slug"] for a in picks}
         topics += f'<section class="topic wrap" id="{name.lower()}"><h2>{name}</h2><ul class="cards">{"".join(map(card, picks))}</ul></section>\n'
     videos = "".join(f'<li class="card"><a href="{x["url"]}"><span class="pic"><img src="https://i.ytimg.com/vi/{x["video"]}/hqdefault.jpg" alt="" width="480" height="360" '
-                     f'loading="lazy" referrerpolicy="no-referrer"></span><span class="words"><b>{e(x["question"])}</b><small>Video and short answer</small></span></a></li>' for x in explained[:4])
+                     f'loading="lazy" referrerpolicy="no-referrer"></span><span class="words"><b>{e(x["question"])}</b><small>Video and short answer</small></span></a></li>' for x in [x for x in explained if x.get("video")][:4])
     content = f"""<main>
 <section class="top"><div class="wrap"><h1>Enough with outdated docs.</h1>
 <p>We run every guide in a real lab and show you the run.</p>
@@ -814,7 +818,7 @@ def follow(profile):
     ways.append('<a href="/feed.xml">RSS feed</a>')
     join = (f'<p class="follow join-cta"><b>Join the team:</b> hear first when a lab we proved breaks on a newer version, and tell us what to test next. '
             f'<a class="button" href="/join/">Join the team</a></p>') if JOIN else ""
-    youtube = (f'<p class="follow yt-cta"><b>New tech, explained simply:</b> short videos with Cherry, Aru and Tanu. '
+    youtube = (f'<p class="follow yt-cta"><b>AI tools, tested:</b> we run the test first, then make the video. '
                f'<a class="button" href="{YOUTUBE_SUB}">Subscribe on YouTube</a></p>')
     return f'<p class="follow">Get the next lab-tested article: {" · ".join(ways)}</p>{youtube}{join}'
 
@@ -825,11 +829,11 @@ def explained_row(x):
 
 def explained_index(explained):
     content = f"""<main><section class="person wrap"><h1>Explained simply</h1>
-<p>Short answers to tech questions, each with a one-minute video. Where we ran a lab on the topic, the page links it.</p></section>
+<p>Short answers to tech questions, some with a video. Where we ran a lab on the topic, the page links it.</p></section>
 <section class="wrap"><ul class="ledger">{''.join(explained_row(x) for x in explained)}</ul>
 <p class="follow yt-cta"><b>Watch them all on YouTube:</b> <a class="button" href="{YOUTUBE_SUB}">Subscribe on YouTube</a></p></section></main>"""
-    return page("Tech explained simply: short answers with a one-minute video", "Short answers to tech questions like "
-                + " ".join(x["question"] for x in explained[:3]) + " Each comes with a one-minute video and its sources.",
+    return page("Tech explained simply: short answers with sources", "Short answers to tech questions like "
+                + " ".join(x["question"] for x in explained[:3]) + " Each comes with its sources.",
                 "/explained/", content, schema={"@context": "https://schema.org", "@type": "CollectionPage", "name": "Explained simply",
                 "url": SITE + "/explained/", "publisher": ORG,
                 "hasPart": [{"@type": "WebPage", "name": x["question"], "url": SITE + x["url"]} for x in explained]})
@@ -843,7 +847,7 @@ def explained_page(profile, x, by_slug):
     content = f"""<main><section class="head"><div class="wrap">
 <div><h1>{e(x['question'])}</h1><p class="desc answer">{e(x['answer'])}</p></div>
 <div class="ticket"><b><a href="/explained/">Explained simply</a></b><span>Updated {full(x['date'])}</span></div></div></section>
-<article class="prose wrap">{video_html(x['video'], x['video_title'])}{x['body']}
+<article class="prose wrap">{video_html(x['video'], x['video_title'], x.get('video_long')) if x.get('video') else ''}{x['body']}
 <h2>Sources</h2><ul class="sources">{sources}</ul></article>
 {labs}<section class="next wrap"><p class="more"><a href="/explained/">More tech explained simply</a></p>{follow(profile)}</section></main>
 <script src="/video.js" defer></script>"""
@@ -854,8 +858,8 @@ def explained_page(profile, x, by_slug):
         {"@type": "ListItem", "position": 1, "name": "ShowMerit", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "Explained", "item": SITE + "/explained/"},
         {"@type": "ListItem", "position": 3, "name": x["question"], "item": SITE + x["url"]}]}
-    video = video_schema(x["video"], x["video_title"], x["answer"], x["video_date"])
-    graph = [web, crumbs, video] + ([faq(x["body"])] if faq(x["body"]) else [])
+    video = [video_schema(x["video"], x["video_title"], x["answer"], x["video_date"], x.get("video_long"))] if x.get("video") else []
+    graph = [web, crumbs] + video + ([faq(x["body"])] if faq(x["body"]) else [])
     return page(x["title"], x["description"], x["url"], content, schema={"@context": "https://schema.org", "@graph": graph})
 
 GATES_PATH = "/tools/kubernetes-1-38-feature-gates/"
@@ -1039,7 +1043,7 @@ def main():
     for x in explained:
         write(x["url"], explained_page(profile, x, by_slug))
         write(x["url"] + "explained.md", f"# {x['question']}\n\n{x['answer']}\n\nShowMerit. Updated {x['date']}. Page: {SITE}{x['url']}\n"
-              f"Video: https://www.youtube.com/shorts/{x['video']}\n\n{x['source']}\n\n## Sources\n\n"
+              + (f"Video: {watch_url(x['video'], x.get('video_long'))}\n\n" if x.get("video") else "\n") + f"{x['source']}\n\n## Sources\n\n"
               + "".join(f"- [{src['title']}]({src['url']})\n" for src in x.get("sources", [])))
     gates = load_gates()
     write(GATES_PATH, gates_page(gates))
