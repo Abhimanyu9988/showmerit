@@ -1,0 +1,5 @@
+file	question	ended	checked	first_word_s	answer_starts_s	all_s	tokens	tok_s	words_thinking	words_answer
+UD-Q4_K_XL	pod	stop	-	64.0	249.3	306.1	402	1.64	176	75
+UD-Q4_K_XL	cron	stop	correct	30.9	124.4	139.2	178	1.61	71	5
+UD-Q4_K_XL	regex	stop	correct	32.3	162.7	182.0	245	1.61	100	1
+UD-IQ2_XXS	pod	cut off at the time limit	-	52.5	-	240.8	115	0.61	93	0
