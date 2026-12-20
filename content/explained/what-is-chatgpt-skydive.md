@@ -1,17 +1,17 @@
 ---
-title: 'What Is ChatGPT Skydive? The AI That Uses Your Mac, Explained Simply'
+title: 'What Is ChatGPT Skydive? The AI That Uses Your Computer, Explained Simply'
 question: What is ChatGPT Skydive?
-answer: Skydive is a part of the ChatGPT app for Mac that uses your computer for you. You say or type what you want, it looks at your screen, and it clicks and types while you watch. OpenAI launched it on 14 December 2026.
-description: 'What is ChatGPT Skydive? In plain words: what it does on your Mac, which plans have it, what OpenAI keeps from your screen, how to stop it, and what happens when your hours run out.'
-date: '2026-12-18'
+answer: Skydive is a part of the ChatGPT app that uses your computer for you. Say or type what you want done, and it looks at your screen, then clicks and types while you watch. It came out on the Mac on 14 December 2026, and since 18 December it's on Windows too.
+description: 'ChatGPT Skydive clicks and types on your computer for you. It''s on Windows and Mac. Which plans have it, who can try it free, and how to stop it.'
+date: '2026-12-20'
 video: HtnO9MdO0qc
 video_title: What is ChatGPT Skydive? Explained Simply
 video_date: '2026-12-18'
 sources:
 - title: OpenAI, "Meet Skydive"
   url: https://openai.com/index/meet-skydive/
-- title: OpenAI Help Center, "Using Skydive on your Mac"
-  url: https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac
+- title: OpenAI Help Center, "Using Skydive on Mac and Windows"
+  url: https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows
 related:
 - claude-fable-5-2-vs-opus-sonnet-haiku-8-devops-tasks
 ---
@@ -20,9 +20,25 @@ related:
 
 Say you have a chart on a slide. You can tell Skydive, "Turn this into a bar chart and move the legend below it," and it does the clicking. You can change your mind halfway. If you'd rather learn it yourself, ask where a setting is and it can point to it on your screen. Both are OpenAI's own examples. We haven't tested Skydive ourselves.
 
+## Is ChatGPT Skydive on Windows?
+
+Yes. It's in the ChatGPT desktop app, so open that and select Skydive. OpenAI's help page doesn't say which version of Windows you need. For a Mac it does: macOS 26 or later.
+
+Our video on this page is from 18 December, so it still says no to Windows and to Plus.
+
+## Who can use ChatGPT Skydive?
+
+That depends on what you pay for and where you live.
+
+Pro plans have it, except in the European Economic Area, the UK and Switzerland. Business Premium seats have it wherever ChatGPT is available.
+
+Plus and Business Standard don't normally come with it, but both can try it free until 2 January 2027, 10 a.m. Pacific time. That's up to 60 minutes a week at Default speed. Plus is left out in the same places as Pro, while Business Standard gets the free minutes anywhere ChatGPT Business is available.
+
+No Skydive at the bottom of the sidebar? OpenAI says the free offer is rolling out gradually, so you may have to wait for it. Update the ChatGPT app first, then quit it and open it again.
+
 ## Can ChatGPT Skydive see everything on my screen?
 
-It can see what you can see on your screen at that moment, once you give it permission in your Mac's settings. It can hear you only when it's on and listening. So close anything private before you start.
+It sees what you see on your screen at that moment. So close anything private before you start. On a Mac, it can't do that until you've allowed it in the settings. And it can hear you only when it's on and listening.
 
 ## Does OpenAI save my screen?
 
@@ -30,11 +46,7 @@ OpenAI says it doesn't save images or video of your screen, or the sound from yo
 
 ## How do I stop Skydive?
 
-Click Stop, or press Esc twice within a second. Moving your mouse or typing can pause it, but OpenAI says some actions may continue, so Stop is the safer one. Skydive is also made to pause for a few seconds and ask you to review before certain actions, like sending a message or deleting files for good.
-
-## Who can use ChatGPT Skydive?
-
-You need a Mac with macOS 26 or later. It comes with the ChatGPT Pro plans, but not yet in the European Economic Area, the UK or Switzerland. Business Premium seats have it wherever ChatGPT is available. It isn't included with ChatGPT Plus or a Business Standard seat. OpenAI says it's working on Windows.
+Use the Stop button. On a Mac there's also a shortcut, Esc twice within a second. Moving the mouse or typing can pause it, but OpenAI says some actions may continue. Skydive is also made to pause for a few seconds and ask you to review before certain actions, like sending a message or deleting files for good.
 
 ## How long can I use it?
 
