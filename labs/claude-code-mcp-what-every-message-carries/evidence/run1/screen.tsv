@@ -21,6 +21,9 @@ gateway-refuses-7-servers	exit 0	done
 gateway-2.1.303-7-servers	exit 0	done 
 gateway-2.1.304-7-servers	exit 0	done 
 always-load-filesystem-7-servers	exit 0	done 
+no-betas-managed-env-tool-search-7-servers	exit 0	done 
+no-betas-managed-toolSearchEnabled-7-servers	exit 0	done 
+both-in-managed-env-7-servers	exit 0	done 
 job-one-mcp-call-default	exit 0	done 
 job-one-mcp-call-tool-search-off	exit 0	done 
 job-ten-commands-default-0-servers	exit 0	done 
