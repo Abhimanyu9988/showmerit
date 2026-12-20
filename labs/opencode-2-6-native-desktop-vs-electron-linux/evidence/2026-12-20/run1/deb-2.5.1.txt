@@ -1,0 +1,20 @@
+ new Debian package, version 2.0.
+ size 261722760 bytes: control archive=4908 bytes.
+     392 bytes,    14 lines      control
+    7331 bytes,    98 lines      md5sums
+    2951 bytes,    57 lines   *  postinst             #!/bin/bash
+    1119 bytes,    26 lines   *  postrm               #!/bin/bash
+ Package: opencode
+ Version: 2.5.1
+ License: MIT
+ Vendor: OpenCode <hello@opencode.ai>
+ Architecture: amd64
+ Maintainer: OpenCode <hello@opencode.ai>
+ Installed-Size: 807871
+ Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0
+ Recommends: libappindicator3-1
+ Section: default
+ Priority: optional
+ Homepage: https://opencode.ai
+ Description: 
+  .

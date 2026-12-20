@@ -1,0 +1,1 @@
+run_id=50626336970, 20 Dec 2026, two GitHub runners. Both results.tsv are identical. The full-size window pictures are in the run's artifacts.

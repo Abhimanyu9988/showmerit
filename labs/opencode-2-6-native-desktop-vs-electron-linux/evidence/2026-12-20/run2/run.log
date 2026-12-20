@@ -1,0 +1,236 @@
+start 2026-12-20T12:40:13Z
+Ubuntu 26.04.1 LTS
+7.0.0-1024-azure
+4
+Mem:           15982        1320       13294          42        1710       14661
+== 1. The maker's release pages
+newest release today: v2.6.6 2026-12-20T07:28:46Z
+release v2.5.1	published	2026-12-09T20:39:51Z
+release v2.5.1	prerelease	false
+release v2.6.6	published	2026-12-20T07:28:46Z
+release v2.6.6	prerelease	false
+== 2. Download size of every desktop file, old against new
+file	old bytes	new bytes	change %
+opencode-desktop-linux-aarch64.rpm	221042789	165035259	-25.3
+opencode-desktop-linux-amd64.deb	261722760	162152848	-38.0
+opencode-desktop-linux-arm64.AppImage	328226695	193554952	-41.0
+opencode-desktop-linux-arm64.deb	251018300	148719128	-40.8
+opencode-desktop-linux-x86_64.AppImage	329089851	201751032	-38.7
+opencode-desktop-linux-x86_64.rpm	231106473	171790271	-25.7
+opencode-desktop-mac-arm64.app.tar.gz	315408188	-	-
+opencode-desktop-mac-arm64.dmg	348380860	180439125	-48.2
+opencode-desktop-mac-arm64.zip	315527741	180190336	-42.9
+opencode-desktop-mac-x64.app.tar.gz	322678491	-	-
+opencode-desktop-mac-x64.dmg	357725083	187416621	-47.6
+opencode-desktop-mac-x64.zip	322801592	187796957	-41.8
+opencode-desktop-win-arm64.exe	264489928	158663560	-40.0
+opencode-desktop-win-x64.exe	277937808	168432008	-39.4
+== 3. The Linux .deb of each: checksum, then unpacked size
+v2.5.1	deb_sha256	sha256:9c0b7bb8da25c628a7dec41779d242b0fc330a6577238e29d382eb636324d3f2
+v2.5.1	deb_bytes	261722760
+v2.5.1	unpacked_bytes	827260753
+v2.5.1	electron_files	60
+v2.5.1	deb_names_libxkbcommon-x11-0	no
+v2.6.6	deb_sha256	sha256:be39967703c866ae75b9fe7cb30be967316b3bba93a506536f5f57f13e3fc98a
+v2.6.6	deb_bytes	162152848
+v2.6.6	unpacked_bytes	481884874
+v2.6.6	electron_files	0
+v2.6.6	deb_names_libxkbcommon-x11-0	no
+== 4. A clean system on X11: does 'apt install ./file.deb' bring everything 2.6.6 needs to open a window?
+## ubuntu:24.04
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+973cd1c1109b: Pulling fs layer
+973cd1c1109b: Download complete
+88657e69aee8: Download complete
+973cd1c1109b: Pull complete
+Digest: sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18
+Status: Downloaded newer image for ubuntu:24.04
+PKG after apt install, libxkbcommon-x11-0: not installed
+RESULT after apt install: no window in 40 s
+MSG libxkbcommon-x11.so.0 could not be loaded
+LOG1 event loop: OS windowing error: failed to connect to Wayland (OS windowing error: Wayland connect failed: no Wayland compositor socket available) and X11 (OS windowing error: libxkbcommon-x11.so.0 could not be loaded; X11 needs it (Debian and Ubuntu: the libxkbcommon-x11-0 package))
+RESULT with libxkbcommon-x11-0 added: window
+LOG2 dbus-daemon[3872]: [session uid=1001 pid=3872] Successfully activated service 'org.a11y.Bus'
+LOG2 plugins: browser sleeps again (recorded at boot)
+LOG2 jobs.poll: slow window job at apps/desktop/src/plugin_host/runtime/boot/adapter.rs:629:22 took 9.84 ms (budget 0.50 ms)
+LOG2 plugins: sidecar GUI plugin sync failed: GET /api/plugin?location%5Bdirectory%5D=%2Fhome%2Fu: connection failed: Connection refused (os error 111)
+LOG2 opencode-rune: starting local OpenCode background service (pid 3928)
+RESULT with a software graphics driver added too: window
+LOG3 plugins: browser sleeps again (recorded at boot)
+LOG3 jobs.poll: slow window job at apps/desktop/src/plugin_host/runtime/boot/adapter.rs:629:22 took 6.51 ms (budget 0.50 ms)
+LOG3 plugins: sidecar GUI plugin sync failed: GET /api/plugin?location%5Bdirectory%5D=%2Fhome%2Fu: connection failed: Connection refused (os error 111)
+LOG3 net-trust: read 112 roots from the system store in 4738 us (118 total unique roots)
+LOG3 browser engine: downloading 158.0.7.71 in the background
+clean ubuntu:24.04	x11	PKG after apt install, libxkbcommon-x11-0: not installed
+clean ubuntu:24.04	x11	RESULT after apt install: no window in 40 s
+clean ubuntu:24.04	x11	MSG libxkbcommon-x11.so.0 could not be loaded
+clean ubuntu:24.04	x11	RESULT with libxkbcommon-x11-0 added: window
+clean ubuntu:24.04	x11	RESULT with a software graphics driver added too: window
+## ubuntu:26.04
+Unable to find image 'ubuntu:26.04' locally
+26.04: Pulling from library/ubuntu
+9598104fee80: Download complete
+Digest: sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+Status: Downloaded newer image for ubuntu:26.04
+PKG after apt install, libxkbcommon-x11-0: not installed
+RESULT after apt install: no window in 40 s
+MSG libxkbcommon-x11.so.0 could not be loaded
+LOG1 event loop: OS windowing error: failed to connect to Wayland (OS windowing error: Wayland connect failed: no Wayland compositor socket available) and X11 (OS windowing error: libxkbcommon-x11.so.0 could not be loaded; X11 needs it (Debian and Ubuntu: the libxkbcommon-x11-0 package))
+RESULT with libxkbcommon-x11-0 added: window
+LOG2 dbus-daemon[3868]: [session uid=1001 pid=3868 pidfd=5] Successfully activated service 'org.a11y.Bus'
+LOG2 plugins: browser sleeps again (recorded at boot)
+LOG2 jobs.poll: slow window job at apps/desktop/src/plugin_host/runtime/boot/adapter.rs:629:22 took 6.61 ms (budget 0.50 ms)
+LOG2 plugins: sidecar GUI plugin sync failed: GET /api/plugin?location%5Bdirectory%5D=%2Fhome%2Fu: connection failed: Connection refused (os error 111)
+LOG2 opencode-rune: starting local OpenCode background service (pid 3927)
+RESULT with a software graphics driver added too: window
+LOG3 plugins: browser sleeps again (recorded at boot)
+LOG3 jobs.poll: slow window job at apps/desktop/src/plugin_host/runtime/boot/adapter.rs:629:22 took 7.84 ms (budget 0.50 ms)
+LOG3 plugins: sidecar GUI plugin sync failed: GET /api/plugin?location%5Bdirectory%5D=%2Fhome%2Fu: connection failed: Connection refused (os error 111)
+LOG3 net-trust: read 112 roots from the system store in 5016 us (118 total unique roots)
+LOG3 browser engine: downloading 158.0.7.71 in the background
+clean ubuntu:26.04	x11	PKG after apt install, libxkbcommon-x11-0: not installed
+clean ubuntu:26.04	x11	RESULT after apt install: no window in 40 s
+clean ubuntu:26.04	x11	MSG libxkbcommon-x11.so.0 could not be loaded
+clean ubuntu:26.04	x11	RESULT with libxkbcommon-x11-0 added: window
+clean ubuntu:26.04	x11	RESULT with a software graphics driver added too: window
+## debian:13
+Unable to find image 'debian:13' locally
+13: Pulling from library/debian
+b0a8c25fcc4a: Pulling fs layer
+b0a8c25fcc4a: Download complete
+864b5297b46d: Download complete
+b0a8c25fcc4a: Pull complete
+Digest: sha256:a6a49c76a9f57125e5351d1fabd20e68b6ee5a0d4a2346dc95e793f240f081c9
+Status: Downloaded newer image for debian:13
+PKG after apt install, libxkbcommon-x11-0: not installed
+RESULT after apt install: no window in 40 s
+MSG libxkbcommon-x11.so.0 could not be loaded
+LOG1 rune: no GPU: no GPU adapter: No suitable graphics adapter found; noop not requested, vulkan drivers/libraries could not be loaded, metal not requested, dx12 not requested, gl not requested, webgpu not requested
+LOG1 event loop: OS windowing error: failed to connect to Wayland (OS windowing error: Wayland connect failed: no Wayland compositor socket available) and X11 (OS windowing error: libxkbcommon-x11.so.0 could not be loaded; X11 needs it (Debian and Ubuntu: the libxkbcommon-x11-0 package))
+RESULT with libxkbcommon-x11-0 added: window
+LOG2 dbus-daemon[2209]: [session uid=1000 pid=2209 pidfd=5] Successfully activated service 'org.a11y.Bus'
+LOG2 plugins: browser sleeps again (recorded at boot)
+LOG2 jobs.poll: slow window job at apps/desktop/src/plugin_host/runtime/boot/adapter.rs:629:22 took 6.57 ms (budget 0.50 ms)
+LOG2 plugins: sidecar GUI plugin sync failed: GET /api/plugin?location%5Bdirectory%5D=%2Fhome%2Fu: connection failed: Connection refused (os error 111)
+LOG2 opencode-rune: starting local OpenCode background service (pid 2266)
+RESULT with a software graphics driver added too: window
+LOG3 plugins: browser sleeps again (recorded at boot)
+LOG3 jobs.poll: slow window job at apps/desktop/src/plugin_host/runtime/boot/adapter.rs:629:22 took 6.55 ms (budget 0.50 ms)
+LOG3 plugins: sidecar GUI plugin sync failed: GET /api/plugin?location%5Bdirectory%5D=%2Fhome%2Fu: connection failed: Connection refused (os error 111)
+LOG3 net-trust: read 0 roots from the system store in 104 us (118 total unique roots)
+LOG3 browser engine: downloading 158.0.7.71 in the background
+clean debian:13	x11	PKG after apt install, libxkbcommon-x11-0: not installed
+clean debian:13	x11	RESULT after apt install: no window in 40 s
+clean debian:13	x11	MSG libxkbcommon-x11.so.0 could not be loaded
+clean debian:13	x11	RESULT with libxkbcommon-x11-0 added: window
+clean debian:13	x11	RESULT with a software graphics driver added too: window
+== 5. Install 2.5.1, start it, then upgrade to 2.6.6 with apt, and count every process each one starts
+installed	version	2.5.1
+starts with: /opt/OpenCode/ai.opencode
+v2.5.1 round 1	window_after_ms	1145
+v2.5.1 round 1	processes	9
+v2.5.1 round 1	window_pss_mb	429
+v2.5.1 round 1	server_pss_mb	332
+v2.5.1 round 1	all_pss_mb	761
+v2.5.1 round 1	window_private_mb	293
+server	332 MB PSS	331 MB private	$W/home-2.5.1-1/c/ai.opencode.desktop/cli/2.5.1-x64/opencode-cli serve --service
+window	131 MB PSS	99 MB private	/opt/OpenCode/ai.opencode
+window	117 MB PSS	86 MB private	/opt/OpenCode/ai.opencode --type=renderer --enable-crash-reporter=669b9598-82a9-44da-a230-13a24c11bd5d,no_channel --user-data-dir=$W/
+window	114 MB PSS	90 MB private	/opt/OpenCode/ai.opencode --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=669b9598-82a9-44da-a230-13a24c11bd5d,no_channel --user-data-
+window	33 MB PSS	16 MB private	/opt/OpenCode/ai.opencode --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-repor
+window	15 MB PSS	1 MB private	/opt/OpenCode/ai.opencode --type=zygote --no-zygote-sandbox
+window	13 MB PSS	0 MB private	/opt/OpenCode/ai.opencode --type=zygote
+window	4 MB PSS	0 MB private	/opt/OpenCode/ai.opencode --type=zygote
+window	2 MB PSS	2 MB private	/opt/OpenCode/chrome_crashpad_handler --monitor-self-annotation=ptype=crashpad-handler --no-rate-limit --database=$W/home-2.5.1-1/c/a
+$ ps -eo rss,comm | awk '/opencode/ {print int($1/1024) " MB  " $2}'
+207 MB  ai.opencode
+59 MB  ai.opencode
+59 MB  ai.opencode
+14 MB  ai.opencode
+165 MB  ai.opencode
+89 MB  ai.opencode
+177 MB  ai.opencode
+335 MB  opencode-cli
+v2.5.1 round 1	idle_cpu_percent_of_one_core	1.9
+v2.5.1 round 1	written_to_home_mb	423
+v2.5.1 round 2	window_after_ms	432
+v2.5.1 round 2	processes	9
+v2.5.1 round 2	window_pss_mb	425
+v2.5.1 round 2	server_pss_mb	329
+v2.5.1 round 2	all_pss_mb	754
+v2.5.1 round 2	window_private_mb	293
+server	329 MB PSS	329 MB private	$W/home-2.5.1-2/c/ai.opencode.desktop/cli/2.5.1-x64/opencode-cli serve --service
+window	132 MB PSS	100 MB private	/opt/OpenCode/ai.opencode
+window	115 MB PSS	84 MB private	/opt/OpenCode/ai.opencode --type=renderer --enable-crash-reporter=6a4d8081-a632-4db0-9bca-2e06c52bf010,no_channel --user-data-dir=$W/
+window	114 MB PSS	90 MB private	/opt/OpenCode/ai.opencode --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=6a4d8081-a632-4db0-9bca-2e06c52bf010,no_channel --user-data-
+window	32 MB PSS	15 MB private	/opt/OpenCode/ai.opencode --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-repor
+window	14 MB PSS	1 MB private	/opt/OpenCode/ai.opencode --type=zygote --no-zygote-sandbox
+window	13 MB PSS	0 MB private	/opt/OpenCode/ai.opencode --type=zygote
+window	4 MB PSS	0 MB private	/opt/OpenCode/ai.opencode --type=zygote
+window	2 MB PSS	2 MB private	/opt/OpenCode/chrome_crashpad_handler --monitor-self-annotation=ptype=crashpad-handler --no-rate-limit --database=$W/home-2.5.1-2/c/a
+v2.5.1 round 2	idle_cpu_percent_of_one_core	1.9
+v2.5.1 round 2	written_to_home_mb	423
+v2.5.1 round 3	window_after_ms	368
+v2.5.1 round 3	processes	9
+v2.5.1 round 3	window_pss_mb	432
+v2.5.1 round 3	server_pss_mb	328
+v2.5.1 round 3	all_pss_mb	760
+v2.5.1 round 3	window_private_mb	297
+server	328 MB PSS	328 MB private	$W/home-2.5.1-3/c/ai.opencode.desktop/cli/2.5.1-x64/opencode-cli serve --service
+window	131 MB PSS	99 MB private	/opt/OpenCode/ai.opencode
+window	118 MB PSS	87 MB private	/opt/OpenCode/ai.opencode --type=renderer --enable-crash-reporter=83b37364-bfbf-4c8a-95cb-0926d8785036,no_channel --user-data-dir=$W/
+window	115 MB PSS	91 MB private	/opt/OpenCode/ai.opencode --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=83b37364-bfbf-4c8a-95cb-0926d8785036,no_channel --user-data-
+window	31 MB PSS	15 MB private	/opt/OpenCode/ai.opencode --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-repor
+window	15 MB PSS	1 MB private	/opt/OpenCode/ai.opencode --type=zygote --no-zygote-sandbox
+window	13 MB PSS	0 MB private	/opt/OpenCode/ai.opencode --type=zygote
+window	4 MB PSS	0 MB private	/opt/OpenCode/ai.opencode --type=zygote
+window	2 MB PSS	2 MB private	/opt/OpenCode/chrome_crashpad_handler --monitor-self-annotation=ptype=crashpad-handler --no-rate-limit --database=$W/home-2.5.1-3/c/a
+v2.5.1 round 3	idle_cpu_percent_of_one_core	1.9
+v2.5.1 round 3	window_pss_mb_after_200_more_seconds	430
+v2.5.1 round 3	server_pss_mb_after_200_more_seconds	318
+v2.5.1 round 3	written_to_home_mb	423
+installed	version	2.6.6
+starts with: /usr/bin/opencode
+v2.6.6 round 1	window_after_ms	135
+v2.6.6 round 1	processes	2
+v2.6.6 round 1	window_pss_mb	195
+v2.6.6 round 1	server_pss_mb	353
+v2.6.6 round 1	all_pss_mb	548
+v2.6.6 round 1	window_private_mb	191
+server	353 MB PSS	352 MB private	$W/home-2.6.6-1/d/rune-opencode.stable/cli/2.6.6-x64-5328c4344c27/opencode-cli serve --service
+window	195 MB PSS	191 MB private	/usr/bin/opencode
+$ ps -eo rss,comm | awk '/opencode/ {print int($1/1024) " MB  " $2}'
+204 MB  opencode
+356 MB  opencode-cli
+v2.6.6 round 1	idle_cpu_percent_of_one_core	0.3
+v2.6.6 round 1	written_to_home_mb	619
+v2.6.6 round 2	window_after_ms	135
+v2.6.6 round 2	processes	2
+v2.6.6 round 2	window_pss_mb	200
+v2.6.6 round 2	server_pss_mb	351
+v2.6.6 round 2	all_pss_mb	551
+v2.6.6 round 2	window_private_mb	196
+server	351 MB PSS	351 MB private	$W/home-2.6.6-2/d/rune-opencode.stable/cli/2.6.6-x64-5328c4344c27/opencode-cli serve --service
+window	200 MB PSS	196 MB private	/usr/bin/opencode
+v2.6.6 round 2	idle_cpu_percent_of_one_core	0.3
+v2.6.6 round 2	written_to_home_mb	619
+v2.6.6 round 3	window_after_ms	135
+v2.6.6 round 3	processes	2
+v2.6.6 round 3	window_pss_mb	195
+v2.6.6 round 3	server_pss_mb	358
+v2.6.6 round 3	all_pss_mb	553
+v2.6.6 round 3	window_private_mb	191
+server	358 MB PSS	358 MB private	$W/home-2.6.6-3/d/rune-opencode.stable/cli/2.6.6-x64-5328c4344c27/opencode-cli serve --service
+window	195 MB PSS	191 MB private	/usr/bin/opencode
+v2.6.6 round 3	idle_cpu_percent_of_one_core	0.3
+v2.6.6 round 3	window_pss_mb_after_200_more_seconds	195
+v2.6.6 round 3	server_pss_mb_after_200_more_seconds	344
+v2.6.6 round 3	written_to_home_mb	619
+verdict	2.5.1 opened a window in every round	yes
+verdict	2.6.6 opened a window in every round	yes
+verdict	window_pss_mb: every 2.6.6 round below every 2.5.1 round	yes
+verdict	server_pss_mb: every 2.6.6 round below every 2.5.1 round	no
+verdict	all_pss_mb: every 2.6.6 round below every 2.5.1 round	yes
+end 2026-12-20T13:00:18Z
+ff2db9996ca76eb4fe9abeded3f4210c924b87ee275eff95e20d23f867eff84d
