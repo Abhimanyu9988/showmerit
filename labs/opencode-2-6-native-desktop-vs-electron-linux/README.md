@@ -6,7 +6,7 @@ CPU / 90 MB GPU in Windows Task Manager, and up to 40% smaller installers": http
 `bash check.sh` installs 2.5.1, the last Electron release, and then 2.6.6, the newest on 20 December 2026, from OpenCode's own
 `.deb` files. It starts each one three times with an empty home folder and, after 60 seconds, adds up the memory of every
 process the app started. It also tries the new `.deb` in clean containers. No sign-in, no model key, no prompt is sent. It
-needs an Ubuntu machine you can throw away, with sudo, Docker, curl, jq and python3. It took about 23 minutes.
+needs an Ubuntu machine you can throw away, with sudo, Docker, curl, jq and python3. It took about 20 minutes.
 
 ## Result, 20 December 2026
 Two machines, three starts each, `results.tsv` identical on both: https://github.com/Abhimanyu9988/showmerit/actions/runs/50626336970
@@ -33,7 +33,7 @@ Disk, for the amd64 `.deb`:
 |---|---|---|
 | Download | 261.7 MB | 162.2 MB, 38% smaller |
 | Unpacked | 827.3 MB | 481.9 MB |
-| In the home folder about two minutes after the first start (`du`) | 423 MiB, 162 MB of it an update waiting to be installed | 619 MiB, most of it a browser engine and the server |
+| In the home folder about 80 seconds after the first start (`du`) | 423 MiB, 162 MB of it an update waiting to be installed | 619 MiB, most of it a browser engine and the server |
 
 2.6.4 gave nearly the same numbers on 18 December, in `evidence/2026-12-18`.
 
