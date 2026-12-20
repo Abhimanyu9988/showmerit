@@ -15,7 +15,7 @@ Ten jobs, asked four times in all, so 40 answers per model.
 | Model | Right | Ten jobs once, cost |
 |---|---|---|
 | GPT-6 Luna, no thinking | 25 of 40 | 0.05 cents |
-| GPT-6 Luna, normal thinking | 39 of 40 | 0.16 cents |
+| GPT-6 Luna, normal thinking | 39 of 40 | 0.15 cents |
 | GPT-6.2 Sol, normal thinking | 40 of 40 | 1.6 cents |
 | GPT-6.3 Astra, normal thinking | 40 of 40 | 6 cents |
 
