@@ -33,6 +33,7 @@ W=$(mktemp -d); cd "$W"; npm init -y >/dev/null; PLAYWRIGHT_SKIP_BROWSER_DOWNLOA
 export SHOT=$OUT/fail.png
 trap 'docker rm -fv cpad >/dev/null 2>&1 || true' EXIT
 V=(); for d in blob block customize data datastore config; do V+=(-v "cpad-$d:/cryptpad/$d"); done
+docker run --rm -u 0 --entrypoint chown "${V[@]}" $OLD 4001:4001 /cryptpad/config   # CryptPad runs as user 4001 and writes its first config here
 up() { docker rm -f cpad >/dev/null 2>&1 || true
   docker run -d --name cpad --network host "${V[@]}" "$1" >/dev/null
   for _ in $(seq 60); do curl -fs -o /dev/null --max-time 5 http://localhost:3000/ && break; sleep 3; done
