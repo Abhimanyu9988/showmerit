@@ -1,8 +1,8 @@
 ---
 title: 'Astra 6.3 vs Claude: Same 8 Jobs, Very Different Bills'
 question: Astra 6.3 or Claude, which one should I use?
-answer: For a short job where you can check the answer, start with the cheapest one. GPT-6.3 Astra and four Claude models all got our 8 jobs right, twice. If you pay per use, Astra's bill was about 12 cents, and Claude Haiku 5.5 stayed under half a cent.
-description: 'GPT-6.3 Astra and four Claude models got the same 8 short jobs, twice. All right, very different bills. Plus how to get Astra, and a free AI on 16 GB.'
+answer: If it's a short job and you can check the answer yourself, start with the cheapest one. We gave GPT-6.3 Astra and four Claude models the same 8 jobs twice, and they all got everything right. Paying per use, Astra cost about 12 cents a run and Claude Haiku 5.5 cost under half a cent.
+description: 'GPT-6.3 Astra and four Claude models got the same 8 short jobs right, twice, for 0.4 to 26 cents a run. Also how to get Astra, and a free AI on 16 GB.'
 date: '2026-12-20'
 video: VWcO8hw_Paw
 video_long: true
@@ -39,22 +39,22 @@ related:
 | Claude Sonnet 5.5 | 8 of 8 | 8 of 8 | 6.4 cents | 6.5 cents |
 | Claude Haiku 5.5 | 8 of 8 | 8 of 8 | 0.4 cents | 0.4 cents |
 
-These are pay-per-use prices on the developer services, not what a monthly plan costs. Code checked every answer, no AI did. The jobs were short with one right answer, like writing a schedule or fixing a small bug, so they say nothing about coding work that goes on for hours.
+That's what you'd pay per use on the developer services. It isn't what a monthly plan costs. We checked every answer with code and didn't ask an AI to judge any of them. The jobs were all short and had one right answer, for example writing a schedule or fixing a small bug. We didn't test coding work that goes on for hours, so this can't tell you which model is better at that.
 
 ## Why did one job take most of Astra's bill?
 
-Because of what we pasted in. One job was 400 lines of log, and it cost 8.4 of Astra's 12.1 cents, while the answer was one line. If you pay per use, paste only the lines you need.
+It was the one where we pasted in 400 lines of log. That job alone cost 8.4 of Astra's 12.1 cents in the first run, and the answer that came back was one line. You pay for what you paste too, so if you're paying per use, only put in the lines you need.
 
 ## How do I get Astra 6.3?
 
-Go to chatgpt.com. You need a plan that has it: OpenAI lists eligible Plus, Pro, Business, Enterprise and Edu accounts. Free and Go use GPT-6 Luna by default in Chat. If you see separate Chat and Work tabs, open Work, click the model name and pick GPT-6.3 Astra. If it isn't there, check that you're in the right account.
+Go to chatgpt.com. You need a plan that has it, and OpenAI lists eligible Plus, Pro, Business, Enterprise and Edu accounts. On Free and Go, Chat uses GPT-6 Luna by default. If you see separate Chat and Work tabs, open Work first, then click the model name and pick GPT-6.3 Astra. If it's not in the list, check that you're in the right account.
 
 ## Which Claude models are free?
 
-Anthropic says the Free plan includes Haiku and Sonnet. Those were the two cheapest in our test. You sign up at claude.ai with Google or an email address.
+Haiku and Sonnet are in the Free plan, according to Anthropic. They were also the two cheapest in our test. You can sign up at claude.ai with Google or an email address, if your country is on their list.
 
 ## What about a free AI on my own computer?
 
-A smaller copy of Meta's Muse Glimmer 1.5, a 15.7 GB download, ran on 16 GB of memory without a graphics card. It's slow: an answer of about 80 words took between 3 minutes 40 and 5 minutes 15 in four runs. We gave it two of the 8 jobs, and it got both right every time. Our machines were in the cloud with almost nothing else running, so a laptop with a browser open has less room.
+We got a smaller copy of Meta's Muse Glimmer 1.5 running on 16 GB of memory with no graphics card. It's a 15.7 GB download and it's slow. We asked for an answer of about 80 words four times, and it took anywhere from 3 minutes 40 to 5 minutes 15. We only gave it two of the 8 jobs, and it got both right every time. These were cloud machines with almost nothing else running, with nearly 15 GB of the 16 free, so check how much is free on yours first.
 
 Claude helped build this test.
