@@ -4,9 +4,6 @@ question: Can a wallet app catch a swapped Bitcoin address?
 answer: It can, if you copied the address inside that same app, because then the app can compare what you copied with what gets pasted. Not every wallet app does this, so either way, check every character before you send.
 description: 'Can a wallet app catch a swapped Bitcoin address? How clipboard malware swaps an address, what an app can compare, what Opera Paste Protection and a hardware wallet screen do, and what you still have to check.'
 date: '2026-12-16'
-video: rZXk48p6S0s
-video_title: Can a Wallet App Catch a Swapped Bitcoin Address?
-video_date: '2026-12-16'
 sources:
 - title: Microsoft Security Blog, "In hot pursuit of 'cryware'" (17 May 2022)
   url: https://microsoft.com/en-us/security/blog/2022/05/17/in-hot-pursuit-of-cryware-defending-hot-wallets-from-attacks

@@ -76,8 +76,6 @@ chart fixed all three, and Helm went back to catching bad values.
 - 2 runs on 2 GitHub runners, the same in both
   ([run 49553170060](https://github.com/Abhimanyu9988/showmerit/actions/runs/49553170060)).
 
-New to this? Here's a one-minute explainer first: **[What is a Helm chart? (YouTube Short)](https://youtube.com/shorts/BgqDbTQELSU)**.
-
 ## What changed in Helm
 
 A chart can ship a `values.schema.json`, and Helm checks your values against it before it renders anything. A schema can
