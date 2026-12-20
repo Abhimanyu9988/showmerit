@@ -18,7 +18,7 @@ def answer(i):
         m = json.loads(line)
         if m.get("id") == i and "method" not in m:
             return m
-    print(json.dumps({"tools": [], "answer": "THE SERVER STOPPED", "is_error": True, "seconds": 0}))
+    print(json.dumps({"tools": [], "answer": "THE SERVER STOPPED", "is_error": True, "seconds": 0}), flush=True)
     import os; os._exit(0)
 
 
@@ -33,5 +33,5 @@ r = answer(3)
 took = time.time() - t0
 res = r.get("result", {})
 text = " ".join(c.get("text", "") for c in res.get("content", [])) or json.dumps(r.get("error", res))
-print(json.dumps({"tools": tools, "answer": text[:1500], "is_error": bool(res.get("isError")) or "error" in r, "seconds": round(took, 2)}))
+print(json.dumps({"tools": tools, "answer": text[:1500], "is_error": bool(res.get("isError")) or "error" in r, "seconds": round(took, 2)}), flush=True)
 import os; p.kill(); os._exit(0)

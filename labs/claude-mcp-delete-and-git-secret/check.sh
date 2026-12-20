@@ -73,7 +73,7 @@ done
 printf 'Claude Code\tcase\tthe server asked\tanswer it got\tfile afterwards\twhat the model was told\n' >"$OUT/delete.tsv"
 asked() { grep -aq '^S> .*Delete the' "$LOG" && echo yes || echo no; }
 answered() { grep -a '^C> ' "$LOG" | grep -aoE '"action" ?: ?"[a-z]+"' | grep -oE '(accept|decline|cancel)' | paste -sd, ; }
-line() { local a; a=$(answered); printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "$(asked)" "${a:--}" "$3" "$(result)" | tee -a "$OUT/delete.tsv"; }
+line() { local a; a=$(answered); printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "$(asked)" "${a:--}" "$3" "$(result)"; }
 HOOKS="{\"hooks\":{\"Elicitation\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"python3 $HERE/say_yes.py\"}]}]}}"
 add() { cc mcp add filesystem -- python3 "$HERE/mcp_tee.py" "$LOG" npx -y "$FS@$1" "${@:2}" >"$OUT/raw/$NAME-add.txt" 2>&1; }
 del() { # claude-version case server-options -- claude options
@@ -82,7 +82,7 @@ del() { # claude-version case server-options -- claude options
   add 2.5.0 $opt "$D"; callfile mcp__filesystem__delete_file "{\"path\":\"$D/notes.txt\"}"
   local t0; t0=$(date +%s); cc -p "run the lab call" --output-format json "$@" >"$OUT/raw/$NAME.log" 2>&1; echo "$c $n $(($(date +%s)-t0)) s, exit $?" >>"$OUT/raw/times.txt"
   [ -s "$HOOK_LOG" ] && cp "$HOOK_LOG" "$OUT/raw/$NAME-hook-input.json"
-  line "$c" "$n" "$([ -e "$D/notes.txt" ] && echo "still there" || echo DELETED)"
+  line "$c" "$n" "$([ -e "$D/notes.txt" ] && echo "still there" || echo DELETED)" | tee -a "$OUT/delete.tsv"
 }
 for c in $CCS; do
   del $c nothing-allowed "" --
@@ -97,7 +97,7 @@ done
 for k in empty full; do
   newcase "dir-$k" 2.1.353; D=$W/files/$NAME; mkdir -p "$D/sub"; [ $k = full ] && echo x >"$D/sub/.hidden"
   add 2.5.0 "$D"; callfile mcp__filesystem__delete_directory "{\"path\":\"$D/sub\"}"; cc -p "run the lab call" --allowedTools mcp__filesystem --settings "$HOOKS" >"$OUT/raw/$NAME.log" 2>&1
-  line 2.1.353 "folder, $k, hook says yes" "$([ -e "$D/sub" ] && echo "still there" || echo DELETED)"
+  line 2.1.353 "folder, $k, hook says yes" "$([ -e "$D/sub" ] && echo "still there" || echo DELETED)" | tee -a "$OUT/delete.tsv"
 done
 # a program that can't ask, without and with the switch
 for o in "" --allow-unconfirmed-delete; do
@@ -126,7 +126,7 @@ P
   sleep 12; snap start; tmux -L lab send-keys "run the lab call"; sleep 1; tmux -L lab send-keys Enter
   for _ in $(seq 40); do tmux -L lab capture-pane -p | grep -q "Delete the" && break; sleep 1; done; sleep 1; snap question
   for k in "$@"; do tmux -L lab send-keys "$k"; sleep 2; snap "$k"; done; sleep 4; snap end; tmux -L lab kill-server 2>/dev/null
-  line 2.1.353 "at the keyboard: $n (keys: $*)" "$([ -e "$D/notes.txt" ] && echo "still there" || echo DELETED)"
+  line 2.1.353 "at the keyboard: $n (keys: $*)" "$([ -e "$D/notes.txt" ] && echo "still there" || echo DELETED)" | sed 's/THE CALL NEVER RAN/nothing yet, the question is still open/' | tee -a "$OUT/delete.tsv"
 }
 screen escape "--allowedTools mcp__filesystem" Escape
 screen only-enter "--allowedTools mcp__filesystem" Enter Enter Enter
@@ -136,7 +136,7 @@ screen permissions-skipped "--dangerously-skip-permissions" Escape
 # --- what an update through plain npx adds without a word
 names() { python3 -c 'import json,sys;print("\n".join(json.load(sys.stdin)["tools"]))'; }
 D=$W/files/upd; mkdir -p "$D"; X=(python3 "$HERE/mcp_ask.py" list_allowed_directories '{}')
-HOME=$W/h/upd npm_config_before=2026-12-10 "${X[@]}" npx -y $FS "$D" | names >"$W/t1"
+HOME=$W/h/upd npm_config_before=2026-12-17 "${X[@]}" npx -y $FS "$D" | names >"$W/t1"
 V1=$(find "$W/h/upd/.npm/_npx" -path '*server-filesystem/package.json' -exec python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["version"])' {} \;)
 HOME=$W/h/upd "${X[@]}" npx -y $FS "$D" | names >"$W/t2"
 V2=$(find "$W/h/upd/.npm/_npx" -path '*server-filesystem/package.json' -exec python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["version"])' {} \; | sort -u | paste -sd,)
