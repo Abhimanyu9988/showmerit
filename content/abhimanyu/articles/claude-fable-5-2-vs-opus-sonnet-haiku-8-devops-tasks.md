@@ -4,6 +4,7 @@ description: Anthropic's newest model, Claude Fable 5.2, costs 80 times Haiku 5.
   models the same 8 everyday DevOps tasks and checked every answer with code. All four got 8 of 8, in both runs. The 8 tasks
   cost $0.2436 on Fable 5.2 and $0.0037 on Haiku 5.5 in run 1, 66 times less, and Haiku had the shortest median response time.
 date: '2026-12-10'
+read_next: gpt-6-3-astra-vs-claude-8-devops-tasks
 linkedin_date: '2026-12-10'
 author: Abhimanyu Bajaj
 tags:
