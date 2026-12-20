@@ -243,6 +243,8 @@ code { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
 .video .play span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--ink); color: var(--bg); font-weight: 700; padding: 10px 16px; white-space: nowrap; }
 .video .play:hover span { background: var(--ink); }
 .video .player { width: 100%; aspect-ratio: 9 / 16; border: 0; display: block; }
+.video.wide, .prose .video.wide { float: none; width: 100%; max-width: 720px; margin: 0 0 24px; }
+.video.wide .play, .video.wide .player { aspect-ratio: 16 / 9; }
 .video figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
 .head .answer { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; color: var(--ink); }
 .sources { font-size: 15px; }
