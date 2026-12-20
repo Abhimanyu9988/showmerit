@@ -1,6 +1,6 @@
 ---
 title: "Astra 6.3 vs Claude: What 8 DevOps Jobs Cost on the API"
-description: 'Eight small DevOps jobs, run twice: GPT-6.3 Astra cost about 12 cents, Claude Opus 5.5 about 14, Haiku 5.5 under half a cent. On the log job, Opus cost less than Astra.'
+description: 'Eight DevOps jobs, run twice: GPT-6.3 Astra about 12 cents, Opus 5.5 about 14, Haiku 5.5 under half a cent. On the log job, Opus cost less than Astra.'
 date: '2026-12-21'
 author: Abhimanyu Bajaj
 tags:
