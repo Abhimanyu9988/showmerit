@@ -829,7 +829,7 @@ def explained_row(x):
 
 def explained_index(explained):
     content = f"""<main><section class="person wrap"><h1>Explained simply</h1>
-<p>Short answers to tech questions, many with a video. Where we ran a lab on the topic, the page links it.</p></section>
+<p>Short answers to tech questions, some with a video. Where we ran a lab on the topic, the page links it.</p></section>
 <section class="wrap"><ul class="ledger">{''.join(explained_row(x) for x in explained)}</ul>
 <p class="follow yt-cta"><b>Watch them all on YouTube:</b> <a class="button" href="{YOUTUBE_SUB}">Subscribe on YouTube</a></p></section></main>"""
     return page("Tech explained simply: short answers with sources", "Short answers to tech questions like "
