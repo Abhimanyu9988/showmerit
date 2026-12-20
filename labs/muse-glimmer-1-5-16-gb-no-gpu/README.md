@@ -40,6 +40,8 @@ The cron and pattern questions are two of the eight from
 - A real laptop. These are cloud machines with nearly 15 GB free. With a browser open there's less.
 - A Mac, a graphics card, or another program than llama.cpp.
 - Why the small files are slower. We only measured that they are: the 2-bit file on all six machines, the 3-bit file on two.
+  Our 2-bit file here is an IQ file, a kind known to be slow on a plain processor. On 20 December we added a 2-bit K file and
+  a 4-bit IQ file: [the 4-bit ones are the fastest there too](../muse-glimmer-1-5-which-file-cpu/).
 - That the 4-bit file fits well: on machines 1 and 2 it left 731 and 117 MB free and filled the 3 GB of swap. On
   machines 3 to 6 it left 212 to 306 MB free, with 1.1 to 1.5 GB of swap in use.
 - How good the model is. Two short questions say very little.
