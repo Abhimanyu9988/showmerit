@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Ten everyday jobs for the model behind ChatGPT's free plan (GPT-6 Luna) and the two on Plus (GPT-6.2 Sol, GPT-6.3 Astra).
+#   OPENAI_LAB_API_KEY=... bash check.sh     a key with a spend limit, not your main one
+#   MOCK=1 bash check.sh                     no key, no calls: checks the checkers
+set -euo pipefail
+cd "$(dirname "$0")"
+[ -n "${MOCK:-}" ] || [ -n "${OPENAI_LAB_API_KEY:-}" ] || { echo "set OPENAI_LAB_API_KEY, or MOCK=1"; exit 1; }
+OUT=${OUT:-evidence/local}; mkdir -p "$OUT"; R=0
+python3 run.py "$OUT" 2>&1 | tee "$OUT/run.log" || R=$?
+if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "EVIDENCE_TGZ_BEGIN"; tar -czf - -C "$OUT" . | base64 -w0; echo; echo "EVIDENCE_TGZ_END"; fi
+exit $R
