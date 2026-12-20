@@ -8,7 +8,7 @@
    "title": "The official MCP memory server lost its memory after an update",
    "what": "We added it to Claude Code with the plain npx command and saved one fact. Version 2.2.3 still knew it in a new session. Then npx updated the server to 2.2.4 and the memory was empty. By default the file sits inside npx's own folder, and after the update it was gone from the disk.",
    "seen": "4 of 4 attempts, each on its own machine, 20 December 2026",
-   "help": "Keep the file somewhere else. In Claude Code that's claude mcp add memory -e MEMORY_FILE_PATH=/home/you/memory.jsonl -- npx -y @modelcontextprotocol/server-memory, with your own path in it. Ours was still there after the same update. If you already have memories, copy the old memory.jsonl (ours was under ~/.npm/_npx) to that path first. The README warns about this, and the project decided to keep the default.",
+   "help": "Keep the file somewhere else. In Claude Code, put -e MEMORY_FILE_PATH=/home/you/memory.jsonl right after the server's name in claude mcp add, with your own path in it. Ours was still there after the same update. If you already have memories, copy the old memory.jsonl (ours was under ~/.npm/_npx) to that path first. The README warns about this, and the project decided to keep the default.",
    "proof": [
     {
      "label": "First run",
