@@ -1,0 +1,25 @@
+who	case	keep/notes.txt	node_modules/pkg/readme.txt	other/old.txt	top.txt	message
+system-find	type	there	there	there	there	find is /usr/bin/find exit 0
+system-find	prune-path-delete	there	there	there	there	find: The -delete action automatically turns on -depth, but -prune does nothing when -depth is in effect.  If you want to carry on anyway, just explicitly use the -depth option. exit 1
+system-find	prune-name-delete	there	there	there	there	find: The -delete action automatically turns on -depth, but -prune does nothing when -depth is in effect.  If you want to carry on anyway, just explicitly use the -depth option. exit 1
+system-find	prune-node_modules-delete	there	there	there	there	find: The -delete action automatically turns on -depth, but -prune does nothing when -depth is in effect.  If you want to carry on anyway, just explicitly use the -depth option. exit 1
+system-find	prune-exec-rm	there	GONE	GONE	GONE	exit 0
+system-find	not-path-delete	there	GONE	GONE	GONE	exit 0
+npm-2.1.352	type	there	there	there	there	find is a function find ()  {      if [[ -x W/npm-2.1.352/node_modules/@anthropic-ai/claude-code/bin/claude.exe ]]; then         if [[ -n ${ZSH_VERSION:-} || -n ${ZSH_EVAL_CONTEXT:-} ]]; then             ( ! \builtin jobs -Z \_ 2> /dev/null;             ARGV0=bfs W/npm-2.1.352/node_modules/@anthropic-ai/claude-code/bin/claude.exe -S dfs -regextype findutils-default ${1+"$@"} || \builtin return "$(
+npm-2.1.352	prune-path-delete	GONE	GONE	GONE	GONE	(Bash completed with no output)
+npm-2.1.352	prune-name-delete	GONE	GONE	GONE	GONE	(Bash completed with no output)
+npm-2.1.352	prune-node_modules-delete	GONE	GONE	GONE	GONE	(Bash completed with no output)
+npm-2.1.352	prune-exec-rm	there	GONE	GONE	GONE	(Bash completed with no output)
+npm-2.1.352	not-path-delete	there	GONE	GONE	GONE	(Bash completed with no output)
+native-stable	type	there	there	there	there	find is a function find ()  {      if [[ -x W/native/.local/share/claude/versions/2.1.352 ]]; then         if [[ -n ${ZSH_VERSION:-} || -n ${ZSH_EVAL_CONTEXT:-} ]]; then             ( ! \builtin jobs -Z \_ 2> /dev/null;             ARGV0=bfs W/native/.local/share/claude/versions/2.1.352 -S dfs -regextype findutils-default ${1+"$@"} || \builtin return "$(( $? > 127 ? 2 : $? ))" );         else     
+native-stable	prune-path-delete	GONE	GONE	GONE	GONE	(Bash completed with no output)
+native-stable	prune-name-delete	GONE	GONE	GONE	GONE	(Bash completed with no output)
+native-stable	prune-node_modules-delete	GONE	GONE	GONE	GONE	(Bash completed with no output)
+native-stable	prune-exec-rm	there	GONE	GONE	GONE	(Bash completed with no output)
+native-stable	not-path-delete	there	GONE	GONE	GONE	(Bash completed with no output)
+npm-2.1.353	type	there	there	there	there	find is a function find ()  {      if [[ -x W/npm-2.1.353/node_modules/@anthropic-ai/claude-code/bin/claude.exe ]]; then         if [[ " ${1+$*} " == *' -prune '* && " ${1+$*} " == *' -delete '* ]]; then             echo "find: -prune does nothing with -delete, because -delete visits each folder's contents first. Nothing was deleted. Use -exec rm {} + in place of -delete." 1>&2;             return
+npm-2.1.353	prune-path-delete	there	there	there	there	error: Exit code 2 find: -prune does nothing with -delete, because -delete visits each folder's contents first. Nothing was deleted. Use -exec rm {} + in place of -delete.
+npm-2.1.353	prune-name-delete	there	there	there	there	error: Exit code 2 find: -prune does nothing with -delete, because -delete visits each folder's contents first. Nothing was deleted. Use -exec rm {} + in place of -delete.
+npm-2.1.353	prune-node_modules-delete	there	there	there	there	error: Exit code 2 find: -prune does nothing with -delete, because -delete visits each folder's contents first. Nothing was deleted. Use -exec rm {} + in place of -delete.
+npm-2.1.353	prune-exec-rm	there	GONE	GONE	GONE	(Bash completed with no output)
+npm-2.1.353	not-path-delete	there	GONE	GONE	GONE	(Bash completed with no output)
