@@ -144,19 +144,54 @@ PY
   note "$P.7a" "$(cmd 25)" $RC 'variables replaced; target, published, protocol; names prefixed compose-demo; both files in one view' "exit $RC; \${ left: $(grep -c '\${' <<<"$O"); $(grep -E 'published|target: 5000|protocol' <<<"$O" | tr -s ' ' | tr '\n' ','); $(grep -E 'name: ' <<<"$O" | tr -s ' ' | tr '\n' ','); redis service in view: $(grep -c 'image: redis:alpine' <<<"$O")"
   run "$P.7b" "$(cmd 26)" 12; U=$RC
   sleep 3; R=$(get); note "$P.7b" "$(cmd 26)" $U 'starts detached' "exit $U, page $R"
-  for n in 27 28; do ( sleep 3; for k in 1 2 3; do get >/dev/null; sleep 1; done ) & V=$!
-    run "$P.7c$n" "timeout --foreground -s INT 9 $(cmd $n)" 14   # [ours] Ctrl+C after 9 seconds
-    note "$P.7c$n" "$(cmd $n)" $RC 'follows the log, Flask requests appear; Ctrl+C stops it, containers keep running' "GET lines: $(grep -c 'GET / ' <<<"$O"), redis lines: $(grep -c '^redis-1' <<<"$O"); running after: $(docker compose ps -q --status running | wc -l) of 2"; wait $V; done
+  for n in 27 28; do logs_f "$P.7c$n" "$(cmd $n)"; done
   run "$P.7d" "$(cmd 29)"; note "$P.7d" "$(cmd 29)" $RC "$(tr '\n' ' ' < "$B/30.text")" "$(tr '\n' ' ' <<<"$O")"
   run "$P.7e" "$(cmd 31)"; note "$P.7e" 'exec web python ... r.ping()' $RC True "$O"
   L=$(get); run "$P.7f" "$(cmd 33)"; note "$P.7f" "$(cmd 33)" $RC 'the live value of the hit counter' "page: $L; redis-cli: $O"
   echo; echo '[ours] clean up this pass'; docker compose down -v --rmi all 2>&1 | tail -3; docker builder prune -af 2>/dev/null | tail -1; cd "$HERE"; }
+
+logs_f() {  # follow the log in its own terminal, visit the page 3 times, then a real Ctrl+C
+  local L="$OUT/logs-$1.log" U i; rm -f /tmp/key; mkfifo /tmp/key; exec 9<>/tmp/key; echo; echo "## step $1 ($(date -u +%T))"; echo "\$ $2"
+  script -qfec "$2" "$L.raw" <&9 >/dev/null & U=$!; sleep 3; local n0=$(clean < "$L.raw" | grep -c 'GET / '); get; echo; get; echo; get; echo; sleep 2; local n1=$(clean < "$L.raw" | grep -c 'GET / ')
+  printf '\003' >&9; for i in $(seq 1 20); do kill -0 $U 2>/dev/null || break; sleep 1; done; kill -0 $U 2>/dev/null && { echo '[ours] still running 20 s after Ctrl+C'; kill $U; }; wait $U; local r=$?; exec 9>&-; clean < "$L.raw" > "$L"; rm -f "$L.raw"; tail -6 "$L"
+  note "$1" "$2" $r 'follows the log, Flask requests appear; Ctrl+C stops it, containers keep running' "request lines before and after 3 visits: $n0, $n1; lines from redis: $(grep -c '^redis-1' "$L"); ended ${i}s after Ctrl+C; running after: $(docker compose ps -q --status running | wc -l) of 2"; }
+
+followup() {  # second run: only the two sentences and the Ctrl+C we got wrong in the first one
+  P=F; cd "$(mktemp -d)"; eval "$(cmd 01 1)"; eval "$(cmd 01 2)"
+  cp "$B/02.python" app.py; cp "$B/03.text" requirements.txt; cp "$B/04.dockerfile" Dockerfile; cp "$B/05.text" .env; cp "$B/06.text" .dockerignore; cp "$B/07.yaml" compose.yaml
+  docker compose build 2>&1 | tail -2; docker compose pull redis 2>&1 | tail -1
+  st() { docker inspect compose-demo-web-1 -f '{{.State.Status}}, exit code {{.State.ExitCode}}, restarts {{.RestartCount}}, started {{.State.StartedAt}}'; }
+  echo; echo '######## "If Redis isn'"'"'t ready yet, the Flask app fails to connect and crashes"'
+  echo '[ours] a: the step 2 setup as it is, 5 fresh starts, one visit as early as possible'
+  for k in 1 2 3 4 5; do docker compose up -d >/dev/null 2>&1; for i in $(seq 1 100); do R=$(get); case "$R" in *"HTTP 000"*) sleep 0.05;; *) break;; esac; done; sleep 2; echo "start $k: $R; web $(st)"; note "F.a$k" 'docker compose up -d, visit at once' 0 'the app can crash' "$R; web $(st)"; docker compose down >/dev/null 2>&1; done
+  echo '[ours] b: the same setup with a Redis that starts 20 s late: its name resolves, nothing listens yet'
+  printf 'services:\n  redis:\n    command: ["sh", "-c", "sleep 20; exec redis-server"]\n' > /tmp/late.yaml
+  docker compose -f compose.yaml -f /tmp/late.yaml up -d >/dev/null 2>&1; sleep 3; echo "web after 3 s: $(st)"
+  E=$(curl -s -m 15 -o /tmp/page -w '%{http_code} after %{time_total}s' http://localhost:8000); echo "visit while Redis is not listening: HTTP $E, $(grep -o '<title>.*' /tmp/page | head -1)"; S1=$(st); echo "web: $S1"; sleep 14; R=$(get); S2=$(st); echo "Redis up now, visit: $R; web: $S2"
+  docker compose -f compose.yaml -f /tmp/late.yaml logs --no-log-prefix web 2>&1 | grep -E 'redis\.exceptions|ConnectionError|GET / |Running on all' | awk '!s[$0]++' | tail -8
+  note F.b '[ours] Redis not listening for 20 s' 0 'the Flask app fails to connect and crashes' "visit meanwhile: HTTP $E; web then: $S1; after Redis is up: $R; web: $S2"
+  docker compose down >/dev/null 2>&1
+  echo '[ours] c: no Redis container at all, one patient visit'
+  docker compose up -d --no-deps web >/dev/null 2>&1; sleep 3; E=$(curl -s -m 90 -o /tmp/page -w '%{http_code} after %{time_total}s' http://localhost:8000); echo "HTTP $E $(grep -o '<title>.*' /tmp/page | head -1)"; note F.c '[ours] web without Redis, one visit' 0 'the Flask app fails to connect and crashes' "HTTP $E, $(grep -o '<title>.*' /tmp/page | head -1 | cut -c1-120); web: $(st)"; docker compose down >/dev/null 2>&1
+
+  echo; echo '######## step 4 edit, then step 5 as written'
+  cp "$B/20.yaml" compose.yaml; sed -i 's/Hello from Docker!/Hello from Compose Watch!/' app.py; grep return app.py   # the file as step 4 leaves it; the image is the one from step 2
+  PASS=A; up F.5 "$(cmd 16)" 120; note F.5 'docker compose up --watch after the step 4 edit' 0 '(the guide does not say which greeting)' "$FIRST"; stop F.5d 'docker compose down'
+  echo '[ours] way past it 1: --build'; up F.W1 'docker compose up --build --watch' 120; note F.W1 'docker compose up --build --watch' 0 '(not in the guide)' "$FIRST"; stop F.W1d 'docker compose down'
+  echo '[ours] back to the old image, then way past it 2: initial_sync: true'; sed -i 's/Compose Watch!/Docker!/' app.py; docker compose build >/dev/null 2>&1; sed -i 's/Hello from Docker!/Hello from Compose Watch!/' app.py
+  sed -i 's|^\( *\)target: /code|&\n\1initial_sync: true|' compose.yaml; grep -n -B3 initial_sync compose.yaml
+  up F.W2 "$(cmd 16)" 120; sleep 8; R=$(get); note F.W2 'initial_sync: true on the sync+restart rule' 0 '(not in the guide)' "first: $FIRST; 8 s later: $R"; stop F.W2d 'docker compose down -v'
+  echo; echo '######## step 7, following logs with a real Ctrl+C'
+  docker compose up -d 2>&1 | tail -2; sleep 3; for n in 27 28; do logs_f "F.7c$n" "$(cmd $n)"; done; docker compose down -v >/dev/null 2>&1; cd "$HERE"; }
 
 echo 'guide: https://docs.docker.com/compose/gettingstarted/'
 echo "read: 2026-12-20, docker/docs main 093ee5b6, file blob $(git hash-object guide-as-read/gettingstarted.md)"
 echo "same as main now? $(curl -fsSL https://raw.githubusercontent.com/docker/docs/main/content/manuals/compose/gettingstarted.md | cmp -s - guide-as-read/gettingstarted.md && echo yes || echo NO)"
 echo "run started $(date -u +%FT%TZ)"
 { . /etc/os-release; echo "$PRETTY_NAME $(uname -m)"; docker version --format 'docker {{.Server.Version}}, client {{.Client.Version}}'; docker buildx version; echo "runner's own: $(docker compose version)"; } 2>&1 | tee "$OUT/versions.txt"
+[ -f rerun.env ] && . ./rerun.env
+if [ -n "${FOLLOWUP:-}" ]; then install_apt; followup; else
 PASS=A; install_apt; guide
 PASS=B; install_manual; guide
+fi
 echo; echo '## summary'; cat "$OUT/steps.tsv"; echo "LAB COMPLETE $(date -u +%FT%TZ)"; sleep 2
