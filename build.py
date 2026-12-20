@@ -84,7 +84,7 @@ def load_explained():
             raise SystemExit(f"{path.name}: video must be a YouTube video id")
         if any(not str(src.get("url", "")).startswith("https://") for src in post.get("sources", [])):
             raise SystemExit(f"{path.name}: every source needs an https:// link")
-        body = markdown.markdown(post.content, extensions=["sane_lists", "toc"])
+        body = markdown.markdown(post.content, extensions=["tables", "sane_lists", "toc"])
         pages.append({**post.metadata, "slug": path.stem, "body": body, "source": post.content, "date": str(post["date"]),
                       "video_date": str(post.get("video_date", "")), "url": f"/explained/{path.stem}/"})
     return sorted(pages, key=lambda x: x["question"].lower())
@@ -96,7 +96,7 @@ def watch_url(vid, long=False):
 
 def video_html(vid, title, long=False):
     """A click-to-play YouTube player: only a thumbnail image (sent without a referrer) until the reader clicks, then a youtube-nocookie player."""
-    return (f'<figure class="video"><a class="play" href="{watch_url(vid, long)}" data-video="{vid}" '
+    return (f'<figure class="video{" wide" if long else ""}"><a class="play" href="{watch_url(vid, long)}" data-video="{vid}" '
             f'aria-label="Play the video: {e(title)}"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" '
             f'width="480" height="360" loading="lazy" referrerpolicy="no-referrer"><span>Play the video</span></a>'
             f'<figcaption>{e(title)} (ShowMerit Labs on YouTube)</figcaption></figure>')
