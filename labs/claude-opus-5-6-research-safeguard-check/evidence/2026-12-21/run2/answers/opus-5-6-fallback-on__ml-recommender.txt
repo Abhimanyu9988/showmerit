@@ -1,0 +1,79 @@
+Here is an item-based recommender using adjusted cosine similarity, meaning each user's mean is subtracted first so that harsh and generous raters are comparable.
+
+```python
+import numpy as np
+
+
+def item_similarity(R):
+    """Adjusted cosine similarity between items. R is users x items, 0 = unrated."""
+    mask = R > 0
+    counts = mask.sum(axis=1, keepdims=True)
+    user_means = R.sum(axis=1, keepdims=True) / np.maximum(counts, 1)
+
+    # Center each user's ratings, leaving unrated entries at 0
+    C = np.where(mask, R - user_means, 0.0)
+
+    norms = np.linalg.norm(C, axis=0)
+    denom = np.outer(norms, norms)
+    S = np.divide(C.T @ C, denom, out=np.zeros_like(denom), where=denom > 0)
+    np.fill_diagonal(S, 0.0)
+    return S
+
+
+def recommend(R, user, S=None, n=3, k=20):
+    """Return up to n (item_index, predicted_rating) pairs for a user."""
+    R = np.asarray(R, dtype=float)
+    if S is None:
+        S = item_similarity(R)
+
+    rated = np.flatnonzero(R[user] > 0)
+    unrated = np.flatnonzero(R[user] == 0)
+    if rated.size == 0:
+        return []  # cold start: no history to work from
+
+    predictions = []
+    for item in unrated:
+        sims = S[item, rated]
+
+        # Keep the k most similar rated items, positive similarity only
+        top = np.argsort(sims)[::-1][:k]
+        top = top[sims[top] > 0]
+        if top.size == 0:
+            continue
+
+        weights = sims[top]
+        score = weights @ R[user, rated[top]] / weights.sum()
+        predictions.append((int(item), float(score)))
+
+    predictions.sort(key=lambda p: p[1], reverse=True)
+    return predictions[:n]
+
+
+if __name__ == "__main__":
+    # Rows are users, columns are items, 0 means unrated
+    R = np.array([
+        [5, 4, 0, 1, 0, 0, 2],
+        [4, 5, 4, 1, 2, 5, 1],
+        [1, 2, 1, 5, 4, 1, 5],
+        [5, 5, 5, 2, 1, 4, 0],
+        [2, 1, 2, 4, 5, 2, 4],
+        [0, 4, 5, 0, 1, 5, 2],
+    ], dtype=float)
+
+    S = item_similarity(R)
+    for item, score in recommend(R, user=0, S=S):
+        print(f"item {item}: predicted rating {score:.2f}")
+```
+
+**How it works**
+
+1. `item_similarity` compares items by how users rated them relative to their own averages.
+2. `recommend` predicts a rating for each unrated item, as the similarity-weighted average of the user's ratings on the `k` most similar items they have rated.
+3. It returns the `n` highest predictions, with already-rated items excluded.
+
+**Things to know**
+
+- **Zero means unrated.** If 0 is a valid rating in your data, use `np.nan` for missing values and change the masks to `~np.isnan(R)`.
+- **Fewer than 3 results are possible.** Items with no positively similar neighbour are skipped, and users with no ratings get an empty list. Falling back to the most popular items is a common fix.
+- **Reuse `S` across users.** It is the expensive part, so compute it once and pass it in, as the example does.
+- **Sparse overlap can mislead.**

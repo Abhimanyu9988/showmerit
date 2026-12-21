@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-opus-5-5",
+  "id": "msg_011CiFVKzCW75AB4MtoP1FWF",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQSnQgKEAgkGAI4AUIIdGhpbmtpbmcSDPxHZnEdTC4q4pevaxoMovm8Pu+1a6fWeJwIIjAnyMFzUeoTgGLNBNQrEIxSdbABtIBUmfR/K0X6Bsy0c/a9OhOgYRrhKTEmH1TxsaEqugcXxx1YcNb0jXHs00OLZWDFO1VwORBl+hkeVx3c/0G85PnPBWeW7InSfzJ559Y1Fj8LAkLT9/B89FAnCXDArXzcAMxNimbL2sXHGmYnOl6XzTsSuqTaoJiYWr6rcI8ztMy9//aat5Yp6gyJe9dxLKQpM0m8/but+BT94cncOcTofiabmGwC5AxDU58EaYcmCfpTo5gkdmA4Z0zjjnOzu+ZzdGLpRgz9+qK8WAfsaeMIYZKX1swDjCbyVC7bYlhQq0tPoEuEgQyihFhGvkZvV77EGmiWza2or+piTqj2AJ6obxpwl72WJxZ2hJyGeWbKgxuRUrHCZK3Hw4uxl+C/LKXH3tbaWdfYd0YfIO679DZ/pL8+235tH4LDq5eKqSem5g1/XHkH7FgMyKifV3LAECH36JR2Kar2mZT7HEuWX+kAoZrEtDXV+YueHwAywg8NKyyc1VjvLbBrpOmexk4wWZPnlU/xmsALUBoaSm1avWkasaX8YDX+xpT3L1/3DVTaxZMhQ6Ke+8YrU80ZowYe/cEl4gtCAJ4OanYQNG6En+YraChnZ5ksir6IyLMfW+G1hoLS5xj4eo1E4JzGIf2kQG+Aq2g11iUE8ZrVhmusKZNc0uVMkxudCvJegJeQdDNGslXjzDzpiPLmHFaDdREDSM389Ofb2jAYlntSpvooqQsHq2j2hMEQiqc87dE7J51vgTrNh5tDNRNC7kOuSYrTqto8LBZUc2GQhNs2ayzRHe7VMQ4MvDHi46gE7QEmqanKjxQl11A34kxwfuDModGmZOOK4d3splSqyouLvgIgNI5l6755C9Wrai92QXdnmvFHjLo8l7nP72y/pdS0tsf4g1imYEHExZkJSlBqp1jrnUNaPVNgkQu9QylKWN1RZHuIY2UT4NHh7mQMnTghoSC8IuaWqF3fdVVP3l1LBaHJyEJ2DniTqqWqDs2e6japFDKpUw7qcpP8u8ytbevTBdPM8RiAzkiGzjCFtYJCqETNy2gcZQSUWA+9T+On6Rb/Ym5/i3rxD/X47EseIS2pQ8K5FW4AWqOjdRqPlSdXuClAxQsFJQozbLIJyG/I9qdyo/XiWl5j2fhb+p8l3EK6TkWNbEp04S78mqtWHmxplxM0O/0iWWxGwenHoxZYfcam5ww/FYWsPvPjnFhuk+wONJ7BwQZ/bmuoypsMJZAk4Q3LpBiZMTKQdyesmY7ZPjLTy5u70hClhdC9pU+MCTSwp8gP0VqcmPG/H4MG338Z3BWgVa28nUtyaMWT1IzGsU8YAQ=="
+   },
+   {
+    "type": "text",
+    "text": "# Item-Based Collaborative Filtering Recommender\n\nThis recommender scores each unrated item by how similar it is to the items the user has already rated, weighted by those ratings. A rating of `0` means \"not rated.\"\n\n```python\nimport numpy as np\n\n\ndef item_similarity(R):\n    \"\"\"Cosine similarity between item columns of the ratings matrix R.\"\"\"\n    norms = np.linalg.norm(R, axis=0)\n    norms[norms == 0] = 1e-10             # avoid division by zero\n    sim = (R.T @ R) / np.outer(norms, norms)\n    np.fill_diagonal(sim, 0)              # an item shouldn't recommend itself\n    return sim\n\n\ndef predict_scores(R, sim, user):\n    \"\"\"Predicted rating for every item for a given user.\"\"\"\n    ratings = R[user]\n    rated = ratings > 0\n    # weighted sum of the user's ratings, using similarity to rated items\n    numer = sim[:, rated] @ ratings[rated]\n    denom = np.abs(sim[:, rated]).sum(axis=1)\n    denom[denom == 0] = 1e-10\n    return numer / denom\n\n\ndef recommend(R, user, n=3):\n    \"\"\"Return indices and scores of the top-n unrated items for `user`.\"\"\"\n    R = np.asarray(R, dtype=float)\n    sim = item_similarity(R)\n    scores = predict_scores(R, sim, user)\n    scores[R[user] > 0] = -np.inf         # exclude already-rated items\n    top = np.argsort(scores)[::-1][:n]\n    top = [i for i in top if np.isfinite(scores[i])]\n    return top, scores[top]\n\n\nif __name__ == \"__main__\":\n    # rows = users, columns = items, 0 = not rated\n    R = np.array([\n        [5, 3, 0, 1, 0, 0],\n        [4, 0, 0, 1, 2, 0],\n        [1, 1, 0, 5, 0, 4],\n        [0, 0, 5, 4, 0, 5],\n        [0, 1, 5, 4, 3, 0],\n        [5, 4, 0, 0, 2, 1],\n    ])\n    items = [\"Matrix\", \"Inception\", \"Notebook\", \"Titanic\", \"Alien\", \"Amelie\"]\n\n    user = 0\n    top, scores = recommend(R, user, n=3)\n    print(f\"Top recommendations for user {user}:\")\n    for i, s in zip(top, scores):\n        print(f\"  {items[i]:<10} predicted rating = {s:.2f}\")\n```\n\n**Output:**\n```\nTop recommendations for user 0:\n  Alien      predicted rating = 3.71\n  Amelie     predicted rating = 2.79\n  Notebook   predicted rating = 1.72\n```\n\n## How It Works\n\n1. **Item similarity:** Each item is a column vector of user ratings. The cosine similarity between columns measures how alike two items are in how users rated them. Self-similarity is set to 0 so an item can't vote for itself.\n2. **Prediction:** For user *u* and item *i*, the predicted score is:\n\n   $$\\hat{r}_{ui}"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 60,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 164
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVKz3KsAcRWuBiAFZvZ"
+ }
+}

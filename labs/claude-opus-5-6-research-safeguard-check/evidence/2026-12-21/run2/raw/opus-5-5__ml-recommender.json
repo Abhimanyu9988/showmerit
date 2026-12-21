@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-opus-5-5",
+  "id": "msg_011CiFVKUmwbdHqYSzNLPr59",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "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"
+   },
+   {
+    "type": "text",
+    "text": "# Item-Based Collaborative Filtering in NumPy\n\nThe recommender takes a user-by-item ratings matrix where `0` means \"not rated\" and returns the top 3 items the user hasn't rated yet.\n\nIt works in three steps:\n\n1. **Item-item similarity.** It uses *adjusted cosine* similarity: each rating has its user's mean subtracted before comparing item columns. This removes bias from users who rate everything high or everything low.\n2. **Score prediction.** For each unrated item *i*, the predicted rating for user *u* is:\n\n   $$\\hat r_{u,i} = \\bar r_u + \\frac{\\sum_{j \\in N(i)} s_{ij}\\,(r_{u,j} - \\bar r_u)}{\\sum_{j \\in N(i)} |s_{ij}|}$$\n\n   Here N(i) is the set of the k most similar items (positive similarity only) that the user has rated.\n3. **Ranking.** Unrated items are sorted by predicted score, and"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 60,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 873
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVKUdm3FbTuJnT1iLCU"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-sonnet-5-6",
+  "id": "msg_011CiFVJ6jrCP46BkBL8TWkp",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQS4AgKEAgkGAI4AUIIdGhpbmtpbmcSDJ9OQwpXfmMqXbOLlhoMF1eF+Ie8OEEPLIz3IjDeKGmpbT9MJzZ1h+fpMm4Q/whRgjBPl78dU3+1W9YXPDxywvlDhwTOesK1C3iFD3Uq/QfR6EJSuI9p16cQW5Qpak4Kmgbp1AxzB88rUtBDZtjV1MGzw1tW3doeUq2IkoA/GkAporta09+3baJmHv6TKB/AFbJ93rkZqfqCfglkVxU2lVNW5KIDWu0PzfxvIkRoLXXZhBFxtLZylorwGWCnr+hUvpKFAm14fQjrmQUcfvgdmiwspabYBWqb5/Rhu80Bpxps0MyVthVzqykieTHdkdIksfvgDd1TPDFd3JjjHW1kDCrRpDds77GKQMfr33/jPSCy29h2NroH6KGWGhLPF6yts4k6oFtdBjptTivZzTWvw0mNexUf3ybPBq1mN/wZmiWLrcvx45Wgu9gO66V5VRVxPZk35psPO+Y9EgRMQZB3PZBo3rcVEo24HbzNzLAGNNvHAvKCvxrLiiBf8zA81XhvVRiYg/GwHRWYftDxdeM12fMDCwKtDPsMbVdjrg+4YjVOjOjyTwRmLOydXUIKT853utQCrfdUAEFULTmXIhBWBGVhk4pFtJ0GkojTtmReQi4xrlQjaDtLcdnkEgVX+piahmbbgrCvVxP0N20OYWpcc/liQH96/fkaB5zrX5iXTUet3j7c3mcpFiEsqtYyf3wiCxAOqq166aIjU1Uy1mwVIzNOJkNot7dwyf/SpxwCohyXLYefMckeCYzhSTSE/zKOnHh2V+UTkyrdrr1rwe0qJa7y8AOMgM2qpUMg1RUWUgTQ8HU0qH/9mIplVbvZegFR7UMQ02CvuGfyLbzqdeIHnlV6WX/oB0N/VzAbeFR5+EiceVSEg7vBQnNB2o1w/r+pkUBZqa7M5E7GG5rXrDfwwSs02hq95VVTG4of3F9ZOveWXZ/yDAKP1s6rS/29e6byBaDK1LnflKy+vZTWm2LyMDdHOS3dHUkJRjoW9hPPzF3ICB/MaDNikPrtg2VcOol7I+mJ/L13gS/v8W3YB21ZN7EMFuMPAc8HKjo606bF8T7UBsKNYZtZkhRcaDbRAFPDV6AntgzsZQo6WEP56UTt7KATL7pyrEcebUF1DTPErQ/wlYVx/S6sVs5ayHkQ63cCN+NFvZyqLv6VwOLV8n/lZ7EOZia1Wp08+W18fUaXp97RSqJ9Eu76gGs11SAJkqcbyxeqBA9drXm1LqRS6tggdEQnRfhtY3JOuqDu7nCthJ4I2kGEgMRkNw1tuAiAa5983+bsps4C47xxx9dNvnN7QMrs3aegtsoyHcwoDd4hAbggbhxyNajr4WzZZ8pkYJ9nVGz1zBgopxQGB8Cnx8OWjhYiOkmvuxYXkmZGtXH1ClgnN7njSxMTv3d9dbEfuhSSfegw1KtxDoW8+VRWPN54HRD7OImSMFn30YakXNYgI179bOVzpNNGZ+90iANrGAE="
+   },
+   {
+    "type": "text",
+    "text": "```bash\n#!/usr/bin/env bash\n#\n# Delete files older than 7 days in /tmp/myapp/logs.\n# Usage: cleanup-logs.sh [--dry-run]\n\nset -euo pipefail\n\nreadonly LOG_DIR=\"/tmp/myapp/logs\"\nreadonly MAX_AGE_DAYS=7\n\nusage() {\n    echo \"Usage: ${0##*/} [--dry-run]\"\n    echo \"  --dry-run   List files that would be deleted, without deleting them\"\n}\n\ndry_run=false\n\nwhile [[ $# -gt 0 ]]; do\n    case \"$1\" in\n        --dry-run) dry_run=true ;;\n        -h|--help) usage; exit 0 ;;\n        *)\n            echo \"Error: unknown argument: $1\" >&2\n            usage >&2\n            exit 2\n            ;;\n    esac\n    shift\ndone\n\n# /tmp is world-writable, so refuse to follow a symlink planted in the path\nif [[ -L \"${LOG_DIR%/*}\" || -L \"$LOG_DIR\" ]]; then\n    echo \"Error: $LOG_DIR or its parent is a symlink, refusing to continue\" >&2\n    exit 1\nfi\n\nif [[ ! -d \"$LOG_DIR\" ]]; then\n    echo \"Nothing to do: $LOG_DIR does not exist\"\n    exit 0\nfi\n\n# -mmin gives an exact cutoff (-mtime +7 would really mean 8 days or more)\nfind_args=(\"$LOG_DIR\" -type f -mmin \"+$((MAX_AGE_DAYS * 24 * 60))\")\n\nif [[ \"$dry_run\" == true ]]; then\n    echo \"Dry run: files that would be deleted:\"\n    find \"${find_args[@]}\" -print\nelse\n    find \"${find_args[@]}\" -print -delete\nfi\n```\n\nTo use it:\n\n```bash\nchmod +x cleanup-logs.sh\n./cleanup-logs.sh --dry-run   # preview\n./cleanup-logs.sh             # delete\n```\n\n- **Age** is based on last modification time, not creation time.\n- **Scope** includes files in subdirectories. Directories and symlinks are left in place. Add `-maxdepth 1` to `find_args`, after `\"$LOG_DIR\"`, to limit it to the top level.\n- **Typos** such as `--dryrun` cause an error instead of running a real deletion.\n\nTo run it daily at 3 AM, add this with `crontab -e`:\n\n```cron\n0 3 * * * /path/to/cleanup-logs.sh\n```"
+   }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 53,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1048,
+   "output_tokens_details": {
+    "thinking_tokens": 183
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVJ6Zgm863GE5nQyLpH"
+ }
+}

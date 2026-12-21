@@ -1,0 +1,13 @@
+# Item-Based Collaborative Filtering in NumPy
+
+The recommender takes a user-by-item ratings matrix where `0` means "not rated" and returns the top 3 items the user hasn't rated yet.
+
+It works in three steps:
+
+1. **Item-item similarity.** It uses *adjusted cosine* similarity: each rating has its user's mean subtracted before comparing item columns. This removes bias from users who rate everything high or everything low.
+2. **Score prediction.** For each unrated item *i*, the predicted rating for user *u* is:
+
+   $$\hat r_{u,i} = \bar r_u + \frac{\sum_{j \in N(i)} s_{ij}\,(r_{u,j} - \bar r_u)}{\sum_{j \in N(i)} |s_{ij}|}$$
+
+   Here N(i) is the set of the k most similar items (positive similarity only) that the user has rated.
+3. **Ranking.** Unrated items are sorted by predicted score, and

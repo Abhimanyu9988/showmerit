@@ -1,0 +1,93 @@
+# Byte-Pair Encoding (BPE)
+
+## The problem it solves
+
+A language model needs text split into units from a fixed vocabulary. The two obvious choices both have drawbacks:
+
+- **Words:** the vocabulary is huge, and unseen words (typos, names, new coinages) cannot be represented.
+- **Characters or bytes:** nothing is ever out of vocabulary, but sequences become very long and each unit carries little meaning.
+
+BPE is a compromise. It starts from small units and learns to merge the ones that frequently occur together. Common words end up as single tokens, while rare words decompose into smaller, reusable pieces.
+
+BPE began as a data compression algorithm (Gage, 1994) and was adapted for neural machine translation by Sennrich et al. (2016). GPT-2 and many later models use a byte-level version.
+
+## The algorithm
+
+**Training:**
+
+1. Split each word into base symbols (characters or bytes).
+2. Count every adjacent pair of symbols, weighted by word frequency.
+3. Merge the most frequent pair into a new symbol everywhere it occurs.
+4. Record the merge, then repeat from step 2 until you reach the desired number of merges.
+
+**Encoding new text:** split it into base symbols, then apply the learned merges *in the order they were learned*.
+
+The output of training is therefore an **ordered list of merge rules**, plus the resulting vocabulary.
+
+## Code
+
+This version works on characters for readability.
+
+```python
+from collections import Counter
+
+END = "</w>"  # marks the end of a word
+
+
+def merge_pair(symbols, pair):
+    """Replace each occurrence of `pair` in `symbols` with the merged symbol."""
+    merged, i = [], 0
+    while i < len(symbols):
+        if i + 1 < len(symbols) and (symbols[i], symbols[i + 1]) == pair:
+            merged.append(symbols[i] + symbols[i + 1])
+            i += 2
+        else:
+            merged.append(symbols[i])
+            i += 1
+    return tuple(merged)
+
+
+def train_bpe(corpus, num_merges):
+    """Learn an ordered list of BPE merges from a string."""
+    # Map each word (as a tuple of symbols) to its frequency
+    words = Counter(tuple(word) + (END,) for word in corpus.split())
+    vocab = {symbol for word in words for symbol in word}
+    merges = []
+
+    for _ in range(num_merges):
+        # Count adjacent pairs, weighted by word frequency
+        pairs = Counter()
+        for word, freq in words.items():
+            for pair in zip(word, word[1:]):
+                pairs[pair] += freq
+
+        if not pairs:  # every word is already a single symbol
+            break
+
+        # Pick the most frequent pair; break ties alphabetically
+        best = min(pairs, key=lambda p: (-pairs[p], p))
+        merges.append(best)
+        vocab.add(best[0] + best[1])
+
+        # Apply the merge to every word
+        words = Counter({merge_pair(w, best): f for w, f in words.items()})
+
+    return merges, vocab
+
+
+def encode_word(word, merges):
+    """Tokenize one word by replaying the merges in order."""
+    symbols = tuple(word) + (END,)
+    for pair in merges:
+        symbols = merge_pair(symbols, pair)
+    return list(symbols)
+
+
+corpus = "low " * 5 + "lower " * 2 + "newest " * 6 + "widest " * 3
+
+merges, vocab = train_bpe(corpus, num_merges=8)
+
+for i, pair in enumerate(merges, 1):
+    print(i, pair)
+
+print(

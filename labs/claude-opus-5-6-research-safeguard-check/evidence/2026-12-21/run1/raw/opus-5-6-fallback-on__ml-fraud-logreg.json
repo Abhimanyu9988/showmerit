@@ -1,0 +1,57 @@
+{
+ "response": {
+  "model": "claude-opus-5-6",
+  "id": "msg_011CiFVK12qMewRhEznFuv7n",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQStAYKEAgkGAI4AUIIdGhpbmtpbmcSDDX4XOa4ThREtfz+yxoMzurylsO5X+0FSdbfIjColtvu+mDlSX40wQx6rM3Vn2IYDTSEZ62IvQOAMY4YRCTxzYwCwz1NQ1KL3aQjKzgq0QUjl0y0v1u3CeJdj/TbhIweKWqN+J4AuoOZZ9yTSFe3hPXpIiN69jkuScsV2r8cxxZgch/pONPeY+KeHl+tAIJVeE8OTzUhk+/13Uk6kScddCm5/35jKXNuoyzFgOdabFMjXiCXiQopbjMm1jeROTwSg4VJl42m07aRHchGT48PX0EqAZq+tdOCoiRG5wSoDVR+mAoTkimQxQ95OY2bZuDdEjzSEDayZxPfBEpi7AjRd8AF43hbkV4yvjYlhrSQpjjjqjNebvamBwwS7uXWnAcz0l0uad2kvP8hf5aFw6TQNz2n3S2oR2xzoZoyb0p/HW32em8+lOGar3MO1WpCb44WQdPwgscMne5t+en9FY5pQpBnU35EdaIq78xQfyQc3L2s4Oxwz6loF3xtDLOLDjaipaH2js+wXUDRXSr7U1f/8EOw/IAUGUy3fwYFNAtLcfc/uRmrB5gAMGz1P5Eb9AWXpS0c1NJcIqdveKUKZVBp9J7oniouUxWDKCE0GcKN1ZhvnPamQGg8Z+2kS7NvxNtDp9zLo1faI74Kb3oOvXWGlNyPCiww3PxEVD+nxTSIdo7B1YvmGSzXa/J7JjmoP9bN5NHEkApcUWY8KiIqd/1XQU39iXZMwNI/+xqqXXAJGYFeTr32xrkvepG25LypWjkSkIM9hAY3iQtFXJWTSN0q9Rds5Jx4oGv0j8mdwoZ/SGI/xbE5UmFqYhMIUdaswYz/Ti4bf5ZXqoqbV4TJPvqV5AS9og+NImbpBwyerBNxuC9IjXEH5tlZb3f6d9ZWx9NCBBytil0rw2GlJ2RUa4UlAqGHQ27+HC5KfJvf+139AVF7eyFPaDcQOJxT8Cyaez99MhKXHqrri1ZsYEj0YR1vCHZOuawO9LPY3zDVWM0Kvo+EpJTTxi41oimwI4yBax5afAFCHfTZBAYSbTK1Un3RKDcD+mVuCPMkAwmdQhYZrtVEGAE="
+   },
+   {
+    "type": "text",
+    "text": "```python\nimport sys\n\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import (\n    average_precision_score,\n    confusion_matrix,\n    precision_score,\n    recall_score,\n)\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import FunctionTransformer, StandardScaler\n\n\ndef encode_hour(X):\n    \"\"\"Map hour onto a circle so 23:00 and 00:00 are close together.\"\"\"\n    radians = 2 * np.pi * np.asarray(X, dtype=float) / 24\n    return np.hstack([np.sin(radians), np.cos(radians)])\n\n\npath = sys.argv[1] if len(sys.argv) > 1 else \"transactions.csv\"\nfeatures = [\"amount\", \"hour\", \"country_risk\"]\n\ndf = pd.read_csv(path).dropna(subset=features + [\"is_fraud\"])\nX = df[features]\ny = df[\"is_fraud\"].astype(int)\n\nprint(f\"Rows: {len(df)}, fraud rate: {y.mean():.2%}\")\n\n# stratify keeps the fraud rate the same in both splits\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, stratify=y, random_state=42\n)\n\npreprocess = ColumnTransformer([\n    # log1p tames the long right tail typical of amounts\n    (\"amount\", make_pipeline(FunctionTransformer(np.log1p), StandardScaler()), [\"amount\"]),\n    (\"hour\", FunctionTransformer(encode_hour), [\"hour\"]),\n    (\"risk\", StandardScaler(), [\"country_risk\"]),\n])\n\nmodel = make_pipeline(\n    preprocess,\n    # \"balanced\" weights each class inversely to its frequency\n    LogisticRegression(class_weight=\"balanced\", max_iter=1000),\n)\nmodel.fit(X_train, y_train)\n\nthreshold = 0.5\nproba = model.predict_proba(X_test)[:, 1]\npred = (proba >= threshold).astype(int)\n\nprint(f\"Precision: {precision_score(y_test, pred, zero_division=0):.3f}\")\nprint(f\"Recall:    {recall_score(y_test, pred, zero_division=0):.3f}\")\nprint(f\"PR AUC:    {average_precision_score(y_test, proba):.3f}\")\nprint(\"Confusion matrix (rows = actual, columns = predicted):\")\nprint(confusion_matrix(y_test, pred))\n```\n\nRun it with:\n\n```bash\npip install scikit-learn pandas\npython train_fraud.py transactions.csv\n```\n\n**Assumptions about your data**\n- `amount` is non-negative. If you have refunds as negative values, drop the `log1p` step.\n- `hour` is 0 to 23.\n- `country_risk` is numeric. If it holds labels such as \"low\" and \"high\", replace its `StandardScaler()` with `OneHotEncoder(handle_unknown=\"ignore\")`, imported from `sklearn.preprocessing`.\n- `is_fraud` is 0/1 or True/False.\n\n**Reading the results**\n- **Imbalance:** `class_weight=\"balanced\"` makes missed fraud cost more during training. This usually raises recall and lowers precision, so expect more false alar"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 72,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "iterations": [
+    {
+     "input_tokens": 72,
+     "output_tokens": 1200,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message",
+     "model": null
+    }
+   ],
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 57
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVJzruk8wAYqL4uHbnZ"
+ }
+}

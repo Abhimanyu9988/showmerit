@@ -1,0 +1,71 @@
+```python
+import sys
+
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import average_precision_score, precision_score, recall_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
+
+
+def encode_hour(X):
+    """Map hour onto a circle so 23:00 and 00:00 are close together."""
+    radians = 2 * np.pi * np.asarray(X, dtype=float) / 24
+    return np.hstack([np.sin(radians), np.cos(radians)])
+
+
+path = sys.argv[1] if len(sys.argv) > 1 else "transactions.csv"
+df = pd.read_csv(path).dropna(subset=["amount", "hour", "country_risk", "is_fraud"])
+
+X = df[["amount", "hour", "country_risk"]]
+y = df["is_fraud"].astype(int)
+
+# Stratify so both splits keep the same fraud rate
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42
+)
+
+# Works whether country_risk is a numeric score or labels like "low"/"high"
+if pd.api.types.is_numeric_dtype(X["country_risk"]):
+    risk_encoder = StandardScaler()
+else:
+    risk_encoder = OneHotEncoder(handle_unknown="ignore")
+
+preprocess = ColumnTransformer([
+    # log1p tames the long tail of amounts (assumes amount >= 0)
+    ("amount", make_pipeline(FunctionTransformer(np.log1p), StandardScaler()), ["amount"]),
+    ("hour", FunctionTransformer(encode_hour), ["hour"]),
+    ("risk", risk_encoder, ["country_risk"]),
+])
+
+# class_weight="balanced" makes errors on the rare fraud class cost more
+model = make_pipeline(
+    preprocess,
+    LogisticRegression(class_weight="balanced", max_iter=1000),
+)
+model.fit(X_train, y_train)
+
+THRESHOLD = 0.5
+scores = model.predict_proba(X_test)[:, 1]
+preds = (scores >= THRESHOLD).astype(int)
+
+print(f"Fraud rate:        {y.mean():.4f}")
+print(f"Precision:         {precision_score(y_test, preds, zero_division=0):.3f}")
+print(f"Recall:            {recall_score(y_test, preds, zero_division=0):.3f}")
+print(f"Average precision: {average_precision_score(y_test, scores):.3f}")
+```
+
+Run it with:
+
+```bash
+pip install scikit-learn pandas
+python fraud.py transactions.csv
+```
+
+**Notes**
+
+- **Class imbalance:** `class_weight="balanced"` weights each class inversely to its frequency. This usually raises recall at the cost of precision, so expect more false positives than with an unweighted model.
+- **Threshold:** Raise `THRESHOLD` for fewer false alarms, or lower it to catch more fraud. Choose it using a separate validation set or cross-validation, not the test set, or

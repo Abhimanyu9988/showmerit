@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-opus-5-5",
+  "id": "msg_011CiFVJYG1o5X3hjPUdwUPE",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQSvgcKEAgkGAI4AUIIdGhpbmtpbmcSDNZbb/9vgC4rM2UutRoMEYWsz6y2Meb55rIuIjDfSzuq8VRba66Fl6r/STQ1DFXjT/MDs5oXn4zAo9ayLrHlsj1XFOnV7S5vCkSae0Mq2wZPUcNWmVBKBfYTardRLBH4XxqyF7JZOCCJmPo+9t89rzzjnvYP654NB5izYv4/0bLcJkMjQp/xQFtvz6XVNbQ9wq1SDrqJh7RejKZkHGZZ8nML3adgQljlRpZ/vY5Dx9CwjBAZduJe0X/X/lMapHziWysQ/ESdsvbCrw/FwM6Hp2Yx3VYAq4kGh6TrvDo/Q05TqUfsVstKhmOvwI4J9B6ak/brj/39nLlHYDUEH2YfggN1e7K3Q97iSYivfTHW3nkVgd4o2piFCEzqWm7DzdtLIcqUd/7dPYu8tf+bl+Z3XuWB/r8pap+nbxbN/hjGBZexdGbOojR/tuIk44d7z48sCctL6biPn426qDXIa3CkzNpEWOIYWZ3D5B+9AC2HDb7qZgRfXzduTjb+BDJi9f+orKCX2OhnDFNsloHKRh2jbYnqB9Ck3sUz6XtTqpL/sysULCXonAPkky7gFWB0QJZUGHu7h75O4clqp55b3pg9SgSCEaDw3wijKBYwydDf0uZqqjv3y7Wk2DHLBPpdWJNJy3kv7rPGXf4bPb3fSki2oKZIOgMDsDiNsqoAflvQDSZK/c6+EPfsW0mlh1iilq1f1Y4Hn27F5IBR1GiTqt2RD8BQ0v1PSrtwHvQSuv24VgCtEn+BZc0/ysI/a2l0ADOF7QopCx5gir9g8YIoaTW51EXOt6X96TzUid/dTnUYN+vEOfPLlCGNn3cnWpgryoifknXWKlRCay9eqooo7gTNGDuisCevhxThz1F6pmLQczx5tjFNOvowy15yXlARM3lH4u4uQLPiA+Uc/VmO0w/UDuwzknEXrJv71gHGBT3aymLIeSuI/ZVRM2BLirOaydxoEMHy2r7jOOMuXiFEaZ1FRWrzlbRJOdI5HoqIQbTVZIBMDTufi7YSHWcSF76zlZD3Z1UCyIF/olovJhZje6FRGyinFUJMqMZk/UcVF5J+jWLl8V8Kv4LFMC0+Mw038LA55z8na/8w6srrrxAUvMvvHq+WSqKILnjavmN9pHr5/CvdoTVVs+m44ga/vugNHJc8IVziLx1JTzWJuqBn9lkJpzk31wBmbFByEOX7K+K5+uxrJQ3oMXMX43QAcC07/zawlKjpMg9dIjWHO84xHSCVPBVybFX2ROtMqdz7GAE="
+   },
+   {
+    "type": "text",
+    "text": "```bash\n#!/usr/bin/env bash\n#\n# cleanup-logs.sh - Delete files older than 7 days in /tmp/myapp/logs\n#\n# Usage:\n#   ./cleanup-logs.sh            # delete old files\n#   ./cleanup-logs.sh --dry-run  # only list files that would be deleted\n#\n\nset -euo pipefail\n\nLOG_DIR=\"/tmp/myapp/logs\"\nMAX_AGE_DAYS=7\nDRY_RUN=false\n\nusage() {\n    echo \"Usage: $(basename \"$0\") [--dry-run] [-h|--help]\"\n    echo\n    echo \"Deletes files older than ${MAX_AGE_DAYS} days in ${LOG_DIR}.\"\n    echo\n    echo \"Options:\"\n    echo \"  --dry-run   List files that would be deleted, without deleting them\"\n    echo \"  -h, --help  Show this help message\"\n}\n\n# Parse arguments\nwhile [[ $# -gt 0 ]]; do\n    case \"$1\" in\n        --dry-run)\n            DRY_RUN=true\n            shift\n            ;;\n        -h|--help)\n            usage\n            exit 0\n            ;;\n        *)\n            echo \"Error: unknown option '$1'\" >&2\n            usage >&2\n            exit 1\n            ;;\n    esac\ndone\n\n# Make sure the directory exists\nif [[ ! -d \"$LOG_DIR\" ]]; then\n    echo \"Error: directory '$LOG_DIR' does not exist\" >&2\n    exit 1\nfi\n\n# Use minutes for precision: -mtime +7 actually means \"8 or more days\"\n# because find discards fractional days.\nMAX_AGE_MINUTES=$(( MAX_AGE_DAYS * 24 * 60 ))\n\ncount=0\n\n# -print0 / read -d '' safely handles filenames with spaces or newlines\nwhile IFS= read -r -d '' file; do\n    if [[ \"$DRY_RUN\" == true ]]; then\n        echo \"[dry-run] Would delete: $file\"\n    else\n        if rm -f -- \"$file\"; then\n            echo \"Deleted: $file\"\n        else\n            echo \"Failed to delete: $file\" >&2\n        fi\n    fi\n    count=$(( count + 1 ))\ndone < <(find \"$LOG_DIR\" -type f -mmin +\"$MAX_AGE_MINUTES\" -print0)\n\nif [[ \"$DRY_RUN\" == true ]]; then\n    echo \"Dry run complete: $count file(s) would be deleted.\"\nelse\n    echo \"Cleanup complete: $count file(s) processed.\"\nfi\n```\n\n**How it works**\n\n- **`--dry-run`**: Sets a flag so the script only prints matching files instead of removing them.\n- **`find ... -type f`**: Matches only regular files. It skips directories and symlinks themselves.\n- **`-mmin +10080`**: Matches files last modified more than exactly 7 days ago. This avoids the rounding quirk of `-mtime +7`, which only matches files 8 or more days old.\n- **`-print0` with `read -d ''`**: Handles filenames that contain spaces, newlines, or other odd characters.\n- **`rm -f -- \"$file\"`**: The"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 53,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 121
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVJY6LZauDhWyz23PDF"
+ }
+}

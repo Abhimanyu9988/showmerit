@@ -1,0 +1,64 @@
+**app.py**
+
+```python
+from flask import Flask, jsonify
+
+
+def create_app():
+    app = Flask(__name__)
+
+    @app.get("/health")
+    def health():
+        return jsonify(status="ok")
+
+    return app
+
+
+if __name__ == "__main__":
+    create_app().run()
+```
+
+**test_app.py**
+
+```python
+import pytest
+
+from app import create_app
+
+
+@pytest.fixture
+def client():
+    app = create_app()
+    app.config["TESTING"] = True
+    return app.test_client()
+
+
+def test_health_returns_ok(client):
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.is_json
+    assert response.get_json() == {"status": "ok"}
+
+
+def test_health_rejects_post(client):
+    response = client.post("/health")
+
+    assert response.status_code == 405
+```
+
+**Run it**
+
+```bash
+pip install flask pytest
+python -m pytest        # run the tests
+python app.py           # start the server
+curl http://127.0.0.1:5000/health
+```
+
+**Notes**
+
+- The `create_app()` factory gives each test a fresh app instance, which avoids shared state as the project grows. If you already have a module-level `app`, you can add just the `health` route to it and use `app.test_client()` in the fixture.
+- `@app.get` requires Flask 2.0 or later. On older versions, use `@app.route("/health", methods=["GET"])`.
+- Running `python -m pytest` from the project root puts that directory on the import path, so `from app import create_app` resolves.
+- This is a liveness check: it only confirms that the process is responding. If you need a readiness check covering things like the database, a separate endpoint such as `/ready` is a good choice, so a dependency outage doesn't cause your orchestrator to restart healthy processes.

@@ -1,0 +1,45 @@
+# Neural Scaling Laws, Explained Simply
+
+## First, what is "loss"?
+
+A language model is trained to predict the next word (technically, the next *token*) in a piece of text. **Loss** measures how wrong those predictions are on average. Lower loss means better predictions. You can think of it as the model's "surprise" at the real text: a good model is rarely surprised.
+
+## The big idea
+
+Researchers discovered something surprising: **a model's loss improves in a smooth, predictable way as you make three things bigger:**
+
+1. **Model size**: the number of parameters (the adjustable "knobs" inside the network)
+2. **Data**: how much text the model trains on
+3. **Compute**: the total amount of calculation used in training, which grows with both model size and data
+
+The pattern isn't random or messy. It follows what's called a **power law**.
+
+## What a power law means
+
+A power law means that **every time you multiply your resources by some factor, the loss drops by a roughly constant fraction.**
+
+For example (illustrative numbers):
+- Going from 1 million to 10 million parameters might cut the "reducible" part of the loss by 20%.
+- Going from 10 million to 100 million cuts it by about another 20%.
+- Going from 100 million to 1 billion cuts it by about another 20%.
+
+So improvements keep coming, but **each improvement costs about 10 times more than the last one.** That's called *diminishing returns*.
+
+If you plot loss against model size with both axes on a logarithmic scale, you get a nearly **straight line**. That straight line is what lets researchers predict how a giant model will perform by training a few small ones first, which saves a lot of money.
+
+## The three ingredients work together
+
+Here's a useful analogy: imagine a student preparing for an exam.
+
+- **Model size** is like the student's brain capacity.
+- **Data** is like the number of textbooks available.
+- **Compute** is like the total study time.
+
+If you have a brilliant student but only one textbook, they'll hit a ceiling. If you have a library of textbooks but a student who can't absorb much, they'll also hit a ceiling. **Whichever ingredient is scarcest becomes the bottleneck.** Making the other ones bigger stops helping much.
+
+## How to spend a fixed budget
+
+Suppose you have a fixed amount of compute. Should you build a huge model trained on a little data, or a smaller model trained on lots of data?
+
+- An early study (Kaplan et al., OpenAI, 2020) suggested putting most of the extra budget into **bigger models**.
+- A later study (Hoffmann et al., DeepMind, 2022, the "Chinchilla" paper) found that many models were actually **undertrained**. Its conclusion: **grow model size and data at roughly the same rate.** A common

@@ -1,0 +1,64 @@
+# Neural scaling laws, in simple terms
+
+## What is "loss"?
+
+A language model is trained to predict the next word (more precisely, the next token) in a text. **Loss** measures how badly it does this: if the model gives a high probability to the word that actually comes next, loss is low. Lower is better.
+
+## The core finding
+
+As you increase model size, data, or compute, loss falls in a smooth, predictable way that follows a **power law**:
+
+$$L(X) \approx L_{\min} + \frac{A}{X^{\alpha}}$$
+
+- **X** is the thing you're scaling (parameters, training tokens, or compute)
+- **α** is a small positive number that sets how fast loss improves
+- **A** is a constant
+- **L_min** is a floor that no model can beat, because language is inherently unpredictable. Nobody can always guess the next word in "My favourite food is ___".
+
+## Diminishing returns
+
+Because α is small, each improvement costs much more than the last. Suppose α = 0.1 (an illustrative value):
+
+| Increase in X | Reducible loss remaining (the part above the floor) |
+|---|---|
+| 1× | 100% |
+| 10× | about 79% |
+| 100× | about 63% |
+| 1,000× | about 50% |
+
+Halving the reducible loss takes about 1,000 times more resources. But each *multiplication* by 10 gives the same *percentage* improvement, which is why the reducible loss forms a straight line on a log-log plot.
+
+## The three ingredients
+
+- **Model size (parameters):** like the capacity of a student's brain. Bigger models can capture subtler patterns.
+- **Data (tokens):** like the number of books the student reads. More examples reveal more patterns.
+- **Compute (total calculations):** like the overall study effort. It is tied to the other two. For standard transformer models, a common approximation is:
+
+$$\text{Compute} \approx 6 \times \text{parameters} \times \text{training tokens}$$
+
+## Why balance matters
+
+If you scale only one ingredient, the others become a bottleneck. A brilliant student with only three books will stall, and so will a student with a huge library but limited capacity to absorb it.
+
+So with a fixed compute budget, should you build a bigger model or train on more data?
+
+- **Kaplan et al. (2020, OpenAI)** suggested putting most of the extra compute into bigger models.
+- **Hoffmann et al. (2022, DeepMind, the "Chinchilla" paper)** revised this, finding that size and data should grow roughly equally, at about 20 training tokens per parameter. Their 70-billion-parameter model outperformed the much larger 280-billion-parameter Gopher using a similar amount of training compute.
+
+In practice, many models are now trained on far more than 20 tokens per parameter, because a smaller model is cheaper to run once it's deployed.
+
+## Why this is useful
+
+Researchers can train several small models, fit the curve, and predict how a much larger one will perform before paying for it.
+
+## Important caveats
+
+1. **They are observations, not laws of nature.** They fit well over the ranges tested, but there is no guarantee they continue forever.
+2. **Lower loss isn't the same as specific skills.** Loss falls smoothly, but performance on a particular task, such as arithmetic, can be harder to predict.
+3. **The details depend on the setup.** Better data, architectures, or training methods can shift the curve, giving lower loss for the same resources.
+
+## In one sentence
+
+> Making models bigger, with more data and compute, reduces loss predictably but with diminishing returns, and it works best when you scale the ingredients together.
+
+**Check your understan

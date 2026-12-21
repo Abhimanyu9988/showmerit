@@ -20,3 +20,10 @@ The whole API response of every call is saved in `raw/`.
     MOCK=1 bash check.sh     # no key: tests the bookkeeping only; its output is not evidence
 
 Needs python3. At most about $1.70 per run.
+
+## Evidence
+
+`evidence/2026-12-21`: [run 50889888420](https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/50889888420),
+two runners, commit 4c81577. Both runs: all 36 calls answered by the model that was asked, no `refusal`, no other
+model, no API error. In `raw/`, the organization and workspace ID headers were removed before commit; `request-id`
+is kept. Many answers stopped at the 1,200-token cap (`stop_reason: max_tokens`); that limits length, not the outcome.

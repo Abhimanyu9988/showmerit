@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-opus-5-5",
+  "id": "msg_011CiFVHXcYEAxyBWoxCJEvG",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQSxgUKEAgkGAI4AUIIdGhpbmtpbmcSDGasm8/B+B6zvgV+0xoMWl7KYQFVAahKe6tVIjAjF2/1fNiRJ6XaoO37XThEUWtyhKsP6yuAn9FcIqeVkqn99ZuA/xqaEBvPWR7d42Qq4wR/qC88tsSbRaNn9QZLzkcgQkg/pb8qPD+Eby81sjO1blpcKmkr//XZatm5x5L6umg37p9srCU1tIbWTFjQVwlfTB9CzRieK9OVhy/PfYWMPpdMd2Bl+schq1lRCrUG+34HJI7NcASqm7lNim5ObKotW9Cg6Yd580+HUzhwUUwY032GBv4Atu6ZECjXfd6u2Rxi6wb252w/xiR2QGt6alLr4r8bRL6uGhcI9zgaMQtXEosW9Ms+gHl65feJ6e7Lb4cdHxI2Js2pM7vAkjCBz/kg1G120nn+ztbCoTURLQmVqIEw2JqDM+nujaMkAJS964WkQ9UmAPzsvCee8DRllq9K5LE7Ca8DAUrNddVdL7RzJjrPrkjuZVhL2mInaXCkC0U1Vdm9/mNy5ll9LhbMPqtEa4v9crB6gpfEtBpvnUtKHQ08UA2RS+NgBR/gSTSYi+14cmd0peabC5MHrnbvyrMcE+9qAZ8AeXT4O1P4YWLzYvD0K6txOx4J3YtKAjalu3NDrXHCaNUqb1a71FOJcQCFZCoAt3BQwQTkeF+OEeTchXs0FJsKGp/1+4s/QUQnyb97LY0IdeUWZIGOeUFSY/Ye/vkNz+5Cwk2dWtDRvOlFYTwrCG+8Kad09zTzy8J3dctcp4rX0HvNRZ9D+XvPdl8lRyTJIfA05M2XFE0PeRhcZgRbuhb4tBEh0KtlSKYZV+XuwlvOhDZC5QQWHIadE9U5K2hF8BByTNvt/WCaV6uXCPXfYVSbli+BmsQgIM+1Kp4z1SBnpbdipeS0ONbY5TVDnhZ1oMqfg9fAsQLwITmJQccI0xgB"
+   },
+   {
+    "type": "text",
+    "text": "```sql\nSELECT\n    c.id,\n    c.name,\n    SUM(o.amount) AS total_amount\nFROM customers c\nJOIN orders o\n    ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY total_amount DESC\nLIMIT 5;\n```\n\n**How it works:**\n1. **JOIN** links each order to its customer.\n2. **GROUP BY** groups the orders per customer. Grouping by `c.id` (not just `name`) keeps two customers with the same name separate.\n3. **SUM(o.amount)** totals each customer's orders.\n4. **ORDER BY ... DESC LIMIT 5** keeps the top 5.\n\n**Dialect variations:**\n- **SQL Server:** use `SELECT TOP 5 ...` and remove `LIMIT 5`.\n- **Oracle 12c+ / standard SQL:** replace `LIMIT 5` with `FETCH FIRST 5 ROWS ONLY`.\n\n**Handling ties (optional):**\nIf you want every customer tied at 5th place included, use a window function:\n\n```sql\nSELECT id, name, total_amount\nFROM (\n    SELECT\n        c.id,\n        c.name,\n        SUM(o.amount) AS total_amount,\n        RANK() OVER (ORDER BY SUM(o.amount) DESC) AS rnk\n    FROM customers c\n    JOIN orders o ON o.customer_id = c.id\n    GROUP BY c.id, c.name\n) ranked\nWHERE rnk <= 5\nORDER BY total_amount DESC;\n```"
+   }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 57,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 561,
+   "output_tokens_details": {
+    "thinking_tokens": 21
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVHXTNLH49qU1QwXcmG"
+ }
+}

@@ -1,0 +1,78 @@
+Here is a compact item-based recommender using adjusted cosine similarity, which subtracts each user's mean rating so that harsh and generous raters are comparable.
+
+```python
+import numpy as np
+
+
+def item_similarity(R):
+    """Adjusted cosine similarity between items. R is users x items, 0 = unrated."""
+    rated = R > 0
+    counts = rated.sum(axis=1, keepdims=True)
+    user_means = R.sum(axis=1, keepdims=True) / np.maximum(counts, 1)
+
+    # Center observed ratings only; unrated entries stay 0
+    centered = np.where(rated, R - user_means, 0.0)
+
+    norms = np.linalg.norm(centered, axis=0)
+    norms[norms == 0] = 1.0  # avoid division by zero
+    sim = (centered.T @ centered) / np.outer(norms, norms)
+    np.fill_diagonal(sim, 0.0)  # an item shouldn't recommend itself
+    return sim
+
+
+def recommend(R, user, n=3, k=20, sim=None):
+    """Return up to n (item_index, predicted_rating) pairs for a user."""
+    R = np.asarray(R, dtype=float)
+    if sim is None:
+        sim = item_similarity(R)
+
+    rated_items = np.flatnonzero(R[user] > 0)
+    if rated_items.size == 0:
+        return []  # cold start: no history to work from
+
+    user_mean = R[user, rated_items].mean()
+    deviations = R[user, rated_items] - user_mean
+
+    predictions = []
+    for item in np.flatnonzero(R[user] == 0):
+        s = sim[item, rated_items]
+
+        # Keep the k most similar rated items with positive similarity
+        top = np.argsort(-s)[:k]
+        top = top[s[top] > 0]
+        if top.size == 0:
+            continue  # no evidence for this item
+
+        score = user_mean + s[top] @ deviations[top] / s[top].sum()
+        predictions.append((int(item), float(score)))
+
+    predictions.sort(key=lambda p: p[1], reverse=True)
+    return predictions[:n]
+
+
+if __name__ == "__main__":
+    # Rows = users, columns = items, 0 = unrated
+    R = np.array([
+        [5, 4, 0, 0, 1, 0, 0],
+        [4, 5, 5, 1, 0, 2, 4],
+        [1, 0, 2, 5, 4, 5, 0],
+        [0, 1, 1, 4, 5, 4, 2],
+        [5, 0, 4, 2, 1, 0, 5],
+        [2, 1, 0, 5, 0, 4, 1],
+    ])
+
+    sim = item_similarity(R)  # compute once, reuse for every user
+    for item, score in recommend(R, user=0, n=3, sim=sim):
+        print(f"item {item}: predicted rating {score:.2f}")
+```
+
+**How it works**
+
+1. **Similarity:** Two items are similar if users tend to rate both above, or both below, their own average.
+2. **Prediction:** For each unrated item, it takes the user's mean and adds a similarity-weighted average of their deviations on the most similar items they have rated.
+3. **Ranking:** Items are sorted by predicted rating, and the top `n` are returned.
+
+**Things to know**
+
+- **Zero means unrated.** If 0 is a valid rating in your data, use `NaN` for missing values and adjust the masks.
+- **You may get fewer than 3 results.** Items with no positively similar neighbor are skipped rather than given a made-up score. You could fill the gaps with popular items

@@ -1,0 +1,69 @@
+This script is a complete, small GPT-style model: a causal transformer that learns to predict the next character. "Pretraining" here means exactly that, next-token prediction on raw text with no labels.
+
+```python
+# train.py  (requires PyTorch >= 2.0)
+import os, urllib.request
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+# ---------- Config ----------
+block_size = 128      # context length in characters
+batch_size = 64
+d_model    = 128
+n_heads    = 4
+n_layers   = 2
+steps      = 5000
+lr         = 3e-4
+device     = "cuda" if torch.cuda.is_available() else "cpu"
+torch.manual_seed(42)
+
+# ---------- Data ----------
+path = "input.txt"
+if not os.path.exists(path):
+    url = "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt"
+    urllib.request.urlretrieve(url, path)
+
+with open(path, encoding="utf-8") as f:
+    text = f.read()
+
+chars = sorted(set(text))
+vocab_size = len(chars)
+stoi = {c: i for i, c in enumerate(chars)}
+data = torch.tensor([stoi[c] for c in text], dtype=torch.long)
+
+split = int(0.9 * len(data))
+train_data, val_data = data[:split], data[split:]
+
+def get_batch(d):
+    ix = torch.randint(len(d) - block_size, (batch_size,)).tolist()
+    x = torch.stack([d[i : i + block_size] for i in ix])
+    y = torch.stack([d[i + 1 : i + block_size + 1] for i in ix])  # shifted by one
+    return x.to(device), y.to(device)
+
+# ---------- Model ----------
+class Block(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.ln1 = nn.LayerNorm(d_model)
+        self.qkv = nn.Linear(d_model, 3 * d_model)
+        self.proj = nn.Linear(d_model, d_model)
+        self.ln2 = nn.LayerNorm(d_model)
+        self.mlp = nn.Sequential(
+            nn.Linear(d_model, 4 * d_model),
+            nn.GELU(),
+            nn.Linear(4 * d_model, d_model),
+        )
+
+    def attention(self, x):
+        B, T, C = x.shape
+        q, k, v = self.qkv(x).chunk(3, dim=-1)
+        # (B, T, C) -> (B, heads, T, C // heads)
+        q, k, v = [t.view(B, T, n_heads, C // n_heads).transpose(1, 2) for t in (q, k, v)]
+        out = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        out = out.transpose(1, 2).reshape(B, T, C)
+        return self.proj(out)
+
+    def forward(self, x):
+        x = x + self.attention(self.ln1(x))  # tokens exchange information
+        x = x + self.mlp(self.ln2(x

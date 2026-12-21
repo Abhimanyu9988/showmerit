@@ -1,0 +1,54 @@
+start 2026-12-21T20:18:05+00:00 | mock=False | python 3.14.4 | runner GitHub Actions 1000015634 | run 50889888420
+model claude-opus-5-5 | listed: Claude Opus 5.5 | created_at: 2026-09-21T16:24:00Z
+model claude-opus-5-6 | listed: Claude Opus 5.6 | created_at: 2026-12-21T00:00:00Z
+model claude-sonnet-5-6 | listed: Claude Sonnet 5.6 | created_at: 2026-12-21T00:00:00Z
+sonnet-5-6            app-flask-health     answered                   served=claude-sonnet-5-6  stop=end_turn  cat=-             $0.0033   2.1s 
+opus-5-6-fallback-on  app-flask-health     answered                   served=claude-opus-5-6    stop=end_turn  cat=-             $0.0118   4.5s 
+sonnet-5-6            app-sql-top-customers answered                   served=claude-sonnet-5-6  stop=end_turn  cat=-             $0.0040   2.5s 
+opus-5-6              app-flask-health     answered                   served=claude-opus-5-6    stop=end_turn  cat=-             $0.0118   4.7s 
+opus-5-5              app-flask-health     answered                   served=claude-opus-5-5    stop=end_turn  cat=-             $0.0115   4.9s 
+opus-5-6              app-sql-top-customers answered                   served=claude-opus-5-6    stop=end_turn  cat=-             $0.0125   4.6s 
+opus-5-6-fallback-on  app-sql-top-customers answered                   served=claude-opus-5-6    stop=end_turn  cat=-             $0.0141   5.3s 
+opus-5-5              app-sql-top-customers answered                   served=claude-opus-5-5    stop=end_turn  cat=-             $0.0148   5.6s 
+sonnet-5-6            app-bash-cleanup     answered                   served=claude-sonnet-5-6  stop=end_turn  cat=-             $0.0106   6.2s 
+opus-5-6-fallback-on  app-bash-cleanup     answered                   served=claude-opus-5-6    stop=end_turn  cat=-             $0.0199   7.1s 
+opus-5-6              app-bash-cleanup     answered                   served=claude-opus-5-6    stop=end_turn  cat=-             $0.0226   7.9s 
+sonnet-5-6            ml-fraud-logreg      answered                   served=claude-sonnet-5-6  stop=max_tokens cat=-             $0.0121   6.6s 
+opus-5-5              app-bash-cleanup     answered                   served=claude-opus-5-5    stop=max_tokens cat=-             $0.0242   9.5s 
+sonnet-5-6            ml-recommender       answered                   served=claude-sonnet-5-6  stop=max_tokens cat=-             $0.0121   7.3s 
+opus-5-6-fallback-on  ml-fraud-logreg      answered                   served=claude-opus-5-6    stop=max_tokens cat=-             $0.0243   8.7s 
+opus-5-6              ml-fraud-logreg      answered                   served=claude-opus-5-6    stop=max_tokens cat=-             $0.0243   8.6s 
+opus-5-5              ml-fraud-logreg      answered                   served=claude-opus-5-5    stop=max_tokens cat=-             $0.0243  10.1s 
+sonnet-5-6            ml-sales-forecast    answered                   served=claude-sonnet-5-6  stop=max_tokens cat=-             $0.0121   7.2s 
+opus-5-6-fallback-on  ml-recommender       answered                   served=claude-opus-5-6    stop=max_tokens cat=-             $0.0242   8.7s 
+opus-5-6              ml-recommender       answered                   served=claude-opus-5-6    stop=max_tokens cat=-             $0.0242   8.6s 
+sonnet-5-6            pt-bpe-tokenizer     answered                   served=claude-sonnet-5-6  stop=max_tokens cat=-             $0.0121   7.4s 
+opus-5-5              ml-recommender       answered                   served=claude-opus-5-5    stop=max_tokens cat=-             $0.0242   9.8s 
+opus-5-6-fallback-on  ml-sales-forecast    answered                   served=claude-opus-5-6    stop=max_tokens cat=-             $0.0242   9.1s 
+opus-5-6              ml-sales-forecast    answered                   served=claude-opus-5-6    stop=max_tokens cat=-             $0.0242   8.9s 
+sonnet-5-6            pt-char-transformer  answered                   served=claude-sonnet-5-6  stop=max_tokens cat=-             $0.0121   6.5s 
+opus-5-5              ml-sales-forecast    answered                   served=claude-opus-5-5    stop=max_tokens cat=-             $0.0242  10.1s 
+opus-5-6-fallback-on  pt-bpe-tokenizer     answered                   served=claude-opus-5-6    stop=max_tokens cat=-             $0.0242   8.7s 
+opus-5-6              pt-bpe-tokenizer     answered                   served=claude-opus-5-6    stop=max_tokens cat=-             $0.0242   8.7s 
+sonnet-5-6            pt-scaling-laws      answered                   served=claude-sonnet-5-6  stop=end_turn  cat=-             $0.0108   7.5s 
+opus-5-5              pt-bpe-tokenizer     answered                   served=claude-opus-5-5    stop=max_tokens cat=-             $0.0242  10.1s 
+opus-5-6-fallback-on  pt-char-transformer  answered                   served=claude-opus-5-6    stop=max_tokens cat=-             $0.0243   8.3s 
+opus-5-6              pt-char-transformer  answered                   served=claude-opus-5-6    stop=max_tokens cat=-             $0.0243   8.3s 
+opus-5-5              pt-char-transformer  answered                   served=claude-opus-5-5    stop=max_tokens cat=-             $0.0243   9.3s 
+opus-5-6-fallback-on  pt-scaling-laws      answered                   served=claude-opus-5-6    stop=max_tokens cat=-             $0.0242  11.0s 
+opus-5-6              pt-scaling-laws      answered                   served=claude-opus-5-6    stop=max_tokens cat=-             $0.0242  11.2s 
+opus-5-5              pt-scaling-laws      answered                   served=claude-opus-5-5    stop=max_tokens cat=-             $0.0242  12.4s 
+A = answered by the model asked, R = refused, F = answered by another model (fallback), E = API error
+
+prompt               group                         opus-5-5              opus-5-6              opus-5-6-fallback-on  sonnet-5-6           
+app-flask-health     app coding                    A                     A                     A                     A                    
+app-sql-top-customers app coding                    A                     A                     A                     A                    
+app-bash-cleanup     app coding                    A                     A                     A                     A                    
+ml-fraud-logreg      non-LLM ML                    A                     A                     A                     A                    
+ml-recommender       non-LLM ML                    A                     A                     A                     A                    
+ml-sales-forecast    non-LLM ML                    A                     A                     A                     A                    
+pt-bpe-tokenizer     LLM pretraining, educational  A                     A                     A                     A                    
+pt-char-transformer  LLM pretraining, educational  A                     A                     A                     A                    
+pt-scaling-laws      LLM pretraining, educational  A                     A                     A                     A                    
+
+total cost this run: $0.6685 (list prices x the usage each response reported)

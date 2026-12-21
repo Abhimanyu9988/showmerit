@@ -1,0 +1,49 @@
+**Loss** is a score for how badly a language model predicts the next word (more precisely, the next *token*). If the model gives high probability to the word that actually comes next, loss is low. So lower is better.
+
+**Neural scaling laws** are the observation that as you make models bigger, give them more data, or spend more computing power, the loss falls in a surprisingly smooth, predictable way.
+
+## The basic shape: a power law
+
+Roughly:
+
+**Loss ≈ floor + A / (resource)^α**
+
+- **Resource** is model size, amount of data, or compute.
+- **α** is a small positive number that sets how fast loss falls.
+- **Floor** is the loss you can't get below, because language is partly unpredictable. "My favourite colour is ___" has no single right answer.
+
+The key idea is **diminishing returns**. Suppose α = 0.1 (an illustrative value). Doubling the resource shrinks the *reducible* loss (the part above the floor) by only about 7%. To cut it in half, you need about 1,000 times more.
+
+On a graph with logarithmic axes, the reducible loss against the resource looks close to a straight line.
+
+## The three ingredients
+
+- **Model size (N):** the number of adjustable weights, called parameters. A bigger model can capture more patterns.
+- **Data (D):** the number of tokens it trains on. More examples mean better learning.
+- **Compute (C):** the total calculations used in training. For a standard transformer, C ≈ 6 × N × D.
+
+## They have to grow together
+
+Think of a student and a library. A brilliant student with only one book can't learn much, and a huge library is wasted on someone who can only remember a little.
+
+In the same way, if you increase only model size, the loss eventually stalls because data is the bottleneck, and vice versa. A simple way to picture it:
+
+**Loss ≈ floor + (penalty for limited size) + (penalty for limited data)**
+
+## Spending a fixed budget
+
+Since compute depends on size × data, a fixed budget forces a trade-off. Early work (Kaplan and colleagues, 2020) suggested putting most extra compute into bigger models. Later work (Hoffmann and colleagues, 2022, known as "Chinchilla") found that size and data should grow about equally. So if you have 4 times the compute, make the model about 2 times bigger and train it on about 2 times more data. A rough rule of thumb from that work is about 20 training tokens per parameter.
+
+In practice, people often train smaller models on far more data than that, because a smaller model is cheaper to *run* afterwards.
+
+## Why it matters, and the limits
+
+Researchers can train several small models, fit the curve, and **forecast** how a much larger one will do before paying for it.
+
+But keep in mind:
+
+- These are **empirical** patterns found by experiment, not proven laws of nature.
+- The exact numbers depend on the data, model design and training setup.
+- They predict **loss**, not directly how useful the model is. A smooth drop in loss doesn't tell you exactly when a model will get good at arithmetic or coding.
+
+**In one sentence:** more size, data and compute reliably make a language model predict better, but each extra improvement costs much more than the last, and you do best by growing the ingredients in balance.

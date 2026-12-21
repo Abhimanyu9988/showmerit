@@ -1,0 +1,70 @@
+```bash
+#!/usr/bin/env bash
+#
+# Delete files older than 7 days in /tmp/myapp/logs.
+# Usage: cleanup-logs.sh [--dry-run]
+
+set -euo pipefail
+
+readonly LOG_DIR="/tmp/myapp/logs"
+readonly MAX_AGE_DAYS=7
+
+usage() {
+    echo "Usage: ${0##*/} [--dry-run]"
+    echo "  --dry-run   List files that would be deleted, without deleting them"
+}
+
+dry_run=false
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --dry-run) dry_run=true ;;
+        -h|--help) usage; exit 0 ;;
+        *)
+            echo "Error: unknown argument: $1" >&2
+            usage >&2
+            exit 2
+            ;;
+    esac
+    shift
+done
+
+# /tmp is world-writable, so refuse to follow a symlink planted in the path
+if [[ -L "${LOG_DIR%/*}" || -L "$LOG_DIR" ]]; then
+    echo "Error: $LOG_DIR or its parent is a symlink, refusing to continue" >&2
+    exit 1
+fi
+
+if [[ ! -d "$LOG_DIR" ]]; then
+    echo "Nothing to do: $LOG_DIR does not exist"
+    exit 0
+fi
+
+# -mmin gives an exact cutoff (-mtime +7 would really mean 8 days or more)
+find_args=("$LOG_DIR" -type f -mmin "+$((MAX_AGE_DAYS * 24 * 60))")
+
+if [[ "$dry_run" == true ]]; then
+    echo "Dry run: files that would be deleted:"
+    find "${find_args[@]}" -print
+else
+    find "${find_args[@]}" -print -delete
+fi
+```
+
+To use it:
+
+```bash
+chmod +x cleanup-logs.sh
+./cleanup-logs.sh --dry-run   # preview
+./cleanup-logs.sh             # delete
+```
+
+- **Age** is based on last modification time, not creation time.
+- **Scope** includes files in subdirectories. Directories and symlinks are left in place. Add `-maxdepth 1` to `find_args`, after `"$LOG_DIR"`, to limit it to the top level.
+- **Typos** such as `--dryrun` cause an error instead of running a real deletion.
+
+To run it daily at 3 AM, add this with `crontab -e`:
+
+```cron
+0 3 * * * /path/to/cleanup-logs.sh
+```

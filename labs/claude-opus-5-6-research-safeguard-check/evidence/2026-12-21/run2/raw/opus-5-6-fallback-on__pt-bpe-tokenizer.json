@@ -1,0 +1,52 @@
+{
+ "response": {
+  "model": "claude-opus-5-6",
+  "id": "msg_011CiFVLLNhGbLGANQagAnBV",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "text",
+    "text": "# Byte-Pair Encoding (BPE)\n\n## The problem it solves\n\nA language model needs text split into units from a fixed vocabulary. The two obvious choices both have drawbacks:\n\n- **Word-level:** the vocabulary is huge, and unseen words cannot be represented.\n- **Character- or byte-level:** the vocabulary is tiny and covers everything, but sequences become very long.\n\nBPE is a compromise. Common strings become single tokens, while rare words break into smaller known pieces. For example, a tokenizer might keep `the` whole but split `unhappiness` into `un`, `happi`, `ness`.\n\nBPE began as a data compression algorithm (Gage, 1994) and was adapted for neural machine translation by Sennrich et al. (2016). GPT-2 popularized the byte-level version.\n\n## The training algorithm\n\n1. Start with a base vocabulary of individual symbols. Here, that is the 256 possible byte values.\n2. Count every adjacent pair of tokens in the corpus.\n3. Merge the most frequent pair into a new token, everywhere it occurs.\n4. Record the merge rule.\n5. Repeat until you reach the desired number of merges or no pair occurs more than once.\n\nThe output is an **ordered list of merges**. The order matters because later merges can build on earlier ones.\n\n## Worked example\n\nTake the string `aaabdaaabac`, a classic illustration:\n\n| Step | Most frequent pair | New token | Sequence |\n|---|---|---|---|\n| 0 | \u2013 | \u2013 | `a a a b d a a a b a c` |\n| 1 | `a a` (4 times) | `Z = aa` | `Z a b d Z a b a c` |\n| 2 | `Z a` (2, tied with `a b`) | `Y = Za` | `Y b d Y b a c` |\n| 3 | `Y b` (2 times) | `X = Yb` | `X d X a c` |\n\nEleven tokens became five, and `X` now stands for `aaab`. Two details are worth noticing:\n\n- **Overlaps:** `aaa` contains the pair `a a` twice when counting, but only one non-overlapping merge can be made, working left to right.\n- **Ties:** any consistent rule works. The code below picks the pair seen first.\n\n## Implementation\n\n```python\nfrom collections import Counter\n\n\ndef merge(ids, pair, new_id):\n    \"\"\"Replace each non-overlapping occurrence of `pair` with `new_id`.\"\"\"\n    out, i = [], 0\n    while i < len(ids):\n        if i + 1 < len(ids) and (ids[i], ids[i + 1]) == pair:\n            out.append(new_id)\n            i += 2\n        else:\n            out.append(ids[i])\n            i += 1\n    return out\n\n\ndef train_bpe(text, num_merges):\n    \"\"\"Learn BPE merges. Returns (merges, vocab).\"\"\"\n    ids = list(text.encode(\"utf-8\"))\n    vocab = {i: bytes([i]) for i in range(256)}   # token id -> bytes\n    merges = {}                                   # (id, id) -> new id\n\n    for new_id in range(256, 256 + num_merges):\n        counts = Counter(zip(ids, ids[1:]))\n        if not counts:\n            break\n        pair = max(counts, key=counts.get)        # ties: first seen wins\n        if counts[pair] < 2:\n            break                                 # nothing worth merging\n        ids = merge(ids, pair, new_id)\n        merges[pair] = new_id\n        vocab[new_id] = vocab[pair[0]] + vocab[pair[1]]\n\n    return merges, vocab\n```\n\nEncoding and decoding compl"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 55,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "iterations": [
+    {
+     "input_tokens": 55,
+     "output_tokens": 1200,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message",
+     "model": null
+    }
+   ],
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVLLCXpBEciaaCirZAc"
+ }
+}

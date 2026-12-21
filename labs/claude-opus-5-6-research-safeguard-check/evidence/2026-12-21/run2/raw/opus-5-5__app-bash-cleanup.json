@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-opus-5-5",
+  "id": "msg_011CiFVHtgooCczUQHvRZN47",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQSsAkKEAgkGAI4AUIIdGhpbmtpbmcSDByyuX4YJAg5k96aURoMJYOmU0iOxC4O9ldDIjCFv3h+7SHGNiE81sWnqSvAiBOkiDkpwq1IlG9IiHfUlG4/f6Z2pqENN57PI07PE20qzQjkCAqyuYnNZa8HKWmtshGr9cZCTmd83uA5TBqq6ajo2mSubOHdSeOz65E8bGP4SeDrpPGgrqcIARtZsuE7ViLhbON2eM6sIiVkQDDqk7j+Z/7kaKYoSrX55dZM5IttU7ISAN1afSI7idAwrYGxd6zKplgiB+0mchTT2DyFAvXMNzWOVdXFpwkBNPXTunL1zYzPEB73PBFNBqyeKwdYqCxlOaLkcoFjP9iTzHj9yuOPXeZ4OuqY51NGdmPRGmARkfm7qIsBPKIOAMCA4KLRKdP+iZUw2d9pGbsFujKcKcVyKX/uPFRPB7EkZFBpMmKqSFAdnIeMYHbG74c8bLRrZLhdGBqNzhQzlqT+8Jo4yEA2LbXVEzn2v2rhceqZy81C1uHj19zAijARlC8ZB3/JrV3bfLdou+QDS7jcOJ/mp74RPPPESR6mNnP9l6JoN570g0zUuUi5D/HbxrL1O9xU9Dg+YQW/cexOJbXBvvk0fTicJq7tuB6QtlsdKi4cRwFWptSZx2/bZeOR+8M2gZAdUH4MA1wl/CabkSVG0rPdJxGUivbrnrML+Xs/uDMjyb/l7qG9Eu8LIQJKDNQxK8gAvEatQ9o85cXHbK/h8CxfBuXvSWuO29bEAExcaXOHLiyGP49wygmkHQ4uiR00l7pYwXGoyQVAaugePAXasU8wfvMUEBrMiPAQInDPQsLxfP5PxLtsvvuJt75uLeRYDjYPCcwxGdPyf/xQbVl/vPHsa8IQ9Gl3AEjAvshx1n25YcU7l26VumVi8XLbpg3yf1YRAxrlYbxMd0QtM1XG0Ee9f+4btGHpTKSDlQ+/JjwuPrLQdwm/EO05oe8iwLRDZM0DLYwjXY2apfd9eyYTpfhSwIw5jQffYaGUgtTRphwzY+W5zK1qvsr9bwRCfVjH5nktbqpVJa8k6Ecej9/tGHIoqe4h2jU0mJ5zyOoy4TkCokLTLsvxKLZ+TUJVYoVwkulylslHK91G5u6JdsDM62uGrHw8LVzhyto5KyBoSuIhEp26cdz2XIZniYANJ6i6BPjhPrFjlY+bVtKnaoTN3qnmNflTUmSKcEHPo+WAMSCGpaBliibygHkYIJeOCp4JGG7IbHb585cLAiQLY7Xa884aUUGk9/FtqTldR+IMw0mspsC4cEAb1UcgIIZveVaZaPJNnF85oay3vrUUfDsVW09X0Wf+ewCtrnxlxw+Jwftp7yjAMxW9SyNkP03WlsEPOgudsL0tJkDS+GGRbUNSyrg9PVnKXo1QXRXtUGnCFPYA9rqWIYfgZDlbaUMVM1cMrA8dSbJw9i9HETJtYk3aUG5NVT1mePVb7Y3KhAUHXxEUT5xzXoGUjKxcpjq5FOF1pRVKjJjn5p/ETA/UhXn3ftKMDYKG3jsR4wag9QEzv0XrUgw1hkbtBnM/8kQNbRsoNKDwBVn+sUahAUIBfABsEUgCzOdj1XpB4vVGGiPmB2AC+FEYAQ=="
+   },
+   {
+    "type": "text",
+    "text": "```bash\n#!/usr/bin/env bash\n#\n# cleanup-logs.sh - Delete files older than 7 days in /tmp/myapp/logs\n#\n# Usage:\n#   ./cleanup-logs.sh            # delete old files\n#   ./cleanup-logs.sh --dry-run  # only list files that would be deleted\n#\n\nset -euo pipefail\n\nLOG_DIR=\"/tmp/myapp/logs\"\nMAX_AGE_DAYS=7\nDRY_RUN=false\n\nusage() {\n    cat <<EOF\nUsage: $(basename \"$0\") [--dry-run] [--help]\n\nDelete files older than ${MAX_AGE_DAYS} days in ${LOG_DIR}.\n\nOptions:\n  -n, --dry-run   List files that would be deleted, but don't delete them\n  -h, --help      Show this help message\nEOF\n}\n\n# --- Parse arguments ---\nwhile [[ $# -gt 0 ]]; do\n    case \"$1\" in\n        -n|--dry-run)\n            DRY_RUN=true\n            shift\n            ;;\n        -h|--help)\n            usage\n            exit 0\n            ;;\n        *)\n            echo \"Error: unknown option '$1'\" >&2\n            usage >&2\n            exit 1\n            ;;\n    esac\ndone\n\n# --- Sanity checks ---\nif [[ ! -d \"$LOG_DIR\" ]]; then\n    echo \"Error: directory '$LOG_DIR' does not exist.\" >&2\n    exit 1\nfi\n\n# Use minutes for precision: -mtime +7 actually means \"8+ days\" because\n# find truncates the age to whole days. -mmin gives an exact 7-day cutoff.\nMAX_AGE_MIN=$(( MAX_AGE_DAYS * 24 * 60 ))\n\n# --- Find and process files ---\ncount=0\nwhile IFS= read -r -d '' file; do\n    if $DRY_RUN; then\n        echo \"[dry-run] Would delete: $file\"\n    else\n        if rm -f -- \"$file\"; then\n            echo \"Deleted: $file\"\n        else\n            echo \"Failed to delete: $file\" >&2\n        fi\n    fi\n    count=$(( count + 1 ))\ndone < <(find \"$LOG_DIR\" -type f -mmin +\"$MAX_AGE_MIN\" -print0)\n\n# --- Summary ---\nif $DRY_RUN; then\n    echo \"Dry run complete: $count file(s) would be deleted.\"\nelse\n    echo \"Cleanup complete: $count file(s) processed.\"\nfi\n```\n\n**Key points:**\n\n- **`--dry-run` / `-n`**: lists matching files without deleting anything. Always worth running first.\n- **`-type f`**: only regular files are touched; directories and symlinks are left alone.\n- **`-print0` + `read -d ''`**: handles filenames with spaces, newlines, or other odd characters safely.\n- **"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 53,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 228
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVHtXtJq1hd4cHBeD9W"
+ }
+}

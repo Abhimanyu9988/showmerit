@@ -1,0 +1,78 @@
+# Neural Scaling Laws, Simply Explained
+
+## First, what is "loss"?
+
+A language model is trained to predict the next word (technically, the next *token*) in a piece of text. **Loss** measures how badly it does this: how surprised it is by the actual next word. Lower loss means better predictions.
+
+## The main idea
+
+When researchers trained many models of different sizes, they found that loss falls in a smooth, predictable way as you increase three things:
+
+- **Model size (N):** the number of adjustable parameters
+- **Data (D):** the number of tokens it trains on
+- **Compute (C):** the total calculations used in training
+
+The pattern is a **power law**. For example, for model size:
+
+$$L(N) \approx L_\infty + \frac{a}{N^{\alpha}}$$
+
+- **L∞** is a floor that loss can't go below, because language is partly unpredictable. Nobody can always guess the next word in "My favourite food is ___".
+- **α** is a small positive number that sets how fast loss improves.
+
+Similar formulas hold for data and compute.
+
+## What a power law feels like
+
+The key feature is that **each multiplication of resources removes the same fraction of the remaining, reducible loss**.
+
+Suppose α = 0.1 (an illustrative value). Then:
+
+| Model size | Reducible loss remaining |
+|---|---|
+| 1× | 100% |
+| 10× | about 79% |
+| 100× | about 63% |
+| 1,000× | about 50% |
+
+So there are two lessons in one:
+
+1. **Improvement is reliable.** Scaling up keeps helping, with no sudden wall in the ranges studied.
+2. **Returns diminish.** Here, halving the reducible loss takes 1,000 times the resources.
+
+On a graph where both axes are logarithmic, the reducible loss forms a straight line.
+
+## The three ingredients must be balanced
+
+Think of a student and a library:
+
+- **Model size** is the student's capacity to learn.
+- **Data** is the number of books they read.
+- **Compute** is the total study effort.
+
+A brilliant student with three books runs out of material. A limited student with a million books can't absorb them all. Whichever ingredient is scarce becomes the **bottleneck**, and adding more of the others barely helps.
+
+Compute ties the other two together. For standard transformer models, roughly:
+
+$$C \approx 6 \times N \times D$$
+
+With a fixed compute budget, a bigger model therefore means less training data, and vice versa.
+
+## So how should you split the budget?
+
+Two famous studies gave different answers:
+
+- **Kaplan et al. (OpenAI, 2020)** suggested putting most extra compute into bigger models, with data growing more slowly.
+- **Hoffmann et al. (DeepMind, 2022)**, the "Chinchilla" paper, found that size and data should grow about equally, at roughly **20 tokens per parameter**. Their 70-billion-parameter Chinchilla outperformed the much larger 280-billion-parameter Gopher using a similar amount of compute, because it trained on far more data.
+
+Under the Chinchilla rule, if you get 4× the compute, you should make the model about 2× bigger *and* use about 2× the data.
+
+In practice, many developers now train smaller models on far more data than this rule suggests, because smaller models are cheaper to run once finished.
+
+## Why this matters
+
+Large models are expensive to train. Scaling laws let researchers train several small models, fit the curve, and **predict how a large one will perform** before paying for it.
+
+## Some cautions
+
+- **They are observations, not laws of nature.** They fit experiments well, but could change outside the tested range.
+- **Loss isn't the same as ability.** A smooth dr

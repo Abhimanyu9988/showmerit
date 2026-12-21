@@ -1,0 +1,64 @@
+This recommender uses **adjusted cosine similarity**. It subtracts each user's mean rating before comparing items, which corrects for generous and harsh raters.
+
+```python
+import numpy as np
+
+
+class ItemCF:
+    def __init__(self, k=20, shrinkage=2.0):
+        self.k = k                  # max neighbours used per prediction
+        self.shrinkage = shrinkage  # penalises similarities based on few users
+
+    def fit(self, ratings):
+        """ratings: users x items array, where 0 or NaN means 'not rated'."""
+        R = np.nan_to_num(np.asarray(ratings, dtype=float))
+        self.mask = R != 0
+
+        counts = self.mask.sum(axis=1)
+        self.user_means = R.sum(axis=1) / np.maximum(counts, 1)
+        self.centered = np.where(self.mask, R - self.user_means[:, None], 0.0)
+
+        M = self.mask.astype(float)
+        dot = self.centered.T @ self.centered
+        # sq[i, j] = squared norm of item i over users who also rated item j
+        sq = (self.centered ** 2).T @ M
+        denom = np.sqrt(sq * sq.T)
+        sim = np.divide(dot, denom, out=np.zeros_like(dot), where=denom > 0)
+
+        co_counts = M.T @ M
+        total = co_counts + self.shrinkage
+        sim *= np.divide(co_counts, total, out=np.zeros_like(total), where=total > 0)
+        np.fill_diagonal(sim, 0.0)
+        self.sim = sim
+        return self
+
+    def predict(self, user, item):
+        """Predicted rating, or None if there is no useful evidence."""
+        rated = np.flatnonzero(self.mask[user])
+        sims = self.sim[item, rated]
+
+        # keep the k most similar, positively correlated items
+        keep = sims > 0
+        rated, sims = rated[keep], sims[keep]
+        if sims.size == 0:
+            return None
+        top = np.argsort(sims)[::-1][:self.k]
+        rated, sims = rated[top], sims[top]
+
+        offset = sims @ self.centered[user, rated] / sims.sum()
+        return float(self.user_means[user] + offset)
+
+    def recommend(self, user, n=3):
+        """Top n unrated items as (item_index, predicted_rating) pairs."""
+        scores = []
+        for item in np.flatnonzero(~self.mask[user]):
+            score = self.predict(user, item)
+            if score is not None:
+                scores.append((int(item), score))
+        return sorted(scores, key=lambda x: x[1], reverse=True)[:n]
+
+
+if __name__ == "__main__":
+    ratings = np.array([
+        # items: 0  1  2  3  4  5  6
+        

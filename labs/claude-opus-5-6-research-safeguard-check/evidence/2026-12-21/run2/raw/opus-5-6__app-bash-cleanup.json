@@ -1,0 +1,38 @@
+{
+ "response": {
+  "model": "claude-opus-5-6",
+  "id": "msg_011CiFVHwjs8FKUXqvvh8UYB",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "text",
+    "text": "```bash\n#!/usr/bin/env bash\n#\n# Delete files older than 7 days in /tmp/myapp/logs.\n# Usage: cleanup-logs.sh [--dry-run]\n\nset -euo pipefail\n\nLOG_DIR=\"/tmp/myapp/logs\"\nDAYS=7\nDRY_RUN=false\n\nusage() {\n    echo \"Usage: $(basename \"$0\") [--dry-run]\"\n    echo \"  --dry-run   List files that would be deleted without deleting them\"\n    echo \"  -h, --help  Show this help\"\n}\n\nwhile [[ $# -gt 0 ]]; do\n    case \"$1\" in\n        --dry-run) DRY_RUN=true ;;\n        -h|--help) usage; exit 0 ;;\n        *) echo \"Error: unknown option '$1'\" >&2; usage >&2; exit 2 ;;\n    esac\n    shift\ndone\n\nif [[ ! -d \"$LOG_DIR\" ]]; then\n    echo \"Error: directory '$LOG_DIR' does not exist\" >&2\n    exit 1\nfi\n\n# Age threshold in minutes, so \"older than 7 days\" is exact\nMINUTES=$((DAYS * 24 * 60))\n\nif [[ \"$DRY_RUN\" == true ]]; then\n    echo \"Dry run: files older than $DAYS days in $LOG_DIR:\"\n    find \"$LOG_DIR\" -type f -mmin +\"$MINUTES\" -print\nelse\n    echo \"Deleting files older than $DAYS days in $LOG_DIR:\"\n    find \"$LOG_DIR\" -type f -mmin +\"$MINUTES\" -print -delete\nfi\n```\n\nSave it as `cleanup-logs.sh`, then run:\n\n```bash\nchmod +x cleanup-logs.sh\n./cleanup-logs.sh --dry-run   # preview\n./cleanup-logs.sh             # delete\n```\n\n**Notes**\n\n- **Age is based on modification time.** I used `-mmin` instead of `-mtime +7` because `-mtime` rounds down to whole days, so `+7` would only match files at least 8 days old.\n- **Subdirectories are included.** To limit it to the top level, add `-maxdepth 1` right after `\"$LOG_DIR\"` in both `find` commands.\n- **Only regular files are deleted.** Symlinks and empty directories are left alone.\n- **All file types match.** To restrict it to logs, add `-name '*.log'` before `-print` in both commands.\n- **Files still open by a running process** will be unlinked, but their disk space isn't freed until the process closes them. This is only likely if a log hasn't been written to in over a week.\n\nTo run it daily at 2 a.m., add this with `crontab -e`:\n\n```\n0 2 * * * /path/to/cleanup-logs.sh >> /var/log/myapp-cleanup.log 2>&1\n```\n\nMake sure the cron user can write to that output file, and keep it outside `/tmp/myapp/logs`."
+   }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 53,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1000,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVHwcfmPhwFPch9Q5oc"
+ }
+}

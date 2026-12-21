@@ -1,0 +1,83 @@
+# Forecasting Daily Sales with LightGBM
+
+This example is self-contained: it generates synthetic data, builds leak-free features, splits by time, trains, and evaluates against a baseline.
+
+## 1. Setup and data
+
+```python
+import numpy as np
+import pandas as pd
+import lightgbm as lgb
+from sklearn.metrics import mean_absolute_error
+
+rng = np.random.default_rng(42)
+dates = pd.date_range("2021-01-01", "2023-12-31", freq="D")
+
+frames = []
+for store in range(1, 6):
+    n = len(dates)
+    trend = np.linspace(0, 30, n)
+    weekly = 20 * np.isin(dates.dayofweek, [5, 6])
+    yearly = 15 * np.sin(2 * np.pi * dates.dayofyear / 365.25)
+    noise = rng.normal(0, 8, n)
+    sales = 100 + 10 * store + trend + weekly + yearly + noise
+    frames.append(pd.DataFrame({"date": dates, "store": store, "sales": sales.clip(0)}))
+
+df = pd.concat(frames, ignore_index=True)
+```
+
+With your own data, make sure there is **one row per store per day**. Lags shift by row, not by calendar date, so missing days silently misalign them. To fill gaps:
+
+```python
+def fill_missing_days(df):
+    return (
+        df.set_index("date")
+          .groupby("store")["sales"]
+          .apply(lambda s: s.asfreq("D"))
+          .reset_index()
+    )
+```
+
+Then decide whether a missing day means zero sales (fill with 0) or unknown (leave as NaN, which LightGBM handles natively, and drop rows where the target is NaN).
+
+## 2. Feature engineering
+
+The key decision is the forecast horizon. If you forecast 28 days ahead, then on the forecast date you only know sales up to 28 days before the last target day. Using only lags of at least the horizon keeps every feature available at prediction time.
+
+```python
+HORIZON = 28
+
+LAGS = [28, 35, 42, 56, 364]   # multiples of 7 keep the weekday aligned
+WINDOWS = [7, 28, 91]
+
+def add_features(df, horizon=HORIZON):
+    df = df.sort_values(["store", "date"]).copy()
+    g = df.groupby("store")["sales"]
+
+    for lag in LAGS:
+        assert lag >= horizon, "Lag shorter than horizon would leak"
+        df[f"lag_{lag}"] = g.shift(lag)
+
+    # Shift first, then roll, so windows never include unavailable values
+    for w in WINDOWS:
+        df[f"roll_mean_{w}"] = g.transform(lambda s: s.shift(horizon).rolling(w).mean())
+        df[f"roll_std_{w}"] = g.transform(lambda s: s.shift(horizon).rolling(w).std())
+
+    # Calendar features are known in advance, so they need no shift
+    df["dayofweek"] = df["date"].dt.dayofweek
+    df["month"] = df["date"].dt.month
+    df["dayofyear"] = df["date"].dt.dayofyear
+    df["is_weekend"] = (df["dayofweek"] >= 5).astype(int)
+
+    df["store"] = df["store"].astype("category")
+    return df
+
+data = add_features(df)
+data = data.dropna(subset=["lag_364"])   # optional: drop warm-up rows
+
+FEATURES = [c for c in data.columns if c not in ("date", "sales")]
+```
+
+## 3. Time-based split
+
+Never sh

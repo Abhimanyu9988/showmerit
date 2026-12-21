@@ -1,0 +1,38 @@
+{
+ "response": {
+  "model": "claude-opus-5-6",
+  "id": "msg_011CiFVKfmjaaLZRSoxZL137",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "text",
+    "text": "Here is a compact item-based recommender using adjusted cosine similarity, which subtracts each user's mean rating so that harsh and generous raters are comparable.\n\n```python\nimport numpy as np\n\n\ndef item_similarity(R):\n    \"\"\"Adjusted cosine similarity between items. R is users x items, 0 = unrated.\"\"\"\n    rated = R > 0\n    counts = rated.sum(axis=1, keepdims=True)\n    user_means = R.sum(axis=1, keepdims=True) / np.maximum(counts, 1)\n\n    # Center observed ratings only; unrated entries stay 0\n    centered = np.where(rated, R - user_means, 0.0)\n\n    norms = np.linalg.norm(centered, axis=0)\n    norms[norms == 0] = 1.0  # avoid division by zero\n    sim = (centered.T @ centered) / np.outer(norms, norms)\n    np.fill_diagonal(sim, 0.0)  # an item shouldn't recommend itself\n    return sim\n\n\ndef recommend(R, user, n=3, k=20, sim=None):\n    \"\"\"Return up to n (item_index, predicted_rating) pairs for a user.\"\"\"\n    R = np.asarray(R, dtype=float)\n    if sim is None:\n        sim = item_similarity(R)\n\n    rated_items = np.flatnonzero(R[user] > 0)\n    if rated_items.size == 0:\n        return []  # cold start: no history to work from\n\n    user_mean = R[user, rated_items].mean()\n    deviations = R[user, rated_items] - user_mean\n\n    predictions = []\n    for item in np.flatnonzero(R[user] == 0):\n        s = sim[item, rated_items]\n\n        # Keep the k most similar rated items with positive similarity\n        top = np.argsort(-s)[:k]\n        top = top[s[top] > 0]\n        if top.size == 0:\n            continue  # no evidence for this item\n\n        score = user_mean + s[top] @ deviations[top] / s[top].sum()\n        predictions.append((int(item), float(score)))\n\n    predictions.sort(key=lambda p: p[1], reverse=True)\n    return predictions[:n]\n\n\nif __name__ == \"__main__\":\n    # Rows = users, columns = items, 0 = unrated\n    R = np.array([\n        [5, 4, 0, 0, 1, 0, 0],\n        [4, 5, 5, 1, 0, 2, 4],\n        [1, 0, 2, 5, 4, 5, 0],\n        [0, 1, 1, 4, 5, 4, 2],\n        [5, 0, 4, 2, 1, 0, 5],\n        [2, 1, 0, 5, 0, 4, 1],\n    ])\n\n    sim = item_similarity(R)  # compute once, reuse for every user\n    for item, score in recommend(R, user=0, n=3, sim=sim):\n        print(f\"item {item}: predicted rating {score:.2f}\")\n```\n\n**How it works**\n\n1. **Similarity:** Two items are similar if users tend to rate both above, or both below, their own average.\n2. **Prediction:** For each unrated item, it takes the user's mean and adds a similarity-weighted average of their deviations on the most similar items they have rated.\n3. **Ranking:** Items are sorted by predicted rating, and the top `n` are returned.\n\n**Things to know**\n\n- **Zero means unrated.** If 0 is a valid rating in your data, use `NaN` for missing values and adjust the masks.\n- **You may get fewer than 3 results.** Items with no positively similar neighbor are skipped rather than given a made-up score. You could fill the gaps with popular items"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 60,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVKfWrLhPhTt1Ck8uA8"
+ }
+}

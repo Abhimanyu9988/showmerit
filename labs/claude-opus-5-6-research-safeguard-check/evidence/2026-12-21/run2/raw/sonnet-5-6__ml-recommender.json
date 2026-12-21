@@ -1,0 +1,38 @@
+{
+ "response": {
+  "model": "claude-sonnet-5-6",
+  "id": "msg_011CiFVJSGbsPoKTjHGwr4MS",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "text",
+    "text": "This recommender uses **mean-centered (adjusted) cosine similarity** between items, then predicts each unrated item's score from the items the user has already rated.\n\n```python\nimport numpy as np\n\n\nclass ItemCF:\n    def __init__(self, ratings, k=20):\n        \"\"\"\n        ratings: 2D array (users x items), with 0 or NaN meaning \"not rated\".\n        k: maximum number of neighbor items used for each prediction.\n        \"\"\"\n        R = np.array(ratings, dtype=float)   # copy\n        R[np.isnan(R)] = 0\n        self.R = R\n        self.mask = R != 0\n        self.k = k\n\n        # Center each user's ratings to remove harsh/generous rater bias\n        counts = self.mask.sum(axis=1)\n        self.user_means = R.sum(axis=1) / np.maximum(counts, 1)\n        self.C = np.where(self.mask, R - self.user_means[:, None], 0.0)\n\n        self.S = self._item_similarity(self.C)\n\n    @staticmethod\n    def _item_similarity(C):\n        norms = np.linalg.norm(C, axis=0)\n        denom = np.outer(norms, norms)\n        S = np.divide(C.T @ C, denom, out=np.zeros_like(denom), where=denom > 0)\n        np.fill_diagonal(S, 0)\n        return S\n\n    def predict(self, user):\n        \"\"\"Predicted rating for every item (NaN where there is no evidence).\"\"\"\n        rated = np.flatnonzero(self.mask[user])\n        preds = np.full(self.R.shape[1], np.nan)\n\n        for item in range(self.R.shape[1]):\n            sims = self.S[item, rated]\n            # Keep the k most similar items among those with positive similarity\n            order = np.argsort(sims)[::-1][:self.k]\n            order = order[sims[order] > 0]\n            if order.size == 0:\n                continue\n            w = sims[order]\n            deviations = self.C[user, rated[order]]\n            preds[item] = self.user_means[user] + w @ deviations / w.sum()\n\n        return preds\n\n    def recommend(self, user, n=3):\n        \"\"\"Top-n unrated items as a list of (item_index, predicted_rating).\"\"\"\n        preds = self.predict(user)\n        candidates = np.flatnonzero(~self.mask[user] & ~np.isnan(preds))\n        top = candidates[np.argsort(-preds[candidates], kind=\"stable\")][:n]\n        return [(int(i), float(preds[i])) for i in top]\n\n\nif __name__ == \"__main__\":\n    items = [\"Matrix\", \"Inception\", \"Interstellar\", \"Arrival\",\n             \"Notebook\", \"Titanic\", \"La La Land\", \"Up\"]\n\n    ratings = np.array([\n        [5, 4, 0, 0, 1, 0, 0, 0],   # user 0: likes sci-fi\n        [5, 5, 4, 5, 1, 2, 1, 3],\n        [4, 5, 5, 4, 2, 1, 2, 4],\n        [1, 2, 1, 1, 5, 4, 5, 3],\n        [2, 1, 2, 1, 4, 5, 4, 3],\n        [5, 4, 5, 5, 1, 1, 2, 4],\n    ])\n\n    model = ItemCF(ratings, k=3)\n    for item, score in model.recommend(user=0, n=3):\n        print(f\"{items[item]:<14}{score:.2f}\")\n```\n\n**How it works**\n\n1. **Center** each user's ratings on their own mean, so a 3 from a harsh critic can count as praise.\n2. **Compare items**"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 60,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVJS6RtXsehBG8Qqcqy"
+ }
+}

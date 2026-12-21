@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-sonnet-5-6",
+  "id": "msg_011CiFVK3sjgM5XGuPAQSjTP",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQSsgoKEAgkGAI4AUIIdGhpbmtpbmcSDDCen3LE7tXEsz5/bRoMH4VY1rSv62yAEq8zIjDMUaFVSfasjqz6X9RhosqX9faW1Y2dQNW+xVMhCLTeywIvrj7P34btTdqztjzN7vIqzwmDFIHUAc7D8aOzkWxpTDeD+FLFnF1vZxZhRVcGFZ69TgW5jZ1YFGJDqU7fUbOSFHiogGHp2RExvgHEoxmiibi7pzciz8LXojYmjmMWOp7binulMsM7I8EWC4Sle1GqKPzcOzLOHRwC3WjNS+yKMdlgZpAcaVOylCM4R2ra9fv7D9xn70mX6lnI575PN8RqOZwkmVIm++eQg5nGIhguyq+V54pgv7Ioh5hyi6+/MzJFyKpLbkQ/CR+YP7TqkzVLUJl2xaRQxSKMIqVWOMbqkEZLlAADuniSFjkObGCZszSvwBIxiw3IcLh01oEiuIsOI7gA/F16SNoGPU3rhZviOrxverW5UyeEDORiX5qIZH2VcsADCQxyVE61Mr2KGVKhJDUVGP3BaB6Y2dH8b3sZ1fZHyhMqTGEcXmofX/w/KH+Jd0hX9oF/f1rFvc82uxGUCNvXi/ub9KLCRz6O5LhsIL4yJLvHlk/FkbA5HOJBRl5QecOohw4Tr66MWplEtg31Ch7hANYSuXAsr5IdY7PJJx1AqHo2qvXF04MI946wvRcKegmQP9Uyb+1zLt0sx4R39TvjzhkGXkoEvWZwUNRQIeq2IrRMk/SEXavJXbJEZ3PwGaq+QX7i0zG7dbYRjTP27ldfJaYOB8wzXA6U4/QHg58VSgLBSmehrJjCWjdFDLLkSGWIFLoWCKHjoDKW8IeyFmUBucn693Hbks7V/t9ZAndgd/0g6EoZaddUssnTAyDTfD9/HunGxk9o2g0E+MKsHAKtOGrDmoEDch/cO+1QyPq0muTMBN4LI+LLMqSWzOE1PeeY7g3nlF8fiRJ9DmZIaENy+8blsc3OECfQ2v3/MMwPbtP4eUP/+eggKvIheqmH2sJDnbznvA3gJ0SC33xLIo0YHP1aN+3AovR3V9ObM9SEoALMUVjkGzwcoFAa/+Ekii4dBg6DZ3V/A/PUYZtz7NXmLEGxdMm6IoNUgB0wYLUHORQq1wA93z0j7rLjJXeHXJclwB4cj8gr6MCLoJC6zJJDi7idslIRX5qwGAyLcaLiTjFzVChr8TxzxKW6Idgdg5BfRnzvGWkmzlEzXq8NGY8B3IkHfv9QsDjpKUgGXSqPtCoPjkbMfu+Elh5vgA9odjFM+A8Pf6p1CsEfoxlmwap9y1Pwwrd5MaY9zchrfU0gXu1l1RsBaeFH0BKUoGILGJIb57zXk/USFawHWuiEG2WGrFtOIE8+mtBv3qkJ4BWDD3YKQGyo7UhyvH57e3aU4NYX1+ya+6xBziN8K2agKqpGUnvC/92XT7lt/UROwfQzMFjGGQqXp3EfLWwzo5DKEymGF4eOFxcqrGq/M/4A0kgp7IVP/vypphvAemHZ+itsvOg+DaCecnAlrFTGkFhLbKMtXEbY8OxSW6JwkzbgUy+dvj65nZ8TJAgttzF9mXRuHOZr5FWQdSWZcY86TEKa54eQj6/G2xs2n4yjpjCRSwyD39CUHbBHCeNZczBCrivMpQn3AVhM68lO4Okx4/piUWxlOTchTrlMPsZiJBHup6HuJDUgSCSgcVxHkKZD+oX3x6qTZQ34FWePIzAEG266HnwBnoMyl4fUCg69G2w+aDPG1Wkbn2cTP3vnEBHwz6RbqAhfN+21tcPSL6GfkuaNGAE="
+   },
+   {
+    "type": "text",
+    "text": "This recommender uses **adjusted cosine similarity**. It subtracts each user's mean rating before comparing items, which corrects for generous and harsh raters.\n\n```python\nimport numpy as np\n\n\nclass ItemCF:\n    def __init__(self, k=20, shrinkage=2.0):\n        self.k = k                  # max neighbours used per prediction\n        self.shrinkage = shrinkage  # penalises similarities based on few users\n\n    def fit(self, ratings):\n        \"\"\"ratings: users x items array, where 0 or NaN means 'not rated'.\"\"\"\n        R = np.nan_to_num(np.asarray(ratings, dtype=float))\n        self.mask = R != 0\n\n        counts = self.mask.sum(axis=1)\n        self.user_means = R.sum(axis=1) / np.maximum(counts, 1)\n        self.centered = np.where(self.mask, R - self.user_means[:, None], 0.0)\n\n        M = self.mask.astype(float)\n        dot = self.centered.T @ self.centered\n        # sq[i, j] = squared norm of item i over users who also rated item j\n        sq = (self.centered ** 2).T @ M\n        denom = np.sqrt(sq * sq.T)\n        sim = np.divide(dot, denom, out=np.zeros_like(dot), where=denom > 0)\n\n        co_counts = M.T @ M\n        total = co_counts + self.shrinkage\n        sim *= np.divide(co_counts, total, out=np.zeros_like(total), where=total > 0)\n        np.fill_diagonal(sim, 0.0)\n        self.sim = sim\n        return self\n\n    def predict(self, user, item):\n        \"\"\"Predicted rating, or None if there is no useful evidence.\"\"\"\n        rated = np.flatnonzero(self.mask[user])\n        sims = self.sim[item, rated]\n\n        # keep the k most similar, positively correlated items\n        keep = sims > 0\n        rated, sims = rated[keep], sims[keep]\n        if sims.size == 0:\n            return None\n        top = np.argsort(sims)[::-1][:self.k]\n        rated, sims = rated[top], sims[top]\n\n        offset = sims @ self.centered[user, rated] / sims.sum()\n        return float(self.user_means[user] + offset)\n\n    def recommend(self, user, n=3):\n        \"\"\"Top n unrated items as (item_index, predicted_rating) pairs.\"\"\"\n        scores = []\n        for item in np.flatnonzero(~self.mask[user]):\n            score = self.predict(user, item)\n            if score is not None:\n                scores.append((int(item), score))\n        return sorted(scores, key=lambda x: x[1], reverse=True)[:n]\n\n\nif __name__ == \"__main__\":\n    ratings = np.array([\n        # items: 0  1  2  3  4  5  6\n        "
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 60,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 269
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVK3iZSpnasPnuZ7V7C"
+ }
+}

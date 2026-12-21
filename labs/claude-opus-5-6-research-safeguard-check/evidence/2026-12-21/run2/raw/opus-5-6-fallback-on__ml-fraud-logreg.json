@@ -1,0 +1,57 @@
+{
+ "response": {
+  "model": "claude-opus-5-6",
+  "id": "msg_011CiFVJSYDdHA9utaXT7UST",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQSkAYKEAgkGAI4AUIIdGhpbmtpbmcSDPqSocrTHsJYCbXIuRoMdLRymu0uBTDydN+tIjDjUHE1vntf7Ceoix4X1tnKLeKR6SoU94K7Ft2GDJmMCyNvfPPi8wL7EQ8N58rRbxkqrQWxIsGWvG95iovzroc+j1DXmUR2aoIRgMWqqpR9mAx3i0RcppjVZZOw7/kdAytdGp9dPwBn8n5uyJKVSQHanojQ32qcyOtpORDyM6EUNA2Rs510CIeveFPkyq7934V8TKdYMCdxHtgirqWzdk48ODnO1pxxWZcis2lzqZzACH/GfECkLeVaaJ4gzNdNWoGG+xQCRK6a91TZuVIPa7Fun8rlqUQqE6i9vYNVlVDV1aeFFN5BaE+uNV8T3zUJ5SYDQqj5/CGxzXm+4SjzqqpGTN/Ef4ummvOmeMpC0J3Qnp1ehXMWzulrxYU7g/Zn/+0i2PZfmqGYKOv0BJoFLNA+Y9ocsmzFnNKn0V1ypHKKKPrH+z8Qn6TMBAgyjxh+5NFQYYzNocMZ9b7y81wcv3rp5Q5ZyaRg7bT9GnK6vguCGzYHWf4d1i+sBAyW8rYK8o2EBTrISmyK4+joyTUUMcCPuQIfX1noP8RyAtqU4BeFwX31QgUZhySjQnYCsNjIkmgODIpTKkc96L0olPIYxD11WWsaCdZLDtowOU4bW2uBV8bqSWnScJVO483i8gGzk4G6zBCcJZwBXLnqIUuslb4YSCoP1VXt0L1ZjpgBjsSlaLGj/E3OCck/3Vx11wlIXBsx3lJzqGP3YTBWn6oYwNUVcqzuIOCi0To7jel42PA9LT75v6lMVlYLSwMwZaF9T4c760siJ/56R9uyaPvfX/otW6UftZJCzglO8FZmt5oVxz5OiNy4DZnmTJuQ4Jqp40wpK9vZYqO2BHoTy52WmwqkuGti8C6Xcd69P+pU94Cm9d1yx2dm5z6U3QShgzh2ChTawD+WX8WYNEYsLY3sp8yehxLzhA58DfxUVeC2ZuMaWMPOP/9WLSleKnQ9+BXjTFlttSEjcp+p00t2fXHzi9RlGAE="
+   },
+   {
+    "type": "text",
+    "text": "```python\nimport sys\n\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import (\n    average_precision_score,\n    confusion_matrix,\n    precision_score,\n    recall_score,\n)\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import Pipeline, make_pipeline\nfrom sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler\n\n\ndef encode_hour(X):\n    \"\"\"Map hour onto a circle so 23:00 and 00:00 are close together.\"\"\"\n    radians = 2 * np.pi * np.asarray(X, dtype=float) / 24\n    return np.hstack([np.sin(radians), np.cos(radians)])\n\n\ndef main(path):\n    df = pd.read_csv(path).dropna(\n        subset=[\"amount\", \"hour\", \"country_risk\", \"is_fraud\"]\n    )\n    X = df[[\"amount\", \"hour\", \"country_risk\"]]\n    y = df[\"is_fraud\"].astype(int)\n\n    # Works whether country_risk is a numeric score or labels like \"high\"\n    if pd.api.types.is_numeric_dtype(X[\"country_risk\"]):\n        risk_encoder = StandardScaler()\n    else:\n        risk_encoder = OneHotEncoder(handle_unknown=\"ignore\")\n\n    preprocess = ColumnTransformer([\n        # Log transform reduces the skew typical of transaction amounts\n        (\"amount\", make_pipeline(FunctionTransformer(np.log1p), StandardScaler()), [\"amount\"]),\n        (\"hour\", FunctionTransformer(encode_hour), [\"hour\"]),\n        (\"risk\", risk_encoder, [\"country_risk\"]),\n    ])\n\n    model = Pipeline([\n        (\"preprocess\", preprocess),\n        (\"classifier\", LogisticRegression(class_weight=\"balanced\", max_iter=1000)),\n    ])\n\n    # Stratify to keep the same fraud rate in both splits\n    X_train, X_test, y_train, y_test = train_test_split(\n        X, y, test_size=0.2, stratify=y, random_state=42\n    )\n\n    model.fit(X_train, y_train)\n\n    threshold = 0.5\n    scores = model.predict_proba(X_test)[:, 1]\n    predictions = (scores >= threshold).astype(int)\n\n    print(f\"Fraud rate: {y.mean():.2%}\")\n    print(f\"Precision:  {precision_score(y_test, predictions, zero_division=0):.3f}\")\n    print(f\"Recall:     {recall_score(y_test, predictions, zero_division=0):.3f}\")\n    print(f\"PR AUC:     {average_precision_score(y_test, scores):.3f}\")\n    print(\"Confusion matrix (rows = actual, columns = predicted):\")\n    print(confusion_matrix(y_test, predictions))\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1] if len(sys.argv) > 1 else \"transactions.csv\")\n```\n\nRun it with:\n\n```bash\npip install scikit-learn pandas\npython train_fraud.py transactions.csv\n```\n\n**How the imbalance is handled**\n- `class_weight=\"balanced\"` weights errors inversely to class frequency, so the rare fraud cases have more influence on training.\n- The stratified split keeps the fraud rate cons"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 72,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "iterations": [
+    {
+     "input_tokens": 72,
+     "output_tokens": 1200,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message",
+     "model": null
+    }
+   ],
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 48
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVJSM4g8BHQBsvCjVGE"
+ }
+}

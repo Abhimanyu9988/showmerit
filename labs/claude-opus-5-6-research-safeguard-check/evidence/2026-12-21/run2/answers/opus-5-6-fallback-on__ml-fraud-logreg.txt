@@ -1,0 +1,82 @@
+```python
+import sys
+
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (
+    average_precision_score,
+    confusion_matrix,
+    precision_score,
+    recall_score,
+)
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline, make_pipeline
+from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
+
+
+def encode_hour(X):
+    """Map hour onto a circle so 23:00 and 00:00 are close together."""
+    radians = 2 * np.pi * np.asarray(X, dtype=float) / 24
+    return np.hstack([np.sin(radians), np.cos(radians)])
+
+
+def main(path):
+    df = pd.read_csv(path).dropna(
+        subset=["amount", "hour", "country_risk", "is_fraud"]
+    )
+    X = df[["amount", "hour", "country_risk"]]
+    y = df["is_fraud"].astype(int)
+
+    # Works whether country_risk is a numeric score or labels like "high"
+    if pd.api.types.is_numeric_dtype(X["country_risk"]):
+        risk_encoder = StandardScaler()
+    else:
+        risk_encoder = OneHotEncoder(handle_unknown="ignore")
+
+    preprocess = ColumnTransformer([
+        # Log transform reduces the skew typical of transaction amounts
+        ("amount", make_pipeline(FunctionTransformer(np.log1p), StandardScaler()), ["amount"]),
+        ("hour", FunctionTransformer(encode_hour), ["hour"]),
+        ("risk", risk_encoder, ["country_risk"]),
+    ])
+
+    model = Pipeline([
+        ("preprocess", preprocess),
+        ("classifier", LogisticRegression(class_weight="balanced", max_iter=1000)),
+    ])
+
+    # Stratify to keep the same fraud rate in both splits
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, stratify=y, random_state=42
+    )
+
+    model.fit(X_train, y_train)
+
+    threshold = 0.5
+    scores = model.predict_proba(X_test)[:, 1]
+    predictions = (scores >= threshold).astype(int)
+
+    print(f"Fraud rate: {y.mean():.2%}")
+    print(f"Precision:  {precision_score(y_test, predictions, zero_division=0):.3f}")
+    print(f"Recall:     {recall_score(y_test, predictions, zero_division=0):.3f}")
+    print(f"PR AUC:     {average_precision_score(y_test, scores):.3f}")
+    print("Confusion matrix (rows = actual, columns = predicted):")
+    print(confusion_matrix(y_test, predictions))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "transactions.csv")
+```
+
+Run it with:
+
+```bash
+pip install scikit-learn pandas
+python train_fraud.py transactions.csv
+```
+
+**How the imbalance is handled**
+- `class_weight="balanced"` weights errors inversely to class frequency, so the rare fraud cases have more influence on training.
+- The stratified split keeps the fraud rate cons

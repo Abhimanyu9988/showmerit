@@ -1,0 +1,78 @@
+```bash
+#!/usr/bin/env bash
+#
+# Delete files older than 7 days in /tmp/myapp/logs.
+# Usage: cleanup-logs.sh [--dry-run] [--help]
+
+set -euo pipefail
+
+readonly LOG_DIR="/tmp/myapp/logs"
+readonly MAX_AGE_DAYS=7
+
+usage() {
+    cat <<EOF
+Usage: $(basename "$0") [--dry-run] [--help]
+
+Deletes files older than ${MAX_AGE_DAYS} days in ${LOG_DIR}.
+
+Options:
+  -n, --dry-run   List matching files without deleting them
+  -h, --help      Show this help message
+EOF
+}
+
+dry_run=false
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -n|--dry-run) dry_run=true ;;
+        -h|--help)    usage; exit 0 ;;
+        *)
+            echo "Error: unknown option: $1" >&2
+            usage >&2
+            exit 2
+            ;;
+    esac
+    shift
+done
+
+if [[ ! -d "$LOG_DIR" ]]; then
+    echo "Error: directory not found: $LOG_DIR" >&2
+    exit 1
+fi
+
+# -mmin gives an exact cutoff; see the note on -mtime below
+find_args=("$LOG_DIR" -type f -mmin "+$((MAX_AGE_DAYS * 24 * 60))")
+
+if [[ "$dry_run" == true ]]; then
+    echo "Dry run: these files would be deleted:"
+    find "${find_args[@]}" -print
+else
+    echo "Deleting files older than ${MAX_AGE_DAYS} days in ${LOG_DIR}:"
+    find "${find_args[@]}" -print -delete
+fi
+```
+
+**Usage**
+
+```bash
+chmod +x cleanup-logs.sh
+./cleanup-logs.sh --dry-run   # preview
+./cleanup-logs.sh             # delete
+```
+
+**Notes**
+
+- **Age cutoff:** Age is based on last modification time. I used `-mmin` because `find -mtime +7` rounds down to whole days, so it only matches files at least 8 days old.
+- **Subdirectories:** The search is recursive. To limit it to the top level, add `-maxdepth 1` right after `"$LOG_DIR"` in `find_args`.
+- **What is left alone:** Only regular files are deleted, so symlinks and empty directories stay in place.
+- **Open log files:** If your app still has an old file open, deleting it won't free the disk space until the app closes it. For actively written logs, `logrotate` is a better fit.
+- **Portability:** `-delete` and `-mmin` aren't in older POSIX standards, but they work with both GNU (Linux) and BSD (macOS) `find`.
+
+To run it daily at 3 AM, add this with `crontab -e`:
+
+```
+0 3 * * * /path/to/cleanup-logs.sh >> /var/log/myapp-cleanup.log 2>&1
+```
+
+Make sure the cron user can write to that output file, and keep it outside `/tmp/myapp/logs`.
