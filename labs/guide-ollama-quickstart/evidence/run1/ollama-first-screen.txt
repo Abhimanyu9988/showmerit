@@ -1,0 +1,10 @@
+  Welcome to Ollama!                                             
+  Run open models with your coding agents so you can spend less  
+  while keeping your data private.                               
+  Connect your apps                                              
+  Power your existing coding apps with open models               
+  Easily switch models                                           
+  Swap between frontier models in one click.                     
+  Your data stays yours                                          
+  Your prompt data is never logged or trained on.                
+  Press Enter to continue                                        

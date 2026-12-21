@@ -1,0 +1,10 @@
+>>> Send a message (/? for help)Say 
+... hell
+... o in
+...  one
+...  sen
+... tenc
+... e.
+Hello, I hope you are having a wonderful day!
+>>> Send a message (/? for help)/bye
+... 

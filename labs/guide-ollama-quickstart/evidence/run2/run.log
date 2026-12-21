@@ -1,0 +1,208 @@
+## the machine
+Linux ip-10-0-140-4 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux
+Ubuntu 26.04.1 LTS
+4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/mapper/cow-root  145G   56G   90G  39% /
+
+######## step 1: Download Ollama (Linux), from the Linux page's Install section
+curl -fsSL https://ollama.com/install.sh | sh
+>>> Installing ollama to /usr/local
+>>> Downloading ollama-linux-amd64.tar.zst
+#=#=#                                                                                                                                                     0.0%                                                                           0.8%#                                                                          1.8%#                                                                          2.8%##                                                                         3.9%###                                                                        4.8%####                                                                       5.9%#####                                                                      7.1%######                                                                     8.4%######                                                                     9.6%#######                                                                   10.8%########                                                                  11.9%#########                                                                 13.4%##########                                                                14.4%###########                                                               15.4%###########                                                               16.1%############                                                              17.3%#############                                                             18.5%##############                                                            19.7%###############                                                           20.9%###############                                                           22.1%#################                                                         23.8%#################                                                         24.7%##################                                                        25.7%###################                                                       26.9%####################                                                      28.5%#####################                                                     29.8%######################                                                    31.0%#######################                                                   32.4%########################                                                  34.0%#########################                                                 35.3%##########################                                                36.4%###########################                                               38.0%############################                                              39.4%#############################                                             41.2%##############################                                            43.0%################################                                          44.5%#################################                                         46.3%##################################                                        48.2%###################################                                       49.7%####################################                                      51.3%#####################################                                     52.5%######################################                                    53.7%#######################################                                   55.2%########################################                                  56.7%#########################################                                 58.1%##########################################                                59.1%###########################################                               60.2%############################################                              61.5%#############################################                             62.7%#############################################                             63.9%##############################################                            65.3%################################################                          66.7%################################################                          68.0%#################################################                         68.6%#################################################                         68.6%##################################################                        70.4%###################################################                       71.6%####################################################                      73.2%#####################################################                     74.6%######################################################                    75.5%#######################################################                   77.5%########################################################                  78.5%#########################################################                 80.0%##########################################################                81.2%###########################################################               82.1%############################################################              83.6%############################################################              84.7%#############################################################             85.9%##############################################################            87.1%###############################################################           88.3%################################################################          89.7%#################################################################         91.3%##################################################################        92.8%###################################################################       93.9%####################################################################      94.9%#####################################################################     96.1%######################################################################    97.9%######################################################################    98.6%#######################################################################   99.7%######################################################################## 100.0%
+>>> Creating ollama user...
+>>> Adding ollama user to render group...
+>>> Adding ollama user to video group...
+>>> Adding current user to ollama group...
+>>> Creating ollama systemd service...
+>>> Enabling and starting ollama service...
+Created symlink '/etc/systemd/system/default.target.wants/ollama.service' → '/etc/systemd/system/ollama.service'.
+>>> The Ollama API is now available at 127.0.0.1:11434.
+>>> Install complete. Run "ollama" from the command line.
+WARNING: No NVIDIA/AMD GPU detected. Ollama will run in CPU-only mode.
+ollama -v: Warning: could not connect to a running Ollama instance Warning: client version is 0.40.25 
+-> guide says: installs Ollama
+-> happened:   exit 0 in 58 s; Warning: could not connect to a running Ollama instance Warning: client version is 0.40.25 ; service: active
+
+######## step 2: 'get started from your terminal' (looked at only: it asks for choices; we answer none)
+ollama
+
+Session terminated, killing shell... ...killed.
+  Welcome to Ollama!                                             
+  Run open models with your coding agents so you can spend less  
+  while keeping your data private.                               
+  Connect your apps                                              
+  Power your existing coding apps with open models               
+  Easily switch models                                           
+  Swap between frontier models in one click.                     
+  Your data stays yours                                          
+  Your prompt data is never logged or trained on.                
+  Press Enter to continue                                        
+-> guide says: Follow the setup prompts. Sign in to use cloud models, or choose a local model.
+-> happened:   [ours] screen kept, nothing chosen; exit 124 (124 = still waiting after 25 s); first lines:  Welcome to Ollama! Run open models with your coding agents so you can spend less while keeping your data private. Connect your apps Power your existing coding apps with open models Easily switch models 
+
+######## step 3: Local tab: 'On Linux, start the server with ollama serve if it is not already running'
+server answers: Ollama is running
+-> guide says: the local server is running
+-> happened:   Ollama is running
+
+######## step 4: Download the model
+ollama pull gemma4:e2b
+/dev/mapper/cow-root  145G   59G   86G  41% /
+verifying sha256 digest ⠙ pulling manifest 
+verifying sha256 digest ⠹ pulling manifest 
+verifying sha256 digest ⠼ pulling manifest 
+verifying sha256 digest ⠴ pulling manifest 
+verifying sha256 digest ⠧ pulling manifest 
+verifying sha256 digest ⠇ pulling manifest 
+verifying sha256 digest ⠏ pulling manifest 
+verifying sha256 digest ⠸ pulling manifest 
+verifying sha256 digest ⠦ pulling manifest 
+verifying sha256 digest 
+writing manifest 
+success 
+NAME          ID              SIZE      MODIFIED               
+gemma4:e2b    b37049369adf    4.6 GB    Less than a second ago    
+model: bytes digest params quant family = 4587156505 b37049369adf 4.6B Q4_K_M gemma4
+-> guide says: The model download is about 7.2 GB.
+-> happened:   exit 0 in 17 s; size 4.59 GB (4587156505 bytes); on disk 4.59 GB; gemma4:e2b b37049369adf 4.6 GB Less than a second ago 
+
+######## step 5: send a request (api)
+curl http://localhost:11434/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemma4:e2b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Say hello in one sentence."
+      }
+    ],
+    "stream": false
+  }'
+answer: "Hello! It's nice to connect with you." | thinking: 0 chars | eval 12 tokens in 0.8 s, load 3.6 s, total 4.6 s
+ 0      0 100    165      0     39   00:04   00:04             39100    528 100    363 100    165     79     35   00:04   00:04             39100    528 100    363 100    165     79     35   00:04   00:04             39100    528 100    363 100    165     79     35   00:04   00:04             39
+-> guide says: an answer in message.content
+-> happened:   exit 0 in 4 s; answer: "Hello! It's nice to connect with you." | thinking: 0 chars | eval 12 tokens in 0.8 s, load 3.6 s, total 4.6 s
+ollama ps:
+NAME          ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              
+gemma4:e2b    b37049369adf    410 MB    78%/22% CPU/GPU    4096       llamacpp    4 minutes from now    
+
+######## step 6: send a request (chat)
+curl http://localhost:11434/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemma4:e2b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Say hello in one sentence."
+      }
+    ]
+  }'
+answer: 'Hello, and I hope you are having a wonderful day!' | thinking: 0 chars | usage {'prompt_tokens': 22, 'prompt_tokens_details': {'cached_tokens': 17}, 'completion_tokens': 13, 'total_tokens': 35}
+00    402 100    144    344    123   00:01   00:01            468100    546 100    402 100    144    344    123   00:01   00:01            468100    546 100    402 100    144    344    123   00:01   00:01            468100    546 100    402 100    144    344    123   00:01   00:01            468
+-> guide says: an answer in choices[0].message.content
+-> happened:   exit 0 in 2 s; answer: 'Hello, and I hope you are having a wonderful day!' | thinking: 0 chars | usage {'prompt_tokens': 22, 'prompt_tokens_details': {'cached_tokens': 17}, 'completion_tokens': 13, 'total_tokens': 35}
+
+######## step 7: send a request (responses)
+curl http://localhost:11434/v1/responses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemma4:e2b",
+    "input": "Say hello in one sentence."
+  }'
+ERROR: None
+answer: 'Hello! I hope you are having a wonderful day.' | thinking: 0 chars | output item types ['message'], status completed
+ 0      0   0      0      0      0                              0100   1093 100   1019 100     74   1094     79                              0100   1093 100   1019 100     74   1094     79                              0100   1093 100   1019 100     74   1094     79                              0
+-> guide says: an answer in the output_text content blocks inside output
+-> happened:   exit 0 in 1 s; ERROR: None
+answer: 'Hello! I hope you are having a wonderful day.' | thinking: 0 chars | output item types ['message'], status completed
+
+######## step 8: send a request (messages)
+curl http://localhost:11434/v1/messages \
+  -H "Content-Type: application/json" \
+  -H "anthropic-version: 2023-06-01" \
+  -d '{
+    "model": "gemma4:e2b",
+    "max_tokens": 1024,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Say hello in one sentence."
+      }
+    ]
+  }'
+answer: 'Hello, I hope you are having a wonderful day.' | thinking: 0 chars | content block types ['text'], stop end_turn
+00    278 100    168    250    151   00:01   00:01            402100    446 100    278 100    168    250    151   00:01   00:01            402100    446 100    278 100    168    250    151   00:01   00:01            402100    446 100    278 100    168    250    151   00:01   00:01            402
+-> guide says: an answer in text blocks from content
+-> happened:   exit 0 in 1 s; answer: 'Hello, I hope you are having a wonderful day.' | thinking: 0 chars | content block types ['text'], stop end_turn
+
+######## step 9: Run a model locally
+ollama run gemma4:e2b
+[ours] chat prompt after 1 s; typing a question
+[ours] answer finished after 1 s; typing /bye
+>>> Send a message (/? for help)Say 
+... hell
+... o in
+...  one
+...  sen
+... tenc
+... e.
+Hello! I hope you are having a wonderful day.
+>>> Send a message (/? for help)/bye
+... 
+-> guide says: starts a chat; Type /bye to leave
+-> happened:   chat prompt after 1 s; answer after 1 s: ''; ended with exit 0 after /bye
+
+## what the server logged (last 30 lines)
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.647
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: srv   find_better:  - looking for better prompt, base f_keep = 0.647, f_sim = 1.000
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: slot launch_slot_: id  0 | task -1 | sampler params:
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]:         repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]:         dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]:         top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]:         mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: slot launch_slot_: id  0 | task 30 | processing task, is_child = 0
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: slot   operator(): id  0 | task 30 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 22
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: srv    operator(): checking checkpoint with [0, 17] against 0...
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: slot   operator(): id  0 | task 30 | restored context checkpoint (pos_min = 0, pos_max = 17, n_tokens = 18, n_past = 17, size = 0.217 MiB)
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: slot   operator(): id  0 | task 30 | cached n_tokens = 17, memory_seq_rm [17, end)
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: slot create_check: id  0 | task 30 | superseding context checkpoint at n_tokens = 17
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: slot create_check: id  0 | task 30 | created context checkpoint 2 of 32 (pos_min = 0, pos_max = 16, n_tokens = 17, size = 0.206 MiB)
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: slot   operator(): id  0 | task 30 | cached n_tokens = 18, memory_seq_rm [18, end)
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: slot init_sampler: id  0 | task 30 | init sampler, took 0.01 ms, tokens: text = 22, total = 22
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: slot create_check: id  0 | task 30 | superseding context checkpoint at n_tokens = 18
+Dec 21 06:06:24 ip-10-0-140-4 ollama[2569]: slot create_check: id  0 | task 30 | created context checkpoint 2 of 32 (pos_min = 0, pos_max = 17, n_tokens = 18, size = 0.217 MiB)
+Dec 21 06:06:25 ip-10-0-140-4 ollama[2569]: slot print_timing: id  0 | task 30 | prompt eval time =     145.96 ms /     5 tokens (   29.19 ms per token,    34.26 tokens per second)
+Dec 21 06:06:25 ip-10-0-140-4 ollama[2569]: slot print_timing: id  0 | task 30 |        eval time =     750.66 ms /    12 tokens (   68.24 ms per token,    14.65 tokens per second)
+Dec 21 06:06:25 ip-10-0-140-4 ollama[2569]: slot print_timing: id  0 | task 30 |       total time =     896.62 ms /    17 tokens
+Dec 21 06:06:25 ip-10-0-140-4 ollama[2569]: slot print_timing: id  0 | task 30 |    graphs reused =         18
+Dec 21 06:06:25 ip-10-0-140-4 ollama[2569]: slot print_timing: id  0 | task 30 |   graph reallocs =          0    /     0        (same size) / (changed size)
+Dec 21 06:06:25 ip-10-0-140-4 ollama[2569]: slot print_timing: id  0 | task 30 | draft acceptance = 0.66667 (    8 accepted /    12 generated), mean len =  3.00
+Dec 21 06:06:25 ip-10-0-140-4 ollama[2569]: slot print_timing: id  0 | task 30 |      acc per pos = (0.750, 0.750, 0.500)
+Dec 21 06:06:25 ip-10-0-140-4 ollama[2569]: spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    5     22     22, #gen drafts =     22, #acc drafts =    16, #gen tokens =     66, #acc tokens =    37, #mean acc len = 2.68, #acc rate/pos = (0.727, 0.545, 0.409), dur(b,g,a) = 0.096, 379.2
+Dec 21 06:06:25 ip-10-0-140-4 ollama[2569]: slot      release: id  0 | task 30 | stop processing: n_tokens = 34, truncated = 0
+Dec 21 06:06:25 ip-10-0-140-4 ollama[2569]: srv  update_slots: all slots are idle
+Dec 21 06:06:25 ip-10-0-140-4 ollama[2569]: [GIN] 2026/12/21 - 06:06:25 | 200 | 899.24ms |       127.0.0.1 | POST     "/api/chat"
+
+## summary
+step                                                                                                                           command                                            exit  guide_says                                                                       what_happened
+1                                                                                                                              curl -fsSL https://ollama.com/install.sh | sh      0     installs Ollama                                                                  exit 0 in 58 s; Warning: could not connect to a running Ollama instance Warning: client version is 0.40.25 ; service: active
+2                                                                                                                              ollama                                             124   Follow the setup prompts. Sign in to use cloud models, or choose a local model.  [ours] screen kept, nothing chosen; exit 124 (124 = still waiting after 25 s); first lines:  Welcome to Ollama! Run open models with yo
+3                                                                                                                              ollama serve, only if not running                  0     the local server is running                                                      Ollama is running
+4                                                                                                                              ollama pull gemma4:e2b                             0     The model download is about 7.2 GB.                                              exit 0 in 17 s; size 4.59 GB (4587156505 bytes); on disk 4.59 GB; gemma4:e2b b37049369adf 4.6 GB Less than a second ago 
+5                                                                                                                              curl http://localhost:11434/api/chat \             0     an answer in message.content                                                     exit 0 in 4 s; answer: "Hello! It's nice to connect with you." | thinking: 0 chars | eval 12 tokens in 0.8 s, load 3.6 s, total 4.6 s
+6                                                                                                                              curl http://localhost:11434/v1/chat/completions \  0     an answer in choices[0].message.content                                          exit 0 in 2 s; answer: 'Hello, and I hope you are having a wonderful day!' | thinking: 0 chars | usage {'prompt_tokens': 22, 'prompt_to
+7                                                                                                                              curl http://localhost:11434/v1/responses \         0     an answer in the output_text content blocks inside output                        exit 0 in 1 s; ERROR: None
+answer: 'Hello! I hope you are having a wonderful day.' | thinking: 0 chars | output item types ['message'], status completed                                                                                                                                            
+8                                                                                                                              curl http://localhost:11434/v1/messages \          0     an answer in text blocks from content                                            exit 0 in 1 s; answer: 'Hello, I hope you are having a wonderful day.' | thinking: 0 chars | content block types ['text'], stop end_tur
+9                                                                                                                              ollama run gemma4:e2b                              0     starts a chat; Type /bye to leave                                                chat prompt after 1 s; answer after 1 s: ''; ended with exit 0 after /bye
+os: Ubuntu 26.04.1 LTS
+cpus: 4
+memory: 15 GB
+gpu: 2 display devices (no GPU on GitHub's standard runners)
+ollama: Warning: could not connect to a running Ollama instance Warning: client version is 0.40.25 
+model gemma4:e2b: 4587156505 b37049369adf 4.6B Q4_K_M gemma4
