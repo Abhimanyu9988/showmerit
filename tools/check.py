@@ -143,6 +143,23 @@ kinds = [re.sub(r"[0-9a-f]{8}", "*", attrs.strip()) for attrs, _ in scripts]
 if kinds != ['type="application/ld+json"', "", 'src="/gates.js?v=*" defer'] or tool.lower().count("<script") != 3:
     problems.append(f"feature gate page: people paste configs there, so only our own scripts may load, found {kinds}")
 
+# Google uses lastmod only if it's accurate, so the sitemap, the page's dateModified and its visible dates must agree
+for url, lastmod in re.findall(r"<loc>https://showmerit\.com([^<]*)</loc>(?:<lastmod>([^<]*)</lastmod>)?", (SITE / "sitemap.xml").read_text()):
+    page = SITE / url.lstrip("/") / "index.html"
+    modified = re.search(r'"dateModified": "(\d{4}-\d{2}-\d{2})', page.read_text()) if page.is_file() else None
+    if modified and lastmod != modified[1]:
+        problems.append(f"sitemap: {url} has lastmod {lastmod or 'none'}, the page says dateModified {modified[1]}")
+for page in (SITE / "explained").glob("*/index.html"):
+    text = page.read_text()
+    shown = re.search(r"<span>Published (\d+ \w+ \d{4})(?: · Updated (\d+ \w+ \d{4}))?</span>", text)
+    dates = re.search(r'"datePublished": "([^"]+)", "dateModified": "([^"]+)"', text)
+    if not shown or not dates:
+        problems.append(f"{page.parent.name}: no Published line or dates in its schema")
+        continue
+    day = lambda iso: f"{int(iso[8:])} {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(iso[5:7]) - 1]} {iso[:4]}"
+    if shown[1] != day(dates[1]) or (shown[2] or shown[1]) != day(dates[2]):
+        problems.append(f"{page.parent.name}: the dates on the page don't match its schema")
+
 for problem in problems:
     print(problem)
 print(f"{len(pages)} pages checked, {len(problems)} problems")

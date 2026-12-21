@@ -4,6 +4,7 @@ question: What is GPT-6.3 Astra?
 answer: GPT-6.3 Astra is OpenAI's new top AI model, the "brain" behind ChatGPT's answers when you pick it. OpenAI began rolling it out on 11 December 2026 to Plus, Pro, Business, Edu and Enterprise plans. It can also take in a video's motion and sound directly, a feature that is rolling out too.
 description: 'GPT-6.3 Astra is OpenAI''s new top AI model, for eligible Plus, Pro, Business, Edu and Enterprise accounts. Free and Go use GPT-6 Luna by default in Chat.'
 date: '2026-12-15'
+updated: '2026-12-21'
 video: 6gE6TdKmMbE
 video_long: true
 video_title: How to Use Astra 6.3 (Before You Pay $20)
