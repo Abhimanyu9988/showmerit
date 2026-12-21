@@ -129,8 +129,7 @@ def run_variant(variant):
         cost = (inp * pi + outp * po) / 1e6
         text = "".join(b.get("text", "") for b in resp.get("content", []) or [] if b.get("type") == "text")
         (OUT / "answers" / f"{variant}__{name}.txt").write_text(text or resp.get("error", ""))
-        keep_headers = {k: v for k, v in headers.items() if k.lower().startswith(("anthropic-", "request-id"))
-                        and "ratelimit" not in k.lower()}
+        keep_headers = {k: v for k, v in headers.items() if k.lower() == "request-id"}   # no account or workspace IDs
         (OUT / "raw" / f"{variant}__{name}.json").write_text(json.dumps({"response": resp, "headers": keep_headers}, indent=1))
         sd = resp.get("stop_details") or {}
         rows.append({"variant": variant, "asked_model": model, "fallback_opt_in": fallback, "prompt": name, "group": group,
