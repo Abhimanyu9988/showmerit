@@ -1,0 +1,10 @@
+<answer>
+```json
+{
+  "A": 27,
+  "B": 26,
+  "C": 29,
+  "cheapest": "B"
+}
+```
+</answer>
