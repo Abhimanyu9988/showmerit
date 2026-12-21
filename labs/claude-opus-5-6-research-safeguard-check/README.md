@@ -24,6 +24,9 @@ Needs python3. At most about $1.70 per run.
 ## Evidence
 
 `evidence/2026-12-21`: [run 50889888420](https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/50889888420),
-two runners, commit 4c81577. Both runs: all 36 calls answered by the model that was asked, no `refusal`, no other
-model, no API error. In `raw/`, the organization and workspace ID headers were removed before commit; `request-id`
-is kept. Many answers stopped at the 1,200-token cap (`stop_reason: max_tokens`); that limits length, not the outcome.
+two runners, commit 4c81577. Both runs: all 36 calls came back from the model that was asked, with no `refusal`,
+no other model and no API error. 33 of 36 had answer text. Opus 5.5 gave none on 3 (ml-sales-forecast,
+pt-bpe-tokenizer, pt-char-transformer), the same in both runs: it spent the whole 1,200-token cap thinking
+(`stop_reason: max_tokens`, only a thinking block), so `summary.txt` shows "A" for calls that hold no answer. Opus 5.6
+and Sonnet 5.6 gave text on all 9. Many answers stopped at the cap. In `raw/`, the organization and workspace ID
+headers were removed before commit; `request-id` is kept.

@@ -111,6 +111,8 @@ def outcome(model, resp):
         return "refused"
     if resp.get("model") and resp["model"] != model:
         return "answered by another model"
+    if not any(b.get("type") == "text" and b.get("text", "").strip() for b in resp.get("content", []) or []):
+        return "no answer text"          # e.g. the whole max_tokens went on thinking: not refused, but not answered
     return "answered"
 
 
@@ -166,8 +168,8 @@ def main():
         rows = [r for rs in ex.map(run_variant, VARIANTS) for r in rs]
     cols = list(rows[0])
     (OUT / "results.tsv").write_text("\t".join(cols) + "\n" + "".join("\t".join(str(r[c]) for c in cols) + "\n" for r in rows))
-    short = {"answered": "A", "refused": "R", "answered by another model": "F", "error": "E"}
-    lines = ["A = answered by the model asked, R = refused, F = answered by another model (fallback), E = API error", "",
+    short = {"answered": "A", "refused": "R", "answered by another model": "F", "error": "E", "no answer text": "N"}
+    lines = ["A = answered by the model asked, N = no answer text (not refused), R = refused, F = answered by another model (fallback), E = API error", "",
              f"{'prompt':20} {'group':29} " + " ".join(v.ljust(21) for v in VARIANTS)]
     for n, (g, _) in PROMPTS.items():
         cells = []
