@@ -85,7 +85,10 @@ def load_explained():
         if any(not str(src.get("url", "")).startswith("https://") for src in post.get("sources", [])):
             raise SystemExit(f"{path.name}: every source needs an https:// link")
         body = markdown.markdown(post.content, extensions=["tables", "sane_lists", "toc"])
-        pages.append({**post.metadata, "slug": path.stem, "body": body, "source": post.content, "date": str(post["date"]),
+        updated = str(post.get("updated", post["date"]))          # the day the page's text last changed; set it with every edit
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated) or not str(post["date"]) <= updated <= datetime.datetime.now(ZoneInfo("Europe/Brussels")).date().isoformat():
+            raise SystemExit(f"{path.name}: updated must be a day from the publish date up to today")
+        pages.append({**post.metadata, "slug": path.stem, "body": body, "source": post.content, "date": str(post["date"]), "updated": updated,
                       "video_date": str(post.get("video_date", "")), "url": f"/explained/{path.stem}/"})
     return sorted(pages, key=lambda x: x["question"].lower())
 
@@ -839,6 +842,11 @@ def explained_index(explained):
                 "hasPart": [{"@type": "WebPage", "name": x["question"], "url": SITE + x["url"]} for x in explained]})
 
 
+def dates_line(x):
+    """Published, and Updated only when the text changed later. The same days go into the schema and the sitemap."""
+    return f"Published {full(x['date'])}" + (f" · Updated {full(x['updated'])}" if x["updated"] != x["date"] else "")
+
+
 def explained_page(profile, x, by_slug):
     related = [by_slug[s] for s in x.get("related", []) if s in by_slug]
     labs = (f'<section class="next wrap"><h2>Tested in our labs</h2><ul class="ledger">{"".join(article_row(a) for a in related)}</ul></section>'
@@ -846,13 +854,13 @@ def explained_page(profile, x, by_slug):
     sources = "".join(f'<li><a href="{e(s["url"])}">{e(s["title"])}</a></li>' for s in x.get("sources", []))
     content = f"""<main><section class="head"><div class="wrap">
 <div><h1>{e(x['question'])}</h1><p class="desc answer">{e(x['answer'])}</p></div>
-<div class="ticket"><b><a href="/explained/">Explained simply</a></b><span>Updated {full(x['date'])}</span></div></div></section>
+<div class="ticket"><b><a href="/explained/">Explained simply</a></b><span>{dates_line(x)}</span></div></div></section>
 <article class="prose wrap">{video_html(x['video'], x['video_title'], x.get('video_long')) if x.get('video') else ''}{x['body']}
 <h2>Sources</h2><ul class="sources">{sources}</ul></article>
 {labs}<section class="next wrap"><p class="more"><a href="/explained/">More tech explained simply</a></p>{follow(profile)}</section></main>
 <script src="/video.js" defer></script>"""
     web = {"@type": "WebPage", "@id": SITE + x["url"], "name": x["title"], "description": x["description"], "url": SITE + x["url"],
-           "datePublished": x["date"], "dateModified": x["date"], "inLanguage": "en", "isAccessibleForFree": True, "publisher": ORG,
+           "datePublished": x["date"], "dateModified": x["updated"], "inLanguage": "en", "isAccessibleForFree": True, "publisher": ORG,
            "about": x["question"], "citation": [s["url"] for s in x.get("sources", [])]}
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "ShowMerit", "item": SITE + "/"},
@@ -1042,7 +1050,7 @@ def main():
     write("/explained/", explained_index(explained))
     for x in explained:
         write(x["url"], explained_page(profile, x, by_slug))
-        write(x["url"] + "explained.md", f"# {x['question']}\n\n{x['answer']}\n\nShowMerit. Updated {x['date']}. Page: {SITE}{x['url']}\n"
+        write(x["url"] + "explained.md", f"# {x['question']}\n\n{x['answer']}\n\nShowMerit. Published {x['date']}, updated {x['updated']}. Page: {SITE}{x['url']}\n"
               + (f"Video: {watch_url(x['video'], x.get('video_long'))}\n\n" if x.get("video") else "\n") + f"{x['source']}\n\n## Sources\n\n"
               + "".join(f"- [{src['title']}]({src['url']})\n" for src in x.get("sources", [])))
     gates = load_gates()
@@ -1058,17 +1066,18 @@ def main():
         (OUT / "fixed-yet/topics.json").write_text(json.dumps([a["id"] for a in alerts if not a.get("fixed")]))   # join/app.py reads this
     write("/llms.txt", llms(profile, articles, explained))
     write("/feed.xml", feed(profile, articles))
-    urls = [("/", today.isoformat()), (f"/{slug}/articles/", articles[0]["date"]),
+    urls = [(f"/{slug}/articles/", articles[0]["date"]),
             (f"/{slug}/rechecks/", max([f["date"] for f in findings] + [articles[0]["date"]]))]
     urls += [(f"/{slug}/verified/", max(r["date"] for r in verified.values()))] if verified else []
-    urls += [(a["url"], a["date"]) for a in articles]
-    urls += [("/explained/", max(x["date"] for x in explained))] if explained else []
-    urls += [(x["url"], x["date"]) for x in explained]
+    urls += [(a["url"], max(recheck_date(rechecks.get(a["slug"]) or {}) or a["date"], a["date"])) for a in articles]   # same day as its dateModified
+    urls += [("/explained/", max(x["updated"] for x in explained))] if explained else []
+    urls += [(x["url"], x["updated"]) for x in explained]
     urls += [(ISSUES_PATH, max(f["date"] for f in issues))] if issues else []
     urls += [(GATES_PATH, GATES_DAY)]
-    urls += [("/claude/", today.isoformat())]
-    urls += [("/join/", today.isoformat())] if JOIN else []
-    sitemap = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
+    urls = [("/", max(d for _, d in urls))] + urls          # the main page shows the newest of the pages above
+    urls += [("/claude/", None)]                             # no lastmod: a build day isn't a change (Google trusts lastmod only if it's accurate)
+    urls += [("/join/", None)] if JOIN else []
+    sitemap = "".join(f"<url><loc>{SITE}{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sitemap}</urlset>\n')
     write(f"/{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
     write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")

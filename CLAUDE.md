@@ -10,3 +10,4 @@
 - Never commit credentials. Sign-up and passwords can't run on GitHub Pages; Join the team runs on AWS (`join/`).
 - Never show member emails or notes on a page. Only names members chose to show.
 - Every problem our tests find in someone else's software or docs goes in `data/issues-found.json` (Abhi, 17 Dec 2026: "save it on our website always so we can show how many issues we have found due to regular testing. Thats our main project"). It needs two sightings in our runs or the project's own fix, our public proof, and the project's issue or pull request. Never list a private security report.
+- When you change an Explained page's text (content/explained/), set `updated:` in its front matter to that day; `date:` stays the day it went live. The page, its schema and the sitemap show these days.

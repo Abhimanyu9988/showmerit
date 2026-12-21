@@ -4,6 +4,7 @@ question: What is quantum cryptography?
 answer: Quantum cryptography uses the rules of quantum physics to protect messages. One early kind sends the secret key as tiny particles of light. In theory, if a spy copies the key on the way, it is destroyed and both sides know.
 description: 'Quantum cryptography can send a secret key as single particles of light. In theory, copying the key on the way destroys it and both sides notice.'
 date: '2026-12-17'
+updated: '2026-12-20'
 sources:
 - title: NIST, "What Is Quantum Cryptography?"
   url: https://www.nist.gov/cybersecurity-and-privacy/what-quantum-cryptography
