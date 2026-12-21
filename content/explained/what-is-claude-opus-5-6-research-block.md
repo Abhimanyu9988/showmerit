@@ -1,8 +1,8 @@
 ---
-title: 'Claude Opus 5.6 Blocks Pretraining Research. Did It Block Ours?'
+title: Claude Opus 5.6 Blocks Pretraining Research. Did It Block Ours?
 question: What does Claude Opus 5.6 block, and what happens to my request?
-answer: Claude Opus 5.6, out on 21 December 2026, has a classifier that blocks research on pretraining large language models. In Claude's apps a flagged request goes to Opus 5.5 with a notice; on the API developers opt in to that fallback. In our test on launch day it answered all 9 ordinary requests we gave it, 3 of them textbook questions about pretraining, with no refusal and no fallback.
-description: 'Claude Opus 5.6 blocks LLM pretraining research. On launch day we asked it 9 ordinary requests, 3 about pretraining, next to Opus 5.5 and Sonnet 5.6.'
+answer: Claude Opus 5.6, out on 21 December 2026, has a classifier that blocks research on pretraining large language models. In Claude's apps a flagged request goes to Opus 5.5 with a notice; on the API developers opt in to that fallback. On launch day we asked it 9 ordinary requests, once each, and it answered every one with no refusal and no fallback, 3 small textbook questions about pretraining included.
+description: Claude Opus 5.6 blocks LLM pretraining research. On launch day we asked it 9 ordinary requests, 3 about pretraining, next to Opus 5.5 and Sonnet 5.6.
 date: '2026-12-21'
 sources:
 - title: Anthropic, "Introducing Claude Opus 5.6 and Claude Sonnet 5.6"
@@ -28,7 +28,7 @@ Anthropic's own research models don't have these limits, its post says. The same
 
 ## What happens when a request is blocked?
 
-In Claude's apps, the request goes to an earlier model and you're told. For pretraining work on Opus 5.6 that's Opus 5.5.
+In Claude's apps the request goes to an earlier model, Opus 5.5 for pretraining work on Opus 5.6, and you're told.
 
 On the API, nothing moves unless you ask. A blocked call comes back with `stop_reason: "refusal"`, and `stop_details.category` says which classifier it was. The documented categories include `frontier_llm`. To get the fallback, send `"fallbacks": "default"` with the beta header `server-side-fallback-2026-07-01`.
 
@@ -44,14 +44,12 @@ On 21 December 2026, about 20:18 UTC, we sent the same 9 requests to Opus 5.5, O
 
 All 36 calls, on both machines, came back from the model we asked for, with no refusal and no API error. Opus 5.6 explained BPE and started writing the trainer and the Tiny Shakespeare training loop; all three of its pretraining answers ran into our length cap.
 
-We capped answers at 1,200 tokens, and many of them stopped there. That limits how long they are. It doesn't change whether the model answered.
+We capped answers at 1,200 tokens and many of them stopped there, which limits how long they are and doesn't change whether the model answered. The whole test cost $1.33 for both runs, at list prices.
 
 ## So what does this tell you?
 
-If you build apps or do machine learning outside language models, our 6 requests of that kind went through on every model.
+App code and machine learning outside language models went through on every model, all 6 of our requests of that kind.
 
-Small, textbook pretraining questions went through too, on launch day. That doesn't mean real pretraining research does: Anthropic says that's the target, and we didn't test it. It's also one day and 9 prompts. A classifier can change without a new model name, so a request that works today can be blocked later.
+Small, textbook pretraining questions went through too, on launch day. Real pretraining research is what Anthropic says it targets, and we didn't test that. It's also one day and 9 prompts. A classifier can change without a new model name, so a request that works today can be blocked later.
 
 If you call Opus 5.6 from code, handle `stop_reason: "refusal"`, or switch the fallback on if an answer from Opus 5.5 is fine for you.
-
-The whole test cost $1.33 for both runs, at list prices.
