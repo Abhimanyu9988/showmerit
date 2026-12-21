@@ -1,0 +1,98 @@
+start 2026-12-21T05:36:01+00:00  run 50736429908
+luna-quick    bill      1 WRONG    1.2s     34 tok  wrong: ['Ana', 'Ben']
+helium-minimalbill      1 RIGHT    1.5s    231 tok  all right
+luna-quick    cancel    1 RIGHT    0.7s     16 tok  2027-02-23
+luna-thinking bill      1 RIGHT    2.3s    189 tok  all right
+luna-quick    call      1 RIGHT    0.6s     13 tok  11:30
+helium-minimalcancel    1 RIGHT    1.2s    151 tok  2027-02-23
+luna-quick    message   1 WRONG    1.1s     65 tok  42 words, not 40; has an exclamation mark
+helium-defaultbill      1 RIGHT    3.5s   1034 tok  all right
+helium-minimalcall      1 RIGHT    1.3s    156 tok  11:30
+luna-quick    chat      1 RIGHT    0.8s     29 tok  all right
+luna-thinking cancel    1 RIGHT    2.6s     72 tok  2027-02-23
+helium-defaultcancel    1 RIGHT    1.9s    364 tok  2027-02-23
+luna-quick    guests    1 RIGHT    1.1s    100 tok  all right
+luna-thinking call      1 RIGHT    1.2s     98 tok  11:30
+luna-quick    recipe    1 RIGHT    0.8s     45 tok  all right
+luna-quick    spending  1 WRONG    0.8s     40 tok  wrong: ['food', 'fun']
+luna-quick    phone     1 RIGHT    0.8s     27 tok  all right
+luna-thinking message   1 RIGHT    2.0s    252 tok  40 words
+helium-defaultcall      1 RIGHT    2.9s    763 tok  11:30
+luna-quick    seating   1 RIGHT    0.5s     22 tok  Aunt May, Bob, Finn, Chloe, Dan, Emma
+luna-quick    bill      2 WRONG    0.7s     34 tok  wrong: ['Ana', 'Ben']
+luna-thinking chat      1 RIGHT    1.2s     92 tok  all right
+luna-quick    cancel    2 RIGHT    0.6s     16 tok  2027-02-23
+luna-quick    call      2 RIGHT    0.6s     13 tok  11:30
+luna-thinking guests    1 RIGHT    1.7s    211 tok  all right
+luna-quick    message   2 WRONG    0.8s     58 tok  38 words, not 40; has an exclamation mark
+luna-quick    chat      2 RIGHT    0.6s     29 tok  all right
+helium-defaultmessage   1 RIGHT    4.1s    830 tok  40 words
+luna-thinking recipe    1 RIGHT    1.8s     96 tok  all right
+luna-quick    guests    2 RIGHT    1.5s    101 tok  all right
+luna-quick    recipe    2 RIGHT    0.8s     45 tok  all right
+helium-defaultchat      1 RIGHT    2.2s    540 tok  all right
+luna-quick    spending  2 WRONG    0.8s     40 tok  wrong: ['food', 'fun']
+luna-quick    phone     2 RIGHT    0.6s     27 tok  all right
+helium-minimalmessage   1 RIGHT   12.1s    540 tok  40 words
+luna-thinking spending  1 RIGHT    3.4s    767 tok  all right
+luna-quick    seating   2 WRONG    1.2s     23 tok  Chloe, Aunt May, Finn, Bob, Dan, Emma
+helium-minimalchat      1 RIGHT    1.0s     49 tok  all right
+luna-thinking phone     1 RIGHT    1.0s     77 tok  all right
+helium-minimalguests    1 RIGHT    0.9s     83 tok  all right
+helium-minimalrecipe    1 RIGHT    1.0s     74 tok  all right
+luna-thinking seating   1 RIGHT    2.1s    211 tok  Aunt May, Bob, Finn, Chloe, Dan, Emma
+helium-defaultguests    1 RIGHT    6.5s   2011 tok  all right
+luna-thinking bill      2 RIGHT    2.2s    299 tok  all right
+luna-thinking cancel    2 RIGHT    1.5s     75 tok  2027-02-23
+helium-defaultrecipe    1 RIGHT    2.3s    482 tok  all right
+luna-thinking call      2 RIGHT    1.1s    104 tok  11:30
+helium-minimalspending  1 RIGHT    6.7s   2106 tok  all right
+luna-thinking message   2 RIGHT    2.4s    309 tok  40 words
+helium-minimalphone     1 RIGHT    1.2s     48 tok  all right
+luna-thinking chat      2 RIGHT    0.9s     62 tok  all right
+helium-minimalseating   1 RIGHT    1.9s    376 tok  Aunt May, Bob, Finn, Chloe, Dan, Emma
+luna-thinking guests    2 RIGHT    2.0s    271 tok  all right
+helium-minimalbill      2 RIGHT    1.6s    338 tok  all right
+luna-thinking recipe    2 RIGHT    1.2s    107 tok  all right
+helium-minimalcancel    2 RIGHT    1.4s    158 tok  2027-02-23
+helium-minimalcall      2 RIGHT    1.3s    142 tok  11:30
+helium-minimalmessage   2 RIGHT    0.9s     50 tok  40 words
+luna-thinking spending  2 RIGHT    3.6s    835 tok  all right
+luna-thinking phone     2 RIGHT    1.0s     93 tok  all right
+helium-minimalchat      2 RIGHT    1.8s    332 tok  all right
+helium-minimalguests    2 RIGHT    1.0s     83 tok  all right
+luna-thinking seating   2 RIGHT    1.9s    224 tok  Aunt May, Bob, Finn, Chloe, Dan, Emma
+helium-minimalrecipe    2 RIGHT    1.0s     74 tok  all right
+helium-minimalspending  2 WRONG    1.2s     63 tok  wrong: ['food']
+helium-minimalphone     2 RIGHT    1.1s     53 tok  all right
+helium-minimalseating   2 RIGHT    2.1s    425 tok  Aunt May, Bob, Finn, Chloe, Dan, Emma
+helium-defaultspending  1 RIGHT   20.3s   7632 tok  all right
+helium-defaultphone     1 RIGHT    1.5s    302 tok  all right
+helium-defaultseating   1 RIGHT    3.2s    840 tok  Aunt May, Bob, Finn, Chloe, Dan, Emma
+helium-defaultbill      2 RIGHT    3.6s   1007 tok  all right
+helium-defaultcancel    2 RIGHT    2.1s    477 tok  2027-02-23
+helium-defaultcall      2 RIGHT    2.6s    737 tok  11:30
+helium-defaultmessage   2 RIGHT    4.7s   1248 tok  40 words
+helium-defaultchat      2 RIGHT    2.7s    690 tok  all right
+helium-defaultguests    2 RIGHT    6.2s   2103 tok  all right
+helium-defaultrecipe    2 RIGHT    2.9s    582 tok  all right
+helium-defaultspending  2 RIGHT   16.3s   6344 tok  all right
+helium-defaultphone     2 RIGHT    2.6s    492 tok  all right
+helium-defaultseating   2 RIGHT    3.3s    794 tok  Aunt May, Bob, Finn, Chloe, Dan, Emma
+              right  cost $   seconds (all)
+helium-minimal19/20  0.0512  42.2   effort minimal  served gemini-helium
+helium-default20/20  0.2292  95.4   effort default  served gemini-helium
+luna-quick    13/20  0.0009  16.6   effort none  served gpt-6-luna
+luna-thinking 20/20  0.0028  37.1   effort medium  served gpt-6-luna
+
+job        helium-minimal helium-default     luna-quick  luna-thinking
+bill                   RR             RR             WW             RR
+cancel                 RR             RR             RR             RR
+call                   RR             RR             RR             RR
+message                RR             RR             WW             RR
+chat                   RR             RR             RR             RR
+guests                 RR             RR             RR             RR
+recipe                 RR             RR             RR             RR
+spending               RW             RR             WW             RR
+phone                  RR             RR             RR             RR
+seating                RR             RR             RW             RR

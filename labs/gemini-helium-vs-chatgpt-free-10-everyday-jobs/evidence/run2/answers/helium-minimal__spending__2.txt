@@ -1,0 +1,8 @@
+<answer>
+{
+  "food": 848.94,
+  "transport": 484.35,
+  "home": 490.15,
+  "fun": 520.01
+}
+</answer>

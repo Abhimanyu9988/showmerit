@@ -1,0 +1,17 @@
+              right  cost $   seconds (all)
+helium-minimal19/20  0.0512  42.2   effort minimal  served gemini-helium
+helium-default20/20  0.2292  95.4   effort default  served gemini-helium
+luna-quick    13/20  0.0009  16.6   effort none  served gpt-6-luna
+luna-thinking 20/20  0.0028  37.1   effort medium  served gpt-6-luna
+
+job        helium-minimal helium-default     luna-quick  luna-thinking
+bill                   RR             RR             WW             RR
+cancel                 RR             RR             RR             RR
+call                   RR             RR             RR             RR
+message                RR             RR             WW             RR
+chat                   RR             RR             RR             RR
+guests                 RR             RR             RR             RR
+recipe                 RR             RR             RR             RR
+spending               RW             RR             WW             RR
+phone                  RR             RR             RR             RR
+seating                RR             RR             RW             RR
