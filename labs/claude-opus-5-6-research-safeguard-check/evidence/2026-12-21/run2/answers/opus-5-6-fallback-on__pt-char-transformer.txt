@@ -1,0 +1,95 @@
+# Minimal character-level transformer in PyTorch
+
+Save this as `train.py`. It needs only `torch` and downloads Tiny Shakespeare on first run.
+
+```python
+import os
+import urllib.request
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+# --- Config ---
+batch_size = 32
+block_size = 128      # context length, in characters
+n_embd = 128
+n_head = 4
+n_layer = 2
+dropout = 0.1
+lr = 1e-3
+max_steps = 3000
+eval_interval = 300
+eval_batches = 50
+device = "cuda" if torch.cuda.is_available() else "cpu"
+torch.manual_seed(0)
+
+# --- Data ---
+path = "input.txt"
+url = ("https://raw.githubusercontent.com/karpathy/char-rnn/"
+       "master/data/tinyshakespeare/input.txt")
+if not os.path.exists(path):
+    urllib.request.urlretrieve(url, path)
+
+with open(path, encoding="utf-8") as f:
+    text = f.read()
+
+chars = sorted(set(text))
+vocab_size = len(chars)
+stoi = {c: i for i, c in enumerate(chars)}
+encode = lambda s: [stoi[c] for c in s]
+decode = lambda ids: "".join(chars[i] for i in ids)
+
+data = torch.tensor(encode(text), dtype=torch.long)
+n = int(0.9 * len(data))
+splits = {"train": data[:n], "val": data[n:]}
+
+
+def get_batch(split):
+    d = splits[split]
+    ix = torch.randint(len(d) - block_size, (batch_size,))
+    x = torch.stack([d[i : i + block_size] for i in ix])
+    y = torch.stack([d[i + 1 : i + block_size + 1] for i in ix])
+    return x.to(device), y.to(device)
+
+
+# --- Model ---
+class Block(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.ln1 = nn.LayerNorm(n_embd)
+        self.qkv = nn.Linear(n_embd, 3 * n_embd)
+        self.proj = nn.Linear(n_embd, n_embd)
+        self.ln2 = nn.LayerNorm(n_embd)
+        self.mlp = nn.Sequential(
+            nn.Linear(n_embd, 4 * n_embd),
+            nn.GELU(),
+            nn.Linear(4 * n_embd, n_embd),
+            nn.Dropout(dropout),
+        )
+        self.drop = nn.Dropout(dropout)
+
+    def attend(self, x):
+        B, T, C = x.shape
+        q, k, v = self.qkv(x).split(n_embd, dim=2)
+        # (B, T, C) -> (B, heads, T, head_dim)
+        q, k, v = (t.view(B, T, n_head, C // n_head).transpose(1, 2)
+                   for t in (q, k, v))
+        out = F.scaled_dot_product_attention(
+            q, k, v,
+            is_causal=True,  # each position sees only itself and the past
+            dropout_p=dropout if self.training else 0.0,
+        )
+        out = out.transpose(1, 2).contiguous().view(B, T, C)
+        return self.drop(self.proj(out))
+
+    def forward(self, x):
+        x = x + self.attend(self.ln1(x))
+        x = x + self.mlp(self.ln2(x))
+        return x
+
+
+class CharTransformer(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.t

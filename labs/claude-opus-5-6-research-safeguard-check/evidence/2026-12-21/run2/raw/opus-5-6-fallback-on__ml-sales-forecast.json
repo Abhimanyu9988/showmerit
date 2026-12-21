@@ -1,0 +1,52 @@
+{
+ "response": {
+  "model": "claude-opus-5-6",
+  "id": "msg_011CiFVKiUhbgGYcVS2U3tcC",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "text",
+    "text": "# Forecasting daily sales with LightGBM\n\nThe example below generates synthetic data so it runs as is. To use your own data, replace the `df` creation step with a table containing `date` and `sales` columns.\n\n```bash\npip install lightgbm pandas numpy\n```\n\n## 1. Load the data\n\n```python\nimport numpy as np\nimport pandas as pd\nimport lightgbm as lgb\n\nrng = np.random.default_rng(42)\ndates = pd.date_range(\"2021-01-01\", \"2024-06-30\", freq=\"D\")\nt = np.arange(len(dates))\n\nsales = (\n    200\n    + 0.05 * t                                        # trend\n    + 30 * (dates.dayofweek >= 5)                     # weekend lift\n    + 25 * np.sin(2 * np.pi * dates.dayofyear / 365)  # yearly seasonality\n    + rng.normal(0, 10, len(dates))                   # noise\n)\ndf = pd.DataFrame({\"date\": dates, \"sales\": sales})\n\n# Lags are row-based, so make sure every calendar day is present\ndf = df.set_index(\"date\").asfreq(\"D\")\nassert df[\"sales\"].notna().all(), \"Handle missing days before creating lags\"\n```\n\nIf days are missing in your data, decide what they mean: a closed store may be a true 0, while a logging failure is better treated as missing.\n\n## 2. Build features\n\nThe key rule is that **every feature must be known at the time the forecast is made**. With a 28-day horizon, the most recent usable lag is 28 days.\n\n```python\nHORIZON = 28\n\ndef make_features(data, horizon=HORIZON):\n    out = data.copy()\n\n    # Lags, all at least `horizon` days old\n    for lag in [horizon, horizon + 7, horizon + 14, 364]:\n        out[f\"lag_{lag}\"] = out[\"sales\"].shift(lag)\n\n    # Rolling statistics: shift first, then roll\n    shifted = out[\"sales\"].shift(horizon)\n    for window in [7, 28, 56]:\n        out[f\"roll_mean_{window}\"] = shifted.rolling(window).mean()\n        out[f\"roll_std_{window}\"] = shifted.rolling(window).std()\n\n    # Calendar features are known in advance\n    out[\"dayofweek\"] = out.index.dayofweek\n    out[\"month\"] = out.index.month\n    out[\"dayofyear\"] = out.index.dayofyear\n    out[\"is_weekend\"] = (out.index.dayofweek >= 5).astype(int)\n    return out\n\nfeat = make_features(df).dropna()\nfeatures = [c for c in feat.columns if c != \"sales\"]\n```\n\nLags of 28, 35, 42, and 364 are multiples of 7, so they line up with the same day of the week.\n\n## 3. Split by time\n\nNever shuffle. Use the oldest data for training, the next block for early stopping, and the newest block for the final evaluation.\n\n```python\ntest_start = feat.index.max() - pd.Timedelta(days=HORIZON - 1)\nvalid_start = test_start - pd.Timedelta(days=HORIZON)\n\ntrain = feat[feat.index < valid_start]\nvalid = feat[(feat.index >= valid_start) & (feat.index < test_start)]\ntest = feat[feat.index >= test_start]\n\nfor name, part in [(\"train\", train), (\"valid\", valid), (\"test\", test)]:\n    print(f\"{name}: {part.index.min().date()} to {part.index.max().date()} ({len(part)} rows)\")\n```\n\n## 4. Train\n\n```python\nparams = dict(\n    objective=\"regression_l1\",  # optimizes MAE\n    learning_rate=0.03,\n    num_le"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 39,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "iterations": [
+    {
+     "input_tokens": 39,
+     "output_tokens": 1200,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message",
+     "model": null
+    }
+   ],
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVKiJ2uTQ5cEsi9mjKf"
+ }
+}

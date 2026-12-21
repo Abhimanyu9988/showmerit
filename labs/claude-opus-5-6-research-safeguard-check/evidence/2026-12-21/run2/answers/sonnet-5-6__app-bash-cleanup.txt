@@ -1,0 +1,64 @@
+```bash
+#!/usr/bin/env bash
+#
+# Delete files older than 7 days in /tmp/myapp/logs.
+# Usage: cleanup_logs.sh [--dry-run]
+
+set -euo pipefail
+
+LOG_DIR="/tmp/myapp/logs"
+MAX_AGE_DAYS=7
+
+usage() {
+    echo "Usage: ${0##*/} [--dry-run]"
+}
+
+dry_run=false
+
+for arg in "$@"; do
+    case "$arg" in
+        --dry-run) dry_run=true ;;
+        -h|--help) usage; exit 0 ;;
+        *)
+            echo "Error: unknown argument: $arg" >&2
+            usage >&2
+            exit 2
+            ;;
+    esac
+done
+
+if [[ ! -d "$LOG_DIR" ]]; then
+    echo "Nothing to do: $LOG_DIR does not exist."
+    exit 0
+fi
+
+# -mmin gives an exact 7-day cutoff (-mtime +7 would only match files 8+ days old)
+find_args=("$LOG_DIR" -type f -mmin "+$((MAX_AGE_DAYS * 24 * 60))")
+
+if [[ "$dry_run" == true ]]; then
+    echo "Dry run: these files would be deleted:"
+    find "${find_args[@]}" -print
+else
+    echo "Deleting files older than $MAX_AGE_DAYS days:"
+    find "${find_args[@]}" -print -delete
+fi
+```
+
+To use it:
+
+```bash
+chmod +x cleanup_logs.sh
+./cleanup_logs.sh --dry-run   # preview
+./cleanup_logs.sh             # delete
+```
+
+- **Age** is based on when a file was last modified, not when it was created.
+- **Subdirectories** are searched too, but the directories themselves are kept. To limit it to the top level, add `-maxdepth 1` right after `"$LOG_DIR"`.
+- **Unknown arguments** stop the script, so a typo like `--dryrun` won't delete anything.
+- **Symlinks** inside the folder are neither followed nor deleted.
+
+To run it daily at 2 a.m., add this with `crontab -e`:
+
+```
+0 2 * * * /path/to/cleanup_logs.sh >> /var/tmp/cleanup_logs.log 2>&1
+```

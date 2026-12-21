@@ -1,0 +1,81 @@
+This recommender uses **mean-centered (adjusted) cosine similarity** between items, then predicts each unrated item's score from the items the user has already rated.
+
+```python
+import numpy as np
+
+
+class ItemCF:
+    def __init__(self, ratings, k=20):
+        """
+        ratings: 2D array (users x items), with 0 or NaN meaning "not rated".
+        k: maximum number of neighbor items used for each prediction.
+        """
+        R = np.array(ratings, dtype=float)   # copy
+        R[np.isnan(R)] = 0
+        self.R = R
+        self.mask = R != 0
+        self.k = k
+
+        # Center each user's ratings to remove harsh/generous rater bias
+        counts = self.mask.sum(axis=1)
+        self.user_means = R.sum(axis=1) / np.maximum(counts, 1)
+        self.C = np.where(self.mask, R - self.user_means[:, None], 0.0)
+
+        self.S = self._item_similarity(self.C)
+
+    @staticmethod
+    def _item_similarity(C):
+        norms = np.linalg.norm(C, axis=0)
+        denom = np.outer(norms, norms)
+        S = np.divide(C.T @ C, denom, out=np.zeros_like(denom), where=denom > 0)
+        np.fill_diagonal(S, 0)
+        return S
+
+    def predict(self, user):
+        """Predicted rating for every item (NaN where there is no evidence)."""
+        rated = np.flatnonzero(self.mask[user])
+        preds = np.full(self.R.shape[1], np.nan)
+
+        for item in range(self.R.shape[1]):
+            sims = self.S[item, rated]
+            # Keep the k most similar items among those with positive similarity
+            order = np.argsort(sims)[::-1][:self.k]
+            order = order[sims[order] > 0]
+            if order.size == 0:
+                continue
+            w = sims[order]
+            deviations = self.C[user, rated[order]]
+            preds[item] = self.user_means[user] + w @ deviations / w.sum()
+
+        return preds
+
+    def recommend(self, user, n=3):
+        """Top-n unrated items as a list of (item_index, predicted_rating)."""
+        preds = self.predict(user)
+        candidates = np.flatnonzero(~self.mask[user] & ~np.isnan(preds))
+        top = candidates[np.argsort(-preds[candidates], kind="stable")][:n]
+        return [(int(i), float(preds[i])) for i in top]
+
+
+if __name__ == "__main__":
+    items = ["Matrix", "Inception", "Interstellar", "Arrival",
+             "Notebook", "Titanic", "La La Land", "Up"]
+
+    ratings = np.array([
+        [5, 4, 0, 0, 1, 0, 0, 0],   # user 0: likes sci-fi
+        [5, 5, 4, 5, 1, 2, 1, 3],
+        [4, 5, 5, 4, 2, 1, 2, 4],
+        [1, 2, 1, 1, 5, 4, 5, 3],
+        [2, 1, 2, 1, 4, 5, 4, 3],
+        [5, 4, 5, 5, 1, 1, 2, 4],
+    ])
+
+    model = ItemCF(ratings, k=3)
+    for item, score in model.recommend(user=0, n=3):
+        print(f"{items[item]:<14}{score:.2f}")
+```
+
+**How it works**
+
+1. **Center** each user's ratings on their own mean, so a 3 from a harsh critic can count as praise.
+2. **Compare items**

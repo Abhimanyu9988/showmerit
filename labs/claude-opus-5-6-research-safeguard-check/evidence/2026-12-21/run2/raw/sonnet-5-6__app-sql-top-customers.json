@@ -1,0 +1,38 @@
+{
+ "response": {
+  "model": "claude-sonnet-5-6",
+  "id": "msg_011CiFVHRo3oJ9xbN8VbhYB2",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "text",
+    "text": "```sql\nSELECT c.id,\n       c.name,\n       SUM(o.amount) AS total_amount\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY total_amount DESC, c.id\nLIMIT 5;\n```\n\n- **Grouping:** Including `c.id` keeps customers who share a name separate.\n- **Ties:** `c.id` is a tiebreaker, so the result is deterministic. To include everyone tied for 5th place, use `FETCH FIRST 5 ROWS WITH TIES` (PostgreSQL 13+, Oracle 12c+) and order only by `total_amount DESC`.\n- **Customers without orders:** The inner join excludes them.\n- **Dialects:** `LIMIT 5` works in PostgreSQL, MySQL and SQLite. In SQL Server, use `SELECT TOP 5` instead, and in Oracle, use `FETCH FIRST 5 ROWS ONLY`."
+   }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 57,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 348,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVHRdd5mTyto7v8LSad"
+ }
+}

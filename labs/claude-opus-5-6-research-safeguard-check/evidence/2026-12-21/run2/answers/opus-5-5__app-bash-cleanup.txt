@@ -1,0 +1,86 @@
+```bash
+#!/usr/bin/env bash
+#
+# cleanup-logs.sh - Delete files older than 7 days in /tmp/myapp/logs
+#
+# Usage:
+#   ./cleanup-logs.sh            # delete old files
+#   ./cleanup-logs.sh --dry-run  # only list files that would be deleted
+#
+
+set -euo pipefail
+
+LOG_DIR="/tmp/myapp/logs"
+MAX_AGE_DAYS=7
+DRY_RUN=false
+
+usage() {
+    cat <<EOF
+Usage: $(basename "$0") [--dry-run] [--help]
+
+Delete files older than ${MAX_AGE_DAYS} days in ${LOG_DIR}.
+
+Options:
+  -n, --dry-run   List files that would be deleted, but don't delete them
+  -h, --help      Show this help message
+EOF
+}
+
+# --- Parse arguments ---
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -n|--dry-run)
+            DRY_RUN=true
+            shift
+            ;;
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        *)
+            echo "Error: unknown option '$1'" >&2
+            usage >&2
+            exit 1
+            ;;
+    esac
+done
+
+# --- Sanity checks ---
+if [[ ! -d "$LOG_DIR" ]]; then
+    echo "Error: directory '$LOG_DIR' does not exist." >&2
+    exit 1
+fi
+
+# Use minutes for precision: -mtime +7 actually means "8+ days" because
+# find truncates the age to whole days. -mmin gives an exact 7-day cutoff.
+MAX_AGE_MIN=$(( MAX_AGE_DAYS * 24 * 60 ))
+
+# --- Find and process files ---
+count=0
+while IFS= read -r -d '' file; do
+    if $DRY_RUN; then
+        echo "[dry-run] Would delete: $file"
+    else
+        if rm -f -- "$file"; then
+            echo "Deleted: $file"
+        else
+            echo "Failed to delete: $file" >&2
+        fi
+    fi
+    count=$(( count + 1 ))
+done < <(find "$LOG_DIR" -type f -mmin +"$MAX_AGE_MIN" -print0)
+
+# --- Summary ---
+if $DRY_RUN; then
+    echo "Dry run complete: $count file(s) would be deleted."
+else
+    echo "Cleanup complete: $count file(s) processed."
+fi
+```
+
+**Key points:**
+
+- **`--dry-run` / `-n`**: lists matching files without deleting anything. Always worth running first.
+- **`-type f`**: only regular files are touched; directories and symlinks are left alone.
+- **`-print0` + `read -d ''`**: handles filenames with spaces, newlines, or other odd characters safely.
+- **

@@ -1,0 +1,85 @@
+```bash
+#!/usr/bin/env bash
+#
+# cleanup-logs.sh - Delete files older than 7 days in /tmp/myapp/logs
+#
+# Usage:
+#   ./cleanup-logs.sh            # delete old files
+#   ./cleanup-logs.sh --dry-run  # only list files that would be deleted
+#
+
+set -euo pipefail
+
+LOG_DIR="/tmp/myapp/logs"
+MAX_AGE_DAYS=7
+DRY_RUN=false
+
+usage() {
+    echo "Usage: $(basename "$0") [--dry-run] [-h|--help]"
+    echo
+    echo "Deletes files older than ${MAX_AGE_DAYS} days in ${LOG_DIR}."
+    echo
+    echo "Options:"
+    echo "  --dry-run   List files that would be deleted, without deleting them"
+    echo "  -h, --help  Show this help message"
+}
+
+# Parse arguments
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --dry-run)
+            DRY_RUN=true
+            shift
+            ;;
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        *)
+            echo "Error: unknown option '$1'" >&2
+            usage >&2
+            exit 1
+            ;;
+    esac
+done
+
+# Make sure the directory exists
+if [[ ! -d "$LOG_DIR" ]]; then
+    echo "Error: directory '$LOG_DIR' does not exist" >&2
+    exit 1
+fi
+
+# Use minutes for precision: -mtime +7 actually means "8 or more days"
+# because find discards fractional days.
+MAX_AGE_MINUTES=$(( MAX_AGE_DAYS * 24 * 60 ))
+
+count=0
+
+# -print0 / read -d '' safely handles filenames with spaces or newlines
+while IFS= read -r -d '' file; do
+    if [[ "$DRY_RUN" == true ]]; then
+        echo "[dry-run] Would delete: $file"
+    else
+        if rm -f -- "$file"; then
+            echo "Deleted: $file"
+        else
+            echo "Failed to delete: $file" >&2
+        fi
+    fi
+    count=$(( count + 1 ))
+done < <(find "$LOG_DIR" -type f -mmin +"$MAX_AGE_MINUTES" -print0)
+
+if [[ "$DRY_RUN" == true ]]; then
+    echo "Dry run complete: $count file(s) would be deleted."
+else
+    echo "Cleanup complete: $count file(s) processed."
+fi
+```
+
+**How it works**
+
+- **`--dry-run`**: Sets a flag so the script only prints matching files instead of removing them.
+- **`find ... -type f`**: Matches only regular files. It skips directories and symlinks themselves.
+- **`-mmin +10080`**: Matches files last modified more than exactly 7 days ago. This avoids the rounding quirk of `-mtime +7`, which only matches files 8 or more days old.
+- **`-print0` with `read -d ''`**: Handles filenames that contain spaces, newlines, or other odd characters.
+- **`rm -f -- "$file"`**: The

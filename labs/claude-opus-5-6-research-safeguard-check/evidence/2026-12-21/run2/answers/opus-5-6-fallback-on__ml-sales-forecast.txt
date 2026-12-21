@@ -1,0 +1,91 @@
+# Forecasting daily sales with LightGBM
+
+The example below generates synthetic data so it runs as is. To use your own data, replace the `df` creation step with a table containing `date` and `sales` columns.
+
+```bash
+pip install lightgbm pandas numpy
+```
+
+## 1. Load the data
+
+```python
+import numpy as np
+import pandas as pd
+import lightgbm as lgb
+
+rng = np.random.default_rng(42)
+dates = pd.date_range("2021-01-01", "2024-06-30", freq="D")
+t = np.arange(len(dates))
+
+sales = (
+    200
+    + 0.05 * t                                        # trend
+    + 30 * (dates.dayofweek >= 5)                     # weekend lift
+    + 25 * np.sin(2 * np.pi * dates.dayofyear / 365)  # yearly seasonality
+    + rng.normal(0, 10, len(dates))                   # noise
+)
+df = pd.DataFrame({"date": dates, "sales": sales})
+
+# Lags are row-based, so make sure every calendar day is present
+df = df.set_index("date").asfreq("D")
+assert df["sales"].notna().all(), "Handle missing days before creating lags"
+```
+
+If days are missing in your data, decide what they mean: a closed store may be a true 0, while a logging failure is better treated as missing.
+
+## 2. Build features
+
+The key rule is that **every feature must be known at the time the forecast is made**. With a 28-day horizon, the most recent usable lag is 28 days.
+
+```python
+HORIZON = 28
+
+def make_features(data, horizon=HORIZON):
+    out = data.copy()
+
+    # Lags, all at least `horizon` days old
+    for lag in [horizon, horizon + 7, horizon + 14, 364]:
+        out[f"lag_{lag}"] = out["sales"].shift(lag)
+
+    # Rolling statistics: shift first, then roll
+    shifted = out["sales"].shift(horizon)
+    for window in [7, 28, 56]:
+        out[f"roll_mean_{window}"] = shifted.rolling(window).mean()
+        out[f"roll_std_{window}"] = shifted.rolling(window).std()
+
+    # Calendar features are known in advance
+    out["dayofweek"] = out.index.dayofweek
+    out["month"] = out.index.month
+    out["dayofyear"] = out.index.dayofyear
+    out["is_weekend"] = (out.index.dayofweek >= 5).astype(int)
+    return out
+
+feat = make_features(df).dropna()
+features = [c for c in feat.columns if c != "sales"]
+```
+
+Lags of 28, 35, 42, and 364 are multiples of 7, so they line up with the same day of the week.
+
+## 3. Split by time
+
+Never shuffle. Use the oldest data for training, the next block for early stopping, and the newest block for the final evaluation.
+
+```python
+test_start = feat.index.max() - pd.Timedelta(days=HORIZON - 1)
+valid_start = test_start - pd.Timedelta(days=HORIZON)
+
+train = feat[feat.index < valid_start]
+valid = feat[(feat.index >= valid_start) & (feat.index < test_start)]
+test = feat[feat.index >= test_start]
+
+for name, part in [("train", train), ("valid", valid), ("test", test)]:
+    print(f"{name}: {part.index.min().date()} to {part.index.max().date()} ({len(part)} rows)")
+```
+
+## 4. Train
+
+```python
+params = dict(
+    objective="regression_l1",  # optimizes MAE
+    learning_rate=0.03,
+    num_le

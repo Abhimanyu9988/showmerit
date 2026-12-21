@@ -1,0 +1,52 @@
+{
+ "response": {
+  "model": "claude-opus-5-6",
+  "id": "msg_011CiFVK5EqbPz9AKA8HitEG",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "text",
+    "text": "Here is an item-based recommender using adjusted cosine similarity, meaning each user's mean is subtracted first so that harsh and generous raters are comparable.\n\n```python\nimport numpy as np\n\n\ndef item_similarity(R):\n    \"\"\"Adjusted cosine similarity between items. R is users x items, 0 = unrated.\"\"\"\n    mask = R > 0\n    counts = mask.sum(axis=1, keepdims=True)\n    user_means = R.sum(axis=1, keepdims=True) / np.maximum(counts, 1)\n\n    # Center each user's ratings, leaving unrated entries at 0\n    C = np.where(mask, R - user_means, 0.0)\n\n    norms = np.linalg.norm(C, axis=0)\n    denom = np.outer(norms, norms)\n    S = np.divide(C.T @ C, denom, out=np.zeros_like(denom), where=denom > 0)\n    np.fill_diagonal(S, 0.0)\n    return S\n\n\ndef recommend(R, user, S=None, n=3, k=20):\n    \"\"\"Return up to n (item_index, predicted_rating) pairs for a user.\"\"\"\n    R = np.asarray(R, dtype=float)\n    if S is None:\n        S = item_similarity(R)\n\n    rated = np.flatnonzero(R[user] > 0)\n    unrated = np.flatnonzero(R[user] == 0)\n    if rated.size == 0:\n        return []  # cold start: no history to work from\n\n    predictions = []\n    for item in unrated:\n        sims = S[item, rated]\n\n        # Keep the k most similar rated items, positive similarity only\n        top = np.argsort(sims)[::-1][:k]\n        top = top[sims[top] > 0]\n        if top.size == 0:\n            continue\n\n        weights = sims[top]\n        score = weights @ R[user, rated[top]] / weights.sum()\n        predictions.append((int(item), float(score)))\n\n    predictions.sort(key=lambda p: p[1], reverse=True)\n    return predictions[:n]\n\n\nif __name__ == \"__main__\":\n    # Rows are users, columns are items, 0 means unrated\n    R = np.array([\n        [5, 4, 0, 1, 0, 0, 2],\n        [4, 5, 4, 1, 2, 5, 1],\n        [1, 2, 1, 5, 4, 1, 5],\n        [5, 5, 5, 2, 1, 4, 0],\n        [2, 1, 2, 4, 5, 2, 4],\n        [0, 4, 5, 0, 1, 5, 2],\n    ], dtype=float)\n\n    S = item_similarity(R)\n    for item, score in recommend(R, user=0, S=S):\n        print(f\"item {item}: predicted rating {score:.2f}\")\n```\n\n**How it works**\n\n1. `item_similarity` compares items by how users rated them relative to their own averages.\n2. `recommend` predicts a rating for each unrated item, as the similarity-weighted average of the user's ratings on the `k` most similar items they have rated.\n3. It returns the `n` highest predictions, with already-rated items excluded.\n\n**Things to know**\n\n- **Zero means unrated.** If 0 is a valid rating in your data, use `np.nan` for missing values and change the masks to `~np.isnan(R)`.\n- **Fewer than 3 results are possible.** Items with no positively similar neighbour are skipped, and users with no ratings get an empty list. Falling back to the most popular items is a common fix.\n- **Reuse `S` across users.** It is the expensive part, so compute it once and pass it in, as the example does.\n- **Sparse overlap can mislead.**"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 60,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "iterations": [
+    {
+     "input_tokens": 60,
+     "output_tokens": 1200,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message",
+     "model": null
+    }
+   ],
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVK51wXn26mxkaS3ZCu"
+ }
+}

@@ -1,0 +1,16 @@
+# Logistic Regression Fraud Classifier with Class Imbalance Handling
+
+This script trains the model, handles the imbalance with class weighting and threshold tuning, and reports precision and recall on a held-out test set.
+
+```python
+"""
+Fraud classifier: logistic regression on amount, hour, country_risk -> is_fraud
+
+Usage:
+    python train_fraud.py transactions.csv
+"""
+import sys
+
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnT

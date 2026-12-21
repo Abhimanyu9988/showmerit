@@ -1,0 +1,77 @@
+# Forecasting daily sales with LightGBM
+
+LightGBM has no built-in notion of time, so you turn the series into a supervised table of lags, rolling statistics, and calendar features. The main risk is **leakage**, meaning features that use information you wouldn't have at forecast time.
+
+This example forecasts 28 days ahead and only uses lags of at least 28 days, so every feature is known when the forecast is made.
+
+## Setup and sample data
+
+```python
+import numpy as np
+import pandas as pd
+import lightgbm as lgb
+
+HORIZON = 28
+
+# Synthetic data: replace with your own df containing [date, store, sales]
+rng = np.random.default_rng(42)
+dates = pd.date_range("2021-01-01", "2023-12-31", freq="D")
+frames = []
+for store in ["A", "B", "C"]:
+    t = np.arange(len(dates))
+    sales = (
+        rng.uniform(80, 150)
+        + 0.03 * t
+        + 20 * (dates.dayofweek >= 5)
+        + 15 * np.sin(2 * np.pi * dates.dayofyear / 365.25)
+        + rng.normal(0, 8, len(dates))
+    )
+    frames.append(pd.DataFrame({"date": dates, "store": store, "sales": sales}))
+
+df = pd.concat(frames, ignore_index=True)
+```
+
+If your data has missing dates, reindex to a complete daily calendar first. `shift(28)` means 28 *rows*, which only equals 28 days if there are no gaps.
+
+## Feature engineering
+
+```python
+LAGS = [28, 35, 42, 56, 364]   # multiples of 7 keep the weekday aligned
+WINDOWS = [7, 28, 91]
+
+def add_features(df):
+    df = df.sort_values(["store", "date"]).reset_index(drop=True)
+    g = df.groupby("store")["sales"]
+
+    for lag in LAGS:
+        df[f"lag_{lag}"] = g.shift(lag)
+
+    # Shift BEFORE rolling so windows exclude unavailable values
+    for w in WINDOWS:
+        df[f"roll_mean_{w}"] = g.transform(
+            lambda s: s.shift(HORIZON).rolling(w).mean()
+        )
+        df[f"roll_std_{w}"] = g.transform(
+            lambda s: s.shift(HORIZON).rolling(w).std()
+        )
+
+    df["dayofweek"] = df["date"].dt.dayofweek
+    df["month"] = df["date"].dt.month
+    df["dayofyear"] = df["date"].dt.dayofyear
+    df["store"] = df["store"].astype("category")
+    return df
+
+data = add_features(df)
+features = [c for c in data.columns if c not in ("date", "sales")]
+```
+
+LightGBM handles the NaNs created by lagging, though you may want to drop the earliest rows.
+
+## Time-based split
+
+Never split randomly, because that lets the model train on days after the ones it's tested on. Use three consecutive blocks:
+
+```python
+last_date = data["date"].max()
+test_start = last_date - pd.Timedelta(days=HORIZON - 1)
+valid_start = test

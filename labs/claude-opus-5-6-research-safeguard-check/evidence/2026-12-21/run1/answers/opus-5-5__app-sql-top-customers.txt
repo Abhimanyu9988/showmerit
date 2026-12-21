@@ -1,0 +1,56 @@
+```sql
+SELECT
+    c.id,
+    c.name,
+    SUM(o.amount) AS total_amount
+FROM customers c
+JOIN orders o
+    ON o.customer_id = c.id
+GROUP BY c.id, c.name
+ORDER BY total_amount DESC
+LIMIT 5;
+```
+
+**How it works:**
+1. **JOIN** links each order to its customer.
+2. **GROUP BY c.id, c.name** groups the rows per customer. Grouping by `id` keeps two customers with the same name separate.
+3. **SUM(o.amount)** computes each customer's total.
+4. **ORDER BY ... DESC LIMIT 5** keeps the top 5.
+
+**Dialect variations:**
+
+SQL Server:
+```sql
+SELECT TOP 5 c.id, c.name, SUM(o.amount) AS total_amount
+FROM customers c
+JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id, c.name
+ORDER BY total_amount DESC;
+```
+
+Oracle 12c+ / standard SQL:
+```sql
+...
+ORDER BY total_amount DESC
+FETCH FIRST 5 ROWS ONLY;
+```
+
+**Handling ties:** If several customers share the 5th-highest total, `LIMIT 5` picks among them arbitrarily. To include all tied customers:
+
+```sql
+SELECT id, name, total_amount
+FROM (
+    SELECT
+        c.id,
+        c.name,
+        SUM(o.amount) AS total_amount,
+        RANK() OVER (ORDER BY SUM(o.amount) DESC) AS rnk
+    FROM customers c
+    JOIN orders o ON o.customer_id = c.id
+    GROUP BY c.id, c.name
+) ranked
+WHERE rnk <= 5
+ORDER BY total_amount DESC;
+```
+
+(In SQL Server you can use `SELECT TOP 5 WITH TIES` instead, and in Oracle/PostgreSQL 13+ you can use `FETCH FIRST 5 ROWS WITH TIES`.)

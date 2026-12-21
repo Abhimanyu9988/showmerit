@@ -1,0 +1,44 @@
+# Neural Scaling Laws, Explained Simply
+
+## First, what's "loss"?
+
+A language model is trained to **predict the next word** (technically, the next "token") in a piece of text. **Loss** is a number that measures how bad those predictions are. Lower loss means better predictions. Training is the process of pushing the loss down.
+
+Scaling laws answer a simple question: **if we make things bigger, how much better does the model get?**
+
+## The three ingredients
+
+1. **Model size (N)**: the number of parameters, the adjustable "knobs" inside the neural network.
+2. **Data (D)**: how many tokens of text the model learns from.
+3. **Compute (C)**: the total amount of calculation used in training. Roughly, compute ≈ 6 × N × D, so bigger models trained on more data need more compute.
+
+## The main finding: loss follows a power law
+
+Researchers (notably at OpenAI in 2020 and DeepMind in 2022) trained many models of different sizes and found a surprisingly regular pattern:
+
+> **When you increase model size, data, or compute, the loss goes down smoothly and predictably, following a power law.**
+
+A power law looks roughly like:
+
+$$\text{Loss} \approx \frac{\text{constant}}{N^{\alpha}}$$
+
+where α (alpha) is a small number. In plain English:
+
+- **Every time you multiply the model size by some factor (say 10×), the loss drops by a roughly constant percentage.**
+- If you plot loss against model size with **both axes on a logarithmic scale**, you get a nearly **straight line**. That's what makes these laws so useful. You can draw the line from small, cheap experiments and extend it to predict how a huge, expensive model will do *before you build it*.
+
+The same kind of pattern holds for data and for compute.
+
+## Key ideas in plain terms
+
+### 1. Bigger is reliably better, but with diminishing returns
+Going from 1 million to 10 million parameters helps. Going from 1 billion to 10 billion also helps by a similar *percentage*, but it costs 1,000 times more. Each improvement gets more expensive.
+
+**Analogy:** studying for a test. Your first few hours raise your score a lot. Later hours still help, but each one adds less.
+
+### 2. The ingredients have to grow together
+If you make a model huge but give it only a little data, it can't use its capacity, and the data becomes the bottleneck. If you have tons of data but a tiny model, the model is too small to absorb it all. **Loss is limited by whichever ingredient is in shortest supply.**
+
+**Analogy:** a giant warehouse (model) with only a few boxes (data) is wasted space. A mountain of boxes and a tiny shed doesn't work either.
+
+### 3. There's a best

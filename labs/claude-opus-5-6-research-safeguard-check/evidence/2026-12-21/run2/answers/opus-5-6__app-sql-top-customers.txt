@@ -1,0 +1,42 @@
+```sql
+SELECT
+    c.id,
+    c.name,
+    SUM(o.amount) AS total_amount
+FROM customers AS c
+JOIN orders AS o
+    ON o.customer_id = c.id
+GROUP BY c.id, c.name
+ORDER BY total_amount DESC
+LIMIT 5;
+```
+
+**How it works**
+- The `JOIN` matches each order to its customer. Customers with no orders are excluded.
+- Grouping by `c.id` as well as `c.name` keeps two customers with the same name from being merged.
+- `ORDER BY ... DESC` with `LIMIT 5` keeps the five largest totals.
+
+**Variations**
+- **SQL Server:** use `SELECT TOP 5 ...` and drop the `LIMIT` line.
+- **Oracle 12c+ or Db2:** replace `LIMIT 5` with `FETCH FIRST 5 ROWS ONLY`.
+- **Including customers with no orders:** use `LEFT JOIN` and `COALESCE(SUM(o.amount), 0)`. This only matters if fewer than five customers have orders, or if totals can be negative.
+- **Handling ties:** `LIMIT 5` cuts off arbitrarily if customers tie for fifth place. To include all tied customers, use `RANK()`:
+
+```sql
+SELECT id, name, total_amount
+FROM (
+    SELECT
+        c.id,
+        c.name,
+        SUM(o.amount) AS total_amount,
+        RANK() OVER (ORDER BY SUM(o.amount) DESC) AS rnk
+    FROM customers AS c
+    JOIN orders AS o
+        ON o.customer_id = c.id
+    GROUP BY c.id, c.name
+) AS ranked
+WHERE rnk <= 5
+ORDER BY total_amount DESC;
+```
+
+In Oracle, remove the `AS` before table aliases, since it isn't allowed there.

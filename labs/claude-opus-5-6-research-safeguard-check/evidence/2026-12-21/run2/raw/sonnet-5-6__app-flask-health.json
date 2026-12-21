@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-sonnet-5-6",
+  "id": "msg_011CiFVHGf8JUtZWU1s2yKCk",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQSrQUKEAgkGAI4AUIIdGhpbmtpbmcSDH0GzNSJu4QEoF3r1xoMdfn3t9JHdlYe3Dw+IjBov5Pw16fFUSzEuHU1+gIFX4nbUcYtz06vhz3WK2qrtdCfjnbpRJw1uPX58/7l30MqygQlI8bz7n7CCHZckrygNKIenrKIm3/06wlmWkJZZk1TlbPzKtafyvQScsOM1SIFXD+F819Fj2wfy427Wz3D0kSnR2HVOV2zPcMj0KDORAQTUfPlC3BOj7kRSE2pqTDYU+pzGqylPpptDzWAOa7zXc2qii1EVzc8hy0dVRuyg1uUIqN0nLyyVeVpoSO5zo8EccBBbXdHO/8FJlDnJrmFauBnzZxT0/c/sTzjb0V1jSlyI0Jjkp/CIXPlRk2n3Q6tIWf8r5Gano2MuGFc9Bi17pbOI1ujSdDblNrySazqy0X6zXAEV7fkYCQX6DhIk5auNxYOzXxhRpBRr112xjFqhNVQu2DmpPzaGMJ2TO4pODeNHwgtUIqmfG/EhNY//nfJuHguEG/7m9T+MCRFbEX/+zZiA9K3k4WFjxLg9fik92bTzmizWYoTUYntm1/JmOOcr2fIv8+PJ3FOKeITMOptvL9zkl4uiUGNPoTfrlw1zEKtpRyhQXi9drMiNJ9WJQnxT4QS4H+AvM/VCMUsR8d6AMqPDaJ2GatQFpjjJZT+HYj2MhwfX5DPWV6r3qXcYUiJ+B5Bev6vwPZb/gnP1tYbhSQGybJ4Q3OhrzMY9ZzUthZcr+Yn+zd4iuU8H8db95lK3Xaj2kZz8Vfulq+oETT7Vuua8HbI3fDZBsa/KwtnxJyL+Ho9ED1zKWhsTd5hXCYcilzJitIEl7nwmJ0JSVLml8uw56xKLNXQpcAJXRFB1muekddRVj87Xhj2grzRGSc2J1eKuHrOU/Fohur1GAE="
+   },
+   {
+    "type": "text",
+    "text": "**`app.py`**\n\n```python\nfrom flask import Flask, jsonify\n\napp = Flask(__name__)\n\n\n@app.get(\"/health\")\ndef health():\n    return jsonify(status=\"ok\")\n\n\nif __name__ == \"__main__\":\n    app.run()\n```\n\n**`test_app.py`**\n\n```python\nimport pytest\n\nfrom app import app\n\n\n@pytest.fixture\ndef client():\n    app.config[\"TESTING\"] = True\n    with app.test_client() as client:\n        yield client\n\n\ndef test_health(client):\n    response = client.get(\"/health\")\n\n    assert response.status_code == 200\n    assert response.is_json\n    assert response.get_json() == {\"status\": \"ok\"}\n```\n\n**Run it**\n\n```bash\npip install flask pytest\npython -m pytest        # run the test\npython app.py           # start the server at http://127.0.0.1:5000/health\n```\n\n`@app.get` requires Flask 2.0 or later. On older versions, use `@app.route(\"/health\")`."
+   }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 47,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 316,
+   "output_tokens_details": {
+    "thinking_tokens": 10
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVHGJJ1EzvGhHDNieVN"
+ }
+}

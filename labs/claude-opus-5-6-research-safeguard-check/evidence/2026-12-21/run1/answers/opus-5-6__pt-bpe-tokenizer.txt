@@ -1,0 +1,93 @@
+# Byte-Pair Encoding (BPE)
+
+## The problem it solves
+
+A language model needs text split into units from a fixed vocabulary. The two obvious choices both have drawbacks:
+
+- **Word-level:** the vocabulary is huge, and unseen words cannot be represented.
+- **Character-level:** the vocabulary is tiny and covers everything, but sequences become very long and each token carries little meaning.
+
+BPE is a compromise. Frequent words become single tokens, while rare words are broken into smaller reusable pieces. It began as a data compression algorithm (Gage, 1994) and was adapted for neural machine translation by Sennrich et al. (2016).
+
+## The algorithm
+
+**Training:**
+1. Split every word into characters, adding an end-of-word marker `</w>`.
+2. Count all adjacent symbol pairs, weighted by word frequency.
+3. Merge the most frequent pair into a new symbol, and record the merge.
+4. Repeat for a chosen number of merges, or until no pairs remain.
+
+**Encoding new text:** split it into characters, then apply the learned merges *in the order they were learned*.
+
+The number of merges is the main hyperparameter. The final vocabulary size is approximately the number of base symbols plus the number of merges.
+
+## Code
+
+```python
+from collections import Counter
+
+def merge_pair(symbols, pair):
+    """Replace each adjacent occurrence of `pair` with one merged symbol."""
+    out, i = [], 0
+    while i < len(symbols):
+        if i < len(symbols) - 1 and (symbols[i], symbols[i + 1]) == pair:
+            out.append(symbols[i] + symbols[i + 1])
+            i += 2
+        else:
+            out.append(symbols[i])
+            i += 1
+    return tuple(out)
+
+def train_bpe(corpus, num_merges):
+    """Learn an ordered list of BPE merges from a text corpus."""
+    # Each unique word is a tuple of symbols, mapped to its frequency
+    words = Counter(tuple(w) + ("</w>",) for w in corpus.split())
+    merges = []
+
+    for _ in range(num_merges):
+        # Count adjacent pairs, weighted by word frequency
+        pairs = Counter()
+        for symbols, freq in words.items():
+            for pair in zip(symbols, symbols[1:]):
+                pairs[pair] += freq
+        if not pairs:
+            break
+
+        # Most frequent pair; ties go to the pair seen first
+        best = max(pairs, key=pairs.get)
+        merges.append(best)
+
+        # Apply the merge everywhere
+        new_words = Counter()
+        for symbols, freq in words.items():
+            new_words[merge_pair(symbols, best)] += freq
+        words = new_words
+
+    return merges
+
+def encode(word, merges):
+    """Tokenize one word by replaying the merges in order."""
+    symbols = tuple(word) + ("</w>",)
+    for pair in merges:
+        symbols = merge_pair(symbols, pair)
+    return list(symbols)
+
+corpus = "low " * 5 + "lower " * 2 + "newest " * 6 + "widest " * 3
+merges = train_bpe(corpus, num_merges=10)
+
+for i, pair in enumerate(merges, 1):
+    print(i, pair)
+
+print(encode("newest", merges))
+print(encode("lowest", merges))   # never seen in training
+```
+
+## Worked example
+
+The initial word frequencies are:
+
+| Word | Count |
+|---|---|
+| `l o w </w>` | 5 |
+| `l o w e r </w>` | 2 |
+| `n e w e s t </w>` |

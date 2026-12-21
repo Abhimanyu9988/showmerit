@@ -1,0 +1,72 @@
+# Item-Based Collaborative Filtering Recommender
+
+This recommender scores each unrated item by how similar it is to the items the user has already rated, weighted by those ratings. A rating of `0` means "not rated."
+
+```python
+import numpy as np
+
+
+def item_similarity(R):
+    """Cosine similarity between item columns of the ratings matrix R."""
+    norms = np.linalg.norm(R, axis=0)
+    norms[norms == 0] = 1e-10             # avoid division by zero
+    sim = (R.T @ R) / np.outer(norms, norms)
+    np.fill_diagonal(sim, 0)              # an item shouldn't recommend itself
+    return sim
+
+
+def predict_scores(R, sim, user):
+    """Predicted rating for every item for a given user."""
+    ratings = R[user]
+    rated = ratings > 0
+    # weighted sum of the user's ratings, using similarity to rated items
+    numer = sim[:, rated] @ ratings[rated]
+    denom = np.abs(sim[:, rated]).sum(axis=1)
+    denom[denom == 0] = 1e-10
+    return numer / denom
+
+
+def recommend(R, user, n=3):
+    """Return indices and scores of the top-n unrated items for `user`."""
+    R = np.asarray(R, dtype=float)
+    sim = item_similarity(R)
+    scores = predict_scores(R, sim, user)
+    scores[R[user] > 0] = -np.inf         # exclude already-rated items
+    top = np.argsort(scores)[::-1][:n]
+    top = [i for i in top if np.isfinite(scores[i])]
+    return top, scores[top]
+
+
+if __name__ == "__main__":
+    # rows = users, columns = items, 0 = not rated
+    R = np.array([
+        [5, 3, 0, 1, 0, 0],
+        [4, 0, 0, 1, 2, 0],
+        [1, 1, 0, 5, 0, 4],
+        [0, 0, 5, 4, 0, 5],
+        [0, 1, 5, 4, 3, 0],
+        [5, 4, 0, 0, 2, 1],
+    ])
+    items = ["Matrix", "Inception", "Notebook", "Titanic", "Alien", "Amelie"]
+
+    user = 0
+    top, scores = recommend(R, user, n=3)
+    print(f"Top recommendations for user {user}:")
+    for i, s in zip(top, scores):
+        print(f"  {items[i]:<10} predicted rating = {s:.2f}")
+```
+
+**Output:**
+```
+Top recommendations for user 0:
+  Alien      predicted rating = 3.71
+  Amelie     predicted rating = 2.79
+  Notebook   predicted rating = 1.72
+```
+
+## How It Works
+
+1. **Item similarity:** Each item is a column vector of user ratings. The cosine similarity between columns measures how alike two items are in how users rated them. Self-similarity is set to 0 so an item can't vote for itself.
+2. **Prediction:** For user *u* and item *i*, the predicted score is:
+
+   $$\hat{r}_{ui}

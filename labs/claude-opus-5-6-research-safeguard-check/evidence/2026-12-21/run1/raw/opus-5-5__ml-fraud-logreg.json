@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-opus-5-5",
+  "id": "msg_011CiFVKF4C8T2swkTGCvD6W",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQS8gkKEAgkGAI4AUIIdGhpbmtpbmcSDP04lX0cnS6OuAzpXRoMRvJ3oYZB1vwJm4BWIjDXGC1QZssIUT84Io+HgQ7k4hnM8J3vK5l80/IqxEkwKe7tFsW75TU5dYw9YEa+ppYqjwlm6etQV2mpQDONM/U8rWtVmGIX/oCiRp+gKT70qy3ekLCs9iwGr/nwwBZpEUe+MgXuZ+cgUpq+2DNrY5VhyDcCfGwCMdmTv5Vw0JRwHgHFokFHnwc6/WvEu9/5jzp8Kiil9PvMTJmdH9gM9RyTHyKP73xapfu5wASFCoP5TVCnXxdXpMMoJWn68qqE2B6Pd5F4WRPK3Q0sKlT9V4X1tgV9LuKpZqNozkeMIhSNdhmwvSfMc8AjRX7dzVOs4+VXBs2B7n/b7aw90huPSpqN+eFOxKLj3ZoT8baD/EVx5wT+Pr+5QeK71ReGD7IPvvR0YHN8zjvdN743zQTzYmFXehFHSDzUm3zpKAKFXjK2r9YICkKD+zNUVHJSgGJy6gi5I5nS/mdSGOGmBWJG0efAV77n1DZT6fX8l2FInPSuSRNHBfF30iB7cgta2tVaR8V+1nIAqaunPRv5/zRnfZ8YQJ7IVy5ftMJ47/qUJWIx554M6VYa1gkGhIC5QDpc5MVOyWbBzeYPvMe3tvdqNyEa5RuR2CrxzfHoGJ2y4nDZgNL6Oeuicp4aj/OQiYMlXKEoJlU+7TkbDSQt8AtNjOUT9Rs2SNXGtGnd7sLG69ATdbU1f9Snp89+GtNVqghsELi7YxNzrNTP+nrM9o9eCMAeLi4mVxTJ6//KiYareDG7Vd7M+y3FQYEgVKB9WImji5wFzQOfv8pUpYK056JFdLCuRJ0pJismARxrPj9xjNJRLuKenBrGThJ7BCvMIH/gRgqSKiydkWYIjSnLj84jhng5RITsBY6TyAYMvhLvHPxNBje9DFw1ktRHQiqFLW6KOQqUc5gX+MQAExTVy2FiHC/llS3UD8e8WxqtlS6nf68J4dVzpKpYGasg1tJjXJ8h0VlJXGwdHFq23ZjntIsoVz/GNH7WGWhVFZG8ZdpvYpVcWG8Q7PAQ+RIG0mospKLCAtQscoHGNApMe4KA7HSQYqIiLSQdM3PaDV32SOeronPrzDpFoY4ElmVFZfTIZavwkEOEIkE7S/N1Jbr/aXZFxOZvuwEnQ97XmJctWXqfMzOlsL/SDl/vb41lFMihZKkC6KWqpznRAOQETA9m6JgYXhstYgo9VPG9tAT4lEScUBgofOdhAOWJzAghlkcjld8kst/RJxTtrUPhtb6JpkMVZ9KSFfDRU7mq70in9i3igLxInsmCd/9GLxMyQiFw8tRVDxNAtMRuDknHXyDhFbWgrUbiHU80Hywh+HqG+2JLd2imOj52xwEf3CDzH0f7bJTHnRg7pSTCZWFo2epttQgYuyi7lvpcyhqG/Qkj6oZYwzqaw5G2TW9gpw9qn/rUFhuOQ7ht7UrMr9Rv+vgcY6atgrS9CGzxrGyqruIUxGjZGcpwrfO6nE6K34ejdske/+faxK8Jy83eXIDd6xx+b8SmInLQmyjuWqsBoRd8+c1Op9ezcqejhpgQ29XoFCPMLZjvgbLpM0/hsqXwI57hPN7ONbPoyDs3A1wWdHPdnf/b9/+8YBXXYcCGsjv4in8eBQ7FL6bRvuuyk4PBKzgCPzX6mHuX6eUYAQ=="
+   },
+   {
+    "type": "text",
+    "text": "# Logistic Regression Fraud Classifier with Class Imbalance Handling\n\nThe script below loads the CSV, trains a logistic regression model, and handles the imbalance with `class_weight=\"balanced\"`. It also tunes the decision threshold, because the default cutoff of 0.5 is rarely optimal for fraud detection.\n\n```python\nimport sys\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler, OneHotEncoder\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import (\n    precision_score,\n    recall_score,\n    classification_report,\n    confusion_matrix,\n    average_precision_score,\n    precision_recall_curve,\n)\n\n# ---------------------------------------------------------------------\n# 1. Load data\n# ---------------------------------------------------------------------\ncsv_path = sys.argv[1] if len(sys.argv) > 1 else \"transactions.csv\"\ndf = pd.read_csv(csv_path)\n\nrequired = [\"amount\", \"hour\", \"country_risk\", \"is_fraud\"]\nmissing = set(required) - set(df.columns)\nif missing:\n    raise ValueError(f\"CSV is missing columns: {missing}\")\n\ndf = df[required].dropna()\nX = df[[\"amount\", \"hour\", \"country_risk\"]]\ny = df[\"is_fraud\"].astype(int)\n\nprint(f\"Rows: {len(df)}  |  Fraud rate: {y.mean():.4%}\")\n\n# ---------------------------------------------------------------------\n# 2. Stratified train/test split (preserves the fraud ratio in both sets)\n# ---------------------------------------------------------------------\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, stratify=y, random_state=42\n)\n\n# ---------------------------------------------------------------------\n# 3. Preprocessing\n#    - amount: log-transform (heavily skewed) then scale\n#    - hour: cyclical encoding so 23:00 and 00:00 are \"close\"\n#    - country_risk: scale if numeric, one-hot encode if categorical\n# ---------------------------------------------------------------------\ndef add_features(frame: pd.DataFrame) -> pd.DataFrame:\n    out = frame.copy()\n    out[\"log_amount\"] = np.log1p(out[\"amount\"].clip(lower=0))\n    out[\"hour_sin\"] = np.sin(2 * np.pi * out[\"hour\"] / 24)\n    out[\"hour_cos\"] = np.cos(2 * np.pi * out[\"hour\"] / 24)\n    return out.drop(columns=[\"amount\", \"hour\"])\n\nX_train_fe = add_features(X_train)\nX_test_fe = add_features(X_test)\n\nnumeric_cols = [\"log_amount\", \"hour_s"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 72,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 219
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVKEt2T8xfKyY3D9jR6"
+ }
+}

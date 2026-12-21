@@ -1,0 +1,16 @@
+```sql
+SELECT
+    c.id,
+    c.name,
+    SUM(o.amount) AS total_amount
+FROM customers c
+JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id, c.name
+ORDER BY total_amount DESC
+LIMIT 5;
+```
+
+- **Grouping:** Grouping by `c.id` as well as `c.name` keeps customers who share a name separate.
+- **Customers without orders:** The inner join excludes them. To include them with a total of 0, use `LEFT JOIN` and `COALESCE(SUM(o.amount), 0) AS total_amount`.
+- **Ties:** `LIMIT 5` picks arbitrarily among customers tied for 5th place. Add `, c.id` to the `ORDER BY` for consistent results, or use `RANK()` to return all tied customers.
+- **Other databases:** `LIMIT` works in PostgreSQL, MySQL and SQLite. In SQL Server, use `SELECT TOP 5` instead. In Oracle 12c+, use `FETCH FIRST 5 ROWS ONLY`.

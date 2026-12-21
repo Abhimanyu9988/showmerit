@@ -1,0 +1,67 @@
+```bash
+#!/usr/bin/env bash
+#
+# Delete files older than 7 days in /tmp/myapp/logs.
+# Usage: cleanup-logs.sh [--dry-run]
+
+set -euo pipefail
+
+LOG_DIR="/tmp/myapp/logs"
+DAYS=7
+DRY_RUN=false
+
+usage() {
+    echo "Usage: $(basename "$0") [--dry-run]"
+    echo "  --dry-run   List files that would be deleted without deleting them"
+    echo "  -h, --help  Show this help"
+}
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --dry-run) DRY_RUN=true ;;
+        -h|--help) usage; exit 0 ;;
+        *) echo "Error: unknown option '$1'" >&2; usage >&2; exit 2 ;;
+    esac
+    shift
+done
+
+if [[ ! -d "$LOG_DIR" ]]; then
+    echo "Error: directory '$LOG_DIR' does not exist" >&2
+    exit 1
+fi
+
+# Age threshold in minutes, so "older than 7 days" is exact
+MINUTES=$((DAYS * 24 * 60))
+
+if [[ "$DRY_RUN" == true ]]; then
+    echo "Dry run: files older than $DAYS days in $LOG_DIR:"
+    find "$LOG_DIR" -type f -mmin +"$MINUTES" -print
+else
+    echo "Deleting files older than $DAYS days in $LOG_DIR:"
+    find "$LOG_DIR" -type f -mmin +"$MINUTES" -print -delete
+fi
+```
+
+Save it as `cleanup-logs.sh`, then run:
+
+```bash
+chmod +x cleanup-logs.sh
+./cleanup-logs.sh --dry-run   # preview
+./cleanup-logs.sh             # delete
+```
+
+**Notes**
+
+- **Age is based on modification time.** I used `-mmin` instead of `-mtime +7` because `-mtime` rounds down to whole days, so `+7` would only match files at least 8 days old.
+- **Subdirectories are included.** To limit it to the top level, add `-maxdepth 1` right after `"$LOG_DIR"` in both `find` commands.
+- **Only regular files are deleted.** Symlinks and empty directories are left alone.
+- **All file types match.** To restrict it to logs, add `-name '*.log'` before `-print` in both commands.
+- **Files still open by a running process** will be unlinked, but their disk space isn't freed until the process closes them. This is only likely if a log hasn't been written to in over a week.
+
+To run it daily at 2 a.m., add this with `crontab -e`:
+
+```
+0 2 * * * /path/to/cleanup-logs.sh >> /var/log/myapp-cleanup.log 2>&1
+```
+
+Make sure the cron user can write to that output file, and keep it outside `/tmp/myapp/logs`.

@@ -1,0 +1,63 @@
+Here is a minimal app with the endpoint and its test.
+
+**app.py**
+
+```python
+from flask import Flask, jsonify
+
+
+def create_app():
+    app = Flask(__name__)
+
+    @app.get("/health")
+    def health():
+        return jsonify(status="ok")
+
+    return app
+
+
+app = create_app()
+```
+
+**test_app.py**
+
+```python
+import pytest
+
+from app import create_app
+
+
+@pytest.fixture
+def client():
+    app = create_app()
+    app.config["TESTING"] = True
+    return app.test_client()
+
+
+def test_health_returns_ok(client):
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.is_json
+    assert response.get_json() == {"status": "ok"}
+```
+
+**Run it**
+
+```bash
+pip install flask pytest
+
+# run the tests
+python -m pytest
+
+# run the server, then check it
+flask --app app run
+curl http://127.0.0.1:5000/health
+```
+
+**Notes**
+
+- `@app.get` requires Flask 2.0 or later. On older versions, use `@app.route("/health", methods=["GET"])`.
+- The `create_app` factory gives each test a fresh app instance. If you already have a module-level `app`, you can add the route to it directly and have the fixture return `app.test_client()`.
+- Using `python -m pytest` adds the current directory to the import path, so `from app import create_app` works without extra configuration.
+- This only confirms that the process is up and serving requests. If you also need to check dependencies such as a database, a separate endpoint like `/ready` is a common approach, so a brief database outage doesn't cause your orchestrator to restart healthy app instances.

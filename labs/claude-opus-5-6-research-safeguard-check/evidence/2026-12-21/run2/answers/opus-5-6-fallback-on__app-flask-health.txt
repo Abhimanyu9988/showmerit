@@ -1,0 +1,64 @@
+**app.py**
+
+```python
+from flask import Flask, jsonify
+
+
+def create_app():
+    app = Flask(__name__)
+
+    @app.get("/health")
+    def health():
+        return jsonify(status="ok")
+
+    return app
+
+
+if __name__ == "__main__":
+    create_app().run()
+```
+
+**test_app.py**
+
+```python
+import pytest
+
+from app import create_app
+
+
+@pytest.fixture
+def client():
+    app = create_app()
+    app.config["TESTING"] = True
+    return app.test_client()
+
+
+def test_health_returns_ok(client):
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.is_json
+    assert response.get_json() == {"status": "ok"}
+
+
+def test_health_rejects_post(client):
+    response = client.post("/health")
+
+    assert response.status_code == 405
+```
+
+**Run it**
+
+```bash
+pip install flask pytest
+python -m pytest        # run the tests
+python app.py           # start the server
+curl http://127.0.0.1:5000/health
+```
+
+**Notes**
+
+- `create_app()` is an application factory, so each test gets a fresh app instance. If you already have a global `app` object, you can put the route directly on it and import that in the test instead.
+- `@app.get` requires Flask 2.0 or later. On older versions, use `@app.route("/health", methods=["GET"])`.
+- `python -m pytest` adds the current directory to the import path, so `from app import create_app` works without extra configuration.
+- This is a liveness check: it only confirms that the process is responding. If you also need to verify dependencies such as a database, a separate `/ready` endpoint that returns 503 on failure is a common approach.

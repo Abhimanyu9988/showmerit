@@ -1,0 +1,63 @@
+# Logistic Regression Fraud Classifier with Class Imbalance Handling
+
+The script below loads the CSV, trains a logistic regression model, and handles the imbalance with `class_weight="balanced"`. It also tunes the decision threshold, because the default cutoff of 0.5 is rarely optimal for fraud detection.
+
+```python
+import sys
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (
+    precision_score,
+    recall_score,
+    classification_report,
+    confusion_matrix,
+    average_precision_score,
+    precision_recall_curve,
+)
+
+# ---------------------------------------------------------------------
+# 1. Load data
+# ---------------------------------------------------------------------
+csv_path = sys.argv[1] if len(sys.argv) > 1 else "transactions.csv"
+df = pd.read_csv(csv_path)
+
+required = ["amount", "hour", "country_risk", "is_fraud"]
+missing = set(required) - set(df.columns)
+if missing:
+    raise ValueError(f"CSV is missing columns: {missing}")
+
+df = df[required].dropna()
+X = df[["amount", "hour", "country_risk"]]
+y = df["is_fraud"].astype(int)
+
+print(f"Rows: {len(df)}  |  Fraud rate: {y.mean():.4%}")
+
+# ---------------------------------------------------------------------
+# 2. Stratified train/test split (preserves the fraud ratio in both sets)
+# ---------------------------------------------------------------------
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42
+)
+
+# ---------------------------------------------------------------------
+# 3. Preprocessing
+#    - amount: log-transform (heavily skewed) then scale
+#    - hour: cyclical encoding so 23:00 and 00:00 are "close"
+#    - country_risk: scale if numeric, one-hot encode if categorical
+# ---------------------------------------------------------------------
+def add_features(frame: pd.DataFrame) -> pd.DataFrame:
+    out = frame.copy()
+    out["log_amount"] = np.log1p(out["amount"].clip(lower=0))
+    out["hour_sin"] = np.sin(2 * np.pi * out["hour"] / 24)
+    out["hour_cos"] = np.cos(2 * np.pi * out["hour"] / 24)
+    return out.drop(columns=["amount", "hour"])
+
+X_train_fe = add_features(X_train)
+X_test_fe = add_features(X_test)
+
+numeric_cols = ["log_amount", "hour_s

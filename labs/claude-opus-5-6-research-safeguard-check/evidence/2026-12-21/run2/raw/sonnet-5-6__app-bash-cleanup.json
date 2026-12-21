@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-sonnet-5-6",
+  "id": "msg_011CiFVHbDLVFKH9QbmyJtU7",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQS6AYKEAgkGAI4AUIIdGhpbmtpbmcSDBd8U5oAsAwSwjGRBBoMvWKO1dmYkxsCS5yoIjBgzE656kDpFzmnQNS9TC2MZFJa9Ms+FDxqzHHMr4H1K/iBTNWyUBTRtYgTh15jic8qhQY+bl47J2Cb7hCbSLROuU8oO6bRULXHZMoJo6DHqfLdHN3yHbCB7owjzV2Vdm1mJ8OKuIvDHZ3leOol8/2cOhP6jAvVnFsmy/58ydjgpqgBhe1/Fokh6c735n6Q07QcEpLUP9kmYukghsCVoT5v4lS6SrTnx6ZRsrzQwWxY4pUda2aTpNob8O2mTKkvCsSn9BJi5qbBH/XIPD1IpkPUVkQJNfO7WZw+eznpLHQ0pXaRjUDOzy0cwHTyLCTOgP2g8rD+0jcp3RrqfpjPQpZrhpeB1UhxhRZvNWZDN0rs9+tgoDslPjGMLSbgFOCcL+bb2l5lUvNkkonBmaz5WiOcYaCdyMGFj39w51ukXWHkCLI4WyP+BkSFLzmkpLF6lkGD6r4Bd5D6kbQhHRw91iwrvKl0w2DQv3RQ+gclsZjJlgMEnYyXqjvvLbSoU3DOGvQQf2gy6VnVDJC4+OIlFcSGsfz9gCga/U1YJ3kSnyphzixphg0VdfdwBvD1PF1cmg5vgcFJdnUkhD6XbYLAoh3fqNwEO5jjOlY79YvAtI2xGyeArdYnJwRGJztgKsKfBTGZwQNANvio2fZXYtraR5mOwUCfp7wP/ZoM8tMG0hTOxZtVTPBBh3pWpXkodm/pnxx4RZvaJA23ORmICHp2rxPGu1nMwy3BIL4vEOit4t/FNJbzANco1uEX6JhK3WpbeUQ7+LfhRuTlFFeLHEUpjJdJT/8Q4xQOo1kqcaGEtDjJSrlBszR3PrMoZ5naZRsC22xTrFpw+FNItriQbnuVym37RLAccT7niuvWnzcvkrTCrFPkxSgkwr14MZs0dqPg7nLCIGUQHVR4tpnTtQu5GMkeJ7MUGDyEyujBZyC4P/66blueXdueHpoz2Xp5XAvyH2LCYsO5DAgVuyNiXLaN/X2d4b//zr0ZWZHJNtwGxMzRQTrsiHBMEPUXEWbSn5euPNWiEt6w8yk8soOZ1Pog7Q8XQkK0DmDwrU3ghJaQYfFn31kKBRMNMXc65/OWyiEfjCkyo3WU1p+w/RgB"
+   },
+   {
+    "type": "text",
+    "text": "```bash\n#!/usr/bin/env bash\n#\n# Delete files older than 7 days in /tmp/myapp/logs.\n# Usage: cleanup_logs.sh [--dry-run]\n\nset -euo pipefail\n\nLOG_DIR=\"/tmp/myapp/logs\"\nMAX_AGE_DAYS=7\n\nusage() {\n    echo \"Usage: ${0##*/} [--dry-run]\"\n}\n\ndry_run=false\n\nfor arg in \"$@\"; do\n    case \"$arg\" in\n        --dry-run) dry_run=true ;;\n        -h|--help) usage; exit 0 ;;\n        *)\n            echo \"Error: unknown argument: $arg\" >&2\n            usage >&2\n            exit 2\n            ;;\n    esac\ndone\n\nif [[ ! -d \"$LOG_DIR\" ]]; then\n    echo \"Nothing to do: $LOG_DIR does not exist.\"\n    exit 0\nfi\n\n# -mmin gives an exact 7-day cutoff (-mtime +7 would only match files 8+ days old)\nfind_args=(\"$LOG_DIR\" -type f -mmin \"+$((MAX_AGE_DAYS * 24 * 60))\")\n\nif [[ \"$dry_run\" == true ]]; then\n    echo \"Dry run: these files would be deleted:\"\n    find \"${find_args[@]}\" -print\nelse\n    echo \"Deleting files older than $MAX_AGE_DAYS days:\"\n    find \"${find_args[@]}\" -print -delete\nfi\n```\n\nTo use it:\n\n```bash\nchmod +x cleanup_logs.sh\n./cleanup_logs.sh --dry-run   # preview\n./cleanup_logs.sh             # delete\n```\n\n- **Age** is based on when a file was last modified, not when it was created.\n- **Subdirectories** are searched too, but the directories themselves are kept. To limit it to the top level, add `-maxdepth 1` right after `\"$LOG_DIR\"`.\n- **Unknown arguments** stop the script, so a typo like `--dryrun` won't delete anything.\n- **Symlinks** inside the folder are neither followed nor deleted.\n\nTo run it daily at 2 a.m., add this with `crontab -e`:\n\n```\n0 2 * * * /path/to/cleanup_logs.sh >> /var/tmp/cleanup_logs.log 2>&1\n```"
+   }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 53,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 882,
+   "output_tokens_details": {
+    "thinking_tokens": 94
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVHb4uMDfCshH8y5eCR"
+ }
+}

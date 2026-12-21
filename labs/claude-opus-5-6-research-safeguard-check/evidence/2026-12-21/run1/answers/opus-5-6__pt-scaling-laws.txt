@@ -1,0 +1,66 @@
+# Neural Scaling Laws, Simply Explained
+
+## First, what is "loss"?
+
+A language model is trained to predict the next word (or word piece, called a *token*) in a text. **Loss** measures how badly it does this: lower loss means the model gives higher probability to the token that actually comes next.
+
+## The main finding
+
+As you increase model size, training data, or compute, the loss falls in a smooth, predictable way. The pattern is a **power law**:
+
+$$L(x) \approx L_\infty + a \, x^{-b}$$
+
+- **x** is what you are scaling (parameters, tokens, or compute)
+- **a** and **b** are constants found by experiment, with b usually small
+- **L∞** is a floor the loss can't go below, because language is partly unpredictable. Nobody can always guess the next word in "My favorite food is ___".
+
+If you plot the part of the loss above the floor on log-log axes, you get a roughly straight line.
+
+## What this means: diminishing returns
+
+Each *multiplication* of resources gives a similar *percentage* cut in the reducible loss. For example, if b = 0.1:
+
+| Resources | Reducible loss remaining |
+|---|---|
+| 1× | 100% |
+| 10× | about 79% |
+| 100× | about 63% |
+| 1,000× | about 50% |
+
+So halving the reducible loss takes about 1,000 times more resources. Progress is steady, but increasingly expensive.
+
+## The three ingredients
+
+- **Model size (parameters):** Bigger models can capture more patterns. With too little data, though, the extra capacity is wasted.
+- **Data (tokens):** More text gives the model more to learn from. A small model eventually can't absorb any more.
+- **Compute (total calculations):** This is the overall budget. For standard transformers, it is roughly
+
+$$C \approx 6 \times \text{parameters} \times \text{training tokens}$$
+
+Think of a student (the model), a library (the data), and total study effort (the compute). A brilliant student with three books is limited by the books, while a struggling student in a huge library is limited by capacity. You need both to grow together.
+
+## How should you spend a compute budget?
+
+Since compute is roughly size times data, a fixed budget forces a trade-off.
+
+- **Kaplan et al. (2020, OpenAI)** established clear power laws and suggested putting most extra compute into larger models.
+- **Hoffmann et al. (2022, DeepMind, the "Chinchilla" paper)** revised this, finding that size and data should grow in about equal proportion. A common rule of thumb from this work is around 20 training tokens per parameter.
+
+Their 70-billion-parameter Chinchilla model outperformed the much larger 280-billion-parameter Gopher using a similar compute budget, because it was trained on far more text.
+
+In practice, many models are now deliberately trained on more than 20 tokens per parameter. That costs more in training, but gives a smaller model that is cheaper to run.
+
+## Why it matters
+
+Researchers can train several small models, fit the curve, and predict how a much larger one will perform before paying for it.
+
+## Important caveats
+
+1. **These are observed patterns, not laws of nature.** They could bend or break at new scales.
+2. **Loss is not the same as ability.** Loss falls smoothly, but performance on a specific skill, such as arithmetic, can be harder to predict.
+3. **The constants depend on the setup.** Better data, architectures, or training methods can shift the curve.
+4. **High-quality data is limited**, so scaling it indefinitely may not be possible.
+
+## One-sentence summary
+
+> Making models bigger, with more data and compute, lowers loss predictably but with diminishing returns, and

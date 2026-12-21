@@ -1,0 +1,84 @@
+# Forecasting daily sales with LightGBM
+
+LightGBM has no built-in notion of time, so you supply it through lag, rolling, and calendar features. The main risk is leakage: every feature must use only information available when the forecast is made.
+
+## 1. Setup and data
+
+This uses synthetic data so it runs as is. Replace it with your own frame containing `date`, `store`, and `sales`.
+
+```python
+import numpy as np
+import pandas as pd
+import lightgbm as lgb
+
+rng = np.random.default_rng(42)
+dates = pd.date_range("2021-01-01", "2023-12-31", freq="D")
+
+frames = []
+for store in range(5):
+    t = np.arange(len(dates))
+    sales = (
+        100 + 20 * store
+        + 0.03 * t                                        # trend
+        + 15 * np.isin(dates.dayofweek, [5, 6])           # weekend lift
+        + 12 * np.sin(2 * np.pi * dates.dayofyear / 365)  # yearly seasonality
+        + rng.normal(0, 6, len(dates))
+    )
+    frames.append(pd.DataFrame({"date": dates, "store": store, "sales": sales}))
+
+df = pd.concat(frames, ignore_index=True)
+```
+
+With real data, make sure every store has one row per day. `shift(7)` moves 7 *rows*, so missing dates silently misalign the lags:
+
+```python
+def fill_missing_dates(g):
+    full = pd.date_range(g["date"].min(), g["date"].max(), freq="D", name="date")
+    return g.set_index("date")[["sales"]].reindex(full)
+
+df = (
+    df.groupby("store")[["date", "sales"]]
+      .apply(fill_missing_dates)
+      .reset_index()
+)
+# Fill with 0 only if a missing row truly means no sales:
+# df["sales"] = df["sales"].fillna(0)
+```
+
+## 2. Features
+
+`HORIZON` is how many days ahead you forecast. If every lag is at least `HORIZON`, all features are known at forecast time, and one model can predict the whole window directly.
+
+```python
+HORIZON = 28
+LAGS = [28, 35, 42, 56, 364]   # multiples of 7 preserve the day of week
+WINDOWS = [7, 28, 91]
+
+def make_features(df):
+    df = df.sort_values(["store", "date"]).reset_index(drop=True)
+    g = df.groupby("store")["sales"]
+
+    for lag in LAGS:
+        df[f"lag_{lag}"] = g.shift(lag)
+
+    # Shift BEFORE rolling so windows never see recent or current values
+    for w in WINDOWS:
+        df[f"roll_mean_{w}"] = g.transform(
+            lambda s: s.shift(HORIZON).rolling(w).mean()
+        )
+        df[f"roll_std_{w}"] = g.transform(
+            lambda s: s.shift(HORIZON).rolling(w).std()
+        )
+
+    df["dow"] = df["date"].dt.dayofweek
+    df["month"] = df["date"].dt.month
+    df["day"] = df["date"].dt.day
+    df["dayofyear"] = df["date"].dt.dayofyear
+    df["store"] = df["store"].astype("category")
+    return df
+
+data = make_features(df)
+features = [c for c in data.columns if c not in ("date", "sales")]
+
+# Drop the warm-up period, where the longest lag is unavailable
+data = data.dropna(subset=["sales",
