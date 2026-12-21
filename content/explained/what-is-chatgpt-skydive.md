@@ -3,7 +3,8 @@ title: 'What Is ChatGPT Skydive? The AI That Uses Your Computer, Explained Simpl
 question: What is ChatGPT Skydive?
 answer: Skydive is a part of the ChatGPT app that uses your computer for you. Say or type what you want done, and it looks at your screen, then clicks and types while you watch. It came out on the Mac on 14 December 2026, and since 18 December it's on Windows too.
 description: 'ChatGPT Skydive clicks and types on your computer for you. It''s on Windows and Mac. Which plans have it, who can try it free, and how to stop it.'
-date: '2026-12-20'
+date: '2026-12-18'
+updated: '2026-12-20'
 video: HtnO9MdO0qc
 video_title: What is ChatGPT Skydive? Explained Simply
 video_date: '2026-12-18'

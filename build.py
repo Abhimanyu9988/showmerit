@@ -1069,7 +1069,7 @@ def main():
     urls = [(f"/{slug}/articles/", articles[0]["date"]),
             (f"/{slug}/rechecks/", max([f["date"] for f in findings] + [articles[0]["date"]]))]
     urls += [(f"/{slug}/verified/", max(r["date"] for r in verified.values()))] if verified else []
-    urls += [(a["url"], a["date"]) for a in articles]
+    urls += [(a["url"], max(recheck_date(rechecks.get(a["slug"]) or {}) or a["date"], a["date"])) for a in articles]   # same day as its dateModified
     urls += [("/explained/", max(x["updated"] for x in explained))] if explained else []
     urls += [(x["url"], x["updated"]) for x in explained]
     urls += [(ISSUES_PATH, max(f["date"] for f in issues))] if issues else []
