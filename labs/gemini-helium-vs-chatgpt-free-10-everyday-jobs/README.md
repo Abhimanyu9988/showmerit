@@ -20,7 +20,7 @@ Ten jobs, asked four times in all, so 40 answers per model and setting.
 | GPT-6 Luna, `none` | 26 of 40 | 0.05 cents |
 | GPT-6 Luna, API default (`medium`) | 38 of 40 | 0.14 cents |
 
-- **The dinner bill:** Gemini Helium got it right 4 of 4 times at both settings. GPT-6 Luna with no thinking got it wrong 4 of 4 times, Ana 17.94 and Ben 15.85 instead of 29.34 and 21.95, the same miss as on 20 Dec. With its thinking on, Luna got it right 4 of 4 times.
+- **The dinner bill:** Gemini Helium got it right 4 of 4 times at both settings. GPT-6 Luna with no thinking got it wrong 4 of 4 times, with a different amount for Ana each time, between 17.42 and 17.94 instead of 29.34 (Ben: 15.23 to 16.74 instead of 21.95). It got it wrong 4 of 4 times on 20 Dec too. With its thinking on, Luna got it right 4 of 4 times.
 - Helium with `minimal` thinking missed only the month of spending (the food total), 3 of 4 times. Luna with thinking missed the call time once and the food total once.
 - Helium used far more output tokens: about 1,400 per answer at the default and 250 at `minimal`, against 230 for Luna with thinking. So the right answers cost more with Helium.
 - Costs are worked out from the tokens each API reported and the prices on each maker's page (Helium $1.50 and $7.50 per 1M tokens, Luna $0.10 and $0.50). Thinking tokens are counted as output.
