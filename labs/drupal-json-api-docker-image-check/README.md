@@ -54,7 +54,7 @@ The repair deletes `web/core` and downloads it again. `article-commands.tsv` has
 
 **Rerun of 22 December 2026** (run 50975521730, two separate runners, every row the same, `evidence/2026-12-22`):
 `article-commands`, `container-updates`, `default-modules` and `repair-keeps` are unchanged. `images` has the same versions
-per tag; the fixed tags were rebuilt on 19 December between 03:26 and 03:30 UTC (new digests), and the three
+per tag; the other fixed tags were rebuilt on 19 December between 03:26 and 03:30 UTC (new digests), and the three
 `fpm-alpine` tags and the older version tags kept the digests they had on 19 December. One change: `composer update 'drupal/core-*'`
 in 10.6.23 now stops at 10.6.23 (exit 2), because Composer won't load the 10.6 releases, 10.6.24 included, while Packagist
 lists advisory PKSA-jny8-frgs-hf8q for them. So the derived `my-drupal:10` image wasn't built, and its row in `drupal-10.tsv`
