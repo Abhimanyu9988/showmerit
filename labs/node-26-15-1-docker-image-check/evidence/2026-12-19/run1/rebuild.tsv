@@ -1,0 +1,10 @@
+command	node in the result
+before (docker run --pull never node:26)	v26.15.0
+docker run node:26	v26.15.0
+docker build	v26.15.0
+docker build --no-cache	v26.15.0
+docker compose up --build	v26.15.0
+docker compose build --pull	v26.15.1
+docker build --pull	v26.15.1
+running container after docker pull	v26.15.0
+the same container after docker restart	v26.15.0

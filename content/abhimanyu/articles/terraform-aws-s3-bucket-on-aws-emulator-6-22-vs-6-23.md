@@ -1,12 +1,10 @@
 ---
 title: 'Terraform AWS Provider 6.23.0 on AWS Emulator: Why aws_s3_bucket Fails'
-description: One aws_s3_bucket, applied against AWS Emulator 1.0.1046 with the Terraform AWS provider 6.22.0, 6.23.0
-  and 6.75.0. 6.22.0 applied cleanly; 6.23.0 and 6.75.0 failed the apply and the destroy, and left the bucket behind.
-  A test-only workaround (S3 Control endpoint sent to localhost, 000000000000.localhost mapped to 127.0.0.1, TLS
-  verification off) made 6.75.0 apply, plan and destroy cleanly. 2 of 2 runs, identical results. No AWS account.
+description: 'I still get "no such host" from terraform destroy with one aws_s3_bucket on AWS Emulator and provider 6.75.0. The same config was fine on 6.22.0.'
 date: '2026-12-08'
 linkedin_date: '2026-12-08'
 author: Abhimanyu Bajaj
+read_next: aws-emulator-docker-compose-service-name-tls
 tags:
 - terraform
 - aws
@@ -69,6 +67,8 @@ I kept the config to one `aws_s3_bucket` and changed only the provider version (
 case could trip over another's bucket). **6.22.0 worked. 6.23.0 and the newest
 6.x, 6.75.0, failed.** A test-only setup that lets one S3 Control call reach the emulator made 6.75.0 work again.
 
+*Updated 19 December 2026: if you came here for `aws_s3_bucket`, go back to provider 6.22.0, emulator 1.0.1320 [still fails with 6.75.0](https://github.com/Abhimanyu9988/showmerit/actions/runs/50428257978). Running it in Docker Compose and can't reach it by service name? I [wrote that one up too](https://showmerit.com/abhimanyu/articles/aws-emulator-docker-compose-service-name-tls/).*
+
 **TL;DR**
 - Tested: AWS Emulator **1.0.1046**, Terraform **v1.17.3**, Terraform AWS provider (`hashicorp/aws`) **6.22.0**,
   **6.23.0** and **6.75.0** (the newest 6.x the lab looked up in the Terraform Registry on 6 Dec 2026), with the client
@@ -82,8 +82,6 @@ case could trip over another's bucket). **6.22.0 worked. 6.23.0 and the newest
   `000000000000.localhost` to 127.0.0.1 and turning TLS verification off gave apply 0, no changes on a second plan,
   destroy 0.
 - Not tested: real AWS. Issue 56's reporter says the provider works there; this lab didn't check it.
-
-New to this? Here's a one-minute explainer first: **[What is Terraform? (YouTube Short)](https://youtube.com/shorts/JITXsykSYSQ)**.
 
 ## Why it matters
 

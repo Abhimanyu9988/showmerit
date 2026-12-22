@@ -1,6 +1,7 @@
 ---
 title: 'PHP 8.5.14 Critical Fixes: Is Your Docker Image Affected?'
-description: 'PHP 8.5.14 fixes five critical bugs. On their own, the 20 official fpm and apache images I checked meet the conditions for none. Your settings still can.'
+description: 'I pulled 20 official php fpm and apache Docker images, old and new, and none by itself meets the conditions of a critical bug fixed in PHP 8.5.14.'
+read_next: circleci-images-old-node-26
 date: '2026-12-18'
 author: Abhimanyu Bajaj
 tags:
@@ -87,3 +88,7 @@ hosting panel, and those can come with other defaults. I also didn't check that 
 [changelog](https://www.php.net/ChangeLog-8.php#8.5.14) has the whole list. Both runs [gave the same results](https://github.com/Abhimanyu9988/showmerit/actions/runs/50096926555),
 and the digest of every image is in
 [`evidence/`](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/php-8-5-14-critical-fixes-default-docker-image/evidence).
+
+## Is the official php Docker image affected by the PHP 8.5.14 critical bugs?
+
+Not on its own. I pulled 20 official php fpm and apache images, old and new, and none had everything any of the five bugs needs, though your app or MySQL server can add what's missing. Upgrade anyway, the release has 15 security fixes and I only looked at the five critical ones.

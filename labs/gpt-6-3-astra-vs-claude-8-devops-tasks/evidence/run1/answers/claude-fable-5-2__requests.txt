@@ -1,0 +1,8 @@
+Per pod, the scheduler uses the larger of (sum of app container requests) and (largest init container request), computed separately per resource; limits are ignored.
+
+- **CPU:** app containers sum to 250m + 500m = 750m; the init container requests 1000m. The effective request is 1000m per pod.
+- **Memory:** app containers sum to 512Mi + 1024Mi = 1536Mi; the init container requests 256Mi. The effective request is 1536Mi per pod.
+
+Across 3 replicas: 3 × 1000m = 3000m CPU and 3 × 1536Mi = 4608Mi memory.
+
+<answer>{"cpu_millicores": 3000, "memory_mib": 4608}</answer>

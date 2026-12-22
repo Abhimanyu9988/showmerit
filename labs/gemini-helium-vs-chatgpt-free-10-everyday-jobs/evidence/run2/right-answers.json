@@ -1,0 +1,12 @@
+{
+ "bill": "{\"Ana\": 29.34, \"Ben\": 21.95, \"Cleo\": 13.1, \"Dev\": 13.1}",
+ "cancel": "2027-02-23",
+ "call": "11:30",
+ "message": "Happy birthday Sam, I hope your day starts slowly with a good coffee and ends with far too much cake. Thanks for always helping me when the printer hates everyone. Enjoy your evening, and see you at lunch on Monday.",
+ "chat": "{\"day\": \"Saturday\", \"time\": \"19:30\", \"place\": \"Casa Verde\", \"cake\": \"Jan\"}",
+ "guests": "Anna Novak\nBen Dubois\nCarla Garcia\nDavid Rossi\nEva Peeters\nFarid Smith\nGrace Rossi\nHugo Dubois\nInes Dubois\nJonas Peeters\nKim Dubois\nLena Garcia\nMarco Dubois\nNina Novak\nOmar Peeters\nPaula Khan\nQuentin Smith\nRosa Garcia\nSven Rossi\nTara Peeters\nUmar Dubois\nVera Garcia",
+ "recipe": "{\"flour_g\": 612.5, \"milk_ml\": 1050.0, \"eggs\": 3.5, \"butter_g\": 105.0, \"sugar_tbsp\": 5.25}",
+ "spending": "{\"food\": 948.94, \"transport\": 484.35, \"home\": 490.15, \"fun\": 520.01}",
+ "phone": "{\"A\": 27.0, \"B\": 26.0, \"C\": 29.0, \"cheapest\": \"B\"}",
+ "seating": "Aunt May, Bob, Finn, Chloe, Dan, Emma"
+}

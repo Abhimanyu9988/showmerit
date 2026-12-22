@@ -1,0 +1,270 @@
+start 2026-12-19T10:01:43Z
+docker.io/otel/opentelemetry-collector-contrib:0.167.0
+docker.io/library/python:3.13-slim
+otel/opentelemetry-collector-contrib:0.167.0 otel/opentelemetry-collector-contrib@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
+python:3.13-slim python@sha256:cf20bb3fefbf62d66eeab943c46dedc1f9258a34420d874a52e6316667b50d2d
+otelcol Up 5 seconds
+target Up 5 seconds
+sha256:bfe4358ae96cb1cbf58e7bffafc571c2ad65829d18aa97054217d81ca69ebf31
+PKG 0.66b2 aiohttp                                      3.14.5
+PKG 0.66b2 boto3                                        1.45.5
+PKG 0.66b2 fastapi                                      0.168.3
+PKG 0.66b2 Flask                                        3.1.3
+PKG 0.66b2 gunicorn                                     27.0.1
+PKG 0.66b2 httpx                                        0.29.0
+PKG 0.66b2 opentelemetry-api                            1.45.2
+PKG 0.66b2 opentelemetry-distro                         0.66b2
+PKG 0.66b2 opentelemetry-exporter-http-transport        0.66b2
+PKG 0.66b2 opentelemetry-exporter-otlp-common           0.66b2
+PKG 0.66b2 opentelemetry-exporter-otlp-proto-common     1.45.2
+PKG 0.66b2 opentelemetry-exporter-otlp-proto-http       1.45.2
+PKG 0.66b2 opentelemetry-instrumentation                0.66b2
+PKG 0.66b2 opentelemetry-instrumentation-aiohttp-client 0.66b2
+PKG 0.66b2 opentelemetry-instrumentation-asgi           0.66b2
+PKG 0.66b2 opentelemetry-instrumentation-fastapi        0.66b2
+PKG 0.66b2 opentelemetry-instrumentation-flask          0.66b2
+PKG 0.66b2 opentelemetry-instrumentation-httpx          0.66b2
+PKG 0.66b2 opentelemetry-instrumentation-requests       0.66b2
+PKG 0.66b2 opentelemetry-instrumentation-urllib         0.66b2
+PKG 0.66b2 opentelemetry-instrumentation-urllib3        0.66b2
+PKG 0.66b2 opentelemetry-instrumentation-wsgi           0.66b2
+PKG 0.66b2 opentelemetry-proto                          1.45.2
+PKG 0.66b2 opentelemetry-sdk                            1.45.2
+PKG 0.66b2 opentelemetry-semantic-conventions           0.66b2
+PKG 0.66b2 opentelemetry-util-http                      0.66b2
+PKG 0.66b2 requests                                     2.34.2
+PKG 0.66b2 urllib3                                      2.8.1
+PKG 0.66b2 uvicorn                                      0.58.0
+0.66b2 RESULT requests ok 200
+0.66b2 RESULT requests denied 403
+0.66b2 RESULT requests refused ConnectionError
+0.66b2 RESULT requests dns ConnectionError
+0.66b2 RESULT requests slow ReadTimeout
+0.66b2 RESULT httpx ok 200
+0.66b2 RESULT httpx denied 403
+0.66b2 RESULT httpx refused ConnectError
+0.66b2 RESULT httpx dns ConnectError
+0.66b2 RESULT httpx slow ReadTimeout
+0.66b2 RESULT urllib ok 200
+0.66b2 RESULT urllib denied HTTPError
+0.66b2 RESULT urllib refused URLError
+0.66b2 RESULT urllib dns URLError
+0.66b2 RESULT urllib slow TimeoutError
+0.66b2 RESULT urllib3 ok 200
+0.66b2 RESULT urllib3 denied 403
+0.66b2 RESULT urllib3 refused NewConnectionError
+0.66b2 RESULT urllib3 dns NameResolutionError
+0.66b2 RESULT urllib3 slow ReadTimeoutError
+0.66b2 RESULT urllib3-retries ok 200
+0.66b2 RESULT urllib3-retries denied 403
+0.66b2 RESULT urllib3-retries refused MaxRetryError
+0.66b2 RESULT urllib3-retries dns MaxRetryError
+0.66b2 RESULT urllib3-retries slow MaxRetryError
+0.66b2 RESULT aiohttp ok 200
+0.66b2 RESULT aiohttp denied 403
+0.66b2 RESULT aiohttp refused ClientConnectorError
+0.66b2 RESULT aiohttp dns ClientConnectorDNSError
+0.66b2 RESULT aiohttp slow TimeoutError
+RESULT server 8001 200
+RESULT server 8002 200
+[2026-12-19 10:03:04 +0000] [171] [INFO] Handling signal: term
+[2026-12-19 10:03:04 +0000] [180] [INFO] Worker exiting (pid: 180)
+[2026-12-19 10:03:04 +0000] [171] [INFO] Shutting down: Master
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [172]
+sha256:a3f4585025500e22be801268e2bf5ead0a2d964a514886d91ea9acf33fff7cbf
+PKG 0.66b3 aiohttp                                      3.14.5
+PKG 0.66b3 boto3                                        1.45.5
+PKG 0.66b3 fastapi                                      0.168.3
+PKG 0.66b3 Flask                                        3.1.3
+PKG 0.66b3 gunicorn                                     27.0.1
+PKG 0.66b3 httpx                                        0.29.0
+PKG 0.66b3 opentelemetry-api                            1.45.3
+PKG 0.66b3 opentelemetry-distro                         0.66b3
+PKG 0.66b3 opentelemetry-exporter-http-transport        0.66b3
+PKG 0.66b3 opentelemetry-exporter-otlp-common           0.66b3
+PKG 0.66b3 opentelemetry-exporter-otlp-proto-common     1.45.3
+PKG 0.66b3 opentelemetry-exporter-otlp-proto-http       1.45.3
+PKG 0.66b3 opentelemetry-instrumentation                0.66b3
+PKG 0.66b3 opentelemetry-instrumentation-aiohttp-client 0.66b3
+PKG 0.66b3 opentelemetry-instrumentation-asgi           0.66b3
+PKG 0.66b3 opentelemetry-instrumentation-fastapi        0.66b3
+PKG 0.66b3 opentelemetry-instrumentation-flask          0.66b3
+PKG 0.66b3 opentelemetry-instrumentation-httpx          0.66b3
+PKG 0.66b3 opentelemetry-instrumentation-requests       0.66b3
+PKG 0.66b3 opentelemetry-instrumentation-urllib         0.66b3
+PKG 0.66b3 opentelemetry-instrumentation-urllib3        0.66b3
+PKG 0.66b3 opentelemetry-instrumentation-wsgi           0.66b3
+PKG 0.66b3 opentelemetry-proto                          1.45.3
+PKG 0.66b3 opentelemetry-sdk                            1.45.3
+PKG 0.66b3 opentelemetry-semantic-conventions           0.66b3
+PKG 0.66b3 opentelemetry-util-http                      0.66b3
+PKG 0.66b3 requests                                     2.34.2
+PKG 0.66b3 urllib3                                      2.8.1
+PKG 0.66b3 uvicorn                                      0.58.0
+0.66b3 RESULT requests ok 200
+0.66b3 RESULT requests denied 403
+0.66b3 RESULT requests refused ConnectionError
+0.66b3 RESULT requests dns ConnectionError
+0.66b3 RESULT requests slow ReadTimeout
+0.66b3 RESULT httpx ok 200
+0.66b3 RESULT httpx denied 403
+0.66b3 RESULT httpx refused ConnectError
+0.66b3 RESULT httpx dns ConnectError
+0.66b3 RESULT httpx slow ReadTimeout
+0.66b3 RESULT urllib ok 200
+0.66b3 RESULT urllib denied HTTPError
+0.66b3 RESULT urllib refused URLError
+0.66b3 RESULT urllib dns URLError
+0.66b3 RESULT urllib slow TimeoutError
+0.66b3 RESULT urllib3 ok 200
+0.66b3 RESULT urllib3 denied 403
+0.66b3 RESULT urllib3 refused NewConnectionError
+0.66b3 RESULT urllib3 dns NameResolutionError
+0.66b3 RESULT urllib3 slow ReadTimeoutError
+0.66b3 RESULT urllib3-retries ok 200
+0.66b3 RESULT urllib3-retries denied 403
+0.66b3 RESULT urllib3-retries refused MaxRetryError
+0.66b3 RESULT urllib3-retries dns MaxRetryError
+0.66b3 RESULT urllib3-retries slow MaxRetryError
+0.66b3 RESULT aiohttp ok 200
+0.66b3 RESULT aiohttp denied 403
+0.66b3 RESULT aiohttp refused ClientConnectorError
+0.66b3 RESULT aiohttp dns ClientConnectorDNSError
+0.66b3 RESULT aiohttp slow TimeoutError
+RESULT server 8001 200
+RESULT server 8002 200
+[2026-12-19 10:04:07 +0000] [171] [INFO] Handling signal: term
+[2026-12-19 10:04:07 +0000] [180] [INFO] Worker exiting (pid: 180)
+[2026-12-19 10:04:07 +0000] [171] [INFO] Shutting down: Master
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [172]
+sha256:b70618dfd954bc61cbe649d0838337da801e25548af71ec488203b5bbf4e79e1
+PKG 0.67b2 aiohttp                                      3.14.5
+PKG 0.67b2 boto3                                        1.45.5
+PKG 0.67b2 fastapi                                      0.168.3
+PKG 0.67b2 Flask                                        3.1.3
+PKG 0.67b2 gunicorn                                     27.0.1
+PKG 0.67b2 httpx                                        0.29.0
+PKG 0.67b2 opentelemetry-api                            1.46.2
+PKG 0.67b2 opentelemetry-distro                         0.67b2
+PKG 0.67b2 opentelemetry-exporter-http-transport        0.67b2
+PKG 0.67b2 opentelemetry-exporter-otlp-common           0.67b2
+PKG 0.67b2 opentelemetry-exporter-otlp-proto-common     1.46.2
+PKG 0.67b2 opentelemetry-exporter-otlp-proto-http       1.46.2
+PKG 0.67b2 opentelemetry-instrumentation                0.67b2
+PKG 0.67b2 opentelemetry-instrumentation-aiohttp-client 0.67b2
+PKG 0.67b2 opentelemetry-instrumentation-asgi           0.67b2
+PKG 0.67b2 opentelemetry-instrumentation-fastapi        0.67b2
+PKG 0.67b2 opentelemetry-instrumentation-flask          0.67b2
+PKG 0.67b2 opentelemetry-instrumentation-httpx          0.67b2
+PKG 0.67b2 opentelemetry-instrumentation-requests       0.67b2
+PKG 0.67b2 opentelemetry-instrumentation-urllib         0.67b2
+PKG 0.67b2 opentelemetry-instrumentation-urllib3        0.67b2
+PKG 0.67b2 opentelemetry-instrumentation-wsgi           0.67b2
+PKG 0.67b2 opentelemetry-proto                          1.46.2
+PKG 0.67b2 opentelemetry-sdk                            1.46.2
+PKG 0.67b2 opentelemetry-semantic-conventions           0.67b2
+PKG 0.67b2 opentelemetry-util-http                      0.67b2
+PKG 0.67b2 requests                                     2.34.2
+PKG 0.67b2 urllib3                                      2.8.1
+PKG 0.67b2 uvicorn                                      0.58.0
+0.67b2 RESULT requests ok 200
+0.67b2 RESULT requests denied 403
+0.67b2 RESULT requests refused ConnectionError
+0.67b2 RESULT requests dns ConnectionError
+0.67b2 RESULT requests slow ReadTimeout
+0.67b2 RESULT httpx ok 200
+0.67b2 RESULT httpx denied 403
+0.67b2 RESULT httpx refused ConnectError
+0.67b2 RESULT httpx dns ConnectError
+0.67b2 RESULT httpx slow ReadTimeout
+0.67b2 RESULT urllib ok 200
+0.67b2 RESULT urllib denied HTTPError
+0.67b2 RESULT urllib refused URLError
+0.67b2 RESULT urllib dns URLError
+0.67b2 RESULT urllib slow TimeoutError
+0.67b2 RESULT urllib3 ok 200
+0.67b2 RESULT urllib3 denied 403
+0.67b2 RESULT urllib3 refused NewConnectionError
+0.67b2 RESULT urllib3 dns NameResolutionError
+0.67b2 RESULT urllib3 slow ReadTimeoutError
+0.67b2 RESULT urllib3-retries ok 200
+0.67b2 RESULT urllib3-retries denied 403
+0.67b2 RESULT urllib3-retries refused MaxRetryError
+0.67b2 RESULT urllib3-retries dns MaxRetryError
+0.67b2 RESULT urllib3-retries slow MaxRetryError
+0.67b2 RESULT aiohttp ok 200
+0.67b2 RESULT aiohttp denied 403
+0.67b2 RESULT aiohttp refused ClientConnectorError
+0.67b2 RESULT aiohttp dns ClientConnectorDNSError
+0.67b2 RESULT aiohttp slow TimeoutError
+RESULT server 8001 200
+RESULT server 8002 200
+[2026-12-19 10:05:10 +0000] [172] [INFO] Handling signal: term
+[2026-12-19 10:05:10 +0000] [181] [INFO] Worker exiting (pid: 181)
+[2026-12-19 10:05:11 +0000] [172] [INFO] Shutting down: Master
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [173]
+raw spans 102 masked spans 102 raw with value 56 after the mask 0
+version  library          case     spans  spans_with_value  fields_with_value                                                                    after_mask  expiry_readable_after_mask
+0.66b2   aiohttp          denied   1      1                 http.url,url.full                                                                    0           1
+0.66b2   aiohttp          dns      1      1                 http.url,url.full                                                                    0           1
+0.66b2   aiohttp          ok       1      1                 http.url,url.full                                                                    0           1
+0.66b2   aiohttp          refused  1      1                 http.url,url.full                                                                    0           1
+0.66b2   aiohttp          slow     1      1                 http.url,url.full                                                                    0           1
+0.66b2   fastapi-uvicorn  server   3      1                 http.url,url.query                                                                   0           1
+0.66b2   flask-gunicorn   server   1      1                 http.target,url.query                                                                0           1
+0.66b2   httpx            denied   1      1                 http.url,url.full                                                                    0           1
+0.66b2   httpx            dns      1      1                 http.url,url.full                                                                    0           1
+0.66b2   httpx            ok       1      1                 http.url,url.full                                                                    0           1
+0.66b2   httpx            refused  1      1                 http.url,url.full                                                                    0           1
+0.66b2   httpx            slow     1      1                 http.url,url.full                                                                    0           1
+0.66b2   requests         denied   1      1                 http.url,url.full                                                                    0           1
+0.66b2   requests         dns      1      1                 event:exception.message,event:exception.stacktrace,http.url,status.message,url.full  0           1
+0.66b2   requests         ok       1      1                 http.url,url.full                                                                    0           1
+0.66b2   requests         refused  1      1                 event:exception.message,event:exception.stacktrace,http.url,status.message,url.full  0           1
+0.66b2   requests         slow     1      1                 http.url,url.full                                                                    0           1
+0.66b2   urllib           denied   1      1                 http.url,url.full                                                                    0           1
+0.66b2   urllib           dns      1      1                 http.url,url.full                                                                    0           1
+0.66b2   urllib           ok       1      1                 http.url,url.full                                                                    0           1
+0.66b2   urllib           refused  1      1                 http.url,url.full                                                                    0           1
+0.66b2   urllib           slow     1      1                 http.url,url.full                                                                    0           1
+0.66b2   urllib3-retries  denied   1      1                 http.url,url.full                                                                    0           1
+0.66b2   urllib3-retries  dns      1      1                 event:exception.message,event:exception.stacktrace,http.url,status.message,url.full  0           1
+0.66b2   urllib3-retries  ok       1      1                 http.url,url.full                                                                    0           1
+0.66b2   urllib3-retries  refused  1      1                 event:exception.message,event:exception.stacktrace,http.url,status.message,url.full  0           1
+0.66b2   urllib3-retries  slow     1      1                 event:exception.message,event:exception.stacktrace,http.url,status.message,url.full  0           1
+0.66b2   urllib3          denied   1      1                 http.url,url.full                                                                    0           1
+0.66b2   urllib3          dns      1      1                 http.url,url.full                                                                    0           1
+0.66b2   urllib3          ok       1      1                 http.url,url.full                                                                    0           1
+0.66b2   urllib3          refused  1      1                 http.url,url.full                                                                    0           1
+0.66b2   urllib3          slow     1      1                 http.url,url.full                                                                    0           1
+0.66b3   aiohttp          denied   1      0                 none                                                                                 0           1
+0.66b3   aiohttp          dns      1      0                 none                                                                                 0           1
+0.66b3   aiohttp          ok       1      0                 none                                                                                 0           1
+0.66b3   aiohttp          refused  1      0                 none                                                                                 0           1
+0.66b3   aiohttp          slow     1      0                 none                                                                                 0           1
+0.66b3   fastapi-uvicorn  server   3      0                 none                                                                                 0           1
+0.66b3   flask-gunicorn   server   1      0                 none                                                                                 0           1
+0.66b3   httpx            denied   1      0                 none                                                                                 0           1
+0.66b3   httpx            dns      1      0                 none                                                                                 0           1
+0.66b3   httpx            ok       1      0                 none                                                                                 0           1
+0.66b3   httpx            refused  1      0                 none                                                                                 0           1
+0.66b3   httpx            slow     1      0                 none                                                                                 0           1
+0.66b3   requests         denied   1      0                 none                                                                                 0           1
+0.66b3   requests         dns      1      1                 event:exception.message,event:exception.stacktrace,status.message                    0           1
+0.66b3   requests         ok       1      0                 none                                                                                 0           1
+0.66b3   requests         refused  1      1                 event:exception.message,event:exception.stacktrace,status.message                    0           1
+0.66b3   requests         slow     1      0                 none                                                                                 0           1
+0.66b3   urllib           denied   1      0                 none                                                                                 0           1
+0.66b3   urllib           dns      1      0                 none                                                                                 0           1
+0.66b3   urllib           ok       1      0                 none                                                                                 0           1
+0.66b3   urllib           refused  1      0                 none                                                                                 0           1
+0.66b3   urllib           slow     1      0                 none                                                                                 0           1
+0.66b3   urllib3-retries  denied   1      1                 http.url,url.full                                                                    0           1
+0.66b3   urllib3-retries  dns      1      1                 event:exception.message,event:exception.stacktrace,http.url,status.message,url.full  0           1
+0.66b3   urllib3-retries  ok       1      1                 http.url,url.full                                                  

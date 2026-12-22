@@ -120,13 +120,14 @@ summary { cursor: pointer; color: var(--muted); }
 .head .wrap { padding-block: 30px 34px; display: grid; grid-template-columns: minmax(0, 1fr) 268px; gap: 28px; align-items: end; }
 .head h1 { font-size: clamp(32px, 5vw, 50px); }
 .head .desc { margin: 12px 0 0; color: var(--muted); font-size: 19px; max-width: 36em; }
-@media (max-width: 640px) { .head .desc { font-size: 17px; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } }   /* the article's own intro follows, so phones show the summary's first lines */
+@media (max-width: 640px) { .head .desc { font-size: 17px; display: -webkit-box; -webkit-line-clamp: 5; line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; } }   /* a summary of about 155 characters needs 4 to 5 lines on a phone; only the old, much longer ones are cut */
 .head .recheck { margin: 12px 0 0; font: 400 14px/1.45 var(--mono); max-width: 46em; }
 .head .recheck a { color: var(--ink); text-underline-offset: 3px; }
 .head .recheck::before { content: "\2713  "; color: var(--ink); }
 .head .recheck.failed::before { content: "!  "; color: var(--ink); font-weight: 700; }
 .ticket { padding: 0; display: grid; gap: 5px; font: 400 15px/1.4 var(--body); }
 .ticket b { font-weight: 500; }
+@media (max-width: 760px) { .ticket { display: flex; flex-wrap: wrap; gap: 4px 14px; } }   /* name, date and links side by side, so the text starts higher */
 .prose { padding-block: 28px 12px; overflow-wrap: anywhere; }
 .prose > *, .next > * { max-width: 100%; }
 .prose h2 { margin: 1.6em 0 .35em; font-size: 26px; }
@@ -242,6 +243,8 @@ code { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
 .video .play span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--ink); color: var(--bg); font-weight: 700; padding: 10px 16px; white-space: nowrap; }
 .video .play:hover span { background: var(--ink); }
 .video .player { width: 100%; aspect-ratio: 9 / 16; border: 0; display: block; }
+.video.wide, .prose .video.wide { float: none; width: 100%; max-width: 720px; margin: 0 0 24px; }
+.video.wide .play, .video.wide .player { aspect-ratio: 16 / 9; }
 .video figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
 .head .answer { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; color: var(--ink); }
 .sources { font-size: 15px; }

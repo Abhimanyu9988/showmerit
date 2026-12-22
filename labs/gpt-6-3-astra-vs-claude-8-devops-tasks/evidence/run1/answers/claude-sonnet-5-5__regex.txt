@@ -1,0 +1,14 @@
+A DNS-1123 label allows 1 to 63 characters, so the pattern needs a length limit as well as the character rules.
+
+The pattern uses a lookahead for the length: `(?=.{1,63})` followed by `[a-z0-9]([-a-z0-9]*[a-z0-9])?`.
+
+One catch is that `.` does not match a newline, and with fullmatch a trailing newline would not match the main pattern anyway. Using `[-a-z0-9]{0,61}` avoids the lookahead entirely:
+
+`[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?`
+
+Length check:
+- A single character matches the first class only, which is 1 character.
+- Otherwise the pattern is 1 + up to 61 + 1, which is at most 63 characters.
+- The minimum for the longer form is 2 characters, and the single-character case is covered by the optional group.
+
+<answer>[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?</answer>

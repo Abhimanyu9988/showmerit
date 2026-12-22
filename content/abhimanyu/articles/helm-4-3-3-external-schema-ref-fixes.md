@@ -4,6 +4,7 @@ description: 'Helm 4.3.3 and 3.22.2 refuse charts with an external schema $ref. 
 date: '2026-12-17'
 linkedin_date: '2026-12-17'
 author: Abhimanyu Bajaj
+read_next: argocd-app-wait-fails-on-healthy-rollouts-hpa-degraded
 tags:
 - helm
 - kubernetes
@@ -62,7 +63,7 @@ You can get past the error with one flag, and the flag turns off every check the
 other ways out too, on four Helm versions and three charts people are stuck on right now. Copying the schema into the
 chart fixed all three, and Helm went back to catching bad values.
 
-*Updated 19 December 2026: if you're here for Dagster, upgrade the chart to 1.13.35 and take the skip flag out. They [put the definitions in the schema](https://github.com/dagster-io/dagster/pull/34557) and it [renders on 4.3.3 again](https://github.com/Abhimanyu9988/showmerit/actions/runs/50406717568). Still waiting on immich and authelia.*
+*Updated 20 December 2026: immich has [put the schema in the chart](https://github.com/immich-app/immich-charts/pull/432) too. 0.14.0 [renders on 4.3.3 again](https://github.com/Abhimanyu9988/showmerit/actions/runs/50588622931), so you can take the skip flag out. That chart also starts Immich 4.0.0 unless you've set the version yourself, so read [what breaks](https://immich.app/blog/v4-migration) first. For Dagster, upgrade the chart to 1.13.35 and take the flag out. They [put the definitions in the schema](https://github.com/dagster-io/dagster/pull/34557) and it [renders on 4.3.3 again](https://github.com/Abhimanyu9988/showmerit/actions/runs/50406717568) as well. Still waiting on authelia.*
 
 **TL;DR**
 - **Who gets this:** anyone on Helm **4.3.3** or **3.22.2**, or Argo CD **3.6.6**, with a chart whose `values.schema.json`
@@ -74,8 +75,6 @@ chart fixed all three, and Helm went back to catching bad values.
 - **Moving the file next to the schema doesn't help.** That failed on all four Helm versions, old ones included.
 - 2 runs on 2 GitHub runners, the same in both
   ([run 49553170060](https://github.com/Abhimanyu9988/showmerit/actions/runs/49553170060)).
-
-New to this? Here's a one-minute explainer first: **[What is a Helm chart? (YouTube Short)](https://youtube.com/shorts/BgqDbTQELSU)**.
 
 ## What changed in Helm
 

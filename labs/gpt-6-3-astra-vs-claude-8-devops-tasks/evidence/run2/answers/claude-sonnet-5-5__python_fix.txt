@@ -1,0 +1,23 @@
+The original regex had three problems:
+
+- It matched only a single digit, so `30m` became `0m`.
+- It used `findall`, which silently skips invalid text, and it did not enforce order or uniqueness of units.
+- It returned 0 for an empty or invalid string instead of raising.
+
+The fix matches the whole string with one anchored pattern and rejects anything that does not fit. I did not run it.
+
+<answer>
+import re
+
+_DURATION_RE = re.compile(r"(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?")
+
+def parse_duration(s):
+    """'1h30m15s' -> 5415. Units h, m, s, each at most once, in that order. Raise ValueError on anything else."""
+    if not isinstance(s, str):
+        raise ValueError("duration must be a string")
+    match = _DURATION_RE.fullmatch(s)
+    if match is None or not any(g is not None for g in match.groups()):
+        raise ValueError("invalid duration: %r" % (s,))
+    hours, minutes, seconds = (int(g) if g is not None else 0 for g in match.groups())
+    return hours * 3600 + minutes * 60 + seconds
+</answer>

@@ -6,6 +6,7 @@ description: Ingress NGINX is retired, and ingress2gateway converts its Ingress 
   it (4 of 4). Three small differences had no warning, and they're easy to test for.
 date: '2026-12-10'
 author: Abhimanyu Bajaj
+read_next: kubernetes-1-38-upgrade-checks-rc-1-vs-1-37
 tags:
 - kubernetes
 - gateway-api
@@ -49,8 +50,6 @@ so they're worth one test each before you cut over.
   preflight answered `200` instead of `204`, with the same allowed origin.
 - **Setup:** Ingress NGINX **controller-v1.15.1**, Envoy Gateway **v1.10.0**, ingress2gateway **v1.2.0** with default
   flags, a kind cluster (Kubernetes v1.34.0), 2 runs with identical results. Plain HTTP only.
-
-New to this? Here's a one-minute explainer first: **[Ingress NGINX retired: what replaces it? (YouTube Short)](https://youtube.com/shorts/xMaYhKjxX-4)**.
 
 ## Before you migrate: four checks from this lab
 

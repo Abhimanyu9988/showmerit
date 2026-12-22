@@ -4,6 +4,7 @@ question: What is AI?
 answer: AI (artificial intelligence) means a computer doing jobs that usually need a smart brain. Many AI systems learn from lots of examples, then use what they learned on new things.
 description: 'What is AI? A computer doing jobs that usually need a smart brain, like catching spam in Gmail. How it learns, how chatbots work, and why to double-check.'
 date: '2026-12-13'
+updated: '2026-12-18'
 video: 1fbGZGWB9Rg
 video_title: What is AI? Explained Simply
 video_date: '2026-12-11'
