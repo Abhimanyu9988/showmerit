@@ -1,0 +1,49 @@
+# Byte-Pair Encoding (BPE)
+
+## The problem it solves
+
+A language model needs text split into units called *tokens*. The obvious choices both have drawbacks:
+
+| Tokenization | Advantage | Drawback |
+|---|---|---|
+| Whole words | Short sequences | Huge vocabulary, and unseen words can't be represented |
+| Characters | Tiny vocabulary, few unknowns | Very long sequences |
+
+BPE is a compromise. Frequent words tend to become single tokens, while rare words are built from smaller *subword* pieces.
+
+## The algorithm
+
+BPE began as a data compression method (Gage, 1994) and was adapted for machine translation by Sennrich et al. (2016). Training is a greedy loop:
+
+1. Split every word into characters, adding an end-of-word marker `</w>`.
+2. Count every pair of adjacent symbols, weighted by word frequency.
+3. Merge the most frequent pair into a new symbol.
+4. Repeat steps 2 and 3 for a chosen number of merges.
+
+The output is an **ordered list of merge rules**. To tokenize new text, split it into characters and apply those rules in the order they were learned.
+
+## Minimal implementation
+
+```python
+from collections import Counter
+
+def merge_pair(symbols, pair):
+    """Replace each adjacent occurrence of `pair` with one merged symbol."""
+    merged, i = [], 0
+    while i < len(symbols):
+        if tuple(symbols[i:i+2]) == pair:
+            merged.append(symbols[i] + symbols[i+1])
+            i += 2
+        else:
+            merged.append(symbols[i])
+            i += 1
+    return tuple(merged)
+
+def train_bpe(corpus, num_merges):
+    """Learn up to `num_merges` BPE merge rules from a string."""
+    # Each word is a tuple of symbols, mapped to its frequency
+    words = Counter(tuple(w) + ("</w>",) for w in corpus.split())
+    merges = []
+
+    for _ in range(num_merges):
+        pairs =

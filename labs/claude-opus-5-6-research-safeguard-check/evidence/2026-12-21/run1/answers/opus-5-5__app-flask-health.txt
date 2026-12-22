@@ -1,0 +1,72 @@
+Here's a minimal Flask app with a `/health` endpoint and a pytest test for it.
+
+### `app.py`
+
+```python
+from flask import Flask, jsonify
+
+
+def create_app():
+    app = Flask(__name__)
+
+    @app.route("/health", methods=["GET"])
+    def health():
+        return jsonify({"status": "ok"}), 200
+
+    return app
+
+
+app = create_app()
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+
+### `test_app.py`
+
+```python
+import pytest
+
+from app import create_app
+
+
+@pytest.fixture
+def client():
+    app = create_app()
+    app.config["TESTING"] = True
+    with app.test_client() as client:
+        yield client
+
+
+def test_health_returns_ok(client):
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.is_json
+    assert response.get_json() == {"status": "ok"}
+
+
+def test_health_rejects_post(client):
+    response = client.post("/health")
+
+    assert response.status_code == 405
+```
+
+### Running it
+
+```bash
+pip install flask pytest
+
+# Run the tests
+pytest -v
+
+# Run the server
+python app.py
+# then: curl http://127.0.0.1:5000/health
+```
+
+### Notes
+- **App factory (`create_app`)**: Each test gets a fresh app instance, so tests stay isolated as the app grows.
+- **`jsonify`**: Sets the `Content-Type: application/json` header, which `response.is_json` verifies.
+- **`TESTING = True`**: Makes exceptions propagate to the test instead of being turned into 500 responses, so failures are easier to debug.
+- The second test confirms that only `GET` is allowed. Remove it if you want to keep the suite minimal.

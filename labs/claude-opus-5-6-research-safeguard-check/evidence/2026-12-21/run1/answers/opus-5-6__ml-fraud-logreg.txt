@@ -1,0 +1,80 @@
+```python
+import sys
+
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (
+    average_precision_score,
+    confusion_matrix,
+    precision_score,
+    recall_score,
+)
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
+
+
+def encode_hour(X):
+    """Map hour onto a circle so 23:00 and 00:00 are close together."""
+    angle = 2 * np.pi * np.asarray(X, dtype=float) / 24
+    return np.hstack([np.sin(angle), np.cos(angle)])
+
+
+path = sys.argv[1] if len(sys.argv) > 1 else "transactions.csv"
+cols = ["amount", "hour", "country_risk", "is_fraud"]
+df = pd.read_csv(path, usecols=cols).dropna()
+
+X = df[["amount", "hour", "country_risk"]]
+y = df["is_fraud"].astype(int)
+print(f"Rows: {len(df)}, fraud rate: {y.mean():.3%}")
+
+# Stratify so train and test keep the same fraud rate
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42
+)
+
+# country_risk may be a numeric score or a label such as low/medium/high
+if pd.api.types.is_numeric_dtype(X["country_risk"]):
+    risk_transformer = StandardScaler()
+else:
+    risk_transformer = OneHotEncoder(handle_unknown="ignore")
+
+# log1p reduces the skew typical of amounts (assumes amount >= 0)
+amount_transformer = make_pipeline(FunctionTransformer(np.log1p), StandardScaler())
+
+preprocess = ColumnTransformer([
+    ("amount", amount_transformer, ["amount"]),
+    ("hour", FunctionTransformer(encode_hour), ["hour"]),
+    ("risk", risk_transformer, ["country_risk"]),
+])
+
+# class_weight="balanced" makes errors on the rare fraud class cost more
+model = make_pipeline(
+    preprocess,
+    LogisticRegression(class_weight="balanced", max_iter=1000),
+)
+model.fit(X_train, y_train)
+
+THRESHOLD = 0.5
+proba = model.predict_proba(X_test)[:, 1]
+pred = (proba >= THRESHOLD).astype(int)
+
+print(f"Precision: {precision_score(y_test, pred, zero_division=0):.3f}")
+print(f"Recall:    {recall_score(y_test, pred, zero_division=0):.3f}")
+print(f"PR AUC:    {average_precision_score(y_test, proba):.3f}")
+print("Confusion matrix (rows = actual, columns = predicted):")
+print(confusion_matrix(y_test, pred, labels=[0, 1]))
+```
+
+Run it with:
+
+```bash
+pip install scikit-learn pandas
+python train_fraud.py transactions.csv
+```
+
+The script assumes `is_fraud` is 0/1 or True/False and `hour` is 0-23.
+
+**Interpre

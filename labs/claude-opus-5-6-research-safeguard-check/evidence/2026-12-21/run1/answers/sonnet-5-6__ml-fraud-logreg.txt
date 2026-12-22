@@ -1,0 +1,66 @@
+This script uses `class_weight="balanced"` to handle the imbalance, so mistakes on the rare fraud cases are penalized more heavily.
+
+```python
+import sys
+
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (average_precision_score, classification_report,
+                             confusion_matrix, precision_score, recall_score)
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import FunctionTransformer, StandardScaler
+
+
+def encode_hour(X):
+    """Encode hour cyclically, so that 23:00 is close to 00:00."""
+    radians = 2 * np.pi * np.asarray(X, dtype=float) / 24
+    return np.hstack([np.sin(radians), np.cos(radians)])
+
+
+def main(path):
+    features = ["amount", "hour", "country_risk"]
+    df = pd.read_csv(path).dropna(subset=features + ["is_fraud"])
+    X, y = df[features], df["is_fraud"].astype(int)
+    print(f"Rows: {len(df)}, fraud rate: {y.mean():.3%}")
+
+    # Stratify to keep the same fraud rate in both splits
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, stratify=y, random_state=42
+    )
+
+    preprocess = ColumnTransformer([
+        # log1p reduces the skew in amounts (assumes amount >= 0)
+        ("amount", Pipeline([
+            ("log", FunctionTransformer(np.log1p)),
+            ("scale", StandardScaler()),
+        ]), ["amount"]),
+        ("hour", FunctionTransformer(encode_hour), ["hour"]),
+        ("risk", StandardScaler(), ["country_risk"]),
+    ])
+
+    model = Pipeline([
+        ("preprocess", preprocess),
+        ("classifier", LogisticRegression(class_weight="balanced", max_iter=1000)),
+    ])
+    model.fit(X_train, y_train)
+
+    y_pred = model.predict(X_test)
+    y_prob = model.predict_proba(X_test)[:, 1]
+
+    print(f"\nPrecision: {precision_score(y_test, y_pred, zero_division=0):.3f}")
+    print(f"Recall:    {recall_score(y_test, y_pred):.3f}")
+    print(f"PR AUC:    {average_precision_score(y_test, y_prob):.3f}")
+    print("\nConfusion matrix (rows = actual, columns = predicted):")
+    print(confusion_matrix(y_test, y_pred))
+    print()
+    print(classification_report(y_test, y_pred, digits=3, zero_division=0))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "transactions.csv")
+```
+
+Run it with `python

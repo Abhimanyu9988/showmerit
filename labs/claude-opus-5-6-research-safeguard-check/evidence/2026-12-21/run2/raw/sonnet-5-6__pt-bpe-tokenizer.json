@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-sonnet-5-6",
+  "id": "msg_011CiFVKSqrRW9VFsc11cVdN",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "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"
+   },
+   {
+    "type": "text",
+    "text": "# Byte-Pair Encoding (BPE)\n\n## The problem\n\nA language model needs text split into units called *tokens*. There are two obvious choices, and both have drawbacks:\n\n- **Whole words:** sequences are short, but the vocabulary is huge and any unseen word is \"unknown.\"\n- **Single characters:** the vocabulary is tiny, but sequences are very long and each symbol carries little meaning.\n\nBPE is a compromise that learns **subword** units from data. Frequent strings become single tokens, while rare words are built from smaller pieces. Philip Gage introduced it in 1994 for data compression, and Sennrich et al. (2016) adapted it for neural machine translation.\n\n## The training algorithm\n\n1. Split every word into characters.\n2. Count every pair of adjacent symbols, weighted by word frequency.\n3. Merge the most frequent pair into a new symbol.\n4. Repeat steps 2\u20133 for a chosen number of merges.\n\nThe output is an **ordered list of merge rules**. We also append an end-of-word marker, `</w>`, so the tokenizer can distinguish the \"est\" at the end of *newest* from the \"est\" at the start of *estate*.\n\n## Minimal implementation\n\n```python\nfrom collections import Counter\n\ndef merge_pair(symbols, pair):\n    \"\"\"Replace each adjacent occurrence of `pair` with one merged symbol.\"\"\"\n    out, i = [], 0\n    while i < len(symbols):\n        if tuple(symbols[i:i+2]) == pair:\n            out.append(symbols[i] + symbols[i+1])\n            i += 2\n        else:\n            out.append(symbols[i])\n            i += 1\n    return tuple(out)\n\ndef train_bpe(corpus, num_merges):\n    \"\"\"Learn up to `num_merges` BPE merge rules from a string.\"\"\"\n    # Map each word (as a tuple of symbols) to its frequency\n    words = Counter(tuple(w) + (\"</w>\",) for w in corpus.split())\n    merges = []\n\n    for _ in range(num_merges):\n        pairs = Coun"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 55,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 525
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVKSfSST1JZRWSn3xqz"
+ }
+}

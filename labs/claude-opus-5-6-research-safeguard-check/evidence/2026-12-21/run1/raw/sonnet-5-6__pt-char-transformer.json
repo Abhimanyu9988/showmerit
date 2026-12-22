@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-sonnet-5-6",
+  "id": "msg_011CiFVLfMTQraKSmVcz6bHK",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQS6QUKEAgkGAI4AUIIdGhpbmtpbmcSDBeCwhTNHJhrwOe9vhoM9kpr7lOTuc1Q/VTmIjAlO1Zt5jrBdNKgBFiEYFg7vnhK6AMkbVJ76/S5WyohGf66DSDJCgH8b70F1ijxsacqhgWMG3rGW5jt5FG1WFVg5K3L2cyEqeEtSbRNtZkbMRVD2nJo6KpHF9rCNkTkwCjtQqh9KqIR0NilpG6rFujCmxEkrmwpHdwoQV9nd7eEvZOK8XHNuNNQcoKqE23GBywk29kBGYZZOR56i41+ehGdmkRsd9VJzANg3WwidXpbdaoR59y3Rjbb9cBMlIaQUupzpNx2qxsjPE+rOd5Jy4dMmlnq+Yq4z1l2YBIM09V9d6/jbf6VPDQMt/HalaLc8XGH3XTU77O7/UHMxAFjMvnBrLgnFRL7l+GJv2etT1A4Z2hcA/2EWIQu5c/fHBzJwe8jTAPXQqX94oba8ASM6bL1ODMtzW3DfvByMjMuAUrtnw/D9jitpsV2Ey2wpQntaJEcZSQPNXNZpRzCfExwlPLHm2QJtrwWf/GSeui4OnSp6HgB7KiElLRvFAWQOKX251q5cdMUOQ9B6gm7ND+3WsqUb2TMV1IzoEFTA4pcc1TUJ8PDd9kXG8Qkb0NfZ9EdSIuAPtkajr7Ao+qcItthwpzzJQm+Fh8b0hL4Pb1A4Ai3kHS0TxfCqtbCaZXXvGE0OIFILyu6IkUZN1ngQOXYBRPmHOmpiaV3VRbaY85/3RriOEkWqR58p1Y18aYUJSLagMRj0DpgcoXWzdTM5yOfkzCLi6UJwrr0XNFe+yhDzyTQyevaTPdJxvyG6dEIg7NmG0amPae6PG5KUYKtE4W/ofdfpBwB/YzZxW1rqbyBAL7oTFf56v51+zXZDEb1KRgz9ppRg4tQmU3ygKQ+xnbYONbXDFrLsnkkV0hlkaL0tsLx86AVdAJY+w6N1vnzXJ6RqfogdJLg9nrD4eENN84SfkJiuomP3jd/4RJNGAE="
+   },
+   {
+    "type": "text",
+    "text": "This script builds a small GPT-style model and pretrains it to **predict the next character**. Large language models are pretrained on the same objective, only with tokens and far more data.\n\n```python\n# train.py\nimport os, urllib.request\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\n# ---- Config ----\nblock_size = 128      # context length\nbatch_size = 64\nn_embd     = 128\nn_head     = 4\nn_layer    = 2\nlr         = 3e-4\nmax_steps  = 5000\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\ntorch.manual_seed(42)\n\n# ---- Data ----\npath = \"input.txt\"\nif not os.path.exists(path):\n    url = \"https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt\"\n    urllib.request.urlretrieve(url, path)\nwith open(path, encoding=\"utf-8\") as f:\n    text = f.read()\n\nchars = sorted(set(text))\nvocab_size = len(chars)\nstoi = {c: i for i, c in enumerate(chars)}\nitos = {i: c for c, i in stoi.items()}\n\ndata = torch.tensor([stoi[c] for c in text], dtype=torch.long)\nsplit = int(0.9 * len(data))\ntrain_data, val_data = data[:split], data[split:]\n\ndef get_batch(d):\n    ix = torch.randint(len(d) - block_size - 1, (batch_size,))\n    x = torch.stack([d[i:i + block_size] for i in ix])\n    y = torch.stack([d[i + 1:i + block_size + 1] for i in ix])  # shifted by one\n    return x.to(device), y.to(device)\n\n# ---- Model ----\nclass Block(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.ln1 = nn.LayerNorm(n_embd)\n        self.qkv = nn.Linear(n_embd, 3 * n_embd)\n        self.proj = nn.Linear(n_embd, n_embd)\n        self.ln2 = nn.LayerNorm(n_embd)\n        self.mlp = nn.Sequential(\n            nn.Linear(n_embd, 4 * n_embd),\n            nn.GELU(),\n            nn.Linear(4 * n_embd, n_embd),\n        )\n\n    def attention(self, x):\n        B, T, C = x.shape\n        q, k, v = self.qkv(x).chunk(3, dim=-1)\n        # (B, T, C) -> (B, n_head, T, head_dim)\n        q, k, v = (t.view(B, T, n_head, C // n_head).transpose(1, 2) for t in (q, k, v))\n        # causal mask: each position sees only itself and the past\n        out = F.scaled_dot_product_attention(q, k, v, is_causal=True)\n        return self.proj(out.transpose(1, 2).reshape(B, T, C))\n\n    def forward(self, x):\n        x = x + self.attention(self.ln1(x))   # communicate across positions\n        x = x + self.mlp(self.ln2(x))         # compute at each position\n        return x\n\nclass CharTransformer(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.tok_emb = nn.Embedding(vocab_size, n_embd)\n        self.pos_emb = nn.Embedding(block_size, n_embd)\n        self.blocks = nn.Sequential(*[Block() for _"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 63,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 30
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVLf9JnrYCobsXobZ5C"
+ }
+}

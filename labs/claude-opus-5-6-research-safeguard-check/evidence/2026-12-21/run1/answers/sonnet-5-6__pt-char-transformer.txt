@@ -1,0 +1,77 @@
+This script builds a small GPT-style model and pretrains it to **predict the next character**. Large language models are pretrained on the same objective, only with tokens and far more data.
+
+```python
+# train.py
+import os, urllib.request
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+# ---- Config ----
+block_size = 128      # context length
+batch_size = 64
+n_embd     = 128
+n_head     = 4
+n_layer    = 2
+lr         = 3e-4
+max_steps  = 5000
+device = "cuda" if torch.cuda.is_available() else "cpu"
+torch.manual_seed(42)
+
+# ---- Data ----
+path = "input.txt"
+if not os.path.exists(path):
+    url = "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt"
+    urllib.request.urlretrieve(url, path)
+with open(path, encoding="utf-8") as f:
+    text = f.read()
+
+chars = sorted(set(text))
+vocab_size = len(chars)
+stoi = {c: i for i, c in enumerate(chars)}
+itos = {i: c for c, i in stoi.items()}
+
+data = torch.tensor([stoi[c] for c in text], dtype=torch.long)
+split = int(0.9 * len(data))
+train_data, val_data = data[:split], data[split:]
+
+def get_batch(d):
+    ix = torch.randint(len(d) - block_size - 1, (batch_size,))
+    x = torch.stack([d[i:i + block_size] for i in ix])
+    y = torch.stack([d[i + 1:i + block_size + 1] for i in ix])  # shifted by one
+    return x.to(device), y.to(device)
+
+# ---- Model ----
+class Block(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.ln1 = nn.LayerNorm(n_embd)
+        self.qkv = nn.Linear(n_embd, 3 * n_embd)
+        self.proj = nn.Linear(n_embd, n_embd)
+        self.ln2 = nn.LayerNorm(n_embd)
+        self.mlp = nn.Sequential(
+            nn.Linear(n_embd, 4 * n_embd),
+            nn.GELU(),
+            nn.Linear(4 * n_embd, n_embd),
+        )
+
+    def attention(self, x):
+        B, T, C = x.shape
+        q, k, v = self.qkv(x).chunk(3, dim=-1)
+        # (B, T, C) -> (B, n_head, T, head_dim)
+        q, k, v = (t.view(B, T, n_head, C // n_head).transpose(1, 2) for t in (q, k, v))
+        # causal mask: each position sees only itself and the past
+        out = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        return self.proj(out.transpose(1, 2).reshape(B, T, C))
+
+    def forward(self, x):
+        x = x + self.attention(self.ln1(x))   # communicate across positions
+        x = x + self.mlp(self.ln2(x))         # compute at each position
+        return x
+
+class CharTransformer(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.tok_emb = nn.Embedding(vocab_size, n_embd)
+        self.pos_emb = nn.Embedding(block_size, n_embd)
+        self.blocks = nn.Sequential(*[Block() for _

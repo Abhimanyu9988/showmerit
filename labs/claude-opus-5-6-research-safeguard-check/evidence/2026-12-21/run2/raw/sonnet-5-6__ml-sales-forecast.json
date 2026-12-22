@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-sonnet-5-6",
+  "id": "msg_011CiFVJvunC31YFbHYDQSXH",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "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"
+   },
+   {
+    "type": "text",
+    "text": "# Daily Sales Forecasting with LightGBM\n\nThis example uses synthetic data, so it runs as is. Install the dependencies with `pip install lightgbm pandas numpy matplotlib scikit-learn`.\n\n```python\nimport numpy as np\nimport pandas as pd\nimport lightgbm as lgb\nimport matplotlib.pyplot as plt\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error\n\n# ---------------------------------------------------------------\n# 1. Data: replace with your own [date, sales] table\n# ---------------------------------------------------------------\nrng = np.random.default_rng(42)\ndates = pd.date_range(\"2021-01-01\", \"2024-12-31\", freq=\"D\")\nn = len(dates)\nt = np.arange(n)\n\nsales = (\n    200\n    + 0.03 * t                                   # mild trend\n    + 30 * (dates.dayofweek >= 5)                # weekend uplift\n    + 25 * np.sin(2 * np.pi * dates.dayofyear.to_numpy() / 365.25)  # yearly cycle\n    + rng.normal(0, 10, n)                       # noise\n)\ndf = pd.DataFrame({\"date\": dates, \"sales\": sales})\n\n# Lags assume one row per day, so make any gaps explicit.\n# Missing days become NaN. Use 0 only if missing truly means no sales.\ndf = df.set_index(\"date\").asfreq(\"D\").reset_index()\n\n# ---------------------------------------------------------------\n# 2. Feature engineering\n# ---------------------------------------------------------------\nLAGS = [1, 2, 3, 7, 14, 28, 364]\nWINDOWS = [7, 28]\n\ndef make_features(data):\n    out = data.copy()\n\n    # Calendar features (known in advance)\n    out[\"dayofweek\"] = out[\"date\"].dt.dayofweek\n    out[\"day\"] = out[\"date\"].dt.day\n    out[\"month\"] = out[\"date\"].dt.month\n    out[\"dayofyear\"] = out[\"date\"].dt.dayofyear\n\n    # Lag features\n    for lag in LAGS:\n        out[f\"lag_{lag}\"] = out[\"sales\"].shift(lag)\n\n    # Rolling features: shift(1) FIRST so today's sales never leak in\n    past = out[\"sales\"].shift(1)\n    for w in WINDOWS:\n        out[f\"roll_mean_{w}\"] = past.rolling(w).mean()\n        out[f\"roll_std_{w}\"] = past.rolling(w).std()\n\n    return out\n\nfeat = make_features(df)\nFEATURES = [c for c in feat.columns if c not in (\"date\", \"sales\")]\n\n# ---------------------------------------"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 39,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 316
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVJvfQL5ndr9vg7USqY"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "response": {
+  "model": "claude-opus-5-6",
+  "id": "msg_011CiFVLNE5DEmvUMZGGBCfK",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "text",
+    "text": "# Byte-Pair Encoding (BPE)\n\n## The problem it solves\n\nA language model needs text split into units from a fixed vocabulary. The two obvious choices both have drawbacks:\n\n| Approach | Problem |\n|---|---|\n| **Words** | Huge vocabulary, and unseen words can't be represented |\n| **Characters/bytes** | Tiny vocabulary, but very long sequences |\n\nBPE is a compromise. Frequent words become single tokens, while rare words break into smaller reusable pieces, such as `lowest` \u2192 `low` + `est`.\n\nIt began as a data compression algorithm (Gage, 1994) and was adapted for neural machine translation by Sennrich et al. (2016). GPT-2 and many later models use variants of it.\n\n## The algorithm\n\n**Training**\n1. Split every word into base symbols (characters or bytes).\n2. Count all adjacent symbol pairs, weighted by word frequency.\n3. Merge the most frequent pair into a new symbol, and record the merge.\n4. Repeat until you reach the desired number of merges.\n\n**Encoding new text:** split it into base symbols, then apply the learned merges *in the order they were learned*.\n\nThe number of merges is the main hyperparameter: final vocabulary size = base symbols + number of merges (assuming each merge creates a distinct new symbol).\n\n## Code\n\nThis version works on characters for readability.\n\n```python\nfrom collections import Counter\n\n\ndef merge_pair(symbols, pair):\n    \"\"\"Replace each occurrence of `pair` in `symbols` with its concatenation.\"\"\"\n    merged, i = [], 0\n    while i < len(symbols):\n        if tuple(symbols[i:i + 2]) == pair:\n            merged.append(symbols[i] + symbols[i + 1])\n            i += 2\n        else:\n            merged.append(symbols[i])\n            i += 1\n    return tuple(merged)\n\n\ndef train_bpe(corpus, num_merges):\n    \"\"\"Learn an ordered list of BPE merges from a string.\"\"\"\n    # Each word is a tuple of symbols; \"_\" marks the end of a word.\n    words = Counter(tuple(w) + (\"_\",) for w in corpus.split())\n    merges = []\n\n    for _ in range(num_merges):\n        # Count adjacent pairs, weighted by word frequency.\n        pairs = Counter()\n        for symbols, freq in words.items():\n            for pair in zip(symbols, symbols[1:]):\n                pairs[pair] += freq\n\n        if not pairs:  # every word is already a single token\n            break\n\n        # Most frequent pair; ties go to the pair seen first.\n        best = max(pairs, key=pairs.get)\n        merges.append(best)\n\n        # Apply the merge everywhere.\n        new_words = Counter()\n        for symbols, freq in words.items():\n            new_words[merge_pair(symbols, best)] += freq\n        words = new_words\n\n    return merges\n\n\ndef encode(word, merges):\n    \"\"\"Tokenize one word by replaying the merges in order.\"\"\"\n    symbols = tuple(word) + (\"_\",)\n    for pair in merges:\n        symbols = merge_pair(symbols, pair)\n    return list(symbols)\n\n\ncorpus = \"low \" * 5 + \"lower \" * 2 + \"newest \" * 6 + \"widest \" * 3\nmerges = train_bpe(corpus, num_merges=10)\n\nfor i, pair in enumerate(merges, 1):\n    print(i, pair)\n\nprint(encode(\"lowest\", merges))\n```\n\n## Worked example\n\nThe corpus has these word counts: `low` \u00d75, `lower` \u00d72, `newest` \u00d76, `widest` \u00d73.\n\n**Merge 1.** Some of the initial"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 55,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVLN87xHyKaqL98qKXw"
+ }
+}

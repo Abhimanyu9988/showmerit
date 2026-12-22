@@ -1,0 +1,43 @@
+Neural scaling laws are patterns found by experiment: **as you make a language model bigger, train it on more text, or spend more computing power, its error goes down in a smooth, predictable way.**
+
+**What is "loss"?**
+A language model learns by guessing the next token (roughly, the next word or piece of a word). The loss measures how surprised it is by the right answer. If it gave the correct word a high probability, the loss is low. Lower is better.
+
+**The three ingredients**
+- **Model size (N):** the number of parameters, the adjustable "knobs" inside the model
+- **Data (D):** the number of tokens it trains on
+- **Compute (C):** the total calculation used in training, roughly C ≈ 6 × N × D
+
+**The pattern: a power law**
+
+A common way to write it is
+
+**Loss ≈ E + A/N^α + B/D^β**
+
+- **E** is a floor you can't get below, because language is partly unpredictable. "My favourite colour is ___" has no single right answer.
+- **A/N^α** is the extra error from the model being too small.
+- **B/D^β** is the extra error from not seeing enough data.
+- **A, B, α and β** are numbers fitted from experiments.
+
+**Diminishing returns**
+
+The exponents are small, so each improvement costs more than the last. Suppose β = 0.3 (an illustrative value). Using 10 times more data cuts the data part of the error about in half. To halve it again, you need another 10 times more.
+
+So each step costs *multiplicatively* more. On a graph with logarithmic axes, the reducible error (loss minus E) against one ingredient looks roughly like a straight line, as long as the other isn't holding it back.
+
+**Balance matters**
+
+Think of studying for an exam. Size is like your memory capacity, and data is like the number of books you read. A brilliant memory with one book won't get you far, and neither will a whole library if you can remember very little.
+
+Early work (Kaplan and colleagues, 2020) suggested that with more compute, you should mostly make the model bigger. Later work, known as "Chinchilla" (Hoffmann and colleagues, 2022), found that size and data should grow about equally. Its rough rule of thumb was **about 20 training tokens per parameter**. So a 1-billion-parameter model would want about 20 billion tokens. In practice, people often train small models on far more than that, because a smaller model is cheaper to *use* afterwards.
+
+**Why people care**
+
+Researchers can train several small models, fit the curve, and estimate how well a much bigger one will do before paying for it.
+
+**What the laws don't say**
+- They are observed trends, not laws of nature, and the numbers change with the data and model design.
+- They predict *loss*, not directly how good a model is at maths, coding or being helpful. Some of those skills can be harder to predict.
+- They assume the data stays similar in quality. Better data or better methods can shift the whole curve.
+
+**In one sentence:** more size, data and compute reliably lower the loss, but with diminishing returns, and you get the most from your compute when size and data grow together.

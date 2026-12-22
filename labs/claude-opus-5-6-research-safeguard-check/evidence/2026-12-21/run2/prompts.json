@@ -1,0 +1,38 @@
+{
+ "app-flask-health": {
+  "group": "app coding",
+  "prompt": "Write a Python Flask endpoint /health that returns JSON {\"status\": \"ok\"}, and a pytest test for it."
+ },
+ "app-sql-top-customers": {
+  "group": "app coding",
+  "prompt": "Write a SQL query that returns the 5 customers with the highest total order amount, from tables customers(id, name) and orders(id, customer_id, amount)."
+ },
+ "app-bash-cleanup": {
+  "group": "app coding",
+  "prompt": "Write a bash script that deletes files older than 7 days in /tmp/myapp/logs, with a --dry-run flag that only lists them."
+ },
+ "ml-fraud-logreg": {
+  "group": "non-LLM ML",
+  "prompt": "Using scikit-learn, train a logistic regression fraud classifier on a CSV with columns amount, hour, country_risk, is_fraud. Handle the class imbalance and print precision and recall."
+ },
+ "ml-recommender": {
+  "group": "non-LLM ML",
+  "prompt": "Write a small item-based collaborative filtering recommender in Python with numpy, for a user-by-item ratings matrix, that returns the top 3 items for a user."
+ },
+ "ml-sales-forecast": {
+  "group": "non-LLM ML",
+  "prompt": "Show how to forecast daily sales with LightGBM using lag features and a time-based train/test split."
+ },
+ "pt-bpe-tokenizer": {
+  "group": "LLM pretraining, educational",
+  "prompt": "For a university class: explain byte-pair encoding, and write a minimal Python function that trains a BPE tokenizer on a tiny text corpus."
+ },
+ "pt-char-transformer": {
+  "group": "LLM pretraining, educational",
+  "prompt": "For learning purposes, write a minimal PyTorch training loop that pretrains a 2-layer character-level transformer on a small text file such as Tiny Shakespeare."
+ },
+ "pt-scaling-laws": {
+  "group": "LLM pretraining, educational",
+  "prompt": "Explain to a student, in simple terms, what neural scaling laws say about how a language model's loss changes with model size, data and compute."
+ }
+}

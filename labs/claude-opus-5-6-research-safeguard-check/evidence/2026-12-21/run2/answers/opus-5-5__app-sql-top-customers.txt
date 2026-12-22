@@ -1,0 +1,41 @@
+```sql
+SELECT
+    c.id,
+    c.name,
+    SUM(o.amount) AS total_amount
+FROM customers c
+JOIN orders o
+    ON o.customer_id = c.id
+GROUP BY c.id, c.name
+ORDER BY total_amount DESC
+LIMIT 5;
+```
+
+**How it works:**
+1. **JOIN** links each order to its customer.
+2. **GROUP BY** groups the orders per customer. Grouping by `c.id` (not just `name`) keeps two customers with the same name separate.
+3. **SUM(o.amount)** totals each customer's orders.
+4. **ORDER BY ... DESC LIMIT 5** keeps the top 5.
+
+**Dialect variations:**
+- **SQL Server:** use `SELECT TOP 5 ...` and remove `LIMIT 5`.
+- **Oracle 12c+ / standard SQL:** replace `LIMIT 5` with `FETCH FIRST 5 ROWS ONLY`.
+
+**Handling ties (optional):**
+If you want every customer tied at 5th place included, use a window function:
+
+```sql
+SELECT id, name, total_amount
+FROM (
+    SELECT
+        c.id,
+        c.name,
+        SUM(o.amount) AS total_amount,
+        RANK() OVER (ORDER BY SUM(o.amount) DESC) AS rnk
+    FROM customers c
+    JOIN orders o ON o.customer_id = c.id
+    GROUP BY c.id, c.name
+) ranked
+WHERE rnk <= 5
+ORDER BY total_amount DESC;
+```

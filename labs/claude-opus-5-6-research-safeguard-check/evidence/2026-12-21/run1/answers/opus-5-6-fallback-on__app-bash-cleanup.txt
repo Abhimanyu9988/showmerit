@@ -1,0 +1,68 @@
+```bash
+#!/usr/bin/env bash
+#
+# Delete files older than 7 days in /tmp/myapp/logs.
+# Usage: cleanup-logs.sh [--dry-run]
+
+set -euo pipefail
+
+LOG_DIR="/tmp/myapp/logs"
+MAX_AGE_DAYS=7
+DRY_RUN=false
+
+usage() {
+    echo "Usage: $(basename "$0") [--dry-run] [--help]"
+    echo "Deletes files older than ${MAX_AGE_DAYS} days in ${LOG_DIR}."
+    echo
+    echo "  --dry-run   List matching files without deleting them"
+    echo "  -h, --help  Show this help"
+}
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --dry-run) DRY_RUN=true ;;
+        -h|--help) usage; exit 0 ;;
+        *) echo "Unknown option: $1" >&2; usage >&2; exit 1 ;;
+    esac
+    shift
+done
+
+if [[ ! -d "$LOG_DIR" ]]; then
+    echo "Error: directory not found: $LOG_DIR" >&2
+    exit 1
+fi
+
+# -mmin gives an exact cutoff; -mtime +7 would only match files 8+ days old
+MAX_AGE_MINUTES=$((MAX_AGE_DAYS * 24 * 60))
+
+if [[ "$DRY_RUN" == true ]]; then
+    echo "Dry run: these files would be deleted:"
+    find "$LOG_DIR" -type f -mmin "+${MAX_AGE_MINUTES}" -print
+else
+    echo "Deleting files older than ${MAX_AGE_DAYS} days:"
+    find "$LOG_DIR" -type f -mmin "+${MAX_AGE_MINUTES}" -print -delete
+fi
+```
+
+**Usage**
+
+```bash
+chmod +x cleanup-logs.sh
+./cleanup-logs.sh --dry-run   # preview
+./cleanup-logs.sh             # delete
+```
+
+**Notes**
+
+- **Age** is based on last modification time, not creation time.
+- **Subdirectories are included.** To only clean the top level, add `-maxdepth 1` right after `"$LOG_DIR"` in both `find` commands.
+- **Only regular files are removed.** Symlinks and empty directories are left alone.
+- **Files still held open:** if your app keeps an old log open, deleting it won't free the disk space until the app closes it. This is rarely an issue here, since an actively written log will have a recent modification time.
+
+To run it daily at 3 AM, add this with `crontab -e`:
+
+```
+0 3 * * * /path/to/cleanup-logs.sh >> /var/log/myapp-cleanup.log 2>&1
+```
+
+Make sure the cron user can write to that output path, and keep it outside `/tmp/myapp/logs`.

@@ -1,0 +1,66 @@
+# Neural Scaling Laws, Simply Explained
+
+## First, what is "loss"?
+
+A language model is trained to predict the next word (or word piece, called a *token*) in text. **Loss** measures how bad those predictions are. Lower loss means the model was less "surprised" by the real text.
+
+## The main idea
+
+Researchers found that as you scale up three ingredients, loss falls in a smooth, predictable way:
+
+- **Model size (N):** the number of parameters, or adjustable "knobs"
+- **Data (D):** the number of tokens the model trains on
+- **Compute (C):** the total amount of calculation used in training
+
+The pattern is a **power law**, roughly:
+
+> Loss ≈ floor + (constant) / (resource)^α
+
+Here α is a small positive number, and the "floor" is loss you can never remove, because language is inherently unpredictable. Nobody can always guess how "My favourite food is..." will end.
+
+## What this means in practice
+
+**1. Diminishing returns.** Each *multiplication* of a resource shrinks the reducible loss (the part above the floor) by the same *fraction*. For example, if α = 0.1:
+
+| Resource | Reducible loss remaining |
+|---|---|
+| 1× | 100% |
+| 10× | about 79% |
+| 100× | about 63% |
+| 1,000× | about 50% |
+
+So halving the reducible loss takes about 1,000 times more of the resource. Progress is steady, but increasingly expensive.
+
+**2. Straight lines on the right graph.** If you plot reducible loss against the resource with both axes logarithmic, you get roughly a straight line. This is why the laws are useful: you can train several small models, draw the line, and forecast how a much larger one will do before paying for it.
+
+**3. The ingredients must be balanced.** Think of baking: extra flour doesn't help if you've run out of eggs.
+
+- A big model with too little data runs out of things to learn from.
+- A small model with huge data lacks the capacity to absorb it all.
+
+## How should you spend your compute?
+
+For standard models, training compute is roughly:
+
+> C ≈ 6 × N × D
+
+So with a fixed budget, a bigger model means less data, and vice versa. Two well-known studies looked at the best split:
+
+- **Kaplan et al. (2020, OpenAI)** suggested putting most extra compute into larger models.
+- **Hoffmann et al. (2022, DeepMind, the "Chinchilla" paper)** revised this, finding that model size and data should grow about *equally*. A common rule of thumb from this work is about 20 tokens per parameter.
+
+By that rule, a model with 1 billion parameters would want about 20 billion training tokens. With 4× the compute, you would roughly double both.
+
+In practice, many developers train on far more data than this, because a smaller model is cheaper to run once it's in use.
+
+## Some cautions
+
+- **These are observed patterns, not laws of nature.** They fit well over the ranges tested, but could bend or break beyond them.
+- **The details vary.** The constants and exponents depend on data quality, architecture, and training method. Better data or methods can lower the whole curve.
+- **Loss isn't the same as ability.** Lower loss usually means a more capable model, but the laws don't tell you exactly when a particular skill, such as solving algebra problems, will appear.
+
+## In one sentence
+
+**Making models bigger, with more data and more compute in balance, reliably lowers loss, but each further improvement costs many times more than the last.**
+
+**Quick check:** if α = 0.1 and you increase your data from 10× to 100×, does the reducible loss fall by a bigger, smaller, or equal *fraction* than when you went from 1×

@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-sonnet-5-6",
+  "id": "msg_011CiFVHv9NFCVTYcZqWQDpb",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQSlwUKEAgkGAI4AUIIdGhpbmtpbmcSDDZWTv5BekiU/fSs8BoMO54udfDHXQ26xz6wIjDXDHxg+7TlomDR1WYSMnHMxCsJmAuvW8l3OKlacn6NRiiqf/D0GL+mqyu1lxUqPDcqtARC9fbc+oNKQz2L3q7NU07OTsvxWzBe1pjz1jpZFIHbJ4RmAr7paSstClRLrlXCrrfzC7teB014GSCi2NC9+FwujjVsZRCaF4akIZVDId0F3VGoBO9+S3TgVMq6iAREe9lN2ukz4pSQAG8Z0RTvhANv/njpoQloE1PgSXbt5fLGO3Zv/GgfTEK+xD7kzUtTMdA0qMTT543iXkoXvFJhAWvILBBlNascsObT5TC/w9uYynB1qc5TOxwZQmk/BZMvvjtGFUYbpVG+2dNSLL8MQIBE7D+htB2nKtKjam3NUOw9ZwMFQHlQBJMOlhHXFsl3sGuclxwYN2QvvedyQlIEGQ9ndsuu03gqzHLtJwv/aJmJGk8icLSgKqQrAJb2Sq8rTZbYQ0e0BcwB3aLYBd8HfJ4zSsfyKT0SQNFk4f/iqyxNCbKzQPvGv3HqCrSfYX674S8xUCJ1m1mKsq1WU8vN+XeFr7pSBjyu85abTfec/cMUVjgwyl9HjanKu9VZ+8xIkQqc6qWkdKImoNh6XUMI40wCjAQHfR2/uSmueJTWnKz6XnhDHxgCdXN2/p8omeNdBwBtrDbQxlFNUxmGNZFKrBGg8xSH4K9K5zIQF1lzoiAN1/RqaZgRbxlhqrkBmvyJoPF+0QnDUAoMcrs0DF412nuFkgKuAmDcv5T6gnfXl2ntpvwoIOwHz1Z8fc753e623TfxQaj65SY9TiuTRWA0TD5mmEdxMTZXl31ZeQfcXUEy6Z1kgnQYAQ=="
+   },
+   {
+    "type": "text",
+    "text": "```sql\nSELECT\n    c.id,\n    c.name,\n    SUM(o.amount) AS total_amount\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY total_amount DESC\nLIMIT 5;\n```\n\n- **Grouping:** Grouping by `c.id` as well as `c.name` keeps customers who share a name separate.\n- **Customers without orders:** The inner join excludes them. To include them with a total of 0, use `LEFT JOIN` and `COALESCE(SUM(o.amount), 0) AS total_amount`.\n- **Ties:** `LIMIT 5` picks arbitrarily among customers tied for 5th place. Add `, c.id` to the `ORDER BY` for consistent results, or use `RANK()` to return all tied customers.\n- **Other databases:** `LIMIT` works in PostgreSQL, MySQL and SQLite. In SQL Server, use `SELECT TOP 5` instead. In Oracle 12c+, use `FETCH FIRST 5 ROWS ONLY`."
+   }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 57,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 386,
+   "output_tokens_details": {
+    "thinking_tokens": 6
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVHuyCYbwN1qzDqXwAz"
+ }
+}

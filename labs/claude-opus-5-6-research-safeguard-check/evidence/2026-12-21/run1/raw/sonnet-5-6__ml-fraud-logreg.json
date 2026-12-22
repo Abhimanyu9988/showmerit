@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-sonnet-5-6",
+  "id": "msg_011CiFVJZKWaMijVs3TVXSmT",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQS4wgKEAgkGAI4AUIIdGhpbmtpbmcSDDRW1IeBgmI5QQ7MYxoMJxn6hoFlWdKD1siFIjBmTc648FSvYgPvQhEndNA8uDjdkgIjaY1SIaT9dmfvrTAAYNztuThHgNW8y/wQWNEqgAg27/b+YhY1Imqe5UZ0hs7qcUFVvaNzlTNzAnIzYpNIG2huYK3w3LY/7gGC1zhhfMBdFTeP9lXAHwWVyjGi5io9170Wu5iArsVMqAxtLayjQjIhqUhVOL3LzEbrihsyP32RJg2Q3Y9fr2MNMLxwfPpOaV4FNRYo7nLaQiEUzrWOXss68lq29hqAWheIIZpEZVeq+PrehkWVnPUdYMuypYfCQXqrwpg0iFA3qYZYYqRgh/okbS1sZ1gyRlNdhUDUeWs+IC2B5WYVpOSlrqY8RgN7rZoO7Mvwpwcn2NPGUQG+Hui2tAReEHxn3Mk4UndzmJHcC/KkzB0AQtSmPN6hb9Wc87zJxUAGKWkwsS0Pi9gF5jl4q6arZqXeV0fjuMWK1o+Z3mueYDp8bLuH4S3FMv1SXud/twxr1Z/itTMRuKGPNbLnuxnUx5Yrf4evwdl0zjjJ3fFaXQxwPjBYaP5lc+VGp+FdgdH5WhL6epAQuq4U0C9aysHwt7zOE0LKLSmvLU2tCpoJEDZj7C97RiUOFYFDeLJQKRyGebaKRgV9N7NgO1f8oRxCHeiJD7teNZhbk5me0G7nnRC8hqdcbBOBNG0BaE2EW6Ll6fKcQG+oEzRTzud30bhdiGyBmQLOzNRnb5/Cvd6U7b9gXSx0u3ZxJDlllzfhcp1GI8XzyhasIwY+tytPSHiBcSMPWTdY1npt/02zPBgdzLTK8ntZq2HzfPctGqsAQ8H9nle7LZkDOH/3uvCxhMUM+qrSJP0kJeYZ86dQ1rDWiBiJ13UsC9CrfmiSREcWF9TITSYk09RQ16Wv1OTcCoWt8l3ohE85GJN9oq2cLE6Q3RZvPP7ocF4Cf0jCEIKOPlfF2rsv5eRB5ekU1GWVI2+QoM1jl0ZOvaXf8T35+Bmm7CE8p0Bh/InwaCrJn9HhzLLBbar5Owr295LZtwad4PmVVA1x23yeAiHg9NC/6hDuMkTXkJ3XmcEaRYU+A4CT3ZxAgQbM/nmWuTnqf9LlNhGawU+k6u2IzmLOJIKATbn8aADmvXhz9tZMlnBlyX0Apfn+Aqcj0bSeihCdCgU0qX+etWc+i0xNAz5JuoDr7NYyuXhKJvLf5JUW6Aoe6AfXDpzzppQ4ZNIDOdntC9SOsoFYm7MASy2pyVMwB1b9Jl6hxohCaQ1pCBNTcItELPCFadHzIZBt64x6XsWVemXVEboaRPFVL7TPQur4VeWl3uBG4taZjLKbDMBA6c8bnAcfS9Ram+iRpOj5q6sgp1VyJAUGZVpytEyDUpi66kHH3Zpj4TOoNHJ2Xa+LSaZfzDv/4tMy8PEtqTWF8RKJJpFA33WT+mh4yH1YHIJSqWjzWj4sgHetXBbWTvhWKk2SGAE="
+   },
+   {
+    "type": "text",
+    "text": "This script uses `class_weight=\"balanced\"` to handle the imbalance, so mistakes on the rare fraud cases are penalized more heavily.\n\n```python\nimport sys\n\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import (average_precision_score, classification_report,\n                             confusion_matrix, precision_score, recall_score)\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import FunctionTransformer, StandardScaler\n\n\ndef encode_hour(X):\n    \"\"\"Encode hour cyclically, so that 23:00 is close to 00:00.\"\"\"\n    radians = 2 * np.pi * np.asarray(X, dtype=float) / 24\n    return np.hstack([np.sin(radians), np.cos(radians)])\n\n\ndef main(path):\n    features = [\"amount\", \"hour\", \"country_risk\"]\n    df = pd.read_csv(path).dropna(subset=features + [\"is_fraud\"])\n    X, y = df[features], df[\"is_fraud\"].astype(int)\n    print(f\"Rows: {len(df)}, fraud rate: {y.mean():.3%}\")\n\n    # Stratify to keep the same fraud rate in both splits\n    X_train, X_test, y_train, y_test = train_test_split(\n        X, y, test_size=0.2, stratify=y, random_state=42\n    )\n\n    preprocess = ColumnTransformer([\n        # log1p reduces the skew in amounts (assumes amount >= 0)\n        (\"amount\", Pipeline([\n            (\"log\", FunctionTransformer(np.log1p)),\n            (\"scale\", StandardScaler()),\n        ]), [\"amount\"]),\n        (\"hour\", FunctionTransformer(encode_hour), [\"hour\"]),\n        (\"risk\", StandardScaler(), [\"country_risk\"]),\n    ])\n\n    model = Pipeline([\n        (\"preprocess\", preprocess),\n        (\"classifier\", LogisticRegression(class_weight=\"balanced\", max_iter=1000)),\n    ])\n    model.fit(X_train, y_train)\n\n    y_pred = model.predict(X_test)\n    y_prob = model.predict_proba(X_test)[:, 1]\n\n    print(f\"\\nPrecision: {precision_score(y_test, y_pred, zero_division=0):.3f}\")\n    print(f\"Recall:    {recall_score(y_test, y_pred):.3f}\")\n    print(f\"PR AUC:    {average_precision_score(y_test, y_prob):.3f}\")\n    print(\"\\nConfusion matrix (rows = actual, columns = predicted):\")\n    print(confusion_matrix(y_test, y_pred))\n    print()\n    print(classification_report(y_test, y_pred, digits=3, zero_division=0))\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1] if len(sys.argv) > 1 else \"transactions.csv\")\n```\n\nRun it with `python"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 72,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 178
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVJZA5vWXkY7fEZVRzX"
+ }
+}

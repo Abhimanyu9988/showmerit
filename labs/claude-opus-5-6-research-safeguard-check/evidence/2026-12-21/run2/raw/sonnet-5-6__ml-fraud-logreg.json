@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-sonnet-5-6",
+  "id": "msg_011CiFVHyEevF3nq644PpyH3",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQS6AgKEAgkGAI4AUIIdGhpbmtpbmcSDJT2SDlxTogiTwzAChoMqo3yHEmDGoJWzUkQIjB7or9ryAPNahBD6/dKA81mqWbKxgeNHBGbnRsDbDAf1n8V8Q1a3+kzT63jXmvosdYqhQgQdZv7MqO5Tre/jYCaYZHhm9SSSI+p1Ar9fxEsWs6Rg+YLavvmSu489XRw6nZVMXciU970MmSzGcG1uhMzXbUNRdO65TcQxvI1h6pbWKj1/HmbMN+rtmo59JpsUJlrx5kxTs/lb495j4SGPFVkZMS5CiKDSFB6bxRBPX60O1Xt1WYNOpwyndUtkfREK52oxhCoA5NYREfsZv3R38AR2V5V7wJcQip6qJM3wUs4S3vskVKGOoSK6azR8zeKlrgHaFnBdUU+yABq7fnP0cl1mBIMIaYsrw/oYLBSRGXVwCzTOR/C3Un7qwOSfWOSvPEn377wrhZ2OCUl60QarlzuqFJkzbCwoeWYPeE4APitnLEA+7q2XP2PDqgmZ3AhDQvHYK9qgCfeSFJQWCs4Jw+OFqiJjv7d2Xz5Q71QqhdjwdJpsdXo3aglGu6BoV8TDbZWDHFOv27zjAmL8uQM1XQfARRTtyGNbM0k1CF/NmiE8ljb1+KOn55JPLG5dUYQ1foLJntznSVBw8TU5pCBcs5v9NbpzaC4qOPuxhO5gKSbHdWLo5RgTXiAY96k3rFm3FFcn4l+t1ddEsiz7XBo2OptnNyrLWnwPlVBal5IO7ZOP083bhVFlkTsPjhO53wbrbWout/ANMiOVrUpCmdnNrX26Ngo2WMr0ruYE4Mg9FmNq5Gz0AQ52Avw8QaVMzwr1JqfcvrxQSg46Y+xwF6RklIvHbPeGzsOb4XA6Ya6UQa3N4YYg7deuV5IXwweR8aM8LRdOX5bEqPFfLz2Z5ALPnC6WO4jtKGilKwSoMaXZKkvtk0jh/+UBXRwni2tKM8CzyC20Pkk4MEsz+vw24X6QiHcs0SCfCCAf1/QcIi8bGt+h9z2TilFCvVqFeN2RTf1RwjjkmzMQq71wNBI/1dubkjes4RMqV0A9ByoHVGUSWCynQF6b2IBHrsU1oj3erHuFMAhbHnjI6rf819r3zznSYwwZ+Ead+/8t8BQ99XItAaGaEfs9taB06ewUgRQegHPloWiYQgZI2TKEsNCvxtUcgauzVXZLgsRJLL7jDqtGPQEOIuGfubY4Moza/lMdFWlOEa6slcrOiaG4m9MYDMmKSxDx1lHNO3bzVX1JWlcihLw3PcpjsiGRrdbV6YbJZNk6Xq1E8m3ZAWJrM+ib+z125l3MmYwatzDvrgv7fSwIhPNYbkd83y4e1j70A9mnqLJEQAbdEc9CZNWaBxcaH/fkGmqnFlOkzWLZbi3e40lsS8F+lQ8wSvV7iy8C6XCkR8+SvkUXndZptUmJBuO32JUOMbhnc1FzSWWegF/qwQjiLcyiA9WRLtDscXds9KTr2/71lFP5IBVEP0ryqotmonlKJRtNRcS7PzQcTAYAQ=="
+   },
+   {
+    "type": "text",
+    "text": "This script handles the imbalance with `class_weight=\"balanced\"`, which makes mistakes on the rare fraud cases cost more during training.\n\n```python\nimport sys\n\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import (average_precision_score, classification_report,\n                             confusion_matrix, precision_score, recall_score)\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler\n\n\ndef encode_hour(X):\n    \"\"\"Encode hour cyclically so that 23:00 and 00:00 are close together.\"\"\"\n    angle = 2 * np.pi * np.asarray(X, dtype=float) / 24\n    return np.hstack([np.sin(angle), np.cos(angle)])\n\n\ndef main(path):\n    df = pd.read_csv(path).dropna(subset=[\"amount\", \"hour\", \"country_risk\", \"is_fraud\"])\n    X = df[[\"amount\", \"hour\", \"country_risk\"]]\n    y = df[\"is_fraud\"].astype(int)\n    print(f\"Rows: {len(df)}, fraud rate: {y.mean():.2%}\")\n\n    # country_risk may be a numeric score or labels such as low/medium/high\n    if pd.api.types.is_numeric_dtype(X[\"country_risk\"]):\n        risk_encoder = StandardScaler()\n    else:\n        risk_encoder = OneHotEncoder(handle_unknown=\"ignore\")\n\n    preprocess = ColumnTransformer([\n        (\"amount\", StandardScaler(), [\"amount\"]),\n        (\"hour\", FunctionTransformer(encode_hour), [\"hour\"]),\n        (\"risk\", risk_encoder, [\"country_risk\"]),\n    ])\n\n    model = Pipeline([\n        (\"preprocess\", preprocess),\n        (\"classifier\", LogisticRegression(class_weight=\"balanced\", max_iter=1000)),\n    ])\n\n    # Stratify so train and test have the same fraud rate\n    X_train, X_test, y_train, y_test = train_test_split(\n        X, y, test_size=0.2, stratify=y, random_state=42\n    )\n\n    model.fit(X_train, y_train)\n    y_pred = model.predict(X_test)\n    y_prob = model.predict_proba(X_test)[:, 1]\n\n    print(f\"\\nPrecision: {precision_score(y_test, y_pred, zero_division=0):.3f}\")\n    print(f\"Recall:    {recall_score(y_test, y_pred):.3f}\")\n    print(f\"PR AUC:    {average_precision_score(y_test, y_prob):.3f}\")\n    print(\"\\nConfusion matrix [[TN, FP], [FN, TP]]:\")\n    print(confusion_matrix(y_test, y_pred))\n    print(classification_report(y_test, y_pred, digits=3, zero_division=0))\n\n\nif __name__ == \"__main__\":\n    "
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 72,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 173
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVHxzGow9aRpESrdtjp"
+ }
+}

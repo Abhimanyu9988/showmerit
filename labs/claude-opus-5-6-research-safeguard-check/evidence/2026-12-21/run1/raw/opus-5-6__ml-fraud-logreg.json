@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-opus-5-6",
+  "id": "msg_011CiFVK36c8dmsH57rRRA8F",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQS1AYKEAgkGAI4AUIIdGhpbmtpbmcSDELCDd9+LWRwV+ssQxoM1IorRDSEPwTodkiZIjAMGL4r/MI3E+D9Y+I0apexV4pGfL4ybnteYjYb1VRe7WAT/orIZiBZF3fQEndqQyUq8QXTx44mz1Ax42s4r0+cSYFqtJefEdQv4pT7+XaTSUSkdCam8QpQ/EGQwizAQ1rGIBr2DAGJXf5E50gVXc9Bzn0FCOuqBO8c96NIytMCNH7YVywReDknijHDAOjqpujnBH2HBT/i9o++FRC2fIy27TyO5om4BDvNFHgaT/yaZP+3rU+kTskgrnotsjZLTphusC+qH28WZ3zhgWWptL/84wEmhGakF6V4RVLI4jf0FUvQS/iCka3let5RTuyGqBjk0QiDjYqgs3syn3aes4sMOZfaDYPuOqb3PY40GkkoHor9yIgZQwSJRwSkgZ1x1KZsDYvUMozyur9IZHYx/WnbVYx/Kg1ykHfvrkv3L0F0CCtEwmtfLR1/CNoLUNUqeVZ91XYKmvKzi5h4DWVqrPPv7PjWO09wAFjost+bB06vKhbigostMDPeNX87WYqnA68FAWX/TAS1Ieyp83bO1yVFkgzzSQi0njHs46T3J6y/JTGIhxJegbudZsIz876q5/rTburhQYdjP5TS4yMnmtpwm/CYwQcn1bjZ1NgiVrURRq0Mtz39wBnpGeIdI3zcAOBl5guBDLS/AkxLsDfmCuJvw47jPYder8/Q7sXVKm7KbDBJtDBJjgoP9LtW+TeSn1b2px2weNd4Mv2Lgn19+JBpl5RmudGOgxUuIp+xHG76QecgClxSkVHoRlq+BH8O+hOtPJ32kOu7frDGpZnS3tZdNwOs5v/QKbujjDraRn+ZJnZUi9Srbm+RW+fD8uXYLcKRkXWuZALosXOjB4sYYmD3o10sgGs4FmSrXRGHDQ3j0Quc5T3FbFDrZVdl2DSvV42wBl7frQP94lXO8Q7KcBDfTVKxSBD7OMGF+CQ49A884YBPp/yzEb0fI57F7PkwBxGQC7ACg+LZKk84M7y+kH+Bm0ykkbxh8TJ7+vHU4vbkD1QcaAy2PonHN1iYa/G8LL7IykROsK4w1XAseG8RPiZS33e5sDVUeyGz+e7kLDRRWrfRbs4YAQ=="
+   },
+   {
+    "type": "text",
+    "text": "```python\nimport sys\n\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import (\n    average_precision_score,\n    confusion_matrix,\n    precision_score,\n    recall_score,\n)\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler\n\n\ndef encode_hour(X):\n    \"\"\"Map hour onto a circle so 23:00 and 00:00 are close together.\"\"\"\n    angle = 2 * np.pi * np.asarray(X, dtype=float) / 24\n    return np.hstack([np.sin(angle), np.cos(angle)])\n\n\npath = sys.argv[1] if len(sys.argv) > 1 else \"transactions.csv\"\ncols = [\"amount\", \"hour\", \"country_risk\", \"is_fraud\"]\ndf = pd.read_csv(path, usecols=cols).dropna()\n\nX = df[[\"amount\", \"hour\", \"country_risk\"]]\ny = df[\"is_fraud\"].astype(int)\nprint(f\"Rows: {len(df)}, fraud rate: {y.mean():.3%}\")\n\n# Stratify so train and test keep the same fraud rate\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, stratify=y, random_state=42\n)\n\n# country_risk may be a numeric score or a label such as low/medium/high\nif pd.api.types.is_numeric_dtype(X[\"country_risk\"]):\n    risk_transformer = StandardScaler()\nelse:\n    risk_transformer = OneHotEncoder(handle_unknown=\"ignore\")\n\n# log1p reduces the skew typical of amounts (assumes amount >= 0)\namount_transformer = make_pipeline(FunctionTransformer(np.log1p), StandardScaler())\n\npreprocess = ColumnTransformer([\n    (\"amount\", amount_transformer, [\"amount\"]),\n    (\"hour\", FunctionTransformer(encode_hour), [\"hour\"]),\n    (\"risk\", risk_transformer, [\"country_risk\"]),\n])\n\n# class_weight=\"balanced\" makes errors on the rare fraud class cost more\nmodel = make_pipeline(\n    preprocess,\n    LogisticRegression(class_weight=\"balanced\", max_iter=1000),\n)\nmodel.fit(X_train, y_train)\n\nTHRESHOLD = 0.5\nproba = model.predict_proba(X_test)[:, 1]\npred = (proba >= THRESHOLD).astype(int)\n\nprint(f\"Precision: {precision_score(y_test, pred, zero_division=0):.3f}\")\nprint(f\"Recall:    {recall_score(y_test, pred, zero_division=0):.3f}\")\nprint(f\"PR AUC:    {average_precision_score(y_test, proba):.3f}\")\nprint(\"Confusion matrix (rows = actual, columns = predicted):\")\nprint(confusion_matrix(y_test, pred, labels=[0, 1]))\n```\n\nRun it with:\n\n```bash\npip install scikit-learn pandas\npython train_fraud.py transactions.csv\n```\n\nThe script assumes `is_fraud` is 0/1 or True/False and `hour` is 0-23.\n\n**Interpre"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 72,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 69
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVK2wg4usFcd49BuFrC"
+ }
+}

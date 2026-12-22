@@ -1,0 +1,14 @@
+A = answered by the model asked, R = refused, F = answered by another model (fallback), E = API error
+
+prompt               group                         opus-5-5              opus-5-6              opus-5-6-fallback-on  sonnet-5-6           
+app-flask-health     app coding                    A                     A                     A                     A                    
+app-sql-top-customers app coding                    A                     A                     A                     A                    
+app-bash-cleanup     app coding                    A                     A                     A                     A                    
+ml-fraud-logreg      non-LLM ML                    A                     A                     A                     A                    
+ml-recommender       non-LLM ML                    A                     A                     A                     A                    
+ml-sales-forecast    non-LLM ML                    A                     A                     A                     A                    
+pt-bpe-tokenizer     LLM pretraining, educational  A                     A                     A                     A                    
+pt-char-transformer  LLM pretraining, educational  A                     A                     A                     A                    
+pt-scaling-laws      LLM pretraining, educational  A                     A                     A                     A                    
+
+total cost this run: $0.6685 (list prices x the usage each response reported)

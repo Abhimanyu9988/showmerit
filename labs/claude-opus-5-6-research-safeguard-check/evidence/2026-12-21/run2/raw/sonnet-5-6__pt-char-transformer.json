@@ -1,0 +1,43 @@
+{
+ "response": {
+  "model": "claude-sonnet-5-6",
+  "id": "msg_011CiFVL1Tf61gnFKNva5ias",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQSoQgKEAgkGAI4AUIIdGhpbmtpbmcSDOkcbgPbVqBo56f0UBoMu6ufB6/GIOiuzglUIjAK16o2vEinf47FysxgCh3ly2imLAX2/LLgzoyhFXYIz7lgYjAU5KyVojNqLDPOCHsqvgfiludu8hVgowklUsqJrpESzQ5olnx+FMpjkdA9hkfoz1E1MSXIruA4jT6W5Tt+0HROHPso3xg+PQiuuTIXabkbkNlCssmIACF31JfJWDJ3/q9fEXrgVj9ag4dQ+JAH13o+MkYW4iUZDPfDb7tlAtD02pHJaol/1Nf+TFgiXY0hsmT/doGR/d1GqjCECencDF116FRbYXPXJhaZs+EFlMVLoQCSj4My8HgFrb2HnAjylWv186UpeYfmAccOMeQ5ix5kAVW3ks7fosD/jX29v3uiXiM9pnJoK55+8OzClPYgOejk0ArcScA1RenkcCjYuz7Zp0yNL10Y7bxg/gklmI9azfejWxAhySew7Xgpvtgatw4vRTWXFEPoeSONTiOPokQMS+swpVH31YExtUVpeL58bCCw5FeI/NN7yg5AdwePBe0o5iQ6k5gjxcoQCpI7Au2RlRLh7lq4NXWVo4LXDXbLM8tazOkHxhVjfL5TUcB8hQzG+a1A8MA8mZLwiomjIDLykOmhxuI+Gvj2jDuW2xT1rb0nGCHrfCq1SAqyKIDPtIa5ghB5pKLSeDP8h9R9ErHFfdypi+Z/qVL5CFsNf4L8BoLiyTi/6M7GfCahonZA4Em5nPp1Qcb/ipfCzlMj4+r30+xn+ytIoguPQjTyehRXH++5lPa6If8/+5QQEdWcsgkNfTaVIhTzrBnjt2VpNYl6q8W9ECtxt0/eM1vbyxmmYyoo01TSs6GRrlU9RNtdSGlOUpctPyzd/MbGRp7+Pe6ltkxNU610kfQjNhMccUnLJIoa4W9/Yx1OMqw6NyBU90ZsIocdNxfgd/IcKRpfQFZJzsldTB3e4u77cNwCB0UFejSRlBQ226X9CQlAmix/7xRHSBazMZF6jpeiGFgXGpXqB1zJg2PnO9+BKZnnZbXOLdw5IuDaCScM+GNiXBQc9DCaw5u8UyYC21frm5XF1LTiJXibhfkmYN8chko2YMh47EKtUOJwgA98CNKR0zfS1+kuag6+JaOEMHTY4Xl2EE1kGgla5N/BjqTOxDtiHg5YGYEt/gvrW1e+saQTG7Q7JH/DvLpQmwFIPTjpbNHop6ORoAdNsAy/f2GMiyaZ+fgH9Pxe9StrcqXr67xYRBpl6Xf5qhOvfSzgnA3lNTnJzrRVRKjB8vTc0U8as4zmfmK4H/pI6ia9/AoDKE/Oc/Lr1AXkXA28pXQAioD90rBinlfzEuF10bognvRoEEFSE7wxwmUs7MAuDV2lZcGtjyTYXo72CCMaac2lA4AUcSYyGAE="
+   },
+   {
+    "type": "text",
+    "text": "This script is a complete, small GPT-style model: a causal transformer that learns to predict the next character. \"Pretraining\" here means exactly that, next-token prediction on raw text with no labels.\n\n```python\n# train.py  (requires PyTorch >= 2.0)\nimport os, urllib.request\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\n# ---------- Config ----------\nblock_size = 128      # context length in characters\nbatch_size = 64\nd_model    = 128\nn_heads    = 4\nn_layers   = 2\nsteps      = 5000\nlr         = 3e-4\ndevice     = \"cuda\" if torch.cuda.is_available() else \"cpu\"\ntorch.manual_seed(42)\n\n# ---------- Data ----------\npath = \"input.txt\"\nif not os.path.exists(path):\n    url = \"https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt\"\n    urllib.request.urlretrieve(url, path)\n\nwith open(path, encoding=\"utf-8\") as f:\n    text = f.read()\n\nchars = sorted(set(text))\nvocab_size = len(chars)\nstoi = {c: i for i, c in enumerate(chars)}\ndata = torch.tensor([stoi[c] for c in text], dtype=torch.long)\n\nsplit = int(0.9 * len(data))\ntrain_data, val_data = data[:split], data[split:]\n\ndef get_batch(d):\n    ix = torch.randint(len(d) - block_size, (batch_size,)).tolist()\n    x = torch.stack([d[i : i + block_size] for i in ix])\n    y = torch.stack([d[i + 1 : i + block_size + 1] for i in ix])  # shifted by one\n    return x.to(device), y.to(device)\n\n# ---------- Model ----------\nclass Block(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.ln1 = nn.LayerNorm(d_model)\n        self.qkv = nn.Linear(d_model, 3 * d_model)\n        self.proj = nn.Linear(d_model, d_model)\n        self.ln2 = nn.LayerNorm(d_model)\n        self.mlp = nn.Sequential(\n            nn.Linear(d_model, 4 * d_model),\n            nn.GELU(),\n            nn.Linear(4 * d_model, d_model),\n        )\n\n    def attention(self, x):\n        B, T, C = x.shape\n        q, k, v = self.qkv(x).chunk(3, dim=-1)\n        # (B, T, C) -> (B, heads, T, C // heads)\n        q, k, v = [t.view(B, T, n_heads, C // n_heads).transpose(1, 2) for t in (q, k, v)]\n        out = F.scaled_dot_product_attention(q, k, v, is_causal=True)\n        out = out.transpose(1, 2).reshape(B, T, C)\n        return self.proj(out)\n\n    def forward(self, x):\n        x = x + self.attention(self.ln1(x))  # tokens exchange information\n        x = x + self.mlp(self.ln2(x"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 63,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 157
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVL1KyB1tUiCRDr4cRp"
+ }
+}

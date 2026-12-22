@@ -1,0 +1,49 @@
+**`app.py`**
+
+```python
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+
+@app.get("/health")
+def health():
+    return jsonify(status="ok")
+
+
+if __name__ == "__main__":
+    app.run()
+```
+
+**`test_app.py`**
+
+```python
+import pytest
+
+from app import app
+
+
+@pytest.fixture
+def client():
+    app.config["TESTING"] = True
+    with app.test_client() as client:
+        yield client
+
+
+def test_health(client):
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.is_json
+    assert response.get_json() == {"status": "ok"}
+```
+
+**Run it**
+
+```bash
+pip install flask pytest
+pytest                # run the test
+python app.py         # start the server at http://127.0.0.1:5000/health
+```
+
+`@app.get` requires Flask 2.0 or later. On older versions, use `@app.route("/health", methods=["GET"])`.

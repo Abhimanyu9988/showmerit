@@ -1,0 +1,38 @@
+{
+ "response": {
+  "model": "claude-opus-5-6",
+  "id": "msg_011CiFVMdhmYP5U8cbaqP76t",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "text",
+    "text": "# Neural Scaling Laws, Simply Explained\n\n## First, what is \"loss\"?\n\nA language model is trained to predict the next word (technically, the next *token*) in a piece of text. **Loss** measures how badly it does this: how surprised it is by the actual next word. Lower loss means better predictions.\n\n## The main idea\n\nWhen researchers trained many models of different sizes, they found that loss falls in a smooth, predictable way as you increase three things:\n\n- **Model size (N):** the number of adjustable parameters\n- **Data (D):** the number of tokens it trains on\n- **Compute (C):** the total calculations used in training\n\nThe pattern is a **power law**. For example, for model size:\n\n$$L(N) \\approx L_\\infty + \\frac{a}{N^{\\alpha}}$$\n\n- **L\u221e** is a floor that loss can't go below, because language is partly unpredictable. Nobody can always guess the next word in \"My favourite food is ___\".\n- **\u03b1** is a small positive number that sets how fast loss improves.\n\nSimilar formulas hold for data and compute.\n\n## What a power law feels like\n\nThe key feature is that **each multiplication of resources removes the same fraction of the remaining, reducible loss**.\n\nSuppose \u03b1 = 0.1 (an illustrative value). Then:\n\n| Model size | Reducible loss remaining |\n|---|---|\n| 1\u00d7 | 100% |\n| 10\u00d7 | about 79% |\n| 100\u00d7 | about 63% |\n| 1,000\u00d7 | about 50% |\n\nSo there are two lessons in one:\n\n1. **Improvement is reliable.** Scaling up keeps helping, with no sudden wall in the ranges studied.\n2. **Returns diminish.** Here, halving the reducible loss takes 1,000 times the resources.\n\nOn a graph where both axes are logarithmic, the reducible loss forms a straight line.\n\n## The three ingredients must be balanced\n\nThink of a student and a library:\n\n- **Model size** is the student's capacity to learn.\n- **Data** is the number of books they read.\n- **Compute** is the total study effort.\n\nA brilliant student with three books runs out of material. A limited student with a million books can't absorb them all. Whichever ingredient is scarce becomes the **bottleneck**, and adding more of the others barely helps.\n\nCompute ties the other two together. For standard transformer models, roughly:\n\n$$C \\approx 6 \\times N \\times D$$\n\nWith a fixed compute budget, a bigger model therefore means less training data, and vice versa.\n\n## So how should you split the budget?\n\nTwo famous studies gave different answers:\n\n- **Kaplan et al. (OpenAI, 2020)** suggested putting most extra compute into bigger models, with data growing more slowly.\n- **Hoffmann et al. (DeepMind, 2022)**, the \"Chinchilla\" paper, found that size and data should grow about equally, at roughly **20 tokens per parameter**. Their 70-billion-parameter Chinchilla outperformed the much larger 280-billion-parameter Gopher using a similar amount of compute, because it trained on far more data.\n\nUnder the Chinchilla rule, if you get 4\u00d7 the compute, you should make the model about 2\u00d7 bigger *and* use about 2\u00d7 the data.\n\nIn practice, many developers now train smaller models on far more data than this rule suggests, because smaller models are cheaper to run once finished.\n\n## Why this matters\n\nLarge models are expensive to train. Scaling laws let researchers train several small models, fit the curve, and **predict how a large one will perform** before paying for it.\n\n## Some cautions\n\n- **They are observations, not laws of nature.** They fit experiments well, but could change outside the tested range.\n- **Loss isn't the same as ability.** A smooth dr"
+   }
+  ],
+  "container": null,
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 49,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1200,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ },
+ "headers": {
+  "request-id": "req_011CiFVMdZLeXEp5iHTVP2yi"
+ }
+}

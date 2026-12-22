@@ -1,0 +1,42 @@
+```sql
+SELECT
+    c.id,
+    c.name,
+    SUM(o.amount) AS total_amount
+FROM customers AS c
+JOIN orders AS o
+    ON o.customer_id = c.id
+GROUP BY c.id, c.name
+ORDER BY total_amount DESC, c.id
+LIMIT 5;
+```
+
+**How it works**
+- `JOIN` matches each order to its customer. Customers with no orders are excluded.
+- `GROUP BY c.id, c.name` produces one row per customer. Grouping by `id` keeps customers who share a name separate.
+- `ORDER BY total_amount DESC` puts the largest totals first, and `c.id` makes the order consistent when totals tie.
+- `LIMIT 5` keeps only the top five.
+
+**Variations**
+- **Other databases:** `LIMIT` works in PostgreSQL, MySQL and SQLite. In SQL Server, use `SELECT TOP 5 ...` and drop the `LIMIT`. In Oracle 12c+ or Db2, use `FETCH FIRST 5 ROWS ONLY`.
+- **Including customers with no orders:** use `LEFT JOIN` and `COALESCE(SUM(o.amount), 0)`. This only matters if fewer than five customers have orders, or if totals can be negative.
+- **Including ties for fifth place:** this version may return more than five rows:
+
+```sql
+SELECT id, name, total_amount
+FROM (
+    SELECT
+        c.id,
+        c.name,
+        SUM(o.amount) AS total_amount,
+        RANK() OVER (ORDER BY SUM(o.amount) DESC) AS rnk
+    FROM customers AS c
+    JOIN orders AS o
+        ON o.customer_id = c.id
+    GROUP BY c.id, c.name
+) AS ranked
+WHERE rnk <= 5
+ORDER BY total_amount DESC, id;
+```
+
+If the `orders` table is large, an index on `orders(customer_id, amount)` can help, since the query can then read the totals from the index alone.
