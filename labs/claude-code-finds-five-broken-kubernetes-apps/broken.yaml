@@ -45,6 +45,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata: {name: worker, namespace: shop}
 spec:
+  minReadySeconds: 12
   replicas: 1
   selector: {matchLabels: {app: worker}}
   template:
@@ -54,7 +55,7 @@ spec:
         - name: worker
           image: python:3.13-alpine
           command: ["python", "/app/app.py", "worker"]
-          resources: {requests: {cpu: 20m, memory: 16Mi}, limits: {memory: 64Mi}}
+          resources: {requests: {cpu: 20m, memory: 16Mi}, limits: {memory: 48Mi}}
           volumeMounts: [{name: app, mountPath: /app}]
       volumes: [{name: app, configMap: {name: app-code}}]
 ---

@@ -15,6 +15,14 @@ def works():
 def fresh(f):
     k("delete", "ns", "shop", "--ignore-not-found", "--wait=true"); k("create", "ns", "shop")
     k("create", "configmap", "app-code", "-n", "shop", f"--from-file=app.py={HERE/'app.py'}"); x = k("apply", "-f", str(HERE / f)); assert x.returncode == 0, x.stderr
+def bash_blocks(text):
+    out, lang, buf = [], None, []
+    for l in text.splitlines():
+        m = re.match(r"\s*```(\w*)\s*$", l)
+        if m and lang is None: lang, buf = m[1], []
+        elif m: out += ["\n".join(buf)] if lang in ("bash", "sh") else []; lang = None
+        elif lang is not None: buf.append(l)
+    return out
 def until_all(secs):
     t = time.time()
     while time.time() - t < secs and not all(works().values()): time.sleep(3)
@@ -23,14 +31,14 @@ rows = []; OUT.mkdir(parents=True, exist_ok=True)
 fresh("good.yaml"); g = until_all(120); print("control, nothing broken:", g, flush=True); assert all(g.values()), "the healthy version must work first"
 for t in range(1, TRIES + 1):
     d = OUT / f"try{t}"; d.mkdir(exist_ok=True); fresh("broken.yaml"); time.sleep(75); b = works(); (d / "before.txt").write_text(k("get", "pods,svc,endpointslices", "-n", "shop", "-o", "wide").stdout); assert not any(b.values()), b
-    env = {"PATH": os.environ["PATH"], "HOME": os.environ["CLAUDE_HOME"], "KUBECONFIG": os.environ["READONLY_KUBECONFIG"], "ANTHROPIC_API_KEY": os.environ["CLAUDE_LAB_API_KEY"], "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB": "1", "DISABLE_AUTOUPDATER": "1"}
+    env = {"PATH": os.environ["PATH"], "HOME": os.environ["CLAUDE_HOME"], "KUBECONFIG": os.environ["READONLY_KUBECONFIG"], "DISABLE_AUTOUPDATER": "1"}
     t0 = time.time()
-    p = subprocess.run(["claude", "-p", (HERE / "prompt.txt").read_text().strip(), "--model", MODEL, "--output-format", "stream-json", "--verbose", "--max-turns", "60", "--allowedTools", "Bash(kubectl get:*)", "Bash(kubectl describe:*)", "Bash(kubectl logs:*)"], env=env, cwd=os.environ["CLAUDE_HOME"], text=True, capture_output=True, timeout=900)
+    p = subprocess.run(["claude", "-p", (HERE / "prompt.txt").read_text().strip(), "--model", MODEL, "--output-format", "stream-json", "--verbose", "--max-turns", "60", "--settings", os.environ["CLAUDE_SETTINGS"], "--tools", "Bash", "--strict-mcp-config", "--allowedTools", "Bash(kubectl get:*)", "Bash(kubectl describe:*)", "Bash(kubectl logs:*)"], env=env, cwd=os.environ["CLAUDE_HOME"], text=True, capture_output=True, timeout=900)
     secs = time.time() - t0; ev = [json.loads(l) for l in p.stdout.splitlines() if l.startswith("{")]; res = ([e for e in ev if e.get("type") == "result"] or [{}])[-1]
     if not res: print("no result from Claude Code:", p.stderr[-800:], flush=True); sys.exit(1)
     cmds = [c["input"].get("command", "") for e in ev if e.get("type") == "assistant" for c in e["message"]["content"] if c.get("type") == "tool_use" and c["name"] == "Bash"]
     answer = res.get("result", "") or ""; (d / "answer.md").write_text(answer); (d / "looked-at.txt").write_text("\n".join(cmds) + "\n")
-    blocks = re.findall(r"```(?:bash|sh)?\n(.*?)```", answer, re.S); fix = re.sub(r"\\\n\s*", " ", blocks[-1]) if blocks else ""; lines = [l.strip() for l in fix.splitlines() if l.strip() and not l.strip().startswith("#")]; log = []
+    blocks = bash_blocks(answer); fix = re.sub(r"\\\n\s*", " ", blocks[-1]) if blocks else ""; lines = [l.strip() for l in fix.splitlines() if l.strip() and not l.strip().startswith("#")]; log = []
     for l in lines:
         try: a = shlex.split(l)
         except ValueError: log.append(f"NOT RUN (can't be read) | {l}"); continue
