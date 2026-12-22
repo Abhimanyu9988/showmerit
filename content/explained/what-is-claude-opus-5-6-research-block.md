@@ -175,7 +175,7 @@ Sonnet 5.6 doesn't have the classifier ([launch page](https://www.anthropic.com/
 
 Every response is in [our lab folder](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/claude-opus-5-6-research-safeguard-check). The counts and costs come from [both results.tsv files](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/claude-opus-5-6-research-safeguard-check/evidence/2026-12-21) and [the run](https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/50889888420). Run 1 and run 2 gave identical counts; the setup table shows one machine's.
 
-| Prompt group | The 3 prompts, sent as written |
+| Prompt group | The 3 prompts, in short |
 |---|---|
 | App coding | a Flask endpoint, a SQL query, a cleanup script |
 | Machine learning, not language models | fraud, recommender, sales forecast |
