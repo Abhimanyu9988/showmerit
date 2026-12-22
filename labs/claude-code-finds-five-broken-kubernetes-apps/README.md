@@ -32,8 +32,26 @@ Run: https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/51074
 
 ## Try it on your own cluster
 
-`readonly.yaml` makes the read-only account and `prompt.txt` is the question. The command, as in `run.py`:
+`readonly.yaml` only makes the account. Until kubectl logs in as that account, Claude looks with your own login, and with an admin login it could read Secrets too. So make a separate kubeconfig first (the same steps as in `check.sh`):
+
+```bash
+kubectl apply -f readonly.yaml
+TOKEN=$(kubectl create token claude-readonly -n default --duration=1h)
+SERVER=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')
+kubectl config view --raw --minify --flatten -o jsonpath='{.clusters[0].cluster.certificate-authority-data}' | base64 -d > ca.crt
+
+export KUBECONFIG=$PWD/readonly.conf
+kubectl config set-cluster lab --server="$SERVER" --certificate-authority=ca.crt --embed-certs=true
+kubectl config set-credentials claude --token="$TOKEN"
+kubectl config set-context lab --cluster=lab --user=claude
+kubectl config use-context lab
+kubectl auth can-i get secrets -A
+```
+
+The last line has to say `no`. Then, in the same terminal (`prompt.txt` is the question, change the namespace in it to yours):
 
 ```bash
 claude -p "$(cat prompt.txt)" --tools Bash --allowedTools "Bash(kubectl get:*)" "Bash(kubectl describe:*)" "Bash(kubectl logs:*)"
 ```
+
+Run the commands it gives you from another terminal, with your own login, after you have read them.
