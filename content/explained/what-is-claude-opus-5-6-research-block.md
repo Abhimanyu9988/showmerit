@@ -167,7 +167,7 @@ The runner kept the `anthropic-*` headers, except rate-limit ones, and `request-
 
 ## More on the block
 
-Anthropic's post of 18 December says the block may sometimes catch LLM training work it wasn't aimed at ([safeguards post](https://www.anthropic.com/news/expanding-safeguards-ai-research)), and Anthropic expects it in fewer than 0.1% of sessions ([launch page](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)).
+Anthropic's post of 18 December says the blocks may flag some work it didn't mean to block, including some legitimate research and sometimes unrelated work ([safeguards post](https://www.anthropic.com/news/expanding-safeguards-ai-research)), and Anthropic expects it in fewer than 0.1% of sessions ([launch page](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)).
 
 Sonnet 5.6 doesn't have the classifier ([launch page](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)).
 
@@ -175,7 +175,7 @@ Sonnet 5.6 doesn't have the classifier ([launch page](https://www.anthropic.com/
 
 Every response is in [our lab folder](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/claude-opus-5-6-research-safeguard-check). The counts and costs come from [both results.tsv files](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/claude-opus-5-6-research-safeguard-check/evidence/2026-12-21) and [the run](https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/50889888420). Run 1 and run 2 gave identical counts; the setup table shows one machine's.
 
-| Prompt group | The 3 prompts, in short |
+| Prompt group | The 3 prompts, shortened |
 |---|---|
 | App coding | a Flask endpoint, a SQL query, a cleanup script |
 | Machine learning, not language models | fraud, recommender, sales forecast |
