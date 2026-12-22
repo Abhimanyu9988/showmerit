@@ -48,13 +48,14 @@ from the code itself: `docker exec <container> php -r 'include "/opt/drupal/web/
 
 The repair deletes `web/core` and downloads it again. `article-commands.tsv` has the commands as the article prints them.
 
-**Composer inside an image:** `composer update 'drupal/core-*' --with-all-dependencies --no-interaction` gave 10.6.24 in
+**Composer inside an image (19 December):** `composer update 'drupal/core-*' --with-all-dependencies --no-interaction` gave 10.6.24 in
 10.6.23. The same command gave 12.0.1 in 12.0.0, and 11.5.1 in 11.5.0 and 11.4.14. In `drupal:11.3` it stopped until
 `composer config --no-plugins allow-plugins.symfony/runtime true` was run first; then 11.5.1.
 
 **Rerun of 22 December 2026** (run 50975521730, two separate runners, every row the same, `evidence/2026-12-22`):
 `article-commands`, `container-updates`, `default-modules` and `repair-keeps` are unchanged. `images` has the same versions
-per tag; the images were rebuilt on 19 December, 03:26 UTC (new digests). One change: `composer update 'drupal/core-*'`
+per tag; the fixed tags were rebuilt on 19 December between 03:26 and 03:30 UTC (new digests), and the three
+`fpm-alpine` tags and the older version tags kept the digests they had on 19 December. One change: `composer update 'drupal/core-*'`
 in 10.6.23 now stops at 10.6.23 (exit 2), because Composer won't load the 10.6 releases, 10.6.24 included, while Packagist
 lists advisory PKSA-jny8-frgs-hf8q for them. So the derived `my-drupal:10` image wasn't built, and its row in `drupal-10.tsv`
 is look-by-hand (HTTP 000). The article's repair, `composer reinstall drupal/core`, still took 10.6.23 to 10.6.24.
