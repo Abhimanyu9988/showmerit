@@ -1,0 +1,3 @@
+$ ps -eo rss,comm | awk '/opencode/ {print int($1/1024) " MB  " $2}'
+203 MB  opencode
+361 MB  opencode-cli

@@ -1,0 +1,1 @@
+run_id=51015974613, 22 Dec 2026 08:56 to 09:16 UTC, two GitHub runners, lab commit 596a2c5. Both results.tsv are identical. Files taken from the run's artifacts; the full-size window pictures stay there.
