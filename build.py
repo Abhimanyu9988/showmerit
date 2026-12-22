@@ -826,11 +826,11 @@ def labs_page(profile, labs, articles, findings):
             parts += f'<section class="wrap found-list" id="{key}"><h2>{name} ({len(rows)})</h2><ul class="ledger labs">{"".join(rows)}</ul></section>'
     found = "".join(finding_html(f, by_slug.get(f["article"])) for f in findings) or "<p>Nothing to show right now.</p>"
     content = f"""<main><section class="person wrap"><h1>Labs</h1>
-<p>{len(labs)} things we ran for real. Each one says what happened, links the run, and gives you the files to try it yourself.</p>
+<p>{len(labs)} things we ran for real. Each one says what happened, links the proof and links the files, so you can try it yourself.</p>
 <p class="jump">{" ".join(jump)}</p></section>
 {parts}
 <section class="wrap found-list" id="what-broke"><h2>What broke ({len(findings)})</h2>
-<p>We run article labs again with newer versions. When an upgrade breaks one, it's written up here.</p>{found}
+<p>We run many article labs again with newer versions. Breaks we've written up are listed here.</p>{found}
 <p class="more"><a href="/{profile['slug']}/verified/">See the Sunday checks</a> · <a href="{ISSUES_PATH}">Issues we found in other projects</a></p></section></main>"""
     return page("Labs: AI tools, Kubernetes, AWS and OpenTelemetry, tested | ShowMerit",
                 "What happened when we ran it: Claude Code, ChatGPT, MCP servers, Kubernetes, AWS and official guides, with the run and the files.", LABS_PATH, content)
