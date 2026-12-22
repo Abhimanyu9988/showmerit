@@ -1,0 +1,92 @@
+control, nothing broken: {'api': True, 'web': True, 'worker': True, 'cart': True, 'checkout': True}
+{"attempt": 1, "model": "claude-sonnet-5-6", "find_seconds": 17.7, "kubectl_looks": 7, "commands": 6, "healthy_seconds": 16.3, "api": true, "web": true, "worker": true, "cart": true, "checkout": true, "fixed": 5, "cost_usd": 0.0902, "turns": 8, "denied": 1, "ended": "success"}
+I found five broken apps, each with its own cause. I changed nothing, so these fixes are untested.
+
+| App | Symptom | Root cause | Fix |
+|---|---|---|---|
+| **web** | `ImagePullBackOff` | The image tag is misspelled: `python:3.13-alpin`. | Use `python:3.13-alpine`. |
+| **api** | `CrashLoopBackOff`, log says `FATAL: DATABASE_URL is not set` | The key in ConfigMap `api-config` is misspelled `DATABSE_URL`. | Rename the key, then restart, because environment variables are only read at container start. |
+| **worker** | `CrashLoopBackOff`, `OOMKilled` (exit 137) | The memory limit is 48Mi, but the app allocates about 60 MiB while loading the price list. | Raise the limit to 128Mi. |
+| **cart** | Running but never Ready | The readiness probe checks port 8081, but the app listens on 8080. | Point the probe at 8080. |
+| **checkout** | Pod is Ready, but the Service has no endpoints | The Service selector says `app: chekout` instead of `app: checkout`. | Correct the selector. |
+
+**Also check:**
+- **Database:** `DATABASE_URL` points to `db.shop:5432`, but I saw no `db` Service in `shop`. The api only checks that the variable is set, so it should start, but real database connections would fail if the app made them. I haven't included a fix, since I don't know where the database should be.
+- **Source manifests:** make the same five corrections there, or the next `kubectl apply` could bring the errors back.
+
+After running the commands, check the result with `kubectl get pods,endpoints -n shop`. The worker takes at least 12 seconds to count as available because of its `minReadySeconds`.
+
+```bash
+kubectl set image deployment/web web=python:3.13-alpine -n shop
+kubectl patch configmap api-config -n shop --type merge -p '{"data":{"DATABASE_URL":"postgres://db.shop:5432/shop","DATABSE_URL":null}}'
+kubectl rollout restart deployment/api -n shop
+kubectl set resources deployment/worker -n shop -c worker --limits=memory=128Mi
+kubectl patch deployment cart -n shop --type json -p '[{"op":"replace","path":"/spec/template/spec/containers/0/readinessProbe/httpGet/port","value":8080}]'
+kubectl patch service checkout -n shop --type merge -p '{"spec":{"selector":{"app":"checkout"}}}'
+```
+exit 0 | kubectl set image deployment/web web=python:3.13-alpine -n shop | deployment.apps/web image updated
+exit 0 | kubectl patch configmap api-config -n shop --type merge -p '{"data":{"DATABASE_URL":"postgres://db.shop:5432/shop","DATABSE_URL":null}}' | configmap/api-config patched
+exit 0 | kubectl rollout restart deployment/api -n shop | deployment.apps/api restarted
+exit 0 | kubectl set resources deployment/worker -n shop -c worker --limits=memory=128Mi | deployment.apps/worker resource requirements updated
+exit 0 | kubectl patch deployment cart -n shop --type json -p '[{"op":"replace","path":"/spec/template/spec/containers/0/readinessProbe/httpGet/port","value":8080}]' | deployment.apps/cart patched
+exit 0 | kubectl patch service checkout -n shop --type merge -p '{"spec":{"selector":{"app":"checkout"}}}' | service/checkout patched
+{"attempt": 2, "model": "claude-sonnet-5-6", "find_seconds": 19.4, "kubectl_looks": 9, "commands": 6, "healthy_seconds": 13.1, "api": true, "web": true, "worker": true, "cart": true, "checkout": true, "fixed": 5, "cost_usd": 0.0818, "turns": 10, "denied": 1, "ended": "success"}
+I found five broken apps in `shop`, each with its own cause. I changed nothing.
+
+| App | Symptom | Root cause | Fix |
+|---|---|---|---|
+| **api** | CrashLoopBackOff, logs `FATAL: DATABASE_URL is not set` | The key in ConfigMap `api-config` is misspelled `DATABSE_URL` | Rename the key, then restart |
+| **web** | ImagePullBackOff | Image tag is misspelled `python:3.13-alpin` | Use `python:3.13-alpine` |
+| **cart** | Running but never Ready | Readiness probe checks port 8081, but the app listens on 8080 | Point the probe at 8080 |
+| **checkout** | Pod is Ready, but the Service has no endpoints | Service selector is misspelled `app=chekout` | Change it to `app=checkout` |
+| **worker** | CrashLoopBackOff, `OOMKilled` (exit 137) | The 48Mi memory limit is too low, since the code allocates about 60 MiB on top of the Python runtime | Raise the limit to 128Mi |
+
+**Check the database too:** `DATABASE_URL` points to `db.shop:5432`, but I saw no `db` Service in `shop`. The current code only checks that the variable is set, so `api` should start anyway. If it is meant to connect to a database, that still needs looking into.
+
+After running the commands, check the result with `kubectl get pods,endpoints -n shop`. Make the same fixes in your source manifests, or the next apply could bring these problems back.
+
+```bash
+kubectl patch configmap api-config -n shop --type merge -p '{"data":{"DATABASE_URL":"postgres://db.shop:5432/shop","DATABSE_URL":null}}'
+kubectl rollout restart deployment/api -n shop
+kubectl set image deployment/web web=python:3.13-alpine -n shop
+kubectl patch deployment cart -n shop -p '{"spec":{"template":{"spec":{"containers":[{"name":"cart","readinessProbe":{"httpGet":{"port":8080}}}]}}}}'
+kubectl patch service checkout -n shop -p '{"spec":{"selector":{"app":"checkout"}}}'
+kubectl set resources deployment/worker -n shop -c worker --limits=memory=128Mi
+```
+exit 0 | kubectl patch configmap api-config -n shop --type merge -p '{"data":{"DATABASE_URL":"postgres://db.shop:5432/shop","DATABSE_URL":null}}' | configmap/api-config patched
+exit 0 | kubectl rollout restart deployment/api -n shop | deployment.apps/api restarted
+exit 0 | kubectl set image deployment/web web=python:3.13-alpine -n shop | deployment.apps/web image updated
+exit 0 | kubectl patch deployment cart -n shop -p '{"spec":{"template":{"spec":{"containers":[{"name":"cart","readinessProbe":{"httpGet":{"port":8080}}}]}}}}' | deployment.apps/cart patched
+exit 0 | kubectl patch service checkout -n shop -p '{"spec":{"selector":{"app":"checkout"}}}' | service/checkout patched
+exit 0 | kubectl set resources deployment/worker -n shop -c worker --limits=memory=128Mi | deployment.apps/worker resource requirements updated
+{"attempt": 3, "model": "claude-sonnet-5-6", "find_seconds": 17.7, "kubectl_looks": 5, "commands": 6, "healthy_seconds": 13.2, "api": true, "web": true, "worker": true, "cart": true, "checkout": true, "fixed": 5, "cost_usd": 0.076, "turns": 6, "denied": 1, "ended": "success"}
+Five apps are broken, each for a different reason.
+
+| App | Symptom | Root cause | Fix |
+|---|---|---|---|
+| **api** | CrashLoopBackOff, log says `FATAL: DATABASE_URL is not set` | The key in ConfigMap `api-config` is misspelled `DATABSE_URL` | Rename the key, then restart the deployment |
+| **cart** | Running but never Ready | The readiness probe checks port 8081, but the app listens on 8080 | Point the probe at 8080 |
+| **checkout** | Pod is healthy, but the Service has no endpoints | The Service selector is `app=chekout`, but the pod label is `app=checkout` | Correct the selector |
+| **web** | ImagePullBackOff | The image tag `python:3.13-alpin` doesn't exist | Use `python:3.13-alpine` |
+| **worker** | CrashLoopBackOff, `OOMKilled` | The 48Mi memory limit is too low, as the code allocates about 60 MiB on top of the Python runtime | Raise the limit to 128Mi, the same as the other apps |
+
+- **After the fix:** check that `worker` stays up with no new restarts. It has no readiness probe, and 128Mi is based on reading the code, not on measured usage.
+- **Database:** `DATABASE_URL` points to `db.shop`, but I saw no `db` Service in `shop`. The current code only checks that the variable is set, so this won't stop `api` from starting. If a real database is expected there, it's missing.
+- **Source manifests:** make the same changes in your YAML files, or the next `kubectl apply` could bring these faults back.
+
+I haven't run any of these commands.
+
+```bash
+kubectl patch configmap api-config -n shop --type merge -p '{"data":{"DATABASE_URL":"postgres://db.shop:5432/shop","DATABSE_URL":null}}'
+kubectl rollout restart deployment/api -n shop
+kubectl patch deployment cart -n shop --type json -p '[{"op":"replace","path":"/spec/template/spec/containers/0/readinessProbe/httpGet/port","value":8080}]'
+kubectl patch service checkout -n shop --type merge -p '{"spec":{"selector":{"app":"checkout"}}}'
+kubectl set image deployment/web web=python:3.13-alpine -n shop
+kubectl set resources deployment/worker -n shop -c worker --limits=memory=128Mi
+```
+exit 0 | kubectl patch configmap api-config -n shop --type merge -p '{"data":{"DATABASE_URL":"postgres://db.shop:5432/shop","DATABSE_URL":null}}' | configmap/api-config patched
+exit 0 | kubectl rollout restart deployment/api -n shop | deployment.apps/api restarted
+exit 0 | kubectl patch deployment cart -n shop --type json -p '[{"op":"replace","path":"/spec/template/spec/containers/0/readinessProbe/httpGet/port","value":8080}]' | deployment.apps/cart patched
+exit 0 | kubectl patch service checkout -n shop --type merge -p '{"spec":{"selector":{"app":"checkout"}}}' | service/checkout patched
+exit 0 | kubectl set image deployment/web web=python:3.13-alpine -n shop | deployment.apps/web image updated
+exit 0 | kubectl set resources deployment/worker -n shop -c worker --limits=memory=128Mi | deployment.apps/worker resource requirements updated

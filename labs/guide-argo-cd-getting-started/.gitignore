@@ -1,0 +1,5 @@
+bin/
+evidence/local/
+argocd-cfg/
+ext.yaml
+merged.yaml

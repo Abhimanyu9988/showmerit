@@ -1,0 +1,11 @@
+server	key types in known_hosts before	login	after one connection
+newhost.lab	(no file)	logged-in	ssh-ed25519 
+newhost.lab	ssh-ed25519 	logged-in	ssh-ed25519 ssh-mldsa44-ed25519 
+gitlab.com	(no file)	no login	ssh-ed25519 
+gitlab.com	ssh-ed25519 	no login	ssh-ed25519 
+
+ssh-keyscan with no options
+gitlab.com	ecdsa-sha2-nistp256 ssh-ed25519 ssh-mldsa44-ed25519 ssh-rsa 
+hf.co	
+github.com	ecdsa-sha2-nistp256 ssh-ed25519 ssh-rsa 
+newhost.lab	ssh-ed25519 ssh-mldsa44-ed25519 

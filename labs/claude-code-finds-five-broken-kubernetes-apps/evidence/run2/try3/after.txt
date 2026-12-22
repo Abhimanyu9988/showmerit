@@ -1,0 +1,19 @@
+NAME                           READY   STATUS        RESTARTS   AGE    IP            NODE                 NOMINATED NODE   READINESS GATES
+pod/api-f7978c88f-68sdt        1/1     Running       0          13s    10.244.0.34   shop-control-plane   <none>           <none>
+pod/cart-58b8779696-vknkr      1/1     Running       0          13s    10.244.0.36   shop-control-plane   <none>           <none>
+pod/cart-5cb5b4645f-tnchr      0/1     Terminating   0          105s   10.244.0.31   shop-control-plane   <none>           <none>
+pod/checkout-c4854f678-5qgjq   1/1     Running       0          105s   10.244.0.32   shop-control-plane   <none>           <none>
+pod/web-764cb4544b-nmnq9       1/1     Running       0          14s    10.244.0.33   shop-control-plane   <none>           <none>
+pod/worker-54d64fbcb6-l9kf7    1/1     Running       0          13s    10.244.0.35   shop-control-plane   <none>           <none>
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE    SELECTOR
+service/api        ClusterIP   10.96.63.20     <none>        80/TCP    105s   app=api
+service/cart       ClusterIP   10.96.217.216   <none>        80/TCP    105s   app=cart
+service/checkout   ClusterIP   10.96.62.218    <none>        80/TCP    105s   app=checkout
+service/web        ClusterIP   10.96.197.112   <none>        80/TCP    105s   app=web
+
+NAME                                            ADDRESSTYPE   PORTS   ENDPOINTS                 AGE
+endpointslice.discovery.k8s.io/api-vdcch        IPv4          8080    10.244.0.34               105s
+endpointslice.discovery.k8s.io/cart-l26ql       IPv4          8080    10.244.0.31,10.244.0.36   105s
+endpointslice.discovery.k8s.io/checkout-fbcg7   IPv4          8080    10.244.0.32               105s
+endpointslice.discovery.k8s.io/web-pf46q        IPv4          8080    10.244.0.33               105s

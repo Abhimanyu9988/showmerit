@@ -88,6 +88,21 @@ if tally:                                           # the counts must match the 
     if int(tally[1]) != len(listed) or said != real:
         problems.append(f"main page: says {tally[1]} {said}, the checks page lists {len(listed)} {real}")
 
+# The labs page: every count matches its list, and every lab links its run (or its article) and its files.
+labs = (SITE / "labs/index.html").read_text()
+total = 0
+for said, block in re.findall(r'<h2>[^<]* \((\d+)\)</h2><ul class="ledger labs">(.*?)</ul>', labs, re.S):
+    rows = block.split('<li id="')[1:]
+    total += len(rows)
+    if int(said) != len(rows):
+        problems.append(f"labs page: a heading says {said}, its list has {len(rows)}")
+    for row in rows:
+        proof = r'class="stub[^"]*" href="(?:https://github\.com/Abhimanyu9988/(?:showmerit|Abhimanyu9988\.github\.io)/actions/runs/\d+|/abhimanyu/articles/[\w-]+/)"'
+        if not re.search(proof, row) or "https://github.com/Abhimanyu9988/showmerit/tree/main/labs/" not in row:
+            problems.append(f"labs page: {row.split(chr(34))[0]} has no run or no files")
+if not total or f"<p>{total} things we ran for real." not in labs or f'<a href="/labs/">See all {total} labs</a>' not in home:
+    problems.append(f"labs page: the total isn't the {total} labs listed")
+
 for path in SITE.rglob("*.html"):                   # an old saved style.css on a new page looks broken (15 Dec 2026)
     for url in re.findall(r'(?:href|src)="(/[a-z-]+\.(?:css|js))"', path.read_text()):
         problems.append(f"{path.relative_to(SITE)}: {url} has no version, so browsers may use an old copy")

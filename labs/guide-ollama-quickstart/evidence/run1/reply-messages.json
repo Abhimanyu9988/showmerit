@@ -1,0 +1,1 @@
+{"id":"msg_045d607ad02a969eba9564ab","type":"message","role":"assistant","model":"gemma4:e2b","content":[{"type":"text","text":"Hello! I hope you are having a wonderful day."}],"stop_reason":"end_turn","usage":{"input_tokens":5,"cache_read_input_tokens":17,"output_tokens":12}}

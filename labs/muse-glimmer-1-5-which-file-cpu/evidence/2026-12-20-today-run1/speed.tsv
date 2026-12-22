@@ -1,0 +1,6 @@
+file	threads	gb	ready_s	ended	prompt_tokens	prompt_tok_s	answer_tokens	answer_tok_s	mem_available_min_mb	swap_used_max_mb
+UD-Q2_K_XL	4	12.44	39	length	164	10.61	48	0.89	12117	100
+UD-Q4_K_XL	4	15.69	98	length	164	9.13	48	2.29	768	3071
+UD-IQ2_XXS	4	10.74	31	length	164	11.85	48	0.97	14225	0
+UD-Q2_K_XL	2	12.44	36	length	164	11.75	48	1.02	12367	0
+UD-Q4_K_XL	2	15.69	113	length	164	7.89	48	1.96	873	3071

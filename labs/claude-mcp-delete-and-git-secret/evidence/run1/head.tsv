@@ -1,0 +1,9 @@
+server	size	seconds	error
+2.4.3	1 MB	0.36	no
+2.4.3	2 MB	1.35	no
+2.4.3	4 MB	5.36	no
+2.4.3	8 MB	21.34	no
+2.5.0	1 MB	0.02	no
+2.5.0	2 MB	0.03	no
+2.5.0	4 MB	0.05	no
+2.5.0	8 MB	0.09	no

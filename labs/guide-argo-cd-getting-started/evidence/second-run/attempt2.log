@@ -1,0 +1,406 @@
+guide: https://argo-cd.readthedocs.io/en/stable/getting_started/
+read: 2026-12-19, argoproj/argo-cd stable (VERSION 3.6.7), file blob c6da77455cdb3b6fb857bbe3797529c8223aeb4b
+same as the stable file now? yes; stable VERSION now: 3.6.7
+run started 2026-12-19T06:08:13Z
+kind v0.33.0 go1.26.7 linux/amd64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+docker 29.4.2
+x86_64
+
+######## NOTE ONLY: step 1, then step 4 the way its note says, nothing of ours in the login commands, CLI from Homebrew
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+node/kind-control-plane condition met
+deployment.apps/coredns condition met
+Warning: version difference between client (1.34) and server (1.37) exceeds the supported minor version skew of +/-1
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.37.0
+
+## step N.1a (06:08:53)
+$ kubectl create namespace argocd
+namespace/argocd created
+[exit 0]
+
+## step N.1b (06:08:53)
+$ kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/applicationsets.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io serverside-applied
+serviceaccount/argocd-application-controller serverside-applied
+serviceaccount/argocd-applicationset-controller serverside-applied
+serviceaccount/argocd-dex-server serverside-applied
+serviceaccount/argocd-notifications-controller serverside-applied
+serviceaccount/argocd-redis serverside-applied
+serviceaccount/argocd-repo-server serverside-applied
+serviceaccount/argocd-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-redis serverside-applied
+role.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-redis serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+configmap/argocd-cm serverside-applied
+configmap/argocd-cmd-params-cm serverside-applied
+configmap/argocd-gpg-keys-cm serverside-applied
+configmap/argocd-notifications-cm serverside-applied
+configmap/argocd-rbac-cm serverside-applied
+configmap/argocd-ssh-known-hosts-cm serverside-applied
+configmap/argocd-tls-certs-cm serverside-applied
+secret/argocd-notifications-secret serverside-applied
+secret/argocd-secret serverside-applied
+service/argocd-application-controller serverside-applied
+service/argocd-applicationset-controller serverside-applied
+service/argocd-dex-server serverside-applied
+service/argocd-metrics serverside-applied
+service/argocd-notifications-controller-metrics serverside-applied
+service/argocd-redis serverside-applied
+service/argocd-repo-server serverside-applied
+service/argocd-server serverside-applied
+service/argocd-server-metrics serverside-applied
+deployment.apps/argocd-applicationset-controller serverside-applied
+deployment.apps/argocd-dex-server serverside-applied
+deployment.apps/argocd-notifications-controller serverside-applied
+deployment.apps/argocd-redis serverside-applied
+deployment.apps/argocd-repo-server serverside-applied
+deployment.apps/argocd-server serverside-applied
+statefulset.apps/argocd-application-controller serverside-applied
+networkpolicy.networking.k8s.io/argocd-application-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-applicationset-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-dex-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-notifications-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-redis-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-repo-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-server-network-policy serverside-applied
+[exit 0]
+-> guide says: a new argocd namespace with all Argo CD services
+-> happened:   exit 0, image quay.io/argoproj/argocd:v3.6.7
+
+## step N.1c (06:08:56)
+$ kubectl config set-context --current --namespace=argocd
+Context "kind-kind" modified.
+[exit 0]
+
+## step N.2 (06:08:56)
+$ /home/linuxbrew/.linuxbrew/bin/brew install argocd
+[32m==>[0m [1mDownloading Homebrew API data[0m
+✔︎ JSON API packages.x86_64_linux.jws.json
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest argocd (3.6.7)
+[32m==>[0m [1mFetching downloads for: [32margocd[39m[0m
+##[warning]Landlock ABI 10 or later is required to deny all network access; found ABI 8. Applying the network restrictions supported by this kernel.
+✔︎ Bottle argocd (3.6.7)
+[34m==>[0m [1mPouring argocd--3.6.7.x86_64_linux.bottle.tar.gz[0m
+🍺  /home/linuxbrew/.linuxbrew/Cellar/argocd/3.6.7: 10 files, 284MB
+[32m==>[0m [1mCaveats[0m
+Bash completion has been installed to:
+  /home/linuxbrew/.linuxbrew/etc/bash_completion.d
+[exit 0]
+/home/linuxbrew/.linuxbrew/bin/argocd
+argocd: v3.6.7
+[ours] wait for Argo CD; pods when we got here:
+argocd-application-controller-0                     0/1   Running           0     15s
+argocd-applicationset-controller-66bb86dc56-r59wz   1/1   Running           0     15s
+argocd-dex-server-6b9fc4dcb5-ccc7g                  0/1   PodInitializing   0     15s
+argocd-notifications-controller-b9879b4f4-8xkt6     1/1   Running           0     15s
+argocd-redis-858d85dc4f-jws57                       0/1   PodInitializing   0     15s
+argocd-repo-server-bbbd46774-jzt8r                  0/1   PodInitializing   0     15s
+argocd-server-5d696b767d-xfp9k                      0/1   Running           0     15s
+deployment.apps/argocd-applicationset-controller condition met
+deployment.apps/argocd-dex-server condition met
+deployment.apps/argocd-notifications-controller condition met
+deployment.apps/argocd-redis condition met
+deployment.apps/argocd-repo-server condition met
+deployment.apps/argocd-server condition met
+partitioned roll out complete: 1 new pods have been updated...
+
+## step N.4flag1 (06:09:37)
+$ argocd login --port-forward-namespace argocd
+Log in to Argo CD
+
+A client certificate given with --client-crt and --client-crt-key is recorded in the context, so that
+subsequent commands reuse it without having to specify the flags again. The certificate is referenced
+by path and read on every invocation, which means certificates rotated by an external tool are picked
+up automatically.
+
+Usage:
+  argocd login SERVER [flags]
+
+Examples:
+# Login to Argo CD using a username and password
+argocd login cd.argoproj.io
+
+# Login to Argo CD using SSO
+argocd login cd.argoproj.io --sso
+
+# Login to an Argo CD instance behind a proxy requiring a client certificate
+argocd login cd.argoproj.io --client-crt ~/certs/argocd.crt --client-crt-key ~/certs/argocd.key
+
+# Configure direct access using Kubernetes API server
+argocd login cd.argoproj.io --core
+
+Flags:
+      --callback string      Scheme, Host and Port for the callback URL
+  -h, --help                 help for login
+      --name string          Name to use for the context
+      --password string      The password of an account to authenticate
+      --skip-test-tls        Skip testing whether the server is configured with TLS (this can help when the command hangs for no apparent reason)
+      --sso                  Perform SSO login
+      --sso-launch-browser   Automatically launch the system default browser when performing SSO login (default true)
+      --sso-port int         Port to run local OAuth2 login application (default 8085)
+      --username string      The username of an account to authenticate
+
+Global Flags:
+      --argocd-context string           The name of the Argo-CD server context to use
+      --auth-token string               Authentication token; set this or the ARGOCD_AUTH_TOKEN environment variable
+      --client-crt string               Client certificate file
+      --client-crt-key string           Client certificate key file
+      --config string                   Path to Argo CD config (default "/home/runner/.config/argocd/config")
+      --controller-name string          Name of the Argo CD Application controller; set this or the ARGOCD_APPLICATION_CONTROLLER_NAME environment variable when the controller's name label differs from the default, for example when installing via the Helm chart (default "argocd-application-controller")
+      --core                            If set to true then CLI talks directly to Kubernetes instead of talking to Argo CD API server
+      --grpc-web                        Enables gRPC-web protocol. Useful if Argo CD server is behind proxy which does not support HTTP2.
+      --grpc-web-root-path string       Enables gRPC-web protocol. Useful if Argo CD server is behind proxy which does not support HTTP2. Set web root.
+  -H, --header strings                  Sets additional header to all requests made by Argo CD CLI. (Can be repeated multiple times to add multiple headers, also supports comma separated headers)
+      --http-retry-max int              Maximum number of retries to establish http connection to Argo CD server
+      --insecure                        Skip server certificate and domain verification
+      --kube-context string             Directs the command to the given kube-context
+      --logformat string                Set the logging format. One of: json|text (default "json")
+      --loglevel string                 Set the logging level. One of: debug|info|warn|error (default "info")
+      --plaintext                       Disable TLS
+      --port-forward                    Connect to a random argocd-server port using port forwarding
+      --port-forward-namespace string   Namespace name which should be used for port forwarding
+      --prompts-enabled                 Force optional interactive prompts to be enabled or disabled, overriding local configuration. If not specified, the local configuration value will be used, which is false by default.
+      --redis-compress string           Enable this if the application controller is configured with redis compression enabled. (possible values: gzip, none) (default "gzip")
+      --redis-haproxy-name string       Name of the Redis HA Proxy; set this or the ARGOCD_REDIS_HAPROXY_NAME environment variable when the HA Proxy's name label differs from the default, for example when installing via the Helm chart (default "argocd-redis-ha-haproxy")
+      --redis-name string               Name of the Redis deployment; set this or the ARGOCD_REDIS_NAME environment variable when the Redis's name label differs from the default, for example when installing via the Helm chart (default "argocd-redis")
+      --repo-server-name string         Name of the Argo CD Repo server; set this or the ARGOCD_REPO_SERVER_NAME environment variable when the server's name label differs from the default, for example when installing via the Helm chart (default "argocd-repo-server")
+      --server string                   Argo CD server address
+      --server-crt string               Server certificate file
+      --server-name string              Name of the Argo CD API server; set this or the ARGOCD_SERVER_NAME environment variable when the server's name label differs from the default, for example when installing via the Helm chart (default "argocd-server")
+[exit 1]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 1
+
+## step N.4env1 (06:09:37)
+$ argocd login
+Log in to Argo CD
+
+A client certificate given with --client-crt and --client-crt-key is recorded in the context, so that
+subsequent commands reuse it without having to specify the flags again. The certificate is referenced
+by path and read on every invocation, which means certificates rotated by an external tool are picked
+up automatically.
+
+Usage:
+  argocd login SERVER [flags]
+
+Examples:
+# Login to Argo CD using a username and password
+argocd login cd.argoproj.io
+
+# Login to Argo CD using SSO
+argocd login cd.argoproj.io --sso
+
+# Login to an Argo CD instance behind a proxy requiring a client certificate
+argocd login cd.argoproj.io --client-crt ~/certs/argocd.crt --client-crt-key ~/certs/argocd.key
+
+# Configure direct access using Kubernetes API server
+argocd login cd.argoproj.io --core
+
+Flags:
+      --callback string      Scheme, Host and Port for the callback URL
+  -h, --help                 help for login
+      --name string          Name to use for the context
+      --password string      The password of an account to authenticate
+      --skip-test-tls        Skip testing whether the server is configured with TLS (this can help when the command hangs for no apparent reason)
+      --sso                  Perform SSO login
+      --sso-launch-browser   Automatically launch the system default browser when performing SSO login (default true)
+      --sso-port int         Port to run local OAuth2 login application (default 8085)
+      --username string      The username of an account to authenticate
+
+Global Flags:
+      --argocd-context string           The name of the Argo-CD server context to use
+      --auth-token string               Authentication token; set this or the ARGOCD_AUTH_TOKEN environment variable
+      --client-crt string               Client certificate file
+      --client-crt-key string           Client certificate key file
+      --config string                   Path to Argo CD config (default "/home/runner/.config/argocd/config")
+      --controller-name string          Name of the Argo CD Application controller; set this or the ARGOCD_APPLICATION_CONTROLLER_NAME environment variable when the controller's name label differs from the default, for example when installing via the Helm chart (default "argocd-application-controller")
+      --core                            If set to true then CLI talks directly to Kubernetes instead of talking to Argo CD API server
+      --grpc-web                        Enables gRPC-web protocol. Useful if Argo CD server is behind proxy which does not support HTTP2.
+      --grpc-web-root-path string       Enables gRPC-web protocol. Useful if Argo CD server is behind proxy which does not support HTTP2. Set web root.
+  -H, --header strings                  Sets additional header to all requests made by Argo CD CLI. (Can be repeated multiple times to add multiple headers, also supports comma separated headers)
+      --http-retry-max int              Maximum number of retries to establish http connection to Argo CD server
+      --insecure                        Skip server certificate and domain verification
+      --kube-context string             Directs the command to the given kube-context
+      --logformat string                Set the logging format. One of: json|text (default "json")
+      --loglevel string                 Set the logging level. One of: debug|info|warn|error (default "info")
+      --plaintext                       Disable TLS
+      --port-forward                    Connect to a random argocd-server port using port forwarding
+      --port-forward-namespace string   Namespace name which should be used for port forwarding (default "argocd")
+      --prompts-enabled                 Force optional interactive prompts to be enabled or disabled, overriding local configuration. If not specified, the local configuration value will be used, which is false by default.
+      --redis-compress string           Enable this if the application controller is configured with redis compression enabled. (possible values: gzip, none) (default "gzip")
+      --redis-haproxy-name string       Name of the Redis HA Proxy; set this or the ARGOCD_REDIS_HAPROXY_NAME environment variable when the HA Proxy's name label differs from the default, for example when installing via the Helm chart (default "argocd-redis-ha-haproxy")
+      --redis-name string               Name of the Redis deployment; set this or the ARGOCD_REDIS_NAME environment variable when the Redis's name label differs from the default, for example when installing via the Helm chart (default "argocd-redis")
+      --repo-server-name string         Name of the Argo CD Repo server; set this or the ARGOCD_REPO_SERVER_NAME environment variable when the server's name label differs from the default, for example when installing via the Helm chart (default "argocd-repo-server")
+      --server string                   Argo CD server address
+      --server-crt string               Server certificate file
+      --server-name string              Name of the Argo CD API server; set this or the ARGOCD_SERVER_NAME environment variable when the server's name label differs from the default, for example when installing via the Helm chart (default "argocd-server")
+[exit 1]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 1
+
+## step N.4flag2 (06:09:37)
+$ argocd login localhost:8080 --port-forward-namespace argocd
+{"level":"fatal","msg":"error dial proxy: dial tcp [::1]:8080: connect: connection refused","time":"2026-12-19T06:09:37Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step N.4env2 (06:09:37)
+$ argocd login localhost:8080
+{"level":"fatal","msg":"error dial proxy: dial tcp [::1]:8080: connect: connection refused","time":"2026-12-19T06:09:37Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step N.4flag3 (06:09:37)
+$ argocd login argocd-server --port-forward-namespace argocd
+{"level":"fatal","msg":"error dial proxy: dial tcp: lookup argocd-server on 127.0.0.53:53: server misbehaving","time":"2026-12-19T06:09:38Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step N.4env3 (06:09:38)
+$ argocd login argocd-server
+{"level":"fatal","msg":"error dial proxy: dial tcp: lookup argocd-server on 127.0.0.53:53: server misbehaving","time":"2026-12-19T06:09:38Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step N.4flag4 (06:09:38)
+$ argocd login 10.96.85.156 --port-forward-namespace argocd
+{"level":"fatal","msg":"error dial proxy: dial tcp 10.96.85.156:443: i/o timeout","time":"2026-12-19T06:10:38Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+
+## step N.4env4 (06:10:38)
+$ argocd login 10.96.85.156
+{"level":"fatal","msg":"error dial proxy: dial tcp 10.96.85.156:443: i/o timeout","time":"2026-12-19T06:11:38Z"}
+[exit 20]
+-> guide says: the CLI reaches the server by port forwarding
+-> happened:   exit 20
+[ours] way past it: --port-forward as well, with and without --insecure
+
+## step N.W1 (06:11:38)
+$ argocd login --port-forward --port-forward-namespace argocd
+{"error":"readfrom tcp4 127.0.0.1:41611-\u003e127.0.0.1:44404: write tcp4 127.0.0.1:41611-\u003e127.0.0.1:44404: write: broken pipe","level":"error","localPort":41611,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:11:38Z"}
+Username: admin
+Password: 
+'admin:login' logged in successfully
+Context 'port-forward' updated
+{"error":"readfrom tcp4 127.0.0.1:41611-\u003e127.0.0.1:44432: write tcp4 127.0.0.1:41611-\u003e127.0.0.1:44432: write: broken pipe","level":"error","localPort":41611,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:11:39Z"}
+[exit 0]
+-> guide says: (not in the guide)
+-> happened:   exit 0
+
+## step N.W2 (06:11:39)
+$ argocd login --port-forward --port-forward-namespace argocd --insecure
+{"error":"readfrom tcp4 127.0.0.1:44095-\u003e127.0.0.1:44090: write tcp4 127.0.0.1:44095-\u003e127.0.0.1:44090: write: broken pipe","level":"error","localPort":44095,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:11:39Z"}
+Username: admin
+Password: 
+'admin:login' logged in successfully
+Context 'port-forward' updated
+[exit 0]
+-> guide says: (not in the guide)
+-> happened:   exit 0
+then the note's own setting for the commands after login
+
+## step N.4c (06:11:40)
+$ argocd account update-password
+{"error":"readfrom tcp4 127.0.0.1:41481-\u003e127.0.0.1:37494: write tcp4 127.0.0.1:41481-\u003e127.0.0.1:37494: write: broken pipe","level":"error","localPort":41481,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:11:40Z"}
+*** Enter password of currently logged in user (admin): 
+*** Enter new password for user admin: 
+*** Confirm new password for user admin: 
+Password updated
+Context 'port-forward' updated
+[exit 0]
+-> guide says: changes the password
+-> happened:   exit 0
+
+## step N.6 (06:11:42)
+$ argocd app create guestbook --repo https://github.com/argoproj/argocd-example-apps.git --path guestbook --dest-server https://kubernetes.default.svc --dest-namespace default
+{"error":"readfrom tcp4 127.0.0.1:33907-\u003e127.0.0.1:53346: write tcp4 127.0.0.1:33907-\u003e127.0.0.1:53346: write: broken pipe","level":"error","localPort":33907,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:11:42Z"}
+application 'guestbook' created
+[exit 0]
+
+## step N.7 (06:11:53)
+$ argocd app get guestbook
+{"error":"readfrom tcp4 127.0.0.1:46343-\u003e127.0.0.1:50856: write tcp4 127.0.0.1:46343-\u003e127.0.0.1:50856: write: broken pipe","level":"error","localPort":46343,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:11:53Z"}
+{"error":"readfrom tcp4 127.0.0.1:34773-\u003e127.0.0.1:52820: write tcp4 127.0.0.1:34773-\u003e127.0.0.1:52820: write: broken pipe","level":"error","localPort":34773,"logger":"UnhandledError","msg":"Error copying from remote stream to local connection","remotePort":8080,"time":"2026-12-19T06:11:53Z"}
+Name:               argocd/guestbook
+Project:            default
+Server:             https://kubernetes.default.svc
+Namespace:          default
+URL:                https://127.0.0.1:46343/applications/guestbook
+Source:
+- Repo:             https://github.com/argoproj/argocd-example-apps.git
+  Target:           
+  Path:             guestbook
+SyncWindow:         Sync Allowed
+Sync Policy:        Manual
+Sync Status:        OutOfSync from  (8088f4c)
+Health Status:      Missing
+
+GROUP  KIND        NAMESPACE  NAME          STATUS     HEALTH   HOOK  MESSAGE
+       Service     default    guestbook-ui  OutOfSync  Missing        
+apps   Deployment  default    guestbook-ui  OutOfSync  Missing        
+[exit 0]
+-> guide says: OutOfSync, Missing
+-> happened:   OutOfSync, Missing
+
+## summary
+step	command	exit	guide_says	what_happened
+N.1	kubectl apply install.yaml	0	a new argocd namespace with all Argo CD services	exit 0, image quay.io/argoproj/argocd:v3.6.7
+N.4flag1	argocd login (no server) --port-forward-namespace argocd	1	the CLI reaches the server by port forwarding	exit 1
+N.4env1	ARGOCD_OPTS set, argocd login (no server)	1	the CLI reaches the server by port forwarding	exit 1
+N.4flag2	argocd login localhost:8080 --port-forward-namespace argocd	20	the CLI reaches the server by port forwarding	exit 20
+N.4env2	ARGOCD_OPTS set, argocd login localhost:8080	20	the CLI reaches the server by port forwarding	exit 20
+N.4flag3	argocd login argocd-server --port-forward-namespace argocd	20	the CLI reaches the server by port forwarding	exit 20
+N.4env3	ARGOCD_OPTS set, argocd login argocd-server	20	the CLI reaches the server by port forwarding	exit 20
+N.4flag4	argocd login 10.96.85.156 --port-forward-namespace argocd	20	the CLI reaches the server by port forwarding	exit 20
+N.4env4	ARGOCD_OPTS set, argocd login 10.96.85.156	20	the CLI reaches the server by port forwarding	exit 20
+N.W1	argocd login --port-forward --port-forward-namespace argocd	0	(not in the guide)	exit 0
+N.W2	the same with --insecure	0	(not in the guide)	exit 0
+N.4c	ARGOCD_OPTS as in the note, argocd account update-password	0	changes the password	exit 0
+N.7	app create and get with ARGOCD_OPTS as in the note	0	OutOfSync, Missing	OutOfSync, Missing
+LAB COMPLETE 2026-12-19T06:11:54Z

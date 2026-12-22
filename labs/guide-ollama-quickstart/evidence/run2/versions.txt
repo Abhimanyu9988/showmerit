@@ -1,0 +1,6 @@
+os: Ubuntu 26.04.1 LTS
+cpus: 4
+memory: 15 GB
+gpu: 2 display devices (no GPU on GitHub's standard runners)
+ollama: Warning: could not connect to a running Ollama instance Warning: client version is 0.40.25 
+model gemma4:e2b: 4587156505 b37049369adf 4.6B Q4_K_M gemma4

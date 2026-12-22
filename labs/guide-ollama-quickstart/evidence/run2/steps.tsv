@@ -1,0 +1,11 @@
+step	command	exit	guide_says	what_happened
+1	curl -fsSL https://ollama.com/install.sh | sh	0	installs Ollama	exit 0 in 58 s; Warning: could not connect to a running Ollama instance Warning: client version is 0.40.25 ; service: active
+2	ollama	124	Follow the setup prompts. Sign in to use cloud models, or choose a local model.	[ours] screen kept, nothing chosen; exit 124 (124 = still waiting after 25 s); first lines:  Welcome to Ollama! Run open models with your coding agents so you can spend less while keeping your data private. Connect your apps Power your existing coding apps with open models Easily switch models 
+3	ollama serve, only if not running	0	the local server is running	Ollama is running
+4	ollama pull gemma4:e2b	0	The model download is about 7.2 GB.	exit 0 in 17 s; size 4.59 GB (4587156505 bytes); on disk 4.59 GB; gemma4:e2b b37049369adf 4.6 GB Less than a second ago 
+5	curl http://localhost:11434/api/chat \	0	an answer in message.content	exit 0 in 4 s; answer: "Hello! It's nice to connect with you." | thinking: 0 chars | eval 12 tokens in 0.8 s, load 3.6 s, total 4.6 s
+6	curl http://localhost:11434/v1/chat/completions \	0	an answer in choices[0].message.content	exit 0 in 2 s; answer: 'Hello, and I hope you are having a wonderful day!' | thinking: 0 chars | usage {'prompt_tokens': 22, 'prompt_tokens_details': {'cached_tokens': 17}, 'completion_tokens': 13, 'total_tokens': 35}
+7	curl http://localhost:11434/v1/responses \	0	an answer in the output_text content blocks inside output	exit 0 in 1 s; ERROR: None
+answer: 'Hello! I hope you are having a wonderful day.' | thinking: 0 chars | output item types ['message'], status completed
+8	curl http://localhost:11434/v1/messages \	0	an answer in text blocks from content	exit 0 in 1 s; answer: 'Hello, I hope you are having a wonderful day.' | thinking: 0 chars | content block types ['text'], stop end_turn
+9	ollama run gemma4:e2b	0	starts a chat; Type /bye to leave	chat prompt after 1 s; answer after 1 s: ''; ended with exit 0 after /bye

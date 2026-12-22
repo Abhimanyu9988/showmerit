@@ -1,0 +1,9 @@
+2026-12-20 18:13:00 UTC
+2.1.353 (Claude Code)
+2.1.352 (Claude Code)
+node v24.24.0, npm 11.21.3
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+Python 3.14.4
+tmux 3.6
+npm tags of Claude Code now: {  "latest": "2.1.353",  "stable": "2.1.352",  "next": "2.1.353"}
+newest now: server-filesystem 2.5.0, mcp-server-git 2026.12.18

@@ -1,0 +1,58 @@
+== the machine, 2026-12-20T06:55:25Z
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+Thread(s) per core:                      2
+CPU(s) scaling MHz:                      130%
+has avx512_vnni
+               total        used        free      shared  buff/cache   available
+Mem:           15982        1343       13287          42        1693       14638
+Swap:           3071           0        3071
+NAME      TYPE SIZE USED PRIO
+/swapfile file   3G   0B   -1
+graphics card: none
+ghcr.io/ggml-org/llama.cpp@sha256:1643806f19c11bb7fbc84716d09ca3a7ee66b39b944e53d05e84e7e8d04340c6
+version: 1.2.0-dev (build 13499, commit 79513e8fb)
+built with GNU 15.2.0 for Linux x86_64
+newest revision today: ed6648bec6218743a833b54606b4ab8a6fce0d87, changed 2026-12-19T23:57:40.000Z
+used here: 2f2d818a542e31d00203291df69713c8fbbf11bf
+order: UD-Q3_K_XL UD-IQ2_XXS UD-Q4_K_XL UD-IQ4_XS UD-Q2_K_XL
+== UD-Q3_K_XL
+downloaded in 74 s, 14115152160 bytes
+ready after 243 s
+4.23.850.822 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    146, progress = 0.89, t =  20.27 s / 7.20 tokens per second
+4.27.824.250 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    160, progress = 0.98, t =  24.24 s / 6.60 tokens per second
+5.37.854.776 I slot print_timing: id  0 | task 0 | prompt eval time =   28467.69 ms /   164 tokens (  173.58 ms per token,     5.76 tokens per second)
+5.37.854.788 I slot print_timing: id  0 | task 0 |        eval time =   65804.22 ms /    48 tokens ( 1400.09 ms per token,     0.71 tokens per second)
+state running exit 0 oom false
+== UD-IQ2_XXS
+downloaded in 52 s, 10740580128 bytes
+ready after 52 s
+1.09.068.443 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    146, progress = 0.89, t =  16.39 s / 8.91 tokens per second
+1.13.505.902 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    160, progress = 0.98, t =  20.83 s / 7.68 tokens per second
+2.34.867.587 I slot print_timing: id  0 | task 0 | prompt eval time =   26517.97 ms /   164 tokens (  161.69 ms per token,     6.18 tokens per second)
+2.34.867.598 I slot print_timing: id  0 | task 0 |        eval time =   75672.59 ms /    48 tokens ( 1610.06 ms per token,     0.62 tokens per second)
+state running exit 0 oom false
+== UD-Q4_K_XL
+downloaded in 79 s, 15686273120 bytes
+ready after 191 s
+3.38.803.016 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    146, progress = 0.89, t =  28.08 s / 5.20 tokens per second
+3.43.825.888 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    160, progress = 0.98, t =  33.11 s / 4.83 tokens per second
+4.31.139.274 I slot print_timing: id  0 | task 0 | prompt eval time =   36842.82 ms /   164 tokens (  224.65 ms per token,     4.45 tokens per second)
+4.31.139.453 I slot print_timing: id  0 | task 0 |        eval time =   43576.97 ms /    48 tokens (  927.17 ms per token,     1.08 tokens per second)
+state running exit 0 oom false
+== UD-IQ4_XS
+downloaded in 81 s, 15678766368 bytes
+ready after 206 s
+4.04.783.639 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    146, progress = 0.89, t =  38.68 s / 3.77 tokens per second
+4.09.021.293 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    160, progress = 0.98, t =  42.92 s / 3.73 tokens per second
+4.54.003.638 I slot print_timing: id  0 | task 0 | prompt eval time =   44836.78 ms /   164 tokens (  273.39 ms per token,     3.66 tokens per second)
+4.54.003.650 I slot print_timing: id  0 | task 0 |        eval time =   43067.38 ms /    48 tokens (  916.33 ms per token,     1.09 tokens per second)
+state running exit 0 oom false
+no time left for UD-Q2_K_XL
+== result, fastest first, 1445 s in all
+file        gb     ready_s  ended                      prompt_tokens  prompt_tok_s  answer_tokens  answer_tok_s  mem_available_min_mb  swap_used_max_mb
+UD-IQ4_XS   15.68  206      length                     164            3.66          48             1.09          3583                  3071
+UD-Q4_K_XL  15.69  191      length                     164            4.45          48             1.08          763                   3071
+UD-Q3_K_XL  14.12  243      length                     164            5.76          48             0.71          8372                  3071
+UD-IQ2_XXS  10.74  52       length                     164            6.18          48             0.62          14223                 0
+UD-Q2_K_XL  -      -        not started, no time left                                                                                  

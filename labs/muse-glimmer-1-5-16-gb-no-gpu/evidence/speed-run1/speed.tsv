@@ -1,0 +1,4 @@
+file	file_gb	started	start_s	result	prompt_tokens	prompt_tok_s	answer_tokens	answer_tok_s	wall_s	mem_available_before_mb	mem_available_min_mb	swap_used_max_mb	disk_read_gb
+UD-IQ2_XXS	10.74	yes	33	no answer in 240 s	-	-	-	-	240	14378	13871	0	10.8
+UD-Q3_K_XL	14.12	yes	110	no answer in 240 s	-	-	-	-	240	14604	8430	3071	29.8
+UD-Q4_K_XL	15.69	yes	109	answered	164	3.17	160	1.58	153	15151	731	3071	36.0

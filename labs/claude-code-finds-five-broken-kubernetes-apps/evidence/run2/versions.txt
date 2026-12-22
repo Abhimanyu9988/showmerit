@@ -1,0 +1,7 @@
+2.1.355 (Claude Code)
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+read-only account may delete pods: no
+read-only account may patch deployments: no
+read-only account may read secrets: no
+Tue Dec 22 13:54:23 UTC 2026

@@ -1,0 +1,38 @@
+struct JsonContinuation {
+JsonContinuation(Isolate* isolate, Type type, size_t index)
+HandleScope scope;
+JsonString ScanJsonPropertyKey(JsonContinuation* cont);
+V8_INLINE bool ParseJsonObjectProperties(JsonContinuation* cont,
+Handle<JSObject> BuildJsonObject(const JsonContinuation& cont,
+HandleScope outer_scope(isolate_);
+HandleScope inner_scope(isolate_);
+HandleScope inner_scope(isolate_);
+HandleScope inner_scope(isolate_);
+HandleScope inner_scope(isolate_);
+JsonString JsonParser<Char>::ScanJsonPropertyKey(JsonContinuation* cont) {
+Handle<JSObject> JsonParser<Char>::BuildJsonObject(const JsonContinuation& cont,
+HandleScope inner_scope(isolate());
+JsonContinuation* cont, MessageTemplate first_token_msg,
+JsonContinuation cont(isolate_, JsonContinuation::kObjectProperty,
+HandleScope handle_scope(isolate_);
+std::vector<JsonContinuation> cont_stack;
+cont_stack.reserve(16);
+JsonContinuation cont(isolate_, JsonContinuation::kReturn, 0);
+cont_stack.emplace_back(std::move(cont));
+cont = JsonContinuation(isolate_, JsonContinuation::kObjectProperty,
+cont_stack.emplace_back(std::move(cont));
+cont = JsonContinuation(isolate_, JsonContinuation::kArrayElement,
+while (!cont_stack.empty()) {
+cont = std::move(cont_stack.back());
+cont_stack.pop_back();
+case JsonContinuation::kReturn:
+case JsonContinuation::kObjectProperty: {
+if (cont_stack.size() > 0 &&
+cont_stack.back().type() == JsonContinuation::kArrayElement &&
+cont_stack.back().index() < element_stack_.size() &&
+cont = std::move(cont_stack.back());
+cont_stack.pop_back();
+case JsonContinuation::kArrayElement: {
+cont = std::move(cont_stack.back());
+cont_stack.pop_back();
+

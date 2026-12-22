@@ -1,0 +1,17 @@
+[thinking]
+Write Python regex used with re.fullmatch, accepts exactly strings valid Kubernetes DNS-1123 label names: at most 63 chars, only lowercase letters, digits and '-', starting and ending with letter or digit. Give only pattern, no quotes or r prefix.
+
+Put only final answer inside <answer></answer> tags, nothing else inside them.
+
+Need pattern: [a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?  But need max 63. For length 1: first only. Length 2: first + last. Our pattern: first + optional group: middle 0-61 + last => total max 1+61+1=63, min 2. Good. But middle can be? For length 2, middle 0 ok.
+
+But need ensure? Works.
+
+Alternative: [a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?
+
+Use that.
+
+
+
+[answer]
+<answer>[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?</answer>

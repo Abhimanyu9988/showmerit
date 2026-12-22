@@ -1,0 +1,27 @@
+Unable to find image 'python:3.12-slim' locally
+3.12-slim: Pulling from library/python
+a60f705b6f2b: Pulling fs layer
+7e491ac8ab84: Pulling fs layer
+00bfd61f23e6: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+a60f705b6f2b: Download complete
+7e491ac8ab84: Download complete
+c5129b17a259: Download complete
+00bfd61f23e6: Download complete
+1e126481ce9f: Download complete
+95e67d9a68c4: Download complete
+95e67d9a68c4: Pull complete
+a60f705b6f2b: Pull complete
+00bfd61f23e6: Pull complete
+7e491ac8ab84: Pull complete
+Digest: sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+Status: Downloaded newer image for python:3.12-slim
+## crewai[litellm] after litellm[proxy] 1.114.2: exit 0; pip says: Successfully uninstalled litellm-1.114.2; now litellm 1.105.3
+litellm --version: exit 1, last line: ImportError: Missing dependency No module named 'orjson'. Run `pip install 'litellm[proxy]'`
+starting the proxy: exit 1 (124 = still running after 60 s), last line: ImportError: Missing dependency No module named 'orjson'. Run `pip install 'litellm[proxy]'`
+## google-adk[extensions] after litellm[proxy] 1.114.2: exit 0; pip says: Successfully uninstalled litellm-1.114.2; now litellm 1.106.2
+litellm --version: exit 1, last line: ImportError: Missing dependency No module named 'orjson'. Run `pip install 'litellm[proxy]'`
+starting the proxy: exit 1 (124 = still running after 60 s), last line: ImportError: Missing dependency No module named 'orjson'. Run `pip install 'litellm[proxy]'`
+## instructor[litellm] after litellm[proxy] 1.114.2: exit 0; pip says: Successfully uninstalled litellm-1.114.2; now litellm 1.106.6
+litellm --version: exit 1, last line: ImportError: Missing dependency No module named 'orjson'. Run `pip install 'litellm[proxy]'`
+starting the proxy: exit 1 (124 = still running after 60 s), last line: ImportError: Missing dependency No module named 'orjson'. Run `pip install 'litellm[proxy]'`

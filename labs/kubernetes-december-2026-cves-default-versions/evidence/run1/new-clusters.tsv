@@ -1,0 +1,10 @@
+tool	tool version	API server says	controller-manager image / own credentials	verdict
+kind	v0.33.0	v1.37.0	v1.37.0 / --use-service-account-credentials=true	AFFECTED
+minikube	v1.39.0	v1.37.0	v1.37.0 / --use-service-account-credentials=true	AFFECTED
+minikube --kubernetes-version=stable	v1.39.0	v1.37.0	v1.37.0 / --use-service-account-credentials=true	AFFECTED
+minikube --kubernetes-version=latest	v1.39.0	v1.37.0	v1.37.0 / --use-service-account-credentials=true	AFFECTED
+k3d	v5.9.0	v1.35.5+k3s1	inside k3s	AFFECTED
+k3s (get.k3s.io)	v1.37.4+k3s1	v1.37.4+k3s1	inside k3s / --use-service-account-credentials=true	fixed
+k0s (get.k0s.sh)	v1.37.4+k0s.0	v1.37.4+k0s	own process / -	fixed
+MicroK8s (snap)	v1.35.6	v1.35.6	inside kubelite / --use-service-account-credentials	AFFECTED
+RKE2 (get.rke2.io)	v1.37.4+rke2r1	v1.37.4+rke2r1	v1.37.4-rke2r1-build20261209 / --use-service-account-credentials=true	fixed

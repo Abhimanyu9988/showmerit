@@ -1,0 +1,4 @@
+pull request	file	v1.37.3	v1.37.4	v1.36.8	v1.35.12	v1.38.0	merge commit is in v1.38.0
+#144791	cmd/kube-controller-manager/app/core.go	6 of 12 added lines	9 of 12 added lines	9 of 12 added lines	9 of 12 added lines	12 of 12 added lines	ahead, behind_by 0
+#144791	staging/src/k8s.io/client-go/metadata/metadata.go	7 of 23 added lines	23 of 23 added lines	23 of 23 added lines	23 of 23 added lines	23 of 23 added lines	ahead, behind_by 0
+#144792	staging/src/k8s.io/client-go/util/jsonpath/jsonpath.go	0 of 7 added lines	7 of 7 added lines	7 of 7 added lines	7 of 7 added lines	7 of 7 added lines	ahead, behind_by 0

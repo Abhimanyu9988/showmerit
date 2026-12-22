@@ -297,3 +297,7 @@ code { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
 }
 .fix-alert { margin: 16px 0 0; padding: 4px 0 0; max-width: 40em; }
 .fix-alert .note { margin: 4px 0 0; }
+.labs .do { margin-top: 6px; }
+.labs .do a { color: var(--brand); }
+.labs li { scroll-margin-top: 16px; }
+.person .jump { font-size: 16px; display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; }

@@ -1,0 +1,11 @@
+step	API server says	verdict
+MicroK8s from the plain install: snap refresh microk8s	v1.35.6	AFFECTED
+then snap refresh microk8s --channel=1.36/stable	v1.36.2	AFFECTED
+then snap refresh microk8s --channel=1.37/stable	v1.37.4	fixed
+new install: snap install microk8s --classic --channel=1.37/stable	v1.37.4	fixed
+minikube start --kubernetes-version=v1.36.7 (to have an old one)	v1.36.7	AFFECTED
+minikube stop, then minikube start with the newest minikube	v1.36.7	AFFECTED
+minikube start --kubernetes-version=v1.37.4	v1.37.4	fixed
+kind create cluster --image kindest/node:v1.37.4	failed	?
+kind build node-image v1.37.4, then create	v1.37.4	fixed
+k3d cluster create --image rancher/k3s:v1.37.4-k3s1	v1.37.4+k3s1	fixed

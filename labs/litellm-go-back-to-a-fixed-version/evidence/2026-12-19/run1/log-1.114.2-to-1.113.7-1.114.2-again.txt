@@ -1,0 +1,12 @@
+      1 No pending migrations to apply.
+      1 278 migrations found in prisma/migrations
+      1 2026-12-19 14:41:30,820 - litellm_proxy_extras - INFO - prisma migrate deploy stdout: Prisma schema loaded from schema.prisma
+      1 2026-12-19 14:41:30,427 - litellm_proxy_extras - INFO - Using custom Prisma CLI at /opt/prisma/binaries/node_modules/.bin/prisma
+      1 2026-12-19 14:41:30,427 - litellm_proxy_extras - INFO - Acquired the Prisma migration lock
+      1 2026-12-19 14:41:30,426 - litellm_proxy_extras - INFO - Waiting for the Prisma migration lock (up to 600.0s)
+      1 2026-12-19 14:41:30,403 - litellm_proxy_extras - INFO - Found 278 migrations at /app/.venv/lib/python3.13/site-packages/litellm_proxy_extras
+      1 2026-12-19 14:41:30,349 - litellm_proxy_extras - INFO - Using v2 migration resolver (--use_v2_migration_resolver)
+      1 2026-12-19 14:41:30,349 - litellm_proxy_extras - INFO - Prisma CLI toolchain ready
+      1 2026-12-19 14:41:30,029 - litellm_proxy_extras - INFO - Preparing the Prisma CLI toolchain (timeout 600.0s)
+      1 2026-12-19 14:41:30,028 - litellm_proxy_extras - INFO - Using custom Prisma CLI at /opt/prisma/binaries/node_modules/.bin/prisma
+      1 14:41:31 - LiteLLM Proxy:WARNING: destructive_migrations.py:226 - Destructive migration 20261210013000_restore_daily_team_spend_key is waiting: 2 live workers report another newest migration, 2 of the 2 workers on 20261210013000_restore_daily_team_spen

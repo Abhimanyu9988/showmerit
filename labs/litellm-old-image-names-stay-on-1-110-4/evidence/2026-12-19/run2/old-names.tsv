@@ -1,0 +1,8 @@
+docker.litellm.ai/berriai/litellm-database:latest	1.110.4	2026-11-25
+docker.litellm.ai/berriai/litellm-database:main-stable	1.110.4	2026-11-25
+docker.litellm.ai/berriai/litellm-non_root:latest	1.110.4	2026-11-25
+docker.litellm.ai/berriai/litellm-non_root:main-stable	1.110.4	2026-11-25
+docker.io/litellm/litellm-database:latest	1.110.4	2026-11-25
+docker.io/litellm/litellm-database:main-stable	1.110.4	2026-11-25
+docker.io/litellm/litellm-non_root:latest	1.110.4	2026-11-25
+docker.io/litellm/litellm-non_root:main-stable	1.110.4	2026-11-25

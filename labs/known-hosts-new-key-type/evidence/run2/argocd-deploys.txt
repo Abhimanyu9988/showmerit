@@ -1,0 +1,9 @@
+v3.5.13 value in the cluster after step 1: one-v3.5.13
+v3.5.13 value after a new commit (two-v3.5.13 expected if deploys work): one-v3.5.13
+v3.5.13 value after the way out: two-v3.5.13
+v3.6.7 value in the cluster after step 1: one-v3.6.7
+v3.6.7 value after a new commit (two-v3.6.7 expected if deploys work): one-v3.6.7
+v3.6.7 value after the way out: two-v3.6.7
+v3.7.0-rc1 value in the cluster after step 1: one-v3.7.0-rc1
+v3.7.0-rc1 value after a new commit (two-v3.7.0-rc1 expected if deploys work): two-v3.7.0-rc1
+v3.7.0-rc1 value after the way out: two-v3.7.0-rc1

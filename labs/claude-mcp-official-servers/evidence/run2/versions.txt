@@ -1,0 +1,24 @@
+2026-12-20 06:04:24 UTC
+2.1.353 (Claude Code)
+node v20.20.2, npm 10.8.2
+node v22.24.0, npm 10.9.9
+node v24.24.0, npm 11.21.3
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+Python 3.14.4
+Claude Code without Node on PATH: 2.1.353 (Claude Code)
+in the bare PATH: node=none npx=none uvx=none
+newest on npm and PyPI now:
+  server-everything 2.5.0
+  server-filesystem 2.5.0
+  server-memory 2.2.4
+  server-sequential-thinking 2.2.2
+  mcp-server-fetch 2026.12.18
+  mcp-server-git 2026.12.18
+  mcp-server-time 2026.12.18
+what npm says about the packages in old guides:
+  server-github: Archived and unmaintained; no security guarantees. See https://github.com/modelcontextprotocol/servers-archived
+  server-puppeteer: Archived and unmaintained; no security guarantees. See https://github.com/modelcontextprotocol/servers-archived
+  server-postgres: Archived and unmaintained; no security guarantees. See https://github.com/modelcontextprotocol/servers-archived
+  server-brave-search: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+  server-slack: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+  server-gdrive: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.

@@ -42,7 +42,7 @@ def alerts(articles, rechecks, findings):
             lines += ["", f"What broke: {finding['what']}"]
             if finding.get("workaround"):
                 lines.append(f"Workaround: {finding['workaround']}")
-        lines += ["", f"The article: {build.SITE}{a['url']}", f"Every recheck: {build.SITE}/abhimanyu/rechecks/",
+        lines += ["", f"The article: {build.SITE}{a['url']}", f"Every lab: {build.SITE}/labs/",
                   f"The recheck run (proof): {run['run']}"]
         out.append({"id": f"recheck:{a['slug']}:{run['date']}", "subject": f"Heads up: a lab we tested broke ({a['title']})"[:150],
                     "text": "\n".join(lines)})

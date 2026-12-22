@@ -1,0 +1,98 @@
+start 2026-12-18T22:10:12Z
+4
+Mem:              15           1          13           0           1          14
+== 1. Is the fix in the 1.38.0 source? The Kubernetes mail and issues name 1.37.4, 1.36.8 and 1.35.12 only.
+pull request	file	v1.37.3	v1.37.4	v1.36.8	v1.35.12	v1.38.0	merge commit is in v1.38.0
+#144791	cmd/kube-controller-manager/app/core.go	6 of 12 added lines	9 of 12 added lines	9 of 12 added lines	9 of 12 added lines	12 of 12 added lines	ahead, behind_by 0
+#144791	staging/src/k8s.io/client-go/metadata/metadata.go	7 of 23 added lines	23 of 23 added lines	23 of 23 added lines	23 of 23 added lines	23 of 23 added lines	ahead, behind_by 0
+#144792	staging/src/k8s.io/client-go/util/jsonpath/jsonpath.go	0 of 7 added lines	7 of 7 added lines	7 of 7 added lines	7 of 7 added lines	7 of 7 added lines	ahead, behind_by 0
+stable.txt: v1.38.0
+== 2. What the release channels point to
+source	name	version	verdict
+k3s channel	stable	v1.37.4+k3s1	fixed
+k3s channel	latest	v1.37.4+k3s1	fixed
+k3s channel	v1.34	v1.34.13+k3s1	AFFECTED, branch gets no fix
+k3s channel	v1.35	v1.35.12+k3s1	fixed
+k3s channel	v1.36	v1.36.8+k3s1	fixed
+k3s channel	v1.37	v1.37.4+k3s1	fixed
+rke2 channel	stable	v1.37.4+rke2r1	fixed
+rke2 channel	latest	v1.37.4+rke2r1	fixed
+rke2 channel	v1.34	v1.34.13+rke2r1	AFFECTED, branch gets no fix
+rke2 channel	v1.35	v1.35.12+rke2r1	fixed
+rke2 channel	v1.36	v1.36.8+rke2r1	fixed
+rke2 channel	v1.37	v1.37.4+rke2r1	fixed
+k0s stable.txt	stable	v1.37.4+k0s.0	fixed
+kindest/node on Docker Hub	v1.38.0	HTTP 404	no image
+kindest/node on Docker Hub	v1.37.4	HTTP 404	no image
+kindest/node on Docker Hub	v1.37.3	HTTP 404	no image
+kindest/node on Docker Hub	v1.36.8	HTTP 404	no image
+kindest/node on Docker Hub	v1.35.12	HTTP 404	no image
+dl.k8s.io (kubeadm)	stable-1.38	v1.38.0	1.38, see source table
+dl.k8s.io (kubeadm)	stable-1.37	v1.37.4	fixed
+dl.k8s.io (kubeadm)	stable-1.36	v1.36.8	fixed
+dl.k8s.io (kubeadm)	stable-1.35	v1.35.12	fixed
+microk8s snap	1.35/stable	v1.35.6	AFFECTED
+microk8s snap 1.35/stable	v1.35.6	2026-07-02
+microk8s snap	1.35/candidate	v1.35.6	AFFECTED
+microk8s snap 1.35/candidate	v1.35.6	2026-06-24
+microk8s snap	latest/stable	v1.36.2	AFFECTED
+microk8s snap latest/stable	v1.36.2	2026-06-24
+microk8s snap	latest/candidate	v1.37.4	fixed
+microk8s snap latest/candidate	v1.37.4	2026-12-14
+microk8s snap	1.37/stable	v1.37.4	fixed
+microk8s snap 1.37/stable	v1.37.4	2026-12-14
+microk8s snap	1.37/candidate	v1.37.4	fixed
+microk8s snap 1.37/candidate	v1.37.4	2026-12-13
+microk8s snap	1.36/stable	v1.36.2	AFFECTED
+microk8s snap 1.36/stable	v1.36.2	2026-06-30
+microk8s snap	1.36/candidate	v1.36.2	AFFECTED
+microk8s snap 1.36/candidate	v1.36.2	2026-06-30
+microk8s snap	1.34/stable	v1.34.9	AFFECTED, branch gets no fix
+microk8s snap 1.34/stable	v1.34.9	2026-06-17
+microk8s snap	1.34/candidate	v1.34.13	AFFECTED, branch gets no fix
+microk8s snap 1.34/candidate	v1.34.13	2026-12-15
+kindest/node, newest tags: v1.37.0 2026-08-26, v1.36.4 2026-08-26, v1.35.8 2026-08-26, v1.34.11 2026-08-26, v1.37.0-rc.1 2026-08-21, v1.33.12 2026-06-02, v1.34.8 2026-06-02, v1.35.5 2026-06-02, v1.36.1 2026-06-02, v1.35.1 2026-02-14, v1.35.0 2025-12-18, v1.31.14 2025-12-17
+== 3. A new cluster, made the way the quick start says
+tool	tool version	API server says	controller-manager image / own credentials	verdict
+kind v0.33.0 go1.26.7 linux/amd64
+kind	v0.33.0	v1.37.0	v1.37.0 / --use-service-account-credentials=true	AFFECTED
+kube-apiserver in kind's default node	v1.37.0	2026-08-26
+minikube	v1.39.0	v1.37.0	v1.37.0 / --use-service-account-credentials=true	AFFECTED
+kube-apiserver in minikube's default	v1.37.0	2026-08-26
+minikube --kubernetes-version=stable	v1.39.0	v1.37.0	v1.37.0 / --use-service-account-credentials=true	AFFECTED
+minikube --kubernetes-version=latest	v1.39.0	v1.37.0	v1.37.0 / --use-service-account-credentials=true	AFFECTED
+k3d version v5.9.0
+k3s version v1.35.5-k3s1 (default)
+k3d	v5.9.0	v1.35.5+k3s1	inside k3s	AFFECTED
+kube-apiserver in k3d's default	v1.35.5+k3s1	2026-05-20
+k3s (get.k3s.io)	v1.37.4+k3s1	v1.37.4+k3s1	inside k3s / --use-service-account-credentials=true	fixed
+k0s (get.k0s.sh)	v1.37.4+k0s.0	v1.37.4+k0s	own process / -	fixed
+kube-apiserver in the MicroK8s snap	v1.35.6	2026-06-22
+MicroK8s (snap)	v1.35.6	v1.35.6	inside kubelite / --use-service-account-credentials	AFFECTED
+step	API server says	verdict
+snap "microk8s" has no updates available
+MicroK8s from the plain install: snap refresh microk8s	v1.35.6	AFFECTED
+then snap refresh microk8s --channel=1.36/stable	v1.36.2	AFFECTED
+then snap refresh microk8s --channel=1.37/stable	v1.37.4	fixed
+NAME            STATUS   ROLES    AGE   VERSION
+runnervmee2he   Ready    <none>   86s   v1.37.4
+new install: snap install microk8s --classic --channel=1.37/stable	v1.37.4	fixed
+RKE2 (get.rke2.io)	v1.37.4+rke2r1	v1.37.4+rke2r1	v1.37.4-rke2r1-build20261209 / --use-service-account-credentials=true	fixed
+== 4. Getting a fixed version: which commands change an affected cluster?
+minikube start --kubernetes-version=v1.36.7 (to have an old one)	v1.36.7	AFFECTED
+* Kubernetes 1.37.0 is now available. If you would like to upgrade, specify: --kubernetes-version=v1.37.0
+minikube stop, then minikube start with the newest minikube	v1.36.7	AFFECTED
+minikube start --kubernetes-version=v1.37.4	v1.37.4	fixed
+ERROR: failed to create cluster: failed to pull image "kindest/node:v1.37.4": command "docker pull kindest/node:v1.37.4" failed with error: exit status 1
+
+Command Output: Error response from daemon: failed to resolve reference "docker.io/kindest/node:v1.37.4": docker.io/kindest/node:v1.37.4: not found
+kind create cluster --image kindest/node:v1.37.4	failed	?
+kind build node-image v1.37.4, then create	v1.37.4	fixed
+k3d cluster create --image rancher/k3s:v1.37.4-k3s1	v1.37.4+k3s1	fixed
+== 5. The stopgap policy restrict-ownerreference-names was corrected on 10 December: which version is where?
+place	resources line in that policy
+kubernetes issue 144790	resources: ["*/*"]
+https://seclists.org/oss-sec/2026/q4/1043	resources: ["*"]
+https://computingforgeeks.com/kubernetes-cve-2026-124275-126533-check-patch/	policy not found
+end 2026-12-18T22:23:28Z
+== hash of results: 26871bad0f6fc82f
