@@ -84,7 +84,7 @@ def load_explained():
             raise SystemExit(f"{path.name}: video must be a YouTube video id")
         if any(not str(src.get("url", "")).startswith("https://") for src in post.get("sources", [])):
             raise SystemExit(f"{path.name}: every source needs an https:// link")
-        body = markdown.markdown(post.content, extensions=["tables", "sane_lists", "toc"])
+        body = markdown.markdown(post.content, extensions=["fenced_code", "tables", "sane_lists", "toc"])
         updated = str(post.get("updated", post["date"]))          # the day the page's text last changed; set it with every edit
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated) or not str(post["date"]) <= updated <= datetime.datetime.now(ZoneInfo("Europe/Brussels")).date().isoformat():
             raise SystemExit(f"{path.name}: updated must be a day from the publish date up to today")
@@ -826,8 +826,13 @@ def follow(profile):
     return f'<p class="follow">Get the next lab-tested article: {" · ".join(ways)}</p>{youtube}{join}'
 
 
+def ticks(text):
+    """An Explained page's short answer: `code` shown as code, nothing else changes."""
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", e(text))
+
+
 def explained_row(x):
-    return (f'<li class="plain"><div class="claim"><a href="{x["url"]}">{e(x["question"])}</a><small>{e(x["answer"])}</small></div></li>')
+    return (f'<li class="plain"><div class="claim"><a href="{x["url"]}">{e(x["question"])}</a><small>{ticks(x["answer"])}</small></div></li>')
 
 
 def explained_index(explained):
@@ -853,7 +858,7 @@ def explained_page(profile, x, by_slug):
             if related else "")
     sources = "".join(f'<li><a href="{e(s["url"])}">{e(s["title"])}</a></li>' for s in x.get("sources", []))
     content = f"""<main><section class="head"><div class="wrap">
-<div><h1>{e(x['question'])}</h1><p class="desc answer">{e(x['answer'])}</p></div>
+<div><h1>{e(x['question'])}</h1><p class="desc answer">{ticks(x['answer'])}</p></div>
 <div class="ticket"><b><a href="/explained/">Explained simply</a></b><span>{dates_line(x)}</span></div></div></section>
 <article class="prose wrap">{video_html(x['video'], x['video_title'], x.get('video_long')) if x.get('video') else ''}{x['body']}
 <h2>Sources</h2><ul class="sources">{sources}</ul></article>
