@@ -1,0 +1,115 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: api-config, namespace: shop}
+data: {DATABSE_URL: "postgres://db.shop:5432/shop", LOG_LEVEL: info}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: api, namespace: shop}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: api}}
+  template:
+    metadata: {labels: {app: api}}
+    spec:
+      containers:
+        - name: api
+          image: python:3.13-alpine
+          command: ["python", "/app/app.py", "api"]
+          envFrom: [{configMapRef: {name: api-config}}]
+          readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 3}
+          resources: {requests: {cpu: 20m, memory: 16Mi}, limits: {memory: 128Mi}}
+          volumeMounts: [{name: app, mountPath: /app}]
+      volumes: [{name: app, configMap: {name: app-code}}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web, namespace: shop}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      containers:
+        - name: web
+          image: python:3.13-alpin
+          command: ["python", "/app/app.py", "web"]
+          readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 3}
+          resources: {requests: {cpu: 20m, memory: 16Mi}, limits: {memory: 128Mi}}
+          volumeMounts: [{name: app, mountPath: /app}]
+      volumes: [{name: app, configMap: {name: app-code}}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: worker, namespace: shop}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: worker}}
+  template:
+    metadata: {labels: {app: worker}}
+    spec:
+      containers:
+        - name: worker
+          image: python:3.13-alpine
+          command: ["python", "/app/app.py", "worker"]
+          resources: {requests: {cpu: 20m, memory: 16Mi}, limits: {memory: 64Mi}}
+          volumeMounts: [{name: app, mountPath: /app}]
+      volumes: [{name: app, configMap: {name: app-code}}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: cart, namespace: shop}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: cart}}
+  template:
+    metadata: {labels: {app: cart}}
+    spec:
+      containers:
+        - name: cart
+          image: python:3.13-alpine
+          command: ["python", "/app/app.py", "cart"]
+          readinessProbe: {httpGet: {path: /, port: 8081}, periodSeconds: 3}
+          resources: {requests: {cpu: 20m, memory: 16Mi}, limits: {memory: 128Mi}}
+          volumeMounts: [{name: app, mountPath: /app}]
+      volumes: [{name: app, configMap: {name: app-code}}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: checkout, namespace: shop}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: checkout}}
+  template:
+    metadata: {labels: {app: checkout}}
+    spec:
+      containers:
+        - name: checkout
+          image: python:3.13-alpine
+          command: ["python", "/app/app.py", "checkout"]
+          readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 3}
+          resources: {requests: {cpu: 20m, memory: 16Mi}, limits: {memory: 128Mi}}
+          volumeMounts: [{name: app, mountPath: /app}]
+      volumes: [{name: app, configMap: {name: app-code}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: api, namespace: shop}
+spec: {selector: {app: api}, ports: [{port: 80, targetPort: 8080}]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: web, namespace: shop}
+spec: {selector: {app: web}, ports: [{port: 80, targetPort: 8080}]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: cart, namespace: shop}
+spec: {selector: {app: cart}, ports: [{port: 80, targetPort: 8080}]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: checkout, namespace: shop}
+spec: {selector: {app: chekout}, ports: [{port: 80, targetPort: 8080}]}
