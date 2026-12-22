@@ -1,0 +1,7 @@
+{
+ "birthday": "Write a birthday message for my coworker Sam. It must be exactly 40 words long. Reply with only the text.",
+ "thanks": "Write a thank-you note to my neighbour who watered my plants while I was away. It must be exactly 30 words long. Reply with only the text.",
+ "away": "Write an out-of-office reply. I'm back on 4 January. It must be exactly 25 words long. Reply with only the text.",
+ "invite": "Write an invitation to a small dinner at my place on Saturday at 7. It must be exactly 50 words long. Reply with only the text.",
+ "caption": "Write a caption for a photo of my dog in the snow. It must be exactly 20 words long. Reply with only the text."
+}
