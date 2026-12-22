@@ -1,0 +1,240 @@
+start 2026-12-22T04:50:40Z
+docker 29.4.2
+Docker Compose version v5.1.3
+== 1. Which Drupal is in the official image tags today?
+tag	drupal	verdict	created	digest
+drupal:latest	12.0.1	fixed	2026-12-19T03:26:47	sha256:f8b88570a2c968a65199fd7a195a1f2ce459818d3011725c0932f8c300dd3690
+drupal:12	12.0.1	fixed	2026-12-19T03:26:47	sha256:f8b88570a2c968a65199fd7a195a1f2ce459818d3011725c0932f8c300dd3690
+drupal:12.0	12.0.1	fixed	2026-12-19T03:26:47	sha256:f8b88570a2c968a65199fd7a195a1f2ce459818d3011725c0932f8c300dd3690
+drupal:12.0.1	12.0.1	fixed	2026-12-19T03:26:47	sha256:1b3cc6c1fbc1ddada475ea7f9a5a430266ae6a9696b0294fea222dd5f684f001
+drupal:11	11.5.1	fixed	2026-12-19T03:27:15	sha256:99934fcea67bb0d5d77448db6db1a84bb6bfa7bc7589449fa9c60b2d5ca18fe2
+drupal:11.5	11.5.1	fixed	2026-12-19T03:27:15	sha256:99934fcea67bb0d5d77448db6db1a84bb6bfa7bc7589449fa9c60b2d5ca18fe2
+drupal:11.5.1	11.5.1	fixed	2026-12-19T03:27:15	sha256:758a99a9b306ee6fcd4d1edf3fa489257ab5a01c24c52e1d428dc13ecc325895
+drupal:11.5.0	11.5.0	AFFECTED	2026-12-16T04:30:46	sha256:111c1cc5111f0a3c26bbd75354f87d15864ff6e2e10e275fa610f07d4e19492c
+drupal:11.4	11.4.15	fixed	2026-12-19T03:28:36	sha256:5725ea868c71c20c95dfd1e343ef1cfa3ea2fceab2e66015bdbb9eccedd8f83b
+drupal:11.4.15	11.4.15	fixed	2026-12-19T03:28:36	sha256:d3902829f122ebea91d184c517296c7eb5c90c3edf0af7d91b25066cb0bfec28
+drupal:11.4.14	11.4.14	AFFECTED	2026-12-16T04:33:17	sha256:8ba852b2e24d8cd1f32412699ec53fc86baf36912ee750444c317f534227493e
+drupal:11.3	11.3.23	AFFECTED, branch gets no fix	2026-12-08T02:15:22	sha256:6c9a967e813ba51cc8c7277c744e28475037b15ca5b26ceaa94baaa8b4f15c00
+drupal:11.2	11.2.14	AFFECTED, branch gets no fix	2026-07-02T21:16:27	sha256:b1662210ffb521a9d6262fea3db21ec33d4d05613609b72dbda2a1c50d831301
+drupal:10	10.6.24	fixed	2026-12-19T03:30:09	sha256:74f2ab1afb28efe269734e176897f194b1817122331084f445ba6a17aff2d028
+drupal:10.6	10.6.24	fixed	2026-12-19T03:30:09	sha256:74f2ab1afb28efe269734e176897f194b1817122331084f445ba6a17aff2d028
+drupal:10.6.24	10.6.24	fixed	2026-12-19T03:30:09	sha256:427db01f9872224042ddaf5b0a17c740d848729ed6960fc4af46baac27caeadb
+drupal:10.6.23	10.6.23	AFFECTED	2026-12-08T02:15:56	sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
+drupal:10.5	10.5.12	AFFECTED, branch gets no fix	2026-07-02T21:18:46	sha256:c7039c5817908fe9277ed0e5233f8b9b061c60ae46e22fd8093aaf4de82ec3bc
+drupal:apache	12.0.1	fixed	2026-12-19T03:26:47	sha256:f8b88570a2c968a65199fd7a195a1f2ce459818d3011725c0932f8c300dd3690
+drupal:fpm	12.0.1	fixed	2026-12-19T03:26:46	sha256:d2c06b2f4f0728999edc8351b2014baaed1a101611bfa80ca7a000d5415a2890
+drupal:fpm-alpine	12.0.1	fixed	2026-12-18T22:59:33	sha256:94ffb9045e50c9c3d0f02a16f433d2fe2a80603bca23a37b5d5ad7cee346a7b4
+drupal:11-fpm	11.5.1	fixed	2026-12-19T03:27:20	sha256:1c496d5bcb5894a107527929abd8bb1b5abffec7dff8168d9fc500cbc0027292
+drupal:11-fpm-alpine	11.5.1	fixed	2026-12-18T23:00:18	sha256:01d1a4ba2bcbfa93f832f76c2f127dc183e95161522e218b41d300fc86034765
+drupal:10-fpm	10.6.24	fixed	2026-12-19T03:30:09	sha256:cac3cf407a0f40b848dddf33f73a305d5fa15cdbb97b3bbdae89431061bf69dc
+drupal:10-fpm-alpine	10.6.24	fixed	2026-12-18T23:05:16	sha256:78756f5ab2bc6d7c1dfbab3d4f92dfdf0ae2bfdbc89523d75e69361377dd5466
+drupal:10-apache	10.6.24	fixed	2026-12-19T03:30:09	sha256:74f2ab1afb28efe269734e176897f194b1817122331084f445ba6a17aff2d028
+public.ecr.aws/docker/library/drupal:latest	12.0.1	fixed	2026-12-19T03:26:47	sha256:f8b88570a2c968a65199fd7a195a1f2ce459818d3011725c0932f8c300dd3690
+== 2. Is JSON:API on after a normal install, and what does /jsonapi answer?
+image	drupal	install profile	JSON:API after install	/ answers	/jsonapi answers	after switching it on	after uninstalling it
+drupal:12.0	12.0.1	standard	off	403	404	on, 200	off, 404
+drupal:12.0	12.0.1	minimal	off	200	404	on, 200	off, 404
+drupal:12.0	12.0.1	demo_umami	off	200	404	on, 200	off, 404
+drupal:11.5	11.5.1	standard	off	403	404	on, 200	off, 404
+drupal:11.5	11.5.1	minimal	off	200	404	on, 200	off, 404
+drupal:11.5	11.5.1	demo_umami	off	200	404	on, 200	off, 404
+drupal:11.4	11.4.15	standard	off	200	404	on, 200	off, 404
+drupal:11.4	11.4.15	minimal	off	200	404	on, 200	off, 404
+drupal:11.4	11.4.15	demo_umami	off	200	404	on, 200	off, 404
+drupal:10.6	10.6.24	standard	off	200	404	on, 200	off, 404
+drupal:10.6	10.6.24	minimal	off	200	404	on, 200	off, 404
+drupal:10.6	10.6.24	demo_umami	off	200	404	on, 200	off, 404
+== 3. Which container updates change Drupal's code? (11.5.0 first, then the same setup with 11.5.1)
+what is kept in a volume	before	after the new image	composer says	composer audit names the CVE	repair command in the container	after it
+nothing	11.5.0	11.5.1	11.5.1	no	-	-
+modules, profiles, themes, sites (the example on Docker Hub)	11.5.0	11.5.1	11.5.1	no	-	-
+data:/var/www/html/sites	11.5.0	11.5.1	11.5.1	no	-	-
+data:/var/www/html	11.5.0	11.5.0	11.5.1	no	composer reinstall drupal/core --no-interaction	11.5.1
+data:/opt/drupal	11.5.0	11.5.0	11.5.0	yes	composer update 'drupal/core-*' --with-all-dependencies --no-interaction	11.5.1
+== 4. Composer inside an older image: what does the update command give?
+image	drupal before	audit names the CVE	after composer update drupal/core-*	verdict
+drupal:12.0.0	12.0.0	yes	12.0.1 (exit 0)	fixed
+        "drupal/core-recommended": "^12"
+-- the official entry, from composer audit on 11.5.0:
+        "drupal/core": [
+            {
+                "advisoryId": "SA-CORE-2026-020",
+                "packageName": "drupal/core",
+                "affectedVersions": "<10.6.24 || >=11.0.0 <11.4.15 || >=11.5.0 <11.5.1 || >=12.0.0 <12.0.1",
+                "title": "Drupal core - Critical - Information disclosure - SA-CORE-2026-020",
+                "cve": "CVE-2026-154269",
+                "link": "https://www.drupal.org/sa-core-2026-020",
+                "reportedAt": "2026-12-16T18:32:08+00:00",
+                "sources": [
+                    {
+                        "name": "Drupal core - Critical - Information disclosure - SA-CORE-2026-020",
+                        "remoteId": "SA-CORE-2026-020"
+                    }
+                ],
+drupal:11.5.0	11.5.0	yes	11.5.1 (exit 0)	fixed
+        "drupal/core-recommended": "^11.5"
+drupal:11.4.14	11.4.14	yes	11.5.1 (exit 0)	fixed
+        "drupal/core-recommended": "^11.4"
+-- composer update on 11.3 ended with 1:
+  - Upgrading drupal/core-project-message (11.3.23 => 11.5.1): Extracting archive
+  - Upgrading drupal/core-recipe-unpack (11.3.23 => 11.5.1): Extracting archive
+
+In PluginManager.php line 855:
+                                                                               
+  symfony/runtime contains a Composer plugin which is blocked by your allow-p  
+  lugins config. You may add it to the list if you consider it safe.           
+  You can run "composer config --no-plugins allow-plugins.symfony/runtime [tr  
+  ue|false]" to enable it (true) or disable it explicitly and suppress this e  
+  xception (false)                                                             
+  See https://getcomposer.org/allow-plugins                                    
+                                                                               
+
+update [--with WITH] [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--dev] [--no-dev] [--lock] [--no-install] [--no-audit] [--
+
+drupal:11.3	11.3.23	yes	11.3.23 (exit 1)	AFFECTED, branch gets no fix
+drupal:11.3, symfony/runtime allowed first	11.3.23	yes	11.5.1 (exit 0)	fixed
+        "drupal/core-recommended": "^11.3"
+-- composer update on 10.6.23 ended with 2:
+    - drupal/core-recommended 10.6.19 requires drupal/core 10.6.19 -> found drupal/core[10.6.19] but these were not loaded, because they are affected by securit
+    - drupal/core-recommended 10.6.2 requires drupal/core 10.6.2 -> found drupal/core[10.6.2] but these were not loaded, because they are affected by security a
+    - drupal/core-recommended 10.6.20 requires drupal/core 10.6.20 -> found drupal/core[10.6.20] but these were not loaded, because they are affected by securit
+    - drupal/core-recommended 10.6.21 requires drupal/core 10.6.21 -> found drupal/core[10.6.21] but these were not loaded, because they are affected by securit
+    - drupal/core-recommended 10.6.22 requires drupal/core 10.6.22 -> found drupal/core[10.6.22] but these were not loaded, because they are affected by securit
+    - drupal/core-recommended 10.6.23 requires drupal/core 10.6.23 -> found drupal/core[10.6.23] but these were not loaded, because they are affected by securit
+    - drupal/core-recommended 10.6.24 requires drupal/core 10.6.24 -> found drupal/core[10.6.24] but these were not loaded, because they are affected by securit
+    - drupal/core-recommended 10.6.3 requires drupal/core 10.6.3 -> found drupal/core[10.6.3] but these were not loaded, because they are affected by security a
+    - drupal/core-recommended 10.6.4 requires drupal/core 10.6.4 -> found drupal/core[10.6.4] but these were not loaded, because they are affected by security a
+    - drupal/core-recommended 10.6.5 requires drupal/core 10.6.5 -> found drupal/core[10.6.5] but these were not loaded, because they are affected by security a
+    - drupal/core-recommended 10.6.6 requires drupal/core 10.6.6 -> found drupal/core[10.6.6] but these were not loaded, because they are affected by security a
+    - drupal/core-recommended 10.6.7 requires drupal/core 10.6.7 -> found drupal/core[10.6.7] but these were not loaded, because they are affected by security a
+    - drupal/core-recommended 10.6.8 requires drupal/core 10.6.8 -> found drupal/core[10.6.8] but these were not loaded, because they are affected by security a
+    - drupal/core-recommended 10.6.9 requires drupal/core 10.6.9 -> found drupal/core[10.6.9] but these were not loaded, because they are affected by security a
+
+drupal:10.6.23	10.6.23	yes	10.6.23 (exit 2)	AFFECTED
+        "drupal/core-recommended": "^10.6"
+== 5. Drupal 10: a two-line Dockerfile on top of drupal:10
+image	drupal	verdict	audit names the CVE	standard install, / answers	JSON:API on
+FROM drupal:10
+RUN composer update 'drupal/core-*' --with-all-dependencies --no-interaction
+------
+ > [2/2] RUN composer update 'drupal/core-*' --with-all-dependencies --no-interaction:
+2.571     - drupal/core-recommended 10.6.23 requires drupal/core 10.6.23 -> found drupal/core[10.6.23] but these were not loaded, because they are affected by security advisories ("SA-CORE-2026-020", "PKSA-jny8-frgs-hf8q"). Review the advisory details above for more information. To ignore the advisories, add their IDs to the "policy.advisories.ignore-id" config or add the package to "policy.advisories.ignore". To turn the feature off entirely, you can set "policy.advisories.block" to false.
+2.571     - drupal/core-recommended 10.6.24 requires drupal/core 10.6.24 -> found drupal/core[10.6.24] but these were not loaded, because they are affected by security advisories ("PKSA-jny8-frgs-hf8q"). Go to https://packagist.org/security-advisories/ to find advisory details. To ignore the advisories, add their IDs to the "policy.advisories.ignore-id" config or add the package to "policy.advisories.ignore". To turn the feature off entirely, you can set "policy.advisories.block" to false.
+2.571     - drupal/core-recommended 10.6.3 requires drupal/core 10.6.3 -> found drupal/core[10.6.3] but these were not loaded, because they are affected by security advisories ("SA-CORE-2026-001", "SA-CORE-2026-002", "SA-CORE-2026-004", "SA-CORE-2026-007", "SA-CORE-2026-012", "SA-CORE-2026-008", "SA-CORE-2026-009", "SA-CORE-2026-005", "SA-CORE-2026-006", "SA-CORE-2026-010", "SA-CORE-2026-016", "SA-CORE-2026-013", "SA-CORE-2026-015", "SA-CORE-2026-014", "SA-CORE-2026-020", "SA-CORE-2026-017", "SA-CORE-2026-018", "SA-CORE-2026-019", "PKSA-2285-mrc3-fk75", "PKSA-jny8-frgs-hf8q", "PKSA-c6wt-scc5-xd53", "PKSA-cqzq-298w-4nb1", "PKSA-h76q-q9b2-4kdc", "PKSA-7kyj-yy4m-jzhv", "PKSA-j351-xv4b-pryh"). Review the advisory details above for more information. To ignore the advisories, add their IDs to the "policy.advisories.ignore-id" config or add the package to "policy.advisories.ignore". To turn the feature off entirely, you can set "policy.advisories.block" to false.
+2.571     - drupal/core-recommended 10.6.4 requires drupal/core 10.6.4 -> found drupal/core[10.6.4] but these were not loaded, because they are affected by security advisories ("SA-CORE-2026-001", "SA-CORE-2026-002", "SA-CORE-2026-004", "SA-CORE-2026-007", "SA-CORE-2026-012", "SA-CORE-2026-008", "SA-CORE-2026-009", "SA-CORE-2026-005", "SA-CORE-2026-006", "SA-CORE-2026-010", "SA-CORE-2026-016", "SA-CORE-2026-013", "SA-CORE-2026-015", "SA-CORE-2026-014", "SA-CORE-2026-020", "SA-CORE-2026-017", "SA-CORE-2026-018", "SA-CORE-2026-019", "PKSA-2285-mrc3-fk75", "PKSA-jny8-frgs-hf8q", "PKSA-c6wt-scc5-xd53", "PKSA-cqzq-298w-4nb1", "PKSA-h76q-q9b2-4kdc", "PKSA-7kyj-yy4m-jzhv", "PKSA-j351-xv4b-pryh"). Review the advisory details above for more information. To ignore the advisories, add their IDs to the "policy.advisories.ignore-id" config or add the package to "policy.advisories.ignore". To turn the feature off entirely, you can set "policy.advisories.block" to false.
+2.571     - drupal/core-recommended 10.6.5 requires drupal/core 10.6.5 -> found drupal/core[10.6.5] but these were not loaded, because they are affected by security advisories ("SA-CORE-2026-001", "SA-CORE-2026-002", "SA-CORE-2026-004", "SA-CORE-2026-007", "SA-CORE-2026-012", "SA-CORE-2026-008", "SA-CORE-2026-009", "SA-CORE-2026-005", "SA-CORE-2026-006", "SA-CORE-2026-010", "SA-CORE-2026-016", "SA-CORE-2026-013", "SA-CORE-2026-015", "SA-CORE-2026-014", "SA-CORE-2026-020", "SA-CORE-2026-017", "SA-CORE-2026-018", "SA-CORE-2026-019", "PKSA-2285-mrc3-fk75", "PKSA-jny8-frgs-hf8q", "PKSA-c6wt-scc5-xd53", "PKSA-cqzq-298w-4nb1", "PKSA-h76q-q9b2-4kdc", "PKSA-7kyj-yy4m-jzhv", "PKSA-j351-xv4b-pryh"). Review the advisory details above for more information. To ignore the advisories, add their IDs to the "policy.advisories.ignore-id" config or add the package to "policy.advisories.ignore". To turn the feature off entirely, you can set "policy.advisories.block" to false.
+2.571     - drupal/core-recommended 10.6.6 requires drupal/core 10.6.6 -> found drupal/core[10.6.6] but these were not loaded, because they are affected by security advisories ("SA-CORE-2026-001", "SA-CORE-2026-002", "SA-CORE-2026-004", "SA-CORE-2026-007", "SA-CORE-2026-012", "SA-CORE-2026-008", "SA-CORE-2026-009", "SA-CORE-2026-005", "SA-CORE-2026-006", "SA-CORE-2026-010", "SA-CORE-2026-016", "SA-CORE-2026-013", "SA-CORE-2026-015", "SA-CORE-2026-014", "SA-CORE-2026-020", "SA-CORE-2026-017", "SA-CORE-2026-018", "SA-CORE-2026-019", "PKSA-2285-mrc3-fk75", "PKSA-jny8-frgs-hf8q", "PKSA-c6wt-scc5-xd53", "PKSA-cqzq-298w-4nb1", "PKSA-h76q-q9b2-4kdc", "PKSA-7kyj-yy4m-jzhv", "PKSA-j351-xv4b-pryh"). Review the advisory details above for more information. To ignore the advisories, add their IDs to the "policy.advisories.ignore-id" config or add the package to "policy.advisories.ignore". To turn the feature off entirely, you can set "policy.advisories.block" to false.
+2.571     - drupal/core-recommended 10.6.7 requires drupal/core 10.6.7 -> found drupal/core[10.6.7] but these were not loaded, because they are affected by security advisories ("SA-CORE-2026-004", "SA-CORE-2026-007", "SA-CORE-2026-012", "SA-CORE-2026-008", "SA-CORE-2026-009", "SA-CORE-2026-005", "SA-CORE-2026-006", "SA-CORE-2026-010", "SA-CORE-2026-016", "SA-CORE-2026-013", "SA-CORE-2026-015", "SA-CORE-2026-014", "SA-CORE-2026-020", "SA-CORE-2026-017", "SA-CORE-2026-018", "SA-CORE-2026-019", "PKSA-2285-mrc3-fk75", "PKSA-jny8-frgs-hf8q", "PKSA-c6wt-scc5-xd53", "PKSA-cqzq-298w-4nb1", "PKSA-h76q-q9b2-4kdc"). Review the advisory details above for more information. To ignore the advisories, add their IDs to the "policy.advisories.ignore-id" config or add the package to "policy.advisories.ignore". To turn the feature off entirely, you can set "policy.advisories.block" to false.
+2.571     - drupal/core-recommended 10.6.8 requires drupal/core 10.6.8 -> found drupal/core[10.6.8] but these were not loaded, because they are affected by security advisories ("SA-CORE-2026-004", "SA-CORE-2026-007", "SA-CORE-2026-012", "SA-CORE-2026-008", "SA-CORE-2026-009", "SA-CORE-2026-005", "SA-CORE-2026-006", "SA-CORE-2026-010", "SA-CORE-2026-016", "SA-CORE-2026-013", "SA-CORE-2026-015", "SA-CORE-2026-014", "SA-CORE-2026-020", "SA-CORE-2026-017", "SA-CORE-2026-018", "SA-CORE-2026-019", "PKSA-2285-mrc3-fk75", "PKSA-jny8-frgs-hf8q", "PKSA-c6wt-scc5-xd53", "PKSA-cqzq-298w-4nb1", "PKSA-h76q-q9b2-4kdc"). Review the advisory details above for more information. To ignore the advisories, add their IDs to the "policy.advisories.ignore-id" config or add the package to "policy.advisories.ignore". To turn the feature off entirely, you can set "policy.advisories.block" to false.
+2.571     - drupal/core-recommended 10.6.9 requires drupal/core 10.6.9 -> found drupal/core[10.6.9] but these were not loaded, because they are affected by security advisories ("SA-CORE-2026-007", "SA-CORE-2026-012", "SA-CORE-2026-008", "SA-CORE-2026-009", "SA-CORE-2026-005", "SA-CORE-2026-006", "SA-CORE-2026-010", "SA-CORE-2026-016", "SA-CORE-2026-013", "SA-CORE-2026-015", "SA-CORE-2026-014", "SA-CORE-2026-020", "SA-CORE-2026-017", "SA-CORE-2026-018", "SA-CORE-2026-019", "PKSA-2285-mrc3-fk75", "PKSA-jny8-frgs-hf8q", "PKSA-c6wt-scc5-xd53", "PKSA-cqzq-298w-4nb1"). Review the advisory details above for more information. To ignore the advisories, add their IDs to the "policy.advisories.ignore-id" config or add the package to "policy.advisories.ignore". To turn the feature off entirely, you can set "policy.advisories.block" to false.
+2.571 
+------
+Dockerfile:2
+--------------------
+   1 |     FROM drupal:10
+   2 | >>> RUN composer update 'drupal/core-*' --with-all-dependencies --no-interaction
+   3 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c composer update 'drupal/core-*' --with-all-dependencies --no-interaction" did not complete successfully: exit code: 2
+drupal:10	10.6.24	fixed	no	200	off
+docker: Error response from daemon: No such image: my-drupal:10
+
+Run 'docker run --help' for more information
+Error response from daemon: No such container: site
+my-drupal:10		look-by-hand	no	000	
+== 6. A working site with /var/www/html in a volume: what does the repair keep?
+from, to	step	drupal in the code	composer says	/ answers	own module folder	uploaded file	settings.php	edited .htaccess	edited robots.txt
+10.6.23, 10.6.24	installed	10.6.23	10.6.23	200	there	there	same	kept	kept
+10.6.23, 10.6.24	new image	10.6.23	10.6.24	200	there	there	same	kept	kept
+10.6.23, 10.6.24	after composer reinstall drupal/core	10.6.24	10.6.24	200	there	there	same	OVERWRITTEN	OVERWRITTEN
+-- what reinstall printed:
+  - Removing drupal/core (10.6.24)
+Deleting /opt/drupal/web/core - deleted
+As there is no 'unzip' nor '7z' command installed zip files are being unpacked using the PHP zip extension.
+This may cause invalid reports of corrupted archives. Besides, any UNIX permissions (e.g. executable) defined in the archives will be lost.
+Installing 'unzip' or '7z' (21.01+) may remediate them.
+  - Downloading drupal/core (10.6.24)
+  - Installing drupal/core (10.6.24): Extracting archive
+Scaffolding files for drupal/core:
+  - Copy [web-root]/.htaccess from assets/scaffold/files/htaccess
+  - Copy [web-root]/robots.txt from assets/scaffold/files/robots.txt
+  * Homepage: https://www.drupal.org/project/drupal
+  * Support:
+10.6.23, 10.6.24	container made again	10.6.24	10.6.24	200	there	there	same	OVERWRITTEN	OVERWRITTEN
+11.5.0, 11.5.1	installed	11.5.0	11.5.0	403	there	there	same	kept	kept
+11.5.0, 11.5.1	new image	11.5.0	11.5.1	403	there	there	same	kept	kept
+11.5.0, 11.5.1	after composer reinstall drupal/core	11.5.1	11.5.1	403	there	there	same	OVERWRITTEN	OVERWRITTEN
+-- what reinstall printed:
+  - Removing drupal/core (11.5.1)
+Deleting /opt/drupal/web/core - deleted
+As there is no 'unzip' nor '7z' command installed zip files are being unpacked using the PHP zip extension.
+This may cause invalid reports of corrupted archives. Besides, any UNIX permissions (e.g. executable) defined in the archives will be lost.
+Installing 'unzip' or '7z' (21.01+) may remediate them.
+  - Downloading drupal/core (11.5.1)
+  - Installing drupal/core (11.5.1): Extracting archive
+Scaffolding files for drupal/core:
+  - Copy [web-root]/.htaccess from assets/scaffold/files/htaccess
+  - Copy [web-root]/robots.txt from assets/scaffold/files/robots.txt
+  * Homepage: https://www.drupal.org/project/drupal
+  * Support:
+11.5.0, 11.5.1	container made again	11.5.1	11.5.1	403	there	there	same	OVERWRITTEN	OVERWRITTEN
+11.4.14, 11.4.15	installed	11.4.14	11.4.14	200	there	there	same	kept	kept
+11.4.14, 11.4.15	new image	11.4.14	11.4.15	200	there	there	same	kept	kept
+11.4.14, 11.4.15	after composer reinstall drupal/core	11.4.15	11.4.15	200	there	there	same	OVERWRITTEN	OVERWRITTEN
+-- what reinstall printed:
+  - Removing drupal/core (11.4.15)
+Deleting /opt/drupal/web/core - deleted
+As there is no 'unzip' nor '7z' command installed zip files are being unpacked using the PHP zip extension.
+This may cause invalid reports of corrupted archives. Besides, any UNIX permissions (e.g. executable) defined in the archives will be lost.
+Installing 'unzip' or '7z' (21.01+) may remediate them.
+  - Downloading drupal/core (11.4.15)
+  - Installing drupal/core (11.4.15): Extracting archive
+Scaffolding files for drupal/core:
+  - Copy [web-root]/.htaccess from assets/scaffold/files/htaccess
+  - Copy [web-root]/robots.txt from assets/scaffold/files/robots.txt
+  * Homepage: https://www.drupal.org/project/drupal
+  * Support:
+11.4.14, 11.4.15	container made again	11.4.15	11.4.15	200	there	there	same	OVERWRITTEN	OVERWRITTEN
+12.0.0, 12.0.1	installed	12.0.0	12.0.0	403	there	there	same	kept	kept
+12.0.0, 12.0.1	new image	12.0.0	12.0.1	403	there	there	same	kept	kept
+12.0.0, 12.0.1	after composer reinstall drupal/core	12.0.1	12.0.1	403	there	there	same	OVERWRITTEN	OVERWRITTEN
+-- what reinstall printed:
+  - Removing drupal/core (12.0.1)
+Deleting /opt/drupal/web/core - deleted
+As there is no 'unzip' nor '7z' command installed zip files are being unpacked using the PHP zip extension.
+This may cause invalid reports of corrupted archives. Besides, any UNIX permissions (e.g. executable) defined in the archives will be lost.
+Installing 'unzip' or '7z' (21.01+) may remediate them.
+  - Downloading drupal/core (12.0.1)
+  - Installing drupal/core (12.0.1): Extracting archive
+Scaffolding files for drupal/core:
+  - Copy [web-root]/.htaccess from assets/scaffold/files/htaccess
+  - Copy [web-root]/robots.txt from assets/scaffold/files/robots.txt
+  * Homepage: https://www.drupal.org/project/drupal
+  * Support:
+12.0.0, 12.0.1	container made again	12.0.1	12.0.1	403	there	there	same	OVERWRITTEN	OVERWRITTEN
+== 7. The commands as the article prints them, on the same setup (11.5.0, then 11.5.1)
+step	drupal in the code	composer show	composer audit names the CVE	edit in .htaccess
+old image	11.5.0	11.5.0	yes	there
+new image	11.5.0	11.5.1	no	there
+ a-drupal-1 Copying a-drupal-1:/opt/drupal/web/.htaccess to old.htaccess
+ a-drupal-1 Copied a-drupal-1:/opt/drupal/web/.htaccess to old.htaccess
+ a-drupal-1 Copying a-drupal-1:/opt/drupal/web/robots.txt to old.robots.txt
+ a-drupal-1 Copied a-drupal-1:/opt/drupal/web/robots.txt to old.robots.txt
+copies: .htaccess with my line 1, robots.txt lines 78
+  - Removing drupal/core (11.5.1)
+Deleting /opt/drupal/web/core - deleted
+As there is no 'unzip' nor '7z' command installed zip files are being unpacked using the PHP zip extension.
+This may cause invalid reports of corrupted archives. Besides, any UNIX permissions (e.g. executable) defined in the archives will be lost.
+Installing 'unzip' or '7z' (21.01+) may remediate them.
+  - Downloading drupal/core (11.5.1)
+  - Installing drupal/core (11.5.1): Extracting archive
+Scaffolding files for drupal/core:
+  - Copy [web-root]/.htaccess from assets/scaffold/files/htaccess
+  * Homepage: https://www.drupal.org/project/drupal
+  * Support:
+    * docs: https://www.drupal.org/docs/user_guide/en/index.html
+    * chat: https://www.drupal.org/node/314178
+exit 0
+after the repair	11.5.1	11.5.1	no	gone
+end 2026-12-22T04:58:52Z
+== hash of results: b6fe818d0a667a84
