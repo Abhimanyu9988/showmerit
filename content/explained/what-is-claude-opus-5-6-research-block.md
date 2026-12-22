@@ -167,7 +167,7 @@ The runner kept the `anthropic-*` headers, except rate-limit ones, and `request-
 
 ## More on the block
 
-Anthropic's post of 18 December says the blocks may flag some work it didn't mean to block, including some legitimate research and sometimes unrelated work ([safeguards post](https://www.anthropic.com/news/expanding-safeguards-ai-research)), and Anthropic expects it in fewer than 0.1% of sessions ([launch page](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)).
+Anthropic's post of 18 December says the blocks won't be perfect: some legitimate research will be blocked, and sometimes unrelated work ([safeguards post](https://www.anthropic.com/news/expanding-safeguards-ai-research)). Anthropic expects the classifier to affect fewer than 0.1% of sessions overall ([launch page](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)).
 
 Sonnet 5.6 doesn't have the classifier ([launch page](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)).
 
