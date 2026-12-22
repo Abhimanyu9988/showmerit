@@ -1,0 +1,9 @@
+kind v0.33.0 go1.26.7 linux/amd64
+Server Version: v1.37.0
+OpenSSH_10.6p2, OpenSSL 3.5.10 1 Dec 2026
+host keys that ssh-keygen -A makes: ecdsa-sha2-nistp256 ssh-ed25519 ssh-mldsa44-ed25519 ssh-rsa 
+ssh-keyscan gitlab.com: ecdsa-sha2-nistp256 x1, ssh-ed25519 x1, ssh-mldsa44-ed25519 x1, ssh-rsa x1
+Flux 2.10.2: ghcr.io/fluxcd/source-controller:v1.10.3
+Argo CD v3.5.13: quay.io/argoproj/argocd:v3.5.13
+Argo CD v3.6.7: quay.io/argoproj/argocd:v3.6.7
+Argo CD v3.7.0-rc1: quay.io/argoproj/argocd:v3.7.0-rc1

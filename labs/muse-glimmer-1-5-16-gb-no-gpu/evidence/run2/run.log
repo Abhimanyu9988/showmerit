@@ -1,0 +1,39 @@
+== the machine, 2026-12-19T22:16:11Z
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Thread(s) per core:                      2
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1327       13303          42        1695       14655
+Swap:           3071           0        3071
+NAME      TYPE SIZE USED PRIO
+/swapfile file   3G   0B   -1
+graphics card: none
+ghcr.io/ggml-org/llama.cpp@sha256:1643806f19c11bb7fbc84716d09ca3a7ee66b39b944e53d05e84e7e8d04340c6
+== UD-Q4_K_XL
+downloaded in 76 s, 15686273120 bytes
+ready after 108 s
+UD-Q4_K_XL | pod | stop | - | 31.2 | 220.0 | 271.7 | 421 | 1.74 | 182 | 77
+UD-Q4_K_XL | cron | stop | correct | 23.8 | 99.2 | 111.0 | 166 | 1.85 | 67 | 5
+UD-Q4_K_XL | regex | stop | correct | 20.4 | 133.7 | 149.1 | 247 | 1.89 | 102 | 1
+               total        used        free      shared  buff/cache   available
+Mem:           15983       15235         306          30         744         747
+Swap:           3071        1534        1537
+6.19.614.615 I slot print_timing: id  0 | task 0 | prompt eval time =   29599.27 ms /   164 tokens (  180.48 ms per token,     5.54 tokens per second)
+6.19.614.658 I slot print_timing: id  0 | task 0 |        eval time =  241990.96 ms /   421 tokens (  576.17 ms per token,     1.74 tokens per second)
+8.10.592.027 I slot print_timing: id  0 | task 424 | prompt eval time =   21497.23 ms /    94 tokens (  228.69 ms per token,     4.37 tokens per second)
+8.10.592.435 I slot print_timing: id  0 | task 424 |        eval time =   89429.81 ms /   166 tokens (  542.00 ms per token,     1.85 tokens per second)
+10.39.753.811 I slot print_timing: id  0 | task 593 | prompt eval time =   18612.52 ms /    99 tokens (  188.01 ms per token,     5.32 tokens per second)
+10.39.753.819 I slot print_timing: id  0 | task 593 |        eval time =  130493.41 ms /   247 tokens (  530.46 ms per token,     1.89 tokens per second)
+== UD-IQ2_XXS
+downloaded in 46 s, 10740580128 bytes
+ready after 33 s
+UD-IQ2_XXS | pod | cut off at the time limit | - | 27.5 | - | 240.6 | 160 | 0.75 | 114 | 0
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1601        4138          31       10549       14381
+Swap:           3071         146        2925
+== result
+file        question  ended                      checked  first_word_s  answer_starts_s  all_s  tokens  tok_s  words_thinking  words_answer
+UD-Q4_K_XL  pod       stop                       -        31.2          220.0            271.7  421     1.74   182             77
+UD-Q4_K_XL  cron      stop                       correct  23.8          99.2             111.0  166     1.85   67              5
+UD-Q4_K_XL  regex     stop                       correct  20.4          133.7            149.1  247     1.89   102             1
+UD-IQ2_XXS  pod       cut off at the time limit  -        27.5          -                240.6  160     0.75   114             0

@@ -1,0 +1,18 @@
+NAME                           READY   STATUS             RESTARTS      AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+pod/api-dc7485476-449rk        0/1     CrashLoopBackOff   3 (35s ago)   75s   10.244.0.11   shop-control-plane   <none>           <none>
+pod/cart-5cb5b4645f-7cvp6      0/1     Running            0             75s   10.244.0.13   shop-control-plane   <none>           <none>
+pod/checkout-c4854f678-qrhnc   1/1     Running            0             75s   10.244.0.14   shop-control-plane   <none>           <none>
+pod/web-577df88555-7w6fh       0/1     ImagePullBackOff   0             75s   10.244.0.10   shop-control-plane   <none>           <none>
+pod/worker-d8bd9467f-smm4l     0/1     CrashLoopBackOff   3 (30s ago)   75s   10.244.0.12   shop-control-plane   <none>           <none>
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/api        ClusterIP   10.96.230.1     <none>        80/TCP    75s   app=api
+service/cart       ClusterIP   10.96.38.183    <none>        80/TCP    75s   app=cart
+service/checkout   ClusterIP   10.96.119.31    <none>        80/TCP    75s   app=chekout
+service/web        ClusterIP   10.96.229.113   <none>        80/TCP    75s   app=web
+
+NAME                                            ADDRESSTYPE   PORTS     ENDPOINTS     AGE
+endpointslice.discovery.k8s.io/api-h4b5m        IPv4          8080      10.244.0.11   75s
+endpointslice.discovery.k8s.io/cart-fkbzw       IPv4          8080      10.244.0.13   75s
+endpointslice.discovery.k8s.io/checkout-xppss   IPv4          <unset>   <unset>       75s
+endpointslice.discovery.k8s.io/web-bbwj8        IPv4          8080      10.244.0.10   75s

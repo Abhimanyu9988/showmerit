@@ -1,0 +1,237 @@
+{
+ "_about": "Finished labs without an article of their own, shown on /labs/ next to the article labs. result says only what the lab's README and run show. An entry needs a folder in labs/ and the run that produced it.",
+ "labs": [
+  {
+   "lab": "claude-code-finds-five-broken-kubernetes-apps",
+   "topic": "ai",
+   "date": "2026-12-22",
+   "run": "https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/51074748647",
+   "title": "Claude Code, read-only, on five broken Kubernetes apps",
+   "result": "It could look but not change anything. In 6 of 6 tries its commands got all five apps working, and each answer took 16 to 20 seconds."
+  },
+  {
+   "lab": "chatgpt-free-exact-word-count",
+   "topic": "ai",
+   "date": "2026-12-22",
+   "run": "https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/51064912369",
+   "title": "Ask ChatGPT's free model for exactly 40 words",
+   "result": "Over five short texts, GPT-6 Luna hit the exact length 17 of 80 times with thinking off and 73 of 80 with thinking on."
+  },
+  {
+   "lab": "gemini-helium-vs-chatgpt-free-10-everyday-jobs",
+   "topic": "ai",
+   "date": "2026-12-21",
+   "run": "https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/50736429908",
+   "title": "Gemini Helium and ChatGPT's free model on ten everyday jobs",
+   "result": "At their default settings, Gemini Helium got 40 of 40 answers right for 10.9 cents per ten jobs. GPT-6 Luna got 38 of 40 for 0.14 cents."
+  },
+  {
+   "lab": "claude-opus-5-6-research-safeguard-check",
+   "topic": "ai",
+   "date": "2026-12-21",
+   "run": "https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/50889888420",
+   "title": "Does Claude Opus 5.6's research safeguard stop ordinary requests?",
+   "result": "Not in this test: nine ordinary requests to each of four setups, run twice, and no refusal or switch to another model."
+  },
+  {
+   "lab": "guide-ollama-quickstart",
+   "topic": "guides",
+   "date": "2026-12-21",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50739963576",
+   "title": "Ollama Quickstart",
+   "result": "Works on Linux without a graphics card. The model download was 4.59 GB, where the guide says about 7.2 GB."
+  },
+  {
+   "lab": "claude-mcp-official-servers",
+   "topic": "ai",
+   "date": "2026-12-20",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50589084309",
+   "title": "The seven official MCP servers in Claude Code",
+   "result": "All seven worked. On Node.js 20 the filesystem server failed to connect, and the memory server lost its memory after an update."
+  },
+  {
+   "lab": "claude-code-mcp-what-every-message-carries",
+   "topic": "ai",
+   "date": "2026-12-20",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50606638952",
+   "title": "What MCP servers add to every Claude Code message",
+   "result": "Seven servers add about 1,600 tokens to the first message with tool search on, the default, and about 15,000 with it off."
+  },
+  {
+   "lab": "claude-mcp-delete-and-git-secret",
+   "topic": "ai",
+   "date": "2026-12-20",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50661517363",
+   "title": "Can Claude's file server delete your files without asking?",
+   "result": "In Claude Code it asked first, even with permission checks skipped. A hook that answers yes, or a program that can't ask plus one server setting, did delete the file."
+  },
+  {
+   "lab": "claude-code-find-prune-delete",
+   "topic": "ai",
+   "date": "2026-12-20",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50583254366",
+   "title": "Claude Code's find command and the folder it should skip",
+   "result": "Version 2.1.352 deleted the folder it was told to skip in three of the five commands we tried. Version 2.1.353 deleted nothing there."
+  },
+  {
+   "lab": "muse-glimmer-1-5-which-file-cpu",
+   "topic": "ai",
+   "date": "2026-12-20",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50595851316",
+   "title": "Muse Glimmer 1.5 without a graphics card: which file is fastest?",
+   "result": "The big 4-bit file wrote 1.5 to 2.9 times as many tokens a second as the smaller 2-bit and 3-bit files on the same machine."
+  },
+  {
+   "lab": "muse-glimmer-1-5-16-gb-no-gpu",
+   "topic": "ai",
+   "date": "2026-12-20",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50573308716",
+   "title": "Muse Glimmer 1.5 (30B) on a 16 GB computer without a graphics card",
+   "result": "It runs, slowly: an 80-word answer took from 3 min 40 s to 5 min 15 s on four machines."
+  },
+  {
+   "lab": "chatgpt-free-vs-astra-10-everyday-jobs",
+   "topic": "ai",
+   "date": "2026-12-20",
+   "run": "https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/50580603239",
+   "title": "ChatGPT's free model against GPT-6.3 Astra on ten everyday jobs",
+   "result": "With normal thinking, the free plan's GPT-6 Luna got 39 of 40 right and Astra 40 of 40. Luna without thinking got 25."
+  },
+  {
+   "lab": "guide-docker-compose-quickstart",
+   "topic": "guides",
+   "date": "2026-12-20",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50588372923",
+   "title": "Docker Compose Quickstart",
+   "result": "All 7 steps work. One surprise: the edit you make in step 4 is gone in step 5, because the page starts again from the old image."
+  },
+  {
+   "lab": "go-ai-sdk-binary-size",
+   "topic": "ai",
+   "date": "2026-12-19",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50457028742",
+   "title": "The smaller Anthropic and OpenAI Go SDKs",
+   "result": "A small program went from 18.5 to 13.4 MB (Anthropic) and 38.6 to 28.5 MB (OpenAI). A normal upgrade from the older major version doesn't get you there: you change the import path."
+  },
+  {
+   "lab": "guide-argo-cd-getting-started",
+   "topic": "guides",
+   "date": "2026-12-19",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50452535504",
+   "title": "Argo CD Getting Started",
+   "result": "Steps 1 to 7 work. The port-forwarding note in step 4 doesn't log you in until you add --port-forward."
+  },
+  {
+   "lab": "known-hosts-new-key-type",
+   "topic": "security",
+   "date": "2026-12-19",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50515648904",
+   "title": "One new kind of SSH key in known_hosts",
+   "result": "Argo CD 3.5.13 and 3.6.7, Flux, rclone, Podman and Kopia then refused the whole file. OpenSSH and Argo CD 3.7.0-rc1 were fine."
+  },
+  {
+   "lab": "desktop-apps-json-parse-fix",
+   "topic": "security",
+   "date": "2026-12-19",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50521321358",
+   "title": "Which desktop apps had the JSON.parse fix (CVE-2026-143945)?",
+   "result": "On 19 December, VS Code 1.151.1 and Signal 8.39.3 had it. Eleven other apps we opened didn't yet, and one couldn't be told."
+  },
+  {
+   "lab": "immich-4-0-0-upgrade",
+   "topic": "security",
+   "date": "2026-12-19",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50465273025",
+   "title": "Immich 3.4.3 to 4.0.0",
+   "result": "The normal upgrade works and the picture stays the same. Skip the database step and it stops without changing your data."
+  },
+  {
+   "lab": "litellm-old-image-names-stay-on-1-110-4",
+   "topic": "security",
+   "date": "2026-12-19",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50498709738",
+   "title": "LiteLLM's old Docker image names after the December fixes",
+   "result": "On 19 December, latest on litellm-database and litellm-non_root still gave 1.110.4, a version without the fixes. latest on litellm gave a fixed one."
+  },
+  {
+   "lab": "litellm-december-2026-fix-which-version",
+   "topic": "security",
+   "date": "2026-12-19",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50495961836",
+   "title": "Which LiteLLM version do other packages bring?",
+   "result": "Of 14 packages installed with their LiteLLM part, 8 brought a version without the December fixes."
+  },
+  {
+   "lab": "litellm-go-back-to-a-fixed-version",
+   "topic": "security",
+   "date": "2026-12-19",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50499928840",
+   "title": "Going back to an older LiteLLM that has the fixes",
+   "result": "1.113.7, 1.112.9 and 1.108.33 all started on a database that 1.114.2 had used, and the old keys still worked."
+  },
+  {
+   "lab": "presigned-s3-urls-opentelemetry-python-http-clients",
+   "topic": "otel",
+   "date": "2026-12-19",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50473772605",
+   "title": "Which Python HTTP clients leak a signed S3 link into traces?",
+   "result": "With OpenTelemetry Python 0.67b2, urllib3 still did on every request and requests did when the connection failed. httpx, urllib and aiohttp didn't."
+  },
+  {
+   "lab": "guide-kubeadm-create-cluster",
+   "topic": "guides",
+   "date": "2026-12-18",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50238320100",
+   "title": "Creating a cluster with kubeadm, Kubernetes 1.38",
+   "result": "Every step works with Flannel once the br_netfilter module is loaded. The pages we followed don't name it, and without it Flannel kept crashing."
+  },
+  {
+   "lab": "kubernetes-december-2026-cves-default-versions",
+   "topic": "security",
+   "date": "2026-12-18",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50398847852",
+   "title": "Which tools gave you a fixed Kubernetes in December?",
+   "result": "On 18 December a plain install of kind, minikube, k3d or MicroK8s gave an affected version. k3s, RKE2 and k0s gave the fixed 1.37.4."
+  },
+  {
+   "lab": "helm-bjw-s-common-schema-from-package",
+   "topic": "kubernetes",
+   "date": "2026-12-18",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50236104145",
+   "title": "Helm 4.3.3 refuses a bjw-s chart: the fix on your disk",
+   "result": "The schema file inside the common package replaces the link that Helm refuses, and the chart rendered the same as before."
+  },
+  {
+   "lab": "php-8-5-14-wordpress-nextcloud-drupal-images",
+   "topic": "security",
+   "date": "2026-12-18",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50257060311",
+   "title": "Did WordPress, Nextcloud and Drupal images get the PHP fixes?",
+   "result": "21 images of 12 apps shipped a fixed PHP one day after the release."
+  },
+  {
+   "lab": "guide-envoy-gateway-quickstart",
+   "topic": "guides",
+   "date": "2026-12-17",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/49989307769",
+   "title": "Envoy Gateway v1.10 quickstart",
+   "result": "Install and test work. The clean-up step says it deletes the CRDs, and all 21 were still there a minute later."
+  },
+  {
+   "lab": "otel-collector-queue-batch-4-mib-grpc-limit",
+   "topic": "otel",
+   "date": "2026-12-17",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50094687980",
+   "title": "OpenTelemetry Collector: does a queued batch fit through gRPC?",
+   "result": "With batching on and no size limit, 8,200 of 12,000 spans were lost after an outage. With max_size set, none were."
+  },
+  {
+   "lab": "guide-otel-kubernetes-getting-started",
+   "topic": "guides",
+   "date": "2026-12-16",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/49731754865",
+   "title": "OpenTelemetry Getting Started for Kubernetes",
+   "result": "Logs, traces, cluster metrics and events arrive. On a default kind cluster the kubelet metrics didn't, until we changed one setting."
+  }
+ ]
+}

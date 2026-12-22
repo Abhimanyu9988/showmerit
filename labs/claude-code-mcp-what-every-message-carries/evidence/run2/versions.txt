@@ -1,0 +1,16 @@
+2026-12-20 09:18:50 UTC
+node v24.24.0
+2.1.353 (Claude Code)
+2.1.303 (Claude Code)
+2.1.304 (Claude Code)
+npm dist-tags now: {"latest":"2.1.353","stable":"2.1.352","next":"2.1.353"}
+mcp-server-everything
+mcp-server-filesystem
+mcp-server-memory
+mcp-server-sequential-thinking
+mcp                       2.4.0
+mcp-server-fetch          2026.12.18
+mcp-server-git            2026.12.18
+mcp-server-time           2026.12.18
+mcp-types                 2.4.0
+tiktoken           0.12.0

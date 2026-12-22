@@ -1,0 +1,40 @@
+struct JsonContinuation {
+JsonContinuation(Isolate* isolate, Type type, size_t index)
+HandleScope scope;
+class JsonContinuations {
+explicit JsonContinuations(Isolate* isolate)
+: isolate_(isolate), cont_(isolate, JsonContinuation::kReturn, 0) {
+~JsonContinuations() {
+JsonContinuations(const JsonContinuations&) = delete;
+JsonContinuations& operator=(const JsonContinuations&) = delete;
+void New(JsonContinuation::Type type, size_t index) {
+cont_ = JsonContinuation(isolate_, type, index);
+// Pops the current continuation (closing its HandleScope) and recreates the
+// handle(s) in the restored parent HandleScope. Using CloseAndEscape
+// followed by Pop would redundantly close the current HandleScope twice (or
+JsonContinuation& current() { return cont_; }
+const JsonContinuation& current() const { return cont_; }
+stack_.back().type() == JsonContinuation::kArrayElement &&
+std::vector<JsonContinuation> stack_;
+JsonContinuation cont_;
+JsonString ScanJsonPropertyKey(JsonContinuation* cont);
+V8_INLINE bool ParseJsonObjectProperties(JsonContinuation* cont,
+Handle<JSObject> BuildJsonObject(const JsonContinuation& cont,
+HandleScope outer_scope(isolate_);
+HandleScope inner_scope(isolate_);
+HandleScope inner_scope(isolate_);
+HandleScope inner_scope(isolate_);
+HandleScope inner_scope(isolate_);
+JsonString JsonParser<Char>::ScanJsonPropertyKey(JsonContinuation* cont) {
+Handle<JSObject> JsonParser<Char>::BuildJsonObject(const JsonContinuation& cont,
+HandleScope inner_scope(isolate());
+JsonContinuation* cont, MessageTemplate first_token_msg,
+JsonContinuation cont(isolate_, JsonContinuation::kObjectProperty,
+HandleScope handle_scope(isolate_);
+JsonContinuations cont(isolate_);
+cont.New(JsonContinuation::kObjectProperty, property_stack_.size());
+cont.New(JsonContinuation::kArrayElement, element_stack_.size());
+case JsonContinuation::kReturn:
+case JsonContinuation::kObjectProperty: {
+case JsonContinuation::kArrayElement: {
+

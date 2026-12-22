@@ -1,0 +1,11 @@
+package main
+
+import (
+	"html/template"
+	"os"
+)
+
+// What a small web app does too. While this is linked in, Go keeps methods it would otherwise leave out.
+func init() {
+	template.Must(template.New("x").Parse("{{.}}")).Execute(os.Stdout, os.Args)
+}

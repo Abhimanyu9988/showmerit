@@ -1,0 +1,13 @@
+step	result
+litellm-database:main-stable starts	yes, litellm 1.110.4, db connected, user 0
+litellm-database:main-stable: make a key	HTTP 200
+litellm-database:main-stable: list models with that key	HTTP 200
+litellm-database:main-stable: docker pull says	Status: Image is up to date for ghcr.io/berriai/litellm-database:main-stable
+then litellm:v1.114.2 on the same database	starts, litellm 1.114.2, db connected, user 65532
+litellm:v1.114.2: list models with the old key	HTTP 200
+litellm-non_root:main-stable starts	yes, litellm 1.110.4, db connected, user 65534
+litellm-non_root:main-stable: make a key	HTTP 200
+litellm-non_root:main-stable: list models with that key	HTTP 200
+litellm-non_root:main-stable: docker pull says	Status: Image is up to date for ghcr.io/berriai/litellm-non_root:main-stable
+then litellm:v1.114.2 on the same database	starts, litellm 1.114.2, db connected, user 65532
+litellm:v1.114.2: list models with the old key	HTTP 200

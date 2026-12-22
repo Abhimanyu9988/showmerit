@@ -1,0 +1,56 @@
+part	go	sdk	version	program	bytes	bytes_stripped	bytes_stripped_gzip
+size	go1.27.5	none	-	plain	8708386	5906592	2506939
+size	go1.27.5	none	-	with-html-template	12699764	8675488	3581623
+size	go1.27.5	anthropic-v1	v1.84.0	plain	17418606	11796640	4030218
+size	go1.27.5	anthropic-v1	v1.84.0	with-html-template	24504650	16560288	5365772
+size	go1.27.5	anthropic-v2	v2.22.0	plain	18517338	12505248	4160088
+size	go1.27.5	anthropic-v2	v2.22.0	with-html-template	27500837	18505888	5680051
+size	go1.27.5	anthropic-v2	v2.23.0	plain	13364726	9109664	3602321
+size	go1.27.5	anthropic-v2	v2.23.0	with-html-template	19411039	13254816	4807725
+size	go1.27.5	anthropic-v2	v2.25.0	plain	13646219	9314464	3668285
+size	go1.27.5	anthropic-v2	v2.25.0	with-html-template	19717539	13476000	4877754
+size	go1.27.5	openai-v3	v3.111.0	plain	35064757	24510624	5769688
+size	go1.27.5	openai-v3	v3.111.0	with-html-template	42339901	29405344	7159585
+size	go1.27.5	openai-v4	v4.8.0	plain	38624357	27054240	6195166
+size	go1.27.5	openai-v4	v4.8.0	with-html-template	45195099	31506592	7532554
+size	go1.27.5	openai-v4	v4.9.0	plain	31729046	21196960	5315940
+size	go1.27.5	openai-v4	v4.9.0	with-html-template	38303300	25649312	6648381
+size	go1.27.5	openai-v4	v4.10.0	plain	28451550	19300512	5027646
+size	go1.27.5	openai-v4	v4.10.0	with-html-template	35020900	23752864	6359036
+size	go1.27.5	openai-v4	v4.12.0	plain	29219949	19828896	5106945
+size	go1.27.5	openai-v4	v4.12.0	with-html-template	36614190	24862880	6538239
+size	go1.27.5	openai-v4	v4.13.0	plain	28706777	19464352	4981977
+size	go1.27.5	openai-v4	v4.13.0	with-html-template	36142088	24518816	6420249
+size	go1.27.5	openai-v4	v4.14.0	plain	28706665	19464352	4982380
+size	go1.27.5	openai-v4	v4.14.0	with-html-template	36143827	24518816	6420929
+upgrade	go1.27.5	anthropic	v1.84.0	from v1.80.0: go get github.com/anthropics/anthropic-sdk-go@upgrade	exit 0	g:0 go.mod:0 
+upgrade	go1.27.5	anthropic	v1.84.0	from v1.80.0: go get github.com/anthropics/anthropic-sdk-go@latest	exit 0	g:0 go.mod:0 
+upgrade	go1.27.5	anthropic	v1.84.0	from v1.80.0: go get -u ./...	exit 0	g:0 go.mod:0 
+upgrade	go1.27.5	anthropic	v1.80.0	from v1.80.0: go get -u all	exit 1	g:0 go.mod:0 
+upgrade	go1.27.5	anthropic	v2.25.0	go get old path@v2.25.0	go: github.com/anthropics/anthropic-sdk-go@v2.25.0: invalid version: go.mod has post-v2 module path "github.com/anthropics/anthropic-sdk-go/v2" at revision v2.25.0 
+upgrade	go1.27.5	openai	v3.111.0	from v3.107.0: go get github.com/openai/openai-go/v3@upgrade	exit 0	g:0 go.mod:0 
+upgrade	go1.27.5	openai	v3.111.0	from v3.107.0: go get github.com/openai/openai-go/v3@latest	exit 0	g:0 go.mod:0 
+upgrade	go1.27.5	openai	v3.111.0	from v3.107.0: go get -u ./...	exit 0	g:0 go.mod:0 
+upgrade	go1.27.5	openai	v3.111.0	from v3.107.0: go get -u all	exit 0	g:0 go.mod:0 
+upgrade	go1.27.5	openai	v4.14.0	go get old path@v4.14.0	go: github.com/openai/openai-go/v3@v4.14.0: invalid version: go.mod has non-.../v3 module path "github.com/openai/openai-go/v4" (and .../v3/go.mod does not exist) at revision v4.14.0 
+move	go1.27.5	anthropic-basic	v1.84.0	old path	compiles
+move	go1.27.5	anthropic-basic	v2.25.0	new path	compiles
+move	go1.27.5	anthropic-stream-and-tool	v1.84.0	old path	compiles
+move	go1.27.5	anthropic-stream-and-tool	v2.25.0	new path	compiles
+move	go1.27.5	openai-basic	v3.111.0	old path	compiles
+move	go1.27.5	openai-basic	v4.14.0	new path	compiles
+move	go1.27.5	openai-chat-stream	v3.111.0	old path	compiles
+move	go1.27.5	openai-chat-stream	v4.14.0	new path	compiles
+move	go1.27.5	openai-embeddings	v3.111.0	old path	compiles
+move	go1.27.5	openai-embeddings	v4.14.0	new path	DOES NOT COMPILE
+part	go	sdk	version	program	bytes	bytes_stripped	bytes_stripped_gzip
+size	go1.26.12	none	-	plain	8488641	5865634	2471730
+size	go1.26.12	none	-	with-html-template	11569795	8061090	3301905
+size	go1.26.12	anthropic-v1	v1.84.0	plain	17322105	11849890	3856734
+size	go1.26.12	anthropic-v1	v1.84.0	with-html-template	24396574	16646306	5193069
+size	go1.26.12	anthropic-v2	v2.25.0	plain	12851141	8913058	3445992
+size	go1.26.12	anthropic-v2	v2.25.0	with-html-template	18885248	13066402	4634342
+size	go1.26.12	openai-v3	v3.111.0	plain	35957340	25198754	5675694
+size	go1.26.12	openai-v3	v3.111.0	with-html-template	43307502	30187682	7067057
+size	go1.26.12	openai-v4	v4.14.0	plain	28740553	19669154	4838377
+size	go1.26.12	openai-v4	v4.14.0	with-html-template	36336677	24866978	6298495

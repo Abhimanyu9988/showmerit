@@ -1,0 +1,10 @@
+## oci://ghcr.io/berriai/litellm-helm
+appVersion: 1.110.4
+name: litellm-helm
+version: 1.110.4
+image: "ghcr.io/berriai/litellm:1.110.4"
+## oci://ghcr.io/berriai/litellm/chart/litellm
+appVersion: v1.114.2
+name: litellm
+version: 1.114.2
+Error: execution error at (litellm/templates/gateway/deployment.yaml:2:4): one of database.writer.host, database.writer.passwordSecret.hostKey, or database.writer.passwordSecret.urlKey is required

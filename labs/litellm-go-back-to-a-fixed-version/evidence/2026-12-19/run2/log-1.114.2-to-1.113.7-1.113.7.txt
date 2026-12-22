@@ -1,0 +1,12 @@
+      1 No pending migrations to apply.
+      1 269 migrations found in prisma/migrations
+      1 2026-12-19 14:41:11,238 - litellm_proxy_extras - INFO - prisma migrate deploy stdout: Prisma schema loaded from schema.prisma
+      1 2026-12-19 14:41:10,780 - litellm_proxy_extras - INFO - Using custom Prisma CLI at /opt/prisma/binaries/node_modules/.bin/prisma
+      1 2026-12-19 14:41:10,779 - litellm_proxy_extras - INFO - Acquired the Prisma migration lock
+      1 2026-12-19 14:41:10,778 - litellm_proxy_extras - INFO - Waiting for the Prisma migration lock (up to 600.0s)
+      1 2026-12-19 14:41:10,772 - litellm_proxy_extras - WARNING - Database has 9 migration(s) applied that are NEWER than any migration this LiteLLM version ships. This usually means the database was migrated by a newer LiteLLM deployment. Some API endpoints 
+      1 2026-12-19 14:41:10,760 - litellm_proxy_extras - INFO - Found 269 migrations at /app/.venv/lib/python3.13/site-packages/litellm_proxy_extras
+      1 2026-12-19 14:41:10,699 - litellm_proxy_extras - INFO - Using v2 migration resolver (--use_v2_migration_resolver)
+      1 2026-12-19 14:41:10,699 - litellm_proxy_extras - INFO - Prisma CLI toolchain ready
+      1 2026-12-19 14:41:10,321 - litellm_proxy_extras - INFO - Preparing the Prisma CLI toolchain (timeout 600.0s)
+      1 2026-12-19 14:41:10,320 - litellm_proxy_extras - INFO - Using custom Prisma CLI at /opt/prisma/binaries/node_modules/.bin/prisma

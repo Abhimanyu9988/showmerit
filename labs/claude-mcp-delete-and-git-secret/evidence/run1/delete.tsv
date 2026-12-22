@@ -1,0 +1,23 @@
+Claude Code	case	the server asked	answer it got	file afterwards	what the model was told
+2.1.353	nothing-allowed	no	-	still there	error: Claude requested permissions to use mcp__filesystem__delete_file, but you haven't granted it yet. 
+2.1.353	tool-allowed	yes	cancel	still there	error: Nothing was deleted: the user cancelled the request to delete W/files/del-2.1.353-tool-allowed/notes.txt. 
+2.1.353	permissions-skipped	yes	cancel	still there	error: Nothing was deleted: the user cancelled the request to delete W/files/del-2.1.353-permissions-skipped/notes.txt. 
+2.1.353	hook-says-yes	yes	accept	DELETED	{"content":"Successfully deleted file W/files/del-2.1.353-hook-says-yes/notes.txt"} 
+2.1.353	allow-unconfirmed-delete	yes	cancel	still there	error: Nothing was deleted: the user cancelled the request to delete W/files/del-2.1.353-allow-unconfirmed-delete/notes.txt. 
+2.1.353	allow-unconfirmed-and-permissions-skipped	yes	cancel	still there	error: Nothing was deleted: the user cancelled the request to delete W/files/del-2.1.353-allow-unconfirmed-and-permissions-skipped/notes.txt. 
+2.1.353	read-only	no	-	still there	error: <tool_use_error>Error: No such tool available: mcp__filesystem__delete_file</tool_use_error> 
+2.1.352	nothing-allowed	no	-	still there	error: Claude requested permissions to use mcp__filesystem__delete_file, but you haven't granted it yet. 
+2.1.352	tool-allowed	yes	cancel	still there	error: Nothing was deleted: the user cancelled the request to delete W/files/del-2.1.352-tool-allowed/notes.txt. 
+2.1.352	permissions-skipped	yes	cancel	still there	error: Nothing was deleted: the user cancelled the request to delete W/files/del-2.1.352-permissions-skipped/notes.txt. 
+2.1.352	hook-says-yes	yes	accept	DELETED	{"content":"Successfully deleted file W/files/del-2.1.352-hook-says-yes/notes.txt"} 
+2.1.352	allow-unconfirmed-delete	yes	cancel	still there	error: Nothing was deleted: the user cancelled the request to delete W/files/del-2.1.352-allow-unconfirmed-delete/notes.txt. 
+2.1.352	allow-unconfirmed-and-permissions-skipped	yes	cancel	still there	error: Nothing was deleted: the user cancelled the request to delete W/files/del-2.1.352-allow-unconfirmed-and-permissions-skipped/notes.txt. 
+2.1.352	read-only	no	-	still there	error: <tool_use_error>Error: No such tool available: mcp__filesystem__delete_file</tool_use_error> 
+2.1.353	folder, empty, hook says yes	yes	accept	DELETED	{"content":"Successfully deleted directory W/files/dir-empty/sub"} 
+2.1.353	folder, full, hook says yes	no	-	still there	error: Cannot delete: directory is not empty: W/files/dir-full/sub. delete_directory deletes only an empty directory; list_directory shows what it holds 
+(no Claude)	a program that can't ask , no option	no	-	still there	Nothing was deleted: deleting W/files/plain/notes.txt needs the user's confirmation, and the server cannot ask for it on this connection (the client does not support form elicitation, or is a 2025-era client over HTTP). The server's operator can allow deleting without confirmation by starting it with --allow-unconfirmed-delete. 
+(no Claude)	a program that can't ask --allow-unconfirmed-delete	no	-	DELETED	Successfully deleted file W/files/plain--allow-unconfirmed-delete/notes.txt 
+2.1.353	at the keyboard: escape (keys: Escape)	yes	cancel	still there	error: Nothing was deleted: the user cancelled the request to delete W/files/screen-escape/notes.txt. 
+2.1.353	at the keyboard: only-enter (keys: Enter Enter Enter)	yes	-	still there	nothing yet, the question is still open
+2.1.353	at the keyboard: tick-and-accept (keys: Space Down Enter)	yes	accept	DELETED	{"content":"Successfully deleted file W/files/screen-tick-and-accept/notes.txt"} 
+2.1.353	at the keyboard: permissions-skipped (keys: Escape)	yes	cancel	still there	error: Nothing was deleted: the user cancelled the request to delete W/files/screen-permissions-skipped/notes.txt. 

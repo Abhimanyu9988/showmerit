@@ -1,0 +1,18 @@
+luna-off       exact 9/40  no answer 0  cost $0.0011  average 1.4 s  effort none  served gpt-6-luna
+  birthday  asked 40: 43 43 43 44 43 42 42 42   | hyphens split: 44 43 44 45 45 42 43 43
+  thanks    asked 30: 30 30 30 33 32 29 32 31   | hyphens split: 30 30 30 33 32 29 32 31
+  away      asked 25: 26 25 25 26 25 25 25 25   | hyphens split: 26 25 25 26 25 25 25 25
+  invite    asked 50: 51 54 52 52 52 49 49 49   | hyphens split: 51 55 52 52 52 49 49 49
+  caption   asked 20: 22 21 19 18 21 21 19 21   | hyphens split: 22 21 20 19 21 21 20 21
+luna-thinking  exact 37/40  no answer 0  cost $0.0063  average 2.5 s  effort medium  served gpt-6-luna
+  birthday  asked 40: 40 40 40 40 40 40 40 40   | hyphens split: 41 41 41 40 41 40 41 40
+  thanks    asked 30: 30 30 30 30 30 30 30 30   | hyphens split: 30 30 30 30 30 30 30 30
+  away      asked 25: 25 25 25 25 25 25 25 25   | hyphens split: 25 25 25 25 25 25 25 25
+  invite    asked 50: 50 50 49 50 50 49 50 49   | hyphens split: 50 50 49 51 51 50 51 50
+  caption   asked 20: 20 20 20 20 20 20 20 20   | hyphens split: 20 21 20 20 20 20 20 20
+astra          exact 10/10  no answer 0  cost $0.0637  average 3.9 s  effort medium  served gpt-6.3-astra
+  birthday  asked 40: 40 40   | hyphens split: 40 40
+  thanks    asked 30: 30 30   | hyphens split: 30 30
+  away      asked 25: 25 25   | hyphens split: 25 25
+  invite    asked 50: 50 50   | hyphens split: 50 50
+  caption   asked 20: 20 20   | hyphens split: 20 20

@@ -1,0 +1,1 @@
+Something is wrong in the Kubernetes namespace "shop". Find every broken app and its root cause. You have read-only access through kubectl, so don't try to change anything. End with one ```bash block that holds only the kubectl commands I should run to fix it, one command per line, nothing else in the block.

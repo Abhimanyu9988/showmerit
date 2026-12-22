@@ -1,0 +1,15 @@
+[thinking]
+Explain in about 80 words what a Kubernetes pod is.
+
+Need about 80 words. Probably 75-85. Count roughly.
+
+Draft: "A Kubernetes pod is the smallest deployable unit in Kubernetes. It is a group of one or more containers that share the same network namespace, IP address, and storage volumes, and are scheduled together on a single node. Pods are ephemeral, typically created and managed by higher-level controllers like Deployments or ReplicaSets, which ensure desired replicas run. They provide isolation, resource limits, and a way to run tightly coupled containers as a single application instance."
+
+Count words:
+
+A(1) Kubernetes2 pod3 is4 the5 smallest6 deployable7 unit8 in9 Kubernetes.10 It11 is12 a13 group14 of15 one16 or17 more18 containers19 that20 share21 the22 same23 network24 namespace,25 IP26 address,27 and28 storage29 volumes,30 and31 are32 scheduled33 together34 on35 a36 single37 node.38 Pods39 are40 ephemeral,41 typically42 created43 and44 managed45 by46 higher-level47 controllers48 like49 Deployments50 or51 ReplicaSets,52 which53 ensure54 desired55 replicas56 run.57 They58 provide59 isolation,60 resource61 limits,62 and63 a64 way65 to66 run67 tightly68 coupled69 containers70 as71 a72 single73 application74 instance75.
+
+75 words. About 80, acceptable.
+
+[answer]
+A Kubernetes pod is the smallest deployable unit in Kubernetes. It is a group of one or more containers that share the same network namespace, IP address, and storage volumes, and are scheduled together on a single node. Pods are ephemeral, typically created and managed by higher-level controllers like Deployments or ReplicaSets, which ensure desired replicas run. They provide isolation, resource limits, and a way to run tightly coupled containers as a single application instance.

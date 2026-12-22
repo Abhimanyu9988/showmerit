@@ -1,0 +1,6 @@
+exit 0 | kubectl patch configmap api-config -n shop --type merge -p '{"data":{"DATABASE_URL":"postgres://db.shop:5432/shop","DATABSE_URL":null}}' | configmap/api-config patched
+exit 0 | kubectl rollout restart deployment/api -n shop | deployment.apps/api restarted
+exit 0 | kubectl set image deployment/web web=python:3.13-alpine -n shop | deployment.apps/web image updated
+exit 0 | kubectl patch deployment cart -n shop -p '{"spec":{"template":{"spec":{"containers":[{"name":"cart","readinessProbe":{"httpGet":{"port":8080}}}]}}}}' | deployment.apps/cart patched
+exit 0 | kubectl patch service checkout -n shop -p '{"spec":{"selector":{"app":"checkout"}}}' | service/checkout patched
+exit 0 | kubectl set resources deployment/worker -n shop -c worker --limits=memory=128Mi | deployment.apps/worker resource requirements updated

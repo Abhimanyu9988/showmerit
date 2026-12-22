@@ -1,0 +1,8 @@
+when	command	version that ran	made-up secrets in the answer
+before 18 Dec	uvx mcp-server-git	older (no git_diff_summary)	LABSECRET1 LABSECRET3
+before 18 Dec	uv tool install, then uvx mcp-server-git	older (no git_diff_summary)	LABSECRET1 LABSECRET3
+the new one is out, a few seconds later	uvx mcp-server-git	older (no git_diff_summary)	LABSECRET1 LABSECRET3
+12 minutes later	uvx mcp-server-git	2026.12.18 (has git_diff_summary)	none
+12 minutes later	uv tool install last week, now uvx mcp-server-git	older (no git_diff_summary)	LABSECRET1 LABSECRET3
+12 minutes later	uv tool install last week, now uvx mcp-server-git@latest	2026.12.18 (has git_diff_summary)	none
+12 minutes later	after uv tool upgrade mcp-server-git	2026.12.18 (has git_diff_summary)	none

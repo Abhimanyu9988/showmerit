@@ -1,0 +1,33 @@
+source	name	version	verdict
+k3s channel	stable	v1.37.4+k3s1	fixed
+k3s channel	latest	v1.37.4+k3s1	fixed
+k3s channel	v1.34	v1.34.13+k3s1	AFFECTED, branch gets no fix
+k3s channel	v1.35	v1.35.12+k3s1	fixed
+k3s channel	v1.36	v1.36.8+k3s1	fixed
+k3s channel	v1.37	v1.37.4+k3s1	fixed
+rke2 channel	stable	v1.37.4+rke2r1	fixed
+rke2 channel	latest	v1.37.4+rke2r1	fixed
+rke2 channel	v1.34	v1.34.13+rke2r1	AFFECTED, branch gets no fix
+rke2 channel	v1.35	v1.35.12+rke2r1	fixed
+rke2 channel	v1.36	v1.36.8+rke2r1	fixed
+rke2 channel	v1.37	v1.37.4+rke2r1	fixed
+k0s stable.txt	stable	v1.37.4+k0s.0	fixed
+kindest/node on Docker Hub	v1.38.0	HTTP 404	no image
+kindest/node on Docker Hub	v1.37.4	HTTP 404	no image
+kindest/node on Docker Hub	v1.37.3	HTTP 404	no image
+kindest/node on Docker Hub	v1.36.8	HTTP 404	no image
+kindest/node on Docker Hub	v1.35.12	HTTP 404	no image
+dl.k8s.io (kubeadm)	stable-1.38	v1.38.0	1.38, see source table
+dl.k8s.io (kubeadm)	stable-1.37	v1.37.4	fixed
+dl.k8s.io (kubeadm)	stable-1.36	v1.36.8	fixed
+dl.k8s.io (kubeadm)	stable-1.35	v1.35.12	fixed
+microk8s snap	1.35/stable	v1.35.6	AFFECTED
+microk8s snap	1.35/candidate	v1.35.6	AFFECTED
+microk8s snap	latest/stable	v1.36.2	AFFECTED
+microk8s snap	latest/candidate	v1.37.4	fixed
+microk8s snap	1.37/stable	v1.37.4	fixed
+microk8s snap	1.37/candidate	v1.37.4	fixed
+microk8s snap	1.36/stable	v1.36.2	AFFECTED
+microk8s snap	1.36/candidate	v1.36.2	AFFECTED
+microk8s snap	1.34/stable	v1.34.9	AFFECTED, branch gets no fix
+microk8s snap	1.34/candidate	v1.34.13	AFFECTED, branch gets no fix

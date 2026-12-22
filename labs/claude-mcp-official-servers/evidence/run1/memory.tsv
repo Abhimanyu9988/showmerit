@@ -1,0 +1,3 @@
+where the memory is kept	version before	remembers in a new session	version after	remembers after the update	memory files on the disk before	after
+default	2.2.3	yes	2.2.4	NO: {"entities":[],"relations":[]} 	.npm/_npx/HASH/node_modules/@modelcontextprotocol/server-memory/dist/memory.jsonl (93 bytes) 	
+own-file	2.2.3	yes	2.2.4	yes	memory.jsonl (93 bytes) 	memory.jsonl (93 bytes) 

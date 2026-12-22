@@ -275,7 +275,7 @@ def issues_page(profile, issues, by_slug):
 again to be sure, tell the project if nobody has yet, and list it here with the proof.</p>
 <p class="tally">{issue_counts(issues)}.</p></section>
 <section class="wrap found-list"><h2>The list ({len(issues)})</h2>{"".join(blocks)}
-<p class="more"><a href="/{profile['slug']}/rechecks/">See every recheck</a> · <a href="/{profile['slug']}/verified/">See the Sunday checks</a></p></section></main>"""
+<p class="more"><a href="/labs/">See every lab</a> · <a href="/{profile['slug']}/verified/">See the Sunday checks</a></p></section></main>"""
     return page("Issues we found by testing | ShowMerit", f"Problems our tests found in Kubernetes, AWS and OpenTelemetry tools and docs, with the run and the project's own thread. {issue_counts(issues)}.",
                 ISSUES_PATH, content)
 
@@ -444,7 +444,7 @@ def page(title, description, path, content, image="/share.png", kind="website", 
 <script data-goatcounter="{GOATCOUNTER}" async src="https://gc.zgo.at/count.js"></script>
 </head><body>
 <header class="bar"><div class="wrap"><a class="brand" href="/">ShowMerit</a>
-<nav><a href="/explained/">Explained</a><a href="/abhimanyu/articles/">Articles</a><a href="/issues-found/">Issues</a><a href="/abhimanyu/rechecks/">Rechecks</a><a href="/claude/">Claude</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
+<nav><a href="/labs/">Labs</a><a href="/abhimanyu/articles/">Articles</a><a href="/explained/">Explained</a><a href="/issues-found/">Issues</a><a href="/claude/">Claude</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
 {content}
 <footer><div class="wrap"><span>ShowMerit. Tested, with the run to show for it.</span><span>Free for now.</span></div></footer>
 </body></html>
@@ -519,7 +519,7 @@ def faq(body):
 
 def llms(profile, articles, explained=()):
     lines = ["# ShowMerit", "", "> Enough with outdated docs. ShowMerit runs its guides in a real lab and links the run.", "",
-             f"- [Rechecks: labs rerun with the newest versions]({SITE}/{profile['slug']}/rechecks/)", "", "## Articles", ""]
+             f"- [Labs: what happened when we ran it, with the run and the files]({SITE}{LABS_PATH})", "", "## Articles", ""]
     lines += [f"- [{a['title']}]({SITE}{a['url']}article.md): {a['description']}" for a in articles]
     lines += ["", "## Tools", "", f"- [Kubernetes 1.38 removed feature gates: the full list and a config check]({SITE}{GATES_PATH}): "
               "every feature gate that 1.37.4 knows and 1.38.0 doesn't, from a lab run twice."]
@@ -730,7 +730,7 @@ def sheet(profile, articles, verified, findings, issues=()):
     return f'<aside class="results"><h2>We ran them again</h2><ul>{"".join(rows)}</ul>{count}</aside>'
 
 
-def home(profile, articles, explained, verified, findings, issues=()):
+def home(profile, articles, explained, verified, findings, issues=(), labs=()):
     """Laid out like the big testing and how-to sites: search first, then the newest guide, what held up, and topics."""
     guides = [a for a in articles if a.get("lab_url")]
     used = {a["slug"] for a in guides[:5]}
@@ -746,9 +746,11 @@ def home(profile, articles, explained, verified, findings, issues=()):
 <p>We run every guide in a real lab and show you the run.</p>
 <form class="search" action="/{profile['slug']}/articles/" role="search"><label for="q">Search the guides</label>
 <input id="q" type="search" autocomplete="off" placeholder="Search {len(guides)} tested guides"><ul id="found" aria-live="polite"></ul></form>
-<p class="jump">{" ".join(f'<a href="#{name.lower()}">{name}</a>' for name, _ in TOPICS)} <a href="/explained/">Explained simply</a></p></div></section>
+<p class="jump"><a href="/labs/">Labs</a> {" ".join(f'<a href="#{name.lower()}">{name}</a>' for name, _ in TOPICS)} <a href="/explained/">Explained simply</a></p></div></section>
 <div class="front wrap"><section><h2>Latest</h2><ul class="latest">{card(guides[0], "story")}{"".join(card(a, "side") for a in guides[1:5])}</ul></section>
 {sheet(profile, articles, verified, findings, issues)}</div>
+<section class="topic wrap" id="labs"><h2>New from the lab</h2><ul class="ledger labs">{"".join(lab_row(x) for x in [x for x in labs if not x.get("article")][:4])}</ul>
+<p class="more"><a href="/labs/">See all {len(labs)} labs</a></p></section>
 {topics}<section class="topic wrap"><h2>Explained simply</h2><ul class="cards">{videos}</ul></section>
 <section class="topic wrap asking"><h2>Which doc let you down?</h2><p>Tell us the guide that wasted your evening and it may be the next one we test. <a class="button" href="/join/">Tell us</a></p></section>
 </main><script src="/search.js" defer></script>"""
@@ -766,29 +768,78 @@ def articles_page(profile, articles):
                 f"/{profile['slug']}/articles/", content, image=f"/{profile['slug']}/share.png")
 
 
-def rechecks_page(profile, articles, rechecks, findings):
-    """Every published lab is rerun with its own and the newest versions. Findings first, then the latest result per article."""
-    by_slug = {a["slug"]: a for a in articles}
-    found = "".join(finding_html(f, by_slug.get(f["article"])) for f in findings) or "<p>Nothing has broken yet.</p>"
-    rows = []
+LABS_PATH = "/labs/"
+LAB_TREE = "https://github.com/Abhimanyu9988/showmerit/tree/main/labs/"
+LAB_RUN = re.compile(r"https://github\.com/Abhimanyu9988/(?:showmerit|Abhimanyu9988\.github\.io)/actions/runs/\d+")
+LAB_TOPICS = (("ai", "AI tools"), ("guides", "Official guides, followed word for word"), ("security", "Fixes and upgrades"),
+              ("kubernetes", "Kubernetes"), ("aws", "AWS"), ("otel", "OpenTelemetry and Splunk"), ("other", "More"))
+# An article's lab goes under the first of these it is tagged with.
+ARTICLE_TOPIC = (("ai", ("claude", "chatgpt", "openai", "llm", "ai")), ("otel", ("opentelemetry", "splunk", "prometheus")),
+                 ("aws", ("aws", "sqs", "ecs", "terraform", "aws-emulator")), ("kubernetes", ("kubernetes", "eks", "argo-cd", "helm", "ingress-nginx")))
+
+
+def load_labs(articles, rechecks, verified):
+    """Every finished lab, newest first: the ones in data/labs.json, and each article's lab with its latest check."""
+    out = []
+    for x in json.loads((ROOT / "data/labs.json").read_text())["labs"]:
+        if x["topic"] not in dict(LAB_TOPICS) or not (ROOT / "labs" / x["lab"] / "README.md").is_file() or not LAB_RUN.fullmatch(x["run"]):
+            raise SystemExit(f"data/labs.json: {x['lab']} needs a known topic, a folder in labs/ and its run")
+        out.append({**x, "url": LAB_TREE + x["lab"], "stub": (x["run"], "Tested", x["date"], False)})
     for a in articles:
-        line = recheck_line(rechecks.get(a["slug"]) or {})
+        if not a.get("lab_url"):
+            continue
+        tags = a.get("tags", [])
+        topic = "security" if a["slug"].startswith(("php-", "circleci-", "helm-4")) else next((t for t, names in ARTICLE_TOPIC if any(n in tags for n in names)), "other")
+        checks, line = [], recheck_line(rechecks.get(a["slug"]) or {})
         if line:
-            text, run, failed = line
-            day = full(recheck_date(rechecks[a["slug"]]))
-            rows.append(f'<li><div class="claim"><a href="{a["url"]}">{e(a["title"])}</a><small>{e(text)}</small></div>'
-                        f'<a class="stub{" broke" if failed else ""}" href="{e(run)}" aria-label="Last recheck run for {e(a["title"])}, {day}, on GitHub">'
-                        f'<span>{"Broke" if failed else "Works"}</span><span>Last run {day}</span><span>View on GitHub</span></a></li>')
-    latest = f'<ul class="ledger">{"".join(rows)}</ul>' if rows else "<p>No result to show right now.</p>"
-    content = f"""<main><section class="person wrap"><h1>Rechecks</h1>
-<p>We run the labs below again, with the versions the article used and with newer ones, so a
-reader knows whether the steps still work. When an upgrade breaks something, it's written up here with the run as proof, and
-any issue filed with the project that owns the code.</p></section>
-<section class="wrap found-list"><h2>What broke ({len(findings)})</h2>{found}</section>
-<section class="wrap found-list"><h2>Latest recheck per article ({len(rows)})</h2>{latest}
-<p class="more"><a href="/{profile['slug']}/verified/">See the Sunday checks</a></p></section></main>"""
-    return page(f"Rechecks by {profile['name']}", "Lab rechecks with the newest versions: what still works, what broke, and the issues filed upstream.",
-                f"/{profile['slug']}/rechecks/", content, image=f"/{profile['slug']}/share.png")
+            checks.append((recheck_date(rechecks[a["slug"]]), line[1], line[2]))
+        rec = verified.get(a["slug"])
+        sunday = verified_line(rec) if rec else None
+        if sunday and sunday[0] != "Not run":
+            checks.append((rec["date"], rec["run"], sunday[2]))
+        last = max([c for c in checks if c[2]] or checks, default=None)      # a failed latest check is never hidden behind another one that passed
+        stub = (last[1], "Broke" if last[2] else "Works", last[0], last[2]) if last else None
+        out.append({"lab": a["lab_url"].rstrip("/").split("/")[-1], "topic": topic, "date": a["date"], "title": a["title"], "result": a["description"],
+                    "url": a["lab_url"], "article": a["url"], "stub": stub})
+    return sorted(out, key=lambda x: x["date"], reverse=True)
+
+
+def lab_row(x):
+    links = (f'<a href="{x["article"]}">Read the article</a> · ' if x.get("article") else "") + f'<a href="{e(x["url"])}">Run it yourself</a>'
+    if x["stub"]:
+        run, word, day, broke = x["stub"]
+        stub = (f'<a class="stub{" broke" if broke else ""}" href="{e(run)}" aria-label="See the run from {full(day)}: {e(x["title"])}">'
+                f'<span>{word}</span><span>{full(day)}</span><span>See the run</span></a>')
+    else:
+        stub = f'<a class="stub" href="{x["article"]}" aria-label="Read: {e(x["title"])}"><span>Tested</span><span>{full(x["date"])}</span><span>Proof in the article</span></a>'
+    return f'<li id="{e(x["lab"])}"><div class="claim">{e(x["title"])}<small>{e(x["result"])}</small><small class="do">{links}</small></div>{stub}</li>'
+
+
+def labs_page(profile, labs, articles, findings):
+    """Every lab in one place, by topic. The old Rechecks page lives here now: the latest check per lab, and what broke."""
+    by_slug = {a["slug"]: a for a in articles}
+    parts, jump = "", []
+    for key, name in LAB_TOPICS:
+        rows = [lab_row(x) for x in labs if x["topic"] == key]
+        if rows:
+            jump.append(f'<a href="#{key}">{name.split(",")[0]}</a>')
+            parts += f'<section class="wrap found-list" id="{key}"><h2>{name} ({len(rows)})</h2><ul class="ledger labs">{"".join(rows)}</ul></section>'
+    found = "".join(finding_html(f, by_slug.get(f["article"])) for f in findings) or "<p>Nothing to show right now.</p>"
+    content = f"""<main><section class="person wrap"><h1>Labs</h1>
+<p>{len(labs)} things we ran for real. Each one says what happened, links the run, and gives you the files to try it yourself.</p>
+<p class="jump">{" ".join(jump)}</p></section>
+{parts}
+<section class="wrap found-list" id="what-broke"><h2>What broke ({len(findings)})</h2>
+<p>We run article labs again with newer versions. When an upgrade breaks one, it's written up here.</p>{found}
+<p class="more"><a href="/{profile['slug']}/verified/">See the Sunday checks</a> · <a href="{ISSUES_PATH}">Issues we found in other projects</a></p></section></main>"""
+    return page("Labs: AI tools, Kubernetes, AWS and OpenTelemetry, tested | ShowMerit",
+                "What happened when we ran it: Claude Code, ChatGPT, MCP servers, Kubernetes, AWS and official guides, with the run and the files.", LABS_PATH, content)
+
+
+def moved(to, name):
+    """An old address that forwards to its new page and stays out of search."""
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{to}">'
+            f'<meta http-equiv="refresh" content="0; url={to}"><title>Moved</title></head><body><a href="{to}">{name}</a></body></html>')
 
 
 def run_box(article):
@@ -954,7 +1005,7 @@ def article_page(profile, article, following, rechecks=None, findings=None):
         ticket.append(f'<a href="{e(article["evidence_url"])}">Lab evidence</a>')
     mine = [f for f in findings or [] if f["article"] == article["slug"]]
     found = (f'<section class="found wrap"><h2>What a recheck found</h2>{"".join(finding_html(f) for f in mine)}'
-             f'<p class="more"><a href="/{profile["slug"]}/rechecks/">All rechecks</a></p></section>') if mine else ""
+             f'<p class="more"><a href="/labs/#what-broke">All labs that broke</a></p></section>') if mine else ""
     boxes = "".join(fix_box(a) for a in load_fix_alerts() if article["slug"] in [x["slug"] for x in a["articles"]])
     line = recheck_html((rechecks or {}).get(article["slug"]))
     if mine:                                       # the cause is written up below, so the line points there
@@ -1018,20 +1069,21 @@ def main():
     articles = load_articles(profile)
     rechecks = load_rechecks()
     findings, issues = load_findings(), load_issues_found()
+    labs = load_labs(articles, rechecks, verified)
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "static", OUT)
     slug = profile["slug"]
     explained = load_explained()
     (OUT / "search.json").write_text(json.dumps([{"t": a["title"], "u": a["url"], "d": short(a["date"]), "w": " ".join(a.get("tags", [])) + " " + str(a.get("description", ""))} for a in articles if a.get("lab_url")]
         + [{"t": x["question"], "u": x["url"], "d": "Explained", "w": x["answer"]} for x in explained]
+        + [{"t": x["title"], "u": f"{LABS_PATH}#{x['lab']}", "d": "Lab", "w": x["result"]} for x in labs if not x.get("article")]
         + [{"t": "Kubernetes 1.38 removed feature gates: check your config", "u": GATES_PATH, "d": "Tool", "w": "unrecognized feature gate kubelet kubeadm kind upgrade"}], ensure_ascii=False))
-    write("/", home(profile, articles, explained, verified, findings, issues))
+    write("/", home(profile, articles, explained, verified, findings, issues, labs))
     # Profile page taken down (Abhi, 10 Dec 2026): the old address forwards to the articles and stays out of search.
-    write(f"/{slug}/", f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-                       f'<link rel="canonical" href="{SITE}/{slug}/articles/"><meta http-equiv="refresh" content="0; url=/{slug}/articles/">'
-                       f'<title>Moved</title></head><body><a href="/{slug}/articles/">Articles</a></body></html>')
+    write(f"/{slug}/", moved(f"/{slug}/articles/", "Articles"))
     write(f"/{slug}/articles/", articles_page(profile, articles))
-    write(f"/{slug}/rechecks/", rechecks_page(profile, articles, rechecks, findings))
+    write(LABS_PATH, labs_page(profile, labs, articles, findings))
+    write(f"/{slug}/rechecks/", moved(LABS_PATH, "Labs"))       # folded into /labs/ (22 Dec 2026)
     write(f"/{slug}/verified/", verified_page(profile, verified))
     for article in articles:
         write(article["url"], article_page(profile, article, read_next(article, articles), rechecks, findings))
@@ -1072,7 +1124,7 @@ def main():
     write("/llms.txt", llms(profile, articles, explained))
     write("/feed.xml", feed(profile, articles))
     urls = [(f"/{slug}/articles/", articles[0]["date"]),
-            (f"/{slug}/rechecks/", max([f["date"] for f in findings] + [articles[0]["date"]]))]
+            (LABS_PATH, max([f["date"] for f in findings] + [x["date"] for x in labs]))]
     urls += [(f"/{slug}/verified/", max(r["date"] for r in verified.values()))] if verified else []
     urls += [(a["url"], max(recheck_date(rechecks.get(a["slug"]) or {}) or a["date"], a["date"])) for a in articles]   # same day as its dateModified
     urls += [("/explained/", max(x["updated"] for x in explained))] if explained else []

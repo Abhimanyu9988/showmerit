@@ -1,0 +1,6 @@
+file	gb	ready_s	ended	prompt_tokens	prompt_tok_s	answer_tokens	answer_tok_s	mem_available_min_mb	swap_used_max_mb
+UD-Q3_K_XL	14.12	243	length	164	5.76	48	0.71	8372	3071
+UD-IQ2_XXS	10.74	52	length	164	6.18	48	0.62	14223	0
+UD-Q4_K_XL	15.69	191	length	164	4.45	48	1.08	763	3071
+UD-IQ4_XS	15.68	206	length	164	3.66	48	1.09	3583	3071
+UD-Q2_K_XL	-	-	not started, no time left

@@ -1,0 +1,1306 @@
+guide: https://docs.docker.com/compose/gettingstarted/
+read: 2026-12-20, docker/docs main 093ee5b6, file blob e1c1a0ad2fbc7dfd62c8a7fa43b0e1fd2fac84ae
+same as main now? yes
+run started 2026-12-20T05:55:52Z
+Ubuntu 26.04.1 LTS x86_64
+docker 29.4.2, client 29.4.2
+github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+runner's own: Docker Compose version v5.1.3
+
+######## install page, "Install using the repository" (Ubuntu)
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+ systemctl restart packagekit.service php8.5-fpm.service
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+[exit 0]
+docker-compose-plugin: /usr/libexec/docker/cli-plugins/docker-compose
+Docker Compose version v5.8.1
+
+######## PASS A, step 1: set up the project
+/tmp/tmp.4PXcbWqN3A/compose-demo
+.dockerignore
+.env
+Dockerfile
+app.py
+requirements.txt
+-> guide says: app.py, requirements.txt, Dockerfile, .env, .dockerignore
+-> happened:   .dockerignore .env Dockerfile app.py requirements.txt 
+
+######## PASS A, step 2: define and start
+
+## step A.2.2 (05:56:05)
+$ docker compose up    (in terminal 1)
+first answer on http://localhost:8000 -> Hello from Docker! I have been seen 1 time(s).  [HTTP 200]
+refresh -> Hello from Docker! I have been seen 2 time(s).  [HTTP 200]
+refresh -> Hello from Docker! I have been seen 3 time(s).  [HTTP 200]
+-> guide says: Hello from Docker! I have been seen 1 time(s); the counter goes up on each visit
+-> happened:   Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200] / Hello from Docker! I have been seen 3 time(s).  [HTTP 200]
+.env in the image? .dockerignore Dockerfile __pycache__ app.py compose.yaml requirements.txt 
+python 3.12.16 flask 3.1.3 redis-py 8.2.1
+Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=b12806051c993497
+
+## step A.2.4 (05:56:31)
+$ docker compose down
+[+] down 0/2
+ ⠋ Container compose-demo-redis-1 Stopping                                  0.1s
+ ⠋ Container compose-demo-web-1   Stopping                                  0.1s
+ ⠙ Container compose-demo-redis-1 Stopping                                  0.2s
+ ⠙ Container compose-demo-web-1   Removing                                  0.2s
+[+] down 3/3
+ ✔ Container compose-demo-redis-1 Removed                                   0.2s
+ ✔ Container compose-demo-web-1   Removed                                   0.2s
+ ✔ Network compose-demo_default   Removed                                   0.0s
+[exit 0]
+terminal 1 ended with exit 0
+--- terminal 1 of this step, last 45 lines (all of it: up-A.2.2.log)
+redis-1  | 1:M 20 Dec 2026 05:56:30.298 * <timeseries> ]
+redis-1  | 1:M 20 Dec 2026 05:56:30.298 * <timeseries> Detected redis oss (cluster-enabled=no)
+redis-1  | 1:M 20 Dec 2026 05:56:30.298 * <timeseries> Subscribe to ASM events
+redis-1  | 1:M 20 Dec 2026 05:56:30.298 * <timeseries> Subscribe to topology changes events
+redis-1  | 1:M 20 Dec 2026 05:56:30.298 * <timeseries> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 05:56:30.298 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <ReJSON> Created new data type 'ReJSON-RL'
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <ReJSON> version: 81200 git sha: unknown branch: unknown
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <ReJSON> Exported RedisJSON_V1 API
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <ReJSON> Exported RedisJSON_V2 API
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <ReJSON> Exported RedisJSON_V3 API
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <ReJSON> Exported RedisJSON_V4 API
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <ReJSON> Exported RedisJSON_V5 API
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <ReJSON> Exported RedisJSON_V6 API
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <ReJSON> Exported RedisJSON_V7 API
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <ReJSON> Exported RedisJSON_V8 API
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <ReJSON> Exported RedisJSON_V9 API
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <ReJSON> Exported RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <ReJSON> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * <search> Acquired RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * Server initialized
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 * Ready to accept connections tcp
+redis-1  | 1:M 20 Dec 2026 05:56:30.299 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+web-1    |  * Serving Flask app 'app.py'
+web-1    |  * Debug mode: on
+web-1    | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+web-1    |  * Running on all addresses (0.0.0.0)
+web-1    |  * Running on http://127.0.0.1:5000
+web-1    |  * Running on http://172.18.0.2:5000
+web-1    | Press CTRL+C to quit
+web-1    |  * Restarting with stat
+web-1    |  * Debugger is active!
+web-1    |  * Debugger PIN: 140-372-432
+web-1    | 172.18.0.1 - - [20/Dec/2026 05:56:30] "GET / HTTP/1.1" 200 -
+redis-1  | 1:signal-handler (1797746191) Received SIGTERM scheduling shutdown...
+redis-1  | 1:M 20 Dec 2026 05:56:31.705 * User requested shutdown...
+redis-1  | 1:M 20 Dec 2026 05:56:31.705 * Saving the final RDB snapshot before exiting.
+redis-1  | 1:M 20 Dec 2026 05:56:31.705 * BGSAVE done, 1 keys saved, 0 keys skipped, 102 bytes written.
+redis-1  | 1:M 20 Dec 2026 05:56:31.707 * DB saved on disk
+redis-1  | 1:M 20 Dec 2026 05:56:31.707 # Redis is now ready to exit, bye bye...
+web-1 exited with code 0
+redis-1 exited with code 0
+Script done on 2026-12-20 05:56:31+00:00 [COMMAND_EXIT_CODE="0"]
+---
+containers left: 0
+-> guide says: stops the stack
+-> happened:   exit 0, containers left 0
+
+[ours] the guide's two claims about this setup
+-> guide says: down then up resets the counter to zero; stop keeps the data
+-> happened:   after down and up: Hello from Docker! I have been seen 1 time(s).  [HTTP 200]; after stop and start: Hello from Docker! I have been seen 2 time(s).  [HTTP 200]
+web-1  |  * Running on all addresses (0.0.0.0)
+web-1  |  * Running on http://127.0.0.1:5000
+web-1  |  * Running on http://172.18.0.2:5000
+-> guide says: If Redis isn't ready yet, the Flask app fails to connect and crashes
+-> happened:   no Redis:  [HTTP 000] /  [HTTP 000]; web is running, exit code 0, started 0 more times; after Redis starts: Hello from Docker! I have been seen 3 time(s).  [HTTP 200] (running, same container)
+
+######## PASS A, step 3: health checks
+
+## step A.3.2 (05:57:02)
+$ docker compose up    (in terminal 1)
+first answer on http://localhost:8000 -> Hello from Docker! I have been seen 1 time(s).  [HTTP 200]
+redis first healthy: 2026-12-20 05:57:08.021710097 +0000 UTC
+web started:         2026-12-20T05:57:08.492522266Z
+
+## step A.3.3 (05:57:09)
+$ docker compose down
+[+] down 0/1
+ ⠋ Container compose-demo-web-1 Stopping                                    0.1s
+[+] down 1/2
+ ✔ Container compose-demo-web-1   Removed                                   0.2s
+ ⠋ Container compose-demo-redis-1 Stopping                                  0.0s
+ ⠙ Container compose-demo-redis-1 Stopping                                  0.1s
+[+] down 3/3
+ ✔ Container compose-demo-redis-1 Removed                                   0.1s
+ ✔ Network compose-demo_default   Removed                                   0.1s
+[exit 0]
+terminal 1 ended with exit 0
+--- terminal 1 of this step, last 45 lines (all of it: up-A.3.2.log)
+redis-1  | 1:M 20 Dec 2026 05:57:03.039 * <timeseries> Detected redis oss (cluster-enabled=no)
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <timeseries> Subscribe to ASM events
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <timeseries> Subscribe to topology changes events
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <timeseries> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <ReJSON> Created new data type 'ReJSON-RL'
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <ReJSON> version: 81200 git sha: unknown branch: unknown
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <ReJSON> Exported RedisJSON_V1 API
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <ReJSON> Exported RedisJSON_V2 API
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <ReJSON> Exported RedisJSON_V3 API
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <ReJSON> Exported RedisJSON_V4 API
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <ReJSON> Exported RedisJSON_V5 API
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <ReJSON> Exported RedisJSON_V6 API
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <ReJSON> Exported RedisJSON_V7 API
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <ReJSON> Exported RedisJSON_V8 API
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <ReJSON> Exported RedisJSON_V9 API
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <ReJSON> Exported RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 05:57:03.040 * <ReJSON> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 05:57:03.041 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1  | 1:M 20 Dec 2026 05:57:03.041 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1  | 1:M 20 Dec 2026 05:57:03.041 * <search> Acquired RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 05:57:03.041 * Server initialized
+redis-1  | 1:M 20 Dec 2026 05:57:03.041 * Ready to accept connections tcp
+redis-1  | 1:M 20 Dec 2026 05:57:03.041 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+Container compose-demo-redis-1 Healthy 
+web-1    |  * Serving Flask app 'app.py'
+web-1    |  * Debug mode: on
+web-1    | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+web-1    |  * Running on all addresses (0.0.0.0)
+web-1    |  * Running on http://127.0.0.1:5000
+web-1    |  * Running on http://172.18.0.3:5000
+web-1    | Press CTRL+C to quit
+web-1    |  * Restarting with stat
+web-1    |  * Debugger is active!
+web-1    |  * Debugger PIN: 145-618-395
+web-1    | 172.18.0.1 - - [20/Dec/2026 05:57:09] "GET / HTTP/1.1" 200 -
+web-1 exited with code 0
+redis-1  | 1:signal-handler (1797746229) Received SIGTERM scheduling shutdown...
+redis-1  | 1:M 20 Dec 2026 05:57:09.761 * User requested shutdown...
+redis-1  | 1:M 20 Dec 2026 05:57:09.761 * Saving the final RDB snapshot before exiting.
+redis-1  | 1:M 20 Dec 2026 05:57:09.761 * BGSAVE done, 1 keys saved, 0 keys skipped, 102 bytes written.
+redis-1  | 1:M 20 Dec 2026 05:57:09.762 * DB saved on disk
+redis-1  | 1:M 20 Dec 2026 05:57:09.762 # Redis is now ready to exit, bye bye...
+redis-1 exited with code 0
+Script done on 2026-12-20 05:57:09+00:00 [COMMAND_EXIT_CODE="0"]
+---
+containers left: 0
+-> guide says: redis Healthy before web starts
+-> happened:   Container compose-demo-redis-1 Healthy; redis healthy 2026-12-20 05:57:08.021710097 +0000 UTC, web started 2026-12-20T05:57:08.492522266Z
+-> guide says: the app is still working
+-> happened:   Hello from Docker! I have been seen 1 time(s).  [HTTP 200]
+
+######## PASS A, step 4: Compose Watch
+
+## step A.4.2 (05:57:09)
+$ docker compose up --watch    (in terminal 1)
+first answer on http://localhost:8000 -> Hello from Docker! I have been seen 1 time(s).  [HTTP 200]
+refresh -> Hello from Docker! I have been seen 2 time(s).  [HTTP 200]
+saved app.py:     return f"Hello from Compose Watch! I have been seen {count} time(s).\n"
+refresh 2s after saving -> Hello from Compose Watch! I have been seen 3 time(s).  [HTTP 200]
+refresh -> Hello from Compose Watch! I have been seen 4 time(s).  [HTTP 200]
+web started at: 2026-12-20T05:57:15.83745733Z before the save, 2026-12-20T05:57:20.608837705Z after
+
+## step A.4.6 (05:57:21)
+$ docker compose down
+[+] down 0/1
+ ⠋ Container compose-demo-web-1 Stopping                                    0.1s
+[+] down 1/2
+ ✔ Container compose-demo-web-1   Removed                                   0.2s
+ ⠋ Container compose-demo-redis-1 Stopping                                  0.0s
+ ⠙ Container compose-demo-redis-1 Stopping                                  0.1s
+[+] down 2/3
+ ✔ Container compose-demo-redis-1 Removed                                   0.2s
+ ⠋ Network compose-demo_default   Removing                                  0.0s
+[+] down 3/3
+ ✔ Network compose-demo_default   Removed                                   0.1s
+[exit 0]
+terminal 1 ended with exit 0
+--- terminal 1 of this step, last 45 lines (all of it: up-A.4.2.log)
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * <ReJSON> Exported RedisJSON_V1 API
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * <ReJSON> Exported RedisJSON_V2 API
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * <ReJSON> Exported RedisJSON_V3 API
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * <ReJSON> Exported RedisJSON_V4 API
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * <ReJSON> Exported RedisJSON_V5 API
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * <ReJSON> Exported RedisJSON_V6 API
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * <ReJSON> Exported RedisJSON_V7 API
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * <ReJSON> Exported RedisJSON_V8 API
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * <ReJSON> Exported RedisJSON_V9 API
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * <ReJSON> Exported RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * <ReJSON> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * <search> Acquired RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * Server initialized
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 * Ready to accept connections tcp
+redis-1  | 1:M 20 Dec 2026 05:57:10.384 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+Container compose-demo-redis-1 Healthy 
+web-1    |  * Serving Flask app 'app.py'
+web-1    |  * Debug mode: on
+web-1    | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+web-1    |  * Running on all addresses (0.0.0.0)
+web-1    |  * Running on http://127.0.0.1:5000
+web-1    |  * Running on http://172.18.0.3:5000
+web-1    | Press CTRL+C to quit
+web-1    |  * Restarting with stat
+web-1    |  * Debugger is active!
+web-1    |  * Debugger PIN: 482-929-603
+web-1    | 172.18.0.1 - - [20/Dec/2026 05:57:16] "GET / HTTP/1.1" 200 -
+         ⦿ Syncing service "web" after 1 changes were detected
+Container compose-demo-web-1 Restarting 
+         ⦿ service(s) ["web"] restarted
+web-1 exited with code 0 (restarting)
+web-1    |  * Debugger PIN: 711-089-599
+web-1    | 172.18.0.1 - - [20/Dec/2026 05:57:21] "GET / HTTP/1.1" 200 -
+web-1 exited with code 0
+redis-1  | 1:signal-handler (1797746242) Received SIGTERM scheduling shutdown...
+redis-1  | 1:M 20 Dec 2026 05:57:22.321 * User requested shutdown...
+redis-1  | 1:M 20 Dec 2026 05:57:22.321 * Saving the final RDB snapshot before exiting.
+redis-1  | 1:M 20 Dec 2026 05:57:22.322 * BGSAVE done, 1 keys saved, 0 keys skipped, 102 bytes written.
+redis-1  | 1:M 20 Dec 2026 05:57:22.323 * DB saved on disk
+redis-1  | 1:M 20 Dec 2026 05:57:22.323 # Redis is now ready to exit, bye bye...
+redis-1 exited with code 0
+         ⦿ Watch disabled
+Script done on 2026-12-20 05:57:22+00:00 [COMMAND_EXIT_CODE="0"]
+---
+containers left: 0
+-> guide says: Syncing service "web" after changes were detected
+-> happened:   watch" <not executed on terminal>];Watch enabled;Syncing service "web" after 1 changes were detected;service(s) ["web"] restarted;Watch disabled;
+-> guide says: the updated greeting appears without any restart, the counter still increments
+-> happened:   before Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200]; after Hello from Compose Watch! I have been seen 3 time(s).  [HTTP 200] / Hello from Compose Watch! I have been seen 4 time(s).  [HTTP 200]; web container restarted: yes
+
+######## PASS A, step 5: named volume
+app.py still says:     return f"Hello from Compose Watch! I have been seen {count} time(s).\n"
+
+## step A.5.2 (05:57:22)
+$ docker compose up --watch    (in terminal 1)
+first answer on http://localhost:8000 -> Hello from Docker! I have been seen 1 time(s).  [HTTP 200]
+refreshes -> Hello from Docker! I have been seen 2 time(s).  [HTTP 200] / Hello from Docker! I have been seen 3 time(s).  [HTTP 200] / Hello from Docker! I have been seen 4 time(s).  [HTTP 200]
+-> guide says: build up a count (the greeting is not mentioned)
+-> happened:   Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200] / Hello from Docker! I have been seen 3 time(s).  [HTTP 200] / Hello from Docker! I have been seen 4 time(s).  [HTTP 200]; image in step 4: 82fc1c3e1d0d, now: 82fc1c3e1d0d
+
+## step A.5.3a (05:57:32)
+$ docker compose down
+[+] down 0/1
+ ⠋ Container compose-demo-web-1 Stopping                                    0.1s
+[+] down 1/2
+ ✔ Container compose-demo-web-1   Removed                                   0.2s
+ ⠋ Container compose-demo-redis-1 Stopping                                  0.0s
+ ⠙ Container compose-demo-redis-1 Stopping                                  0.1s
+[+] down 3/3
+ ✔ Container compose-demo-redis-1 Removed                                   0.1s
+ ✔ Network compose-demo_default   Removed                                   0.1s
+[exit 0]
+terminal 1 ended with exit 0
+--- terminal 1 of this step, last 45 lines (all of it: up-A.5.2.log)
+redis-1  | 1:M 20 Dec 2026 05:57:23.020 * <timeseries> Subscribe to topology changes events
+redis-1  | 1:M 20 Dec 2026 05:57:23.020 * <timeseries> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 05:57:23.020 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * <ReJSON> Created new data type 'ReJSON-RL'
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * <ReJSON> version: 81200 git sha: unknown branch: unknown
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * <ReJSON> Exported RedisJSON_V1 API
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * <ReJSON> Exported RedisJSON_V2 API
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * <ReJSON> Exported RedisJSON_V3 API
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * <ReJSON> Exported RedisJSON_V4 API
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * <ReJSON> Exported RedisJSON_V5 API
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * <ReJSON> Exported RedisJSON_V6 API
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * <ReJSON> Exported RedisJSON_V7 API
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * <ReJSON> Exported RedisJSON_V8 API
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * <ReJSON> Exported RedisJSON_V9 API
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * <ReJSON> Exported RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * <ReJSON> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1  | 1:M 20 Dec 2026 05:57:23.021 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1  | 1:M 20 Dec 2026 05:57:23.022 * <search> Acquired RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 05:57:23.022 * Server initialized
+redis-1  | 1:M 20 Dec 2026 05:57:23.022 * Ready to accept connections tcp
+redis-1  | 1:M 20 Dec 2026 05:57:23.022 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+Container compose-demo-redis-1 Healthy 
+web-1    |  * Serving Flask app 'app.py'
+web-1    |  * Debug mode: on
+web-1    | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+web-1    |  * Running on all addresses (0.0.0.0)
+web-1    |  * Running on http://127.0.0.1:5000
+web-1    |  * Running on http://172.18.0.3:5000
+web-1    | Press CTRL+C to quit
+web-1    |  * Restarting with stat
+web-1    |  * Debugger is active!
+web-1    |  * Debugger PIN: 361-400-522
+web-1    | 172.18.0.1 - - [20/Dec/2026 05:57:29] "GET / HTTP/1.1" 200 -
+web-1    | 172.18.0.1 - - [20/Dec/2026 05:57:32] "GET / HTTP/1.1" 200 -
+web-1 exited with code 0
+redis-1  | 1:signal-handler (1797746252) Received SIGTERM scheduling shutdown...
+redis-1  | 1:M 20 Dec 2026 05:57:32.750 * User requested shutdown...
+redis-1  | 1:M 20 Dec 2026 05:57:32.750 * Saving the final RDB snapshot before exiting.
+redis-1  | 1:M 20 Dec 2026 05:57:32.750 * BGSAVE done, 1 keys saved, 0 keys skipped, 102 bytes written.
+redis-1  | 1:M 20 Dec 2026 05:57:32.751 * DB saved on disk
+redis-1  | 1:M 20 Dec 2026 05:57:32.751 # Redis is now ready to exit, bye bye...
+redis-1 exited with code 0
+         ⦿ Watch disabled
+Script done on 2026-12-20 05:57:32+00:00 [COMMAND_EXIT_CODE="0"]
+---
+containers left: 0
+
+## step A.5.3b (05:57:32)
+$ docker compose up --watch    (in terminal 1)
+first answer on http://localhost:8000 -> Hello from Docker! I have been seen 5 time(s).  [HTTP 200]
+volume: compose-demo_redis-data
+-> guide says: the counter continues from where it left off
+-> happened:   before: Hello from Docker! I have been seen 4 time(s).  [HTTP 200]; after: Hello from Docker! I have been seen 5 time(s).  [HTTP 200]
+
+## step A.5.5 (05:57:39)
+$ docker compose down -v
+[+] down 0/1
+ ⠋ Container compose-demo-web-1 Stopping                                    0.1s
+ ⠙ Container compose-demo-web-1 Stopping                                    0.2s
+[+] down 1/2
+ ✔ Container compose-demo-web-1   Removed                                   0.2s
+ ⠋ Container compose-demo-redis-1 Stopping                                  0.1s
+[+] down 3/4
+ ✔ Container compose-demo-redis-1 Removed                                   0.2s
+ ✔ Volume compose-demo_redis-data Removed                                   0.0s
+ ⠋ Network compose-demo_default   Removing                                  0.0s
+[+] down 4/4
+ ✔ Network compose-demo_default   Removed                                   0.1s
+[exit 0]
+terminal 1 ended with exit 0
+--- terminal 1 of this step, last 45 lines (all of it: up-A.5.3b.log)
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * <ReJSON> Exported RedisJSON_V3 API
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * <ReJSON> Exported RedisJSON_V4 API
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * <ReJSON> Exported RedisJSON_V5 API
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * <ReJSON> Exported RedisJSON_V6 API
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * <ReJSON> Exported RedisJSON_V7 API
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * <ReJSON> Exported RedisJSON_V8 API
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * <ReJSON> Exported RedisJSON_V9 API
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * <ReJSON> Exported RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * <ReJSON> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * <search> Acquired RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * Server initialized
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * <search> LOAD start source=RDB_FILE sst=false disk=rebuild-from-keyspace
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * Loading RDB produced by version 8.12.2
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * RDB age 1 seconds
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * RDB memory usage when created 1.53 Mb
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * Done loading RDB, keys loaded: 1, keys expired: 0.
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * <search> Waiting for 0 queued jobs on 4 workers before resizing the workers threadpool
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * <search> LOAD end disk=rebuild-from-keyspace ok=true
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * DB loaded from disk: 0.000 seconds
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 * Ready to accept connections tcp
+redis-1  | 1:M 20 Dec 2026 05:57:33.382 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+Container compose-demo-redis-1 Healthy 
+web-1    |  * Serving Flask app 'app.py'
+web-1    |  * Debug mode: on
+web-1    | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+web-1    |  * Running on all addresses (0.0.0.0)
+web-1    |  * Running on http://127.0.0.1:5000
+web-1    |  * Running on http://172.18.0.3:5000
+web-1    | Press CTRL+C to quit
+web-1    |  * Restarting with stat
+web-1    |  * Debugger is active!
+web-1    |  * Debugger PIN: 137-788-913
+web-1    | 172.18.0.1 - - [20/Dec/2026 05:57:39] "GET / HTTP/1.1" 200 -
+web-1 exited with code 0
+redis-1  | 1:signal-handler (1797746260) Received SIGTERM scheduling shutdown...
+redis-1  | 1:M 20 Dec 2026 05:57:40.203 * User requested shutdown...
+redis-1  | 1:M 20 Dec 2026 05:57:40.203 * Saving the final RDB snapshot before exiting.
+redis-1  | 1:M 20 Dec 2026 05:57:40.203 * BGSAVE done, 1 keys saved, 0 keys skipped, 102 bytes written.
+redis-1  | 1:M 20 Dec 2026 05:57:40.204 * DB saved on disk
+redis-1  | 1:M 20 Dec 2026 05:57:40.204 # Redis is now ready to exit, bye bye...
+redis-1 exited with code 0
+         ⦿ Watch disabled
+Script done on 2026-12-20 05:57:40+00:00 [COMMAND_EXIT_CODE="0"]
+---
+containers left: 0
+-> guide says: removes named volumes along with the containers
+-> happened:   exit 0, volumes left: 0
+
+######## PASS A, step 6: include
+
+## step A.6.3 (05:57:40)
+$ docker compose up --watch    (in terminal 1)
+first answer on http://localhost:8000 -> Hello from Docker! I have been seen 1 time(s).  [HTTP 200]
+-> guide says: everything still works (counter was reset in step 5)
+-> happened:   Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200]
+[ours] the rebuild rule: add a dependency to requirements.txt while watching
+after 9s: requests 2.34.2; image 82fc1c3e1d0d -> c6cc29d23092; page Hello from Compose Watch! I have been seen 3 time(s).  [HTTP 200]
+
+## step A.6.4 (05:58:03)
+$ docker compose down
+[+] down 0/1
+ ⠋ Container compose-demo-web-1 Stopping                                    0.1s
+ ⠙ Container compose-demo-web-1 Removing                                    0.2s
+[+] down 1/2
+ ✔ Container compose-demo-web-1   Removed                                   0.2s
+ ⠋ Container compose-demo-redis-1 Stopping                                  0.1s
+[+] down 2/3
+ ✔ Container compose-demo-redis-1 Removed                                   0.2s
+ ⠋ Network compose-demo_default   Removing                                  0.0s
+[+] down 3/3
+ ✔ Network compose-demo_default   Removed                                   0.1s
+[exit 0]
+terminal 1 ended with exit 0
+--- terminal 1 of this step, last 45 lines (all of it: up-A.6.3.log)
+         ⦿ #12 3.760 Downloading idna-3.22-py3-none-any.whl (70 kB)
+         ⦿ #12 3.783 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+         ⦿ #12 3.805 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+         ⦿ #12 3.827 Downloading markupsafe-3.0.4-cp312-cp312-musllinux_1_2_x86_64.whl (23 kB)
+         ⦿ #12 3.850 Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+         ⦿ #12 3.872 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+         ⦿ #12 3.930 Installing collected packages: urllib3, redis, markupsafe, itsdangerous, idna, click, charset_normalizer, certifi, blinker, werkzeug, requests, jinja2, flask
+         ⦿ #12 5.707 Successfully installed blinker-1.9.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 flask-3.1.3 idna-3.22 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 redis-8.2.1 requests-2.34.2 urllib3-2.8.1 werkzeug-3.1.9
+         ⦿ #12 5.708 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+         ⦿ #12 5.838 
+         ⦿ #12 5.838 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+         ⦿ #12 5.838 [notice] To update, run: pip install --upgrade pip
+         ⦿ #12 DONE 6.0s
+         ⦿ #13 [6/6] COPY . .
+         ⦿ #13 DONE 0.0s
+         ⦿ #14 exporting to image
+         ⦿ #14 exporting layers
+         ⦿ #14 exporting layers 1.1s done
+         ⦿ #14 exporting manifest sha256:14dabe1eddab11794197206641d76738a97167ba173185d3967ea2fa63fd29c3 done
+         ⦿ #14 exporting config sha256:88d3d903181f889bc446daeaf759b8dce71d15a77b4d3c38763047620de22a23 done
+         ⦿ #14 exporting attestation manifest sha256:c9d07d0a479ddca324858a1448609f1a9a9b8fbce95239231684dfbf4c46acc0 done
+         ⦿ #14 exporting manifest list sha256:c6cc29d23092b34a473f7a7b25aa10bf1663f6588e7ae2fb3ae5dee13e9118a4 done
+         ⦿ #14 naming to docker.io/library/compose-demo-web:latest done
+         ⦿ #14 unpacking to docker.io/library/compose-demo-web:latest
+         ⦿ #14 unpacking to docker.io/library/compose-demo-web:latest 0.3s done
+         ⦿ #14 DONE 1.4s
+         ⦿ #15 resolving provenance for metadata file
+         ⦿ #15 DONE 0.0s
+Image compose-demo-web Built 
+         ⦿ service(s) ["web"] successfully built
+Container compose-demo-web-1 Recreate 
+web-1 has been recreated
+web-1 exited with code 0
+Container compose-demo-web-1 Recreated 
+web-1    |  * Debugger PIN: 130-573-456
+web-1    | 172.18.0.1 - - [20/Dec/2026 05:58:03] "GET / HTTP/1.1" 200 -
+redis-1  | 1:signal-handler (1797746283) Received SIGTERM scheduling shutdown...
+redis-1  | 1:M 20 Dec 2026 05:58:03.563 * User requested shutdown...
+redis-1  | 1:M 20 Dec 2026 05:58:03.563 * Saving the final RDB snapshot before exiting.
+redis-1  | 1:M 20 Dec 2026 05:58:03.563 * BGSAVE done, 1 keys saved, 0 keys skipped, 102 bytes written.
+redis-1  | 1:M 20 Dec 2026 05:58:03.564 * DB saved on disk
+redis-1  | 1:M 20 Dec 2026 05:58:03.564 # Redis is now ready to exit, bye bye...
+redis-1 exited with code 0
+         ⦿ Watch disabled
+Script done on 2026-12-20 05:58:03+00:00 [COMMAND_EXIT_CODE="0"]
+---
+containers left: 0
+-> guide says: triggers a full image rebuild
+-> happened:   requests 2.34.2 after 1s; image changed: yes; page Hello from Compose Watch! I have been seen 3 time(s).  [HTTP 200]; log: watch" <not executed on terminal>];Watch enabled;Syncing service "web" after 1 changes were detected;Rebuilding service(s) ["web"] after changes were detected...;service(s) ["web"] successfully built;Watch disabled;
+
+######## PASS A, step 7: inspect and debug
+
+## step A.7a (05:58:03)
+$ docker compose config
+name: compose-demo
+services:
+  redis:
+    image: redis:alpine
+    networks:
+      default: null
+    volumes:
+      - type: volume
+        source: redis-data
+        target: /data
+        volume: {}
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      timeout: 3s
+      interval: 5s
+      retries: 5
+      start_period: 10s
+  web:
+    develop:
+      watch:
+        - path: /tmp/tmp.4PXcbWqN3A/compose-demo
+          action: sync+restart
+          target: /code
+        - path: /tmp/tmp.4PXcbWqN3A/compose-demo/requirements.txt
+          action: rebuild
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    networks:
+      default: null
+    build:
+      context: /tmp/tmp.4PXcbWqN3A/compose-demo
+      dockerfile: Dockerfile
+    depends_on:
+      redis:
+        condition: service_healthy
+        required: true
+    ports:
+      - mode: ingress
+        target: 5000
+        published: "8000"
+        protocol: tcp
+networks:
+  default:
+    name: compose-demo_default
+volumes:
+  redis-data:
+    name: compose-demo_redis-data
+[exit 0]
+-> guide says: variables replaced; target, published, protocol; names prefixed compose-demo; both files in one view
+-> happened:   exit 0; ${ left: 0;  target: 5000, published: "8000", protocol: tcp,; name: compose-demo, name: compose-demo_default, name: compose-demo_redis-data,; redis service in view: 1
+
+## step A.7b (05:58:03)
+$ docker compose up -d
+ ⠏ Container compose-demo-redis-1 Waiting                                   4.9s
+ ⠋ Container compose-demo-redis-1 Waiting                                   5.0s
+ ⠙ Container compose-demo-redis-1 Waiting                                   5.1s
+ ⠹ Container compose-demo-redis-1 Waiting                                   5.2s
+ ⠸ Container compose-demo-redis-1 Waiting                                   5.3s
+ ⠼ Container compose-demo-redis-1 Waiting                                   5.4s
+ ⠴ Container compose-demo-redis-1 Waiting                                   5.5s
+ ⠦ Container compose-demo-redis-1 Waiting                                   5.6s
+ ✔ Container compose-demo-redis-1 Healthy                                   5.7s
+ ⠦ Container compose-demo-web-1   Starting                                  5.7s
+[+] up 3/3
+ ✔ Container compose-demo-web-1   Started                                   5.8s
+[exit 0]
+-> guide says: starts detached
+-> happened:   exit 0, page Hello from Compose Watch! I have been seen 4 time(s).  [HTTP 200]
+
+## step A.7c27 (05:58:12)
+$ timeout --foreground -s INT 9 docker compose logs -f
+
+Session terminated, killing shell... ...killed.
+redis-1  | 1:M 20 Dec 2026 05:58:04.243 * Server initialized
+redis-1  | 1:M 20 Dec 2026 05:58:04.243 * <search> LOAD start source=RDB_FILE sst=false disk=rebuild-from-keyspace
+redis-1  | 1:M 20 Dec 2026 05:58:04.243 * Loading RDB produced by version 8.12.2
+redis-1  | 1:M 20 Dec 2026 05:58:04.243 * RDB age 1 seconds
+redis-1  | 1:M 20 Dec 2026 05:58:04.243 * RDB memory usage when created 1.53 Mb
+redis-1  | 1:M 20 Dec 2026 05:58:04.243 * Done loading RDB, keys loaded: 1, keys expired: 0.
+redis-1  | 1:M 20 Dec 2026 05:58:04.243 * <search> Waiting for 0 queued jobs on 4 workers before resizing the workers threadpool
+redis-1  | 1:M 20 Dec 2026 05:58:04.243 * <search> LOAD end disk=rebuild-from-keyspace ok=true
+redis-1  | 1:M 20 Dec 2026 05:58:04.243 * DB loaded from disk: 0.000 seconds
+redis-1  | 1:M 20 Dec 2026 05:58:04.243 * Ready to accept connections tcp
+redis-1  | 1:M 20 Dec 2026 05:58:04.243 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+web-1    | 172.18.0.1 - - [20/Dec/2026 05:58:15] "GET / HTTP/1.1" 200 -
+web-1    | 172.18.0.1 - - [20/Dec/2026 05:58:16] "GET / HTTP/1.1" 200 -
+web-1    | 172.18.0.1 - - [20/Dec/2026 05:58:17] "GET / HTTP/1.1" 200 -
+[exit 124]
+-> guide says: follows the log, Flask requests appear; Ctrl+C stops it, containers keep running
+-> happened:   GET lines: 4, redis lines: 77; running after: 2 of 2
+
+## step A.7c28 (06:03:14)
+$ timeout --foreground -s INT 9 docker compose logs -f web
+
+Session terminated, killing shell... ...killed.
+web-1  |  * Running on all addresses (0.0.0.0)
+web-1  |  * Running on http://127.0.0.1:5000
+web-1  |  * Running on http://172.18.0.3:5000
+web-1  | Press CTRL+C to quit
+web-1  |  * Restarting with stat
+web-1  |  * Debugger is active!
+web-1  |  * Debugger PIN: 116-699-731
+web-1  | 172.18.0.1 - - [20/Dec/2026 05:58:12] "GET / HTTP/1.1" 200 -
+web-1  | 172.18.0.1 - - [20/Dec/2026 05:58:15] "GET / HTTP/1.1" 200 -
+web-1  | 172.18.0.1 - - [20/Dec/2026 05:58:16] "GET / HTTP/1.1" 200 -
+web-1  | 172.18.0.1 - - [20/Dec/2026 05:58:17] "GET / HTTP/1.1" 200 -
+web-1  | 172.18.0.1 - - [20/Dec/2026 06:03:17] "GET / HTTP/1.1" 200 -
+web-1  | 172.18.0.1 - - [20/Dec/2026 06:03:19] "GET / HTTP/1.1" 200 -
+web-1  | 172.18.0.1 - - [20/Dec/2026 06:03:20] "GET / HTTP/1.1" 200 -
+[exit 124]
+-> guide says: follows the log, Flask requests appear; Ctrl+C stops it, containers keep running
+-> happened:   GET lines: 7, redis lines: 0; running after: 2 of 2
+
+## step A.7d (06:08:17)
+$ docker compose exec web env | grep REDIS
+REDIS_HOST=redis
+REDIS_PORT=6379
+[exit 0]
+-> guide says: REDIS_HOST=redis REDIS_PORT=6379 
+-> happened:   REDIS_HOST=redis REDIS_PORT=6379 
+
+## step A.7e (06:08:17)
+$ docker compose exec web python -c "import redis; r = redis.Redis(host='redis'); print(r.ping())"
+True
+[exit 0]
+-> guide says: True
+-> happened:   True
+
+## step A.7f (06:08:17)
+$ docker compose exec redis redis-cli GET hits
+"11"
+[exit 0]
+-> guide says: the live value of the hit counter
+-> happened:   page: Hello from Compose Watch! I have been seen 11 time(s).  [HTTP 200]; redis-cli: "11"
+
+[ours] clean up this pass
+ Image compose-demo-web:latest Removing 
+ Image compose-demo-web:latest Removed 
+ Image redis:alpine Removed 
+Total:	484.3MB
+
+######## install page, "Install the plugin manually"
+DOCKER_CONFIG=${DOCKER_CONFIG:-$HOME/.docker}
+mkdir -p $DOCKER_CONFIG/cli-plugins
+curl -SL https://github.com/docker/compose/releases/download/v5.6.0/docker-compose-linux-x86_64 -o $DOCKER_CONFIG/cli-plugins/docker-compose
+chmod +x $DOCKER_CONFIG/cli-plugins/docker-compose
+[exit 0]
+Docker Compose version v5.6.0
+
+######## PASS B, step 1: set up the project
+/tmp/tmp.5JmUs2hXYT/compose-demo
+.dockerignore
+.env
+Dockerfile
+app.py
+requirements.txt
+-> guide says: app.py, requirements.txt, Dockerfile, .env, .dockerignore
+-> happened:   .dockerignore .env Dockerfile app.py requirements.txt 
+
+######## PASS B, step 2: define and start
+
+## step B.2.2 (06:08:20)
+$ docker compose up    (in terminal 1)
+first answer on http://localhost:8000 -> Hello from Docker! I have been seen 1 time(s).  [HTTP 200]
+refresh -> Hello from Docker! I have been seen 2 time(s).  [HTTP 200]
+refresh -> Hello from Docker! I have been seen 3 time(s).  [HTTP 200]
+-> guide says: Hello from Docker! I have been seen 1 time(s); the counter goes up on each visit
+-> happened:   Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200] / Hello from Docker! I have been seen 3 time(s).  [HTTP 200]
+.env in the image? .dockerignore Dockerfile __pycache__ app.py compose.yaml requirements.txt 
+python 3.12.16 flask 3.1.3 redis-py 8.2.1
+Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=b12806051c993497
+
+[ours] Ctrl+C in terminal 1 first
+
+## step B.2.4 (06:08:45)
+$ docker compose down
+[+] down 3/3
+ ✔ Container compose-demo-redis-1 Removed                                   0.0s
+ ✔ Container compose-demo-web-1   Removed                                   0.0s
+ ✔ Network compose-demo_default   Removed                                   0.1s
+[exit 0]
+terminal 1 ended with exit 130
+--- terminal 1 of this step, last 45 lines (all of it: up-B.2.2.log)
+redis-1  | 1:M 20 Dec 2026 06:08:42.923 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+redis-1  | 1:M 20 Dec 2026 06:08:42.923 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+redis-1  | 1:M 20 Dec 2026 06:08:42.923 * <timeseries> 	{ ts-topology-events     :         true }
+redis-1  | 1:M 20 Dec 2026 06:08:42.923 * <timeseries> ]
+redis-1  | 1:M 20 Dec 2026 06:08:42.923 * <timeseries> Detected redis oss (cluster-enabled=no)
+redis-1  | 1:M 20 Dec 2026 06:08:42.924 * <timeseries> Subscribe to ASM events
+redis-1  | 1:M 20 Dec 2026 06:08:42.924 * <timeseries> Subscribe to topology changes events
+redis-1  | 1:M 20 Dec 2026 06:08:42.924 * <timeseries> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 06:08:42.924 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+redis-1  | 1:M 20 Dec 2026 06:08:42.924 * <ReJSON> Created new data type 'ReJSON-RL'
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * <ReJSON> version: 81200 git sha: unknown branch: unknown
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * <ReJSON> Exported RedisJSON_V1 API
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * <ReJSON> Exported RedisJSON_V2 API
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * <ReJSON> Exported RedisJSON_V3 API
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * <ReJSON> Exported RedisJSON_V4 API
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * <ReJSON> Exported RedisJSON_V5 API
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * <ReJSON> Exported RedisJSON_V6 API
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * <ReJSON> Exported RedisJSON_V7 API
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * <ReJSON> Exported RedisJSON_V8 API
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * <ReJSON> Exported RedisJSON_V9 API
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * <ReJSON> Exported RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * <ReJSON> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * <search> Acquired RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * Server initialized
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 * Ready to accept connections tcp
+redis-1  | 1:M 20 Dec 2026 06:08:42.925 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+web-1    |  * Serving Flask app 'app.py'
+web-1    |  * Debug mode: on
+web-1    | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+web-1    |  * Running on all addresses (0.0.0.0)
+web-1    |  * Running on http://127.0.0.1:5000
+web-1    |  * Running on http://172.18.0.2:5000
+web-1    | Press CTRL+C to quit
+web-1    |  * Restarting with stat
+web-1    |  * Debugger is active!
+web-1    |  * Debugger PIN: 201-604-430
+web-1    | 172.18.0.1 - - [20/Dec/2026 06:08:43] "GET / HTTP/1.1" 200 -
+^CGracefully Stopping... press Ctrl+C again to force
+Container compose-demo-redis-1 Stopping 
+Container compose-demo-web-1 Stopping 
+Container compose-demo-redis-1 Stopped 
+Container compose-demo-web-1 Stopped 
+Script done on 2026-12-20 06:08:44+00:00 [COMMAND_EXIT_CODE="130"]
+---
+containers left: 0
+-> guide says: stops the stack
+-> happened:   exit 0, containers left 0
+
+[ours] the guide's two claims about this setup
+-> guide says: down then up resets the counter to zero; stop keeps the data
+-> happened:   after down and up: Hello from Docker! I have been seen 1 time(s).  [HTTP 200]; after stop and start: Hello from Docker! I have been seen 2 time(s).  [HTTP 200]
+web-1  |  * Running on all addresses (0.0.0.0)
+web-1  |  * Running on http://127.0.0.1:5000
+web-1  |  * Running on http://172.18.0.2:5000
+-> guide says: If Redis isn't ready yet, the Flask app fails to connect and crashes
+-> happened:   no Redis:  [HTTP 000] /  [HTTP 000]; web is running, exit code 0, started 0 more times; after Redis starts: Hello from Docker! I have been seen 3 time(s).  [HTTP 200] (running, same container)
+
+######## PASS B, step 3: health checks
+
+## step B.3.2 (06:09:16)
+$ docker compose up    (in terminal 1)
+first answer on http://localhost:8000 -> Hello from Docker! I have been seen 1 time(s).  [HTTP 200]
+redis first healthy: 2026-12-20 06:09:21.569734581 +0000 UTC
+web started:         2026-12-20T06:09:22.039573319Z
+
+[ours] Ctrl+C in terminal 1 first
+
+## step B.3.3 (06:09:24)
+$ docker compose down
+[+] down 3/3
+ ✔ Container compose-demo-web-1   Removed                                   0.0s
+ ✔ Container compose-demo-redis-1 Removed                                   0.0s
+ ✔ Network compose-demo_default   Removed                                   0.0s
+[exit 0]
+terminal 1 ended with exit 130
+--- terminal 1 of this step, last 45 lines (all of it: up-B.3.2.log)
+redis-1  | 1:M 20 Dec 2026 06:09:16.585 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+redis-1  | 1:M 20 Dec 2026 06:09:16.585 * <timeseries> 	{ ts-topology-events     :         true }
+redis-1  | 1:M 20 Dec 2026 06:09:16.585 * <timeseries> ]
+redis-1  | 1:M 20 Dec 2026 06:09:16.585 * <timeseries> Detected redis oss (cluster-enabled=no)
+redis-1  | 1:M 20 Dec 2026 06:09:16.585 * <timeseries> Subscribe to ASM events
+redis-1  | 1:M 20 Dec 2026 06:09:16.585 * <timeseries> Subscribe to topology changes events
+redis-1  | 1:M 20 Dec 2026 06:09:16.585 * <timeseries> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 06:09:16.585 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <ReJSON> Created new data type 'ReJSON-RL'
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <ReJSON> version: 81200 git sha: unknown branch: unknown
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <ReJSON> Exported RedisJSON_V1 API
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <ReJSON> Exported RedisJSON_V2 API
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <ReJSON> Exported RedisJSON_V3 API
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <ReJSON> Exported RedisJSON_V4 API
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <ReJSON> Exported RedisJSON_V5 API
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <ReJSON> Exported RedisJSON_V6 API
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <ReJSON> Exported RedisJSON_V7 API
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <ReJSON> Exported RedisJSON_V8 API
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <ReJSON> Exported RedisJSON_V9 API
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <ReJSON> Exported RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <ReJSON> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * <search> Acquired RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 06:09:16.586 * Server initialized
+redis-1  | 1:M 20 Dec 2026 06:09:16.587 * Ready to accept connections tcp
+redis-1  | 1:M 20 Dec 2026 06:09:16.587 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+Container compose-demo-redis-1 Healthy 
+web-1    |  * Serving Flask app 'app.py'
+web-1    |  * Debug mode: on
+web-1    | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+web-1    |  * Running on all addresses (0.0.0.0)
+web-1    |  * Running on http://127.0.0.1:5000
+web-1    |  * Running on http://172.18.0.3:5000
+web-1    | Press CTRL+C to quit
+web-1    |  * Restarting with stat
+web-1    |  * Debugger is active!
+web-1    |  * Debugger PIN: 276-125-369
+web-1    | 172.18.0.1 - - [20/Dec/2026 06:09:23] "GET / HTTP/1.1" 200 -
+^CGracefully Stopping... press Ctrl+C again to force
+Container compose-demo-web-1 Stopping 
+Container compose-demo-web-1 Stopped 
+Container compose-demo-redis-1 Stopping 
+Container compose-demo-redis-1 Stopped 
+Script done on 2026-12-20 06:09:23+00:00 [COMMAND_EXIT_CODE="130"]
+---
+containers left: 0
+-> guide says: redis Healthy before web starts
+-> happened:   Container compose-demo-redis-1 Healthy; redis healthy 2026-12-20 06:09:21.569734581 +0000 UTC, web started 2026-12-20T06:09:22.039573319Z
+-> guide says: the app is still working
+-> happened:   Hello from Docker! I have been seen 1 time(s).  [HTTP 200]
+
+######## PASS B, step 4: Compose Watch
+
+## step B.4.2 (06:09:24)
+$ docker compose up --watch    (in terminal 1)
+first answer on http://localhost:8000 -> Hello from Docker! I have been seen 1 time(s).  [HTTP 200]
+refresh -> Hello from Docker! I have been seen 2 time(s).  [HTTP 200]
+saved app.py:     return f"Hello from Compose Watch! I have been seen {count} time(s).\n"
+refresh 2s after saving -> Hello from Compose Watch! I have been seen 3 time(s).  [HTTP 200]
+refresh -> Hello from Compose Watch! I have been seen 4 time(s).  [HTTP 200]
+web started at: 2026-12-20T06:09:30.167921717Z before the save, 2026-12-20T06:09:34.886196352Z after
+
+[ours] Ctrl+C in terminal 1 first
+
+## step B.4.6 (06:09:37)
+$ docker compose down
+[+] down 2/3
+ ✔ Container compose-demo-web-1   Removed                                   0.0s
+ ✔ Container compose-demo-redis-1 Removed                                   0.0s
+ ⠋ Network compose-demo_default   Removing                                  0.1s
+[+] down 3/3
+ ✔ Network compose-demo_default   Removed                                   0.1s
+[exit 0]
+terminal 1 ended with exit 130
+--- terminal 1 of this step, last 45 lines (all of it: up-B.4.2.log)
+redis-1  | 1:M 20 Dec 2026 06:09:24.714 * <timeseries> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 06:09:24.714 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <ReJSON> Created new data type 'ReJSON-RL'
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <ReJSON> version: 81200 git sha: unknown branch: unknown
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <ReJSON> Exported RedisJSON_V1 API
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <ReJSON> Exported RedisJSON_V2 API
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <ReJSON> Exported RedisJSON_V3 API
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <ReJSON> Exported RedisJSON_V4 API
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <ReJSON> Exported RedisJSON_V5 API
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <ReJSON> Exported RedisJSON_V6 API
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <ReJSON> Exported RedisJSON_V7 API
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <ReJSON> Exported RedisJSON_V8 API
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <ReJSON> Exported RedisJSON_V9 API
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <ReJSON> Exported RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <ReJSON> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * <search> Acquired RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * Server initialized
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 * Ready to accept connections tcp
+redis-1  | 1:M 20 Dec 2026 06:09:24.715 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+Container compose-demo-redis-1 Healthy 
+web-1    |  * Serving Flask app 'app.py'
+web-1    |  * Debug mode: on
+web-1    | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+web-1    |  * Running on all addresses (0.0.0.0)
+web-1    |  * Running on http://127.0.0.1:5000
+web-1    |  * Running on http://172.18.0.3:5000
+web-1    | Press CTRL+C to quit
+web-1    |  * Restarting with stat
+web-1    |  * Debugger is active!
+web-1    |  * Debugger PIN: 107-580-309
+web-1    | 172.18.0.1 - - [20/Dec/2026 06:09:31] "GET / HTTP/1.1" 200 -
+         ⦿ Syncing service "web" after 2 changes were detected
+Container compose-demo-web-1 Restarting 
+         ⦿ service(s) ["web"] restarted
+web-1 exited with code 0 (restarting)
+web-1    |  * Debugger PIN: 104-214-104
+web-1    | 172.18.0.1 - - [20/Dec/2026 06:09:36] "GET / HTTP/1.1" 200 -
+^CGracefully Stopping... press Ctrl+C again to force
+Container compose-demo-web-1 Stopping 
+Container compose-demo-web-1 Stopped 
+Container compose-demo-redis-1 Stopping 
+Container compose-demo-redis-1 Stopped 
+Script done on 2026-12-20 06:09:36+00:00 [COMMAND_EXIT_CODE="130"]
+---
+containers left: 0
+-> guide says: Syncing service "web" after changes were detected
+-> happened:   watch" <not executed on terminal>];Watch enabled;Syncing service "web" after 2 changes were detected;service(s) ["web"] restarted;
+-> guide says: the updated greeting appears without any restart, the counter still increments
+-> happened:   before Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200]; after Hello from Compose Watch! I have been seen 3 time(s).  [HTTP 200] / Hello from Compose Watch! I have been seen 4 time(s).  [HTTP 200]; web container restarted: yes
+
+######## PASS B, step 5: named volume
+app.py still says:     return f"Hello from Compose Watch! I have been seen {count} time(s).\n"
+
+## step B.5.2 (06:09:37)
+$ docker compose up --watch    (in terminal 1)
+first answer on http://localhost:8000 -> Hello from Docker! I have been seen 1 time(s).  [HTTP 200]
+refreshes -> Hello from Docker! I have been seen 2 time(s).  [HTTP 200] / Hello from Docker! I have been seen 3 time(s).  [HTTP 200] / Hello from Docker! I have been seen 4 time(s).  [HTTP 200]
+-> guide says: build up a count (the greeting is not mentioned)
+-> happened:   Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200] / Hello from Docker! I have been seen 3 time(s).  [HTTP 200] / Hello from Docker! I have been seen 4 time(s).  [HTTP 200]; image in step 4: 3a94230ab2f9, now: 3a94230ab2f9
+
+[ours] Ctrl+C in terminal 1 first
+
+## step B.5.3a (06:09:48)
+$ docker compose down
+[+] down 2/3
+ ✔ Container compose-demo-web-1   Removed                                   0.0s
+ ✔ Container compose-demo-redis-1 Removed                                   0.0s
+ ⠋ Network compose-demo_default   Removing                                  0.1s
+[+] down 3/3
+ ✔ Network compose-demo_default   Removed                                   0.1s
+[exit 0]
+terminal 1 ended with exit 130
+--- terminal 1 of this step, last 45 lines (all of it: up-B.5.2.log)
+redis-1  | 1:M 20 Dec 2026 06:09:37.924 * <timeseries> 	{ ts-topology-events     :         true }
+redis-1  | 1:M 20 Dec 2026 06:09:37.924 * <timeseries> ]
+redis-1  | 1:M 20 Dec 2026 06:09:37.924 * <timeseries> Detected redis oss (cluster-enabled=no)
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <timeseries> Subscribe to ASM events
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <timeseries> Subscribe to topology changes events
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <timeseries> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <ReJSON> Created new data type 'ReJSON-RL'
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <ReJSON> version: 81200 git sha: unknown branch: unknown
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <ReJSON> Exported RedisJSON_V1 API
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <ReJSON> Exported RedisJSON_V2 API
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <ReJSON> Exported RedisJSON_V3 API
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <ReJSON> Exported RedisJSON_V4 API
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <ReJSON> Exported RedisJSON_V5 API
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <ReJSON> Exported RedisJSON_V6 API
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <ReJSON> Exported RedisJSON_V7 API
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <ReJSON> Exported RedisJSON_V8 API
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <ReJSON> Exported RedisJSON_V9 API
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <ReJSON> Exported RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <ReJSON> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1  | 1:M 20 Dec 2026 06:09:37.925 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1  | 1:M 20 Dec 2026 06:09:37.926 * <search> Acquired RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 06:09:37.926 * Server initialized
+redis-1  | 1:M 20 Dec 2026 06:09:37.926 * Ready to accept connections tcp
+redis-1  | 1:M 20 Dec 2026 06:09:37.926 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+Container compose-demo-redis-1 Healthy 
+web-1    |  * Serving Flask app 'app.py'
+web-1    |  * Debug mode: on
+web-1    | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+web-1    |  * Running on all addresses (0.0.0.0)
+web-1    |  * Running on http://127.0.0.1:5000
+web-1    |  * Running on http://172.18.0.3:5000
+web-1    | Press CTRL+C to quit
+web-1    |  * Restarting with stat
+web-1    |  * Debugger is active!
+web-1    |  * Debugger PIN: 552-025-910
+web-1    | 172.18.0.1 - - [20/Dec/2026 06:09:44] "GET / HTTP/1.1" 200 -
+web-1    | 172.18.0.1 - - [20/Dec/2026 06:09:47] "GET / HTTP/1.1" 200 -
+^CGracefully Stopping... press Ctrl+C again to force
+Container compose-demo-web-1 Stopping 
+Container compose-demo-web-1 Stopped 
+Container compose-demo-redis-1 Stopping 
+Container compose-demo-redis-1 Stopped 
+Script done on 2026-12-20 06:09:47+00:00 [COMMAND_EXIT_CODE="130"]
+---
+containers left: 0
+
+## step B.5.3b (06:09:48)
+$ docker compose up --watch    (in terminal 1)
+first answer on http://localhost:8000 -> Hello from Docker! I have been seen 5 time(s).  [HTTP 200]
+volume: compose-demo_redis-data
+-> guide says: the counter continues from where it left off
+-> happened:   before: Hello from Docker! I have been seen 4 time(s).  [HTTP 200]; after: Hello from Docker! I have been seen 5 time(s).  [HTTP 200]
+
+[ours] Ctrl+C in terminal 1 first
+
+## step B.5.5 (06:09:56)
+$ docker compose down -v
+[+] down 4/4
+ ✔ Container compose-demo-web-1   Removed                                   0.0s
+ ✔ Container compose-demo-redis-1 Removed                                   0.0s
+ ✔ Volume compose-demo_redis-data Removed                                   0.0s
+ ✔ Network compose-demo_default   Removed                                   0.0s
+[exit 0]
+terminal 1 ended with exit 130
+--- terminal 1 of this step, last 45 lines (all of it: up-B.5.3b.log)
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <ReJSON> Created new data type 'ReJSON-RL'
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <ReJSON> version: 81200 git sha: unknown branch: unknown
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <ReJSON> Exported RedisJSON_V1 API
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <ReJSON> Exported RedisJSON_V2 API
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <ReJSON> Exported RedisJSON_V3 API
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <ReJSON> Exported RedisJSON_V4 API
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <ReJSON> Exported RedisJSON_V5 API
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <ReJSON> Exported RedisJSON_V6 API
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <ReJSON> Exported RedisJSON_V7 API
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <ReJSON> Exported RedisJSON_V8 API
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <ReJSON> Exported RedisJSON_V9 API
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <ReJSON> Exported RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <ReJSON> Enabled diskless replication
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1  | 1:M 20 Dec 2026 06:09:48.999 * <search> Acquired RedisJSON_V10 API
+redis-1  | 1:M 20 Dec 2026 06:09:49.000 * Server initialized
+redis-1  | 1:M 20 Dec 2026 06:09:49.000 * <search> LOAD start source=RDB_FILE sst=false disk=rebuild-from-keyspace
+redis-1  | 1:M 20 Dec 2026 06:09:49.000 * Loading RDB produced by version 8.12.2
+redis-1  | 1:M 20 Dec 2026 06:09:49.000 * RDB age 2 seconds
+redis-1  | 1:M 20 Dec 2026 06:09:49.000 * RDB memory usage when created 1.53 Mb
+redis-1  | 1:M 20 Dec 2026 06:09:49.000 * Done loading RDB, keys loaded: 1, keys expired: 0.
+redis-1  | 1:M 20 Dec 2026 06:09:49.000 * <search> Waiting for 0 queued jobs on 4 workers before resizing the workers threadpool
+redis-1  | 1:M 20 Dec 2026 06:09:49.000 * <search> LOAD end disk=rebuild-from-keyspace ok=true
+redis-1  | 1:M 20 Dec 2026 06:09:49.000 * DB loaded from disk: 0.000 seconds
+redis-1  | 1:M 20 Dec 2026 06:09:49.000 * Ready to accept connections tcp
+redis-1  | 1:M 20 Dec 2026 06:09:49.000 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+Container compose-demo-redis-1 Healthy 
+web-1    |  * Serving Flask app 'app.py'
+web-1    |  * Debug mode: on
+web-1    | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+web-1    |  * Running on all addresses (0.0.0.0)
+web-1    |  * Running on http://127.0.0.1:5000
+web-1    |  * Running on http://172.18.0.3:5000
+web-1    | Press CTRL+C to quit
+web-1    |  * Restarting with stat
+web-1    |  * Debugger is active!
+web-1    |  * Debugger PIN: 143-779-562
+web-1    | 172.18.0.1 - - [20/Dec/2026 06:09:55] "GET / HTTP/1.1" 200 -
+^CGracefully Stopping... press Ctrl+C again to force
+Container compose-demo-web-1 Stopping 
+Container compose-demo-web-1 Stopped 
+Container compose-demo-redis-1 Stopping 
+Container compose-demo-redis-1 Stopped 
+Script done on 2026-12-20 06:09:55+00:00 [COMMAND_EXIT_CODE="130"]
+---
+containers left: 0
+-> guide says: removes named volumes along with the containers
+-> happened:   exit 0, volumes left: 0
+
+######## PASS B, step 6: include
+
+## step B.6.3 (06:09:56)
+$ docker compose up --watch    (in terminal 1)
+first answer on http://localhost:8000 -> Hello from Docker! I have been seen 1 time(s).  [HTTP 200]
+-> guide says: everything still works (counter was reset in step 5)
+-> happened:   Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200]
+[ours] the rebuild rule: add a dependency to requirements.txt while watching
+after 8s: requests 2.34.2; image 3a94230ab2f9 -> 9904e8c87952; page Hello from Compose Watch! I have been seen 3 time(s).  [HTTP 200]
+
+[ours] Ctrl+C in terminal 1 first
+
+## step B.6.4 (06:10:19)
+$ docker compose down
+[+] down 3/3
+ ✔ Container compose-demo-web-1   Removed                                   0.0s
+ ✔ Container compose-demo-redis-1 Removed                                   0.0s
+ ✔ Network compose-demo_default   Removed                                   0.1s
+[exit 0]
+terminal 1 ended with exit 130
+--- terminal 1 of this step, last 45 lines (all of it: up-B.6.3.log)
+         ⦿ #12 3.508 Downloading charset_normalizer-3.5.3-cp312-cp312-musllinux_1_2_x86_64.whl (259 kB)
+         ⦿ #12 3.530 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+         ⦿ #12 3.552 Downloading idna-3.22-py3-none-any.whl (70 kB)
+         ⦿ #12 3.573 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+         ⦿ #12 3.594 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+         ⦿ #12 3.618 Downloading markupsafe-3.0.4-cp312-cp312-musllinux_1_2_x86_64.whl (23 kB)
+         ⦿ #12 3.640 Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+         ⦿ #12 3.662 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+         ⦿ #12 3.719 Installing collected packages: urllib3, redis, markupsafe, itsdangerous, idna, click, charset_normalizer, certifi, blinker, werkzeug, requests, jinja2, flask
+         ⦿ #12 5.310 Successfully installed blinker-1.9.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 flask-3.1.3 idna-3.22 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 redis-8.2.1 requests-2.34.2 urllib3-2.8.1 werkzeug-3.1.9
+         ⦿ #12 5.311 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+         ⦿ #12 5.433 
+         ⦿ #12 5.433 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+         ⦿ #12 5.433 [notice] To update, run: pip install --upgrade pip
+         ⦿ #12 DONE 5.5s
+         ⦿ #13 [6/6] COPY . .
+         ⦿ #13 DONE 0.0s
+         ⦿ #14 exporting to image
+         ⦿ #14 exporting layers
+         ⦿ #14 exporting layers 1.0s done
+         ⦿ #14 exporting manifest sha256:a8121504a5eba44086d83205aa0eae127dd2d399b1ea3ed9fb8cd132899fa4e9 done
+         ⦿ #14 exporting config sha256:13f25f0de00e505666ee54a0556d4827b6c90fa5c19818fb711e05b26775b0c3 done
+         ⦿ #14 exporting attestation manifest sha256:9b08174f70fd7438d759a533a25b8a339024746b40832542dc990da9a44f6197 done
+         ⦿ #14 exporting manifest list sha256:9904e8c87952b9294348c134fe410bc0f29a0c301602b0d0d8c7e0417f2744c0 done
+         ⦿ #14 naming to docker.io/library/compose-demo-web:latest done
+         ⦿ #14 unpacking to docker.io/library/compose-demo-web:latest
+         ⦿ #14 unpacking to docker.io/library/compose-demo-web:latest 0.3s done
+         ⦿ #14 DONE 1.4s
+         ⦿ #15 resolving provenance for metadata file
+         ⦿ #15 DONE 0.0s
+Image compose-demo-web Built 
+         ⦿ service(s) ["web"] successfully built
+Container compose-demo-redis-1 Running 
+Container compose-demo-web-1 Recreate 
+web-1 has been recreated
+web-1 exited with code 0
+Container compose-demo-web-1 Recreated 
+web-1    |  * Debugger PIN: 535-234-286
+web-1    | 172.18.0.1 - - [20/Dec/2026 06:10:18] "GET / HTTP/1.1" 200 -
+^CGracefully Stopping... press Ctrl+C again to force
+Container compose-demo-web-1 Stopping 
+Container compose-demo-web-1 Stopped 
+Container compose-demo-redis-1 Stopping 
+Container compose-demo-redis-1 Stopped 
+Script done on 2026-12-20 06:10:18+00:00 [COMMAND_EXIT_CODE="130"]
+---
+containers left: 0
+-> guide says: triggers a full image rebuild
+-> happened:   requests 2.34.2 after 1s; image changed: yes; page Hello from Compose Watch! I have been seen 3 time(s).  [HTTP 200]; log: watch" <not executed on terminal>];Watch enabled;Syncing service "web" after 1 changes were detected;Rebuilding service(s) ["web"] after changes were detected...;service(s) ["web"] successfully built;
+
+######## PASS B, step 7: inspect and debug
+
+## step B.7a (06:10:19)
+$ docker compose config
+name: compose-demo
+services:
+  redis:
+    image: redis:alpine
+    networks:
+      default: null
+    volumes:
+      - type: volume
+        source: redis-data
+        target: /data
+        volume: {}
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      timeout: 3s
+      interval: 5s
+      retries: 5
+      start_period: 10s
+  web:
+    develop:
+      watch:
+        - path: /tmp/tmp.5JmUs2hXYT/compose-demo
+          action: sync+restart
+          target: /code
+        - path: /tmp/tmp.5JmUs2hXYT/compose-demo/requirements.txt
+          action: rebuild
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    networks:
+      default: null
+    build:
+      context: /tmp/tmp.5JmUs2hXYT/compose-demo
+      dockerfile: Dockerfile
+    depends_on:
+      redis:
+        condition: service_healthy
+        required: true
+    ports:
+      - mode: ingress
+        target: 5000
+        published: "8000"
+        protocol: tcp
+networks:
+  default:
+    name: compose-demo_default
+volumes:
+  redis-data:
+    name: compose-demo_redis-data
+[exit 0]
+-> guide says: variables replaced; target, published, protocol; names prefixed compose-demo; both files in one view
+-> happened:   exit 0; ${ left: 0;  target: 5000, published: "8000", protocol: tcp,; name: compose-demo, name: compose-demo_default, name: compose-demo_redis-data,; redis service in view: 1
+
+## step B.7b (06:10:19)
+$ docker compose up -d
+ ⠋ Container compose-demo-redis-1 Waiting                                   5.0s
+ ⠙ Container compose-demo-redis-1 Waiting                                   5.1s
+ ⠹ Container compose-demo-redis-1 Waiting                                   5.2s
+ ⠸ Container compose-demo-redis-1 Waiting                                   5.3s
+ ⠼ Container compose-demo-redis-1 Waiting                                   5.4s
+ ⠴ Container compose-demo-redis-1 Waiting                                   5.5s
+ ⠦ Container compose-demo-redis-1 Waiting                                   5.6s
+ ✔ Container compose-demo-redis-1 Healthy                                   5.7s
+ ⠦ Container compose-demo-web-1   Starting                                  5.7s
+ ⠧ Container compose-demo-web-1   Starting                                  5.8s
+[+] up 3/3
+ ✔ Container compose-demo-web-1   Started                                   5.8s
+[exit 0]
+-> guide says: starts detached
+-> happened:   exit 0, page Hello from Compose Watch! I have been seen 4 time(s).  [HTTP 200]
+
+## step B.7c27 (06:10:28)
+$ timeout --foreground -s INT 9 docker compose logs -f
+
+Session terminated, killing shell... ...killed.
+redis-1  | 1:M 20 Dec 2026 06:10:19.898 * Server initialized
+redis-1  | 1:M 20 Dec 2026 06:10:19.898 * <search> LOAD start source=RDB_FILE sst=false disk=rebuild-from-keyspace
+redis-1  | 1:M 20 Dec 2026 06:10:19.898 * Loading RDB produced by version 8.12.2
+redis-1  | 1:M 20 Dec 2026 06:10:19.898 * RDB age 1 seconds
+redis-1  | 1:M 20 Dec 2026 06:10:19.898 * RDB memory usage when created 1.53 Mb
+redis-1  | 1:M 20 Dec 2026 06:10:19.898 * Done loading RDB, keys loaded: 1, keys expired: 0.
+redis-1  | 1:M 20 Dec 2026 06:10:19.898 * <search> Waiting for 0 queued jobs on 4 workers before resizing the workers threadpool
+redis-1  | 1:M 20 Dec 2026 06:10:19.898 * <search> LOAD end disk=rebuild-from-keyspace ok=true
+redis-1  | 1:M 20 Dec 2026 06:10:19.898 * DB loaded from disk: 0.000 seconds
+redis-1  | 1:M 20 Dec 2026 06:10:19.898 * Ready to accept connections tcp
+redis-1  | 1:M 20 Dec 2026 06:10:19.898 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+web-1    | 172.18.0.1 - - [20/Dec/2026 06:10:31] "GET / HTTP/1.1" 200 -
+web-1    | 172.18.0.1 - - [20/Dec/2026 06:10:32] "GET / HTTP/1.1" 200 -
+web-1    | 172.18.0.1 - - [20/Dec/2026 06:10:33] "GET / HTTP/1.1" 200 -
+[exit 124]
+-> guide says: follows the log, Flask requests appear; Ctrl+C stops it, containers keep running
+-> happened:   GET lines: 4, redis lines: 77; running after: 2 of 2
+
+## step B.7c28 (06:15:30)
+$ timeout --foreground -s INT 9 docker compose logs -f web
+
+Session terminated, killing shell... ...killed.
+web-1  |  * Running on all addresses (0.0.0.0)
+web-1  |  * Running on http://127.0.0.1:5000
+web-1  |  * Running on http://172.18.0.3:5000
+web-1  | Press CTRL+C to quit
+web-1  |  * Restarting with stat
+web-1  |  * Debugger is active!
+web-1  |  * Debugger PIN: 238-196-767
+web-1  | 172.18.0.1 - - [20/Dec/2026 06:10:28] "GET / HTTP/1.1" 200 -
+web-1  | 172.18.0.1 - - [20/Dec/2026 06:10:31] "GET / HTTP/1.1" 200 -
+web-1  | 172.18.0.1 - - [20/Dec/2026 06:10:32] "GET / HTTP/1.1" 200 -
+web-1  | 172.18.0.1 - - [20/Dec/2026 06:10:33] "GET / HTTP/1.1" 200 -
+web-1  | 172.18.0.1 - - [20/Dec/2026 06:15:33] "GET / HTTP/1.1" 200 -
+web-1  | 172.18.0.1 - - [20/Dec/2026 06:15:34] "GET / HTTP/1.1" 200 -
+web-1  | 172.18.0.1 - - [20/Dec/2026 06:15:35] "GET / HTTP/1.1" 200 -
+[exit 124]
+-> guide says: follows the log, Flask requests appear; Ctrl+C stops it, containers keep running
+-> happened:   GET lines: 7, redis lines: 0; running after: 2 of 2
+
+## step B.7d (06:20:32)
+$ docker compose exec web env | grep REDIS
+REDIS_HOST=redis
+REDIS_PORT=6379
+[exit 0]
+-> guide says: REDIS_HOST=redis REDIS_PORT=6379 
+-> happened:   REDIS_HOST=redis REDIS_PORT=6379 
+
+## step B.7e (06:20:32)
+$ docker compose exec web python -c "import redis; r = redis.Redis(host='redis'); print(r.ping())"
+True
+[exit 0]
+-> guide says: True
+-> happened:   True
+
+## step B.7f (06:20:33)
+$ docker compose exec redis redis-cli GET hits
+"11"
+[exit 0]
+-> guide says: the live value of the hit counter
+-> happened:   page: Hello from Compose Watch! I have been seen 11 time(s).  [HTTP 200]; redis-cli: "11"
+
+[ours] clean up this pass
+ Image compose-demo-web:latest Removing 
+ Image redis:alpine Removed 
+ Image compose-demo-web:latest Removed 
+Total:	484.3MB
+
+## summary
+step	command	exit	guide_says	what_happened
+A.1	create the project files	0	app.py, requirements.txt, Dockerfile, .env, .dockerignore	.dockerignore .env Dockerfile app.py requirements.txt 
+A.2.3	docker compose up, open the page	0	Hello from Docker! I have been seen 1 time(s); the counter goes up on each visit	Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200] / Hello from Docker! I have been seen 3 time(s).  [HTTP 200]
+A.2.4	docker compose down	0	stops the stack	exit 0, containers left 0
+A.2x1	[ours] up, visit, stop, start, visit	0	down then up resets the counter to zero; stop keeps the data	after down and up: Hello from Docker! I have been seen 1 time(s).  [HTTP 200]; after stop and start: Hello from Docker! I have been seen 2 time(s).  [HTTP 200]
+A.2x2	[ours] start web with no Redis at all, visit, then start Redis	0	If Redis isn't ready yet, the Flask app fails to connect and crashes	no Redis:  [HTTP 000] /  [HTTP 000]; web is running, exit code 0, started 0 more times; after Redis starts: Hello from Docker! I have been seen 3 time(s).  [HTTP 200] (running, same container)
+A.3.2	docker compose up	0	redis Healthy before web starts	Container compose-demo-redis-1 Healthy; redis healthy 2026-12-20 05:57:08.021710097 +0000 UTC, web started 2026-12-20T05:57:08.492522266Z
+A.3.3	open the page, then down	0	the app is still working	Hello from Docker! I have been seen 1 time(s).  [HTTP 200]
+A.4.4	save app.py while up --watch runs	0	Syncing service "web" after changes were detected	watch" <not executed on terminal>];Watch enabled;Syncing service "web" after 1 changes were detected;service(s) ["web"] restarted;Watch disabled;
+A.4.5	refresh the page	0	the updated greeting appears without any restart, the counter still increments	before Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200]; after Hello from Compose Watch! I have been seen 3 time(s).  [HTTP 200] / Hello from Compose Watch! I have been seen 4 time(s).  [HTTP 200]; web container restarted: yes
+A.5.2	docker compose up --watch, refresh a few times	0	build up a count (the greeting is not mentioned)	Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200] / Hello from Docker! I have been seen 3 time(s).  [HTTP 200] / Hello from Docker! I have been seen 4 time(s).  [HTTP 200]; image in step 4: 82fc1c3e1d0d, now: 82fc1c3e1d0d
+A.5.4	down, up --watch, open the page	0	the counter continues from where it left off	before: Hello from Docker! I have been seen 4 time(s).  [HTTP 200]; after: Hello from Docker! I have been seen 5 time(s).  [HTTP 200]
+A.5.5	docker compose down -v	0	removes named volumes along with the containers	exit 0, volumes left: 0
+A.6.3	docker compose up --watch	0	everything still works (counter was reset in step 5)	Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200]
+A.6x	[ours] add a line to requirements.txt while up --watch runs	0	triggers a full image rebuild	requests 2.34.2 after 1s; image changed: yes; page Hello from Compose Watch! I have been seen 3 time(s).  [HTTP 200]; log: watch" <not executed on terminal>];Watch enabled;Syncing service "web" after 1 changes were detected;Rebuilding service(s) ["web"] after changes were detected...;service(s) ["web"] successfully built;Watch disabled;
+A.7a	docker compose config	0	variables replaced; target, published, protocol; names prefixed compose-demo; both files in one view	exit 0; ${ left: 0;  target: 5000, published: "8000", protocol: tcp,; name: compose-demo, name: compose-demo_default, name: compose-demo_redis-data,; redis service in view: 1
+A.7b	docker compose up -d	0	starts detached	exit 0, page Hello from Compose Watch! I have been seen 4 time(s).  [HTTP 200]
+A.7c27	docker compose logs -f	124	follows the log, Flask requests appear; Ctrl+C stops it, containers keep running	GET lines: 4, redis lines: 77; running after: 2 of 2
+A.7c28	docker compose logs -f web	124	follows the log, Flask requests appear; Ctrl+C stops it, containers keep running	GET lines: 7, redis lines: 0; running after: 2 of 2
+A.7d	docker compose exec web env | grep REDIS	0	REDIS_HOST=redis REDIS_PORT=6379 	REDIS_HOST=redis REDIS_PORT=6379 
+A.7e	exec web python ... r.ping()	0	True	True
+A.7f	docker compose exec redis redis-cli GET hits	0	the live value of the hit counter	page: Hello from Compose Watch! I have been seen 11 time(s).  [HTTP 200]; redis-cli: "11"
+B.1	create the project files	0	app.py, requirements.txt, Dockerfile, .env, .dockerignore	.dockerignore .env Dockerfile app.py requirements.txt 
+B.2.3	docker compose up, open the page	0	Hello from Docker! I have been seen 1 time(s); the counter goes up on each visit	Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200] / Hello from Docker! I have been seen 3 time(s).  [HTTP 200]
+B.2.4	docker compose down	0	stops the stack	exit 0, containers left 0
+B.2x1	[ours] up, visit, stop, start, visit	0	down then up resets the counter to zero; stop keeps the data	after down and up: Hello from Docker! I have been seen 1 time(s).  [HTTP 200]; after stop and start: Hello from Docker! I have been seen 2 time(s).  [HTTP 200]
+B.2x2	[ours] start web with no Redis at all, visit, then start Redis	0	If Redis isn't ready yet, the Flask app fails to connect and crashes	no Redis:  [HTTP 000] /  [HTTP 000]; web is running, exit code 0, started 0 more times; after Redis starts: Hello from Docker! I have been seen 3 time(s).  [HTTP 200] (running, same container)
+B.3.2	docker compose up	0	redis Healthy before web starts	Container compose-demo-redis-1 Healthy; redis healthy 2026-12-20 06:09:21.569734581 +0000 UTC, web started 2026-12-20T06:09:22.039573319Z
+B.3.3	open the page, then down	0	the app is still working	Hello from Docker! I have been seen 1 time(s).  [HTTP 200]
+B.4.4	save app.py while up --watch runs	0	Syncing service "web" after changes were detected	watch" <not executed on terminal>];Watch enabled;Syncing service "web" after 2 changes were detected;service(s) ["web"] restarted;
+B.4.5	refresh the page	0	the updated greeting appears without any restart, the counter still increments	before Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200]; after Hello from Compose Watch! I have been seen 3 time(s).  [HTTP 200] / Hello from Compose Watch! I have been seen 4 time(s).  [HTTP 200]; web container restarted: yes
+B.5.2	docker compose up --watch, refresh a few times	0	build up a count (the greeting is not mentioned)	Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200] / Hello from Docker! I have been seen 3 time(s).  [HTTP 200] / Hello from Docker! I have been seen 4 time(s).  [HTTP 200]; image in step 4: 3a94230ab2f9, now: 3a94230ab2f9
+B.5.4	down, up --watch, open the page	0	the counter continues from where it left off	before: Hello from Docker! I have been seen 4 time(s).  [HTTP 200]; after: Hello from Docker! I have been seen 5 time(s).  [HTTP 200]
+B.5.5	docker compose down -v	0	removes named volumes along with the containers	exit 0, volumes left: 0
+B.6.3	docker compose up --watch	0	everything still works (counter was reset in step 5)	Hello from Docker! I have been seen 1 time(s).  [HTTP 200] / Hello from Docker! I have been seen 2 time(s).  [HTTP 200]
+B.6x	[ours] add a line to requirements.txt while up --watch runs	0	triggers a full image rebuild	requests 2.34.2 after 1s; image changed: yes; page Hello from Compose Watch! I have been seen 3 time(s).  [HTTP 200]; log: watch" <not executed on terminal>];Watch enabled;Syncing service "web" after 1 changes were detected;Rebuilding service(s) ["web"] after changes were detected...;service(s) ["web"] successfully built;
+B.7a	docker compose config	0	variables replaced; target, published, protocol; names prefixed compose-demo; both files in one view	exit 0; ${ left: 0;  target: 5000, published: "8000", protocol: tcp,; name: compose-demo, name: compose-demo_default, name: compose-demo_redis-data,; redis service in view: 1
+B.7b	docker compose up -d	0	starts detached	exit 0, page Hello from Compose Watch! I have been seen 4 time(s).  [HTTP 200]
+B.7c27	docker compose logs -f	124	follows the log, Flask requests appear; Ctrl+C stops it, containers keep running	GET lines: 4, redis lines: 77; running after: 2 of 2
+B.7c28	docker compose logs -f web	124	follows the log, Flask requests appear; Ctrl+C stops it, containers keep running	GET lines: 7, redis lines: 0; running after: 2 of 2
+B.7d	docker compose exec web env | grep REDIS	0	REDIS_HOST=redis REDIS_PORT=6379 	REDIS_HOST=redis REDIS_PORT=6379 
+B.7e	exec web python ... r.ping()	0	True	True
+B.7f	docker compose exec redis redis-cli GET hits	0	the live value of the hit counter	page: Hello from Compose Watch! I have been seen 11 time(s).  [HTTP 200]; redis-cli: "11"
+LAB COMPLETE 2026-12-20T06:20:35Z

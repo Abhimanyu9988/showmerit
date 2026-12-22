@@ -1,0 +1,79 @@
+package	case	exit	litellm you get	state	note
+litellm	only the proxy, fresh	0	1.114.2	fixed	litellm 1.114.2
+crewai	the package alone, no extra	0	none	-	crewai 1.15.54
+crewai	the package with its LiteLLM part	0	1.105.3	affected	crewai 1.15.54
+crewai	proxy and package in one pip install	0	1.114.2	fixed	crewai 1.6.1
+crewai	the same, asking for 1.114.1 or newer	0	1.114.2	fixed	crewai 1.6.1
+crewai	proxy and package together, uv	0	1.114.2	fixed	crewai 1.6.1
+crewai	proxy is there, then the package is installed	0,0	1.105.3	affected	before 1.114.2; no conflict named; pip check 0; litellm --version no answer, exit 1
+crewai	package is there, then the proxy is upgraded	0,0	1.114.2	fixed	before 1.105.3; pip names a conflict; pip check 1; litellm --version 1.114.2
+google-adk	the package alone, no extra	0	none	-	google-adk 2.17.1
+google-adk	the package with its LiteLLM part	0	1.106.2	affected	google-adk 2.17.1
+google-adk	proxy and package in one pip install	0	1.114.2	fixed	google-adk 1.10.0
+google-adk	the same, asking for 1.114.1 or newer	0	1.114.2	fixed	google-adk 1.10.0
+google-adk	proxy and package together, uv	0	1.114.2	fixed	google-adk 1.10.0
+google-adk	proxy is there, then the package is installed	0,0	1.106.2	affected	before 1.114.2; no conflict named; pip check 0; litellm --version no answer, exit 1
+google-adk	package is there, then the proxy is upgraded	0,0	1.114.2	fixed	before 1.106.2; no conflict named; pip check 0; litellm --version 1.114.2
+instructor	the package alone, no extra	0	none	-	instructor 1.18.0
+instructor	the package with its LiteLLM part	0	1.106.6	affected	instructor 1.18.0
+instructor	proxy and package in one pip install	0	1.114.2	fixed	instructor 1.14.5
+instructor	the same, asking for 1.114.1 or newer	0	1.114.2	fixed	instructor 1.14.5
+instructor	proxy and package together, uv	0	1.114.2	fixed	instructor 1.14.5
+instructor	proxy is there, then the package is installed	0,0	1.106.6	affected	before 1.114.2; no conflict named; pip check 0; litellm --version no answer, exit 1
+instructor	package is there, then the proxy is upgraded	0,0	1.114.2	fixed	before 1.106.6; no conflict named; pip check 0; litellm --version 1.114.2
+aider-chat	the package with its LiteLLM part	0	1.81.10	affected	aider-chat 0.86.2
+aider-chat	proxy and package in one pip install	0	1.68.0	affected	aider-chat 0.82.3
+aider-chat	the same, asking for 1.114.1 or newer	1	none	-	
+aider-chat	proxy and package together, uv	0	0.6.6	affected	aider-chat 0.16.3
+aider-chat	proxy is there, then the package is installed	0,0	1.81.10	affected	before 1.114.2; pip names a conflict; pip check 1; litellm --version no answer, exit 1
+aider-chat	package is there, then the proxy is upgraded	0,0	1.114.2	fixed	before 1.81.10; pip names a conflict; pip check 1; litellm --version 1.114.2
+strands-agents	the package alone, no extra	0	none	-	strands-agents 1.70.0
+strands-agents	the package with its LiteLLM part	0	1.113.7	fixed	strands-agents 1.70.0
+strands-agents	proxy and package in one pip install	0	1.114.2	fixed	strands-agents 0.0.1
+strands-agents	the same, asking for 1.114.1 or newer	0	1.114.2	fixed	strands-agents 0.0.1
+strands-agents	proxy and package together, uv	0	1.114.2	fixed	strands-agents 0.0.1
+strands-agents	proxy is there, then the package is installed	0,0	1.113.7	fixed	before 1.114.2; pip names a conflict; pip check 1; litellm --version 1.113.7
+strands-agents	package is there, then the proxy is upgraded	0,0	1.114.2	fixed	before 1.113.7; pip names a conflict; pip check 1; litellm --version 1.114.2
+openai-agents	the package alone, no extra	0	none	-	openai-agents 0.28.0
+openai-agents	the package with its LiteLLM part	0	1.114.2	fixed	openai-agents 0.28.0
+openai-agents	proxy and package in one pip install	0	1.114.2	fixed	openai-agents 0.28.0
+openai-agents	the same, asking for 1.114.1 or newer	0	1.114.2	fixed	openai-agents 0.28.0
+openai-agents	proxy and package together, uv	0	1.114.2	fixed	openai-agents 0.28.0
+openai-agents	proxy is there, then the package is installed	0,0	1.114.2	fixed	before 1.114.2; no conflict named; pip check 0; litellm --version 1.114.2
+openai-agents	package is there, then the proxy is upgraded	0,0	1.114.2	fixed	before 1.114.2; no conflict named; pip check 0; litellm --version 1.114.2
+pr-agent	the package with its LiteLLM part	0	1.110.1	affected	pr-agent 0.51.0
+pr-agent	proxy and package in one pip install	1	none	-	
+pr-agent	the same, asking for 1.114.1 or newer	1	none	-	
+pr-agent	proxy and package together, uv	1	none	-	
+mem0ai	the package alone, no extra	0	none	-	mem0ai 2.2.1
+mem0ai	the package with its LiteLLM part	0	1.97.0	affected	mem0ai 2.2.1
+mem0ai	proxy and package in one pip install	0	1.114.2	fixed	mem0ai 0.1.107
+mem0ai	the same, asking for 1.114.1 or newer	0	1.114.2	fixed	mem0ai 2.0.18
+mem0ai	proxy and package together, uv	0	1.114.2	fixed	mem0ai 2.0.18
+camel-ai	the package alone, no extra	0	none	-	camel-ai 0.2.90
+camel-ai	the package with its LiteLLM part	0	1.80.11	affected	camel-ai 0.2.90
+camel-ai	proxy and package in one pip install	0	1.63.11	affected	camel-ai 0.2.90
+camel-ai	the same, asking for 1.114.1 or newer	1	none	-	
+camel-ai	proxy and package together, uv	0	1.63.11	affected	camel-ai 0.2.90
+openhands-ai	the package with its LiteLLM part	0	1.84.1	affected	openhands-ai 1.11.0
+openhands-ai	proxy and package in one pip install	timeout	none	-	
+openhands-ai	the same, asking for 1.114.1 or newer	timeout	none	-	
+openhands-ai	proxy and package together, uv	0	1.102.4	affected	openhands-ai 0.53.0
+smolagents	the package alone, no extra	0	none	-	smolagents 1.26.1
+smolagents	the package with its LiteLLM part	0	1.114.2	fixed	smolagents 1.26.1
+smolagents	proxy and package in one pip install	0	1.114.2	fixed	smolagents 1.26.1
+smolagents	the same, asking for 1.114.1 or newer	0	1.114.2	fixed	smolagents 1.26.1
+smolagents	proxy and package together, uv	0	1.114.2	fixed	smolagents 1.26.1
+dspy	the package alone, no extra	0	none	-	dspy 3.5.1
+dspy	the package with its LiteLLM part	0	1.114.2	fixed	dspy 3.5.1
+dspy	proxy and package in one pip install	0	1.114.2	fixed	dspy 3.5.1
+dspy	the same, asking for 1.114.1 or newer	0	1.114.2	fixed	dspy 3.5.1
+dspy	proxy and package together, uv	0	1.114.2	fixed	dspy 3.5.1
+langchain-litellm	the package with its LiteLLM part	0	1.114.2	fixed	langchain-litellm 0.12.0
+langchain-litellm	proxy and package in one pip install	0	1.114.2	fixed	langchain-litellm 0.12.0
+langchain-litellm	the same, asking for 1.114.1 or newer	0	1.114.2	fixed	langchain-litellm 0.12.0
+langchain-litellm	proxy and package together, uv	0	1.114.2	fixed	langchain-litellm 0.12.0
+mini-swe-agent	the package with its LiteLLM part	0	1.114.2	fixed	mini-swe-agent 3.1.0
+mini-swe-agent	proxy and package in one pip install	0	1.114.2	fixed	mini-swe-agent 3.1.0
+mini-swe-agent	the same, asking for 1.114.1 or newer	0	1.114.2	fixed	mini-swe-agent 3.1.0
+mini-swe-agent	proxy and package together, uv	0	1.114.2	fixed	mini-swe-agent 3.1.0

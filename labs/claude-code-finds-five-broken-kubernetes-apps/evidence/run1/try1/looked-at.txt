@@ -1,0 +1,7 @@
+kubectl get all,cm,secret,pvc,ing,endpoints,networkpolicy,resourcequota,limitrange,sa,hpa,pdb -n shop -o wide; echo ---; kubectl get events -n shop --sort-by=.lastTimestamp
+kubectl get deploy,svc,cm -n shop -o yaml
+for d in api cart worker checkout; do echo "=== $d"; kubectl logs -n shop deploy/$d --tail=40; echo "--- previous"; kubectl logs -n shop deploy/$d --previous --tail=40; done; kubectl describe pods -n shop
+kubectl describe pods -n shop
+kubectl logs -n shop deployment/api --tail=30
+kubectl logs -n shop deployment/worker --tail=30
+kubectl logs -n shop deployment/cart --tail=30

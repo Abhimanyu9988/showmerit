@@ -1,0 +1,11 @@
+2026-12-20 04:56:19 UTC
+npm dist-tags of @anthropic-ai/claude-code:
+{
+  "latest": "2.1.353",
+  "stable": "2.1.352",
+  "next": "2.1.353"
+}
+find (GNU findutils) 4.10.0
+npm-2.1.352: 2.1.352 (Claude Code)  sha256 8bc94a846d365351c589c3e249b3c15de0f4fa7b17e32b903ad137d9cfdfa2fa
+npm-2.1.353: 2.1.353 (Claude Code)  sha256 6c8bbf41f69362e84ab62bfc261cd6d191de8c8c004fe4c4a93774e4c08df399
+native-stable: 2.1.352 (Claude Code)  sha256 8bc94a846d365351c589c3e249b3c15de0f4fa7b17e32b903ad137d9cfdfa2fa
