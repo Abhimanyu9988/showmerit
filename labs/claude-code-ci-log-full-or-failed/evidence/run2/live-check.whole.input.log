@@ -1,0 +1,219 @@
+check	UNKNOWN STEP	﻿2026-12-18T19:28:56.9232793Z Current runner version: '2.338.2'
+check	UNKNOWN STEP	2026-12-18T19:28:56.9263434Z ##[group]Runner Image Provisioner
+check	UNKNOWN STEP	2026-12-18T19:28:56.9264276Z Hosted Compute Agent
+check	UNKNOWN STEP	2026-12-18T19:28:56.9264986Z Version: 20261207.648
+check	UNKNOWN STEP	2026-12-18T19:28:56.9265628Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+check	UNKNOWN STEP	2026-12-18T19:28:56.9266438Z Build Date: 2026-12-07T12:11:09Z
+check	UNKNOWN STEP	2026-12-18T19:28:56.9267200Z Worker ID: {6120d331-e47b-4a99-ad7a-2c9f3a6f6621}
+check	UNKNOWN STEP	2026-12-18T19:28:56.9268229Z Region: centralus
+check	UNKNOWN STEP	2026-12-18T19:28:56.9268896Z Cloud: Azure
+check	UNKNOWN STEP	2026-12-18T19:28:56.9269434Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:56.9271001Z ##[group]Operating System
+check	UNKNOWN STEP	2026-12-18T19:28:56.9271722Z Ubuntu
+check	UNKNOWN STEP	2026-12-18T19:28:56.9272240Z 26.04.1
+check	UNKNOWN STEP	2026-12-18T19:28:56.9272785Z LTS
+check	UNKNOWN STEP	2026-12-18T19:28:56.9273290Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:56.9273824Z ##[group]Runner Image
+check	UNKNOWN STEP	2026-12-18T19:28:56.9274515Z Image: ubuntu-26.04
+check	UNKNOWN STEP	2026-12-18T19:28:56.9275079Z Version: 20261214.36.1
+check	UNKNOWN STEP	2026-12-18T19:28:56.9276363Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+check	UNKNOWN STEP	2026-12-18T19:28:56.9278073Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+check	UNKNOWN STEP	2026-12-18T19:28:56.9279167Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:56.9280360Z ##[group]GITHUB_TOKEN Permissions
+check	UNKNOWN STEP	2026-12-18T19:28:56.9282378Z Contents: read
+check	UNKNOWN STEP	2026-12-18T19:28:56.9283010Z Metadata: read
+check	UNKNOWN STEP	2026-12-18T19:28:56.9283696Z Pages: write
+check	UNKNOWN STEP	2026-12-18T19:28:56.9284270Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:56.9286374Z Secret source: Actions
+check	UNKNOWN STEP	2026-12-18T19:28:56.9287819Z Cache mode: write
+check	UNKNOWN STEP	2026-12-18T19:28:56.9288575Z Prepare workflow directory
+check	UNKNOWN STEP	2026-12-18T19:28:56.9708133Z Prepare all required actions
+check	UNKNOWN STEP	2026-12-18T19:28:56.9817976Z Getting action download info
+check	UNKNOWN STEP	2026-12-18T19:28:57.3033939Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+check	UNKNOWN STEP	2026-12-18T19:28:57.4231172Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+check	UNKNOWN STEP	2026-12-18T19:28:57.5963318Z Complete job name: check
+check	UNKNOWN STEP	2026-12-18T19:28:57.6915185Z ##[group]Run actions/checkout@v4
+check	UNKNOWN STEP	2026-12-18T19:28:57.6916221Z with:
+check	UNKNOWN STEP	2026-12-18T19:28:57.6916737Z   repository: Abhimanyu9988/showmerit
+check	UNKNOWN STEP	2026-12-18T19:28:57.6921207Z   token: ***
+check	UNKNOWN STEP	2026-12-18T19:28:57.6921701Z   ssh-strict: true
+check	UNKNOWN STEP	2026-12-18T19:28:57.6922195Z   ssh-user: git
+check	UNKNOWN STEP	2026-12-18T19:28:57.6922701Z   persist-credentials: true
+check	UNKNOWN STEP	2026-12-18T19:28:57.6923240Z   clean: true
+check	UNKNOWN STEP	2026-12-18T19:28:57.6923739Z   sparse-checkout-cone-mode: true
+check	UNKNOWN STEP	2026-12-18T19:28:57.6924309Z   fetch-depth: 1
+check	UNKNOWN STEP	2026-12-18T19:28:57.6924797Z   fetch-tags: false
+check	UNKNOWN STEP	2026-12-18T19:28:57.6925301Z   show-progress: true
+check	UNKNOWN STEP	2026-12-18T19:28:57.6925815Z   lfs: false
+check	UNKNOWN STEP	2026-12-18T19:28:57.6926270Z   submodules: false
+check	UNKNOWN STEP	2026-12-18T19:28:57.6926761Z   set-safe-directory: true
+check	UNKNOWN STEP	2026-12-18T19:28:57.6927317Z   allow-unsafe-pr-checkout: false
+check	UNKNOWN STEP	2026-12-18T19:28:57.6928349Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:57.7995765Z Syncing repository: Abhimanyu9988/showmerit
+check	UNKNOWN STEP	2026-12-18T19:28:57.7998652Z ##[group]Getting Git version info
+check	UNKNOWN STEP	2026-12-18T19:28:57.8000010Z Working directory is '/home/runner/work/showmerit/showmerit'
+check	UNKNOWN STEP	2026-12-18T19:28:57.8001250Z [command]/usr/bin/git version
+check	UNKNOWN STEP	2026-12-18T19:28:57.8001818Z git version 2.56.1
+check	UNKNOWN STEP	2026-12-18T19:28:57.8021305Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:57.8035985Z Temporarily overriding HOME='/home/runner/work/_temp/bfa8f3bd-dd9d-452c-aee3-0ebe6843ba87' before making global git config changes
+check	UNKNOWN STEP	2026-12-18T19:28:57.8037840Z Adding repository directory to the temporary git global config as a safe directory
+check	UNKNOWN STEP	2026-12-18T19:28:57.8042067Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/showmerit/showmerit
+check	UNKNOWN STEP	2026-12-18T19:28:57.8114641Z Deleting the contents of '/home/runner/work/showmerit/showmerit'
+check	UNKNOWN STEP	2026-12-18T19:28:57.8118589Z ##[group]Initializing the repository
+check	UNKNOWN STEP	2026-12-18T19:28:57.8123236Z [command]/usr/bin/git init /home/runner/work/showmerit/showmerit
+check	UNKNOWN STEP	2026-12-18T19:28:57.8257067Z hint: Using 'master' as the name for the initial branch. This default branch name
+check	UNKNOWN STEP	2026-12-18T19:28:57.8259193Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+check	UNKNOWN STEP	2026-12-18T19:28:57.8260952Z hint: to use in all of your new repositories, which will suppress this warning,
+check	UNKNOWN STEP	2026-12-18T19:28:57.8262068Z hint: call:
+check	UNKNOWN STEP	2026-12-18T19:28:57.8262928Z hint:
+check	UNKNOWN STEP	2026-12-18T19:28:57.8263681Z hint: 	git config --global init.defaultBranch <name>
+check	UNKNOWN STEP	2026-12-18T19:28:57.8264653Z hint:
+check	UNKNOWN STEP	2026-12-18T19:28:57.8265520Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+check	UNKNOWN STEP	2026-12-18T19:28:57.8266946Z hint: 'development'. The just-created branch can be renamed via this command:
+check	UNKNOWN STEP	2026-12-18T19:28:57.8268418Z hint:
+check	UNKNOWN STEP	2026-12-18T19:28:57.8269049Z hint: 	git branch -m <name>
+check	UNKNOWN STEP	2026-12-18T19:28:57.8269588Z hint:
+check	UNKNOWN STEP	2026-12-18T19:28:57.8270404Z hint: Disable this message with "git config set advice.defaultBranchName false"
+check	UNKNOWN STEP	2026-12-18T19:28:57.8272201Z Initialized empty Git repository in /home/runner/work/showmerit/showmerit/.git/
+check	UNKNOWN STEP	2026-12-18T19:28:57.8284678Z [command]/usr/bin/git remote add origin https://github.com/Abhimanyu9988/showmerit
+check	UNKNOWN STEP	2026-12-18T19:28:57.8340287Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:57.8341227Z ##[group]Disabling automatic garbage collection
+check	UNKNOWN STEP	2026-12-18T19:28:57.8343904Z [command]/usr/bin/git config --local gc.auto 0
+check	UNKNOWN STEP	2026-12-18T19:28:57.8377725Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:57.8378660Z ##[group]Setting up auth
+check	UNKNOWN STEP	2026-12-18T19:28:57.8385198Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check	UNKNOWN STEP	2026-12-18T19:28:57.8420298Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check	UNKNOWN STEP	2026-12-18T19:28:57.8902172Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check	UNKNOWN STEP	2026-12-18T19:28:57.8945693Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check	UNKNOWN STEP	2026-12-18T19:28:57.9237853Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check	UNKNOWN STEP	2026-12-18T19:28:57.9273612Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check	UNKNOWN STEP	2026-12-18T19:28:57.9572125Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+check	UNKNOWN STEP	2026-12-18T19:28:57.9619658Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:57.9630257Z ##[group]Fetching the repository
+check	UNKNOWN STEP	2026-12-18T19:28:57.9633435Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +cec13b22e73800347449f6569ae0cbff99c01377:refs/remotes/origin/check/services
+check	UNKNOWN STEP	2026-12-18T19:28:58.7599045Z From https://github.com/Abhimanyu9988/showmerit
+check	UNKNOWN STEP	2026-12-18T19:28:58.7601373Z  * [new ref]         cec13b22e73800347449f6569ae0cbff99c01377 -> origin/check/services
+check	UNKNOWN STEP	2026-12-18T19:28:58.7605810Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:58.7607674Z ##[group]Determining the checkout info
+check	UNKNOWN STEP	2026-12-18T19:28:58.7609635Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:58.7612199Z [command]/usr/bin/git sparse-checkout disable
+check	UNKNOWN STEP	2026-12-18T19:28:58.7669410Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+check	UNKNOWN STEP	2026-12-18T19:28:58.7700619Z ##[group]Checking out the ref
+check	UNKNOWN STEP	2026-12-18T19:28:58.7706195Z [command]/usr/bin/git checkout --progress --force -B check/services refs/remotes/origin/check/services
+check	UNKNOWN STEP	2026-12-18T19:28:58.9740948Z Switched to a new branch 'check/services'
+check	UNKNOWN STEP	2026-12-18T19:28:58.9746006Z branch 'check/services' set up to track 'origin/check/services'.
+check	UNKNOWN STEP	2026-12-18T19:28:58.9760980Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:58.9812694Z [command]/usr/bin/git log -1 --format=%H
+check	UNKNOWN STEP	2026-12-18T19:28:58.9839041Z cec13b22e73800347449f6569ae0cbff99c01377
+check	UNKNOWN STEP	2026-12-18T19:28:59.0240072Z ##[group]Run actions/setup-python@v5
+check	UNKNOWN STEP	2026-12-18T19:28:59.0241378Z with:
+check	UNKNOWN STEP	2026-12-18T19:28:59.0242280Z   python-version: 3.12
+check	UNKNOWN STEP	2026-12-18T19:28:59.0243355Z   check-latest: false
+check	UNKNOWN STEP	2026-12-18T19:28:59.0253936Z   token: ***
+check	UNKNOWN STEP	2026-12-18T19:28:59.0254934Z   update-environment: true
+check	UNKNOWN STEP	2026-12-18T19:28:59.0256356Z   allow-prereleases: false
+check	UNKNOWN STEP	2026-12-18T19:28:59.0257582Z   freethreaded: false
+check	UNKNOWN STEP	2026-12-18T19:28:59.0258592Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:59.1880376Z ##[group]Installed versions
+check	UNKNOWN STEP	2026-12-18T19:28:59.2115062Z (node:2320) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+check	UNKNOWN STEP	2026-12-18T19:28:59.2119823Z (Use `node --trace-deprecation ...` to show where the warning was created)
+check	UNKNOWN STEP	2026-12-18T19:28:59.2122841Z Successfully set up CPython (3.12.16)
+check	UNKNOWN STEP	2026-12-18T19:28:59.2135449Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:59.2518496Z ##[group]Run python tools/live_check.py
+check	UNKNOWN STEP	2026-12-18T19:28:59.2520693Z ^[[36;1mpython tools/live_check.py^[[0m
+check	UNKNOWN STEP	2026-12-18T19:28:59.2605312Z shell: /usr/bin/bash -e {0}
+check	UNKNOWN STEP	2026-12-18T19:28:59.2607153Z env:
+check	UNKNOWN STEP	2026-12-18T19:28:59.2609024Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+check	UNKNOWN STEP	2026-12-18T19:28:59.2611457Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+check	UNKNOWN STEP	2026-12-18T19:28:59.2613542Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check	UNKNOWN STEP	2026-12-18T19:28:59.2615573Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check	UNKNOWN STEP	2026-12-18T19:28:59.2618615Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check	UNKNOWN STEP	2026-12-18T19:28:59.2621504Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+check	UNKNOWN STEP	2026-12-18T19:28:59.2639557Z   GITHUB_TOKEN: ***
+check	UNKNOWN STEP	2026-12-18T19:28:59.2641066Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-18T19:28:59.6889549Z 
+check	UNKNOWN STEP	2026-12-18T19:28:59.6890507Z == Certificate and redirects
+check	UNKNOWN STEP	2026-12-18T19:28:59.7889333Z OK   certificate showmerit.com: 46 days left, until 2027-02-03
+check	UNKNOWN STEP	2026-12-18T19:28:59.8728057Z OK   certificate www.showmerit.com: 46 days left, until 2027-02-03
+check	UNKNOWN STEP	2026-12-18T19:29:00.1119734Z OK   http://showmerit.com/ lands on the site: 200 https://showmerit.com/
+check	UNKNOWN STEP	2026-12-18T19:29:00.3896674Z OK   https://www.showmerit.com/ lands on the site: 200 https://showmerit.com/
+check	UNKNOWN STEP	2026-12-18T19:29:00.3902421Z 
+check	UNKNOWN STEP	2026-12-18T19:29:00.3902833Z == Domain
+check	UNKNOWN STEP	2026-12-18T19:29:00.5184625Z OK   domain showmerit.com: 321 days left, until 2027-11-05
+check	UNKNOWN STEP	2026-12-18T19:29:00.5185942Z 
+check	UNKNOWN STEP	2026-12-18T19:29:00.5186874Z == DNS
+check	UNKNOWN STEP	2026-12-18T19:29:00.6141748Z OK   DNS site (A showmerit.com)
+check	UNKNOWN STEP	2026-12-18T19:29:00.7162189Z OK   DNS www (CNAME www.showmerit.com)
+check	UNKNOWN STEP	2026-12-18T19:29:00.7898302Z OK   DNS email signing (TXT resend._domainkey.showmerit.com)
+check	UNKNOWN STEP	2026-12-18T19:29:00.9017890Z OK   DNS email bounces (MX send.showmerit.com)
+check	UNKNOWN STEP	2026-12-18T19:29:01.0558913Z OK   DNS email sender (TXT send.showmerit.com)
+check	UNKNOWN STEP	2026-12-18T19:29:01.1765626Z OK   DNS DMARC record: v=DMARC1; p=none
+check	UNKNOWN STEP	2026-12-18T19:29:01.1768982Z 
+check	UNKNOWN STEP	2026-12-18T19:29:01.1769275Z == GitHub Pages
+check	UNKNOWN STEP	2026-12-18T19:29:01.4629775Z OK   GitHub Pages: status None, showmerit.com, HTTPS enforced True
+check	UNKNOWN STEP	2026-12-18T19:29:01.4630823Z 
+check	UNKNOWN STEP	2026-12-18T19:29:01.4631073Z == Pages and links
+check	UNKNOWN STEP	2026-12-18T19:29:01.6389179Z OK   sitemap: 200, 49 pages
+check	UNKNOWN STEP	2026-12-18T19:29:02.8743027Z OK   every page in the sitemap answers: 49 of 49
+check	UNKNOWN STEP	2026-12-18T19:29:02.8748960Z FAIL visitor counter on every page: https://showmerit.com/tools/kubernetes-1-38-feature-gates/
+check	UNKNOWN STEP	2026-12-18T19:29:04.7291966Z OK   our own links, pictures, scripts and files: 99 of 99
+check	UNKNOWN STEP	2026-12-18T19:30:05.4066522Z OK   links to other sites: 523 tried, 0 gone, 10 refused the robot or didn't answer
+check	UNKNOWN STEP	2026-12-18T19:30:05.4068496Z        not judged: 403 https://community.splunk.com/t5/Community-Blog/Data-Persistence-in-the-OpenTelemetry-Collector/bc-p/753121
+check	UNKNOWN STEP	2026-12-18T19:30:05.4070002Z        not judged: 403 https://docs.splunk.com/Observability/gdi/opentelemetry/components/batch-processor.html
+check	UNKNOWN STEP	2026-12-18T19:30:05.4071677Z        not judged: 403 https://help.splunk.com/en/splunk-observability-cloud/manage-data/manage-sensitive-data
+check	UNKNOWN STEP	2026-12-18T19:30:05.4074032Z        not judged: 403 https://help.splunk.com/en/splunk-observability-cloud/administer/org-reference-info/per-product-system-limits-in-splunk-observability-cloud/infrastructure-system-limits
+check	UNKNOWN STEP	2026-12-18T19:30:05.4089536Z        not judged: 403 https://help.splunk.com/en/splunk-observability-cloud/manage-data/metrics-metadata-and-events/metrics-events-and-metadata/get-histogram-data-in
+check	UNKNOWN STEP	2026-12-18T19:30:05.4093124Z        not judged: 403 https://help.splunk.com/en/splunk-observability-cloud/manage-data/instrument-back-end-services/instrument-back-end-applications-to-send-spans-to-splunk-apm/instrument-an-application-using-obi
+check	UNKNOWN STEP	2026-12-18T19:30:05.4096266Z        not judged: 403 https://help.splunk.com/en/splunk-observability-cloud/monitor-application-performance/manage-services-spans-and-traces-in-splunk-apm/inferred-services-in-splunk-apm
+check	UNKNOWN STEP	2026-12-18T19:30:05.4101921Z        not judged: 403 https://help.splunk.com/en/splunk-observability-cloud/manage-data/instrument-back-end-services/instrument-back-end-applications-to-send-spans-to-splunk-apm/instrument-a-java-application/metrics-and-attributes
+check	UNKNOWN STEP	2026-12-18T19:30:05.4104699Z        not judged: 403 https://stackoverflow.com/questions/80006730/aws-ecs-fargate-sqs-autoscaling-with-min-capacity-0-how-to-bootstrap-from-0-tas
+check	UNKNOWN STEP	2026-12-18T19:30:05.4106245Z        not judged: 403 https://www.britannica.com/technology/artificial-intelligence
+check	UNKNOWN STEP	2026-12-18T19:30:05.4106926Z 
+check	UNKNOWN STEP	2026-12-18T19:30:05.4107141Z == Files other programs read
+check	UNKNOWN STEP	2026-12-18T19:30:05.4554857Z OK   RSS feed: 200, 32 articles
+check	UNKNOWN STEP	2026-12-18T19:30:05.5724494Z OK   /robots.txt: 200
+check	UNKNOWN STEP	2026-12-18T19:30:05.6903244Z OK   /llms.txt: 200
+check	UNKNOWN STEP	2026-12-18T19:30:05.7753818Z OK   /search.json: 200, 40 entries
+check	UNKNOWN STEP	2026-12-18T19:30:05.8626806Z OK   /fixed-yet/topics.json: 200, 5 entries
+check	UNKNOWN STEP	2026-12-18T19:30:06.0802768Z OK   /claude/pinned.json: 200, 5 entries
+check	UNKNOWN STEP	2026-12-18T19:30:06.2000783Z OK   a wrong address gives the 404 page: 404
+check	UNKNOWN STEP	2026-12-18T19:30:06.2001290Z 
+check	UNKNOWN STEP	2026-12-18T19:30:06.2001494Z == Sign-up and fix alerts
+check	UNKNOWN STEP	2026-12-18T19:30:07.0306958Z OK   sign-up API: team list: 200
+check	UNKNOWN STEP	2026-12-18T19:30:07.4759718Z OK   sign-up API: form answers: 200
+check	UNKNOWN STEP	2026-12-18T19:30:07.4760331Z OK   sign-up API: our site may call it
+check	UNKNOWN STEP	2026-12-18T19:30:07.9001568Z OK   sign-up API: refuses a broken email: 400
+check	UNKNOWN STEP	2026-12-18T19:30:08.7075634Z OK   fix alerts: refuses a bug nobody tracks: 400
+check	UNKNOWN STEP	2026-12-18T19:30:09.1389581Z OK   sign-up API: /confirm link: 303 https://showmerit.com/join/?link=expired
+check	UNKNOWN STEP	2026-12-18T19:30:09.5406338Z OK   sign-up API: /leave link: 303 https://showmerit.com/join/?leave=made-up
+check	UNKNOWN STEP	2026-12-18T19:30:09.6755539Z OK   /join/ points at the live API: 200
+check	UNKNOWN STEP	2026-12-18T19:30:09.7936138Z OK   /fixed-yet/ points at the live API: 200
+check	UNKNOWN STEP	2026-12-18T19:30:09.7936498Z 
+check	UNKNOWN STEP	2026-12-18T19:30:09.7936650Z == Partners and profiles
+check	UNKNOWN STEP	2026-12-18T19:30:09.9246450Z OK   GoatCounter script: 200
+check	UNKNOWN STEP	2026-12-18T19:30:10.8448754Z OK   GoatCounter dashboard answers: 200
+check	UNKNOWN STEP	2026-12-18T19:30:10.9946402Z OK   old site abhimanyu9988.github.io: 200 https://abhimanyu9988.github.io/
+check	UNKNOWN STEP	2026-12-18T19:30:11.2273175Z OK   Bluesky profile: 2 followers, 38 posts
+check	UNKNOWN STEP	2026-12-18T19:30:12.8538560Z OK   Mastodon profile: 2 followers, 40 posts
+check	UNKNOWN STEP	2026-12-18T19:30:12.9881351Z OK   YouTube channel feed: 200, newest video 2026-12-18
+check	UNKNOWN STEP	2026-12-18T19:30:13.3624729Z OK   TikTok profile: 200
+check	UNKNOWN STEP	2026-12-18T19:30:13.4260597Z WARN Medium profile: 403, often refused to robots; look at it in Chrome
+check	UNKNOWN STEP	2026-12-18T19:30:13.4261102Z 
+check	UNKNOWN STEP	2026-12-18T19:30:13.4261248Z RESULT: 39 OK, 1 WARN, 1 FAIL
+check	UNKNOWN STEP	2026-12-18T19:30:13.5076755Z ##[error]Process completed with exit code 1.
+check	UNKNOWN STEP	2026-12-18T19:30:13.5220538Z Post job cleanup.
+check	UNKNOWN STEP	2026-12-18T19:30:13.6105063Z [command]/usr/bin/git version
+check	UNKNOWN STEP	2026-12-18T19:30:13.6144971Z git version 2.56.1
+check	UNKNOWN STEP	2026-12-18T19:30:13.6186057Z Temporarily overriding HOME='/home/runner/work/_temp/65a5e33b-161e-4197-8122-76df385c6214' before making global git config changes
+check	UNKNOWN STEP	2026-12-18T19:30:13.6187306Z Adding repository directory to the temporary git global config as a safe directory
+check	UNKNOWN STEP	2026-12-18T19:30:13.6191292Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/showmerit/showmerit
+check	UNKNOWN STEP	2026-12-18T19:30:13.6229792Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check	UNKNOWN STEP	2026-12-18T19:30:13.6266863Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check	UNKNOWN STEP	2026-12-18T19:30:13.6568113Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check	UNKNOWN STEP	2026-12-18T19:30:13.6597856Z http.https://github.com/.extraheader
+check	UNKNOWN STEP	2026-12-18T19:30:13.6609545Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+check	UNKNOWN STEP	2026-12-18T19:30:13.6646994Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check	UNKNOWN STEP	2026-12-18T19:30:13.6929380Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check	UNKNOWN STEP	2026-12-18T19:30:13.6962312Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check	UNKNOWN STEP	2026-12-18T19:30:13.7436174Z Cleaning up orphan processes
+check	UNKNOWN STEP	2026-12-18T19:30:13.7809979Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

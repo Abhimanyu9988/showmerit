@@ -1,0 +1,3 @@
+**Root cause:** `labs/flink-one-pod-deletion-how-many-restarts/check.sh` has a Bash syntax error at line 65, where the parser hit the `pod=$(kubectl … get pods …)` assignment somewhere it isn't allowed, so the script exited with code 2 (the cluster and image setup before it had run).
+
+**Fix:** Check line 65 and just above it, most likely for a missing newline or `;` between a closing `fi`, `done`, `}` or `))` and `pod=` (an inference, since the log doesn't show the source), then run `bash -n` on the script before pushing.

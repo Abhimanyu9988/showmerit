@@ -1,0 +1,3 @@
+**Root cause:** in both runs, `check.sh` passes the control checks, then asks Docker for a local image named `php:8.5.14-apache` that isn't on the runner, and the script exits 1. It's probably an `inspect`-style command filling the empty `images.txt`, while the control container was started from a different reference (another tag, a digest or a locally built image), though the log doesn't show the script.
+
+**Fix:** run `docker pull php:8.5.14-apache` before that command, or, if you meant to record the image the control actually tested, point the command at that same reference.

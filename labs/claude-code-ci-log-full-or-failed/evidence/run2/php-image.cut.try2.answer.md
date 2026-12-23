@@ -1,0 +1,3 @@
+**Root cause:** `check.sh` asked Docker for `php:8.5.14-apache` right after the control checks, but that tag wasn't in the runner's local image store, so the command failed and ended the step with exit code 1. The control run probably used a different reference (such as a digest or a derived image), though I can't confirm that without seeing `check.sh`.
+
+**Fix:** add `docker pull php:8.5.14-apache` before the command that inspects or uses that tag, or point that command at the same image reference the control run used.

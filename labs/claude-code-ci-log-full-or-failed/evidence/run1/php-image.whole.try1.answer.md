@@ -1,0 +1,3 @@
+**Root cause:** `check.sh` asks the local Docker daemon about `php:8.5.14-apache`, which isn't stored there, so the command exits 1 and stops both runs right after the control section. The control probably passed because it used an image built `FROM` that tag (BuildKit doesn't necessarily add the base image to the local store), though the log doesn't show the script, and the empty `images.txt` suggests the failing call is an image inspect meant to fill it.
+
+**Fix:** add `docker pull php:8.5.14-apache` in `check.sh` before that call.

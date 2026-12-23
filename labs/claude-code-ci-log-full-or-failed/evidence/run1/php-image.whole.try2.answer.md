@@ -1,0 +1,3 @@
+**Root cause:** `check.sh` asks Docker about `php:8.5.14-apache` (apparently to inspect it for the empty `images.txt`), but that tag isn't in the runner's local image store, so the command returns `No such image` and the script exits 1 in both matrix jobs.
+
+**Fix:** add `docker pull php:8.5.14-apache` in `check.sh` before that inspect; the earlier control passing on 8.5.14 doesn't prove this tag was pulled, since it may have used a different or built image (I haven't seen the script).

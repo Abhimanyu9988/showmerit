@@ -1,0 +1,6 @@
+php-image	whole	right 2/2	input tokens 30349-30349	cost $0.0896
+php-image	cut	right 2/2	input tokens 6310-6310	cost $0.0199
+flink-script	whole	right 2/2	input tokens 26546-26546	cost $0.0757
+flink-script	cut	right 2/2	input tokens 6730-6730	cost $0.0169
+live-check	whole	right 2/2	input tokens 14520-14520	cost $0.0360
+live-check	cut	right 2/2	input tokens 6136-6136	cost $0.0141

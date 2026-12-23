@@ -1,0 +1,61 @@
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1341365Z hint: Disable this message with "git config set advice.defaultBranchName false"
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1342498Z Initialized empty Git repository in /home/runner/work/showmerit/showmerit/.git/
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1351051Z [command]/usr/bin/git remote add origin https://github.com/Abhimanyu9988/showmerit
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1398334Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1399171Z ##[group]Disabling automatic garbage collection
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1400428Z [command]/usr/bin/git config --local gc.auto 0
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1427192Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1427935Z ##[group]Setting up auth
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1431965Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1456806Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1817250Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1844616Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.2052434Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.2079906Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.2309968Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.2346358Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.2347334Z ##[group]Fetching the repository
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.2356790Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +04b18327f290d1942880137df354f6865a648ce1:refs/remotes/origin/lab/flink-restarts-per-pod-deletion
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3035908Z From https://github.com/Abhimanyu9988/showmerit
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3037949Z  * [new ref]         04b18327f290d1942880137df354f6865a648ce1 -> origin/lab/flink-restarts-per-pod-deletion
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3040628Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3041290Z ##[group]Determining the checkout info
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3042006Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3047049Z [command]/usr/bin/git sparse-checkout disable
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3098651Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3123595Z ##[group]Checking out the ref
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3134566Z [command]/usr/bin/git checkout --progress --force -B lab/flink-restarts-per-pod-deletion refs/remotes/origin/lab/flink-restarts-per-pod-deletion
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4693619Z Switched to a new branch 'lab/flink-restarts-per-pod-deletion'
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4695174Z branch 'lab/flink-restarts-per-pod-deletion' set up to track 'origin/lab/flink-restarts-per-pod-deletion'.
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4704312Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4746659Z [command]/usr/bin/git log -1 --format=%H
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4767795Z 04b18327f290d1942880137df354f6865a648ce1
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4973580Z ##[group]Run sudo curl -sSLo /usr/local/bin/kind https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4974734Z ^[[36;1msudo curl -sSLo /usr/local/bin/kind https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64^[[0m
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4975680Z ^[[36;1msudo curl -sSLo /usr/local/bin/kubectl https://dl.k8s.io/release/v1.34.1/bin/linux/amd64/kubectl^[[0m
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4976283Z ^[[36;1msudo chmod +x /usr/local/bin/kind /usr/local/bin/kubectl^[[0m
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.5003435Z shell: /usr/bin/bash -e {0}
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.5003836Z env:
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.5004296Z   LAB: flink-one-pod-deletion-how-many-restarts
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.5004757Z   REVISION: lab/flink-restarts-per-pod-deletion
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.5007609Z   GITHUB_TOKEN: ***
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.5007951Z   SCREENSHOTS: 1
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.5008246Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1395892Z ##[group]Run OUT=evidence/run2 bash labs/$LAB/check.sh
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1396395Z ^[[36;1mOUT=evidence/run2 bash labs/$LAB/check.sh^[[0m
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1416669Z shell: /usr/bin/bash -e {0}
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1416977Z env:
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1417302Z   LAB: flink-one-pod-deletion-how-many-restarts
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1417779Z   REVISION: lab/flink-restarts-per-pod-deletion
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1420247Z   GITHUB_TOKEN: ***
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1420516Z   SCREENSHOTS: 1
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1420759Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:25:00.3711216Z kind v0.30.0 go1.24.6 linux/amd64
+run (2)	UNKNOWN STEP	2026-12-17T21:25:00.4109504Z server v1.34.0
+run (2)	UNKNOWN STEP	2026-12-17T21:25:00.4136105Z 4
+run (2)	UNKNOWN STEP	2026-12-17T21:25:00.4151310Z Mem:              15           1          11           0           3          14
+run (2)	UNKNOWN STEP	2026-12-17T21:25:08.4301008Z flink:1.20-java17 flink@sha256:f2d7d9cdf625dfa94b068f2357c2473c02ca0d240611d673ca2ec6b587b111ba
+run (2)	UNKNOWN STEP	2026-12-17T21:25:36.8358624Z flink:java17 flink@sha256:d2241f443a23b2283a8e95286cc604f48a6d6e3d721157c65f758e49d321bf11
+run (2)	UNKNOWN STEP	2026-12-17T21:26:02.8436522Z otel/opentelemetry-collector-contrib:0.167.0 otel/opentelemetry-collector-contrib@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
+run (2)	UNKNOWN STEP	2026-12-17T21:26:09.2547133Z labs/flink-one-pod-deletion-how-many-restarts/check.sh: line 65: syntax error near unexpected token `pod=$(kubectl -n demo get pods -l app=flink-taskmanager --field-selector=status.phase=Running -o json | jq -r '[.items[]|select(.metadata.deletionTimestamp==null)][0].metadata.name')'
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1165998Z ##[error]Process completed with exit code 2.

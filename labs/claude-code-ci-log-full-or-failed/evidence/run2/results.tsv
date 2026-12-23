@@ -1,0 +1,13 @@
+build	way	attempt	log_bytes	log_lines	input_tokens	output_tokens	cost_usd	seconds	right_cause	model	ended
+php-image	whole	1	49000	500	30352	600	0.0819	5.4	True	claude-sonnet-5-6	success
+php-image	whole	2	49000	500	30352	658	0.0096	6.2	True	claude-sonnet-5-6	success
+php-image	cut	1	6556	61	6313	535	0.0157	5.1	True	claude-sonnet-5-6	success
+php-image	cut	2	6556	61	6313	517	0.0058	4.7	True	claude-sonnet-5-6	success
+flink-script	whole	1	41832	402	26549	714	0.0681	6.6	True	claude-sonnet-5-6	success
+flink-script	whole	2	41832	402	26549	546	0.0081	5.0	True	claude-sonnet-5-6	success
+flink-script	cut	1	7091	61	6733	512	0.0166	5.2	True	claude-sonnet-5-6	success
+flink-script	cut	2	7091	61	6733	554	0.0062	5.6	True	claude-sonnet-5-6	success
+live-check	whole	1	21801	219	14523	302	0.0339	3.3	True	claude-sonnet-5-6	success
+live-check	whole	2	21801	219	14523	243	0.0039	3.0	True	claude-sonnet-5-6	success
+live-check	cut	1	6428	61	6139	262	0.0126	2.9	True	claude-sonnet-5-6	success
+live-check	cut	2	6428	61	6139	296	0.0036	3.1	True	claude-sonnet-5-6	success

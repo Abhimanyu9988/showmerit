@@ -1,0 +1,3 @@
+**Root cause:** `check.sh` has a Bash syntax error at line 65, so both runs exit with code 2 at the same point, after recording `versions.txt`. The likeliest cause (inferred, since the log doesn't show the script) is a `for` loop just above line 65 that's missing its `do`, making Bash hit `pod=$(...)` where it expected `do`.
+
+**Fix:** Add `do` to that loop header (`for ...; do`), checking that it has a matching `done`, then run `bash -n labs/flink-one-pod-deletion-how-many-restarts/check.sh` before pushing.

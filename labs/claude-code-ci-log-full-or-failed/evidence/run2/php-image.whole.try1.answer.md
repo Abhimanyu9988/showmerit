@@ -1,0 +1,3 @@
+**Root cause:** both runs exited after the control checks passed because `check.sh` asked Docker for `php:8.5.14-apache`, which wasn't in the runner's local image store under that name (`No such image`), probably via a `docker image inspect` writing to the still-empty `images.txt`.
+
+**Fix:** run `docker pull php:8.5.14-apache` in `labs/php-8-5-14-wordpress-nextcloud-drupal-images/check.sh` before that lookup, or, if the control deliberately used a different tag or digest (the log doesn't show which), use that same reference in the lookup.

@@ -1,0 +1,500 @@
+run (2)	UNKNOWN STEP	﻿2026-12-18T08:10:32.1531079Z Current runner version: '2.338.2'
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1554454Z ##[group]Runner Image Provisioner
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1555373Z Hosted Compute Agent
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1555991Z Version: 20261207.648
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1556611Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1557311Z Build Date: 2026-12-07T12:11:09Z
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1558315Z Worker ID: {e9ddf87c-5af6-4353-a147-c6ba3fe9417e}
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1559043Z Region: centralus
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1559693Z Cloud: Azure
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1560400Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1562780Z ##[group]Operating System
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1564237Z Ubuntu
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1565017Z 26.04.1
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1565767Z LTS
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1566495Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1567317Z ##[group]Runner Image
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1568525Z Image: ubuntu-26.04
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1569389Z Version: 20261214.36.1
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1571278Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1573185Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1574157Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1575353Z ##[group]GITHUB_TOKEN Permissions
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1578500Z Contents: read
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1579167Z Metadata: read
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1580069Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1582358Z Secret source: Actions
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1583295Z Cache mode: write
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.1584273Z Prepare workflow directory
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.2068815Z Prepare all required actions
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.2141641Z Getting action download info
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.5475324Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.7102996Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9059326Z Complete job name: run (2)
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9763574Z ##[group]Run actions/checkout@v4
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9764402Z with:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9764979Z   repository: Abhimanyu9988/showmerit
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9769464Z   token: ***
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9770031Z   ssh-strict: true
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9770597Z   ssh-user: git
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9771120Z   persist-credentials: true
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9771673Z   clean: true
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9772205Z   sparse-checkout-cone-mode: true
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9772812Z   fetch-depth: 1
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9773531Z   fetch-tags: false
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9774030Z   show-progress: true
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9774519Z   lfs: false
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9775021Z   submodules: false
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9775593Z   set-safe-directory: true
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9776172Z   allow-unsafe-pr-checkout: false
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9777006Z env:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9777545Z   LAB: php-8-5-14-wordpress-nextcloud-drupal-images
+run (2)	UNKNOWN STEP	2026-12-18T08:10:32.9778368Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0785190Z Syncing repository: Abhimanyu9988/showmerit
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0788360Z ##[group]Getting Git version info
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0789628Z Working directory is '/home/runner/work/showmerit/showmerit'
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0791257Z [command]/usr/bin/git version
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0792114Z git version 2.56.1
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0794703Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0801510Z Temporarily overriding HOME='/home/runner/work/_temp/5b3da2c3-a9ca-4497-8dd0-de7abd6c3f43' before making global git config changes
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0803467Z Adding repository directory to the temporary git global config as a safe directory
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0805966Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/showmerit/showmerit
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0861177Z Deleting the contents of '/home/runner/work/showmerit/showmerit'
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0864211Z ##[group]Initializing the repository
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0868569Z [command]/usr/bin/git init /home/runner/work/showmerit/showmerit
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0963266Z hint: Using 'master' as the name for the initial branch. This default branch name
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0964780Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0965833Z hint: to use in all of your new repositories, which will suppress this warning,
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0966678Z hint: call:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0967148Z hint:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0967711Z hint: 	git config --global init.defaultBranch <name>
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0968722Z hint:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0969425Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0970359Z hint: 'development'. The just-created branch can be renamed via this command:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0971145Z hint:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0971628Z hint: 	git branch -m <name>
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0972435Z hint:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0973395Z hint: Disable this message with "git config set advice.defaultBranchName false"
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0974562Z Initialized empty Git repository in /home/runner/work/showmerit/showmerit/.git/
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0983150Z [command]/usr/bin/git remote add origin https://github.com/Abhimanyu9988/showmerit
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1031864Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1033157Z ##[group]Disabling automatic garbage collection
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1034672Z [command]/usr/bin/git config --local gc.auto 0
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1065517Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1066537Z ##[group]Setting up auth
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1072703Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1100521Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1458766Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1486412Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1713917Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1744515Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1972481Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.2014565Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.2016075Z ##[group]Fetching the repository
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.2022888Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8d4da1cc1c9169c336f08c0a1d827c87017774e6:refs/remotes/origin/lab/php-app-images
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1716097Z From https://github.com/Abhimanyu9988/showmerit
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1718538Z  * [new ref]         8d4da1cc1c9169c336f08c0a1d827c87017774e6 -> origin/lab/php-app-images
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1721988Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1723366Z ##[group]Determining the checkout info
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1725261Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1726175Z [command]/usr/bin/git sparse-checkout disable
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1782982Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1816277Z ##[group]Checking out the ref
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1820668Z [command]/usr/bin/git checkout --progress --force -B lab/php-app-images refs/remotes/origin/lab/php-app-images
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.3732025Z Switched to a new branch 'lab/php-app-images'
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.3734834Z branch 'lab/php-app-images' set up to track 'origin/lab/php-app-images'.
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.3745056Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.3791453Z [command]/usr/bin/git log -1 --format=%H
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.3813741Z 8d4da1cc1c9169c336f08c0a1d827c87017774e6
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4100176Z ##[group]Run OUT=evidence/run2 bash labs/$LAB/check.sh
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4102342Z ^[[36;1mOUT=evidence/run2 bash labs/$LAB/check.sh^[[0m
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4131824Z shell: /usr/bin/bash -e {0}
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4133474Z env:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4134785Z   LAB: php-8-5-14-wordpress-nextcloud-drupal-images
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4148493Z   GH_TOKEN: ***
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4149646Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4329493Z start 2026-12-18T08:10:34Z
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.5932739Z == 1. Control: does the check see each condition when it IS there? (8.5.14)
+run (2)	UNKNOWN STEP	2026-12-18T08:10:52.7995384Z control: everything on	started	its own entrypoint
+run (2)	UNKNOWN STEP	2026-12-18T08:10:52.8551521Z control: everything on	document_root	/var/www/html
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0725142Z control: everything on	version	8.5.14
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0754120Z control: everything on	sapi	apache2handler
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0782628Z control: everything on	jit	on
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0809949Z control: everything on	opcache.jit	tracing
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0837738Z control: everything on	opcache.jit_buffer_size	8M
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0863984Z control: everything on	lc_ctype	C.UTF-8
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0891589Z control: everything on	shell_charmap	ANSI_X3.4-1968
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0919236Z control: everything on	sendmail_program_exists	no
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0943822Z control: everything on	virtual_function	yes
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0993640Z control: everything on	php_has_the_fixes	yes
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.1679108Z control: everything on	one_line_check	8.5.14 JIT on
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.2480025Z control: everything on	apache_modules	include_module,php_module
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.3014654Z control: everything on	ErrorDocument_in_apache_config	ErrorDocument 500 /error.php
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.3552270Z control: everything on	ErrorDocument_in_htaccess	ErrorDocument 400 /error.php
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.4093045Z control: everything on	lines_calling_virtual	1
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.5630549Z Error response from daemon: No such image: php:8.5.14-apache
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6450071Z ##[error]Process completed with exit code 1.
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6519776Z ##[group]Run for f in labs/$LAB/evidence/run2/*; do [ -f "$f" ] || continue; echo "===== FILE $(basename $f)"; head -c 20000 "$f"; echo; done
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6520701Z ^[[36;1mfor f in labs/$LAB/evidence/run2/*; do [ -f "$f" ] || continue; echo "===== FILE $(basename $f)"; head -c 20000 "$f"; echo; done^[[0m
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6547929Z shell: /usr/bin/bash -e {0}
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6548425Z env:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6548805Z   LAB: php-8-5-14-wordpress-nextcloud-drupal-images
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6549262Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6622629Z ===== FILE images.txt
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6645932Z 
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6670354Z ===== FILE jit-lines.txt
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6692550Z 
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6716809Z ===== FILE results.tsv
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6738378Z control: everything on	started	its own entrypoint
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6739175Z control: everything on	document_root	/var/www/html
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6739943Z control: everything on	version	8.5.14
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6740590Z control: everything on	sapi	apache2handler
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6741174Z control: everything on	jit	on
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6741709Z control: everything on	opcache.jit	tracing
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6742637Z control: everything on	opcache.jit_buffer_size	8M
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6743290Z control: everything on	lc_ctype	C.UTF-8
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6743846Z control: everything on	shell_charmap	ANSI_X3.4-1968
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6744520Z control: everything on	sendmail_program_exists	no
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6745612Z control: everything on	virtual_function	yes
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6746201Z control: everything on	php_has_the_fixes	yes
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6746750Z control: everything on	one_line_check	8.5.14 JIT on
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6747333Z control: everything on	apache_modules	include_module,php_module
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6748079Z control: everything on	ErrorDocument_in_apache_config	ErrorDocument 500 /error.php
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6748718Z control: everything on	ErrorDocument_in_htaccess	ErrorDocument 400 /error.php
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6749238Z control: everything on	lines_calling_virtual	1
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6749537Z 
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6765526Z ===== FILE run.log
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6785586Z start 2026-12-18T08:10:34Z
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6786215Z == 1. Control: does the check see each condition when it IS there? (8.5.14)
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6787026Z control: everything on	started	its own entrypoint
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6788179Z control: everything on	document_root	/var/www/html
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6788803Z control: everything on	version	8.5.14
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6789500Z control: everything on	sapi	apache2handler
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6790329Z control: everything on	jit	on
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6790707Z control: everything on	opcache.jit	tracing
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6791138Z control: everything on	opcache.jit_buffer_size	8M
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6791549Z control: everything on	lc_ctype	C.UTF-8
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6792331Z control: everything on	shell_charmap	ANSI_X3.4-1968
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6793025Z control: everything on	sendmail_program_exists	no
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6793725Z control: everything on	virtual_function	yes
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6794135Z control: everything on	php_has_the_fixes	yes
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6794644Z control: everything on	one_line_check	8.5.14 JIT on
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6795140Z control: everything on	apache_modules	include_module,php_module
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6796037Z control: everything on	ErrorDocument_in_apache_config	ErrorDocument 500 /error.php
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6796987Z control: everything on	ErrorDocument_in_htaccess	ErrorDocument 400 /error.php
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6797778Z control: everything on	lines_calling_virtual	1
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6798678Z Error response from daemon: No such image: php:8.5.14-apache
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6799155Z 
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6812469Z ===== FILE t
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6832494Z version	8.5.14
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6833040Z sapi	apache2handler
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6833523Z thread_safe	no
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6833896Z jit	on
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6834552Z opcache.jit	tracing
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6835098Z opcache.jit_buffer_size	8M
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6835460Z lc_ctype	C.UTF-8
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6835868Z env_LANG	C
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6836292Z env_LC_ALL	(empty)
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6836606Z env_LC_CTYPE	(empty)
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6836914Z shell_charmap	ANSI_X3.4-1968
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6837262Z default_charset	UTF-8
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6837544Z sendmail_program_exists	no
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6838118Z virtual_function	yes
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6838390Z 
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6859439Z ===== FILE v
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6876978Z /var/www/html/index.php:2:virtual("/part.php");
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6879814Z 
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6901072Z ===== FILE virtual-calls.txt
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6920107Z control: everything on	/var/www/html/index.php:2:virtual("/part.php");
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6922307Z 
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6997082Z ##[group]Run actions/upload-artifact@v4
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6997475Z with:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6997766Z   name: evidence-run2
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6998583Z   path: labs/php-8-5-14-wordpress-nextcloud-drupal-images/evidence/run2/
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6999110Z   if-no-files-found: warn
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6999472Z   compression-level: 6
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6999807Z   overwrite: false
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.7000139Z   include-hidden-files: false
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.7000617Z env:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.7000976Z   LAB: php-8-5-14-wordpress-nextcloud-drupal-images
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.7001391Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.8624255Z (node:3467) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.8625010Z (Use `node --trace-deprecation ...` to show where the warning was created)
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.8683857Z With the provided path, there will be 7 files uploaded
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.8689382Z Artifact name is valid!
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.8690008Z Root directory input is valid!
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.1231938Z Beginning upload of artifact content to blob storage
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.1491572Z (node:3467) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.2880805Z Uploaded bytes 1870
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.3289176Z Finished uploading artifact content to blob storage!
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.3290149Z SHA256 digest of uploaded artifact zip is e918553123de1b68bf98dd67d1a4eef5064d1016206de3bd5f0fc800838272e5
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.3291412Z Finalizing artifact upload
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.6645401Z Artifact evidence-run2.zip successfully finalized. Artifact ID 17208241058
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.6646618Z Artifact evidence-run2 has been successfully uploaded! Final size is 1870 bytes. Artifact ID is 17208241058
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.6653662Z Artifact download URL: https://github.com/Abhimanyu9988/showmerit/actions/runs/50254302646/artifacts/17208241058
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.6865840Z Post job cleanup.
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.7689969Z [command]/usr/bin/git version
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.7724980Z git version 2.56.1
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.7759039Z Temporarily overriding HOME='/home/runner/work/_temp/687a2d19-6d96-4cf7-a7ae-fcebb927fc73' before making global git config changes
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.7760889Z Adding repository directory to the temporary git global config as a safe directory
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.7764711Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/showmerit/showmerit
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.7799837Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.7832038Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.8071891Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.8095082Z http.https://github.com/.extraheader
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.8104328Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.8138158Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.8359162Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.8386842Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.8740520Z Cleaning up orphan processes
+run (2)	UNKNOWN STEP	2026-12-18T08:10:57.9153247Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+run (1)	UNKNOWN STEP	﻿2026-12-18T08:10:31.1801737Z Current runner version: '2.338.2'
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1825003Z ##[group]Runner Image Provisioner
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1825746Z Hosted Compute Agent
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1826209Z Version: 20261207.648
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1826744Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1827310Z Build Date: 2026-12-07T12:11:09Z
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1827898Z Worker ID: {db5496ec-16a3-47be-a545-9b2e7fdb4e1f}
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1828460Z Region: centralus
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1828903Z Cloud: Azure
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1829340Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1830352Z ##[group]Operating System
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1831100Z Ubuntu
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1831556Z 26.04.1
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1832005Z LTS
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1832431Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1832860Z ##[group]Runner Image
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1833312Z Image: ubuntu-26.04
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1833810Z Version: 20261214.36.1
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1834801Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1836005Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1836723Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1837642Z ##[group]GITHUB_TOKEN Permissions
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1839332Z Contents: read
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1839811Z Metadata: read
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1840246Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1842466Z Secret source: Actions
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1843241Z Cache mode: write
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.1843772Z Prepare workflow directory
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.2255798Z Prepare all required actions
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.2316506Z Getting action download info
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.5515017Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+run (1)	UNKNOWN STEP	2026-12-18T08:10:31.6246271Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.2446732Z Complete job name: run (1)
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3122311Z ##[group]Run actions/checkout@v4
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3123127Z with:
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3123616Z   repository: Abhimanyu9988/showmerit
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3127437Z   token: ***
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3127921Z   ssh-strict: true
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3128396Z   ssh-user: git
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3128876Z   persist-credentials: true
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3129390Z   clean: true
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3129865Z   sparse-checkout-cone-mode: true
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3130416Z   fetch-depth: 1
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3131105Z   fetch-tags: false
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3131593Z   show-progress: true
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3132063Z   lfs: false
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3132519Z   submodules: false
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3133013Z   set-safe-directory: true
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3133521Z   allow-unsafe-pr-checkout: false
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3134238Z env:
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3134739Z   LAB: php-8-5-14-wordpress-nextcloud-drupal-images
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3135357Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3988422Z Syncing repository: Abhimanyu9988/showmerit
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3990791Z ##[group]Getting Git version info
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3991630Z Working directory is '/home/runner/work/showmerit/showmerit'
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3992946Z [command]/usr/bin/git version
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3993458Z git version 2.56.1
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.3995111Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4002646Z Temporarily overriding HOME='/home/runner/work/_temp/4c1fe673-b639-4b39-a9ea-3db023c01b25' before making global git config changes
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4004259Z Adding repository directory to the temporary git global config as a safe directory
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4005801Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/showmerit/showmerit
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4065537Z Deleting the contents of '/home/runner/work/showmerit/showmerit'
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4068974Z ##[group]Initializing the repository
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4072939Z [command]/usr/bin/git init /home/runner/work/showmerit/showmerit
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4173591Z hint: Using 'master' as the name for the initial branch. This default branch name
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4175087Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4176182Z hint: to use in all of your new repositories, which will suppress this warning,
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4176969Z hint: call:
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4177535Z hint:
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4178111Z hint: 	git config --global init.defaultBranch <name>
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4178721Z hint:
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4179422Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4180370Z hint: 'development'. The just-created branch can be renamed via this command:
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4181481Z hint:
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4182054Z hint: 	git branch -m <name>
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4182677Z hint:
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4183847Z hint: Disable this message with "git config set advice.defaultBranchName false"
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4185100Z Initialized empty Git repository in /home/runner/work/showmerit/showmerit/.git/
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4191620Z [command]/usr/bin/git remote add origin https://github.com/Abhimanyu9988/showmerit
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4266927Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4267947Z ##[group]Disabling automatic garbage collection
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4268933Z [command]/usr/bin/git config --local gc.auto 0
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4294894Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4295776Z ##[group]Setting up auth
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4299276Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4322098Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4649803Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4673240Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4864199Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.4888027Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.5079736Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.5114590Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.5115615Z ##[group]Fetching the repository
+run (1)	UNKNOWN STEP	2026-12-18T08:10:32.5122662Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8d4da1cc1c9169c336f08c0a1d827c87017774e6:refs/remotes/origin/lab/php-app-images
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.4969973Z From https://github.com/Abhimanyu9988/showmerit
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.4972341Z  * [new ref]         8d4da1cc1c9169c336f08c0a1d827c87017774e6 -> origin/lab/php-app-images
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.4976502Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.4977924Z ##[group]Determining the checkout info
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.4979398Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.4980761Z [command]/usr/bin/git sparse-checkout disable
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.5199781Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.5265171Z ##[group]Checking out the ref
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.5268042Z [command]/usr/bin/git checkout --progress --force -B lab/php-app-images refs/remotes/origin/lab/php-app-images
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.7192637Z Switched to a new branch 'lab/php-app-images'
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.7203315Z branch 'lab/php-app-images' set up to track 'origin/lab/php-app-images'.
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.7206335Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.7257439Z [command]/usr/bin/git log -1 --format=%H
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.7269008Z 8d4da1cc1c9169c336f08c0a1d827c87017774e6
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.8431407Z ##[group]Run OUT=evidence/run1 bash labs/$LAB/check.sh
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.8432405Z ^[[36;1mOUT=evidence/run1 bash labs/$LAB/check.sh^[[0m
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.8459547Z shell: /usr/bin/bash -e {0}
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.8460237Z env:
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.8460861Z   LAB: php-8-5-14-wordpress-nextcloud-drupal-images
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.8463670Z   GH_TOKEN: ***
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.8463964Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:33.9709729Z start 2026-12-18T08:10:33Z
+run (1)	UNKNOWN STEP	2026-12-18T08:10:34.2220871Z == 1. Control: does the check see each condition when it IS there? (8.5.14)
+run (1)	UNKNOWN STEP	2026-12-18T08:10:49.4021382Z control: everything on	started	its own entrypoint
+run (1)	UNKNOWN STEP	2026-12-18T08:10:49.4524482Z control: everything on	document_root	/var/www/html
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.6309404Z control: everything on	version	8.5.14
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.6335006Z control: everything on	sapi	apache2handler
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.6359732Z control: everything on	jit	on
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.6383613Z control: everything on	opcache.jit	tracing
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.6407526Z control: everything on	opcache.jit_buffer_size	8M
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.6429576Z control: everything on	lc_ctype	C.UTF-8
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.6451110Z control: everything on	shell_charmap	ANSI_X3.4-1968
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.6472950Z control: everything on	sendmail_program_exists	no
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.6494544Z control: everything on	virtual_function	yes
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.6537828Z control: everything on	php_has_the_fixes	yes
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.7137153Z control: everything on	one_line_check	8.5.14 JIT on
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.7847606Z control: everything on	apache_modules	include_module,php_module
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.8289796Z control: everything on	ErrorDocument_in_apache_config	ErrorDocument 500 /error.php
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.8733002Z control: everything on	ErrorDocument_in_htaccess	ErrorDocument 400 /error.php
+run (1)	UNKNOWN STEP	2026-12-18T08:10:52.9178953Z control: everything on	lines_calling_virtual	1
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.0478967Z Error response from daemon: No such image: php:8.5.14-apache
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1231688Z ##[error]Process completed with exit code 1.
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1284081Z ##[group]Run for f in labs/$LAB/evidence/run1/*; do [ -f "$f" ] || continue; echo "===== FILE $(basename $f)"; head -c 20000 "$f"; echo; done
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1285156Z ^[[36;1mfor f in labs/$LAB/evidence/run1/*; do [ -f "$f" ] || continue; echo "===== FILE $(basename $f)"; head -c 20000 "$f"; echo; done^[[0m
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1306458Z shell: /usr/bin/bash -e {0}
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1306762Z env:
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1307050Z   LAB: php-8-5-14-wordpress-nextcloud-drupal-images
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1307439Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1365629Z ===== FILE images.txt
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1386403Z 
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1406986Z ===== FILE jit-lines.txt
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1425640Z 
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1445989Z ===== FILE results.tsv
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1462645Z control: everything on	started	its own entrypoint
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1463185Z control: everything on	document_root	/var/www/html
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1463665Z control: everything on	version	8.5.14
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1464249Z control: everything on	sapi	apache2handler
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1464721Z control: everything on	jit	on
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1465103Z control: everything on	opcache.jit	tracing
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1465524Z control: everything on	opcache.jit_buffer_size	8M
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1465881Z control: everything on	lc_ctype	C.UTF-8
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1466201Z control: everything on	shell_charmap	ANSI_X3.4-1968
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1466523Z control: everything on	sendmail_program_exists	no
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1466869Z control: everything on	virtual_function	yes
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1467186Z control: everything on	php_has_the_fixes	yes
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1467531Z control: everything on	one_line_check	8.5.14 JIT on
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1467945Z control: everything on	apache_modules	include_module,php_module
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1468380Z control: everything on	ErrorDocument_in_apache_config	ErrorDocument 500 /error.php
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1468874Z control: everything on	ErrorDocument_in_htaccess	ErrorDocument 400 /error.php
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1469272Z control: everything on	lines_calling_virtual	1
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1469502Z 
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1483257Z ===== FILE run.log
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1499531Z start 2026-12-18T08:10:33Z
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1500084Z == 1. Control: does the check see each condition when it IS there? (8.5.14)
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1500816Z control: everything on	started	its own entrypoint
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1501302Z control: everything on	document_root	/var/www/html
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1502341Z control: everything on	version	8.5.14
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1502772Z control: everything on	sapi	apache2handler
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1503186Z control: everything on	jit	on
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1503545Z control: everything on	opcache.jit	tracing
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1503970Z control: everything on	opcache.jit_buffer_size	8M
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1504431Z control: everything on	lc_ctype	C.UTF-8
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1504881Z control: everything on	shell_charmap	ANSI_X3.4-1968
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1505334Z control: everything on	sendmail_program_exists	no
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1505737Z control: everything on	virtual_function	yes
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1506081Z control: everything on	php_has_the_fixes	yes
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1506463Z control: everything on	one_line_check	8.5.14 JIT on
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1506822Z control: everything on	apache_modules	include_module,php_module
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1507258Z control: everything on	ErrorDocument_in_apache_config	ErrorDocument 500 /error.php
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1507734Z control: everything on	ErrorDocument_in_htaccess	ErrorDocument 400 /error.php
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1508155Z control: everything on	lines_calling_virtual	1
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1508515Z Error response from daemon: No such image: php:8.5.14-apache
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1508768Z 
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1522030Z ===== FILE t
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1538088Z version	8.5.14
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1538432Z sapi	apache2handler
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1538760Z thread_safe	no
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1539002Z jit	on
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1539535Z opcache.jit	tracing
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1539866Z opcache.jit_buffer_size	8M
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1540264Z lc_ctype	C.UTF-8
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1540715Z env_LANG	C
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1541020Z env_LC_ALL	(empty)
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1541297Z env_LC_CTYPE	(empty)
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1541567Z shell_charmap	ANSI_X3.4-1968
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1541868Z default_charset	UTF-8
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1542112Z sendmail_program_exists	no
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1542358Z virtual_function	yes
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1542510Z 
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1558789Z ===== FILE v
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1573859Z /var/www/html/index.php:2:virtual("/part.php");
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1575637Z 
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1594524Z ===== FILE virtual-calls.txt
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1609755Z control: everything on	/var/www/html/index.php:2:virtual("/part.php");
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1611944Z 
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1670156Z ##[group]Run actions/upload-artifact@v4
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1670681Z with:
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1670996Z   name: evidence-run1
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1671393Z   path: labs/php-8-5-14-wordpress-nextcloud-drupal-images/evidence/run1/
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1671777Z   if-no-files-found: warn
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1672080Z   compression-level: 6
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1672360Z   overwrite: false
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1672635Z   include-hidden-files: false
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1672944Z env:
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1673244Z   LAB: php-8-5-14-wordpress-nextcloud-drupal-images
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.1673604Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.3010272Z (node:3105) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.3011129Z (Use `node --trace-deprecation ...` to show where the warning was created)
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.3064741Z With the provided path, there will be 7 files uploaded
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.3069106Z Artifact name is valid!
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.3091939Z Root directory input is valid!
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.5757742Z Beginning upload of artifact content to blob storage
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.5966239Z (node:3105) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.7316822Z Uploaded bytes 1870
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.7701991Z Finished uploading artifact content to blob storage!
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.7702966Z SHA256 digest of uploaded artifact zip is 95f71f58ace6179c4e5c8ac0113ba113652f31973dbb7e20d41d9b3683b8d86b
+run (1)	UNKNOWN STEP	2026-12-18T08:10:53.7704171Z Finalizing artifact upload
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.1213139Z Artifact evidence-run1.zip successfully finalized. Artifact ID 17207321626
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.1213810Z Artifact evidence-run1 has been successfully uploaded! Final size is 1870 bytes. Artifact ID is 17207321626
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.1219141Z Artifact download URL: https://github.com/Abhimanyu9988/showmerit/actions/runs/50254302646/artifacts/17207321626
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.1404258Z Post job cleanup.
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.2093736Z [command]/usr/bin/git version
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.2127532Z git version 2.56.1
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.2155220Z Temporarily overriding HOME='/home/runner/work/_temp/2ccd971a-5caa-4b61-b9bb-69204cfe2f17' before making global git config changes
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.2156245Z Adding repository directory to the temporary git global config as a safe directory
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.2159235Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/showmerit/showmerit
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.2191072Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.2218048Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.2433027Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.2450323Z http.https://github.com/.extraheader
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.2457338Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.2484141Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.2676452Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.2702092Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.3013803Z Cleaning up orphan processes
+run (1)	UNKNOWN STEP	2026-12-18T08:10:54.3297989Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,61 @@
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0972435Z hint:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0973395Z hint: Disable this message with "git config set advice.defaultBranchName false"
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0974562Z Initialized empty Git repository in /home/runner/work/showmerit/showmerit/.git/
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.0983150Z [command]/usr/bin/git remote add origin https://github.com/Abhimanyu9988/showmerit
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1031864Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1033157Z ##[group]Disabling automatic garbage collection
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1034672Z [command]/usr/bin/git config --local gc.auto 0
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1065517Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1066537Z ##[group]Setting up auth
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1072703Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1100521Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1458766Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1486412Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1713917Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1744515Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.1972481Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.2014565Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.2016075Z ##[group]Fetching the repository
+run (2)	UNKNOWN STEP	2026-12-18T08:10:33.2022888Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8d4da1cc1c9169c336f08c0a1d827c87017774e6:refs/remotes/origin/lab/php-app-images
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1716097Z From https://github.com/Abhimanyu9988/showmerit
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1718538Z  * [new ref]         8d4da1cc1c9169c336f08c0a1d827c87017774e6 -> origin/lab/php-app-images
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1721988Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1723366Z ##[group]Determining the checkout info
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1725261Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1726175Z [command]/usr/bin/git sparse-checkout disable
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1782982Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1816277Z ##[group]Checking out the ref
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.1820668Z [command]/usr/bin/git checkout --progress --force -B lab/php-app-images refs/remotes/origin/lab/php-app-images
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.3732025Z Switched to a new branch 'lab/php-app-images'
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.3734834Z branch 'lab/php-app-images' set up to track 'origin/lab/php-app-images'.
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.3745056Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.3791453Z [command]/usr/bin/git log -1 --format=%H
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.3813741Z 8d4da1cc1c9169c336f08c0a1d827c87017774e6
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4100176Z ##[group]Run OUT=evidence/run2 bash labs/$LAB/check.sh
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4102342Z ^[[36;1mOUT=evidence/run2 bash labs/$LAB/check.sh^[[0m
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4131824Z shell: /usr/bin/bash -e {0}
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4133474Z env:
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4134785Z   LAB: php-8-5-14-wordpress-nextcloud-drupal-images
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4148493Z   GH_TOKEN: ***
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4149646Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.4329493Z start 2026-12-18T08:10:34Z
+run (2)	UNKNOWN STEP	2026-12-18T08:10:34.5932739Z == 1. Control: does the check see each condition when it IS there? (8.5.14)
+run (2)	UNKNOWN STEP	2026-12-18T08:10:52.7995384Z control: everything on	started	its own entrypoint
+run (2)	UNKNOWN STEP	2026-12-18T08:10:52.8551521Z control: everything on	document_root	/var/www/html
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0725142Z control: everything on	version	8.5.14
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0754120Z control: everything on	sapi	apache2handler
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0782628Z control: everything on	jit	on
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0809949Z control: everything on	opcache.jit	tracing
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0837738Z control: everything on	opcache.jit_buffer_size	8M
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0863984Z control: everything on	lc_ctype	C.UTF-8
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0891589Z control: everything on	shell_charmap	ANSI_X3.4-1968
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0919236Z control: everything on	sendmail_program_exists	no
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0943822Z control: everything on	virtual_function	yes
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.0993640Z control: everything on	php_has_the_fixes	yes
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.1679108Z control: everything on	one_line_check	8.5.14 JIT on
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.2480025Z control: everything on	apache_modules	include_module,php_module
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.3014654Z control: everything on	ErrorDocument_in_apache_config	ErrorDocument 500 /error.php
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.3552270Z control: everything on	ErrorDocument_in_htaccess	ErrorDocument 400 /error.php
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.4093045Z control: everything on	lines_calling_virtual	1
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.5630549Z Error response from daemon: No such image: php:8.5.14-apache
+run (2)	UNKNOWN STEP	2026-12-18T08:10:56.6450071Z ##[error]Process completed with exit code 1.

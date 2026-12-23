@@ -1,0 +1,3 @@
+**Root cause:** Both runs hit a Bash syntax error at line 65 of `labs/flink-one-pod-deletion-how-many-restarts/check.sh`, where the parser didn't expect the `pod=$(kubectl …)` assignment, so the script exited with code 2 (the runner differences and Node.js warnings are unrelated).
+
+**Fix:** The log doesn't show the script, but the likeliest cause is a `for` header just above line 65 that's missing `do` (e.g., it should read `for …; do`), or else a missing `;` or newline before `pod=` after a closing `done`, `fi`, `}` or `)`; correct that and confirm with `bash -n` on the script before pushing.

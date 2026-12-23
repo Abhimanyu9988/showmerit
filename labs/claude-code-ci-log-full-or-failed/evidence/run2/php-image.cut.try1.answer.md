@@ -1,0 +1,3 @@
+**Root cause:** `labs/php-8-5-14-wordpress-nextcloud-drupal-images/check.sh` queried `php:8.5.14-apache` in the local Docker daemon (likely with `docker image inspect` or similar), but the image wasn't there, so the script exited with code 1; the earlier control checks probably ran a derived image, and a BuildKit build doesn't necessarily leave its base image in the local store.
+
+**Fix:** Add `docker pull php:8.5.14-apache` before that query in `check.sh`.

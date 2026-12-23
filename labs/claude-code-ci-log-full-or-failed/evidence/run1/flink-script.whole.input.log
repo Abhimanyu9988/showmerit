@@ -1,0 +1,402 @@
+run (2)	UNKNOWN STEP	﻿2026-12-17T21:24:04.9552216Z Current runner version: '2.338.2'
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9574168Z ##[group]Runner Image Provisioner
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9574889Z Hosted Compute Agent
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9575414Z Version: 20261111.635
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9575938Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9576474Z Build Date: 2026-11-11T01:49:01Z
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9577031Z Worker ID: {7e5de55e-5e2a-41d3-968d-ac2ab1bb7c9b}
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9577591Z Region: centralus
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9578011Z Cloud: Azure
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9578427Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9579445Z ##[group]Operating System
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9579923Z Ubuntu
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9580315Z 26.04.1
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9580712Z LTS
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9581159Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9581564Z ##[group]Runner Image
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9582016Z Image: ubuntu-26.04
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9582530Z Version: 20261129.15.1
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9583826Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9584990Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9585769Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9586605Z ##[group]GITHUB_TOKEN Permissions
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9588923Z Contents: read
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9589397Z Metadata: read
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9589832Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9591509Z Secret source: Actions
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9592163Z Cache mode: write
+run (2)	UNKNOWN STEP	2026-12-17T21:24:04.9592715Z Prepare workflow directory
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.0027808Z Prepare all required actions
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.0092785Z Getting action download info
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.3711663Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.4574537Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.7405802Z Complete job name: run (2)
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8392639Z ##[group]Run actions/checkout@v4
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8395307Z with:
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8396012Z   repository: Abhimanyu9988/showmerit
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8400853Z   token: ***
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8401824Z   ssh-strict: true
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8402800Z   ssh-user: git
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8403591Z   persist-credentials: true
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8404137Z   clean: true
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8404603Z   sparse-checkout-cone-mode: true
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8405257Z   fetch-depth: 1
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8406226Z   fetch-tags: false
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8406976Z   show-progress: true
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8407499Z   lfs: false
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8407979Z   submodules: false
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8408457Z   set-safe-directory: true
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8409091Z   allow-unsafe-pr-checkout: false
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8410873Z env:
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8411491Z   LAB: flink-one-pod-deletion-how-many-restarts
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8412165Z   REVISION: lab/flink-restarts-per-pod-deletion
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8416479Z   GITHUB_TOKEN: ***
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8416993Z   SCREENSHOTS: 1
+run (2)	UNKNOWN STEP	2026-12-17T21:24:05.8417452Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1147230Z Syncing repository: Abhimanyu9988/showmerit
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1149674Z ##[group]Getting Git version info
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1150465Z Working directory is '/home/runner/work/showmerit/showmerit'
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1151498Z [command]/usr/bin/git version
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1152095Z git version 2.56.1
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1156576Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1173593Z Temporarily overriding HOME='/home/runner/work/_temp/c27b9afa-0d9f-4881-80fe-23d652679433' before making global git config changes
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1175468Z Adding repository directory to the temporary git global config as a safe directory
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1177147Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/showmerit/showmerit
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1236506Z Deleting the contents of '/home/runner/work/showmerit/showmerit'
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1239732Z ##[group]Initializing the repository
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1243388Z [command]/usr/bin/git init /home/runner/work/showmerit/showmerit
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1331503Z hint: Using 'master' as the name for the initial branch. This default branch name
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1333264Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1334235Z hint: to use in all of your new repositories, which will suppress this warning,
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1335106Z hint: call:
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1335562Z hint:
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1336126Z hint: 	git config --global init.defaultBranch <name>
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1336792Z hint:
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1337468Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1338364Z hint: 'development'. The just-created branch can be renamed via this command:
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1339285Z hint:
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1339834Z hint: 	git branch -m <name>
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1340444Z hint:
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1341365Z hint: Disable this message with "git config set advice.defaultBranchName false"
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1342498Z Initialized empty Git repository in /home/runner/work/showmerit/showmerit/.git/
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1351051Z [command]/usr/bin/git remote add origin https://github.com/Abhimanyu9988/showmerit
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1398334Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1399171Z ##[group]Disabling automatic garbage collection
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1400428Z [command]/usr/bin/git config --local gc.auto 0
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1427192Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1427935Z ##[group]Setting up auth
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1431965Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1456806Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1817250Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.1844616Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.2052434Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.2079906Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.2309968Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.2346358Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.2347334Z ##[group]Fetching the repository
+run (2)	UNKNOWN STEP	2026-12-17T21:24:06.2356790Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +04b18327f290d1942880137df354f6865a648ce1:refs/remotes/origin/lab/flink-restarts-per-pod-deletion
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3035908Z From https://github.com/Abhimanyu9988/showmerit
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3037949Z  * [new ref]         04b18327f290d1942880137df354f6865a648ce1 -> origin/lab/flink-restarts-per-pod-deletion
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3040628Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3041290Z ##[group]Determining the checkout info
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3042006Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3047049Z [command]/usr/bin/git sparse-checkout disable
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3098651Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3123595Z ##[group]Checking out the ref
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.3134566Z [command]/usr/bin/git checkout --progress --force -B lab/flink-restarts-per-pod-deletion refs/remotes/origin/lab/flink-restarts-per-pod-deletion
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4693619Z Switched to a new branch 'lab/flink-restarts-per-pod-deletion'
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4695174Z branch 'lab/flink-restarts-per-pod-deletion' set up to track 'origin/lab/flink-restarts-per-pod-deletion'.
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4704312Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4746659Z [command]/usr/bin/git log -1 --format=%H
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4767795Z 04b18327f290d1942880137df354f6865a648ce1
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4973580Z ##[group]Run sudo curl -sSLo /usr/local/bin/kind https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4974734Z ^[[36;1msudo curl -sSLo /usr/local/bin/kind https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64^[[0m
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4975680Z ^[[36;1msudo curl -sSLo /usr/local/bin/kubectl https://dl.k8s.io/release/v1.34.1/bin/linux/amd64/kubectl^[[0m
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.4976283Z ^[[36;1msudo chmod +x /usr/local/bin/kind /usr/local/bin/kubectl^[[0m
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.5003435Z shell: /usr/bin/bash -e {0}
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.5003836Z env:
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.5004296Z   LAB: flink-one-pod-deletion-how-many-restarts
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.5004757Z   REVISION: lab/flink-restarts-per-pod-deletion
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.5007609Z   GITHUB_TOKEN: ***
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.5007951Z   SCREENSHOTS: 1
+run (2)	UNKNOWN STEP	2026-12-17T21:24:07.5008246Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1395892Z ##[group]Run OUT=evidence/run2 bash labs/$LAB/check.sh
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1396395Z ^[[36;1mOUT=evidence/run2 bash labs/$LAB/check.sh^[[0m
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1416669Z shell: /usr/bin/bash -e {0}
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1416977Z env:
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1417302Z   LAB: flink-one-pod-deletion-how-many-restarts
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1417779Z   REVISION: lab/flink-restarts-per-pod-deletion
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1420247Z   GITHUB_TOKEN: ***
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1420516Z   SCREENSHOTS: 1
+run (2)	UNKNOWN STEP	2026-12-17T21:24:08.1420759Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:25:00.3711216Z kind v0.30.0 go1.24.6 linux/amd64
+run (2)	UNKNOWN STEP	2026-12-17T21:25:00.4109504Z server v1.34.0
+run (2)	UNKNOWN STEP	2026-12-17T21:25:00.4136105Z 4
+run (2)	UNKNOWN STEP	2026-12-17T21:25:00.4151310Z Mem:              15           1          11           0           3          14
+run (2)	UNKNOWN STEP	2026-12-17T21:25:08.4301008Z flink:1.20-java17 flink@sha256:f2d7d9cdf625dfa94b068f2357c2473c02ca0d240611d673ca2ec6b587b111ba
+run (2)	UNKNOWN STEP	2026-12-17T21:25:36.8358624Z flink:java17 flink@sha256:d2241f443a23b2283a8e95286cc604f48a6d6e3d721157c65f758e49d321bf11
+run (2)	UNKNOWN STEP	2026-12-17T21:26:02.8436522Z otel/opentelemetry-collector-contrib:0.167.0 otel/opentelemetry-collector-contrib@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
+run (2)	UNKNOWN STEP	2026-12-17T21:26:09.2547133Z labs/flink-one-pod-deletion-how-many-restarts/check.sh: line 65: syntax error near unexpected token `pod=$(kubectl -n demo get pods -l app=flink-taskmanager --field-selector=status.phase=Running -o json | jq -r '[.items[]|select(.metadata.deletionTimestamp==null)][0].metadata.name')'
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1165998Z ##[error]Process completed with exit code 2.
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1216619Z ##[group]Run for f in labs/$LAB/evidence/run2/*.*; do case "$f" in *.png) continue;; esac; echo "===== FILE $(basename $f)"; head -c 30000 "$f"; done
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1217348Z ^[[36;1mfor f in labs/$LAB/evidence/run2/*.*; do case "$f" in *.png) continue;; esac; echo "===== FILE $(basename $f)"; head -c 30000 "$f"; done^[[0m
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1236757Z shell: /usr/bin/bash -e {0}
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1237108Z env:
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1237397Z   LAB: flink-one-pod-deletion-how-many-restarts
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1237797Z   REVISION: lab/flink-restarts-per-pod-deletion
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1240270Z   GITHUB_TOKEN: ***
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1240519Z   SCREENSHOTS: 1
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1240772Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1300508Z ===== FILE versions.txt
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1320377Z kind v0.30.0 go1.24.6 linux/amd64
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1320805Z server v1.34.0
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1321129Z 4
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1321585Z Mem:              15           1          11           0           3          14
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1322229Z flink:1.20-java17 flink@sha256:f2d7d9cdf625dfa94b068f2357c2473c02ca0d240611d673ca2ec6b587b111ba
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1323089Z flink:java17 flink@sha256:d2241f443a23b2283a8e95286cc604f48a6d6e3d721157c65f758e49d321bf11
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1324106Z otel/opentelemetry-collector-contrib:0.167.0 otel/opentelemetry-collector-contrib@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1381716Z ##[group]Run actions/upload-artifact@v4
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1382030Z with:
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1382281Z   name: evidence-run2
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1382604Z   path: labs/flink-one-pod-deletion-how-many-restarts/evidence/run2/
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1383232Z   if-no-files-found: warn
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1383499Z   compression-level: 6
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1383750Z   overwrite: false
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1384061Z   include-hidden-files: false
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1384309Z env:
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1384595Z   LAB: flink-one-pod-deletion-how-many-restarts
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1384946Z   REVISION: lab/flink-restarts-per-pod-deletion
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1387138Z   GITHUB_TOKEN: ***
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1387448Z   SCREENSHOTS: 1
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.1387662Z ##[endgroup]
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.2743988Z (node:12223) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.2744879Z (Use `node --trace-deprecation ...` to show where the warning was created)
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.2786824Z With the provided path, there will be 1 file uploaded
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.2789029Z Artifact name is valid!
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.2789583Z Root directory input is valid!
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.5599061Z Beginning upload of artifact content to blob storage
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.5783742Z (node:12223) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.7862808Z Uploaded bytes 405
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.8415053Z Finished uploading artifact content to blob storage!
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.8415920Z SHA256 digest of uploaded artifact zip is bc8f7ab449c1efb2ac80fa3bdfe8c6271f18d7e57f7742f44225799f85669a80
+run (2)	UNKNOWN STEP	2026-12-17T21:26:21.8416664Z Finalizing artifact upload
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.1978631Z Artifact evidence-run2.zip successfully finalized. Artifact ID 17165187407
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.1979561Z Artifact evidence-run2 has been successfully uploaded! Final size is 405 bytes. Artifact ID is 17165187407
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.1985461Z Artifact download URL: https://github.com/Abhimanyu9988/showmerit/actions/runs/50160953249/artifacts/17165187407
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.2189614Z Post job cleanup.
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.2906225Z [command]/usr/bin/git version
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.2938913Z git version 2.56.1
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.2967387Z Temporarily overriding HOME='/home/runner/work/_temp/bb546cfc-2b53-486c-8db6-272d9cfa2837' before making global git config changes
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.2969173Z Adding repository directory to the temporary git global config as a safe directory
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.2972154Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/showmerit/showmerit
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.3003081Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.3030289Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.3294789Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.3315469Z http.https://github.com/.extraheader
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.3322392Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.3349910Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.3546799Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.3570151Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.3887068Z Cleaning up orphan processes
+run (2)	UNKNOWN STEP	2026-12-17T21:26:22.4195873Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+run (1)	UNKNOWN STEP	﻿2026-12-17T21:24:09.2728802Z Current runner version: '2.338.2'
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2754784Z ##[group]Runner Image Provisioner
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2755707Z Hosted Compute Agent
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2756375Z Version: 20261207.648
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2757031Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2757776Z Build Date: 2026-12-07T12:11:09Z
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2758519Z Worker ID: {9598c9b5-c23c-4c46-b6a0-0f98690fb6e5}
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2759307Z Region: westus2
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2759896Z Cloud: Azure
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2760459Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2762347Z ##[group]Operating System
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2763104Z Ubuntu
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2763684Z 26.04.1
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2764189Z LTS
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2764779Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2765380Z ##[group]Runner Image
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2766037Z Image: ubuntu-26.04
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2766709Z Version: 20261214.36.1
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2767985Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2769558Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2770584Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2772110Z ##[group]GITHUB_TOKEN Permissions
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2774576Z Contents: read
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2775208Z Metadata: read
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2775767Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2778085Z Secret source: Actions
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2779012Z Cache mode: write
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.2779896Z Prepare workflow directory
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.3327195Z Prepare all required actions
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.3396252Z Getting action download info
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.7768258Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+run (1)	UNKNOWN STEP	2026-12-17T21:24:09.9430406Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.1234470Z Complete job name: run (1)
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2079426Z ##[group]Run actions/checkout@v4
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2080443Z with:
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2081149Z   repository: Abhimanyu9988/showmerit
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2085476Z   token: ***
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2085974Z   ssh-strict: true
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2086479Z   ssh-user: git
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2086990Z   persist-credentials: true
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2087543Z   clean: true
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2088046Z   sparse-checkout-cone-mode: true
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2088634Z   fetch-depth: 1
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2089136Z   fetch-tags: false
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2089645Z   show-progress: true
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2090165Z   lfs: false
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2090636Z   submodules: false
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2091259Z   set-safe-directory: true
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2091841Z   allow-unsafe-pr-checkout: false
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2092779Z env:
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2093337Z   LAB: flink-one-pod-deletion-how-many-restarts
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2094097Z   REVISION: lab/flink-restarts-per-pod-deletion
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2098493Z   GITHUB_TOKEN: ***
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2099012Z   SCREENSHOTS: 1
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.2099496Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3135568Z Syncing repository: Abhimanyu9988/showmerit
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3138459Z ##[group]Getting Git version info
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3139604Z Working directory is '/home/runner/work/showmerit/showmerit'
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3141813Z [command]/usr/bin/git version
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3152195Z git version 2.56.1
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3168619Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3184144Z Temporarily overriding HOME='/home/runner/work/_temp/586c593c-d425-4999-8200-3b407f87d579' before making global git config changes
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3187100Z Adding repository directory to the temporary git global config as a safe directory
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3189731Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/showmerit/showmerit
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3266590Z Deleting the contents of '/home/runner/work/showmerit/showmerit'
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3270495Z ##[group]Initializing the repository
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3274385Z [command]/usr/bin/git init /home/runner/work/showmerit/showmerit
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3401301Z hint: Using 'master' as the name for the initial branch. This default branch name
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3403771Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3406094Z hint: to use in all of your new repositories, which will suppress this warning,
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3408106Z hint: call:
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3409317Z hint:
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3410980Z hint: 	git config --global init.defaultBranch <name>
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3412647Z hint:
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3414296Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3416690Z hint: 'development'. The just-created branch can be renamed via this command:
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3418641Z hint:
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3419857Z hint: 	git branch -m <name>
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3421597Z hint:
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3423383Z hint: Disable this message with "git config set advice.defaultBranchName false"
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3425992Z Initialized empty Git repository in /home/runner/work/showmerit/showmerit/.git/
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3430695Z [command]/usr/bin/git remote add origin https://github.com/Abhimanyu9988/showmerit
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3483787Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3485643Z ##[group]Disabling automatic garbage collection
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3488190Z [command]/usr/bin/git config --local gc.auto 0
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3525377Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3526988Z ##[group]Setting up auth
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3533307Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.3569435Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.4055751Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.4090515Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.4369632Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.4405332Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.4682640Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.4722888Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.4725203Z ##[group]Fetching the repository
+run (1)	UNKNOWN STEP	2026-12-17T21:24:10.4733653Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +04b18327f290d1942880137df354f6865a648ce1:refs/remotes/origin/lab/flink-restarts-per-pod-deletion
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.1988279Z From https://github.com/Abhimanyu9988/showmerit
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.1992338Z  * [new ref]         04b18327f290d1942880137df354f6865a648ce1 -> origin/lab/flink-restarts-per-pod-deletion
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.1997138Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.1998361Z ##[group]Determining the checkout info
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.1999683Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.2004782Z [command]/usr/bin/git sparse-checkout disable
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.2062212Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.2092823Z ##[group]Checking out the ref
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.2097657Z [command]/usr/bin/git checkout --progress --force -B lab/flink-restarts-per-pod-deletion refs/remotes/origin/lab/flink-restarts-per-pod-deletion
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4027411Z Switched to a new branch 'lab/flink-restarts-per-pod-deletion'
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4040984Z branch 'lab/flink-restarts-per-pod-deletion' set up to track 'origin/lab/flink-restarts-per-pod-deletion'.
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4065134Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4106481Z [command]/usr/bin/git log -1 --format=%H
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4136347Z 04b18327f290d1942880137df354f6865a648ce1
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4401676Z ##[group]Run sudo curl -sSLo /usr/local/bin/kind https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4405868Z ^[[36;1msudo curl -sSLo /usr/local/bin/kind https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64^[[0m
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4409452Z ^[[36;1msudo curl -sSLo /usr/local/bin/kubectl https://dl.k8s.io/release/v1.34.1/bin/linux/amd64/kubectl^[[0m
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4412185Z ^[[36;1msudo chmod +x /usr/local/bin/kind /usr/local/bin/kubectl^[[0m
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4454198Z shell: /usr/bin/bash -e {0}
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4455394Z env:
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4456478Z   LAB: flink-one-pod-deletion-how-many-restarts
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4458097Z   REVISION: lab/flink-restarts-per-pod-deletion
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4470134Z   GITHUB_TOKEN: ***
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4471284Z   SCREENSHOTS: 1
+run (1)	UNKNOWN STEP	2026-12-17T21:24:11.4472268Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:24:12.1653286Z ##[group]Run OUT=evidence/run1 bash labs/$LAB/check.sh
+run (1)	UNKNOWN STEP	2026-12-17T21:24:12.1654965Z ^[[36;1mOUT=evidence/run1 bash labs/$LAB/check.sh^[[0m
+run (1)	UNKNOWN STEP	2026-12-17T21:24:12.1695391Z shell: /usr/bin/bash -e {0}
+run (1)	UNKNOWN STEP	2026-12-17T21:24:12.1696471Z env:
+run (1)	UNKNOWN STEP	2026-12-17T21:24:12.1697492Z   LAB: flink-one-pod-deletion-how-many-restarts
+run (1)	UNKNOWN STEP	2026-12-17T21:24:12.1699059Z   REVISION: lab/flink-restarts-per-pod-deletion
+run (1)	UNKNOWN STEP	2026-12-17T21:24:12.1710220Z   GITHUB_TOKEN: ***
+run (1)	UNKNOWN STEP	2026-12-17T21:24:12.1711468Z   SCREENSHOTS: 1
+run (1)	UNKNOWN STEP	2026-12-17T21:24:12.1712403Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:24:56.1137629Z kind v0.30.0 go1.24.6 linux/amd64
+run (1)	UNKNOWN STEP	2026-12-17T21:24:56.2112501Z server v1.34.0
+run (1)	UNKNOWN STEP	2026-12-17T21:24:56.2195496Z 4
+run (1)	UNKNOWN STEP	2026-12-17T21:24:56.2229181Z Mem:              15           1           9           0           4          13
+run (1)	UNKNOWN STEP	2026-12-17T21:25:03.3986083Z flink:1.20-java17 flink@sha256:f2d7d9cdf625dfa94b068f2357c2473c02ca0d240611d673ca2ec6b587b111ba
+run (1)	UNKNOWN STEP	2026-12-17T21:25:28.2882094Z flink:java17 flink@sha256:d2241f443a23b2283a8e95286cc604f48a6d6e3d721157c65f758e49d321bf11
+run (1)	UNKNOWN STEP	2026-12-17T21:25:51.2368592Z otel/opentelemetry-collector-contrib:0.167.0 otel/opentelemetry-collector-contrib@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
+run (1)	UNKNOWN STEP	2026-12-17T21:25:55.5578277Z labs/flink-one-pod-deletion-how-many-restarts/check.sh: line 65: syntax error near unexpected token `pod=$(kubectl -n demo get pods -l app=flink-taskmanager --field-selector=status.phase=Running -o json | jq -r '[.items[]|select(.metadata.deletionTimestamp==null)][0].metadata.name')'
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2762424Z ##[error]Process completed with exit code 2.
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2826749Z ##[group]Run for f in labs/$LAB/evidence/run1/*.*; do case "$f" in *.png) continue;; esac; echo "===== FILE $(basename $f)"; head -c 30000 "$f"; done
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2827724Z ^[[36;1mfor f in labs/$LAB/evidence/run1/*.*; do case "$f" in *.png) continue;; esac; echo "===== FILE $(basename $f)"; head -c 30000 "$f"; done^[[0m
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2865591Z shell: /usr/bin/bash -e {0}
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2865870Z env:
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2866158Z   LAB: flink-one-pod-deletion-how-many-restarts
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2866557Z   REVISION: lab/flink-restarts-per-pod-deletion
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2869531Z   GITHUB_TOKEN: ***
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2869779Z   SCREENSHOTS: 1
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2870008Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2958940Z ===== FILE versions.txt
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2984038Z kind v0.30.0 go1.24.6 linux/amd64
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2984392Z server v1.34.0
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2984789Z 4
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2985330Z Mem:              15           1           9           0           4          13
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2986309Z flink:1.20-java17 flink@sha256:f2d7d9cdf625dfa94b068f2357c2473c02ca0d240611d673ca2ec6b587b111ba
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2987213Z flink:java17 flink@sha256:d2241f443a23b2283a8e95286cc604f48a6d6e3d721157c65f758e49d321bf11
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.2988308Z otel/opentelemetry-collector-contrib:0.167.0 otel/opentelemetry-collector-contrib@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.3055543Z ##[group]Run actions/upload-artifact@v4
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.3055867Z with:
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.3056079Z   name: evidence-run1
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.3056432Z   path: labs/flink-one-pod-deletion-how-many-restarts/evidence/run1/
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.3056859Z   if-no-files-found: warn
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.3057103Z   compression-level: 6
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.3057328Z   overwrite: false
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.3057552Z   include-hidden-files: false
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.3057792Z env:
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.3058031Z   LAB: flink-one-pod-deletion-how-many-restarts
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.3058395Z   REVISION: lab/flink-restarts-per-pod-deletion
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.3061532Z   GITHUB_TOKEN: ***
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.3061779Z   SCREENSHOTS: 1
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.3061998Z ##[endgroup]
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.4771357Z (node:11953) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.4772282Z (Use `node --trace-deprecation ...` to show where the warning was created)
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.4825004Z With the provided path, there will be 1 file uploaded
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.4830957Z Artifact name is valid!
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.4851784Z Root directory input is valid!
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.8504293Z Beginning upload of artifact content to blob storage
+run (1)	UNKNOWN STEP	2026-12-17T21:26:00.8692036Z (node:11953) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.1553246Z Uploaded bytes 405
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.2358556Z Finished uploading artifact content to blob storage!
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.2360494Z SHA256 digest of uploaded artifact zip is 83196ee4e144e00664778f12f0e77358f5d6c4398cc9f92bc6269962fe07d0bd
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.2362031Z Finalizing artifact upload
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.6490362Z Artifact evidence-run1.zip successfully finalized. Artifact ID 17163764580
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.6491787Z Artifact evidence-run1 has been successfully uploaded! Final size is 405 bytes. Artifact ID is 17163764580
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.6496491Z Artifact download URL: https://github.com/Abhimanyu9988/showmerit/actions/runs/50160953249/artifacts/17163764580
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.6747482Z Post job cleanup.
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.7609970Z [command]/usr/bin/git version
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.7650400Z git version 2.56.1
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.7688957Z Temporarily overriding HOME='/home/runner/work/_temp/c715ddf5-2045-4aeb-a200-5f36b6e39b67' before making global git config changes
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.7690237Z Adding repository directory to the temporary git global config as a safe directory
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.7695042Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/showmerit/showmerit
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.7734287Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.7769726Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.8064898Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.8091731Z http.https://github.com/.extraheader
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.8103717Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.8137505Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.8411070Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.8444171Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.8913809Z Cleaning up orphan processes
+run (1)	UNKNOWN STEP	2026-12-17T21:26:01.9482799Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

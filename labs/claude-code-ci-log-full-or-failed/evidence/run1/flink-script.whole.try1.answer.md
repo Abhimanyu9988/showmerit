@@ -1,0 +1,3 @@
+Both runs failed because of a Bash syntax error at line 65 of `labs/flink-one-pod-deletion-how-many-restarts/check.sh` (commit `04b1832`): the parser hit the `pod=$(kubectl ...)` assignment where it wasn't expecting a command, so the script exited with code 2.
+
+The log doesn't show the surrounding lines, but a likely cause is a missing `do` after a `for` loop header, or a missing newline or `;` just before `pod=`, so inspect lines 60–65, restore the missing token, and confirm with `bash -n` on the script before pushing.

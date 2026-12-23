@@ -1,0 +1,3 @@
+**Root cause:** `check.sh` hit `Error response from daemon: No such image: php:8.5.14-apache` right after the first control check because something (likely a `docker image inspect` or similar) expected that tag in the local image store, and `set -e` or an equivalent exit ended the step. The likely reason it's missing, which I can't confirm without the script, is that the control ran an image built `FROM php:8.5.14-apache`, and BuildKit doesn't add base images to the local store.
+
+**Fix:** add `docker pull php:8.5.14-apache` in `check.sh` before the command that inspects or uses it.

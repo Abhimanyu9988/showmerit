@@ -1,0 +1,3 @@
+**Root cause:** after the control checks passed, the next command in `check.sh` asked the Docker daemon for `php:8.5.14-apache`, which isn't in the runner's local image store, so it errored and the step exited 1. This is probably an `inspect`-style command (which doesn't auto-pull) relying on a base image that `docker build`/BuildKit used without saving it locally, though the log doesn't show the command itself.
+
+**Fix:** add `docker pull php:8.5.14-apache` to `labs/$LAB/check.sh` before the first command that inspects or otherwise references that image directly.
