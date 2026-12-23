@@ -1,0 +1,378 @@
+===== default-2.1.339 (2.1.339), request 1, 583 characters
+<system-reminder>
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): main
+
+Status:
+ M app.conf
+?? big.txt
+
+Recent commits:
+3c8c5be first
+
+Claude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+</system-reminder>
+===== default-2.1.339 (2.1.339), request 1, 579 characters
+<system-reminder>
+Attribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):
+- End git commit messages with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- End pull request descriptions with:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+</system-reminder>
+===== cap-8000-2.1.339 (2.1.339), request 1, 583 characters
+<system-reminder>
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): main
+
+Status:
+ M app.conf
+?? big.txt
+
+Recent commits:
+ba883e9 first
+
+Claude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+</system-reminder>
+===== cap-8000-2.1.339 (2.1.339), request 1, 579 characters
+<system-reminder>
+Attribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):
+- End git commit messages with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- End pull request descriptions with:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+</system-reminder>
+===== default-2.1.345 (2.1.345), request 1, 583 characters
+<system-reminder>
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): main
+
+Status:
+ M app.conf
+?? big.txt
+
+Recent commits:
+a0e4186 first
+
+Claude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+</system-reminder>
+===== default-2.1.345 (2.1.345), request 1, 579 characters
+<system-reminder>
+Attribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):
+- End git commit messages with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- End pull request descriptions with:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+</system-reminder>
+===== cap-8000-2.1.345 (2.1.345), request 1, 583 characters
+<system-reminder>
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): main
+
+Status:
+ M app.conf
+?? big.txt
+
+Recent commits:
+19cd2f3 first
+
+Claude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+</system-reminder>
+===== cap-8000-2.1.345 (2.1.345), request 1, 579 characters
+<system-reminder>
+Attribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):
+- End git commit messages with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- End pull request descriptions with:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+</system-reminder>
+===== default-2.1.346 (2.1.346), request 1, 583 characters
+<system-reminder>
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): main
+
+Status:
+ M app.conf
+?? big.txt
+
+Recent commits:
+c7f817b first
+
+Claude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+</system-reminder>
+===== default-2.1.346 (2.1.346), request 1, 579 characters
+<system-reminder>
+Attribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):
+- End git commit messages with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- End pull request descriptions with:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+</system-reminder>
+===== cap-8000-2.1.346 (2.1.346), request 1, 583 characters
+<system-reminder>
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): main
+
+Status:
+ M app.conf
+?? big.txt
+
+Recent commits:
+e913a0b first
+
+Claude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+</system-reminder>
+===== cap-8000-2.1.346 (2.1.346), request 1, 579 characters
+<system-reminder>
+Attribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):
+- End git commit messages with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- End pull request descriptions with:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+</system-reminder>
+===== default-2.1.349 (2.1.349), request 1, 583 characters
+<system-reminder>
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): main
+
+Status:
+ M app.conf
+?? big.txt
+
+Recent commits:
+fa44f49 first
+
+Claude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+</system-reminder>
+===== default-2.1.349 (2.1.349), request 1, 579 characters
+<system-reminder>
+Attribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):
+- End git commit messages with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- End pull request descriptions with:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+</system-reminder>
+===== cap-8000-2.1.349 (2.1.349), request 1, 583 characters
+<system-reminder>
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): main
+
+Status:
+ M app.conf
+?? big.txt
+
+Recent commits:
+72527fa first
+
+Claude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+</system-reminder>
+===== cap-8000-2.1.349 (2.1.349), request 1, 579 characters
+<system-reminder>
+Attribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):
+- End git commit messages with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- End pull request descriptions with:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+</system-reminder>
+===== default-2.1.351 (2.1.351), request 1, 583 characters
+<system-reminder>
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): main
+
+Status:
+ M app.conf
+?? big.txt
+
+Recent commits:
+f0e5bef first
+
+Claude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+</system-reminder>
+===== default-2.1.351 (2.1.351), request 1, 579 characters
+<system-reminder>
+Attribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):
+- End git commit messages with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- End pull request descriptions with:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+</system-reminder>
+===== cap-8000-2.1.351 (2.1.351), request 1, 583 characters
+<system-reminder>
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): main
+
+Status:
+ M app.conf
+?? big.txt
+
+Recent commits:
+faa30d3 first
+
+Claude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+</system-reminder>
+===== cap-8000-2.1.351 (2.1.351), request 1, 579 characters
+<system-reminder>
+Attribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):
+- End git commit messages with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- End pull request descriptions with:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+</system-reminder>
+===== default-2.1.352 (2.1.352), request 1, 583 characters
+<system-reminder>
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): main
+
+Status:
+ M app.conf
+?? big.txt
+
+Recent commits:
+9397266 first
+
+Claude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+</system-reminder>
+===== default-2.1.352 (2.1.352), request 1, 579 characters
+<system-reminder>
+Attribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):
+- End git commit messages with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- End pull request descriptions with:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+</system-reminder>
+===== cap-8000-2.1.352 (2.1.352), request 1, 583 characters
+<system-reminder>
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): main
+
+Status:
+ M app.conf
+?? big.txt
+
+Recent commits:
+bd47f43 first
+
+Claude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+</system-reminder>
+===== cap-8000-2.1.352 (2.1.352), request 1, 579 characters
+<system-reminder>
+Attribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):
+- End git commit messages with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- End pull request descriptions with:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+</system-reminder>
+===== default-2.1.357 (2.1.357), request 1, 583 characters
+<system-reminder>
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): main
+
+Status:
+ M app.conf
+?? big.txt
+
+Recent commits:
+c78657e first
+
+Claude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+</system-reminder>
+===== default-2.1.357 (2.1.357), request 1, 579 characters
+<system-reminder>
+Attribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):
+- End git commit messages with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- End pull request descriptions with:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+</system-reminder>
+===== cap-8000-2.1.357 (2.1.357), request 1, 583 characters
+<system-reminder>
+As you answer the user's questions, you can use the following context:
+# gitStatus
+This is the git status at the start of the conversation. Note that this status is a snapshot in time, and will not update during the conversation.
+
+Current branch: master
+
+Main branch (you will usually use this for PRs): main
+
+Status:
+ M app.conf
+?? big.txt
+
+Recent commits:
+2be8be1 first
+
+Claude Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.
+</system-reminder>
+===== cap-8000-2.1.357 (2.1.357), request 1, 579 characters
+<system-reminder>
+Attribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):
+- End git commit messages with:
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- End pull request descriptions with:
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+</system-reminder>
