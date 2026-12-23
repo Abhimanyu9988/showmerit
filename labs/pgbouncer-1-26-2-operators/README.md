@@ -15,6 +15,7 @@ For your own cluster: `which-version.sh` lists every PgBouncer with the version 
 | `evidence/2026-12-18` | 50294907060 | versions, settings, CloudNativePG on the fixed image |
 | `evidence/2026-12-18-1508` | 50322995244 | the same, plus CloudNativePG's login rules and session pooling on Zalando |
 | `evidence/2026-12-21` | 50801636969 | the same, and Percona now has `percona-pgbouncer:1.26.2-6`: the pooler runs 1.26.2 and the app login works |
+| `evidence/2026-12-23` | 51400011781 | the same, and Percona's chart 3.1.2 now starts `percona-pgbouncer:1.26.2-6` by itself; CloudNativePG, Zalando and Crunchy unchanged |
 
 Each run is two machines with identical `results.tsv`. A run in between, 50321458229, is not evidence: on one machine the test
 login on Crunchy gave up after 70 seconds, before the new database was up. The script now waits up to 5 minutes and logs
