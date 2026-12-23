@@ -4,7 +4,7 @@ question: When does kubectl apply restart Kubernetes pods?
 answer: kubectl apply replaces your pods only when it changes the pod part of the Deployment (the pod template), for example a new container image. Other changes, like an annotation on the Deployment or a new ConfigMap value, leave the running pods alone.
 description: 'To update a pod in Kubernetes, change the pod template and run kubectl apply. In our test that replaced 3 of 3 pods; changes outside it replaced 0.'
 date: '2026-12-13'
-updated: '2026-12-20'
+updated: '2026-12-23'
 sources:
 - title: Kubernetes documentation, "Deployments"
   url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
@@ -28,6 +28,10 @@ A Deployment is the recipe for those pods: which image to run, and how many copi
 ## How do I update a pod in Kubernetes?
 
 Change the pod part of your Deployment file, for example the image, then run kubectl apply. Kubernetes doesn't edit the running pods. It makes new ones from the new recipe and removes the old ones. In our test, a new image replaced all three.
+
+## How do I restart or redeploy pods without changing the file?
+
+Run `kubectl rollout restart deployment/<name>`. It adds a restart time to the pod template, so Kubernetes replaces the old pods with new ones. In our test it replaced all three. The new pods get the same pod spec as before, so a restart doesn't pick up changes from your file. For those, change the file and run kubectl apply. Step 6 of the [full lab](/abhimanyu/articles/kubectl-apply-vs-rollout-restart-what-really-replaces-your-pods/) shows it.
 
 ## Which changes replace the pods?
 
