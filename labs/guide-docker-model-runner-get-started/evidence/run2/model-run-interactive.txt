@@ -1,0 +1,130 @@
+latest: Pulling from docker/model-runner
+517b871c26ea: Pulling fs layer 
+f217fb9364af: Pulling fs layer 
+4f4fb700ef54: Pulling fs layer 
+c0f4e8ab0ef3: Pulling fs layer 
+e894a11fbe42: Pulling fs layer 
+ffd1500fbbcc: Pulling fs layer 
+7744a5f1f895: Pulling fs layer 
+96aae9022e0e: Pulling fs layer 
+4e66c5d19889: Pulling fs layer 
+c40811837675: Pulling fs layer 
+c38bb5d66d79: Pulling fs layer 
+4f4fb700ef54: Pulling fs layer 
+4f4fb700ef54: Already exists 
+44136fa355b3: Already exists 
+4bfbf5b8c8dc: Download complete 
+ffd1500fbbcc: Downloading [===================>                               ]  2.097MB/5.285MB
+e894a11fbe42: Download complete 
+7c44270427f6: Download complete 
+517b871c26ea: Downloading [========>                                          ]   7.34MB/42.17MB
+c0f4e8ab0ef3: Downloading [>                                                  ]  1.049MB/234.5MB
+c0f4e8ab0ef3: Downloading [=====>                                             ]  24.12MB/234.5MB
+f217fb9364af: Download complete 
+c38bb5d66d79: Downloading [======>                                            ]  4.194MB/32.13MB
+ffd1500fbbcc: Download complete 
+c40811837675: Download complete 
+96aae9022e0e: Download complete 
+7744a5f1f895: Downloading [================>                                  ]  10.49MB/32.16MB
+4e66c5d19889: Download complete 
+517b871c26ea: Downloading [=================================>                 ]  28.31MB/42.17MB
+7744a5f1f895: Downloading [==================================================>]  32.16MB/32.16MB
+517b871c26ea: Downloading [==================================================>]  42.17MB/42.17MB
+c0f4e8ab0ef3: Downloading [=========>                                         ]  46.14MB/234.5MB
+c38bb5d66d79: Downloading [==============>                                    ]  9.437MB/32.13MB
+7744a5f1f895: Download complete 
+517b871c26ea: Download complete 
+c0f4e8ab0ef3: Downloading [==============>                                    ]  68.16MB/234.5MB
+c38bb5d66d79: Downloading [========================================>          ]  26.21MB/32.13MB
+517b871c26ea: Extracting 1 s
+c0f4e8ab0ef3: Downloading [====================>                              ]  96.47MB/234.5MB
+c38bb5d66d79: Download complete 
+517b871c26ea: Extracting 1 s
+c0f4e8ab0ef3: Downloading [===========================>                       ]    129MB/234.5MB
+517b871c26ea: Extracting 1 s
+c0f4e8ab0ef3: Downloading [==================================>                ]  160.4MB/234.5MB
+517b871c26ea: Extracting 1 s
+c0f4e8ab0ef3: Downloading [=========================================>         ]  196.1MB/234.5MB
+517b871c26ea: Extracting 1 s
+c0f4e8ab0ef3: Downloading [================================================>  ]  228.6MB/234.5MB
+517b871c26ea: Extracting 1 s
+c0f4e8ab0ef3: Download complete 
+517b871c26ea: Extracting 1 s
+517b871c26ea: Extracting 1 s
+96aae9022e0e: Pull complete 
+517b871c26ea: Pull complete 
+c0f4e8ab0ef3: Extracting 1 s
+c0f4e8ab0ef3: Extracting 1 s
+c0f4e8ab0ef3: Extracting 1 s
+c0f4e8ab0ef3: Extracting 1 s
+c0f4e8ab0ef3: Extracting 1 s
+c0f4e8ab0ef3: Extracting 1 s
+c0f4e8ab0ef3: Extracting 1 s
+c0f4e8ab0ef3: Extracting 1 s
+c0f4e8ab0ef3: Extracting 1 s
+c0f4e8ab0ef3: Extracting 1 s
+c0f4e8ab0ef3: Extracting 1 s
+c0f4e8ab0ef3: Extracting 2 s
+c0f4e8ab0ef3: Extracting 2 s
+c0f4e8ab0ef3: Extracting 2 s
+c0f4e8ab0ef3: Extracting 2 s
+c0f4e8ab0ef3: Extracting 2 s
+c0f4e8ab0ef3: Extracting 2 s
+c0f4e8ab0ef3: Extracting 2 s
+c0f4e8ab0ef3: Extracting 2 s
+c0f4e8ab0ef3: Extracting 2 s
+c0f4e8ab0ef3: Extracting 2 s
+c0f4e8ab0ef3: Extracting 3 s
+c0f4e8ab0ef3: Extracting 3 s
+c0f4e8ab0ef3: Extracting 3 s
+c0f4e8ab0ef3: Extracting 3 s
+c0f4e8ab0ef3: Extracting 3 s
+c0f4e8ab0ef3: Extracting 3 s
+c38bb5d66d79: Extracting 1 s
+c0f4e8ab0ef3: Pull complete 
+c38bb5d66d79: Extracting 1 s
+c38bb5d66d79: Extracting 1 s
+4f4fb700ef54: Pull complete 
+e894a11fbe42: Pull complete 
+f217fb9364af: Pull complete 
+c40811837675: Pull complete 
+4e66c5d19889: Pull complete 
+7744a5f1f895: Extracting 1 s
+c38bb5d66d79: Pull complete 
+7744a5f1f895: Extracting 1 s
+7744a5f1f895: Extracting 1 s
+ffd1500fbbcc: Extracting 1 s
+7744a5f1f895: Pull complete 
+ffd1500fbbcc: Pull complete 
+Digest: sha256:6ec669437f749139f3b092c149d8d574b9076410e9a054bef7f31ad23f69a091
+Status: Downloaded newer image for docker/model-runner:latest
+Successfully pulled docker/model-runner:latest
+Creating model storage volume docker-model-runner-models...
+Starting model runner container docker-model-runner...
+Unable to find model 'ai/smollm2' locally. Pulling from the server.
+bf6f20a60305: Downloading   [>                                                  ]  8.192kB/270.6MB
+cfc7749b96f6: Pull complete [==================================================>]  11.36kB/11.36kB
+cfc7749b96f6: Pull complete [==================================================>]  11.36kB/11.36kB
+bf6f20a60305: Downloading   [>                                                  ]  24.58kB/270.6MB
+bf6f20a60305: Downloading   [======>                                            ]  33.96MB/270.6MB
+bf6f20a60305: Downloading   [=================================>                 ]  180.1MB/270.6MB
+bf6f20a60305: Pull complete [==================================================>]  270.6MB/270.6MB
+Model pulled successfully
+> Send a message (/? for help)Sa
+. y 
+. he
+. ll
+. o 
+. in
+.  o
+. ne
+.  s
+. en
+. te
+. nc
+. e.
+. 
+Hello, world!
+> Send a message (/? for help)/b
+. ye
+. 

@@ -1,0 +1,9 @@
+os: Ubuntu 26.04.1 LTS
+arch: x86_64
+cpus: 4
+memory: 15 GB
+docker: 29.4.2
+docker package: docker-ce 5:29.4.2-2~ubuntu.26.04~resolute docker.io  
+docker-model-plugin: 1.2.10-1~ubuntu.26.04~resolute
+docker model version: Client: Version: v1.2.10 OS/Arch: linux/amd64 Server: Version: (not reachable) Engine: Docker Engine 
+runner containers: docker-model-runner docker/model-runner:latest Up 18 seconds (healthy) 

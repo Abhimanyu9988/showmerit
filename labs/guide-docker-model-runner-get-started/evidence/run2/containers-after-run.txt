@@ -1,0 +1,1 @@
+docker-model-runner docker/model-runner:latest Up 18 seconds (healthy)

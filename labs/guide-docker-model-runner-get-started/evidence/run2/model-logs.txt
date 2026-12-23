@@ -1,0 +1,98 @@
+time=2026-12-23T05:54:54.475Z level=INFO msg=LLAMA_SERVER_PATH path=/app
+time=2026-12-23T05:54:54.476Z level=INFO msg="Successfully initialized store" component=model-manager
+time=2026-12-23T05:54:54.476Z level=INFO msg="Logs endpoint enabled at /logs" dir=/tmp/model-runner-logs
+time=2026-12-23T05:54:54.476Z level=INFO msg="Metrics endpoint enabled at /metrics"
+time=2026-12-23T05:54:54.476Z level=INFO msg="Listening on TCP port" port=12434
+time=2026-12-23T05:54:54.483Z level=WARN msg="failed to parse llama.cpp version from output" output="version: 1.0.0-dev (build 12359, commit b1b770d90)\nbuilt with GNU 15.2.0 for Linux x86_64"
+time=2026-12-23T05:54:54.483Z level=INFO msg="Failed to ensure latest llama.cpp" error="llama.cpp auto-updated is disabled"
+time=2026-12-23T05:54:54.518Z level=INFO msg="installed llama-server" gpuSupport=false
+time=2026-12-23T05:54:54.518Z level=WARN msg="Backend installation failed for" backend=mlx error="MLX is only available on macOS ARM64"
+time=2026-12-23T05:54:54.518Z level=WARN msg="Backend installation failed for" backend=vllm error="vLLM binary not found"
+time=2026-12-23T05:54:54.545Z level=WARN msg="sglang package not found. Install with: uv pip install sglang"
+time=2026-12-23T05:54:54.545Z level=WARN msg="Backend installation failed for" backend=sglang error="sglang package not installed"
+time=2026-12-23T05:54:54.731Z level=INFO msg="Listing available models" component=model-manager
+time=2026-12-23T05:54:54.731Z level=INFO msg="successfully listed models" component=model-manager count=1
+time=2026-12-23T05:54:59.802Z level=INFO msg="Listing available models" component=model-manager
+time=2026-12-23T05:54:59.802Z level=INFO msg="successfully listed models" component=model-manager count=1
+time=2026-12-23T05:55:00.203Z level=INFO msg="pulling model" model=ai/smollm2:360M-Q4_K_M
+time=2026-12-23T05:55:00.203Z level=INFO msg="starting model pull" component=model-manager reference=ai/smollm2:360M-Q4_K_M
+time=2026-12-23T05:55:00.651Z level=INFO msg="remote model digest" component=model-manager digest=sha256:354bf30d0aa3af413d2aa5ae4f23c66d78980072d1e07a5b0d776e9606a2f0b9
+time=2026-12-23T05:55:01.783Z level=INFO msg="model found in local store" component=model-manager reference=ai/smollm2:360M-Q4_K_M
+time=2026-12-23T05:55:02.127Z level=INFO msg="pulling model" model=hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF
+time=2026-12-23T05:55:02.127Z level=INFO msg="starting model pull" component=model-manager reference=huggingface.co/bartowski/llama-3.2-1b-instruct-gguf:latest
+time=2026-12-23T05:55:02.127Z level=INFO msg="using native HuggingFace pull" component=model-manager reference=huggingface.co/bartowski/llama-3.2-1b-instruct-gguf:latest
+time=2026-12-23T05:55:02.127Z level=INFO msg="Pulling native HuggingFace model" component=model-manager repo=bartowski/Llama-3.2-1B-Instruct-GGUF revision=main tag=latest
+time=2026-12-23T05:55:04.874Z level=INFO msg="Writing model to store with tag" component=model-manager model=huggingface.co/bartowski/llama-3.2-1b-instruct-gguf:latest
+time=2026-12-23T05:55:05.819Z level=INFO msg="Listing available models" component=model-manager
+time=2026-12-23T05:55:05.819Z level=INFO msg="successfully listed models" component=model-manager count=2
+time=2026-12-23T05:55:05.884Z level=INFO msg="getting model by reference" component=model-manager reference=ai/smollm2:360M-Q4_K_M
+time=2026-12-23T05:55:05.885Z level=INFO msg="getting model by reference" component=model-manager reference=ai/smollm2:360M-Q4_K_M
+time=2026-12-23T05:55:05.885Z level=INFO msg="getting model by reference" component=model-manager reference=ai/smollm2:360M-Q4_K_M
+time=2026-12-23T05:55:05.885Z level=INFO msg="Loading backend runner" backend=llama.cpp model=sha256:354bf30d0aa3af413d2aa5ae4f23c66d78980072d1e07a5b0d776e9606a2f0b9 mode=completion
+time=2026-12-23T05:55:05.885Z level=INFO msg="Listing available models" component=model-manager
+time=2026-12-23T05:55:05.885Z level=INFO msg="successfully listed models" component=model-manager count=2
+time=2026-12-23T05:55:05.885Z level=INFO msg="getting model by reference" component=model-manager reference=sha256:354bf30d0aa3af413d2aa5ae4f23c66d78980072d1e07a5b0d776e9606a2f0b9
+time=2026-12-23T05:55:05.885Z level=INFO msg="Listing available models" component=model-manager
+time=2026-12-23T05:55:05.885Z level=INFO msg="successfully listed models" component=model-manager count=2
+time=2026-12-23T05:55:05.886Z level=INFO msg="Listing available models" component=model-manager
+time=2026-12-23T05:55:05.886Z level=INFO msg="successfully listed models" component=model-manager count=2
+time=2026-12-23T05:55:05.886Z level=INFO msg="backend args" backend=llama.cpp args="[-ngl 999 --metrics --model /models/bundles/sha256/354bf30d0aa3af413d2aa5ae4f23c66d78980072d1e07a5b0d776e9606a2f0b9/model/model.gguf --host inference-runner-0.sock --jinja]"
+time=2026-12-23T05:55:05.916Z level=INFO msg="warning: no usable GPU found, --gpu-layers option will be ignored"
+time=2026-12-23T05:55:05.916Z level=INFO msg="warning: one possible reason is that llama.cpp was compiled without GPU support"
+time=2026-12-23T05:55:05.916Z level=INFO msg="warning: consult docs/build.md for compilation instructions"
+time=2026-12-23T05:55:05.916Z level=INFO msg="warn: LLAMA_ARG_HOST environment variable is set, but will be overwritten by command line argument --host"
+time=2026-12-23T05:55:05.917Z level=INFO msg="0.00.026.269 I srv  llama_server: initializing ..."
+time=2026-12-23T05:55:05.917Z level=INFO msg="0.00.026.283 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)"
+time=2026-12-23T05:55:05.917Z level=INFO msg="0.00.026.590 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)"
+time=2026-12-23T05:55:05.918Z level=INFO msg="0.00.028.026 I srv    load_model: loading model '/models/bundles/sha256/354bf30d0aa3af413d2aa5ae4f23c66d78980072d1e07a5b0d776e9606a2f0b9/model/model.gguf'"
+time=2026-12-23T05:55:06.192Z level=INFO msg="0.00.301.481 I cmn          init: llama threadpool init, n_threads = 2"
+time=2026-12-23T05:55:06.287Z level=INFO msg="0.00.396.759 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 8192, kv_unified = 'true'"
+time=2026-12-23T05:55:06.289Z level=INFO msg="0.00.398.651 I srv  server_run_i: model loaded"
+time=2026-12-23T05:55:06.289Z level=INFO msg="0.00.398.656 I srv  server_on_li: listening on unix://inference-runner-0.sock"
+time=2026-12-23T05:55:06.387Z level=INFO msg="getting model by reference" component=model-manager reference=ai/smollm2:360M-Q4_K_M
+time=2026-12-23T05:55:06.388Z level=INFO msg="0.00.497.533 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1"
+time=2026-12-23T05:55:06.388Z level=INFO msg="0.00.497.618 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0"
+time=2026-12-23T05:55:06.993Z level=INFO msg="0.01.102.927 I slot print_timing: id  0 | task 0 | prompt eval time =     153.04 ms /    36 tokens (    4.25 ms per token,   235.24 tokens per second)"
+time=2026-12-23T05:55:06.993Z level=INFO msg="0.01.102.932 I slot print_timing: id  0 | task 0 |        eval time =     452.21 ms /    24 tokens (   19.66 ms per token,    50.86 tokens per second)"
+time=2026-12-23T05:55:06.993Z level=INFO msg="0.01.102.933 I slot print_timing: id  0 | task 0 |       total time =     605.25 ms /    60 tokens"
+time=2026-12-23T05:55:06.993Z level=INFO msg="0.01.102.938 I slot print_timing: id  0 | task 0 |    graphs reused =         23"
+time=2026-12-23T05:55:06.993Z level=INFO msg="0.01.102.939 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)"
+time=2026-12-23T05:55:06.993Z level=INFO msg="0.01.102.966 I slot      release: id  0 | task 0 | stop processing: n_tokens = 59, truncated = 0"
+time=2026-12-23T05:55:06.994Z level=INFO msg="getting model by reference" component=model-manager reference=ai/smollm2:360M-Q4_K_M
+time=2026-12-23T05:55:07.071Z level=INFO msg="getting model by reference" component=model-manager reference=hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF
+time=2026-12-23T05:55:07.072Z level=INFO msg="getting model by reference" component=model-manager reference=hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF
+time=2026-12-23T05:55:07.072Z level=INFO msg="getting model by reference" component=model-manager reference=hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF
+time=2026-12-23T05:55:07.072Z level=INFO msg="Loading backend runner" backend=llama.cpp model=sha256:0ba6eb08b8760df73f854ea1c60a7a6f7210bea093733caa1c01363381fa62ca mode=completion
+time=2026-12-23T05:55:07.072Z level=INFO msg="Listing available models" component=model-manager
+time=2026-12-23T05:55:07.073Z level=INFO msg="successfully listed models" component=model-manager count=2
+time=2026-12-23T05:55:07.073Z level=INFO msg="getting model by reference" component=model-manager reference=sha256:0ba6eb08b8760df73f854ea1c60a7a6f7210bea093733caa1c01363381fa62ca
+time=2026-12-23T05:55:07.073Z level=INFO msg="Listing available models" component=model-manager
+time=2026-12-23T05:55:07.073Z level=INFO msg="successfully listed models" component=model-manager count=2
+time=2026-12-23T05:55:07.073Z level=INFO msg="Listing available models" component=model-manager
+time=2026-12-23T05:55:07.074Z level=INFO msg="successfully listed models" component=model-manager count=2
+time=2026-12-23T05:55:07.074Z level=INFO msg="backend args" backend=llama.cpp args="[-ngl 999 --metrics --model /models/bundles/sha256/0ba6eb08b8760df73f854ea1c60a7a6f7210bea093733caa1c01363381fa62ca/model/model.gguf --host inference-runner-1.sock --ctx-size 131072 --jinja]"
+time=2026-12-23T05:55:07.106Z level=INFO msg="warning: no usable GPU found, --gpu-layers option will be ignored"
+time=2026-12-23T05:55:07.106Z level=INFO msg="warning: one possible reason is that llama.cpp was compiled without GPU support"
+time=2026-12-23T05:55:07.106Z level=INFO msg="warning: consult docs/build.md for compilation instructions"
+time=2026-12-23T05:55:07.106Z level=INFO msg="warn: LLAMA_ARG_HOST environment variable is set, but will be overwritten by command line argument --host"
+time=2026-12-23T05:55:07.106Z level=INFO msg="0.00.027.450 I srv  llama_server: initializing ..."
+time=2026-12-23T05:55:07.106Z level=INFO msg="0.00.027.465 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)"
+time=2026-12-23T05:55:07.106Z level=INFO msg="0.00.027.792 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)"
+time=2026-12-23T05:55:07.108Z level=INFO msg="0.00.029.143 I srv    load_model: loading model '/models/bundles/sha256/0ba6eb08b8760df73f854ea1c60a7a6f7210bea093733caa1c01363381fa62ca/model/model.gguf'"
+time=2026-12-23T05:55:09.769Z level=INFO msg="0.02.690.781 I cmn          init: llama threadpool init, n_threads = 2"
+time=2026-12-23T05:55:10.453Z level=INFO msg="0.03.374.058 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 131072, kv_unified = 'true'"
+time=2026-12-23T05:55:10.457Z level=INFO msg="0.03.378.518 I srv  server_run_i: model loaded"
+time=2026-12-23T05:55:10.457Z level=INFO msg="0.03.378.526 I srv  server_on_li: listening on unix://inference-runner-1.sock"
+time=2026-12-23T05:55:10.580Z level=INFO msg="getting model by reference" component=model-manager reference=hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF
+time=2026-12-23T05:55:10.581Z level=INFO msg="0.03.502.836 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1"
+time=2026-12-23T05:55:10.581Z level=INFO msg="0.03.502.921 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0"
+time=2026-12-23T05:55:11.378Z level=INFO msg="0.04.299.848 I slot print_timing: id  0 | task 0 | prompt eval time =     291.96 ms /    41 tokens (    7.12 ms per token,   140.43 tokens per second)"
+time=2026-12-23T05:55:11.378Z level=INFO msg="0.04.299.851 I slot print_timing: id  0 | task 0 |        eval time =     504.64 ms /    10 tokens (   56.07 ms per token,    17.83 tokens per second)"
+time=2026-12-23T05:55:11.378Z level=INFO msg="0.04.299.851 I slot print_timing: id  0 | task 0 |       total time =     796.61 ms /    51 tokens"
+time=2026-12-23T05:55:11.378Z level=INFO msg="0.04.299.857 I slot print_timing: id  0 | task 0 |    graphs reused =          9"
+time=2026-12-23T05:55:11.378Z level=INFO msg="0.04.299.858 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)"
+time=2026-12-23T05:55:11.378Z level=INFO msg="0.04.299.891 I slot      release: id  0 | task 0 | stop processing: n_tokens = 50, truncated = 0"
+time=2026-12-23T05:55:11.379Z level=INFO msg="getting model by reference" component=model-manager reference=hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF
+time=2026-12-23T05:55:11.451Z level=INFO msg="tagging model" component=model-manager source=ai/smollm2 target=docker.io/myorg/smollm2:latest
+time=2026-12-23T05:55:11.516Z level=INFO msg="Listing available models" component=model-manager
+time=2026-12-23T05:55:11.516Z level=INFO msg="successfully listed models" component=model-manager count=2

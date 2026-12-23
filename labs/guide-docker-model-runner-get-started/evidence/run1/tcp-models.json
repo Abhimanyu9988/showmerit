@@ -1,0 +1,1 @@
+{"object":"list","data":[{"id":"docker.io/ai/smollm2:latest","object":"model","created":1742816981,"owned_by":"docker","dmr":{"architecture":"llama","parameters":"361.82 M","quantization":"IQ2_XXS/Q4_K_M","size":"256.35 MiB"}}]}

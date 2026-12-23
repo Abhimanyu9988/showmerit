@@ -1,0 +1,7 @@
+Docker Model Runner is running
+
+BACKEND    STATUS         DETAILS                          
+llama.cpp  Running        llama.cpp unknown                
+mlx        Not Installed  only supported on Apple Silicon  
+sglang     Not Installed  package not installed            
+vllm       Not Installed  binary not found                 

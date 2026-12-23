@@ -1,0 +1,261 @@
+## the machine
+Linux ip-10-0-137-34 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux
+Ubuntu 26.04.1 LTS
+4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/mapper/cow-root  145G   56G   90G  39% /
+## apt sources that mention docker (before)
+microsoft-prod.list
+ubuntu.sources
+
+######## step 1: install the package (Ubuntu/Debian tab)
+$ sudo apt-get update
+Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
+Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [790 kB]
+Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [167 kB]
+Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+Get:23 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [232 kB]
+Get:14 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+Get:15 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [864 kB]
+Get:16 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [189 kB]
+Get:17 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [628 kB]
+Get:18 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [127 kB]
+Get:19 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [144 kB]
+Get:20 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [44.6 kB]
+Get:21 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]
+Fetched 6229 kB in 1s (11.0 MB/s)
+Reading package lists...
+$ sudo apt-get install docker-model-plugin   [ours: -y, so it does not stop to ask]
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Package docker-model-plugin is not available, but is referred to by another package.
+This may mean that the package is missing, has been obsoleted, or
+is only available from another source
+
+E: Package 'docker-model-plugin' has no installation candidate
+[ours] the package isn't in this machine's apt sources. The guide's step before it says: Ensure you have installed
+[ours] Docker Engine (/engine/install/). That page's first step adds Docker's apt repository; we add only that, then retry.
+deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu resolute stable
+Get:6 https://download.docker.com/linux/ubuntu resolute InRelease [32.5 kB]
+Get:7 https://download.docker.com/linux/ubuntu resolute/stable amd64 Packages [37.4 kB]
+Hit:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease
+Fetched 69.9 kB in 0s (797 kB/s)
+Reading package lists...
+Get:1 https://download.docker.com/linux/ubuntu resolute/stable amd64 docker-model-plugin amd64 1.2.10-1~ubuntu.26.04~resolute [7424 kB]
+Fetched 7424 kB in 0s (63.7 MB/s)
+Selecting previously unselected package docker-model-plugin.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214573 files and directories currently installed.)
+Preparing to unpack .../docker-model-plugin_1.2.10-1~ubuntu.26.04~resolute_amd64.deb ...
+Unpacking docker-model-plugin (1.2.10-1~ubuntu.26.04~resolute) ...
+Setting up docker-model-plugin (1.2.10-1~ubuntu.26.04~resolute) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+-> guide says: Docker Model Runner is available as a package. To install it, run ...
+-> happened:   update exit 0, install exit 100 in 12 s: E: Package 'docker-model-plugin' has no installation candidate  | [ours] after adding Docker's apt repository: exit 0: Setting up docker-model-plugin (1.2.10-1~ubuntu.26.04~resolute) ... 
+
+######## step 2: Test the installation: docker model version
+Client:
+ Version:    v1.2.10
+ OS/Arch:    linux/amd64
+
+Server:
+ Version:    (not reachable)
+ Engine:     Docker Engine
+-> guide says: prints the version (test the installation)
+-> happened:   exit 0: Client: Version: v1.2.10 OS/Arch: linux/amd64 Server: Version: (not reachable) Engine: Docker Engine 
+
+######## step 3: Test the installation: docker model run ai/smollm2 (interactive)
+[ours] chat ready (or command ended) after 16 s
+Digest: sha256:6ec669437f749139f3b092c149d8d574b9076410e9a054bef7f31ad23f69a091
+Status: Downloaded newer image for docker/model-runner:latest
+Successfully pulled docker/model-runner:latest
+Creating model storage volume docker-model-runner-models...
+Starting model runner container docker-model-runner...
+Unable to find model 'ai/smollm2' locally. Pulling from the server.
+bf6f20a60305: Downloading   [>                                                  ]  8.192kB/270.6MB
+cfc7749b96f6: Pull complete [==================================================>]  11.36kB/11.36kB
+cfc7749b96f6: Pull complete [==================================================>]  11.36kB/11.36kB
+bf6f20a60305: Downloading   [>                                                  ]  24.58kB/270.6MB
+bf6f20a60305: Downloading   [======>                                            ]  33.96MB/270.6MB
+bf6f20a60305: Downloading   [=================================>                 ]  180.1MB/270.6MB
+bf6f20a60305: Pull complete [==================================================>]  270.6MB/270.6MB
+Model pulled successfully
+> Send a message (/? for help)
+[ours] output quiet after 11 s; typing /bye
+Successfully pulled docker/model-runner:latest
+Creating model storage volume docker-model-runner-models...
+Starting model runner container docker-model-runner...
+Unable to find model 'ai/smollm2' locally. Pulling from the server.
+bf6f20a60305: Downloading   [>                                                  ]  8.192kB/270.6MB
+cfc7749b96f6: Pull complete [==================================================>]  11.36kB/11.36kB
+cfc7749b96f6: Pull complete [==================================================>]  11.36kB/11.36kB
+bf6f20a60305: Downloading   [>                                                  ]  24.58kB/270.6MB
+bf6f20a60305: Downloading   [======>                                            ]  33.96MB/270.6MB
+bf6f20a60305: Downloading   [=================================>                 ]  180.1MB/270.6MB
+bf6f20a60305: Pull complete [==================================================>]  270.6MB/270.6MB
+Model pulled successfully
+> Send a message (/? for help)Sa
+. y 
+. he
+. ll
+. o 
+. in
+.  o
+. ne
+.  s
+. en
+. te
+. nc
+. e.
+. 
+Hello, world!
+> Send a message (/? for help)/b
+. ye
+. 
+docker-model-runner docker/model-runner:latest Up 18 seconds (healthy)
+-> guide says: Test the installation (a chat with the model starts)
+-> happened:   chat ready after 16 s; answer: ''; exit 0 after /bye; first lines: latest: Pulling from docker/model-runner 517b871c26ea: Pulling fs layer f217fb9364af: Pulling fs layer 4f4fb700ef54: Pulling fs layer c0f4e8ab0ef3: Pulling fs layer e894a11fbe42: Pulling fs layer 
+Docker Model Runner is running
+
+BACKEND    STATUS         DETAILS                          
+llama.cpp  Running        llama.cpp unknown                
+mlx        Not Installed  only supported on Apple Silicon  
+sglang     Not Installed  package not installed            
+vllm       Not Installed  binary not found                 
+MODEL NAME  PARAMETERS  QUANTIZATION    ARCHITECTURE  MODEL ID      CREATED        CONTEXT  SIZE        
+smollm2     361.82 M    IQ2_XXS/Q4_K_M  llama         354bf30d0aa3  21 months ago           256.35 MiB  
+
+######## step 4: Note: TCP support is enabled by default for Docker Engine on port 12434
+GET / -> 200 Docker Model Runner is running
+GET /engines/v1/models -> 200
+{"object":"list","data":[{"id":"docker.io/ai/smollm2:latest","object":"model","created":1742816981,"owned_by":"docker","dmr":{"architecture":"llama","parameters":"361.82 M","quantization":"IQ2_XXS/Q4_K_M","size":"256.35 MiB"}}]}
+
+LISTEN 0      4096      172.17.0.1:12434      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:12434      0.0.0.0:*          
+-> guide says: TCP support is enabled by default for Docker Engine on port 12434
+-> happened:   GET / -> HTTP 200 'Docker Model Runner is running '; GET /engines/v1/models -> HTTP 200: {"object":"list","data":[{"id":"docker.io/ai/smollm2:latest","object":"model","created":1742816981,"owned_by":"docker","dmr":{"architecture":"llama","parameters":"361.82 M","quantization":"IQ2_XXS/Q4_
+
+######## step 5: Update DMR in Docker Engine
+$ docker model uninstall-runner --images && docker model install-runner
+517b871c26ea: Download complete
+7744a5f1f895: Download complete
+7c44270427f6: Download complete
+c38bb5d66d79: Download complete
+c0f4e8ab0ef3: Download complete
+96aae9022e0e: Pull complete
+517b871c26ea: Pull complete
+c0f4e8ab0ef3: Pull complete
+4f4fb700ef54: Pull complete
+4e66c5d19889: Pull complete
+c40811837675: Pull complete
+e894a11fbe42: Pull complete
+f217fb9364af: Pull complete
+c38bb5d66d79: Pull complete
+7744a5f1f895: Pull complete
+ffd1500fbbcc: Pull complete
+Digest: sha256:6ec669437f749139f3b092c149d8d574b9076410e9a054bef7f31ad23f69a091
+Status: Downloaded newer image for docker/model-runner:latest
+Successfully pulled docker/model-runner:latest
+Starting model runner container docker-model-runner...
+models before: MODEL NAME PARAMETERS QUANTIZATION ARCHITECTURE MODEL ID CREATED CONTEXT SIZE smollm2 361.82 M IQ2_XXS/Q4_K_M llama 354bf30d0aa3 21 months ago 256.35 MiB 
+models after: MODEL NAME PARAMETERS QUANTIZATION ARCHITECTURE MODEL ID CREATED CONTEXT SIZE smollm2 361.82 M IQ2_XXS/Q4_K_M llama 354bf30d0aa3 21 months ago 256.35 MiB 
+runner images before: docker/model-runner:latest 
+runner images after: docker/model-runner:latest 
+-> guide says: local models are preserved and only the Docker Model Runner images are removed
+-> happened:   exit 0 in 15 s; models before: MODEL NAME PARAMETERS QUANTIZATION ARCHITECTURE MODEL ID CREATED CONTEXT SIZE smollm2 361.82 M IQ2_XXS/Q4_K_M llama 354bf30d0aa3 21 months ago 256.35 MiB  | after: MODEL NAME PARAMETERS QUANTIZATION ARCHITECTURE MODEL ID CREATED CONTEXT SIZE smollm2 361.82 M IQ2_XXS/Q4_K_M llama 354bf30d0aa3 21 months ago 256.35 MiB  | runner images before: docker/model-runner:latest  | after: docker/model-runner:latest 
+
+######## step 6: Pull a model (From the Docker CLI)
+$ docker model pull ai/smollm2:360M-Q4_K_M
+Using cached model: 256.35 MiB
+-> guide says: the model is pulled and cached locally
+-> happened:   exit 0 in 2 s: Using cached model: 256.35 MiB 
+$ docker model pull hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF
+Downloaded 1.56GB of 807.69MB
+Downloaded 1.57GB of 807.69MB
+Downloaded 1.58GB of 807.69MB
+Downloaded 1.59GB of 807.69MB
+Downloaded 1.60GB of 807.69MB
+Downloaded 1.61GB of 807.69MB
+Downloaded 1.62GB of 807.69MB
+Model pulled successfully
+-> guide says: the model is pulled and cached locally
+-> happened:   exit 0 in 4 s: Downloaded 1.62GB of 807.69MB Downloaded 1.62GB of 807.69MB Model pulled successfully 
+MODEL NAME                                           PARAMETERS  QUANTIZATION    ARCHITECTURE  MODEL ID      CREATED        CONTEXT  SIZE        
+huggingface.co/bartowski/llama-3.2-1b-instruct-gguf  1.24B       MOSTLY_Q4_K_M   llama         0ba6eb08b876  2 years ago    131072   762.81MiB   
+smollm2                                              361.82 M    IQ2_XXS/Q4_K_M  llama         354bf30d0aa3  21 months ago           256.35 MiB  
+smollm2:360M-Q4_K_M                                  361.82 M    IQ2_XXS/Q4_K_M  llama         354bf30d0aa3  21 months ago           256.35 MiB  
+
+######## step 7: Run a model (From the Docker CLI: use docker model run)
+$ docker model run ai/smollm2:360M-Q4_K_M "Say hello in one sentence."   [ours: the prompt]
+Hello, I'm here to assist you in various language-related tasks, including translating text and understanding different languages.
+-> guide says: the model runs and answers
+-> happened:   exit 0 in 2 s: Hello, I'm here to assist you in various language-related tasks, including translating text and understanding different languages. 
+$ docker model run hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF "Say hello in one sentence."   [ours: the prompt]
+Hello, how can I assist you today?
+-> guide says: the model runs and answers
+-> happened:   exit 0 in 4 s: Hello, how can I assist you today? 
+
+######## step 8: Publish a model, first command only (tag); push and package need a Docker Hub account
+Model "ai/smollm2" tagged successfully with "myorg/smollm2"
+-> guide says: Tag a pulled model under a new name
+-> happened:   exit 0: Model "ai/smollm2" tagged successfully with "myorg/smollm2" ; in docker model ls: 'myorg/smollm2 361.82 M IQ2_XXS/Q4_K_M llama 354bf30d0aa3 21 months ago 256.35 MiB '
+
+######## step 9: Troubleshooting: docker model logs
+time=2026-12-23T05:55:07.106Z level=INFO msg="0.00.027.465 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)"
+time=2026-12-23T05:55:07.106Z level=INFO msg="0.00.027.792 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)"
+time=2026-12-23T05:55:07.108Z level=INFO msg="0.00.029.143 I srv    load_model: loading model '/models/bundles/sha256/0ba6eb08b8760df73f854ea1c60a7a6f7210bea093733caa1c01363381fa62ca/model/model.gguf'"
+time=2026-12-23T05:55:09.769Z level=INFO msg="0.02.690.781 I cmn          init: llama threadpool init, n_threads = 2"
+time=2026-12-23T05:55:10.453Z level=INFO msg="0.03.374.058 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 131072, kv_unified = 'true'"
+time=2026-12-23T05:55:10.457Z level=INFO msg="0.03.378.518 I srv  server_run_i: model loaded"
+time=2026-12-23T05:55:10.457Z level=INFO msg="0.03.378.526 I srv  server_on_li: listening on unix://inference-runner-1.sock"
+time=2026-12-23T05:55:10.580Z level=INFO msg="getting model by reference" component=model-manager reference=hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF
+time=2026-12-23T05:55:10.581Z level=INFO msg="0.03.502.836 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1"
+time=2026-12-23T05:55:10.581Z level=INFO msg="0.03.502.921 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0"
+time=2026-12-23T05:55:11.378Z level=INFO msg="0.04.299.848 I slot print_timing: id  0 | task 0 | prompt eval time =     291.96 ms /    41 tokens (    7.12 ms per token,   140.43 tokens per second)"
+time=2026-12-23T05:55:11.378Z level=INFO msg="0.04.299.851 I slot print_timing: id  0 | task 0 |        eval time =     504.64 ms /    10 tokens (   56.07 ms per token,    17.83 tokens per second)"
+time=2026-12-23T05:55:11.378Z level=INFO msg="0.04.299.851 I slot print_timing: id  0 | task 0 |       total time =     796.61 ms /    51 tokens"
+time=2026-12-23T05:55:11.378Z level=INFO msg="0.04.299.857 I slot print_timing: id  0 | task 0 |    graphs reused =          9"
+time=2026-12-23T05:55:11.378Z level=INFO msg="0.04.299.858 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)"
+time=2026-12-23T05:55:11.378Z level=INFO msg="0.04.299.891 I slot      release: id  0 | task 0 | stop processing: n_tokens = 50, truncated = 0"
+time=2026-12-23T05:55:11.379Z level=INFO msg="getting model by reference" component=model-manager reference=hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF
+time=2026-12-23T05:55:11.451Z level=INFO msg="tagging model" component=model-manager source=ai/smollm2 target=docker.io/myorg/smollm2:latest
+time=2026-12-23T05:55:11.516Z level=INFO msg="Listing available models" component=model-manager
+time=2026-12-23T05:55:11.516Z level=INFO msg="successfully listed models" component=model-manager count=2
+-> guide says: displays the logs
+-> happened:   exit 0 (124 = still following after 60 s), 98 lines; last: time=2026-12-23T05:55:11.516Z level=INFO msg="Listing available models" component=model-manager time=2026-12-23T05:55:11.516Z level=INFO msg="successfully listed models" component=model-manager count=
+
+## summary
+step  command                                                                                   exit  guide_says                                                                      what_happened
+1     sudo apt-get update; sudo apt-get install docker-model-plugin                             0     Docker Model Runner is available as a package. To install it, run ...           update exit 0, install exit 100 in 12 s: E: Package 'docker-model-plugin' has no installation candidate  | [ours] after adding Docker's apt repository: exit 0: Setting up docker-model-plugin (1.2.10-1~ubuntu.26.04~resolute) ... 
+2     docker model version                                                                      0     prints the version (test the installation)                                      exit 0: Client: Version: v1.2.10 OS/Arch: linux/amd64 Server: Version: (not reachable) Engine: Docker Engine 
+3     docker model run ai/smollm2                                                               0     Test the installation (a chat with the model starts)                            chat ready after 16 s; answer: ''; exit 0 after /bye; first lines: latest: Pulling from docker/model-runner 517b871c26ea: Pulling fs layer f217fb9364af: Pulling fs layer 4f4fb700ef54: Pulling fs layer c0f4e8ab0ef3: Pulling fs layer e894a11fbe42: Pulling fs layer 
+4     curl http://localhost:12434/ [ours]                                                       0     TCP support is enabled by default for Docker Engine on port 12434               GET / -> HTTP 200 'Docker Model Runner is running '; GET /engines/v1/models -> HTTP 200: {"object":"list","data":[{"id":"docker.io/ai/smollm2:latest","object":"model","created":1742816981,"owned_by":"docker","dmr":{"architecture":"llama","parameters":"361.82 M","quantization":"IQ2_XXS/Q4_
+5     docker model uninstall-runner --images && docker model install-runner                     0     local models are preserved and only the Docker Model Runner images are removed  exit 0 in 15 s; models before: MODEL NAME PARAMETERS QUANTIZATION ARCHITECTURE MODEL ID CREATED CONTEXT SIZE smollm2 361.82 M IQ2_XXS/Q4_K_M llama 354bf30d0aa3 21 months ago 256.35 MiB  | after: MODEL NAME PARAMETERS QUANTIZATION ARCHITECTURE MODEL ID CREATED CONTEXT SIZE smollm2 361.82 M IQ2_XXS/Q4_K_M llama 354bf30
+6     docker model pull ai/smollm2:360M-Q4_K_M                                                  0     the model is pulled and cached locally                                          exit 0 in 2 s: Using cached model: 256.35 MiB 
+6     docker model pull hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF                              0     the model is pulled and cached locally                                          exit 0 in 4 s: Downloaded 1.62GB of 807.69MB Downloaded 1.62GB of 807.69MB Model pulled successfully 
+7     docker model run ai/smollm2:360M-Q4_K_M "Say hello in one sentence."                      0     the model runs and answers                                                      exit 0 in 2 s: Hello, I'm here to assist you in various language-related tasks, including translating text and understanding different languages. 
+7     docker model run hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF "Say hello in one sentence."  0     the model runs and answers                                                      exit 0 in 4 s: Hello, how can I assist you today? 
+8     docker model tag ai/smollm2 myorg/smollm2                                                 0     Tag a pulled model under a new name                                             exit 0: Model "ai/smollm2" tagged successfully with "myorg/smollm2" ; in docker model ls: 'myorg/smollm2 361.82 M IQ2_XXS/Q4_K_M llama 354bf30d0aa3 21 months ago 256.35 MiB '
+9     docker model logs                                                                         0     displays the logs                                                               exit 0 (124 = still following after 60 s), 98 lines; last: time=2026-12-23T05:55:11.516Z level=INFO msg="Listing available models" component=model-manager time=2026-12-23T05:55:11.516Z level=INFO msg="successfully listed models" component=model-manager count=
+os: Ubuntu 26.04.1 LTS
+arch: x86_64
+cpus: 4
+memory: 15 GB
+docker: 29.4.2
+docker package: docker-ce 5:29.4.2-2~ubuntu.26.04~resolute docker.io  
+docker-model-plugin: 1.2.10-1~ubuntu.26.04~resolute
+docker model version: Client: Version: v1.2.10 OS/Arch: linux/amd64 Server: Version: (not reachable) Engine: Docker Engine 
+runner containers: docker-model-runner docker/model-runner:latest Up 18 seconds (healthy) 
