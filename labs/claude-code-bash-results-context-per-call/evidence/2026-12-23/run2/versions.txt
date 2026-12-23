@@ -1,0 +1,11 @@
+2026-12-23 12:38:34 UTC
+node v24.24.0
+npm dist-tags now: {"stable":"2.1.352","latest":"2.1.357","next":"2.1.357"}
+2.1.339: 2.1.339 (Claude Code)
+2.1.345: 2.1.345 (Claude Code)
+2.1.346: 2.1.346 (Claude Code)
+2.1.349: 2.1.349 (Claude Code)
+2.1.351: 2.1.351 (Claude Code)
+2.1.352: 2.1.352 (Claude Code)
+2.1.357: 2.1.357 (Claude Code)
+tiktoken           0.12.0
