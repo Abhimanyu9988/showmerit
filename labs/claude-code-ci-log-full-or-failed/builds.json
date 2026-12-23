@@ -1,0 +1,11 @@
+[
+ {"name": "php-image", "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50254302646",
+  "cause": "the image php:8.5.14-apache is not on the runner (Error response from daemon: No such image)",
+  "right_if_all": ["8\\.5\\.14-apache|no such image"]},
+ {"name": "flink-script", "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50160953249",
+  "cause": "a bash syntax error in check.sh, line 65",
+  "right_if_all": ["syntax", "line 65|check\\.sh"]},
+ {"name": "live-check", "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/50371731152",
+  "cause": "one FAIL: the visitor counter check on /tools/kubernetes-1-38-feature-gates/ (45 lines above the error line); the Medium WARN is not it",
+  "right_if_all": ["visitor counter|feature-gates|goatcounter"]}
+]
