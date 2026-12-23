@@ -1,0 +1,9 @@
+plugins: browser sleeps again (recorded at boot)
+jobs.poll: slow window job at apps/desktop/src/plugin_host/runtime/boot/adapter.rs:629:22 took 7.23 ms (budget 0.50 ms)
+plugins: sidecar GUI plugin sync failed: GET /api/plugin?location%5Bdirectory%5D=%2Ftmp%2Ftmp.sXOWxbEtC8%2Fhome-2.6.6-1: connection failed: Connection refused (os error 111)
+plugins: sidecar GUI plugin sync failed: GET /api/plugin?location%5Bdirectory%5D=%2Ftmp%2Ftmp.sXOWxbEtC8%2Fhome-2.6.6-1: connection failed: Connection refused (os error 111)
+opencode-rune: starting local OpenCode background service (pid 15890)
+net-trust: read 113 roots from the system store in 3421 us (119 total unique roots)
+browser engine: downloading 158.0.7.71 in the background
+browser engine 158.0.7.71 installed in 2149009 µs
+browser engine: warmed in 54710 µs (exit status: 0)

@@ -1,0 +1,37 @@
+newest release	at run time	v2.6.6 is newest: yes
+release v2.5.1	published	2026-12-09T20:39:51Z
+release v2.5.1	prerelease	false
+release v2.6.6	published	2026-12-20T07:28:46Z
+release v2.6.6	prerelease	false
+v2.5.1	deb_sha256	sha256:9c0b7bb8da25c628a7dec41779d242b0fc330a6577238e29d382eb636324d3f2
+v2.5.1	deb_bytes	261722760
+v2.5.1	unpacked_bytes	827260753
+v2.5.1	electron_files	60
+v2.5.1	deb_names_libxkbcommon-x11-0	no
+v2.6.6	deb_sha256	sha256:be39967703c866ae75b9fe7cb30be967316b3bba93a506536f5f57f13e3fc98a
+v2.6.6	deb_bytes	162152848
+v2.6.6	unpacked_bytes	481884874
+v2.6.6	electron_files	0
+v2.6.6	deb_names_libxkbcommon-x11-0	no
+clean ubuntu:24.04	x11	PKG after apt install, libxkbcommon-x11-0: not installed
+clean ubuntu:24.04	x11	RESULT after apt install: no window in 40 s
+clean ubuntu:24.04	x11	MSG libxkbcommon-x11.so.0 could not be loaded
+clean ubuntu:24.04	x11	RESULT with libxkbcommon-x11-0 added: window
+clean ubuntu:24.04	x11	RESULT with a software graphics driver added too: window
+clean ubuntu:26.04	x11	PKG after apt install, libxkbcommon-x11-0: not installed
+clean ubuntu:26.04	x11	RESULT after apt install: no window in 40 s
+clean ubuntu:26.04	x11	MSG libxkbcommon-x11.so.0 could not be loaded
+clean ubuntu:26.04	x11	RESULT with libxkbcommon-x11-0 added: window
+clean ubuntu:26.04	x11	RESULT with a software graphics driver added too: window
+clean debian:13	x11	PKG after apt install, libxkbcommon-x11-0: not installed
+clean debian:13	x11	RESULT after apt install: no window in 40 s
+clean debian:13	x11	MSG libxkbcommon-x11.so.0 could not be loaded
+clean debian:13	x11	RESULT with libxkbcommon-x11-0 added: window
+clean debian:13	x11	RESULT with a software graphics driver added too: window
+installed	version	2.5.1
+installed	version	2.6.6
+verdict	2.5.1 opened a window in every round	yes
+verdict	2.6.6 opened a window in every round	yes
+verdict	window_pss_mb: every 2.6.6 round below every 2.5.1 round	yes
+verdict	server_pss_mb: every 2.6.6 round below every 2.5.1 round	no
+verdict	all_pss_mb: every 2.6.6 round below every 2.5.1 round	yes

@@ -1,0 +1,3 @@
+server	355 MB PSS	354 MB private	$W/home-2.6.4-1/d/rune-opencode.stable/cli/2.6.4-x64-8d9d02c4bc67/opencode-cli serve --service
+window	197 MB PSS	194 MB private	/usr/bin/opencode
+

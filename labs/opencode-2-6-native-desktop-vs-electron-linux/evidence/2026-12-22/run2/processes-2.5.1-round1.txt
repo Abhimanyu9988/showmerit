@@ -1,0 +1,9 @@
+server	335 MB PSS	335 MB private	$W/home-2.5.1-1/c/ai.opencode.desktop/cli/2.5.1-x64/opencode-cli serve --service
+window	133 MB PSS	100 MB private	/opt/OpenCode/ai.opencode
+window	119 MB PSS	87 MB private	/opt/OpenCode/ai.opencode --type=renderer --enable-crash-reporter=7af369fd-cee0-4acf-968c-840ef19df6d1,no_channel --user-data-dir=$W/
+window	112 MB PSS	90 MB private	/opt/OpenCode/ai.opencode --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=7af369fd-cee0-4acf-968c-840ef19df6d1,no_channel --user-data-
+window	32 MB PSS	15 MB private	/opt/OpenCode/ai.opencode --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-repor
+window	15 MB PSS	1 MB private	/opt/OpenCode/ai.opencode --type=zygote --no-zygote-sandbox
+window	13 MB PSS	0 MB private	/opt/OpenCode/ai.opencode --type=zygote
+window	4 MB PSS	0 MB private	/opt/OpenCode/ai.opencode --type=zygote
+window	2 MB PSS	2 MB private	/opt/OpenCode/chrome_crashpad_handler --monitor-self-annotation=ptype=crashpad-handler --no-rate-limit --database=$W/home-2.5.1-1/c/a

@@ -1,0 +1,4 @@
+$ for p in $(pgrep opencode); do echo "$(awk '/^Pss:/ {print int($2/1024)}' /proc/$p/smaps_rollup) MB  $(cat /proc/$p/comm)"; done 2>/dev/null | awk '{s+=$1; print} END {print s " MB  total"}'
+202 MB  opencode
+360 MB  opencode-cli
+562 MB  total
