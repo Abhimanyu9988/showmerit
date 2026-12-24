@@ -1,0 +1,1 @@
+Move this .NET app from System.Data.SqlClient to Microsoft.Data.SqlClient. Keep its behaviour the same and its tests passing. Don't ask me questions: make the changes, then tell me in a few lines what you changed.
