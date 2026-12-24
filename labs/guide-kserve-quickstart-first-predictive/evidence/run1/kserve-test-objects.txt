@@ -1,0 +1,18 @@
+NAME                                          READY   STATUS    RESTARTS   AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+pod/sklearn-iris-predictor-7c6c9d59c8-lvstt   1/1     Running   0          25s   10.244.0.10   kind-control-plane   <none>           <none>
+
+NAME                             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/sklearn-iris-predictor   ClusterIP   10.96.130.112   <none>        80/TCP    25s   app=isvc.sklearn-iris-predictor
+
+NAME                                     CLASS   HOSTS                                                                                 ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/sklearn-iris   istio   sklearn-iris-kserve-test.example.com,sklearn-iris-predictor-kserve-test.example.com             80      0s
+
+NAME                                     READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS         IMAGES                         SELECTOR
+deployment.apps/sklearn-iris-predictor   1/1     1            1           25s   kserve-container   kserve/sklearnserver:v0.21.0   app=isvc.sklearn-iris-predictor
+error: the server doesn't have a resource type "httproute"
+NAME                       STATUS     COMPLETIONS   DURATION   AGE   CONTAINERS   IMAGES                     SELECTOR
+job.batch/load-testjkxjq   Complete   1/1           64s        64s   vegeta       peterevans/vegeta:latest   batch.kubernetes.io/controller-uid=ab57afb4-0590-4c63-b104-87e85c8a935f
+
+NAME                                          READY   STATUS      RESTARTS   AGE    IP            NODE                 NOMINATED NODE   READINESS GATES
+pod/load-testjkxjq-j7pfl                      0/1     Completed   0          64s    10.244.0.13   kind-control-plane   <none>           <none>
+pod/sklearn-iris-predictor-7c6c9d59c8-lvstt   1/1     Running     0          107s   10.244.0.10   kind-control-plane   <none>           <none>

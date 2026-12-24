@@ -1,0 +1,314 @@
+## the machine
+Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
+Ubuntu 26.04.1 LTS
+4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+/dev/root       145G   59G   86G  41% /
+
+######## Q1: Verify Installations (kubectl, helm, git)
+$ kubectl version --client
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+-> guide says: prints the version
+-> happened:   exit 0: Client Version: v1.34.1 Kustomize Version: v5.7.1 
+$ helm version
+version.BuildInfo{Version:"v4.3.3", GitCommit:"cd79a8946f4c14b5c153fe988f14d0b2fe32f11c", GitTreeState:"clean", GoVersion:"go1.27.4", KubeClientVersion:"v1.37"}
+-> guide says: prints the version
+-> happened:   exit 0: version.BuildInfo{Version:"v4.3.3", GitCommit:"cd79a8946f4c14b5c153fe988f14d0b2fe32f11c", GitTreeState:"clean", GoVersion:"go1.27.4", KubeClientVersion:"v1.37"} 
+$ git --version
+git version 2.56.1
+-> guide says: prints the version
+-> happened:   exit 0: git version 2.56.1 
+
+######## Q2: kind create cluster
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.34.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Thanks for using kind! 😊
+-> guide says: a local Kubernetes cluster (1.32 or higher is required)
+-> happened:   exit 0 in 33 s; server v1.34.0
+
+######## Q3: git clone https://github.com/kserve/kserve.git; cd kserve
+Cloning into 'kserve'...
+Updating files:  93% (3450/3691)Updating files:  94% (3470/3691)Updating files:  95% (3507/3691)Updating files:  96% (3544/3691)Updating files:  97% (3581/3691)Updating files:  98% (3618/3691)Updating files:  99% (3655/3691)Updating files: 100% (3691/3691)Updating files: 100% (3691/3691), done.
+-> guide says: First, clone the KServe repository
+-> happened:   exit 0 in 17 s; HEAD cff110d05 2026-12-23
+
+######## Q4: KServe Only > Using Quick Install Script > Standard mode
+$ curl -sL "https://github.com/kserve/kserve/releases/download/v0.21.0/kserve-standard-mode-full-install-with-manifests.sh" | bash
+validatingwebhookconfiguration.admissionregistration.k8s.io/inferenceservice.serving.kserve.io serverside-applied
+validatingwebhookconfiguration.admissionregistration.k8s.io/servingruntime.serving.kserve.io serverside-applied
+validatingwebhookconfiguration.admissionregistration.k8s.io/trainedmodel.serving.kserve.io serverside-applied
+[SUCCESS] KServe CRD and core components installed successfully!
+[INFO] Adding deployment mode update: Standard
+[INFO] Applying 1 configuration update(s):
+[INFO]   - deploy.defaultDeploymentMode=Standard
+[INFO] Updating inferenceservice-config...
+[INFO]   ✓ deploy.defaultDeploymentMode = "Standard"
+Warning: resource configmaps/inferenceservice-config is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+configmap/inferenceservice-config configured
+[SUCCESS] ConfigMap updated successfully
+[INFO] Waiting for deployment 'kserve-controller-manager' in namespace 'kserve' to be available...
+deployment.apps/kserve-controller-manager condition met
+[SUCCESS] Deployment 'kserve-controller-manager' in namespace 'kserve' is available!
+[SUCCESS] KServe configuration updated
+[INFO] Waiting for deployment: kserve-controller-manager
+[INFO] Waiting for deployment 'kserve-controller-manager' in namespace 'kserve' to be available...
+deployment.apps/kserve-controller-manager condition met
+[SUCCESS] Deployment 'kserve-controller-manager' in namespace 'kserve' is available!
+[SUCCESS] KServe is ready!
+[INFO] Installing ClusterServingRuntimes...
+clusterservingruntime.serving.kserve.io/kserve-autogluonserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-huggingfaceserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-huggingfaceserver-multinode serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-lgbserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-llm-sglang serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-mlserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-paddleserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-pmmlserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-predictiveserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-sklearnserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-tensorflow-serving serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-torchserve serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-tritonserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-vllmserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-xgbserver serverside-applied
+==========================================
+✅ Installation completed successfully!
+==========================================
+NAME                 STATUS   AGE
+cert-manager         Active   66s
+default              Active   92s
+kserve               Active   40s
+kube-node-lease      Active   92s
+kube-public          Active   92s
+kube-system          Active   92s
+local-path-storage   Active   88s
+NAMESPACE            NAME                                         READY   STATUS    RESTARTS   AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+cert-manager         cert-manager-9cdb9969-f2dd8                  1/1     Running   0          65s   10.244.0.6   kind-control-plane   <none>           <none>
+cert-manager         cert-manager-cainjector-5fb67577f8-4pgjg     1/1     Running   0          65s   10.244.0.5   kind-control-plane   <none>           <none>
+cert-manager         cert-manager-webhook-8f49bfccc-mcghq         1/1     Running   0          65s   10.244.0.7   kind-control-plane   <none>           <none>
+kserve               kserve-controller-manager-69c5977d98-wb98x   2/2     Running   0          40s   10.244.0.9   kind-control-plane   <none>           <none>
+kube-system          coredns-66bc5c9577-kpvp9                     1/1     Running   0          82s   10.244.0.3   kind-control-plane   <none>           <none>
+kube-system          coredns-66bc5c9577-tvgp9                     1/1     Running   0          82s   10.244.0.2   kind-control-plane   <none>           <none>
+kube-system          etcd-kind-control-plane                      1/1     Running   0          91s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kindnet-9sh6g                                1/1     Running   0          82s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-apiserver-kind-control-plane            1/1     Running   0          91s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-controller-manager-kind-control-plane   1/1     Running   0          90s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-proxy-lvs9d                             1/1     Running   0          82s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-scheduler-kind-control-plane            1/1     Running   0          90s   172.18.0.2   kind-control-plane   <none>           <none>
+local-path-storage   local-path-provisioner-7b8c8ddbd6-rjz9t      1/1     Running   0          82s   10.244.0.4   kind-control-plane   <none>           <none>
+error: the server doesn't have a resource type "gatewayclass"
+{
+    "enableGatewayApi": false,
+    "kserveIngressGateway": "kserve/kserve-ingress-gateway",
+    "ingressGateway" : "knative-serving/knative-ingress-gateway",
+    "localGateway" : "knative-serving/knative-local-gateway",
+    "localGatewayService" : "knative-local-gateway.istio-system.svc.cluster.local",
+    "ingressDomain"  : "example.com",
+    "ingressClassName" : "istio",
+    "domainTemplate": "{{ .Name }}-{{ .Namespace }}.{{ .IngressDomain }}",
+    "urlScheme": "http",
+    "disableIstioVirtualHost": false,
+    "disableIngressCreation": false,
+    "disableHTTPRouteTimeout": false
+}{"defaultDeploymentMode":"Standard"}
+-> guide says: a fully functional KServe environment ready for experimentation
+-> happened:   bash exit 0 in 72 s; last line: ✅ Installation completed successfully! ; namespaces: cert-manager default kserve kube-node-lease kube-public kube-system local-path-storage ; ingress/gateway classes: 
+
+######## P1: kubectl create namespace kserve-test
+namespace/kserve-test created
+-> guide says: a namespace for KServe resources
+-> happened:   exit 0: namespace/kserve-test created 
+
+######## P2: Create an InferenceService (Apply from stdin)
+inferenceservice.serving.kserve.io/sklearn-iris created
+-> guide says: the InferenceService is created
+-> happened:   exit 0: inferenceservice.serving.kserve.io/sklearn-iris created 
+
+######## P3: Check InferenceService status
+NAME           URL   READY   PREV   LATEST   PREVROLLEDOUTREVISION   LATESTREADYREVISION   AGE
+sklearn-iris                                                                               0s
+[ours] the page has no wait; we wait up to 10 min for Ready, then ask again
+inferenceservice.serving.kserve.io/sklearn-iris condition met
+NAME           URL                                           READY   PREV   LATEST   PREVROLLEDOUTREVISION   LATESTREADYREVISION   AGE
+sklearn-iris   http://sklearn-iris-kserve-test.example.com   True                                                                  25s
+NAME                                          READY   STATUS    RESTARTS   AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+pod/sklearn-iris-predictor-7c6c9d59c8-lvstt   1/1     Running   0          25s   10.244.0.10   kind-control-plane   <none>           <none>
+
+NAME                             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/sklearn-iris-predictor   ClusterIP   10.96.130.112   <none>        80/TCP    25s   app=isvc.sklearn-iris-predictor
+
+NAME                                     CLASS   HOSTS                                                                                 ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/sklearn-iris   istio   sklearn-iris-kserve-test.example.com,sklearn-iris-predictor-kserve-test.example.com             80      0s
+
+NAME                                     READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS         IMAGES                         SELECTOR
+deployment.apps/sklearn-iris-predictor   1/1     1            1           25s   kserve-container   kserve/sklearnserver:v0.21.0   app=isvc.sklearn-iris-predictor
+Name:             sklearn-iris
+Labels:           <none>
+Namespace:        kserve-test
+Address:          
+Ingress Class:    istio
+Default backend:  <default>
+Rules:
+  Host                                            Path  Backends
+  ----                                            ----  --------
+  sklearn-iris-kserve-test.example.com            
+                                                  /   sklearn-iris-predictor:80 (10.244.0.10:8080)
+  sklearn-iris-predictor-kserve-test.example.com  
+                                                  /   sklearn-iris-predictor:80 (10.244.0.10:8080)
+Annotations:                                      modelFormat: sklearn
+                                                  serving.kserve.io/deploymentMode: Standard
+Events:                                           <none>
+-> guide says: READY True, URL http://sklearn-iris.kserve-test.example.com
+-> happened:   at once: NAME URL READY PREV LATEST PREVROLLEDOUTREVISION LATESTREADYREVISION AGE sklearn-iris 0s  | [ours] wait for Ready: exit 0 after 25 s | then: sklearn-iris http://sklearn-iris-kserve-test.example.com True 25s  | status.url: http://sklearn-iris-kserve-test.example.com
+
+######## P4: Determine the ingress IP and ports
+Error from server (NotFound): namespaces "istio-system" not found
+-> guide says: lists the istio-ingressgateway Service (TYPE LoadBalancer)
+-> happened:   exit 1: Error from server (NotFound): namespaces "istio-system" not found 
+--- Load Balancer tab
+Error from server (NotFound): namespaces "istio-system" not found
+Error from server (NotFound): namespaces "istio-system" not found
+-> guide says: the gateway address and port
+-> happened:   INGRESS_HOST='' INGRESS_PORT=''; Error from server (NotFound): namespaces "istio-system" not found Error from server (NotFound): namespaces "istio-system" not found 
+--- Port Forward tab
+error: error executing jsonpath "{.items[0].metadata.name}": Error executing template: array index out of bounds: index 0, length 0. Printing more information for debugging the template:
+	template was:
+		{.items[0].metadata.name}
+	object given to jsonpath engine was:
+		map[string]interface {}{"apiVersion":"v1", "items":[]interface {}{}, "kind":"List", "metadata":map[string]interface {}{"resourceVersion":""}}
+
+
+error: arguments in resource/name form must have a single resource and name
+-> guide says: forwards localhost:8080 to the ingress gateway
+-> happened:   INGRESS_GATEWAY_SERVICE='' (error: error executing jsonpath "{.items[0].metadata.name}": Error executing template: array index out of bounds: index ); port-forward exited: error: arguments in resource/name form must have a single resource and name 
+
+######## P5: Perform inference
+--- From Ingress gateway with HOST Header tab
+* Host localhost:8080 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0*   Trying [::1]:8080...
+* connect to ::1 port 8080 from ::1 port 46562 failed: Connection refused
+*   Trying 127.0.0.1:8080...
+* connect to 127.0.0.1 port 8080 from 127.0.0.1 port 53302 failed: Connection refused
+* Failed to connect to localhost port 8080 after 0 ms: Could not connect to server
+
+* closing connection #0
+curl: (7) Failed to connect to localhost port 8080 after 0 ms: Could not connect to server
+-> guide says: {"predictions": [1, 1]}
+-> happened:   exit 7, SERVICE_HOSTNAME='sklearn-iris-kserve-test.example.com': * connect to ::1 port 8080 from ::1 port 46562 failed: Connection refused * connect to 127.0.0.1 port 8080 from 127.0.0.1 port 53302 failed: Connection refused * Failed to connect to localhost port 80
+--- From local cluster gateway tab (from a pod in the cluster [ours])
+pod phase Failed, curl exit 6
+* Could not resolve host: sklearn-iris.kserve-test
+* shutting down connection #0
+curl: (6) Could not resolve host: sklearn-iris.kserve-test
+-> guide says: {"predictions": [1, 1]}
+-> happened:   * Could not resolve host: sklearn-iris.kserve-test curl: (6) Could not resolve host: sklearn-iris.kserve-test 
+
+######## [ours] is the model itself up? Same request straight to the predictor Service (not in the guide)
+predictor service: sklearn-iris-predictor
+pod phase Succeeded, curl exit 0
+* Host sklearn-iris-predictor.kserve-test:80 was resolved.
+* IPv6: (none)
+* IPv4: 10.96.130.112
+*   Trying 10.96.130.112:80...
+* Connected to sklearn-iris-predictor.kserve-test (10.96.130.112) port 80
+* using HTTP/1.x
+> POST /v1/models/sklearn-iris:predict HTTP/1.1
+> Host: sklearn-iris-predictor.kserve-test
+> User-Agent: curl/8.11.1
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 65
+> 
+} [65 bytes data]
+* upload completely sent off: 65 bytes
+< HTTP/1.1 200 OK
+< date: Thu, 24 Dec 2026 05:57:44 GMT
+< server: uvicorn
+< content-length: 21
+< content-type: application/json
+< 
+{ [21 bytes data]
+* Connection #0 to host sklearn-iris-predictor.kserve-test left intact
+{"predictions":[1,1]}-> guide says: (not in the guide) shows whether the model answers
+-> happened:   < HTTP/1.1 200 OK {"predictions":[1,1]} 
+
+######## P6: Run performance test (optional)
+job.batch/load-testjkxjq created
+configmap/vegeta-cfg created
+[ours] the page shows the result after the 1-minute test; we wait up to 6 min for the Job to finish
+job.batch/load-testjkxjq condition met
+Requests      [total, rate, throughput]         30000, 500.02, 0.00
+Duration      [total, attack, wait]             59.999s, 59.998s, 1.28ms
+Latencies     [min, mean, 50, 90, 95, 99, max]  38.817µs, 1.44ms, 1.359ms, 1.643ms, 1.929ms, 3.132ms, 23.574ms
+Bytes In      [total, mean]                     0, 0.00
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           0.00%
+Status Codes  [code:count]                      0:30000  
+Error Set:
+Post "http://sklearn-iris.kserve-test.svc.cluster.local/v1/models/sklearn-iris:predict": dial tcp: lookup sklearn-iris.kserve-test.svc.cluster.local on 10.96.0.10:53: no such host
+NAME                       STATUS     COMPLETIONS   DURATION   AGE   CONTAINERS   IMAGES                     SELECTOR
+job.batch/load-testjkxjq   Complete   1/1           64s        64s   vegeta       peterevans/vegeta:latest   batch.kubernetes.io/controller-uid=ab57afb4-0590-4c63-b104-87e85c8a935f
+
+NAME                                          READY   STATUS      RESTARTS   AGE    IP            NODE                 NOMINATED NODE   READINESS GATES
+pod/load-testjkxjq-j7pfl                      0/1     Completed   0          64s    10.244.0.13   kind-control-plane   <none>           <none>
+pod/sklearn-iris-predictor-7c6c9d59c8-lvstt   1/1     Running     0          107s   10.244.0.10   kind-control-plane   <none>           <none>
+-> guide says: vegeta report: Success 100.00%, Status Codes 200:30000
+-> happened:   create exit 0; job load-testjkxjq complete-wait exit 0; Requests [total, rate, throughput] 30000, 500.02, 0.00 Duration [total, attack, wait] 59.999s, 59.998s, 1.28ms -- Success [ratio] 0.00% Status Codes [code:count] 0:30000 Error Set: Post "http://sklearn-iris.kserve-test.svc.cluster.local/v1/models/sklearn-iris:predict": dial tcp: lookup sklearn-iris.
+
+######## [ours] clean up the throwaway cluster
+Deleting cluster "kind" ...
+Deleted nodes: ["kind-control-plane"]
+
+## summary
+step  command                                                                                                                                        exit  guide_says                                                       what_happened
+Q1    kubectl version --client                                                                                                                       0     prints the version                                               exit 0: Client Version: v1.34.1 Kustomize Version: v5.7.1 
+Q1    helm version                                                                                                                                   0     prints the version                                               exit 0: version.BuildInfo{Version:"v4.3.3", GitCommit:"cd79a8946f4c14b5c153fe988f14d0b2fe32f11c", GitTreeState:"clean", GoVersion:"go1.27.4", KubeClientVersion:"v1.37"} 
+Q1    git --version                                                                                                                                  0     prints the version                                               exit 0: git version 2.56.1 
+Q2    kind create cluster                                                                                                                            0     a local Kubernetes cluster (1.32 or higher is required)          exit 0 in 33 s; server v1.34.0
+Q3    git clone https://github.com/kserve/kserve.git && cd kserve                                                                                    0     First, clone the KServe repository                               exit 0 in 17 s; HEAD cff110d05 2026-12-23
+Q4    curl -sL ".../v0.21.0/kserve-standard-mode-full-install-with-manifests.sh" | bash                                                              0     a fully functional KServe environment ready for experimentation  bash exit 0 in 72 s; last line: ✅ Installation completed successfully! ; namespaces: cert-manager default kserve kube-node-lease kube-public kube-system local-path-storage ; ingress/gateway classes: 
+P1    kubectl create namespace kserve-test                                                                                                           0     a namespace for KServe resources                                 exit 0: namespace/kserve-test created 
+P2    kubectl apply -n kserve-test -f - <<EOF (sklearn-iris InferenceService)                                                                        0     the InferenceService is created                                  exit 0: inferenceservice.serving.kserve.io/sklearn-iris created 
+P3    kubectl get inferenceservices sklearn-iris -n kserve-test                                                                                      0     READY True, URL http://sklearn-iris.kserve-test.example.com      at once: NAME URL READY PREV LATEST PREVROLLEDOUTREVISION LATESTREADYREVISION AGE sklearn-iris 0s  | [ours] wait for Ready: exit 0 after 25 s | then: sklearn-iris http://sklearn-iris-kserve-test.example.com True 25s  | status.url: http://sklearn-iris-kserve-test.example.com
+P4    kubectl get svc istio-ingressgateway -n istio-system                                                                                           1     lists the istio-ingressgateway Service (TYPE LoadBalancer)       exit 1: Error from server (NotFound): namespaces "istio-system" not found 
+P4    export INGRESS_HOST=... INGRESS_PORT=... (Load Balancer tab)                                                                                   0     the gateway address and port                                     INGRESS_HOST='' INGRESS_PORT=''; Error from server (NotFound): namespaces "istio-system" not found Error from server (NotFound): namespaces "istio-system" not found 
+P4    kubectl port-forward --namespace istio-system svc/${INGRESS_GATEWAY_SERVICE} 8080:80                                                           0     forwards localhost:8080 to the ingress gateway                   INGRESS_GATEWAY_SERVICE='' (error: error executing jsonpath "{.items[0].metadata.name}": Error executing template: array index out of bounds: index ); port-forward exited: error: arguments in resource/name form must have a single resource and name 
+P5    curl -v -H "Host: ${SERVICE_HOSTNAME}" ... http://localhost:8080/v1/models/sklearn-iris:predict                                                7     {"predictions": [1, 1]}                                          exit 7, SERVICE_HOSTNAME='sklearn-iris-kserve-test.example.com': * connect to ::1 port 8080 from ::1 port 46562 failed: Connection refused * connect to 127.0.0.1 port 8080 from 127.0.0.1 port 53302 failed: Connection refused * Failed to connect to localhost port 80
+P5    curl -v -H "Content-Type: application/json" http://sklearn-iris.kserve-test/v1/models/sklearn-iris:predict -d @./iris-input.json (in cluster)  6     {"predictions": [1, 1]}                                          * Could not resolve host: sklearn-iris.kserve-test curl: (6) Could not resolve host: sklearn-iris.kserve-test 
+ours  curl http://sklearn-iris-predictor.kserve-test/v1/models/sklearn-iris:predict (in cluster) [ours]                                              0     (not in the guide) shows whether the model answers               < HTTP/1.1 200 OK {"predictions":[1,1]} 
+P6    kubectl create -f .../release-0.21/docs/samples/v1beta1/sklearn/v1/perf.yaml -n kserve-test; kubectl logs job/$JOB_NAME                        0     vegeta report: Success 100.00%, Status Codes 200:30000           create exit 0; job load-testjkxjq complete-wait exit 0; Requests [total, rate, throughput] 30000, 500.02, 0.00 Duration [total, attack, wait] 59.999s, 59.998s, 1.28ms -- Success [ratio] 0.00% Status Codes [code:count] 0:30000 Error Set: Post "http://sklearn-iris.kserve-test.svc.c
+os: Ubuntu 26.04.1 LTS
+arch: x86_64
+cpus: 4
+memory: 15 GB
+docker: 29.4.2
+kind: kind v0.30.0 go1.24.6 linux/amd64
+kubectl version --client: Client Version: v1.34.1 Kustomize Version: v5.7.1 
+helm version: version.BuildInfo{Version:"v4.3.3", GitCommit:"cd79a8946f4c14b5c153fe988f14d0b2fe32f11c", GitTreeState:"clean", GoVersion:"go1.27.4", KubeClientVersion:"v1.37"} 
+git --version: git version 2.56.1 
+kubernetes server: v1.34.0
+kserve controller image: kserve/kserve-controller:v0.21.0 quay.io/brancz/kube-rbac-proxy:v0.18.0 
+cert-manager image: quay.io/jetstack/cert-manager-controller:v1.17.0
+sklearn runtime image: kserve/sklearnserver:v0.21.0

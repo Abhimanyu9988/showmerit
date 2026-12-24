@@ -1,0 +1,16 @@
+Name:             sklearn-iris
+Labels:           <none>
+Namespace:        kserve-test
+Address:          
+Ingress Class:    istio
+Default backend:  <default>
+Rules:
+  Host                                            Path  Backends
+  ----                                            ----  --------
+  sklearn-iris-kserve-test.example.com            
+                                                  /   sklearn-iris-predictor:80 (10.244.0.10:8080)
+  sklearn-iris-predictor-kserve-test.example.com  
+                                                  /   sklearn-iris-predictor:80 (10.244.0.10:8080)
+Annotations:                                      modelFormat: sklearn
+                                                  serving.kserve.io/deploymentMode: Standard
+Events:                                           <none>

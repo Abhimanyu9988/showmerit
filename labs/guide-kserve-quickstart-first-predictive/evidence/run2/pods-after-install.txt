@@ -1,0 +1,14 @@
+NAMESPACE            NAME                                         READY   STATUS    RESTARTS   AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+cert-manager         cert-manager-9cdb9969-sw7mm                  1/1     Running   0          64s   10.244.0.7   kind-control-plane   <none>           <none>
+cert-manager         cert-manager-cainjector-5fb67577f8-9zv42     1/1     Running   0          64s   10.244.0.6   kind-control-plane   <none>           <none>
+cert-manager         cert-manager-webhook-8f49bfccc-shsm6         1/1     Running   0          64s   10.244.0.5   kind-control-plane   <none>           <none>
+kserve               kserve-controller-manager-69c5977d98-wv4f2   2/2     Running   0          41s   10.244.0.9   kind-control-plane   <none>           <none>
+kube-system          coredns-66bc5c9577-d479s                     1/1     Running   0          82s   10.244.0.4   kind-control-plane   <none>           <none>
+kube-system          coredns-66bc5c9577-kp6vr                     1/1     Running   0          82s   10.244.0.2   kind-control-plane   <none>           <none>
+kube-system          etcd-kind-control-plane                      1/1     Running   0          89s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kindnet-j56x4                                1/1     Running   0          83s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-apiserver-kind-control-plane            1/1     Running   0          89s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-controller-manager-kind-control-plane   1/1     Running   0          88s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-proxy-jjgcf                             1/1     Running   0          83s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-scheduler-kind-control-plane            1/1     Running   0          89s   172.18.0.2   kind-control-plane   <none>           <none>
+local-path-storage   local-path-provisioner-7b8c8ddbd6-568xx      1/1     Running   0          82s   10.244.0.3   kind-control-plane   <none>           <none>

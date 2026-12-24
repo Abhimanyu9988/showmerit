@@ -1,0 +1,64 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"serving.kserve.io/v1beta1","kind":"InferenceService","metadata":{"annotations":{},"name":"sklearn-iris","namespace":"kserve-test"},"spec":{"predictor":{"model":{"modelFormat":{"name":"sklearn"},"resources":{"limits":{"cpu":"1","memory":"1Gi"},"requests":{"cpu":"100m","memory":"512Mi"}},"storageUri":"gs://kfserving-examples/models/sklearn/1.0/model"}}}}
+    modelFormat: sklearn
+    serving.kserve.io/deploymentMode: Standard
+  creationTimestamp: "2026-12-24T05:57:01Z"
+  finalizers:
+  - inferenceservice.finalizers
+  generation: 1
+  name: sklearn-iris
+  namespace: kserve-test
+  resourceVersion: "1044"
+  uid: f07da043-ae53-4215-a4e5-17310b3f8d9f
+spec:
+  predictor:
+    model:
+      modelFormat:
+        name: sklearn
+      name: ""
+      resources:
+        limits:
+          cpu: "1"
+          memory: 1Gi
+        requests:
+          cpu: 100m
+          memory: 512Mi
+      storageUri: gs://kfserving-examples/models/sklearn/1.0/model
+status:
+  address:
+    url: http://sklearn-iris-predictor.kserve-test.svc.cluster.local
+  clusterServingRuntimeName: kserve-sklearnserver
+  components:
+    predictor:
+      url: http://sklearn-iris-predictor-kserve-test.example.com
+  conditions:
+  - lastTransitionTime: "2026-12-24T05:57:25Z"
+    status: "True"
+    type: IngressReady
+  - lastTransitionTime: "2026-12-24T05:57:25Z"
+    message: ReplicaSet "sklearn-iris-predictor-7c6c9d59c8" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: PredictorReady
+  - lastTransitionTime: "2026-12-24T05:57:25Z"
+    status: "True"
+    type: Ready
+  - lastTransitionTime: "2026-12-24T05:57:01Z"
+    severity: Info
+    status: "False"
+    type: Stopped
+  deploymentMode: Standard
+  modelStatus:
+    copies:
+      failedCopies: 0
+      totalCopies: 1
+    states:
+      activeModelState: ""
+      targetModelState: Pending
+    transitionStatus: InProgress
+  observedGeneration: 1
+  url: http://sklearn-iris-kserve-test.example.com

@@ -1,0 +1,13 @@
+os: Ubuntu 26.04.1 LTS
+arch: x86_64
+cpus: 4
+memory: 15 GB
+docker: 29.4.2
+kind: kind v0.30.0 go1.24.6 linux/amd64
+kubectl version --client: Client Version: v1.34.1 Kustomize Version: v5.7.1 
+helm version: version.BuildInfo{Version:"v4.3.3", GitCommit:"cd79a8946f4c14b5c153fe988f14d0b2fe32f11c", GitTreeState:"clean", GoVersion:"go1.27.4", KubeClientVersion:"v1.37"} 
+git --version: git version 2.56.1 
+kubernetes server: v1.34.0
+kserve controller image: kserve/kserve-controller:v0.21.0 quay.io/brancz/kube-rbac-proxy:v0.18.0 
+cert-manager image: quay.io/jetstack/cert-manager-controller:v1.17.0
+sklearn runtime image: kserve/sklearnserver:v0.21.0

@@ -1,0 +1,8 @@
+NAME                 STATUS   AGE
+cert-manager         Active   66s
+default              Active   92s
+kserve               Active   40s
+kube-node-lease      Active   92s
+kube-public          Active   92s
+kube-system          Active   92s
+local-path-storage   Active   88s
