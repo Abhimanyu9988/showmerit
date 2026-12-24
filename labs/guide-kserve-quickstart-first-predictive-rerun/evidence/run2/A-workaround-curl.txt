@@ -1,0 +1,27 @@
+* Host localhost:8080 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0*   Trying [::1]:8080...
+* Established connection to localhost (::1 port 8080) from ::1 port 59252 
+* using HTTP/1.x
+> POST /v1/models/sklearn-iris:predict HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/8.18.0
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 76
+> 
+} [76 bytes data]
+* upload completely sent off: 76 bytes
+< HTTP/1.1 200 OK
+< date: Thu, 24 Dec 2026 06:07:03 GMT
+< server: uvicorn
+< content-length: 21
+< content-type: application/json
+< 
+{ [21 bytes data]
+100     97 100     21 100     76   2784  10076                              0100     97 100     21 100     76   2770  10025                              0100     97 100     21 100     76   2756   9977                              0
+* Connection #0 to host localhost:8080 left intact
+{"predictions":[1,1]}

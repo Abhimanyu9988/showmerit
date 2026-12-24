@@ -1,0 +1,128 @@
+==========================================
+Install KServe Standard Mode, LLMISvc, and all related dependencies with manifests included in the script.
+==========================================
+[INFO] Installing Helm v3.16.3 for linux/amd64...
+[SUCCESS] Successfully installed Helm v3.16.3 to /tmp/tmp.DYhPrLjVXZ/kserve/bin/helm
+version.BuildInfo{Version:"v3.16.3", GitCommit:"cfd07493f46efc9debd9cc1b02a0961186df7fdf", GitTreeState:"clean", GoVersion:"go1.22.7"}
+[INFO] Installing Kustomize v5.8.1 for linux/amd64...
+[SUCCESS] Successfully installed Kustomize v5.8.1 to /tmp/tmp.DYhPrLjVXZ/kserve/bin/kustomize
+v5.8.1
+[INFO] Installing yq v4.52.1 for linux/amd64...
+[SUCCESS] Successfully installed yq v4.52.1 to /tmp/tmp.DYhPrLjVXZ/kserve/bin/yq
+yq (https://github.com/mikefarah/yq/) version v4.52.1
+[INFO] Adding cert-manager Helm repository...
+"jetstack" has been added to your repositories
+[INFO] Installing cert-manager v1.17.0...
+W1224 06:05:11.141800    4174 warnings.go:70] unrecognized format "int32"
+W1224 06:05:11.141832    4174 warnings.go:70] unrecognized format "int64"
+W1224 06:05:11.172886    4174 warnings.go:70] unrecognized format "int32"
+W1224 06:05:11.172909    4174 warnings.go:70] unrecognized format "int64"
+W1224 06:05:11.197081    4174 warnings.go:70] unrecognized format "int32"
+W1224 06:05:11.197100    4174 warnings.go:70] unrecognized format "int64"
+W1224 06:05:11.213144    4174 warnings.go:70] unrecognized format "int32"
+W1224 06:05:11.213163    4174 warnings.go:70] unrecognized format "int64"
+NAME: cert-manager
+LAST DEPLOYED: Thu Dec 24 06:05:10 2026
+NAMESPACE: cert-manager
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+cert-manager v1.17.0 has been deployed successfully!
+
+In order to begin issuing certificates, you will need to set up a ClusterIssuer
+or Issuer resource (for example, by creating a 'letsencrypt-staging' issuer).
+
+More information on the different types of issuers and how to configure them
+can be found in our documentation:
+
+https://cert-manager.io/docs/configuration/
+
+For information on how to configure cert-manager to automatically provision
+Certificates for Ingress resources, take a look at the `ingress-shim`
+documentation:
+
+https://cert-manager.io/docs/usage/ingress/
+[SUCCESS] Successfully installed cert-manager v1.17.0 via Helm
+[INFO] Waiting for pods with label 'app in (cert-manager,webhook,cainjector)' in namespace 'cert-manager' to be created...
+[INFO] Found 3 pod(s) with label 'app in (cert-manager,webhook,cainjector)'
+[INFO] Waiting for pods with label 'app in (cert-manager,webhook,cainjector)' in namespace 'cert-manager' to be ready...
+pod/cert-manager-9cdb9969-52dnj condition met
+pod/cert-manager-cainjector-5fb67577f8-v9vzs condition met
+pod/cert-manager-webhook-8f49bfccc-tbgv8 condition met
+[SUCCESS] Pods with label 'app in (cert-manager,webhook,cainjector)' in namespace 'cert-manager' are ready!
+[SUCCESS] cert-manager is ready!
+[INFO] Determining shared resources configuration (KSERVE=True, LLMISVC=False)...
+[INFO] [Kustomize] Installation status(0: not installed, 1: installed): KSERVE=0, LLMISVC=0
+[INFO] Installing KServe using embedded manifests...
+[INFO] Installing KServe CRDs...
+Warning: unrecognized format "int32"
+Warning: unrecognized format "int64"
+customresourcedefinition.apiextensions.k8s.io/clusterservingruntimes.serving.kserve.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/clusterstoragecontainers.serving.kserve.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/inferencegraphs.serving.kserve.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/inferenceservices.serving.kserve.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/servingruntimes.serving.kserve.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/trainedmodels.serving.kserve.io serverside-applied
+[INFO] Installing KServe core components...
+namespace/kserve serverside-applied
+serviceaccount/kserve-controller-manager serverside-applied
+role.rbac.authorization.k8s.io/kserve-leader-election-role serverside-applied
+clusterrole.rbac.authorization.k8s.io/kserve-manager-role serverside-applied
+clusterrole.rbac.authorization.k8s.io/kserve-metrics-reader serverside-applied
+clusterrole.rbac.authorization.k8s.io/kserve-proxy-role serverside-applied
+rolebinding.rbac.authorization.k8s.io/kserve-leader-election-rolebinding serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/kserve-manager-rolebinding serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/kserve-proxy-rolebinding serverside-applied
+configmap/inferenceservice-config serverside-applied
+secret/kserve-webhook-server-secret serverside-applied
+service/kserve-controller-manager-metrics-service serverside-applied
+service/kserve-controller-manager-service serverside-applied
+service/kserve-webhook-server-service serverside-applied
+deployment.apps/kserve-controller-manager serverside-applied
+certificate.cert-manager.io/serving-cert serverside-applied
+issuer.cert-manager.io/selfsigned-issuer serverside-applied
+clusterstoragecontainer.serving.kserve.io/default serverside-applied
+mutatingwebhookconfiguration.admissionregistration.k8s.io/inferenceservice.serving.kserve.io serverside-applied
+validatingwebhookconfiguration.admissionregistration.k8s.io/clusterservingruntime.serving.kserve.io serverside-applied
+validatingwebhookconfiguration.admissionregistration.k8s.io/inferencegraph.serving.kserve.io serverside-applied
+validatingwebhookconfiguration.admissionregistration.k8s.io/inferenceservice.serving.kserve.io serverside-applied
+validatingwebhookconfiguration.admissionregistration.k8s.io/servingruntime.serving.kserve.io serverside-applied
+validatingwebhookconfiguration.admissionregistration.k8s.io/trainedmodel.serving.kserve.io serverside-applied
+[SUCCESS] KServe CRD and core components installed successfully!
+[INFO] Adding deployment mode update: Standard
+[INFO] Applying 1 configuration update(s):
+[INFO]   - deploy.defaultDeploymentMode=Standard
+[INFO] Updating inferenceservice-config...
+[INFO]   ✓ deploy.defaultDeploymentMode = "Standard"
+Warning: resource configmaps/inferenceservice-config is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+configmap/inferenceservice-config configured
+[SUCCESS] ConfigMap updated successfully
+[INFO] Waiting for deployment 'kserve-controller-manager' in namespace 'kserve' to be available...
+deployment.apps/kserve-controller-manager condition met
+[SUCCESS] Deployment 'kserve-controller-manager' in namespace 'kserve' is available!
+[SUCCESS] KServe configuration updated
+[INFO] Waiting for deployment: kserve-controller-manager
+[INFO] Waiting for deployment 'kserve-controller-manager' in namespace 'kserve' to be available...
+deployment.apps/kserve-controller-manager condition met
+[SUCCESS] Deployment 'kserve-controller-manager' in namespace 'kserve' is available!
+[SUCCESS] KServe is ready!
+[INFO] Installing ClusterServingRuntimes...
+clusterservingruntime.serving.kserve.io/kserve-autogluonserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-huggingfaceserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-huggingfaceserver-multinode serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-lgbserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-llm-sglang serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-mlserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-paddleserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-pmmlserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-predictiveserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-sklearnserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-tensorflow-serving serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-torchserve serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-tritonserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-vllmserver serverside-applied
+clusterservingruntime.serving.kserve.io/kserve-xgbserver serverside-applied
+==========================================
+✅ Installation completed successfully!
+==========================================

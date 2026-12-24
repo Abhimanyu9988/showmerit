@@ -1,0 +1,3 @@
+* Could not resolve host: sklearn-iris.kserve-test
+* shutting down connection #0
+curl: (6) Could not resolve host: sklearn-iris.kserve-test

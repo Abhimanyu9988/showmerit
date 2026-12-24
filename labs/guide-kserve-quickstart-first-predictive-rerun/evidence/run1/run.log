@@ -1,0 +1,203 @@
+## the machine
+Ubuntu 26.04.1 LTS, 4 CPUs, 15 GB
+
+################ PART A: Standard mode, then the workaround [ours]
+kubectl cluster-info --context kind-kind
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+==========================================
+✅ Installation completed successfully!
+==========================================
+-> guide says: KServe environment
+-> happened:   exit 0 in 80 s; namespaces: cert-manager default kserve kube-node-lease kube-public kube-system local-path-storage 
+namespace/kserve-test created
+inferenceservice.serving.kserve.io/sklearn-iris created
+inferenceservice.serving.kserve.io/sklearn-iris condition met
+NAME           URL                                           READY   PREV   LATEST   PREVROLLEDOUTREVISION   LATESTREADYREVISION   AGE
+sklearn-iris   http://sklearn-iris-kserve-test.example.com   True                                                                  25s
+NAME                                          READY   STATUS    RESTARTS   AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+pod/sklearn-iris-predictor-7c6c9d59c8-858wl   1/1     Running   0          26s   10.244.0.10   kind-control-plane   <none>           <none>
+
+NAME                             TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/sklearn-iris-predictor   ClusterIP   10.96.83.41   <none>        80/TCP    26s   app=isvc.sklearn-iris-predictor
+
+NAME                                     CLASS   HOSTS                                                                                 ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/sklearn-iris   istio   sklearn-iris-kserve-test.example.com,sklearn-iris-predictor-kserve-test.example.com             80      1s
+-> guide says: READY True
+-> happened:   [ours] wait exit 0 after 26 s: sklearn-iris http://sklearn-iris-kserve-test.example.com True 25s 
+Error from server (NotFound): namespaces "istio-system" not found
+-> guide says: the istio-ingressgateway Service
+-> happened:   exit 1: Error from server (NotFound): namespaces "istio-system" not found 
+--- workaround [ours]: port-forward the predictor Service, then the page request without a Host header
+* Host localhost:8080 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0*   Trying [::1]:8080...
+* Established connection to localhost (::1 port 8080) from ::1 port 39620 
+* using HTTP/1.x
+> POST /v1/models/sklearn-iris:predict HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/8.18.0
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 76
+> 
+} [76 bytes data]
+* upload completely sent off: 76 bytes
+< HTTP/1.1 200 OK
+< date: Thu, 24 Dec 2026 06:06:59 GMT
+< server: uvicorn
+< content-length: 21
+< content-type: application/json
+< 
+{ [21 bytes data]
+100     97 100     21 100     76   2108   7632                              0100     97 100     21 100     76   2095   7582                              0100     97 100     21 100     76   2087   7556                              0
+* Connection #0 to host localhost:8080 left intact
+{"predictions":[1,1]}-> guide says: {"predictions": [1, 1]}
+-> happened:   < HTTP/1.1 200 OK {"predictions":[1,1]} 
+pod phase Failed, curl exit 6
+* Could not resolve host: sklearn-iris.kserve-test
+* shutting down connection #0
+curl: (6) Could not resolve host: sklearn-iris.kserve-test
+-> guide says: {"predictions": [1, 1]}
+-> happened:   * Could not resolve host: sklearn-iris.kserve-test curl: (6) Could not resolve host: sklearn-iris.kserve-test 
+pod phase Succeeded, curl exit 0
+* Host sklearn-iris-predictor.kserve-test:80 was resolved.
+* IPv6: (none)
+* IPv4: 10.96.83.41
+*   Trying 10.96.83.41:80...
+* Connected to sklearn-iris-predictor.kserve-test (10.96.83.41) port 80
+* using HTTP/1.x
+> POST /v1/models/sklearn-iris:predict HTTP/1.1
+> Host: sklearn-iris-predictor.kserve-test
+> User-Agent: curl/8.11.1
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 65
+> 
+} [65 bytes data]
+* upload completely sent off: 65 bytes
+< HTTP/1.1 200 OK
+< date: Thu, 24 Dec 2026 06:07:06 GMT
+< server: uvicorn
+< content-length: 21
+< content-type: application/json
+< 
+{ [21 bytes data]
+* Connection #0 to host sklearn-iris-predictor.kserve-test left intact
+{"predictions":[1,1]}-> guide says: {"predictions": [1, 1]}
+-> happened:   < HTTP/1.1 200 OK {"predictions":[1,1]} 
+--- the perf command exactly as the live page shows it (literal <ActiveDocsVersion />)
+bash: line 1: ActiveDocsVersion: No such file or directory
+-> guide says: creates the load-test Job
+-> happened:   exit 1: bash: line 1: ActiveDocsVersion: No such file or directory 
+job.batch/load-testql7mr created
+configmap/vegeta-cfg created
+job.batch/load-testql7mr condition met
+Requests      [total, rate, throughput]         30000, 500.02, 0.00
+Duration      [total, attack, wait]             59.999s, 59.998s, 1.347ms
+Latencies     [min, mean, 50, 90, 95, 99, max]  38.147µs, 1.454ms, 1.361ms, 1.638ms, 1.917ms, 3.112ms, 47.576ms
+Bytes In      [total, mean]                     0, 0.00
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           0.00%
+Status Codes  [code:count]                      0:30000  
+Error Set:
+Post "http://sklearn-iris.kserve-test.svc.cluster.local/v1/models/sklearn-iris:predict": dial tcp: lookup sklearn-iris.kserve-test.svc.cluster.local on 10.96.0.10:53: no such host
+-> guide says: Success 100.00%, Status Codes 200:30000
+-> happened:   job wait exit 0; Requests [total, rate, throughput] 30000, 500.02, 0.00 Duration [total, attack, wait] 59.999s, 59.998s, 1.347ms -- Success [ratio] 0.00% Status Codes [code:count] 0:30000 Error Set: Post "http://sklearn-iris.kserve-test.svc.cluster.local/v1/models/sklearn-iris:predict": dial tcp: lookup sklearn-iris
+Deleted nodes: ["kind-control-plane"]
+
+################ PART B: Knative mode (the same tab's other command), then the tutorial as written
+kubectl cluster-info --context kind-kind
+
+Thanks for using kind! 😊
+pod/cert-manager-webhook-8f49bfccc-xd6np condition met
+[SUCCESS] Pods with label 'app in (cert-manager,webhook,cainjector)' in namespace 'cert-manager' are ready!
+[SUCCESS] cert-manager is ready!
+[INFO] Adding Istio Helm repository...
+Error: looks like "https://istio-release.storage.googleapis.com/charts" is not a valid chart repository or cannot be reached: failed to fetch https://istio-release.storage.googleapis.com/charts/index.yaml : 403 Forbidden
+-> guide says: KServe environment
+-> happened:   exit 1 in 35 s; namespaces: cert-manager default kube-node-lease kube-public kube-system local-path-storage 
+namespace/kserve-test created
+error: resource mapping not found for name: "sklearn-iris" namespace: "kserve-test" from "STDIN": no matches for kind "InferenceService" in version "serving.kserve.io/v1beta1"
+ensure CRDs are installed first
+error: the server doesn't have a resource type "inferenceservice"
+error: the server doesn't have a resource type "inferenceservices"
+No resources found in kserve-test namespace.
+-> guide says: READY True
+-> happened:   [ours] wait exit 1 after 0 s: 
+Error from server (NotFound): namespaces "istio-system" not found
+-> guide says: the istio-ingressgateway Service
+-> happened:   exit 1: 
+error: error executing jsonpath "{.items[0].metadata.name}": Error executing template: array index out of bounds: index 0, length 0. Printing more information for debugging the template:
+	template was:
+		{.items[0].metadata.name}
+	object given to jsonpath engine was:
+		map[string]interface {}{"apiVersion":"v1", "items":[]interface {}{}, "kind":"List", "metadata":map[string]interface {}{"resourceVersion":""}}
+
+
+-> guide says: forwards localhost:8080
+-> happened:   service '', port-forward exited: error: arguments in resource/name form must have a single resource and name 
+error: the server doesn't have a resource type "inferenceservice"
+* Host localhost:8080 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0*   Trying [::1]:8080...
+* connect to ::1 port 8080 from ::1 port 41816 failed: Connection refused
+*   Trying 127.0.0.1:8080...
+* connect to 127.0.0.1 port 8080 from 127.0.0.1 port 55852 failed: Connection refused
+* Failed to connect to localhost port 8080 after 0 ms: Could not connect to server
+
+* closing connection #0
+curl: (7) Failed to connect to localhost port 8080 after 0 ms: Could not connect to server
+-> guide says: {"predictions": [1, 1]}
+-> happened:   SERVICE_HOSTNAME='': * connect to ::1 port 8080 from ::1 port 41816 failed: Connection refused * connect to 127.0.0.1 port 8080 from 127.0.0.1 port 55852 failed: Connection refused 
+pod phase Failed, curl exit 6
+* Could not resolve host: sklearn-iris.kserve-test
+* shutting down connection #0
+curl: (6) Could not resolve host: sklearn-iris.kserve-test
+-> guide says: {"predictions": [1, 1]}
+-> happened:   * Could not resolve host: sklearn-iris.kserve-test curl: (6) Could not resolve host: sklearn-iris.kserve-test 
+job.batch/load-testtmtfm created
+configmap/vegeta-cfg created
+job.batch/load-testtmtfm condition met
+Requests      [total, rate, throughput]         30000, 500.02, 0.00
+Duration      [total, attack, wait]             59.999s, 59.998s, 1.29ms
+Latencies     [min, mean, 50, 90, 95, 99, max]  35.764µs, 1.412ms, 1.344ms, 1.609ms, 1.888ms, 3.059ms, 20.579ms
+Bytes In      [total, mean]                     0, 0.00
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           0.00%
+Status Codes  [code:count]                      0:30000  
+Error Set:
+Post "http://sklearn-iris.kserve-test.svc.cluster.local/v1/models/sklearn-iris:predict": dial tcp: lookup sklearn-iris.kserve-test.svc.cluster.local on 10.96.0.10:53: no such host
+-> guide says: Success 100.00%, Status Codes 200:30000
+-> happened:   job wait exit 0; Requests [total, rate, throughput] 30000, 500.02, 0.00 Duration [total, attack, wait] 59.999s, 59.998s, 1.29ms -- Success [ratio] 0.00% Status Codes [code:count] 0:30000 Error Set: Post "http://sklearn-iris.kserve-test.svc.cluster.local/v1/models/sklearn-iris:predict": dial tcp: lookup sklearn-iris.
+Deleted nodes: ["kind-control-plane"]
+
+## summary
+part  step   command                                                                                                                                                                   exit  guide_says                               what_happened
+A     Q4     curl -sL ".../kserve-standard-mode-full-install-with-manifests.sh" | bash                                                                                                 0     KServe environment                       exit 0 in 80 s; namespaces: cert-manager default kserve kube-node-lease kube-public kube-system local-path-storage 
+A     P3     kubectl get inferenceservices sklearn-iris -n kserve-test                                                                                                                 0     READY True                               [ours] wait exit 0 after 26 s: sklearn-iris http://sklearn-iris-kserve-test.example.com True 25s 
+A     P4     kubectl get svc istio-ingressgateway -n istio-system                                                                                                                      1     the istio-ingressgateway Service         exit 1: Error from server (NotFound): namespaces "istio-system" not found 
+A     W1     kubectl port-forward -n kserve-test svc/sklearn-iris-predictor 8080:80; curl ... http://localhost:8080/v1/models/sklearn-iris:predict -d @./iris-input.json [ours]        0     {"predictions": [1, 1]}                  < HTTP/1.1 200 OK {"predictions":[1,1]} 
+A     P5     curl http://sklearn-iris.kserve-test/v1/models/sklearn-iris:predict (in cluster, as the page)                                                                             6     {"predictions": [1, 1]}                  * Could not resolve host: sklearn-iris.kserve-test curl: (6) Could not resolve host: sklearn-iris.kserve-test 
+A     W2     curl http://sklearn-iris-predictor.kserve-test/v1/models/sklearn-iris:predict (in cluster) [ours]                                                                         0     {"predictions": [1, 1]}                  < HTTP/1.1 200 OK {"predictions":[1,1]} 
+A     P6lit  kubectl create -f https://raw.githubusercontent.com/kserve/kserve/release-<ActiveDocsVersion />/docs/samples/v1beta1/sklearn/v1/perf.yaml -n kserve-test (as shown live)  1     creates the load-test Job                exit 1: bash: line 1: ActiveDocsVersion: No such file or directory 
+A     P6     kubectl create -f .../release-0.21/.../perf.yaml -n kserve-test; kubectl logs job/$JOB_NAME                                                                               0     Success 100.00%, Status Codes 200:30000  job wait exit 0; Requests [total, rate, throughput] 30000, 500.02, 0.00 Duration [total, attack, wait] 59.999s, 59.998s, 1.347ms -- Success [ratio] 0.00% Status Codes [code:count] 0:30000 Error Set: Post "http://sklearn-iris.kserve-test.svc.cluster.local/v1/models/sklea
+B     Q4     curl -sL ".../kserve-knative-mode-full-install-with-manifests.sh" | bash                                                                                                  1     KServe environment                       exit 1 in 35 s; namespaces: cert-manager default kube-node-lease kube-public kube-system local-path-storage 
+B     P3     kubectl get inferenceservices sklearn-iris -n kserve-test                                                                                                                 1     READY True                               [ours] wait exit 1 after 0 s: 
+B     P4     kubectl get svc istio-ingressgateway -n istio-system                                                                                                                      1     the istio-ingressgateway Service         exit 1: 
+B     P4     kubectl port-forward --namespace istio-system svc/${INGRESS_GATEWAY_SERVICE} 8080:80                                                                                      0     forwards localhost:8080                  service '', port-forward exited: error: arguments in resource/name form must have a single resource and name 
+B     P5     curl -v -H "Host: ${SERVICE_HOSTNAME}" ... http://localhost:8080/v1/models/sklearn-iris:predict                                                                           7     {"predictions": [1, 1]}                  SERVICE_HOSTNAME='': * connect to ::1 port 8080 from ::1 port 41816 failed: Connection refused * connect to 127.0.0.1 port 8080 from 127.0.0.1 port 55852 failed: Connection refused 
+B     P5     curl http://sklearn-iris.kserve-test/v1/models/sklearn-iris:predict (in cluster, as the page)                                                                             6     {"predictions": [1, 1]}                  * Could not resolve host: sklearn-iris.kserve-test curl: (6) Could not resolve host: sklearn-iris.kserve-test 
+B     P6     kubectl create -f .../release-0.21/.../perf.yaml -n kserve-test; kubectl logs job/$JOB_NAME                                                                               0     Success 100.00%, Status Codes 200:30000  job wait exit 0; Requests [total, rate, throughput] 30000, 500.02, 0.00 Duration [total, attack, wait] 59.999s, 59.998s, 1.29ms -- Success [ratio] 0.00% Status Codes [code:count] 0:30000 Error Set: Post "http://sklearn-iris.kserve-test.svc.cluster.local/v1/models/sklear
+os: Ubuntu 26.04.1 LTS
+kind: kind v0.30.0 go1.24.6 linux/amd64
+kubectl: Client Version: v1.34.1
+helm on PATH: v4.3.3+gcd79a89
+kserve clone: cff110d05 2026-12-23
+istio/knative images:  Error from server (NotFound): namespaces "knative-serving" not found

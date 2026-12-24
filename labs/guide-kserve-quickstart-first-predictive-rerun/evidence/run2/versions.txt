@@ -1,0 +1,6 @@
+os: Ubuntu 26.04.1 LTS
+kind: kind v0.30.0 go1.24.6 linux/amd64
+kubectl: Client Version: v1.34.1
+helm on PATH: v4.3.3+gcd79a89
+kserve clone: cff110d05 2026-12-23
+istio/knative images:  Error from server (NotFound): namespaces "knative-serving" not found

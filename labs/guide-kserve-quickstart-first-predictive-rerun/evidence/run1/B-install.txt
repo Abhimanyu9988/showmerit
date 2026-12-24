@@ -1,0 +1,53 @@
+==========================================
+Install KServe Knative Mode and all related dependencies with manifests included in the script.
+==========================================
+[INFO] Installing Helm v3.16.3 for linux/amd64...
+[INFO] Helm v3.16.3 is already installed in /tmp/tmp.DYhPrLjVXZ/kserve/bin
+[INFO] Installing Kustomize v5.8.1 for linux/amd64...
+[INFO] Kustomize v5.8.1 is already installed in /tmp/tmp.DYhPrLjVXZ/kserve/bin (>= v5.8.1)
+[INFO] Installing yq v4.52.1 for linux/amd64...
+[INFO] yq v4.52.1 is already installed in /tmp/tmp.DYhPrLjVXZ/kserve/bin (>= v4.52.1)
+[INFO] Adding cert-manager Helm repository...
+"jetstack" has been added to your repositories
+[INFO] Installing cert-manager v1.17.0...
+W1224 06:08:37.312886    9186 warnings.go:70] unrecognized format "int64"
+W1224 06:08:37.312909    9186 warnings.go:70] unrecognized format "int32"
+W1224 06:08:37.334373    9186 warnings.go:70] unrecognized format "int32"
+W1224 06:08:37.334395    9186 warnings.go:70] unrecognized format "int64"
+W1224 06:08:37.373917    9186 warnings.go:70] unrecognized format "int64"
+W1224 06:08:37.373940    9186 warnings.go:70] unrecognized format "int32"
+W1224 06:08:37.375922    9186 warnings.go:70] unrecognized format "int64"
+W1224 06:08:37.375938    9186 warnings.go:70] unrecognized format "int32"
+NAME: cert-manager
+LAST DEPLOYED: Thu Dec 24 06:08:36 2026
+NAMESPACE: cert-manager
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+cert-manager v1.17.0 has been deployed successfully!
+
+In order to begin issuing certificates, you will need to set up a ClusterIssuer
+or Issuer resource (for example, by creating a 'letsencrypt-staging' issuer).
+
+More information on the different types of issuers and how to configure them
+can be found in our documentation:
+
+https://cert-manager.io/docs/configuration/
+
+For information on how to configure cert-manager to automatically provision
+Certificates for Ingress resources, take a look at the `ingress-shim`
+documentation:
+
+https://cert-manager.io/docs/usage/ingress/
+[SUCCESS] Successfully installed cert-manager v1.17.0 via Helm
+[INFO] Waiting for pods with label 'app in (cert-manager,webhook,cainjector)' in namespace 'cert-manager' to be created...
+[INFO] Found 3 pod(s) with label 'app in (cert-manager,webhook,cainjector)'
+[INFO] Waiting for pods with label 'app in (cert-manager,webhook,cainjector)' in namespace 'cert-manager' to be ready...
+pod/cert-manager-9cdb9969-2wlkt condition met
+pod/cert-manager-cainjector-5fb67577f8-ww7nv condition met
+pod/cert-manager-webhook-8f49bfccc-xd6np condition met
+[SUCCESS] Pods with label 'app in (cert-manager,webhook,cainjector)' in namespace 'cert-manager' are ready!
+[SUCCESS] cert-manager is ready!
+[INFO] Adding Istio Helm repository...
+Error: looks like "https://istio-release.storage.googleapis.com/charts" is not a valid chart repository or cannot be reached: failed to fetch https://istio-release.storage.googleapis.com/charts/index.yaml : 403 Forbidden

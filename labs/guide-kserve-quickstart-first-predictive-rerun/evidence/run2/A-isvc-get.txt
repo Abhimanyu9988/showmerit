@@ -1,0 +1,2 @@
+NAME           URL                                           READY   PREV   LATEST   PREVROLLEDOUTREVISION   LATESTREADYREVISION   AGE
+sklearn-iris   http://sklearn-iris-kserve-test.example.com   True                                                                  24s

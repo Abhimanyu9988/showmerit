@@ -1,0 +1,8 @@
+NAME                                          READY   STATUS    RESTARTS   AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+pod/sklearn-iris-predictor-7c6c9d59c8-gghdv   1/1     Running   0          24s   10.244.0.10   kind-control-plane   <none>           <none>
+
+NAME                             TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/sklearn-iris-predictor   ClusterIP   10.96.75.43   <none>        80/TCP    24s   app=isvc.sklearn-iris-predictor
+
+NAME                                     CLASS   HOSTS                                                                                 ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/sklearn-iris   istio   sklearn-iris-kserve-test.example.com,sklearn-iris-predictor-kserve-test.example.com             80      0s

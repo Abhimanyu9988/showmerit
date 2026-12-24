@@ -1,0 +1,13 @@
+NAMESPACE            NAME                                         READY   STATUS    RESTARTS   AGE
+cert-manager         cert-manager-9cdb9969-2wlkt                  1/1     Running   0          31s
+cert-manager         cert-manager-cainjector-5fb67577f8-ww7nv     1/1     Running   0          31s
+cert-manager         cert-manager-webhook-8f49bfccc-xd6np         1/1     Running   0          31s
+kube-system          coredns-66bc5c9577-4svtr                     1/1     Running   0          31s
+kube-system          coredns-66bc5c9577-v27jv                     1/1     Running   0          31s
+kube-system          etcd-kind-control-plane                      1/1     Running   0          39s
+kube-system          kindnet-nbkx7                                1/1     Running   0          32s
+kube-system          kube-apiserver-kind-control-plane            1/1     Running   0          38s
+kube-system          kube-controller-manager-kind-control-plane   1/1     Running   0          38s
+kube-system          kube-proxy-fpr5v                             1/1     Running   0          32s
+kube-system          kube-scheduler-kind-control-plane            1/1     Running   0          38s
+local-path-storage   local-path-provisioner-7b8c8ddbd6-kv89w      1/1     Running   0          31s
