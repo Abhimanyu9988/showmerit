@@ -1,0 +1,21 @@
+Ubuntu 24.04.5 LTS
+OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024
+openssh-server	1:9.6p1-3ubuntu13.20
+=====
+--- start
+deploy@127.0.0.1: Permission denied (publickey).
+exit 255
+--- TEST 1 ssh -vvv
+debug1: Authentications that can continue: publickey
+debug1: Offering public key: k ED25519 SHA256:4XJ3PtyXIj8VZduvoosdIMMPvgvBxoMOCk7duMaKUPw explicit
+debug2: we sent a publickey packet, wait for reply
+debug1: Authentications that can continue: publickey
+debug1: No more authentication methods to try.
+deploy@127.0.0.1: Permission denied (publickey).
+--- server log
+Authentication refused: bad ownership or modes for directory /home/deploy
+drwxrwxrwx 3 deploy deploy 4096 Dec 24 09:30 /home/deploy
+--- TEST 2 sudo chmod 755 /home/deploy
+logged in as deploy
+exit 0
+drwxr-xr-x 4 deploy deploy 4096 Dec 24 09:30 /home/deploy

@@ -1,0 +1,4 @@
+refused before the fix: 2 (want 2: start and TEST 1)
+server log names the home folder: 1
+TEST 2 logged in: 1
+VERDICT: PASS
