@@ -1,5 +1,5 @@
 # ChatGPT, answer 1, word for word
-Asked: 24 Dec 2026, about 09:05 UTC, chatgpt.com, a new Temporary chat ("will ignore memory, plugins, and custom
+Asked: 24 Dec 2026, between 08:58 and 09:00 UTC, chatgpt.com, a new Temporary chat ("will ignore memory, plugins, and custom
 instructions"), model picker showing "Medium". The prompt: prompt.txt, the error lines from our probe run
 (evidence of claude-lab run 51550389339, same text in both runners).
 
