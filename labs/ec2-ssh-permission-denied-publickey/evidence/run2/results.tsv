@@ -1,0 +1,7 @@
+round	step	command	exit	output
+1	error	ssh -i lab-key.pem ubuntu@lab-server	255	ubuntu@lab-server: Permission denied (publickey,gssapi-keyex,gssapi-with-mic). 
+1	fix	ssh -i lab-key.pem ec2-user@lab-server	0	LOGIN-OK as ec2-user 
+1	server files unchanged	ccd3509c07278430 -> ccd3509c07278430	0	
+2	error	ssh -i lab-key.pem ubuntu@lab-server	255	ubuntu@lab-server: Permission denied (publickey,gssapi-keyex,gssapi-with-mic). 
+2	fix	ssh -i lab-key.pem ec2-user@lab-server	0	LOGIN-OK as ec2-user 
+2	server files unchanged	5cd5bae82ed807f6 -> 5cd5bae82ed807f6	0	

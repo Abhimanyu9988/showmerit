@@ -1,0 +1,9 @@
+Server listening on 0.0.0.0 port 22.
+Server listening on :: port 22.
+Connection closed by 172.18.0.3 port 51146 [preauth]
+Invalid user ubuntu from 172.18.0.3 port 51152
+Connection closed by invalid user ubuntu 172.18.0.3 port 51152 [preauth]
+Connection closed by 172.18.0.3 port 51168 [preauth]
+Accepted publickey for ec2-user from 172.18.0.3 port 51172 ssh2: ED25519 SHA256:pXFFmQ7C9m6sa8bQqHmt5qpu1KSdFo8Ar521pE2E6hw
+Received disconnect from 172.18.0.3 port 51172:11: disconnected by user
+Disconnected from user ec2-user 172.18.0.3 port 51172
