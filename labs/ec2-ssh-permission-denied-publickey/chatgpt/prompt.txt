@@ -1,0 +1,6 @@
+I'm trying to SSH into my EC2 instance (Amazon Linux 2023) and I get this:
+
+$ ssh -i lab-key.pem ubuntu@lab-server
+ubuntu@lab-server: Permission denied (publickey,gssapi-keyex,gssapi-with-mic).
+
+What's the most likely cause, and what exact command fixes it? Don't suggest anything that opens SSH to the internet or turns on password login.

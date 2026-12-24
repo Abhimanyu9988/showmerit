@@ -5,7 +5,8 @@
 # It is NOT a real EC2 instance. $0. Nothing is published on a host port; the client talks to the server on a
 # private Docker network only.
 # The mistake we cause on purpose: logging in with the user name from an Ubuntu guide ("ubuntu").
-# The fix we test is ChatGPT's answer, saved word for word in chatgpt/ (FIX_USER below is the user name it gave).
+# The fix we test is ChatGPT's answer, saved word for word in chatgpt/: chmod 400 on the key, then ssh as the user
+# name it gave (chatgpt/fix-user.txt). The wrong-user try uses the key at mode 600, so the key mode isn't the cause.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-evidence/local}; case $OUT in /*) ;; *) OUT=$HERE/$OUT;; esac
@@ -31,13 +32,13 @@ round() { # n: a fresh server with a fresh key, the wrong user first, then the f
     'install -d -m 700 -o ec2-user -g ec2-user /home/ec2-user/.ssh && install -m 600 -o ec2-user -g ec2-user /k/lab-key.pem.pub /home/ec2-user/.ssh/authorized_keys && exec /usr/sbin/sshd -D -e' >> "$LOG"
   sleep 3
   local before; before=$(docker exec epp-server-$n sh -c 'sha256sum /home/ec2-user/.ssh/authorized_keys /etc/ssh/sshd_config /etc/ssh/sshd_config.d/* | sha256sum | cut -c1-16')
-  try() { # step, user
+  try() { # step, user, key mode (the fix step uses ChatGPT's chmod 400)
     local o e
-    o=$(docker run --rm --network $NET -v "$K:/k:ro" $TAG sh -c "mkdir -p ~/.ssh; ssh-keyscan -t ed25519 lab-server 2>/dev/null > ~/.ssh/known_hosts; cp /k/lab-key.pem .; chmod 600 lab-key.pem
+    o=$(docker run --rm --network $NET -v "$K:/k:ro" $TAG sh -c "mkdir -p ~/.ssh; ssh-keyscan -t ed25519 lab-server 2>/dev/null > ~/.ssh/known_hosts; cp /k/lab-key.pem .; chmod $3 lab-key.pem
       ssh -i lab-key.pem -o BatchMode=yes $2@lab-server 'echo LOGIN-OK as \$(whoami)'" 2>&1); e=$?
     printf '%s\t%s\t%s\t%s\t%s\n' "$n" "$1" "ssh -i lab-key.pem $2@lab-server" "$e" "$(echo "$o" | tr '\n\t' '  ')" >> "$R"; return $e; }
-  try error ubuntu
-  try fix "$FIX_USER"
+  try error ubuntu 600
+  try fix "$FIX_USER" 400
   local after; after=$(docker exec epp-server-$n sh -c 'sha256sum /home/ec2-user/.ssh/authorized_keys /etc/ssh/sshd_config /etc/ssh/sshd_config.d/* | sha256sum | cut -c1-16')
   printf '%s\tserver files unchanged\t%s -> %s\t%s\t\n' "$n" "$before" "$after" "$([ "$before" = "$after" ] && echo 0 || echo 1)" >> "$R"
   docker logs epp-server-$n > "$OUT/sshd-round$n.log" 2>&1; docker rm -f epp-server-$n >/dev/null; rm -rf "$K"; }
