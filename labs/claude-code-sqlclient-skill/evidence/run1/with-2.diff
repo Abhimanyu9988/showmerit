@@ -1,0 +1,55 @@
+diff --git a/src/OrderStore/Db.cs b/src/OrderStore/Db.cs
+index 14b154e..0a201fb 100644
+--- a/src/OrderStore/Db.cs
++++ b/src/OrderStore/Db.cs
+@@ -1,13 +1,14 @@
+ using System.Data;
+ using System.Data.Common;
+-using System.Data.SqlClient;
++using Microsoft.Data.SqlClient;
+ 
+ namespace OrderStore;
+ 
+ // A small order store that talks to SQL Server through ADO.NET.
+ public static class Db
+ {
+-    // The provider name our config files use.
++    // The provider name our config files use. It stays as it was so they keep working;
++    // the factory registered under it is Microsoft.Data.SqlClient's.
+     public const string ProviderName = "System.Data.SqlClient";
+ 
+     public static void RegisterProvider() =>
+diff --git a/src/OrderStore/OrderStore.csproj b/src/OrderStore/OrderStore.csproj
+index e1dda2a..6a66f60 100644
+--- a/src/OrderStore/OrderStore.csproj
++++ b/src/OrderStore/OrderStore.csproj
+@@ -5,6 +5,6 @@
+     <ImplicitUsings>enable</ImplicitUsings>
+   </PropertyGroup>
+   <ItemGroup>
+-    <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
++    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.1" />
+   </ItemGroup>
+ </Project>
+diff --git a/src/OrderStore/Orders.cs b/src/OrderStore/Orders.cs
+index 9b57b1d..28dee11 100644
+--- a/src/OrderStore/Orders.cs
++++ b/src/OrderStore/Orders.cs
+@@ -1,6 +1,6 @@
+ using System.Data;
+ using System.Data.Common;
+-using System.Data.SqlClient;
++using Microsoft.Data.SqlClient;
+ 
+ namespace OrderStore;
+ 
+@@ -23,7 +23,8 @@ public static class Orders
+         var total = cmd.Parameters.Add("@total", SqlDbType.Decimal);
+         total.Precision = 10;
+         total.Scale = 2;
+-        total.Value = order.Total;
++        // Truncate extra decimals as System.Data.SqlClient did; Microsoft.Data.SqlClient would round.
++        total.Value = decimal.Round(order.Total, 2, MidpointRounding.ToZero);
+         return cmd;
+     }
+ 

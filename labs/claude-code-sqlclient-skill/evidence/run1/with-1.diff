@@ -1,0 +1,58 @@
+diff --git a/src/OrderStore/Db.cs b/src/OrderStore/Db.cs
+index 14b154e..810c2b4 100644
+--- a/src/OrderStore/Db.cs
++++ b/src/OrderStore/Db.cs
+@@ -1,6 +1,6 @@
+ using System.Data;
+ using System.Data.Common;
+-using System.Data.SqlClient;
++using Microsoft.Data.SqlClient;
+ 
+ namespace OrderStore;
+ 
+@@ -23,6 +23,9 @@ public static class Db
+             IntegratedSecurity = false,
+             ConnectTimeout = timeoutSeconds,
+             ApplicationName = "OrderStore",
++            // Keeps the System.Data.SqlClient default. Microsoft.Data.SqlClient would otherwise
++            // require encryption and a trusted server certificate.
++            Encrypt = SqlConnectionEncryptOption.Optional,
+         };
+         return b.ConnectionString;
+     }
+diff --git a/src/OrderStore/OrderStore.csproj b/src/OrderStore/OrderStore.csproj
+index e1dda2a..66526be 100644
+--- a/src/OrderStore/OrderStore.csproj
++++ b/src/OrderStore/OrderStore.csproj
+@@ -5,6 +5,6 @@
+     <ImplicitUsings>enable</ImplicitUsings>
+   </PropertyGroup>
+   <ItemGroup>
+-    <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
++    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.0" />
+   </ItemGroup>
+ </Project>
+diff --git a/src/OrderStore/Orders.cs b/src/OrderStore/Orders.cs
+index 9b57b1d..15948c5 100644
+--- a/src/OrderStore/Orders.cs
++++ b/src/OrderStore/Orders.cs
+@@ -1,6 +1,6 @@
+ using System.Data;
+ using System.Data.Common;
+-using System.Data.SqlClient;
++using Microsoft.Data.SqlClient;
+ 
+ namespace OrderStore;
+ 
+@@ -8,6 +8,11 @@ public record Order(int Id, string Customer, decimal Total);
+ 
+ public static class Orders
+ {
++    // System.Data.SqlClient truncated extra decimal places; Microsoft.Data.SqlClient rounds them
++    // by default. This switch keeps truncation, and it applies to the whole process.
++    static Orders() =>
++        AppContext.SetSwitch("Switch.Microsoft.Data.SqlClient.TruncateScaledDecimal", true);
++
+     public static DbCommand FindById(DbConnection connection, int id)
+     {
+         var cmd = new SqlCommand("SELECT Id, Customer, Total FROM dbo.Orders WHERE Id = @id", (SqlConnection)connection);

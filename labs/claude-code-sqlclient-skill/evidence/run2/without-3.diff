@@ -1,0 +1,45 @@
+diff --git a/src/OrderStore/Db.cs b/src/OrderStore/Db.cs
+index 14b154e..0290652 100644
+--- a/src/OrderStore/Db.cs
++++ b/src/OrderStore/Db.cs
+@@ -1,6 +1,6 @@
+ using System.Data;
+ using System.Data.Common;
+-using System.Data.SqlClient;
++using Microsoft.Data.SqlClient;
+ 
+ namespace OrderStore;
+ 
+@@ -21,6 +21,8 @@ public static class Db
+             InitialCatalog = database,
+             UserID = user,
+             IntegratedSecurity = false,
++            // System.Data.SqlClient didn't encrypt by default; Microsoft.Data.SqlClient does.
++            Encrypt = SqlConnectionEncryptOption.Optional,
+             ConnectTimeout = timeoutSeconds,
+             ApplicationName = "OrderStore",
+         };
+diff --git a/src/OrderStore/OrderStore.csproj b/src/OrderStore/OrderStore.csproj
+index e1dda2a..7c41ac8 100644
+--- a/src/OrderStore/OrderStore.csproj
++++ b/src/OrderStore/OrderStore.csproj
+@@ -5,6 +5,6 @@
+     <ImplicitUsings>enable</ImplicitUsings>
+   </PropertyGroup>
+   <ItemGroup>
+-    <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
++    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.4" />
+   </ItemGroup>
+ </Project>
+diff --git a/src/OrderStore/Orders.cs b/src/OrderStore/Orders.cs
+index 9b57b1d..0942bf3 100644
+--- a/src/OrderStore/Orders.cs
++++ b/src/OrderStore/Orders.cs
+@@ -1,6 +1,6 @@
+ using System.Data;
+ using System.Data.Common;
+-using System.Data.SqlClient;
++using Microsoft.Data.SqlClient;
+ 
+ namespace OrderStore;
+ 

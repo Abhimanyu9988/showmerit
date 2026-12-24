@@ -1,0 +1,13 @@
+  Determining projects to restore...
+/tmp/tmp.xMk8v7QCJ0/work/with-2/src/OrderStore/OrderStore.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/tmp/tmp.xMk8v7QCJ0/work/with-2/tests/OrderStore.Tests/OrderStore.Tests.csproj]
+/tmp/tmp.xMk8v7QCJ0/work/with-2/tests/OrderStore.Tests/OrderStore.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+  Restored /tmp/tmp.xMk8v7QCJ0/work/with-2/src/OrderStore/OrderStore.csproj (in 770 ms).
+  Restored /tmp/tmp.xMk8v7QCJ0/work/with-2/tests/OrderStore.Tests/OrderStore.Tests.csproj (in 770 ms).
+/tmp/tmp.xMk8v7QCJ0/work/with-2/tests/OrderStore.Tests/OrderStore.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+/tmp/tmp.xMk8v7QCJ0/work/with-2/src/OrderStore/OrderStore.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+  OrderStore -> /tmp/tmp.xMk8v7QCJ0/work/with-2/src/OrderStore/bin/Debug/net10.0/OrderStore.dll
+  OrderStore.Tests -> /tmp/tmp.xMk8v7QCJ0/work/with-2/tests/OrderStore.Tests/bin/Debug/net10.0/OrderStore.Tests.dll
+Test run for /tmp/tmp.xMk8v7QCJ0/work/with-2/tests/OrderStore.Tests/bin/Debug/net10.0/OrderStore.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     6, Skipped:     0, Total:     6, Duration: 66 ms - OrderStore.Tests.dll (net10.0)

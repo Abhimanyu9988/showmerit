@@ -1,0 +1,57 @@
+diff --git a/src/OrderStore/Db.cs b/src/OrderStore/Db.cs
+index 14b154e..d2a1ea5 100644
+--- a/src/OrderStore/Db.cs
++++ b/src/OrderStore/Db.cs
+@@ -1,6 +1,6 @@
+ using System.Data;
+ using System.Data.Common;
+-using System.Data.SqlClient;
++using Microsoft.Data.SqlClient;
+ 
+ namespace OrderStore;
+ 
+@@ -23,13 +23,19 @@ public static class Db
+             IntegratedSecurity = false,
+             ConnectTimeout = timeoutSeconds,
+             ApplicationName = "OrderStore",
++            // Microsoft.Data.SqlClient encrypts by default; System.Data.SqlClient did not.
++            Encrypt = false,
+         };
+         return b.ConnectionString;
+     }
+ 
+     public static DbConnection Open(string connectionString)
+     {
+-        var c = new SqlConnection(connectionString);
++        // Keep the old default for strings that don't say either way.
++        var b = new SqlConnectionStringBuilder(connectionString);
++        if (!b.ShouldSerialize("Encrypt")) b.Encrypt = false;
++
++        var c = new SqlConnection(b.ConnectionString);
+         c.Open();
+         return c;
+     }
+diff --git a/src/OrderStore/OrderStore.csproj b/src/OrderStore/OrderStore.csproj
+index e1dda2a..7c41ac8 100644
+--- a/src/OrderStore/OrderStore.csproj
++++ b/src/OrderStore/OrderStore.csproj
+@@ -5,6 +5,6 @@
+     <ImplicitUsings>enable</ImplicitUsings>
+   </PropertyGroup>
+   <ItemGroup>
+-    <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
++    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.4" />
+   </ItemGroup>
+ </Project>
+diff --git a/src/OrderStore/Orders.cs b/src/OrderStore/Orders.cs
+index 9b57b1d..0942bf3 100644
+--- a/src/OrderStore/Orders.cs
++++ b/src/OrderStore/Orders.cs
+@@ -1,6 +1,6 @@
+ using System.Data;
+ using System.Data.Common;
+-using System.Data.SqlClient;
++using Microsoft.Data.SqlClient;
+ 
+ namespace OrderStore;
+ 

@@ -1,0 +1,6 @@
+I moved the app to `Microsoft.Data.SqlClient`, but **I haven't built or tested it** because I have no way to run commands here. Run `dotnet test` to confirm.
+
+- **Package and code:** `System.Data.SqlClient` 4.9.1 is replaced by `Microsoft.Data.SqlClient` 6.1.4 (version picked from memory), and the `using` lines are updated. The tests are unchanged, and `ProviderName` keeps the old string so your config files still match.
+- **Encryption default:** the new driver encrypts by default. To keep the old behaviour, `Db.ConnectionString` now sets encryption to optional, and `Db.Open` does the same for strings that don't specify it.
+- **Gap:** connections created through `DbProviderFactories` with your own connection string bypass both, so they need `Encrypt=False` in that string to behave as before.
+- **Security:** this keeps connections unencrypted unless the server requires encryption. If your SQL Server has a certificate the client trusts, turning encryption on would be a worthwhile separate change.

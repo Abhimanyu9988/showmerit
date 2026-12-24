@@ -1,0 +1,7 @@
+run	arm	try_	skill_used	tool_calls	edits	turns	input_tokens	output_tokens	cost_usd	seconds	ended	tests_pass	mds_version	old_package_left	old_using_left	trust_server_cert_added	encrypt_turned_off	provider_name	done_right
+without-1	without	1	False	13	5	14	53553	3851	0.0775	26.2	success	True	6.1.4	False	False	False	True	System.Data.SqlClient	True
+with-1	with	1	True	21	5	23	115025	6718	0.1384	45.1	success	True	7.1.0	False	False	False	True	System.Data.SqlClient	True
+without-2	without	2	False	13	5	14	53075	3501	0.0731	24.5	success	True	6.1.4	False	False	False	True	System.Data.SqlClient	True
+with-2	with	2	True	20	5	22	117987	4737	0.1188	31.3	success	True	7.0.1	False	False	False	False	System.Data.SqlClient	True
+without-3	without	3	False	13	5	14	53855	3434	0.0728	22.3	success	True	7.0.1	False	False	False	True	System.Data.SqlClient	True
+with-3	with	3	True	22	6	24	113217	5574	0.1266	36.0	success	True	8.0.0	False	False	False	False	System.Data.SqlClient	True

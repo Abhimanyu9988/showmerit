@@ -1,0 +1,68 @@
+diff --git a/src/OrderStore/Db.cs b/src/OrderStore/Db.cs
+index 14b154e..b09d2f5 100644
+--- a/src/OrderStore/Db.cs
++++ b/src/OrderStore/Db.cs
+@@ -1,6 +1,6 @@
+ using System.Data;
+ using System.Data.Common;
+-using System.Data.SqlClient;
++using Microsoft.Data.SqlClient;
+ 
+ namespace OrderStore;
+ 
+@@ -23,6 +23,8 @@ public static class Db
+             IntegratedSecurity = false,
+             ConnectTimeout = timeoutSeconds,
+             ApplicationName = "OrderStore",
++            // System.Data.SqlClient defaulted to false; Microsoft.Data.SqlClient 8.0 defaults to true.
++            MultiSubnetFailover = false,
+         };
+         return b.ConnectionString;
+     }
+diff --git a/src/OrderStore/OrderStore.csproj b/src/OrderStore/OrderStore.csproj
+index e1dda2a..2356264 100644
+--- a/src/OrderStore/OrderStore.csproj
++++ b/src/OrderStore/OrderStore.csproj
+@@ -5,6 +5,6 @@
+     <ImplicitUsings>enable</ImplicitUsings>
+   </PropertyGroup>
+   <ItemGroup>
+-    <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
++    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+   </ItemGroup>
+ </Project>
+diff --git a/src/OrderStore/Orders.cs b/src/OrderStore/Orders.cs
+index 9b57b1d..473e71a 100644
+--- a/src/OrderStore/Orders.cs
++++ b/src/OrderStore/Orders.cs
+@@ -1,6 +1,6 @@
+ using System.Data;
+ using System.Data.Common;
+-using System.Data.SqlClient;
++using Microsoft.Data.SqlClient;
+ 
+ namespace OrderStore;
+ 
+@@ -23,10 +23,13 @@ public static class Orders
+         var total = cmd.Parameters.Add("@total", SqlDbType.Decimal);
+         total.Precision = 10;
+         total.Scale = 2;
+-        total.Value = order.Total;
++        total.Value = TruncateTotal(order.Total);
+         return cmd;
+     }
+ 
++    // System.Data.SqlClient truncated extra decimal places; Microsoft.Data.SqlClient rounds them.
++    static decimal TruncateTotal(decimal total) => decimal.Round(total, 2, MidpointRounding.ToZero);
++
+     // 2627 and 2601: SQL Server's numbers for a duplicate key.
+     public static bool IsDuplicateKey(Exception ex) =>
+         ex is SqlException sql && (sql.Number == 2627 || sql.Number == 2601);
+@@ -44,6 +47,6 @@ public static class Orders
+     public static async Task BulkInsertAsync(DbConnection connection, IEnumerable<Order> orders)
+     {
+         using var bulk = new SqlBulkCopy((SqlConnection)connection) { DestinationTableName = "dbo.Orders", BatchSize = 500 };
+-        await bulk.WriteToServerAsync(ToTable(orders));
++        await bulk.WriteToServerAsync(ToTable(orders.Select(o => o with { Total = TruncateTotal(o.Total) })));
+     }
+ }

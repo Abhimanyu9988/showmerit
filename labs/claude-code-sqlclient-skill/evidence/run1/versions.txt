@@ -1,0 +1,5 @@
+2.1.358 (Claude Code)
+10.0.405
+microsoft/microsoft-sql 66f077d1e4fe76c223f7798ad873ba89b1822432
+skill plugins/microsoft-sql/skills/dotnet-sqlclient-upgrade/SKILL.md
+Thu Dec 24 05:39:42 UTC 2026

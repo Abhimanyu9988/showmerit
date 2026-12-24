@@ -1,0 +1,5 @@
+I've moved the app to `Microsoft.Data.SqlClient` 7.1.0, but **I couldn't restore, build or test it** because this session has no shell. Run `dotnet test tests/OrderStore.Tests` and `dotnet list src/OrderStore package --vulnerable --include-transitive`. I also had no way to check that 7.1.0 is the latest supported patch, so check that on NuGet.
+
+- **Changes:** I swapped the package and `using` lines. `Insert` and `BulkInsertAsync` now cut totals to 2 decimals, because the new driver would round them. This assumes `dbo.Orders.Total` has scale 2. I added a test for the `Insert` case.
+- **Provider name:** it's still `"System.Data.SqlClient"`, so existing config files keep working, though it now returns the new driver.
+- **One behaviour difference remains:** connections are now encrypted by default. They will fail if the SQL Server's certificate isn't trusted or doesn't match the host name. I didn't turn encryption or certificate checks off, so test a connection in staging before release.

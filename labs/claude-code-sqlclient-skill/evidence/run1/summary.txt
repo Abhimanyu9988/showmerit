@@ -1,0 +1,2 @@
+without	done right 3/3	tests pass 3/3	skill used 0/3	input tokens 53075-53855	cost $0.2234	seconds 22.3-26.2	versions ['6.1.4', '7.0.1']
+with	done right 3/3	tests pass 3/3	skill used 3/3	input tokens 113217-117987	cost $0.3838	seconds 31.3-45.1	versions ['7.0.1', '7.1.0', '8.0.0']
