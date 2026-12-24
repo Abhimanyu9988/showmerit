@@ -1,0 +1,121 @@
+start 2026-12-21T12:34:37Z
+== 1. Images people pull by hand
+Docker Hub edoburu/pgbouncer:latest	image	edoburu/pgbouncer:latest
+Docker Hub edoburu/pgbouncer:latest	pgbouncer	1.26.2
+Docker Hub edoburu/pgbouncer:latest	verdict	1.26.2 or newer
+Docker Hub pgbouncer/pgbouncer:latest	image	pgbouncer/pgbouncer:latest
+Docker Hub pgbouncer/pgbouncer:latest	pgbouncer	1.25.2
+Docker Hub pgbouncer/pgbouncer:latest	verdict	older than 1.26.2
+Docker Hub bitnami/pgbouncer:latest	image	no such tag any more
+Docker Hub pgbouncer/pgbouncer	tag 1.25.0	PgBouncer 1.25.0
+Docker Hub pgbouncer/pgbouncer	tag 1.25.1	PgBouncer 1.25.1
+Docker Hub pgbouncer/pgbouncer	tag 1.25.2	PgBouncer 1.25.2
+Docker Hub pgbouncer/pgbouncer	newest tag with the fix	none in the 3 newest tags
+Docker Hub bitnamilegacy/pgbouncer:latest	image	bitnamilegacy/pgbouncer:latest
+Docker Hub bitnamilegacy/pgbouncer:latest	pgbouncer	1.24.1
+Docker Hub bitnamilegacy/pgbouncer:latest	verdict	older than 1.26.2
+== 2. What the newest charts and operators start by default
+CloudNativePG operator	chart	0.30.0 (app 1.31.0)
+CloudNativePG operator	operator_image	ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0
+CloudNativePG operator	default in the operator program	ghcr.io/cloudnative-pg/pgbouncer:1.26.1
+CloudNativePG operator	image	ghcr.io/cloudnative-pg/pgbouncer:1.26.1
+CloudNativePG operator	pgbouncer	1.26.1
+CloudNativePG operator	verdict	older than 1.26.2
+Zalando postgres-operator	chart	2.0.3 (app 2.0.3)
+Zalando postgres-operator	image	ghcr.io/zalando/postgres-operator/pgbouncer:v2.0.3
+Zalando postgres-operator	pgbouncer	1.26.0
+Zalando postgres-operator	verdict	older than 1.26.2
+Percona Operator for PostgreSQL	chart	3.1.1 (app 3.1.1)
+Percona Operator for PostgreSQL	image in values.yaml	docker.io/percona/percona-pgbouncer:1.26.1-2
+Percona Operator for PostgreSQL	image	docker.io/percona/percona-pgbouncer:1.26.1-2
+Percona Operator for PostgreSQL	pgbouncer	1.26.1
+Percona Operator for PostgreSQL	verdict	older than 1.26.2
+Crunchy Postgres for Kubernetes	chart	6.0.4 (app 6.0.4)
+Crunchy Postgres for Kubernetes	image	registry.developers.crunchydata.com/crunchydata/crunchy-pgbouncer:ubi9-1.26-2647
+Crunchy Postgres for Kubernetes	pgbouncer	1.26.1
+Crunchy Postgres for Kubernetes	verdict	older than 1.26.2
+Apache Airflow chart	chart	1.22.0 (app 3.2.2)
+Apache Airflow chart	image	apache/airflow:airflow-pgbouncer-2025.03.05-1.23.1
+Apache Airflow chart	pgbouncer	1.23.1
+Apache Airflow chart	verdict	older than 1.26.2
+Apache Airflow chart	tag airflow-pgbouncer-2025.03.05-1.23.1	PgBouncer 1.23.1
+Apache Airflow chart	tag airflow-pgbouncer-2026.04.17-1.23.1	PgBouncer 1.23.1
+Apache Airflow chart	tag airflow-pgbouncer-2026.11.22-1.26.1	PgBouncer 1.26.1
+Apache Airflow chart	newest tag with the fix	none in the 3 newest tags
+Apache Airflow chart	pgbouncer.enabled	False
+Apache Airflow chart	ini auth_type	scram-sha-256
+Apache Airflow chart	ini auth_query	(not set)
+Apache Airflow chart	ini pool_mode	transaction
+Apache Airflow chart	ini max_prepared_statements	(not set)
+Apache Airflow chart	ini log_connections	0
+Apache Airflow chart	ini max_packet_size	(not set)
+== 3. Linux packages (a distribution can put a fix into an older version number, so the changelog is read too)
+Debian 12	package	1.18.0-1+deb12u2
+Debian 12	verdict	older than 1.26.2
+Debian 12	1.26.2 CVEs named in its changelog	0
+Debian 12	newest changelog entry	pgbouncer (1.18.0-1+deb12u2) bookworm-security; urgency=high
+Debian 13	package	1.24.1-1+deb13u3
+Debian 13	verdict	older than 1.26.2
+Debian 13	1.26.2 CVEs named in its changelog	0
+Debian 13	newest changelog entry	pgbouncer (1.24.1-1+deb13u3) trixie-security; urgency=high
+Ubuntu 22.04	package	1.16.1-1ubuntu1
+Ubuntu 22.04	verdict	older than 1.26.2
+Ubuntu 22.04	1.26.2 CVEs named in its changelog	0
+Ubuntu 22.04	newest changelog entry	pgbouncer (1.16.1-1ubuntu1) jammy; urgency=medium
+Ubuntu 24.04	package	1.22.0-1build4
+Ubuntu 24.04	verdict	older than 1.26.2
+Ubuntu 24.04	1.26.2 CVEs named in its changelog	0
+Ubuntu 24.04	newest changelog entry	pgbouncer (1.22.0-1build4) noble; urgency=medium
+Ubuntu 26.04	package	1.25.1-1
+Ubuntu 26.04	verdict	older than 1.26.2
+Ubuntu 26.04	1.26.2 CVEs named in its changelog	0
+Ubuntu 26.04	newest changelog entry	pgbouncer (1.25.1-1) unstable; urgency=medium
+PostgreSQL apt repository (postgres:18 image)	package	1.26.2-1.pgdg13+1
+PostgreSQL apt repository (postgres:18 image)	verdict	1.26.2 or newer
+PostgreSQL apt repository (postgres:18 image)	1.26.2 CVEs named in its changelog	10
+PostgreSQL apt repository (postgres:18 image)	newest changelog entry	pgbouncer (1.26.2-1.pgdg13+1) trixie-pgdg; urgency=medium
+Alpine 3.22	package	1.24.0-r0
+Alpine 3.22	verdict	older than 1.26.2
+Alpine 3.22	1.26.2 CVEs in Alpine's fix list	0
+Alpine 3.23	package	1.25.1-r0
+Alpine 3.23	verdict	older than 1.26.2
+Alpine 3.23	1.26.2 CVEs in Alpine's fix list	0
+Alpine 3.24	package	1.25.2-r0
+Alpine 3.24	verdict	older than 1.26.2
+Alpine 3.24	1.26.2 CVEs in Alpine's fix list	0
+Alpine 3.25	package	1.26.1-r0
+Alpine 3.25	verdict	older than 1.26.2
+Alpine 3.25	1.26.2 CVEs in Alpine's fix list	0
+Alpine edge	package	1.26.2-r0
+Alpine edge	verdict	1.26.2 or newer
+Alpine edge	1.26.2 CVEs in Alpine's fix list	0
+versions read 2026-12-21T12:36:33Z
+== 4. Settings a hand-started container really runs with (SHOW CONFIG)
+PgBouncer's own defaults	auth_type	md5
+PgBouncer's own defaults	auth_query	SELECT rolname, CASE WHEN rolvaliduntil < now() THEN NULL ELSE rolpassword END FROM pg_authid WHERE rolname=$1 AND rolcanlogin
+PgBouncer's own defaults	auth_user	(empty)
+PgBouncer's own defaults	pool_mode	session
+PgBouncer's own defaults	max_prepared_statements	200
+PgBouncer's own defaults	log_connections	1
+PgBouncer's own defaults	max_packet_size	2147483647
+PgBouncer's own defaults	admin_users	(empty)
+edoburu/pgbouncer, database address only	auth_type	md5
+edoburu/pgbouncer, database address only	auth_query	SELECT rolname, CASE WHEN rolvaliduntil < now() THEN NULL ELSE rolpassword END FROM pg_authid WHERE rolname=$1 AND rolcanlogin
+edoburu/pgbouncer, database address only	auth_user	(empty)
+edoburu/pgbouncer, database address only	pool_mode	session
+edoburu/pgbouncer, database address only	max_prepared_statements	200
+edoburu/pgbouncer, database address only	log_connections	1
+edoburu/pgbouncer, database address only	max_packet_size	2147483647
+edoburu/pgbouncer, database address only	admin_users	postgres
+pgbouncer/pgbouncer, database address only	auth_type	any
+pgbouncer/pgbouncer, database address only	auth_query	SELECT rolname, CASE WHEN rolvaliduntil < now() THEN NULL ELSE rolpassword END FROM pg_authid WHERE rolname=$1 AND rolcanlogin
+pgbouncer/pgbouncer, database address only	auth_user	(empty)
+pgbouncer/pgbouncer, database address only	pool_mode	session
+pgbouncer/pgbouncer, database address only	max_prepared_statements	200
+pgbouncer/pgbouncer, database address only	log_connections	1
+pgbouncer/pgbouncer, database address only	max_packet_size	2147483647
+pgbouncer/pgbouncer, database address only	admin_users	postgres
+== 5. Does roles.sql find the roles it should? (four made-up roles, two of them fine)
+roles.sql	finds	lab_expired|expired 2026-01-01 lab_nopassword|no password
+end 2026-12-21T12:36:52Z
+errors: 0
