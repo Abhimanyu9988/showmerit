@@ -1,0 +1,103 @@
+== 1. Which Drupal is in the official image tags today?
+tag	drupal	verdict	created	digest
+drupal:latest	12.0.1	fixed	2026-12-17T15:37:43	sha256:b0133a6d0ab766d2f0298514520055a518ffb9ab3f1fb824ef0ed46d84df1c4c
+drupal:12	12.0.1	fixed	2026-12-17T15:37:43	sha256:b0133a6d0ab766d2f0298514520055a518ffb9ab3f1fb824ef0ed46d84df1c4c
+drupal:12.0	12.0.1	fixed	2026-12-17T15:37:43	sha256:b0133a6d0ab766d2f0298514520055a518ffb9ab3f1fb824ef0ed46d84df1c4c
+drupal:12.0.1	12.0.1	fixed	2026-12-17T15:37:43	sha256:90d91d38d8db72bc770e6e6c9d6aac02039138f11d2215d8449cccc10ecc31dc
+drupal:11	11.5.1	fixed	2026-12-17T15:38:02	sha256:e92aad8451ad8dcc81fc6a4d85aa63c9d8b509f407ef05b9081a1f0e8a720a76
+drupal:11.5	11.5.1	fixed	2026-12-17T15:38:02	sha256:e92aad8451ad8dcc81fc6a4d85aa63c9d8b509f407ef05b9081a1f0e8a720a76
+drupal:11.5.1	11.5.1	fixed	2026-12-17T15:38:02	sha256:638dbc6880f141eb8e8b29195624a05d3b696ac578e06fd71a18e3f63f17f818
+drupal:11.5.0	11.5.0	AFFECTED	2026-12-16T04:30:46	sha256:111c1cc5111f0a3c26bbd75354f87d15864ff6e2e10e275fa610f07d4e19492c
+drupal:11.4	11.4.15	fixed	2026-12-17T15:40:00	sha256:972c1ce0f692a87cb2e39e922ab8d4f26d699fc26e8475e354617c07f028c0e7
+drupal:11.4.15	11.4.15	fixed	2026-12-17T15:40:00	sha256:33fffd224187dfbcc268daf2890e994bcf886d7cc112e66e49e3e6d48a977696
+drupal:11.4.14	11.4.14	AFFECTED	2026-12-16T04:33:17	sha256:8ba852b2e24d8cd1f32412699ec53fc86baf36912ee750444c317f534227493e
+drupal:11.3	11.3.23	AFFECTED, branch gets no fix	2026-12-08T02:15:22	sha256:6c9a967e813ba51cc8c7277c744e28475037b15ca5b26ceaa94baaa8b4f15c00
+drupal:11.2	11.2.14	AFFECTED, branch gets no fix	2026-07-02T21:16:27	sha256:b1662210ffb521a9d6262fea3db21ec33d4d05613609b72dbda2a1c50d831301
+drupal:10	10.6.23	AFFECTED	2026-12-08T02:15:56	sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
+drupal:10.6	10.6.23	AFFECTED	2026-12-08T02:15:56	sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
+drupal:10.6.24	-	not pulled: Error response from daemon: failed to resolve reference "docker.io/library/drupal:10.6.24"	-	-
+drupal:10.6.23	10.6.23	AFFECTED	2026-12-08T02:15:56	sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
+drupal:10.5	10.5.12	AFFECTED, branch gets no fix	2026-07-02T21:18:46	sha256:c7039c5817908fe9277ed0e5233f8b9b061c60ae46e22fd8093aaf4de82ec3bc
+drupal:apache	12.0.1	fixed	2026-12-17T15:37:43	sha256:b0133a6d0ab766d2f0298514520055a518ffb9ab3f1fb824ef0ed46d84df1c4c
+drupal:fpm	12.0.1	fixed	2026-12-17T15:37:50	sha256:ea9bd3de9bc6a061856ae8fc6b859a92f5274f83118ec6f9a2d54e166550e351
+drupal:fpm-alpine	12.0.1	fixed	2026-12-17T15:37:49	sha256:0bcc40a47dcfe5a6f5c10d3f385ddb221562885b8c44cbd5adf753e528ecb4b3
+drupal:11-fpm	11.5.1	fixed	2026-12-17T15:38:15	sha256:7bf15217cd812e4fb3340f2f8cb8906910ac6ee3555c93a893e4b1aa0d9b91ce
+drupal:11-fpm-alpine	11.5.1	fixed	2026-12-17T15:39:00	sha256:45070f063e998bdf2fc025e457333918ceb851254dd082b421c71157b7591256
+drupal:10-fpm	10.6.23	AFFECTED	2026-12-08T02:15:56	sha256:e84b95bcfa19fa42cea252074fceb9a450816222dbb1ab07f98e7830289794b9
+drupal:10-fpm-alpine	10.6.23	AFFECTED	2026-12-09T21:35:39	sha256:5c42c9acb3cc1224d2ba4ae5d852e3939c2181dd37abefdec9c9427b57e50e20
+drupal:10-apache	10.6.23	AFFECTED	2026-12-08T02:15:56	sha256:bb8c7099e30d36d35ea4a3944f32c46b0cd9f59c01d0fb77bf7d1db718fff963
+public.ecr.aws/docker/library/drupal:latest	12.0.1	fixed	2026-12-17T15:37:43	sha256:b0133a6d0ab766d2f0298514520055a518ffb9ab3f1fb824ef0ed46d84df1c4c
+== 2. Is JSON:API on after a normal install, and what does /jsonapi answer?
+image	drupal	install profile	JSON:API after install	/ answers	/jsonapi answers	after switching it on	after uninstalling it
+drupal:12.0	12.0.1	standard	off	403	404	on, 200	off, 404
+drupal:12.0	12.0.1	minimal	off	200	404	on, 200	off, 404
+drupal:12.0	12.0.1	demo_umami	off	200	404	on, 200	off, 404
+drupal:11.5	11.5.1	standard	off	403	404	on, 200	off, 404
+drupal:11.5	11.5.1	minimal	off	200	404	on, 200	off, 404
+drupal:11.5	11.5.1	demo_umami	off	200	404	on, 200	off, 404
+drupal:11.4	11.4.15	standard	off	200	404	on, 200	off, 404
+drupal:11.4	11.4.15	minimal	off	200	404	on, 200	off, 404
+drupal:11.4	11.4.15	demo_umami	off	200	404	on, 200	off, 404
+drupal:10.6	10.6.23	standard	off	200	404	on, 200	off, 404
+drupal:10.6	10.6.23	minimal	off	200	404	on, 200	off, 404
+drupal:10.6	10.6.23	demo_umami	off	200	404	on, 200	off, 404
+== 3. Which container updates change Drupal's code? (11.5.0 first, then the same setup with 11.5.1)
+what is kept in a volume	before	after the new image	composer says	composer audit names the CVE	repair command in the container	after it
+nothing	11.5.0	11.5.1	11.5.1	no	-	-
+modules, profiles, themes, sites (the example on Docker Hub)	11.5.0	11.5.1	11.5.1	no	-	-
+data:/var/www/html/sites	11.5.0	11.5.1	11.5.1	no	-	-
+data:/var/www/html	11.5.0	11.5.0	11.5.1	no	composer reinstall drupal/core --no-interaction	11.5.1
+data:/opt/drupal	11.5.0	11.5.0	11.5.0	yes	composer update 'drupal/core-*' --with-all-dependencies --no-interaction	11.5.1
+== 4. Composer inside an older image: what does the update command give?
+image	drupal before	audit names the CVE	after composer update drupal/core-*	verdict
+drupal:12.0.0	12.0.0	yes	12.0.1 (exit 0)	fixed
+        "drupal/core-recommended": "^12"
+-- the official entry, from composer audit on 11.5.0:
+        "drupal/core": [
+            {
+                "advisoryId": "SA-CORE-2026-020",
+                "packageName": "drupal/core",
+                "affectedVersions": "<10.6.24 || >=11.0.0 <11.4.15 || >=11.5.0 <11.5.1 || >=12.0.0 <12.0.1",
+                "title": "Drupal core - Critical - Information disclosure - SA-CORE-2026-020",
+                "cve": "CVE-2026-154269",
+                "link": "https://www.drupal.org/sa-core-2026-020",
+                "reportedAt": "2026-12-16T18:32:08+00:00",
+                "sources": [
+                    {
+                        "name": "Drupal core - Critical - Information disclosure - SA-CORE-2026-020",
+                        "remoteId": "SA-CORE-2026-020"
+                    }
+                ],
+drupal:11.5.0	11.5.0	yes	11.5.1 (exit 0)	fixed
+        "drupal/core-recommended": "^11.5"
+drupal:11.4.14	11.4.14	yes	11.5.1 (exit 0)	fixed
+        "drupal/core-recommended": "^11.4"
+-- composer update on 11.3 ended with 1:
+  - Upgrading drupal/core-project-message (11.3.23 => 11.5.1): Extracting archive
+  - Upgrading drupal/core-recipe-unpack (11.3.23 => 11.5.1): Extracting archive
+
+In PluginManager.php line 855:
+                                                                               
+  symfony/runtime contains a Composer plugin which is blocked by your allow-p  
+  lugins config. You may add it to the list if you consider it safe.           
+  You can run "composer config --no-plugins allow-plugins.symfony/runtime [tr  
+  ue|false]" to enable it (true) or disable it explicitly and suppress this e  
+  xception (false)                                                             
+  See https://getcomposer.org/allow-plugins                                    
+                                                                               
+
+update [--with WITH] [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--dev] [--no-dev] [--lock] [--no-install] [--no-audit] [--
+
+drupal:11.3	11.3.23	yes	11.3.23 (exit 1)	AFFECTED, branch gets no fix
+drupal:11.3, symfony/runtime allowed first	11.3.23	yes	11.5.1 (exit 0)	fixed
+        "drupal/core-recommended": "^11.3"
+drupal:10.6.23	10.6.23	yes	10.6.24 (exit 0)	fixed
+        "drupal/core-recommended": "^10.6"
+== 5. Drupal 10: a two-line Dockerfile on top of drupal:10
+image	drupal	verdict	audit names the CVE	standard install, / answers	JSON:API on
+FROM drupal:10
+RUN composer update 'drupal/core-*' --with-all-dependencies --no-interaction
+drupal:10	10.6.23	AFFECTED	yes	200	off
+my-drupal:10	10.6.24	fixed	no	200	off
+end 2026-12-18T20:18:45Z
+== hash of results: 8e4ea27b15451443

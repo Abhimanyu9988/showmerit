@@ -1,0 +1,17 @@
+from, to	step	drupal in the code	composer says	/ answers	own module folder	uploaded file	settings.php	edited .htaccess	edited robots.txt
+10.6.23, 10.6.24	installed	10.6.23	10.6.23	200	there	there	same	kept	kept
+10.6.23, 10.6.24	new image	10.6.23	10.6.24	200	there	there	same	kept	kept
+10.6.23, 10.6.24	after composer reinstall drupal/core	10.6.24	10.6.24	200	there	there	same	OVERWRITTEN	OVERWRITTEN
+10.6.23, 10.6.24	container made again	10.6.24	10.6.24	200	there	there	same	OVERWRITTEN	OVERWRITTEN
+11.5.0, 11.5.1	installed	11.5.0	11.5.0	403	there	there	same	kept	kept
+11.5.0, 11.5.1	new image	11.5.0	11.5.1	403	there	there	same	kept	kept
+11.5.0, 11.5.1	after composer reinstall drupal/core	11.5.1	11.5.1	403	there	there	same	OVERWRITTEN	OVERWRITTEN
+11.5.0, 11.5.1	container made again	11.5.1	11.5.1	403	there	there	same	OVERWRITTEN	OVERWRITTEN
+11.4.14, 11.4.15	installed	11.4.14	11.4.14	200	there	there	same	kept	kept
+11.4.14, 11.4.15	new image	11.4.14	11.4.15	200	there	there	same	kept	kept
+11.4.14, 11.4.15	after composer reinstall drupal/core	11.4.15	11.4.15	200	there	there	same	OVERWRITTEN	OVERWRITTEN
+11.4.14, 11.4.15	container made again	11.4.15	11.4.15	200	there	there	same	OVERWRITTEN	OVERWRITTEN
+12.0.0, 12.0.1	installed	12.0.0	12.0.0	403	there	there	same	kept	kept
+12.0.0, 12.0.1	new image	12.0.0	12.0.1	403	there	there	same	kept	kept
+12.0.0, 12.0.1	after composer reinstall drupal/core	12.0.1	12.0.1	403	there	there	same	OVERWRITTEN	OVERWRITTEN
+12.0.0, 12.0.1	container made again	12.0.1	12.0.1	403	there	there	same	OVERWRITTEN	OVERWRITTEN
