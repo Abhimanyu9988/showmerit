@@ -1,5 +1,5 @@
 # ChatGPT, second fresh chat, same two questions, word for word (24 Dec 2026, about 10:30 Brussels)
-chatgpt.com, a new Temporary chat on the MacBook Air ("will ignore memory, plugins, and custom instructions"), picker "Medium". The first chat: chat1-q1.png and chat1-q2.png (screenshots).
+chatgpt.com, a new Temporary chat ("will ignore memory, plugins, and custom instructions"), picker "Medium". The first chat: chat1-q1.png and chat1-q2.png (screenshots).
 
 You said:
 ssh says: deploy@127.0.0.1: Permission denied (publickey). My key is in authorized_keys on the server. What is the one command I should run first to fix it?
