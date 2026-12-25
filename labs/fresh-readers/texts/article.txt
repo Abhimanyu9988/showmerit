@@ -1,20 +1,12 @@
-Claude Code sent back Bash results of exactly the same size in all seven versions I tried, 2.1.339 to 2.1.358. Each got the same seven Bash commands, with `claude -p` on Linux and a stand-in model. What did make a difference was a setting: `BASH_MAX_OUTPUT_LENGTH=8000` took about 70% off the total, all of it from one long output, `seq 1 5000`.
+Did a Claude Code update make Bash results bigger? I ran the same seven Bash commands through seven versions, 2.1.339 to 2.1.358, using `claude -p` on Linux and a stand-in model, and got the same sizes from every version I tried.
 
-```bash
-export BASH_MAX_OUTPUT_LENGTH=8000
-```
+The question comes from GitHub. The [first report](https://github.com/anthropics/claude-code/issues/116934), opened on 13 December, says results got 3 to 7 times larger in the VS Code extension's 2.1.346 and that going back to 2.1.339 fixed it. Then there's [one that points at 2.1.351](https://github.com/anthropics/claude-code/issues/118276), and [one where tool results jumped](https://github.com/anthropics/claude-code/issues/117998) with no update at all.
 
-Run that in the shell before you start Claude Code there. When a command prints more than the limit, the output goes to a file and the model gets about 2 KB of it plus the path. The catch is that the model only sees that preview, and has to open the file if it needs the rest. The VS Code extension may not see a shell export, and I haven't tried the setting there.
+So I put 2.1.339, 2.1.345, 2.1.346, 2.1.349 and 2.1.351 next to each other, plus what npm called `stable` (2.1.352) and `latest` (2.1.358) on 25 December. Claude Code and Bash were the real thing. The model was a small script asking for the same commands every time, because a real one can pick different commands on each run, and then you can't tell what the version did.
 
-## What people are reporting
+## What came back
 
-Since mid-December, users have been saying their context fills up faster. The [first report](https://github.com/anthropics/claude-code/issues/116934), from 13 December, has Bash results 3 to 7 times larger in the VS Code extension's 2.1.346, and says going back to 2.1.339 fixed it. [Another](https://github.com/anthropics/claude-code/issues/118276) points at 2.1.351. [A third](https://github.com/anthropics/claude-code/issues/117998) saw a similar jump in tool results without updating at all.
-
-They may still be right. My stand-in asks for the same commands every time, and a real model picks its own, so this test can't say why anyone's context grew. It only shows that the version alone didn't change the size of these results.
-
-## The sizes
-
-I used 2.1.339, 2.1.345, 2.1.346, 2.1.349, 2.1.351, 2.1.352 (npm `stable`) and 2.1.358 (npm `latest` on 25 December, the day of the run). Two GitHub runners went through all of it and [the sizes matched](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/claude-code-bash-results-context-per-call/evidence/2026-12-25). In characters, for every version:
+Characters per result, and [both machines agreed](https://github.com/Abhimanyu9988/showmerit/tree/main/labs/claude-code-bash-results-context-per-call/evidence/2026-12-25):
 
 | Command | Defaults | With `BASH_MAX_OUTPUT_LENGTH=8000` |
 | --- | --- | --- |
@@ -26,26 +18,34 @@ I used 2.1.339, 2.1.345, 2.1.346, 2.1.349, 2.1.351, 2.1.352 (npm `stable`) and 2
 | two short `echo` commands | 22 and 9 | 22 and 9 |
 | **All seven** | **30,818** | **9,202** |
 
-The 51 KB file was already being cut without the setting. The `seq` output wasn't, and because each request carries the conversation so far, all of it gets sent again every time. The default limit sits somewhere between those two. With 8,000 the `seq` output gets cut too, and the other six results didn't get any shorter. If your own outputs are mostly short, don't expect much.
+There's no column per version because all seven would be identical.
 
-Over the 8 requests of this job it came to 118,000 to 119,000 input tokens instead of 208,000 to 209,000. That's an estimate with a public tokenizer, not Anthropic's count.
+The first request, sent before any command runs, does differ a bit: 50,038 bytes in 2.1.339, 50,456 in 2.1.358, and the biggest was 2.1.352 with 50,534. That's under 1%. The 2.1.351 report also mentions a slow-command reminder, about 200 times in macOS transcripts and "possibly related, not proven". My 12-second `sleep` didn't trigger one.
 
-One thing did grow between versions: the first request, before any command had run. It was 50,038 bytes in 2.1.339 and 50,456 in 2.1.358, under 1% more.
+## The setting that did change it
 
-The 2.1.351 report also found a slow-command reminder about 200 times in its macOS transcripts, and calls it possibly related, not proven. I didn't get one after a 12-second `sleep`. A longer command might.
+```bash
+export BASH_MAX_OUTPUT_LENGTH=8000
+```
 
-## Check your own transcripts first
+That took about 70% off the total, and every bit of it came from one long output, `seq 1 5000`. When output goes over the limit, Claude Code writes it to a file and hands the model about 2 KB plus the path. The 51 KB file already got that treatment with the defaults, but `seq` didn't, so all of it went into the conversation, and the conversation is sent again with every request. Over 8 requests that's 208,000 to 209,000 input tokens, or 118,000 to 119,000 with the setting (counted with a public tokenizer, not Anthropic's).
 
-Before you roll back, run this. It only reads files on your machine, and prints the median Bash result and the context growth per model call for each version you've used:
+The other six results didn't shrink. It only cuts output over 8,000 characters, so if your commands mostly print a few lines you won't notice it.
+
+The model only sees the preview, so it has to open the file when it needs the rest. Set it before you start Claude Code, in the same shell. I haven't tried it in the VS Code extension, which may not see a shell export.
+
+## Before you roll back
+
+I don't know why your context grows. Your own transcripts are a better place to look than my lab, and this only reads them, on your machine:
 
 ```bash
 git clone https://github.com/Abhimanyu9988/showmerit
 python3 showmerit/labs/claude-code-bash-results-context-per-call/transcript_check.py
 ```
 
-Give a new version a day of normal work, then compare its line with the old one. If the Bash results are bigger, look at which commands ran. If they're the same size and the context still grows faster, that's worth adding to the reports above.
+You get the median Bash result and the median context growth per model call, for each version still in your transcripts. Give the new version a day of normal work first. Bigger results? Look at which commands ran. If the results didn't change and the context still grows faster, add that to one of the reports.
 
-## Run the lab
+And this is the whole test, if you want to run it yourself (skip the clone if you just did it):
 
 ```bash
 git clone https://github.com/Abhimanyu9988/showmerit
@@ -53,10 +53,6 @@ cd showmerit/labs/claude-code-bash-results-context-per-call
 bash check.sh   # Linux, python3, git and curl; about 5 minutes, free
 ```
 
-Skip the clone if you did it above. You need an x64 machine, tar with xz and, on Debian or Ubuntu, the `python3-venv` package. No account or key. It installs whatever `stable` and `latest` are that day, so yours may be newer than mine, and puts the sizes in `evidence/local/summary.tsv`.
+It needs x64, tar with xz and, on Debian or Ubuntu, `python3-venv`, but no account or key. It takes that day's `stable` and `latest`, and the sizes end up in `evidence/local/summary.tsv`.
 
-## What I didn't test
-
-- A real model, or anything on Anthropic's side, including usage limits.
-- The VS Code extension, macOS, Windows and the interactive screen.
-- Tools other than Bash.
+I didn't test a real model, the VS Code extension, macOS, Windows, the interactive screen, tools other than Bash, or anything on Anthropic's side, usage limits included.
