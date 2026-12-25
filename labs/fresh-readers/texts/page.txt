@@ -1,0 +1,4 @@
+## How do I restart or redeploy pods without changing the file?
+
+Run `kubectl rollout restart deployment/<name>`. It adds a restart time to the pod template, so Kubernetes replaces the old pods with new ones. In our test it replaced all three. The new pods get the same pod spec as before, so a restart doesn't pick up changes from your file. For those, change the file and run kubectl apply.
+
