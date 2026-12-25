@@ -31,7 +31,7 @@ run() { echo; echo "## step $1 ($(date -u +%T))"; echo "\$ $2"; [ -n "${3:-}" ] 
   clean < "$OUT/$1.out" > "$OUT/$1.txt"; rm -f "$OUT/$1.out"; O=$(cat "$OUT/$1.txt"); echo "$O" | tail -n "${4:-40}"; echo "[exit $RC]"; }
 has() { grep -qF -- "$1" <<<"$O" && echo yes || echo no; }
 line() { grep -E -- "$1" <<<"$O" | head -1 | sed -E 's/^ +//'; }
-page() { curl -s -m 5 -o /tmp/pg -w '%{http_code}' "http://localhost:$1"; echo " $(grep -o '<title>[^<]*' /tmp/pg 2>/dev/null | sed 's/<title>//')"; }
+page() { rm -f /tmp/pg; curl -s -m 5 -o /tmp/pg -w '%{http_code}' "http://localhost:$1"; echo " $(grep -o '<title>[^<]*' /tmp/pg 2>/dev/null | sed 's/<title>//')"; }
 imgattrs() { awk '/resource "docker_image" "nginx"/{f=1;next} f&&/^ *}/{f=0} f' <<<"$O" | grep -oE '^[ +~-]*[a-z_]+ +=' | tr -d ' +~=-' | tr '\n' ' '; }
 
 echo "guide: $BASE (Install, Build, Change, Destroy, Variables, Outputs)"
@@ -41,8 +41,8 @@ LIVE=$(mktemp -d); SAME=yes
 for p in $PAGES; do curl -fsSL -m 30 "$BASE/$p" -o "$LIVE/$p.html" && python3 -I blocks.py "$LIVE/$p.html" "$LIVE/$p" >/dev/null || { echo "  $p: could not fetch"; SAME=unknown; continue; }
   d=$(diff -r -x meta.txt "$G/$p" "$LIVE/$p" | head -5); [ -z "$d" ] && echo "  $p: same" || { echo "  $p: CHANGED"; echo "$d"; SAME=no; }; done
 echo "run started $(date -u +%FT%TZ)"
-{ . /etc/os-release; echo "$PRETTY_NAME $(uname -m), $(nproc) CPUs"; docker version --format 'docker {{.Server.Version}}'; echo "terraform on the runner before we start: $(command -v -a terraform | tr '\n' ' ')"; } 2>&1 | tee "$OUT/versions.txt"
-for f in $(command -v -a terraform 2>/dev/null); do echo "[ours] moving the runner's own $f aside, so the guide's install is what we test"; sudo mv "$f" "$f.runner"; done
+{ . /etc/os-release; echo "$PRETTY_NAME $(uname -m), $(nproc) CPUs"; docker version --format 'docker {{.Server.Version}}'; echo "terraform on the runner before we start: $(type -ap terraform | tr '\n' ' ')"; } 2>&1 | tee "$OUT/versions.txt"
+for f in $(type -ap terraform 2>/dev/null); do echo "[ours] moving the runner's own $f aside, so the guide's install is what we test"; sudo mv "$f" "$f.runner"; done
 hash -r
 
 echo; echo "######## 1. Install Terraform (Linux, Ubuntu/Debian tab)"
@@ -102,7 +102,13 @@ s = open("main.tf").read()
 open("main.tf", "w").write(re.sub(r'resource "docker_container" "nginx" \{.*\n\}\n?', snip, s, count=1, flags=re.S))
 PY
   awk '/resource "docker_container"/,0' main.tf
-  run C.x 'terraform validate' "" 20; note C.x '[ours] terraform validate with the snippet pasted as shown' $RC '(the snippet is context for a one-line change)' "$(tr '\n' ' ' <<<"$O" | tr -s ' ' | cut -c1-400)" )
+  run C.x 'terraform validate' "" 20; note C.x '[ours] terraform validate with the snippet pasted as shown' $RC '(the snippet is context for a one-line change)' "$(tr '\n' ' ' <<<"$O" | tr -s ' ' | cut -c1-400)"
+  echo "[ours] what docker_image exports in this provider version (terraform providers schema -json)"
+  A=$(terraform providers schema -json | python3 -Ic 'import json,sys; d=json.load(sys.stdin); r=[v for k,v in d["provider_schemas"].items() if k.endswith("kreuzwerker/docker")][0]["resource_schemas"]["docker_image"]["block"]; print(" ".join(sorted(r["attributes"])))')
+  echo "$A"; note C.s '[ours] docker_image attributes in the provider schema' 0 'the page shows latest and output' "$A; latest there: $(grep -qw latest <<<"$A" && echo yes || echo no)"
+  echo "[ours] workaround: the same snippet with docker_image.nginx.image_id (what main.tf on every page uses)"
+  sed -i 's/docker_image\.nginx\.latest/docker_image.nginx.image_id/' main.tf; grep -n 'image *=' main.tf
+  run C.y 'terraform validate && terraform plan' "" 6; note C.y '[ours] the snippet with .image_id: validate and plan' $RC 'valid; plans (a copy without state, so it plans 2 to add)' "$(line 'Success!') | $(line '^Plan:')" )
 
 echo; echo "######## 4. Destroy infrastructure"
 run D.1 "$(cmd docker-destroy 01)" yes 12
