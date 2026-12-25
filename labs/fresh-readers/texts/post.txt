@@ -1,8 +1,10 @@
 Who's Using My Linux Port?
 
-sudo lsof -i :8080 tells you what's on the port, which OSError: [Errno 98] Address already in use doesn't. For us it was python3, PID 2480, an old test server we'd left running on purpose. After kill 2480 the new site started. Your PID will be another number, use the one lsof shows you.
+Address already in use just means something got to port 8080 before you. sudo lsof -i :8080 shows what. Ours was python3, PID 2480, an old test server we'd left running on purpose, so we ran kill 2480 and the new site came up.
 
-Both commands came from Gemma 4 E2B, a small free model we ran with Ollama on the same throwaway Ubuntu 26.04 machine.
+Your PID will be a different one, and we only did this to our own old server, so see what lsof gives you before you kill anything.
+
+The commands are from Gemma 4 E2B, a small free model. It ran in Ollama on the same throwaway Ubuntu 26.04 machine.
 
 Prompt 1:
 python3 -m http.server 8080 says: OSError: [Errno 98] Address already in use. I'm on Linux. What is the one command I should run first to fix it?
@@ -10,6 +12,4 @@ python3 -m http.server 8080 says: OSError: [Errno 98] Address already in use. I'
 Prompt 2, same chat, with the lsof lines pasted in:
 It's an old test server of mine, I don't need it. Give me the one command that fixes it.
 
-If yours is a database or a proxy, don't copy the kill. We only tried it on our own old server and didn't test those.
-
-We asked in ten fresh chats, and two of them went straight to kill -9. One was sudo kill -9 $(lsof -t -i:8080), with lsof only mentioned further down as a check. It does free the port, you just don't find out what was on it. The other eight said lsof first.
+We asked in ten fresh chats, and in two of them it went straight to kill -9. One was sudo kill -9 $(lsof -t -i:8080). The new site started fine, and it didn't show us what it had just stopped. Checking first only came up further down in that answer.
