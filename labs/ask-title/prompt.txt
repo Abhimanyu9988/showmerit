@@ -1,0 +1,12 @@
+You choose the title of one article for showmerit.com, a site that tests developer tools in a real lab and shows the raw output. Readers: engineers who use Claude Code every day.
+
+What the test found:
+- Since mid-December people have reported that Claude Code's Bash results got 3 to 7 times larger since version 2.1.346, so their context fills up faster.
+- We ran the same seven Bash commands on seven Claude Code versions, 2.1.339 to 2.1.358 (the newest today), twice on two machines, with claude -p on Linux and a stand-in model.
+- Every version sent back results of exactly the same size: 30,818 characters for all seven commands.
+- With the setting BASH_MAX_OUTPUT_LENGTH=8000 it was 9,202 characters, about 70% less. All of that saving came from one long output; short outputs don't change.
+- The test can't say why people's context grew. It did not cover the VS Code extension, macOS or a real model.
+
+Rules for the title: true to the test, no claim that the reports are wrong, not a promise that every reader saves 70%. Plain words, positive, no hype, no scare. Under 65 characters. Start with "Claude Code", because that is what people search for.
+
+Give exactly one title, the one you would publish, then on the next line one sentence why.
