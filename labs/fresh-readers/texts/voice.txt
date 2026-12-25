@@ -1,7 +1,7 @@
-We started a new site on a throwaway machine, and Linux said no. Address already in use.
-A small free model told us to run lsof on port 8080 first.
-Test one. Python, process 2480, just sitting there.
-That one's ours, by the way, an old test server we left running on purpose.
-We said we didn't need it and got back kill 2480.
-Test two. New site's up.
-Two of ten chats just killed it, and we'd never have known what it was.
+This is a throwaway machine, and our new site won't start on it. Address already in use.
+There's a small free model on there too. It said lsof, port 8080.
+Test one. Okay, so it's Python, process 2480.
+That's just our old test server, left running on purpose.
+We didn't need that one, so we said so, and got kill 2480.
+Test two. Yep, new site's up.
+We did this in ten chats, and two just killed it and never said what it was.
