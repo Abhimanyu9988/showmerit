@@ -1,0 +1,8 @@
+gpg: directory '/home/runner/.gnupg' created
+gpg: /home/runner/.gnupg/trustdb.gpg: trustdb created
+/usr/share/keyrings/hashicorp-archive-keyring.gpg
+-------------------------------------------------
+pub   rsa4096 2026-09-09 [SC] [expires: 2031-09-08]
+      D55C 0D1A C78A 8D81 26CB  631C FC9C A96A CA02 6560
+uid           [ unknown] HashiCorp Security (HashiCorp Package Signing) <security+packaging@hashicorp.com>
+

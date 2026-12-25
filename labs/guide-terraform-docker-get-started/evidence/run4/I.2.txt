@@ -1,0 +1,11 @@
+--2026-12-25 06:05:22--  https://apt.releases.hashicorp.com/gpg
+Resolving apt.releases.hashicorp.com (apt.releases.hashicorp.com)... 143.204.204.95, 143.204.204.26, 143.204.204.40, ...
+Connecting to apt.releases.hashicorp.com (apt.releases.hashicorp.com)|143.204.204.95|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 1725 (1.7K) [application/x-www-form-urlencoded]
+Saving to: ‘STDOUT’
+
+     0K .                                                     100%  117M=0s
+
+2026-12-25 06:05:22 (117 MB/s) - written to stdout [1725/1725]
+

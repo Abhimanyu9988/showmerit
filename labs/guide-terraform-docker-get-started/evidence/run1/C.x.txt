@@ -1,0 +1,9 @@
+╷
+│ Error: Unsupported attribute
+│ 
+│   on main.tf line 18, in resource "docker_container" "nginx":
+│   18:   image = docker_image.nginx.latest
+│ 
+│ This object has no argument, nested block, or exported attribute named
+│ "latest".
+╵

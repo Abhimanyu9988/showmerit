@@ -1,0 +1,22 @@
+docker_image.nginx: Refreshing state... [id=sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7nginx:latest]
+docker_container.nginx: Refreshing state... [id=bdc13921a6a8f52775ab13f936d2dcd442030eff89eb1981013ec3b0f308c20c]
+
+Changes to Outputs:
+  + container_id = "bdc13921a6a8f52775ab13f936d2dcd442030eff89eb1981013ec3b0f308c20c"
+  + image_id     = "sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7nginx:latest"
+
+You can apply this plan to save these new output values to the Terraform
+state, without changing any real infrastructure.
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: 
+
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+container_id = "bdc13921a6a8f52775ab13f936d2dcd442030eff89eb1981013ec3b0f308c20c"
+image_id = "sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7nginx:latest"

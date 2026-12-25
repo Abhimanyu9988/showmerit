@@ -1,0 +1,38 @@
+step	command	exit	guide_says	what_happened
+I.1	sudo apt-get update && sudo apt-get install -y gnupg software-properties-common	0	system up to date, gnupg and software-properties-common installed	exit 0
+I.2	wget the HashiCorp GPG key | gpg --dearmor | sudo tee keyring	0	key installed	exit 0, keyring 1213 bytes
+I.3	gpg --fingerprint of the keyring	0	uid HashiCorp Security (HashiCorp Package Signing) <security+packaging@hashicorp.com>	uid           [ unknown] HashiCorp Security (HashiCorp Package Signing) <security+packaging@hashicorp.com> | fingerprint  D55C 0D1A C78A 8D81 26CB 631C FC9C A96A CA02 6560
+I.4	echo "deb ..." | sudo tee hashicorp.list	0	repository added	deb [arch=amd64 signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com resolute main
+I.5	sudo apt update	0	apt downloads the package information from the HashiCorp repository	exit 0; Get:7 https://apt.releases.hashicorp.com resolute InRelease [12.9 kB] 0 errors/warnings
+I.6	sudo apt-get install terraform	0	Terraform installed	exit 0, /usr/bin/terraform, Terraform v1.17.3
+I.7	terraform -help	0	Usage: terraform [global options] <subcommand> [args] ... Main commands:	first line: Usage: terraform [global options] <subcommand> [args]; Main commands: yes
+I.8	terraform plan -help	0	help for terraform plan	exit 0, first line: Usage: terraform [global options] plan [options]
+I.9	touch ~/.bashrc	0	~/.bashrc exists	exit 0
+I.10	terraform -install-autocomplete	0	autocomplete installed (restart the shell)	exit 0; ; in ~/.bashrc: 1
+B.1	mkdir, cd, touch main.tf, paste the configuration	0	main.tf with the Mac or Linux block	24 lines
+B.2	terraform init	0	Installing kreuzwerker/docker v4.2.0... Installed kreuzwerker/docker v4.2.0 (self-signed, key ID BD080C4571C6104C) ... Terraform has been successfully initialized!	- Installed kreuzwerker/docker v4.2.0 (self-signed, key ID 0DCE698927DAF8EC) | Terraform has been successfully initialized!
+B.3	terraform fmt	0	your configuration file was already formatted correctly, so Terraform won't return any file names	printed: 'main.tf '; file changed: yes: > source = "kreuzwerker/docker" 
+B.4	terraform validate	0	Success! The configuration is valid.	Success! The configuration is valid.
+B.5	terraform apply	0	Plan: 2 to add, 0 to change, 0 to destroy. ... Apply complete! Resources: 2 added, 0 changed, 0 destroyed.	Plan: 2 to add, 0 to change, 0 to destroy. | Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+B.5i	the planned docker_image attributes	0	id, keep_locally, latest, name, output	id image_id keep_locally name repo_digest 
+B.5w	[ours] curl localhost:8000	0	Visit localhost:8000 in your web browser to verify the container started	200 Welcome to nginx!
+B.6	terraform show	0	docker_image.nginx shows id, keep_locally, latest, name; id = "sha256:<image>nginx:latest"	id image_id keep_locally name repo_digest  |  id = "sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7nginx:latest"
+B.7	terraform state list	0	docker_container.nginx docker_image.nginx	docker_container.nginx docker_image.nginx 
+C.1	terraform apply	0	-/+ ... external = 8000 -> 8080 # forces replacement ... Plan: 1 to add, 0 to change, 1 to destroy. ... Apply complete! Resources: 1 added, 0 changed, 1 destroyed.	~ external = 8000 -> 8080 # forces replacement | Plan: 1 to add, 0 to change, 1 to destroy. | Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+C.1w	[ours] curl localhost:8080 and 8000	0	nginx now on 8080	8080: 200 Welcome to nginx!; 8000: 000 Welcome to nginx!
+C.x	[ours] terraform validate with the snippet pasted as shown	1	(the snippet is context for a one-line change)	╷ │ Error: Unsupported attribute │ │ on main.tf line 18, in resource "docker_container" "nginx": │ 18: image = docker_image.nginx.latest │ │ This object has no argument, nested block, or exported attribute named │ "latest". ╵ 
+D.1	terraform destroy	0	Plan: 0 to add, 0 to change, 2 to destroy. ... Destroy complete! Resources: 2 destroyed.	Plan: 0 to add, 0 to change, 2 to destroy. | Destroy complete! Resources: 2 destroyed.
+D.1i	the docker_image attributes in the destroy plan	0	id, keep_locally, latest, name	id image_id keep_locally name repo_digest 
+D.1d	[ours] docker ps -a, docker images nginx	0	container and image gone (keep_locally = false)	containers named tutorial: 0; nginx images: 0
+V.0	[ours] diff -w main.tf with the page	0	Ensure that your configuration matches this	matches (ignoring spaces)
+V.1	terraform apply	0	Refreshing state of the image and container; -/+ destroy and then create replacement; Plan: 1 to add, 0 to change, 1 to destroy.	refreshing: 0; Plan: 2 to add, 0 to change, 0 to destroy. | Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+V.1n	[ours] docker ps name	0	ExampleNginxContainer	ExampleNginxContainer 0.0.0.0:8080->80/tcp 
+V.2	terraform apply -var "container_name=YetAnotherName"	0	Plan: 1 to add, 0 to change, 1 to destroy. ... Apply complete! Resources: 1 added, 0 changed, 1 destroyed.	Plan: 1 to add, 0 to change, 1 to destroy. | Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+V.2n	[ours] docker ps name	0	YetAnotherName	YetAnotherName 0.0.0.0:8080->80/tcp 
+O.0	[ours] diff -w main.tf + variables.tf with the page	0	Ensure that your configuration matches this	matches (ignoring spaces and blank lines)
+O.1	terraform init	0	initialized	Terraform has been successfully initialized!
+O.2	terraform apply	0	(no output shown) Apply the configuration before continuing	Plan: 1 to add, 0 to change, 1 to destroy. | Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+O.3	terraform apply	0	-/+ docker_container.nginx must be replaced; Plan: 1 to add, 0 to change, 1 to destroy.; Changes to Outputs: + container_id, + image_id = "sha256:<image>nginx:latest"; Apply complete! Resources: 1 added, 0 changed, 1 destroyed.	 |  | outputs changes: yes | + image_id     = "sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7nginx:latest" | Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+O.4	terraform output	0	container_id = "<id>"; image_id = "sha256:<image>nginx:latest"	container_id = "12c7b0a02b6d6c6280be17a4e06074fef276a06b9ac27643af7c57ed507fd40a" image_id = "sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7nginx:latest" 
+O.5	terraform destroy	0	Plan: 0 to add, 0 to change, 2 to destroy.; Changes to Outputs: - container_id, - image_id; Destroy complete! Resources: 2 destroyed.	Plan: 0 to add, 0 to change, 2 to destroy. | outputs changes: yes | Destroy complete! Resources: 2 destroyed.
+O.5d	[ours] docker ps -a, docker images nginx	0	container and image gone	containers: 0; nginx images: 0

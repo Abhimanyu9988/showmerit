@@ -1,0 +1,2 @@
+container_id = "07a1b0cc88dfd88c1651866be1bb6c32ac73bc838f1d382d9a17b0301a88bc93"
+image_id = "sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7nginx:latest"

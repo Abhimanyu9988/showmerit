@@ -1,0 +1,17 @@
+Ubuntu 26.04.1 LTS x86_64, 4 CPUs
+docker 29.4.2
+terraform on the runner before we start: 
+Terraform v1.17.3
+on linux_amd64
+
+ii  terraform      1.17.3-1     amd64        Terraform enables you to safely and predictably create, change, and improve infrastructure. It is a tool that codifies APIs into declarative configuration files that can be shared amongst team members, treated as code, edited, reviewed, and versioned.
+provider in lock file: version     = "4.2.0"
+
+Providers required by configuration:
+.
+└── provider[registry.terraform.io/kreuzwerker/docker] ~> 4.2.0
+
+Providers required by state:
+
+    provider[registry.terraform.io/kreuzwerker/docker]
+

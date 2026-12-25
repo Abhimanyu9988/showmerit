@@ -1,0 +1,2 @@
+/tmp/tmp.wmp3gB5OhG/learn-terraform-docker-container
+main.tf

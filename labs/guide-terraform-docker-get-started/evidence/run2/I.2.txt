@@ -1,0 +1,11 @@
+--2026-12-25 06:01:50--  https://apt.releases.hashicorp.com/gpg
+Resolving apt.releases.hashicorp.com (apt.releases.hashicorp.com)... 18.160.10.71, 18.160.10.126, 18.160.10.45, ...
+Connecting to apt.releases.hashicorp.com (apt.releases.hashicorp.com)|18.160.10.71|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 1725 (1.7K) [application/x-www-form-urlencoded]
+Saving to: ‘STDOUT’
+
+     0K .                                                     100% 92.4M=0s
+
+2026-12-25 06:01:51 (92.4 MB/s) - written to stdout [1725/1725]
+

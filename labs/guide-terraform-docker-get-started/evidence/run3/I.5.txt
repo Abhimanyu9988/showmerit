@@ -1,0 +1,16 @@
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+Hit:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease
+Hit:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease
+Hit:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease
+Hit:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease
+Get:7 https://apt.releases.hashicorp.com resolute InRelease [12.9 kB]
+Get:8 https://apt.releases.hashicorp.com resolute/main amd64 Packages [341 kB]
+Fetched 354 kB in 0s (2147 kB/s)
+Reading package lists...
+Building dependency tree...
+Reading state information...
+106 packages can be upgraded. Run 'apt list --upgradable' to see them.

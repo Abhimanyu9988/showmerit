@@ -1,0 +1,4 @@
+run1, run2: workflow run 51736164536 (lab commit f242338), attempts 1 and 2 on separate runners
+run3, run4: workflow run 51736568317 (lab commit d0221d6: same steps, plus the provider-schema check C.s and the .image_id workaround C.y), attempts 1 and 2
+https://github.com/Abhimanyu9988/showmerit/actions/runs/51736164536
+https://github.com/Abhimanyu9988/showmerit/actions/runs/51736568317
