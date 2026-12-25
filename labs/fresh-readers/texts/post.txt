@@ -1,6 +1,6 @@
 Who's Using My Linux Port?
 
-sudo lsof -i :8080 tells you what's on the port, which OSError: [Errno 98] Address already in use doesn't. For us it was python3, PID 2480, an old test server we'd left running on purpose. After kill 2480 the new site started.
+sudo lsof -i :8080 tells you what's on the port, which OSError: [Errno 98] Address already in use doesn't. For us it was python3, PID 2480, an old test server we'd left running on purpose. After kill 2480 the new site started. Your PID will be another number, use the one lsof shows you.
 
 Both commands came from Gemma 4 E2B, a small free model we ran with Ollama on the same throwaway Ubuntu 26.04 machine.
 
