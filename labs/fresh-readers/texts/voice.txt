@@ -1,0 +1,7 @@
+We started a new site on a throwaway machine. Linux said no. Address already in use.
+We asked a small free model what to run first. It said lsof, on port 8080.
+Test one. Somebody's in there. It's Python, process 2480.
+That's our old test server. We left it running on purpose.
+We told the model we don't need it. It said kill 2480.
+Test two. Now the new site answers.
+In another chat, it went straight to kill. Look first. Then stop it.

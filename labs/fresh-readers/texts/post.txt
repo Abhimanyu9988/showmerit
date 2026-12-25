@@ -1,0 +1,15 @@
+Who's Using My Linux Port?
+
+OSError: [Errno 98] Address already in use, and the error doesn't say by what. Ours was an old Python test server on port 8080, left there on purpose on a throwaway Ubuntu 26.04 machine.
+
+We asked Gemma 4 E2B, a small free model running on that same machine with Ollama. Prompt 1:
+python3 -m http.server 8080 says: OSError: [Errno 98] Address already in use. I'm on Linux. What is the one command I should run first to fix it?
+
+It said sudo lsof -i :8080. Out came python3, PID 2480. That didn't fix anything yet, but now we knew who had the port.
+
+Prompt 2, same chat, with the lsof lines pasted in:
+It's an old test server of mine, I don't need it. Give me the one command that fixes it.
+
+It said kill 2480, and the new site came up. We only tested our own old server, so if lsof shows you a database or a proxy, don't just copy our kill.
+
+Eight of ten fresh chats looked first. The other one opened with sudo kill -9 $(lsof -t -i:8080). That worked too, but it stops whatever is there before you've seen it. Its answer did mention the lsof check, further down.
