@@ -1,0 +1,4 @@
+name: Query data with outputs
+slug: terraform/docker-outputs
+updated_at: 2026-05-07T20:19:55.551Z
+blocks: 8

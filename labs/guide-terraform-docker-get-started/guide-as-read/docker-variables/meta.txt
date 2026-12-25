@@ -1,0 +1,4 @@
+name: Define input variables
+slug: terraform/docker-variables
+updated_at: 2026-05-07T20:19:55.635Z
+blocks: 6

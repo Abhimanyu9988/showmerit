@@ -1,0 +1,4 @@
+name: Change infrastructure
+slug: terraform/docker-change
+updated_at: 2026-05-07T20:19:55.477Z
+blocks: 7

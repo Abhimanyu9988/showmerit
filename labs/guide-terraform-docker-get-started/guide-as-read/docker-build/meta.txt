@@ -1,0 +1,4 @@
+name: Build infrastructure
+slug: terraform/docker-build
+updated_at: 2026-05-07T20:19:55.479Z
+blocks: 12

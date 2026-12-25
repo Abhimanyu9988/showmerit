@@ -1,0 +1,6 @@
+docker_container.nginx: Destroying... [id=5896c6cb7ae654503c36562472b573da8f49057fd466927be2870453a3b93e51]
+docker_container.nginx: Destruction complete after 1s
+docker_container.nginx: Creating...
+docker_container.nginx: Creation complete after 1s [id=b2140f8c6aa79f62c8ac3c3d792f2044bcca8d5a0a08a4598ead1ade7aab7e6e]
+
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
