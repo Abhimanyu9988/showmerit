@@ -20,6 +20,14 @@ Files in `evidence/<date>/run1` and `run2` (two machines): `summary.tsv` (one li
 result), `requests.tsv` (each request), `reminders.txt` (every `<system-reminder>` block the first time it appears),
 `results-text.jsonl` (start and end of each result), `transcript-check*.txt`, `versions.txt`.
 
+## Run again on 25 December 2026, two machines
+
+Run: https://github.com/Abhimanyu9988/showmerit/actions/runs/51799208744 (evidence in `evidence/2026-12-25/`). `latest` was 2.1.358
+by then, `stable` still 2.1.352. All seven Bash results had the same size as on 23 December, in every version and on both
+machines: 30,818 characters with the defaults, 9,202 with the cap. The first request was 50,456 bytes in 2.1.358 and 50,038 in
+2.1.339 on one machine, 2 bytes less each on the other. Whole job, estimated tokens: 208,043 to 209,039 with the defaults,
+118,332 to 119,355 with the cap.
+
 ## What came out, 23 December 2026, two machines
 
 Run: https://github.com/Abhimanyu9988/showmerit/actions/runs/51334004337 (evidence in `evidence/2026-12-23/`). Every character

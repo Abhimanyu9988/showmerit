@@ -3,7 +3,7 @@
 # versions side by side, once with the defaults and once with BASH_MAX_OUTPUT_LENGTH=8000. Claude Code and Bash are real;
 # the model is a stand-in on this machine (stand_in.py) that asks for the same commands every time: no AI, no account,
 # no key. It records every request Claude Code sends, so we can count what each Bash result adds to the context.
-# Linux amd64, Python 3; Node.js 24 is downloaded by the script. About 10 minutes.
+# Linux amd64, Python 3; Node.js 24 is downloaded by the script. About 5 minutes.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-evidence/local}; case $OUT in /*) ;; *) OUT=$HERE/$OUT;; esac
