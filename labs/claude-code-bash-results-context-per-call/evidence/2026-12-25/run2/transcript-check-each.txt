@@ -1,0 +1,56 @@
+===== default-2.1.339
+1 transcript files read
+version	sessions	model calls	Bash results	median characters	largest	median growth per call (tokens)
+2.1.339	1	8	7	94	23892	123
+===== cap-8000-2.1.339
+1 transcript files read
+version	sessions	model calls	Bash results	median characters	largest	median growth per call (tokens)
+2.1.339	1	8	7	94	4583	123
+===== default-2.1.345
+1 transcript files read
+version	sessions	model calls	Bash results	median characters	largest	median growth per call (tokens)
+2.1.345	1	8	7	94	23892	123
+===== cap-8000-2.1.345
+1 transcript files read
+version	sessions	model calls	Bash results	median characters	largest	median growth per call (tokens)
+2.1.345	1	8	7	94	4583	123
+===== default-2.1.346
+1 transcript files read
+version	sessions	model calls	Bash results	median characters	largest	median growth per call (tokens)
+2.1.346	1	8	7	94	23892	122
+===== cap-8000-2.1.346
+1 transcript files read
+version	sessions	model calls	Bash results	median characters	largest	median growth per call (tokens)
+2.1.346	1	8	7	94	4583	122
+===== default-2.1.349
+1 transcript files read
+version	sessions	model calls	Bash results	median characters	largest	median growth per call (tokens)
+2.1.349	1	8	7	94	23892	122
+===== cap-8000-2.1.349
+1 transcript files read
+version	sessions	model calls	Bash results	median characters	largest	median growth per call (tokens)
+2.1.349	1	8	7	94	4583	122
+===== default-2.1.351
+1 transcript files read
+version	sessions	model calls	Bash results	median characters	largest	median growth per call (tokens)
+2.1.351	1	8	7	94	23892	122
+===== cap-8000-2.1.351
+1 transcript files read
+version	sessions	model calls	Bash results	median characters	largest	median growth per call (tokens)
+2.1.351	1	8	7	94	4583	122
+===== default-2.1.352
+1 transcript files read
+version	sessions	model calls	Bash results	median characters	largest	median growth per call (tokens)
+2.1.352	1	8	7	94	23892	123
+===== cap-8000-2.1.352
+1 transcript files read
+version	sessions	model calls	Bash results	median characters	largest	median growth per call (tokens)
+2.1.352	1	8	7	94	4583	123
+===== default-2.1.358
+1 transcript files read
+version	sessions	model calls	Bash results	median characters	largest	median growth per call (tokens)
+2.1.358	1	8	7	94	23892	122
+===== cap-8000-2.1.358
+1 transcript files read
+version	sessions	model calls	Bash results	median characters	largest	median growth per call (tokens)
+2.1.358	1	8	7	94	4583	122
