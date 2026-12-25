@@ -1,0 +1,84 @@
+cluster	kubernetes	v1.37.0
+CloudNativePG	image	ghcr.io/cloudnative-pg/pgbouncer:1.26.1
+CloudNativePG	digest	sha256:9f648625e11f67f5171f1edd31648c7d02a1a4a5e1b8adf7d4a9db30dce8c22b
+CloudNativePG	pgbouncer	1.26.1
+CloudNativePG	config_files	/controller/configs/pgbouncer.ini
+CloudNativePG	auth_type	hba
+CloudNativePG	auth_query	SELECT usename, passwd FROM public.user_search($1)
+CloudNativePG	auth_user	cnpg_pooler_pgbouncer
+CloudNativePG	pool_mode	session
+CloudNativePG	max_prepared_statements	(not set)
+CloudNativePG	log_connections	(not set)
+CloudNativePG	max_packet_size	(not set)
+CloudNativePG	admin_users	pgbouncer
+CloudNativePG	auth_hba_file	/controller/configs/pg_hba.conf
+CloudNativePG	chart	cloudnative-pg-0.30.0 1.31.0
+CloudNativePG	which-version.sh says	cnpg ghcr.io/cloudnative-pg/pgbouncer:1.26.1 PgBouncer 1.26.1
+CloudNativePG	app login before	works
+CloudNativePG	login rules the operator wrote	local pgbouncer pgbouncer peer|host all all 0.0.0.0/0 md5|host all all ::/0 md5
+CloudNativePG	tag 1.26.0	PgBouncer 1.26.0
+CloudNativePG	tag 1.26.1	PgBouncer 1.26.1
+CloudNativePG	tag 1.26.2	PgBouncer 1.26.2
+CloudNativePG	newest official image with the fix	ghcr.io/cloudnative-pg/pgbouncer:1.26.2
+CloudNativePG	pgbouncer after the change	1.26.2
+CloudNativePG	app login after	works
+Zalando	image	ghcr.io/zalando/postgres-operator/pgbouncer:v2.0.3
+Zalando	digest	sha256:3857bf8f9c6e950110b79a27b1dbfe666c02ba29ba92abd0ae105062806d787d
+Zalando	pgbouncer	1.26.0
+Zalando	config_files	/etc/pgbouncer/pgbouncer.ini
+Zalando	auth_type	scram-sha-256
+Zalando	auth_query	SELECT * FROM pooler.user_lookup($1)
+Zalando	auth_user	(not set)
+Zalando	pool_mode	transaction
+Zalando	max_prepared_statements	200
+Zalando	log_connections	0
+Zalando	max_packet_size	(not set)
+Zalando	admin_users	pooler
+Zalando	auth_hba_file	(not set)
+Zalando	chart	postgres-operator-2.0.3 2.0.3
+Zalando	which-version.sh says	zal ghcr.io/zalando/postgres-operator/pgbouncer:v2.0.3 PgBouncer 1.26.0
+Zalando	app login before	works
+Zalando	tag v2.0.1	PgBouncer 1.25.2
+Zalando	tag v2.0.2	PgBouncer 1.25.2
+Zalando	tag v2.0.3	PgBouncer 1.26.0
+Zalando	newest official image with the fix	none in the 3 newest tags
+Zalando	pool_mode after mode: session	pool_mode = session
+Zalando	app login with session pooling	works
+Percona	image	docker.io/percona/percona-pgbouncer:1.26.1-2
+Percona	digest	sha256:89d9aaa63576b1098b994bfd07a1e7f7d00a64a1ed3068d0e4469fc805a3570d
+Percona	pgbouncer	1.26.1
+Percona	config_files	/etc/pgbouncer/~postgres-operator.ini /etc/pgbouncer/pgbouncer.ini
+Percona	auth_type	(not set)
+Percona	auth_query	SELECT username, password from pgbouncer.get_auth($1)
+Percona	auth_user	_crunchypgbouncer
+Percona	pool_mode	(not set)
+Percona	max_prepared_statements	(not set)
+Percona	log_connections	(not set)
+Percona	max_packet_size	(not set)
+Percona	admin_users	_crunchypgbounceradmin
+Percona	auth_hba_file	(not set)
+Percona	chart	pg-db-3.1.1 3.1.1, pg-operator-3.1.1 3.1.1
+Percona	which-version.sh says	per docker.io/percona/percona-pgbouncer:1.26.1-2 PgBouncer 1.26.1
+Percona	app login before	works
+Percona	tag 1.26.1-3	PgBouncer 1.26.1
+Percona	tag 1.26.1-4	PgBouncer 1.26.1
+Percona	tag 1.26.1-5	PgBouncer 1.26.1
+Percona	newest official image with the fix	none in the 3 newest tags
+Crunchy	api_version	v1beta1
+Crunchy	image	registry.developers.crunchydata.com/crunchydata/crunchy-pgbouncer:ubi9-1.26-2647
+Crunchy	digest	sha256:4e19bf366d72429b9f1ca622fc285c30bbaf632332c3a4bff97388d2b47cb957
+Crunchy	pgbouncer	1.26.1
+Crunchy	config_files	/etc/pgbouncer/~postgres-operator.ini /etc/pgbouncer/pgbouncer.ini
+Crunchy	auth_type	(not set)
+Crunchy	auth_query	SELECT username, password from pgbouncer.get_auth($1)
+Crunchy	auth_user	_crunchypgbouncer
+Crunchy	pool_mode	(not set)
+Crunchy	max_prepared_statements	(not set)
+Crunchy	log_connections	(not set)
+Crunchy	max_packet_size	(not set)
+Crunchy	admin_users	(not set)
+Crunchy	auth_hba_file	(not set)
+Crunchy	chart	pgo-6.0.4 6.0.4
+Crunchy	which-version.sh says	cru registry.developers.crunchydata.com/crunchydata/crunchy-pgbouncer:ubi9-1.26-2647 PgBouncer 1.26.1
+Crunchy	app login before	works
+Crunchy	newest tags	this registry doesn't let anyone list them
