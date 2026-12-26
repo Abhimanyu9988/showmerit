@@ -1,6 +1,6 @@
-We asked GPT-5.5 and Gemini 3.1 Pro directly, not in the apps, ten times each: "Write an email to move a meeting." All 20 answers had blanks to fill in. One from Gemini had 33, because it wrote several emails at once.
+We asked GPT-5.5 and Gemini 3.1 Pro Preview directly, not in the apps, ten times each: "Write an email to move a meeting." All 20 answers had blanks to fill in. One from Gemini had 33, because it wrote several emails at once.
 
 This one got no blanks in 20 tries:
 Write a short email to my coworker Sam. I can't make our Tuesday 10:00 meeting about the team lunch. Ask to move it to Wednesday 14:00 or Thursday 11:00. Friendly, under 60 words, signed Maya.
 
-The meeting's made up and it's the only email we tried, so put your own names and times in, and read it before you send it.
+Put your own details in, ours are made up. This is the only email we tried it on. And read it before you send it.
