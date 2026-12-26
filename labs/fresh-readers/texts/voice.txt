@@ -1,8 +1,8 @@
-We gave an AI one line. Write an email to move a meeting.
-Test one. Polite email, but it's got four blanks.
-It didn't know who it was for, or when. It even needed our name.
-So we opened a new chat and told it.
-It's for Sam. We can't make Tuesday, but Wednesday or Thursday works. Keep it short, and sign it Maya.
-Test two. No blanks, and both new times are in.
-We ran both in two AIs, ten times each. Same every time.
-It only gets your plans if you type them.
+This is all we told the AI. Write an email to move a meeting.
+Test one. Okay, polite, but there's four blanks.
+We didn't say who it's for, or when. Our name's missing too.
+So, new chat, and we told it.
+It's for Sam, Tuesday's no good, try Wednesday or Thursday. Keep it short, sign it Maya.
+Test two. Yep, no blanks, and both times are in.
+We did ten of each in two AIs, and only the one-liner left blanks.
+One Gemini answer had thirty-three, because it wrote several emails at once.

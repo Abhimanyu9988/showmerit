@@ -1,0 +1,6 @@
+GPT-5.5 left four blanks in our email: who it's for, the old time, the new time and our name. Well, we didn't tell it any of that. All it got was "Write an email to move a meeting."
+
+So we opened a new chat and sent this, and there were no blanks:
+Write a short email to my coworker Sam. I can't make our Tuesday 10:00 meeting about the team lunch. Ask to move it to Wednesday 14:00 or Thursday 11:00. Friendly, under 60 words, signed Maya.
+
+We made the meeting up, and used GPT-5.5 directly, not in the ChatGPT app. Read it before you send it.
