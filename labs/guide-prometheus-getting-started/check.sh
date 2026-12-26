@@ -64,7 +64,14 @@ echo; echo "######## step 3: Start Prometheus"
 cat "$B/02.bash"; T=$(date +%s); start_prom 1; UP=$?; READY=$(( $(date +%s)-T )); PPID_=$(ppid_of $PID)
 sleep 3   # "Give it a couple of seconds"
 ROOT=$(curl -s -m 5 -o /dev/null -w '%{http_code} -> %{url_effective}' -L $P); M=$(curl -s -m 5 $P/metrics)
-HAS=$(grep -c '^prometheus_target_interval_length_seconds' <<<"$M")
+HAS3=$(grep -c '^prometheus_target_interval_length_seconds' <<<"$M"); echo "after a couple of seconds: $HAS3 lines of prometheus_target_interval_length_seconds in /metrics"
+# [ours] since run 51906251712 (both attempts asked within 15 s and got nothing): watch when the metric first shows, up to 90 s
+T1=""; T2=""; for i in $(seq 1 90); do
+  [ -z "$T1" ] && curl -s -m 2 $P/metrics | grep -q '^prometheus_target_interval_length_seconds{' && T1=$(( $(date +%s)-T ))
+  [ -z "$T2" ] && [ "$(q prometheus_target_interval_length_seconds | summ 0 | cut -d' ' -f1)" != 0 ] && T2=$(( $(date +%s)-T ))
+  [ -n "$T1" ] && [ -n "$T2" ] && break; sleep 1; done
+M=$(curl -s -m 5 $P/metrics); grep '^prometheus_target_interval_length_seconds' <<<"$M" | head -12 > "$OUT/metrics-interval.txt"; cat "$OUT/metrics-interval.txt"
+HAS="$HAS3 after ~4 s; first in /metrics after ${T1:-more than 90} s, first answer to the query after ${T2:-more than 90} s; then $(grep -c '^prometheus_target_interval_length_seconds' <<<"$M")"
 grep -iE 'level=(warn|error)|Server is ready|TSDB started' "$OUT/prometheus-1.log" | cut -c1-250
 note 3 "$(tail -1 "$B/02.bash")" $([ $UP = 0 ] && echo 0 || echo 1) 'Prometheus starts; status page at localhost:9090; metrics at localhost:9090/metrics' "ready after ${READY} s; localhost:9090 gives $ROOT; /metrics has $(wc -l <<<"$M") lines, $HAS lines of prometheus_target_interval_length_seconds"
 
@@ -80,7 +87,7 @@ E=$(cat "$B/05.text"); echo "\$ $E"; S=$(q "$E" | summ 5); echo "$S"
 note 6 "$E" 0 'the number of returned time series' "$S"
 
 echo; echo "######## step 7: graph rate(prometheus_tsdb_head_chunks_created_total[1m])"
-E=$(cat "$B/06.text"); echo "\$ $E"; sleep 10   # [ours] a few more scrapes for the 1m window
+E=$(cat "$B/06.text"); echo "\$ $E"; sleep 30   # [ours] since run 51906251712: give the 1m window time, as a reader would
 NOW=$(date +%s); R=$(curl -s -m 10 --get "$P/api/v1/query_range" --data-urlencode "query=$E" --data-urlencode "start=$((NOW-120))" --data-urlencode "end=$NOW" --data-urlencode step=5)
 S=$(summ 3 <<<"$R"); echo "$S"
 note 7 "$E" 0 'a graph of the per-second rate of chunks being created' "[ours] query_range last 2 min, step 5s: $S"
@@ -127,9 +134,9 @@ note 11 'save prometheus.rules.yml + the new prometheus.yml, restart, query job_
 
 echo; echo "######## step 12: Reloading configuration: kill -s SIGHUP <PID>"
 PPID_=$(ppid_of $PID); echo "\$ kill -s SIGHUP $PPID_"; before=$(q prometheus_config_last_reload_success_timestamp_seconds | summ 1)
-kill -s SIGHUP $PPID_; RC=$?; sleep 3
+kill -s SIGHUP $PPID_; RC=$?; sleep 7   # [ours] wait past one 5s self-scrape
 after=$(q prometheus_config_last_reload_success_timestamp_seconds | summ 1); ok=$(q prometheus_config_last_reload_successful | summ 1)
-LOGR=$(grep -E 'Loading configuration file|Completed loading of configuration' "$OUT/prometheus-3.log" | tail -2 | cut -c1-200 | tr '\n' ' ')
+LOGR="$(grep -c 'Completed loading of configuration' "$OUT/prometheus-3.log") 'Completed loading' lines in this process (1 = start only, 2 = start + reload); last: $(grep -E 'Completed loading of configuration' "$OUT/prometheus-3.log" | tail -1 | cut -c1-120)"
 alive=$(kill -0 $PPID_ 2>/dev/null && echo yes || echo no)
 note 12 "kill -s SIGHUP <PID>" $RC 'configuration reloaded without restarting the process' "still running: $alive; reload timestamp before: $before; after: $after; successful: $ok; log: $LOGR"
 

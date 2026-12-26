@@ -1,0 +1,5 @@
+os: Ubuntu 26.04.1 LTS
+arch: x86_64
+cpus: 4
+prometheus: prometheus, version 3.17.0 (branch: HEAD, revision: 09044a3c117f4690a75518ae0ef591a9c7181939) (prometheus-3.17.0.linux-amd64.tar.gz)
+node_exporter: node_exporter, version 1.13.1 (branch: HEAD, revision: 0192dd896337e6eeb5935024cd5d8aec431caf3a) (node_exporter-1.13.1.linux-amd64.tar.gz)

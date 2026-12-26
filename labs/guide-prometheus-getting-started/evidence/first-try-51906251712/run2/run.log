@@ -1,0 +1,196 @@
+## the machine
+Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
+Ubuntu 26.04.1 LTS
+4
+x86_64
+[ours] anything already on 8080-8082 or 9090:
+none
+
+######## step 1: Download the latest release (linux-amd64) from https://prometheus.io/download, extract
+download page: 125673 bytes
+linux-amd64 links on the page:
+https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.linux-amd64.tar.gz
+https://github.com/prometheus/prometheus/releases/download/v3.13.7/prometheus-3.13.7.linux-amd64.tar.gz
+https://github.com/prometheus/node_exporter/releases/download/v1.13.1/node_exporter-1.13.1.linux-amd64.tar.gz
+[ours] first linux-amd64 link on the page: https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.linux-amd64.tar.gz (sha256 on the page: 9a73a05033c76ccec9dba2285eabdd897d347186908fa79417356f915fdb9427)
+sha256 matches the page
+tar xvfz prometheus-*.tar.gz
+cd prometheus-*/
+prometheus-3.17.0.linux-amd64/prometheus.yml
+prometheus-3.17.0.linux-amd64/LICENSE
+prometheus-3.17.0.linux-amd64/NOTICE
+prometheus-3.17.0.linux-amd64/prometheus
+prometheus-3.17.0.linux-amd64/promtool
+now in: /tmp/tmp.DenX1qxgfR/prometheus-3.17.0.linux-amd64
+LICENSE
+NOTICE
+prometheus
+prometheus.yml
+promtool
+prometheus, version 3.17.0 (branch: HEAD, revision: 09044a3c117f4690a75518ae0ef591a9c7181939)
+-> guide says: download the latest release, extract, cd into it
+-> happened:   download exit 0, sha256 matches the page; tar+cd exit 0; dir prometheus-3.17.0.linux-amd64; prometheus, version 3.17.0 (branch: HEAD, revision: 09044a3c117f4690a75518ae0ef591a9c7181939)
+
+######## step 2: Save the configuration as prometheus.yml
+global:
+  scrape_interval:     15s # By default, scrape targets every 15 seconds.
+
+  # Attach these labels to any time series or alerts when communicating with
+  # external systems (federation, remote storage, Alertmanager).
+  external_labels:
+    monitor: 'codelab-monitor'
+
+# A scrape configuration containing exactly one endpoint to scrape:
+# Here it's Prometheus itself.
+scrape_configs:
+  # The job name is added as a label `job=<job_name>` to any timeseries scraped from this config.
+  - job_name: 'prometheus'
+
+    # Override the global default and scrape targets from this job every 5 seconds.
+    scrape_interval: 5s
+
+    static_configs:
+      - targets: ['localhost:9090']
+[ours] promtool: Checking /tmp/tmp.DenX1qxgfR/prometheus-3.17.0.linux-amd64/prometheus.yml  SUCCESS: /tmp/tmp.DenX1qxgfR/prometheus-3.17.0.linux-amd64/prometheus.yml is valid prometheus config file syntax  
+-> guide says: a basic configuration that scrapes Prometheus itself
+-> happened:   [ours] promtool check config: Checking /tmp/tmp.DenX1qxgfR/prometheus-3.17.0.linux-amd64/prometheus.yml  SUCCESS: /tmp/tmp.DenX1qxgfR/prometheus-3.17.0.linux-amd64/prometheus.yml is valid prometheus config file syntax  
+
+######## step 3: Start Prometheus
+# Start Prometheus.
+# By default, Prometheus stores its database in ./data (flag --storage.tsdb.path).
+./prometheus --config.file=prometheus.yml
+time=2026-12-26T06:00:29.538Z level=INFO source=main.go:1592 msg="TSDB started"
+time=2026-12-26T06:00:29.539Z level=INFO source=main.go:1553 msg="Server is ready to receive web requests."
+-> guide says: Prometheus starts; status page at localhost:9090; metrics at localhost:9090/metrics
+-> happened:   ready after 1 s; localhost:9090 gives 200 -> http://localhost:9090/query; /metrics has 1154 lines, 0 lines of prometheus_target_interval_length_seconds
+
+######## step 4: expression browser at /query, first expression
+/query: HTTP 200, 1752 bytes, title: <title>Prometheus Time Series Collection and Processing Server
+$ prometheus_target_interval_length_seconds
+0 series (vector)
+-> guide says: a number of different time series, labels for latency percentiles and target group intervals
+-> happened:   /query HTTP 200; 0 series (vector); label names []; 0 series (vector)
+$ prometheus_target_interval_length_seconds{quantile="0.99"}
+0 series (vector)
+-> guide says: only the 99th percentile
+-> happened:   0 series (vector)
+$ count(prometheus_target_interval_length_seconds)
+0 series (vector)
+-> guide says: the number of returned time series
+-> happened:   0 series (vector)
+
+######## step 7: graph rate(prometheus_tsdb_head_chunks_created_total[1m])
+$ rate(prometheus_tsdb_head_chunks_created_total[1m])
+0 series (matrix)
+-> guide says: a graph of the per-second rate of chunks being created
+-> happened:   [ours] query_range last 2 min, step 5s: 0 series (matrix)
+
+######## step 8: Start up some sample targets (Node Exporter)
+[ours] Node Exporter from the same download page: https://github.com/prometheus/node_exporter/releases/download/v1.13.1/node_exporter-1.13.1.linux-amd64.tar.gz (sha256 on the page: 5c00c5234f1ee45900b25539a5a0ab82146a098c15c16a4ec3bc855b597a6477)
+tar -xzvf node_exporter-*.*.tar.gz
+cd node_exporter-*.*/
+node_exporter, version 1.13.1 (branch: HEAD, revision: 0192dd896337e6eeb5935024cd5d8aec431caf3a)
+$ ./node_exporter --web.listen-address 127.0.0.1:8080   [ours: in the background, not a separate terminal]
+$ ./node_exporter --web.listen-address 127.0.0.1:8081   [ours: in the background, not a separate terminal]
+$ ./node_exporter --web.listen-address 127.0.0.1:8082   [ours: in the background, not a separate terminal]
+ localhost:8080/metrics node_cpu_seconds_total lines=32; localhost:8081/metrics node_cpu_seconds_total lines=32; localhost:8082/metrics node_cpu_seconds_total lines=32;
+-> guide says: example targets listening on localhost:8080, 8081 and 8082 /metrics
+-> happened:   sha256 matches the page; node_exporter, version 1.13.1 (branch: HEAD, revision: 0192dd896337e6eeb5935024cd5d8aec431caf3a); unpack exit 0; localhost:8080/metrics node_cpu_seconds_total lines=32; localhost:8081/metrics node_cpu_seconds_total lines=32; localhost:8082/metrics node_cpu_seconds_total lines=32;
+
+######## step 9: add the job 'node' to scrape_configs, restart Prometheus
+global:
+  scrape_interval:     15s # By default, scrape targets every 15 seconds.
+
+  # Attach these labels to any time series or alerts when communicating with
+  # external systems (federation, remote storage, Alertmanager).
+  external_labels:
+    monitor: 'codelab-monitor'
+
+# A scrape configuration containing exactly one endpoint to scrape:
+# Here it's Prometheus itself.
+scrape_configs:
+  # The job name is added as a label `job=<job_name>` to any timeseries scraped from this config.
+  - job_name: 'prometheus'
+
+    # Override the global default and scrape targets from this job every 5 seconds.
+    scrape_interval: 5s
+
+    static_configs:
+      - targets: ['localhost:9090']
+  - job_name:       'node'
+
+    # Override the global default and scrape targets from this job every 5 seconds.
+    scrape_interval: 5s
+
+    static_configs:
+      - targets: ['localhost:8080', 'localhost:8081']
+        labels:
+          group: 'production'
+
+      - targets: ['localhost:8082']
+        labels:
+          group: 'canary'
+[ours] promtool: Checking /tmp/tmp.DenX1qxgfR/prometheus-3.17.0.linux-amd64/prometheus.yml  SUCCESS: /tmp/tmp.DenX1qxgfR/prometheus-3.17.0.linux-amd64/prometheus.yml is valid prometheus config file syntax  
+[ours] stopped with SIGTERM, exit 0
+node localhost:8081 group=production up; node localhost:8082 group=canary up; node localhost:8080 group=production up; prometheus localhost:9090 group=- up;
+96 series (vector) | __name__=node_cpu_seconds_total,cpu=0,group=production,instance=localhost:8080,job=node,mode=idle = 105.2 | __name__=node_cpu_seconds_total,cpu=0,group=production,instance=localhost:8080,job=node,mode=iowait = 1.47
+localhost:8080 group=production: 32 series; localhost:8081 group=production: 32 series; localhost:8082 group=canary: 32 series | cpus 4, modes 8
+page example series present: True
+[ours] metric names (what Explore metrics lists): 630
+-> guide says: three node endpoints UP, 8080/8081 group=production, 8082 group=canary; one series per CPU and mode per instance, e.g. cpu=0,group=production,instance=localhost:8080,job=node,mode=idle
+-> happened:   /targets HTTP 200; node localhost:8081 group=production up; node localhost:8082 group=canary up; node localhost:8080 group=production up; prometheus localhost:9090 group=- up; localhost:8080 group=production: 32 series; localhost:8081 group=production: 32 series; localhost:8082 group=canary: 32 series | cpus 4, modes 8; page example series present: True; 630 metric names
+
+######## step 10: recording rule
+$ avg by (job, instance, mode) (rate(node_cpu_seconds_total[5m]))
+16 series (vector) | instance=localhost:8080,job=node,mode=idle = 0.029312196666666672 | instance=localhost:8080,job=node,mode=iowait = 0
+-> guide says: try graphing this expression
+-> happened:   16 series (vector) | instance=localhost:8080,job=node,mode=idle = 0.029312196666666672 | instance=localhost:8080,job=node,mode=iowait = 0
+groups:
+- name: cpu-node
+  rules:
+  - record: job_instance_mode:node_cpu_seconds:avg_rate5m
+    expr: avg by (job, instance, mode) (rate(node_cpu_seconds_total[5m]))
+[ours] promtool: Checking prometheus.yml   SUCCESS: 1 rule files found  SUCCESS: prometheus.yml is valid prometheus config file syntax  Checking prometheus.rules.yml   SUCCESS: 1 rules found  
+[ours] stopped with SIGTERM, exit 0
+after 14 s: 24 series (vector) | __name__=job_instance_mode:node_cpu_seconds:avg_rate5m,instance=localhost:8080,job=node,mode=idle = 0.07840955999999999 | __name__=job_instance_mode:node_cpu_seconds:avg_rate5m,instance=localhost:8080,job=node,mode=iowait = 0.0016463144444444438
+rules: cpu-node job_instance_mode:node_cpu_seconds:avg_rate5m health=ok 
+-> guide says: a new time series with that name is available
+-> happened:   [ours] promtool: Checking prometheus.yml   SUCCESS: 1 rule files found  SUCCESS: prometheus.yml is valid prometheus config file syntax  Checking prometheus.rules.yml   SUCCESS: 1 rules found  ; rule cpu-node job_instance_mode:node_cpu_seconds:avg_rate5m health=ok ; after 14 s: 24 series (vector) | __name__=job_instance_mode:node_cpu_seconds:avg_rate5m,instance=localhost:8080,job=node,mode=idle = 0.07840955999999999 | __name__=job_instance_mode:node_cpu_seconds:avg_rate5m,instance=localhost:8080,job=node,mode=iowait = 0.0016463144444444438
+
+######## step 12: Reloading configuration: kill -s SIGHUP <PID>
+$ kill -s SIGHUP 2626
+-> guide says: configuration reloaded without restarting the process
+-> happened:   still running: yes; reload timestamp before: 1 series (vector) | __name__=prometheus_config_last_reload_success_timestamp_seconds,instance=localhost:9090,job=prometheus = 1798264862.5872803; after: 1 series (vector) | __name__=prometheus_config_last_reload_success_timestamp_seconds,instance=localhost:9090,job=prometheus = 1798264877.873086; successful: 1 series (vector) | __name__=prometheus_config_last_reload_successful,instance=localhost:9090,job=prometheus = 1; log: time=2026-12-26T06:01:17.872Z level=INFO source=main.go:1791 msg="Loading configuration file" filename=prometheus.yml time=2026-12-26T06:01:17.873Z level=INFO source=main.go:1833 msg="Completed loading of configuration file" db_storage=2.705µs remote_storage=3.086µs web_handler=651ns query_engine=1.062µs scrape=158.3 
+
+######## step 13: Shutting down gracefully: kill -s SIGTERM <PID>, then SIGINT
+$ kill -s SIGTERM 2626
+$ kill -s SIGINT 2736
+-> guide says: a clean shutdown
+-> happened:   SIGTERM exit 0, last log: time=2026-12-26T06:01:20.962Z level=INFO source=main.go:1714 msg="Notifier manager stopped" time=2026-12-26T06:01:20.962Z level=INFO source=main.go:1691 msg="Web handler stopped" time=2026-12-26T06:01:20.962Z level=INFO source=main.go:1729 msg="See you next time!"  || restarted on the same data, 1 warn/error lines; SIGINT exit 0, last log: time=2026-12-26T06:01:23.006Z level=INFO source=main.go:1612 msg="TSDB stopped" time=2026-12-26T06:01:23.006Z level=INFO source=main.go:1691 msg="Web handler stopped" time=2026-12-26T06:01:23.006Z level=INFO source=main.go:1729 msg="See you next time!" 
+
+## warnings and errors Prometheus logged
+time=2026-12-26T06:00:47.116Z level=WARN source=main.go:1348 msg="Received an OS signal, exiting gracefully..." signal=terminated
+time=2026-12-26T06:01:01.454Z level=WARN source=main.go:1348 msg="Received an OS signal, exiting gracefully..." signal=terminated
+time=2026-12-26T06:01:20.959Z level=WARN source=main.go:1348 msg="Received an OS signal, exiting gracefully..." signal=terminated
+time=2026-12-26T06:01:23.005Z level=WARN source=main.go:1348 msg="Received an OS signal, exiting gracefully..." signal=interrupt
+
+## summary
+step  command                                                                                                                                                                                                                                                                 exit  guide_says                                                                                                                                                                                what_happened
+1     download + tar xvfz prometheus-*.tar.gz;cd prometheus-*/;                                                                                                                                                                                                               0     download the latest release, extract, cd into it                                                                                                                                          download exit 0, sha256 matches the pa
+2     save prometheus.yml (block 2)                                                                                                                                                                                                                                           0     a basic configuration that scrapes Prometheus itself                                                                                                                                      [ours] promtool check config: Checking
+3     ./prometheus --config.file=prometheus.yml                                                                                                                                                                                                                               0     Prometheus starts; status page at localhost:9090; metrics at localhost:9090/metrics                                                                                                       ready after 1 s; localhost:9090 gives 
+4     prometheus_target_interval_length_seconds                                                                                                                                                                                                                               0     a number of different time series, labels for latency percentiles and target group intervals                                                                                              /query HTTP 200; 0 series (vector); la
+5     prometheus_target_interval_length_seconds{quantile="0.99"}                                                                                                                                                                                                              0     only the 99th percentile                                                                                                                                                                  0 series (vector)
+6     count(prometheus_target_interval_length_seconds)                                                                                                                                                                                                                        0     the number of returned time series                                                                                                                                                        0 series (vector)
+7     rate(prometheus_tsdb_head_chunks_created_total[1m])                                                                                                                                                                                                                     0     a graph of the per-second rate of chunks being created                                                                                                                                    [ours] query_range last 2 min, step 5s
+8     tar -xzvf node_exporter-*.*.tar.gz;cd node_exporter-*.*/;# Start 3 example targets in separate terminals:;./node_exporter --web.listen-address 127.0.0.1:8080;./node_exporter --web.listen-address 127.0.0.1:8081;./node_exporter --web.listen-address 127.0.0.1:8082;  0     example targets listening on localhost:8080, 8081 and 8082 /metrics                                                                                                                       sha256 matches the page; node_exporter
+9     add job node, restart; /targets; node_cpu_seconds_total                                                                                                                                                                                                                 0     three node endpoints UP, 8080/8081 group=production, 8082 group=canary; one series per CPU and mode per instance, e.g. cpu=0,group=production,instance=localhost:8080,job=node,mode=idle  /targets HTTP 200; node localhost:8081
+10    avg by (job, instance, mode) (rate(node_cpu_seconds_total[5m]))                                                                                                                                                                                                         0     try graphing this expression                                                                                                                                                              16 series (vector) | instance=localhos
+11    save prometheus.rules.yml + the new prometheus.yml, restart, query job_instance_mode:node_cpu_seconds:avg_rate5m                                                                                                                                                        0     a new time series with that name is available                                                                                                                                             [ours] promtool: Checking prometheus.y
+12    kill -s SIGHUP <PID>                                                                                                                                                                                                                                                    0     configuration reloaded without restarting the process                                                                                                                                     still running: yes; reload timestamp b
+13    kill -s SIGTERM <PID>; kill -s SIGINT <PID>                                                                                                                                                                                                                             0/0   a clean shutdown                                                                                                                                                                          SIGTERM exit 0, last log: time=2026-12
+os: Ubuntu 26.04.1 LTS
+arch: x86_64
+cpus: 4
+prometheus: prometheus, version 3.17.0 (branch: HEAD, revision: 09044a3c117f4690a75518ae0ef591a9c7181939) (prometheus-3.17.0.linux-amd64.tar.gz)
+node_exporter: node_exporter, version 1.13.1 (branch: HEAD, revision: 0192dd896337e6eeb5935024cd5d8aec431caf3a) (node_exporter-1.13.1.linux-amd64.tar.gz)
