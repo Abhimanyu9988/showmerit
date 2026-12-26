@@ -1,0 +1,1 @@
+Find the earliest 30 minutes when all three of us are free today. Ana: 9:00-10:15, 13:00-15:30, 17:00-18:00. Ben: 9:45-11:00, 14:15-16:00. Cleo: 10:00-10:20, 12:00-14:30, 15:00-15:45. Reply with only the start and end time, 24-hour clock.
