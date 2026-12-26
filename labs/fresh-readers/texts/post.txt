@@ -1,0 +1,14 @@
+Type "Write an email to move a meeting" and you'll likely get an email with blanks in it. The AI doesn't know who it's for or when you're free. Put that in and it can write the whole thing. Read it before you send it.
+
+This is the one that worked, just swap in your own names and times:
+Write a short email to my coworker Sam. I can't make our Tuesday 10:00 meeting about the team lunch. Ask to move it to Wednesday 14:00 or Thursday 11:00. Friendly, under 60 words, signed Maya.
+
+We ran both prompts ten times in GPT-5.5 and ten times in Gemini 3.1 Pro, a new chat every time. All 20 short ones came back with blanks. With the longer one we got both new times and no blanks, 20 out of 20. It's only this one email though, Sam and Maya are made up, and we used the models directly, not the ChatGPT or Gemini app.
+
+---
+
+GPT-5.5 gave us an email with four blanks, because all we typed was "Write an email to move a meeting". It didn't know who it was for or when we were free. So we opened a new chat and told it, and that one had no blanks.
+
+Copy it: Write a short email to my coworker Sam. I can't make our Tuesday 10:00 meeting about the team lunch. Ask to move it to Wednesday 14:00 or Thursday 11:00. Friendly, under 60 words, signed Maya.
+
+Gemini 3.1 Pro left blanks on the short one too, and none on the long one. Ten tries each. We used both directly, not in the apps. Read it before you send it.

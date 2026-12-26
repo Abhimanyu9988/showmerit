@@ -1,0 +1,8 @@
+We gave an AI one line. Write an email to move a meeting.
+Test one. Polite email, but it's got four blanks.
+It didn't know who it was for, or when. It even needed our name.
+So we opened a new chat and told it.
+It's for Sam. We can't make Tuesday, but Wednesday or Thursday works. Keep it short, and sign it Maya.
+Test two. No blanks, and both new times are in.
+We ran both in two AIs, ten times each. Same every time.
+It only gets your plans if you type them.
