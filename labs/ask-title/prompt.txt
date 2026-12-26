@@ -8,4 +8,7 @@ What the paper says (all we know, from its abstract on IEEE Xplore):
 
 Rules for the line: true to the abstract, no claim about real companies or real breaches, nothing that sounds like a finished product. Plain words, positive, no hype, no scare. The reader should see their own situation or a clear surprising fact. Don't start with "New paper" or "Excited". Under 60 characters.
 
+Two reviewers turned down earlier lines. "Hybrid cloud trust changes as fast as users do." was called a general statement with no fact. "Hybrid cloud trust: 99.4% detection, 140 ms response" was called too vague: a newcomer can't tell what was detected or if it concerns them.
+So: speak to people running private and public cloud together, say what was detected (threats), and use the 99.4%. Line 2 of the post will be: "That was in the experiments for my IEEE paper, ahead of the three methods I compared." Your line must read naturally before it.
+
 Give exactly one line, the one you would publish, then on the next line one sentence why.
