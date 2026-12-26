@@ -1,0 +1,7 @@
+prometheus_target_interval_length_seconds{interval="5s",quantile="0.01"} 4.999215709
+prometheus_target_interval_length_seconds{interval="5s",quantile="0.05"} 4.999215709
+prometheus_target_interval_length_seconds{interval="5s",quantile="0.5"} 5.000194361
+prometheus_target_interval_length_seconds{interval="5s",quantile="0.9"} 5.000902685
+prometheus_target_interval_length_seconds{interval="5s",quantile="0.99"} 5.000999546
+prometheus_target_interval_length_seconds_sum{interval="5s"} 85.001439333
+prometheus_target_interval_length_seconds_count{interval="5s"} 17
