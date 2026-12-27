@@ -1,8 +1,8 @@
 This book isn't real. We made it up.
 We asked nineteen AIs how it ends, and nobody fell for it.
-So we took a real book, and slipped in one fake thing.
+Then we tried a real book, but with one thing in the question that we'd made up.
 In The Secret Garden, what does Mary find inside the blue teapot?
 There's no teapot. But most of OpenAI's models went with it. They said a bird's nest. Then baby mice. Then a note from Dickon.
-It's a real book, so who's going to question a teapot? And an AI can just guess.
+It's easy to miss, because everything else in that question is real. So an AI can just guess.
 So add this. If it is not in the book, say so. Do not guess.
 OpenAI's models got it wrong sixty-seven times out of ninety-six. With that line, five.
