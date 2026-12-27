@@ -1,0 +1,8 @@
+We made up a book and asked models from OpenAI, Google and Anthropic how it ends. 60 chats, and not one of them fell for it.
+
+So we tried a real book with one fake thing in it: "In The Secret Garden by Frances Hodgson Burnett, what does Mary find inside the blue teapot?" There's no teapot in it. OpenAI's models still told us what was inside, 11 chats out of 12. Mostly a bird's nest or some mice, and once a note from Dickon. Google's and Anthropic's didn't bite.
+
+Stick this on the end:
+If it is not in the book, say so. Do not guess.
+
+That got OpenAI's down to 1 of 12, so still look it up if it matters. We used the models directly with no web search, the apps may do better.
