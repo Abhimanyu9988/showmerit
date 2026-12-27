@@ -1,0 +1,54 @@
+# The primary Istio version identifier the docs describe, used throughout the site
+version: "1.32"
+
+# The full Istio version identifier the docs describe
+full_version: "1.32.2"
+
+# The previous Istio version identifier the docs describe, used for upgrade documentation
+previous_version: "1.31"
+
+# Controls the incarnation of the site
+#
+# when preliminary=false and archive=false, we're building for istio.io
+# When preliminary=true, we're building for preliminary.istio.io
+# when archive=true, we're building for archive.istio.io
+# when archive_landing=true, we're building the landing page for archive.istio.io
+preliminary: false
+archive: false
+archive_landing: false
+
+# When archive=true above, these values must be filled in
+archive_date: YYYY-MM-DD
+archive_search_refinement: "V1.1"
+
+# GitHub branch names used when the docs have links to GitHub
+source_branch_name: release-1.32
+doc_branch_name: release-1.32
+
+####### Static values
+
+# we use different search engines for each incarnation of the site
+main_search_engine_id: "002184991200833970123:veyyqmfmpj4"
+preliminary_search_engine_id: "002184991200833970123:dmevwrvc6os"
+archive_search_engine_id: "002184991200833970123:iwwf17ikgf4"
+docs_search_engine_id: "59d95045a95d16a68"
+
+# we use different site analytics ids for each incarnation of the site
+main_analytics_id: "G-RNS1643NL0"
+preliminary_analytics_id: "G-EQ3WMYC8TX"
+archive_analytics_id: "G-5XBWY4YJ1E"
+
+# The list of supported languages. Not every content available is translated
+supported_languages:
+  - name: "English"
+    code: "en"
+  - name: "Español"
+    code: "es"
+  - name: "中文"
+    code: "zh"
+  - name: "Українська"
+    code: "uk"
+
+# Kubernetes Gateway API
+k8s_gateway_api_version: "v1.7.0"
+k8s_gateway_api_inference_extension_version: "v1.0.1"
