@@ -1,0 +1,32 @@
+node	tls module	loaded
+missing-file	pod state	CreateContainerError
+early	TCP_NODELAY	yes
+early	kernel TLS	no EPERM
+early	io_uring	no EPERM
+early	HTTPS to the internet	yes
+none	TCP_NODELAY	yes
+none	kernel TLS	yes
+none	io_uring	yes
+none	HTTPS to the internet	yes
+runtimedefault	TCP_NODELAY	yes
+runtimedefault	kernel TLS	yes
+runtimedefault	io_uring	no EPERM
+runtimedefault	HTTPS to the internet	yes
+restricted	TCP_NODELAY	yes
+restricted	kernel TLS	yes
+restricted	io_uring	no EPERM
+restricted	HTTPS to the internet	yes
+profile	TCP_NODELAY	yes
+profile	kernel TLS	no EPERM
+profile	io_uring	no EPERM
+profile	HTTPS to the internet	yes
+profile-restricted	TCP_NODELAY	yes
+profile-restricted	kernel TLS	no EPERM
+profile-restricted	io_uring	no EPERM
+profile-restricted	HTTPS to the internet	yes
+nginx-plain	HTTPS	ok
+nginx-plain	used kernel TLS	yes
+nginx-profile	HTTPS	ok
+nginx-profile	used kernel TLS	no
+node	tls module at the end	loaded
+node	card driver mlx5_core untouched	loaded

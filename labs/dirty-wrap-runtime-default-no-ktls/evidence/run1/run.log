@@ -1,0 +1,105 @@
+Fri Dec 18 12:59:31 UTC 2026
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+7.0.0-1024-azure
+tls at the start: tls 167936 1 mlx5_core, Live 0x0000000000000000
+ok, 270000 combinations of level and option: only level 6 with option 31 is refused
+NAME            STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION             CONTAINER-RUNTIME
+runnervmee2he   Ready    control-plane   7s    v1.37.4+k3s1   10.1.0.187    <none>        Ubuntu 26.04.1 LTS   7.0.0-1024-azure (amd64)   containerd://2.3.8-k3s1
+k3s version v1.37.4+k3s1 (75430119)
+node	tls module	loaded
+== 1. Copy the node's own RuntimeDefault and make the new profile from it
+pod/runtimedefault condition met
+calls RuntimeDefault names: 373 | the new profile: 373 | gone: [] | added: []
+2b99d9f76994760ca3fd3bb3e68b1ec482bec088ad267b8f37506e43f5dcf6aa  /home/runner/work/showmerit/showmerit/labs/dirty-wrap-runtime-default-no-ktls/evidence/run1/runtime-default-no-ktls.json
+== 2. The same small program in a pod of each kind
+pod/combined condition met
+pod/combined-32bit condition met
+pod/microsoft condition met
+pod/naive condition met
+pod/naive-eacces condition met
+pod/none condition met
+pod/runtimedefault condition met
+pod/runtimedefault-32bit condition met
+NAME                   READY   STATUS    RESTARTS   AGE
+combined               1/1     Running   0          6s
+combined-32bit         1/1     Running   0          6s
+microsoft              1/1     Running   0          6s
+naive                  1/1     Running   0          6s
+naive-eacces           1/1     Running   0          6s
+none                   1/1     Running   0          6s
+runtimedefault         1/1     Running   0          12s
+runtimedefault-32bit   1/1     Running   0          6s
+none	kernel TLS	yes
+none	7 everyday socket options	yes
+none	io_uring_setup	reaches the kernel
+none	unshare	reaches the kernel
+none	add_key	reaches the kernel
+none	keyctl	reaches the kernel
+none	userfaultfd	reaches the kernel
+none	HTTPS to the internet	yes
+runtimedefault	kernel TLS	yes
+runtimedefault	7 everyday socket options	yes
+runtimedefault	io_uring_setup	refused
+runtimedefault	unshare	refused
+runtimedefault	add_key	refused
+runtimedefault	keyctl	refused
+runtimedefault	userfaultfd	refused
+runtimedefault	HTTPS to the internet	yes
+microsoft	kernel TLS	no EPERM
+microsoft	7 everyday socket options	yes
+microsoft	io_uring_setup	refused
+microsoft	unshare	reaches the kernel
+microsoft	add_key	reaches the kernel
+microsoft	keyctl	reaches the kernel
+microsoft	userfaultfd	reaches the kernel
+microsoft	HTTPS to the internet	yes
+naive	kernel TLS	yes
+naive	7 everyday socket options	yes
+naive	io_uring_setup	refused
+naive	unshare	refused
+naive	add_key	refused
+naive	keyctl	refused
+naive	userfaultfd	refused
+naive	HTTPS to the internet	yes
+naive-eacces	kernel TLS	yes
+naive-eacces	7 everyday socket options	yes
+naive-eacces	io_uring_setup	refused
+naive-eacces	unshare	refused
+naive-eacces	add_key	refused
+naive-eacces	keyctl	refused
+naive-eacces	userfaultfd	refused
+naive-eacces	HTTPS to the internet	yes
+combined	kernel TLS	no EPERM
+combined	7 everyday socket options	yes
+combined	io_uring_setup	refused
+combined	unshare	refused
+combined	add_key	refused
+combined	keyctl	refused
+combined	userfaultfd	refused
+combined	HTTPS to the internet	yes
+runtimedefault-32bit	kernel TLS	yes
+runtimedefault-32bit	7 everyday socket options	yes
+runtimedefault-32bit	io_uring_setup	refused
+runtimedefault-32bit	HTTPS to the internet	yes
+combined-32bit	kernel TLS	no EPERM
+combined-32bit	7 everyday socket options	yes
+combined-32bit	io_uring_setup	refused
+combined-32bit	HTTPS to the internet	yes
+== 3. Ordinary programs, with RuntimeDefault and with the new profile
+pod/apps-runtimedefault condition met
+apps-runtimedefault	nginx over HTTPS	ok
+apps-runtimedefault	nginx used kernel TLS	yes
+apps-runtimedefault	postgres, 1 + 1	2
+apps-runtimedefault	redis, ping	PONG
+apps-runtimedefault	node over HTTP	ok
+apps-runtimedefault	restarts	0 0 0 0
+pod/apps-combined condition met
+apps-combined	nginx over HTTPS	ok
+apps-combined	nginx used kernel TLS	no
+apps-combined	postgres, 1 + 1	2
+apps-combined	redis, ping	PONG
+apps-combined	node over HTTP	ok
+apps-combined	restarts	0 0 0 0
+node	tls module at the end	loaded
+== done
+c5e0f55fb9d7940f7f56075781682e4f6f216f07a60e24cf43faa9b4f6d6320c  /home/runner/work/showmerit/showmerit/labs/dirty-wrap-runtime-default-no-ktls/evidence/run1/results.tsv

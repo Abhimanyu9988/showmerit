@@ -1,0 +1,70 @@
+node	tls module	loaded
+none	kernel TLS	yes
+none	7 everyday socket options	yes
+none	io_uring_setup	reaches the kernel
+none	unshare	reaches the kernel
+none	add_key	reaches the kernel
+none	keyctl	reaches the kernel
+none	userfaultfd	reaches the kernel
+none	HTTPS to the internet	yes
+runtimedefault	kernel TLS	yes
+runtimedefault	7 everyday socket options	yes
+runtimedefault	io_uring_setup	refused
+runtimedefault	unshare	refused
+runtimedefault	add_key	refused
+runtimedefault	keyctl	refused
+runtimedefault	userfaultfd	refused
+runtimedefault	HTTPS to the internet	yes
+microsoft	kernel TLS	no EPERM
+microsoft	7 everyday socket options	yes
+microsoft	io_uring_setup	refused
+microsoft	unshare	reaches the kernel
+microsoft	add_key	reaches the kernel
+microsoft	keyctl	reaches the kernel
+microsoft	userfaultfd	reaches the kernel
+microsoft	HTTPS to the internet	yes
+naive	kernel TLS	yes
+naive	7 everyday socket options	yes
+naive	io_uring_setup	refused
+naive	unshare	refused
+naive	add_key	refused
+naive	keyctl	refused
+naive	userfaultfd	refused
+naive	HTTPS to the internet	yes
+naive-eacces	kernel TLS	yes
+naive-eacces	7 everyday socket options	yes
+naive-eacces	io_uring_setup	refused
+naive-eacces	unshare	refused
+naive-eacces	add_key	refused
+naive-eacces	keyctl	refused
+naive-eacces	userfaultfd	refused
+naive-eacces	HTTPS to the internet	yes
+combined	kernel TLS	no EPERM
+combined	7 everyday socket options	yes
+combined	io_uring_setup	refused
+combined	unshare	refused
+combined	add_key	refused
+combined	keyctl	refused
+combined	userfaultfd	refused
+combined	HTTPS to the internet	yes
+runtimedefault-32bit	kernel TLS	yes
+runtimedefault-32bit	7 everyday socket options	yes
+runtimedefault-32bit	io_uring_setup	refused
+runtimedefault-32bit	HTTPS to the internet	yes
+combined-32bit	kernel TLS	no EPERM
+combined-32bit	7 everyday socket options	yes
+combined-32bit	io_uring_setup	refused
+combined-32bit	HTTPS to the internet	yes
+apps-runtimedefault	nginx over HTTPS	ok
+apps-runtimedefault	nginx used kernel TLS	yes
+apps-runtimedefault	postgres, 1 + 1	2
+apps-runtimedefault	redis, ping	PONG
+apps-runtimedefault	node over HTTP	ok
+apps-runtimedefault	restarts	0 0 0 0
+apps-combined	nginx over HTTPS	ok
+apps-combined	nginx used kernel TLS	no
+apps-combined	postgres, 1 + 1	2
+apps-combined	redis, ping	PONG
+apps-combined	node over HTTP	ok
+apps-combined	restarts	0 0 0 0
+node	tls module at the end	loaded
