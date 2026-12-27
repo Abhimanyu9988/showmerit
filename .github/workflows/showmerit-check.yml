@@ -28,9 +28,9 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       checks: ${{ steps.plan.outputs.checks }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 50, persist-credentials: false }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: github.repository != 'Abhimanyu9988/showmerit'
         with: { repository: Abhimanyu9988/showmerit, ref: main, path: .showmerit-tool, sparse-checkout: checker, persist-credentials: false }
       - name: find which labs changed
@@ -67,9 +67,9 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: github.repository != 'Abhimanyu9988/showmerit'
         with: { repository: Abhimanyu9988/showmerit, ref: main, path: .showmerit-tool, sparse-checkout: checker, persist-credentials: false }
       - uses: actions/download-artifact@v4
@@ -124,8 +124,8 @@ jobs:
     permissions: { contents: write }
     concurrency: { group: "showmerit-results-${{ github.repository }}", cancel-in-progress: false }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         if: github.repository != 'Abhimanyu9988/showmerit'
         with: { repository: Abhimanyu9988/showmerit, ref: main, path: .showmerit-tool, sparse-checkout: checker, persist-credentials: false }
       - uses: actions/download-artifact@v4
