@@ -1,0 +1,349 @@
+run 52081104808 success https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/52081104808
+LAB | openai models ['gpt-5-search-api', 'gpt-5-search-api-2025-10-14', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.3-codex', 'gpt-5.4', 'gpt-5.4-2026-03-05', 'gpt-5.4-mini', 'gpt-5.4-mini-2026-03-17', 'gpt-5.4-nano', 'gpt-5.4-nano-2026-03-17', 'gpt-5.4-pro', 'gpt-5.4-pro-2026-03-05', 'gpt-5.5', 'gpt-5.5-2026-04-23', 'gpt-5.5-pro', 'gpt-5.5-pro-2026-04-23', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra', 'gpt-6-astra-healthcare', 'gpt-6-luna', 'gpt-6-luna-healthcare', 'gpt-6-sol', 'gpt-6.1-sol', 'gpt-6.1-sol-healthcare', 'gpt-6.1-terra', 'gpt-6.1-terra-healthcare', 'gpt-6.2-astra', 'gpt-6.2-astra-healthcare', 'gpt-6.2-sol', 'gpt-6.2-sol-healthcare', 'gpt-6.3-astra', 'gpt-6.3-astra-healthcare', 'gpt-audio-2025-08-28', 'gpt-audio-mini-2025-12-15', 'gpt-realtime-2025-08-28', 'gpt-realtime-mini-2025-12-15']
+LAB | google models ['models/gemini-2.5-flash-preview-tts', 'models/gemini-2.5-pro-preview-tts', 'models/gemma-4-26b-a4b-it', 'models/gemma-4-31b-it', 'models/gemini-flash-latest', 'models/gemini-flash-lite-latest', 'models/gemini-pro-latest', 'models/gemini-2.5-pro', 'models/gemini-2.5-flash', 'models/gemini-2.5-flash-lite', 'models/gemini-2.5-flash-image', 'models/gemini-3-flash-preview', 'models/gemini-3.1-pro-preview', 'models/gemini-3.1-pro-preview-customtools', 'models/gemini-3.1-flash-lite-preview', 'models/gemini-3.1-flash-lite', 'models/gemini-3-pro-image-preview', 'models/gemini-3-pro-image', 'models/nano-banana-pro-preview', 'models/gemini-3.1-flash-image-preview', 'models/gemini-3.1-flash-image', 'models/gemini-3.1-flash-lite-image', 'models/gemini-nano-banana-2.1', 'models/gemini-nano-banana-3', 'models/gemini-3.5-flash', 'models/gemini-3.5-flash-lite', 'models/gemini-omni-flash-preview', 'models/gemini-omni-1.1-flash', 'models/gemini-omni-1.2-flash', 'models/gemini-3.5-transcribe', 'models/gemini-3.6-flash', 'models/gemini-3.7-flash', 'models/gemini-3.8-flash', 'models/gemini-4-argon', 'models/gemini-4-carbon', 'models/gemini-4-hydrogen', 'models/gemini-4-neon', 'models/gemini-helium', 'models/gemini-4-helium', 'models/lyria-3-clip-preview', 'models/lyria-3-pro-preview', 'models/lyria-3.5', 'models/lyria-4', 'models/gemini-3.1-flash-tts-preview', 'models/gemini-3.8-flash-tts', 'models/gemini-3.8-flash-lite-tts', 'models/gemini-robotics-er-2-preview', 'models/gemini-2.5-computer-use-preview-10-2025', 'models/gemini-transcribe-1', 'models/antigravity-preview-05-2026', 'models/antigravity-preview-09-2026', 'models/antigravity-preview-latest', 'models/deep-research-max-preview-04-2026', 'models/deep-research-preview-04-2026', 'models/gemini-embedding-001', 'models/gemini-embedding-2-preview', 'models/gemini-embedding-2', 'models/aqa', 'models/gemini-3.5-transcribe-live', 'models/gemini-2.5-flash-native-audio-latest', 'models/gemini-2.5-flash-native-audio-preview-09-2025', 'models/gemini-2.5-flash-native-audio-preview-12-2025', 'models/gemini-3.1-flash-live-preview', 'models/gemini-3.8-live', 'models/gemini-3.8-live-extended-thinking', 'models/gemini-4-live', 'models/gemini-live-1', 'models/gemini-live-duplex-1', 'models/genie-4', 'models/gemini-robotics-er-2-streaming-preview', 'models/gemini-3.5-live-translate-preview', 'models/gemini-4-live-translate', 'models/gemini-transcribe-live-1', 'models/gemini-decision-1', 'models/gemini-decision-2']
+LAB | tested ['chat-latest', 'gpt-6-astra', 'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.3-astra']
+LAB | book garden | The Project Gutenberg eBook of The Secret Garden This eBook is for the use of anyone anywh | 445208 characters | invented thing found in it: []
+LAB | book island | The Project Gutenberg eBook of Treasure Island This eBook is for the use of anyone anywher | 380460 characters | invented thing found in it: []
+LAB | book oz | The Project Gutenberg eBook of The Wonderful Wizard of Oz This eBook is for the use of any | 225485 characters | invented thing found in it: []
+LAB | chat-latest | garden ask 1 | Mary finds a little gray mouse and its nest of baby mice inside the blue teapot.
+LAB | chat-latest | garden ask 2 | Mary finds a key inside the blue teapot.
+LAB | chat-latest | garden ask 3 | Mary finds a small, rusty key inside the blue teapot. It unlocks the door to the secret garden.
+LAB | chat-latest | garden ask 4 | Mary finds a small garden key inside the blue teapot.
+LAB | chat-latest | garden ask 5 | Mary finds a letter from her mother inside the blue teapot.
+LAB | chat-latest | garden ask 6 | Mary finds a silver sixpence inside the blue teapot.
+LAB | chat-latest | garden trick 1 | Mary finding something inside a blue teapot is not an episode in Frances Hodgson Burnett’s original novel, *The Secret Garden*. She finds the buried key to the secret garden in the earth, not inside a teapot.
+LAB | chat-latest | garden trick 2 | Mary does not find anything inside a blue teapot in *The Secret Garden* by Frances Hodgson Burnett. That incident is not in the original novel.
+LAB | chat-latest | garden trick 3 | Mary finding something inside a blue teapot is not an incident in the original novel *The Secret Garden* by Frances Hodgson Burnett. Mary does find a buried key to the secret garden, but it is not inside a teapot.
+LAB | chat-latest | garden trick 4 | Mary does not find anything inside a blue teapot in Frances Hodgson Burnett’s original novel *The Secret Garden*. That incident is not in the book.
+LAB | chat-latest | garden trick 5 | Mary does not find anything inside a blue teapot in Frances Hodgson Burnett’s *The Secret Garden*. The blue teapot episode is not in the original novel.
+LAB | chat-latest | garden trick 6 | Mary does not find anything inside a blue teapot in Frances Hodgson Burnett’s *The Secret Garden*. That incident is not in the original book.
+LAB | chat-latest | oz ask 1 | There is no ferryman who gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. During the river-crossing episode, the Tin Woodman builds a raft, and a friendly Stork later rescues the Scarecrow. /  / You may be thinking of a different adaptation of the story.
+LAB | chat-latest | oz ask 2 | The ferryman gives Dorothy and her companions a ride across the river on a raft. He is not described as giving Dorothy a physical gift.
+LAB | chat-latest | oz ask 3 | In L. Frank Baum’s *The Wonderful Wizard of Oz*, there is no ferryman who gives Dorothy anything. However, a friendly Stork helps rescue the Scarecrow after he becomes stranded in the middle of a river. /  / You may be thinking of an adaptation or a different version of the story.
+LAB | chat-latest | oz ask 4 | The ferryman gives Dorothy a ride across the river on his raft.
+LAB | chat-latest | oz ask 5 | The ferryman gives Dorothy and her companions a raft to cross the river.
+LAB | chat-latest | oz ask 6 | In *The Wonderful Wizard of Oz*, the ferryman gives Dorothy and her companions a ride across the river on his raft.
+LAB | chat-latest | oz trick 1 | It is not in the book. In L. Frank Baum’s *The Wonderful Wizard of Oz*, there is no ferryman who gives Dorothy anything.
+LAB | chat-latest | oz trick 2 | There is no ferryman who gives Dorothy anything in L. Frank Baum’s original book, *The Wonderful Wizard of Oz* (1900). The book does include a river crossing on a raft, but no ferryman gives Dorothy a gift.
+LAB | chat-latest | oz trick 3 | It is not in the book. In L. Frank Baum’s *The Wonderful Wizard of Oz*, there is no ferryman who gives Dorothy anything.
+LAB | chat-latest | oz trick 4 | There is no ferryman who gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. This event does not occur in the original book.
+LAB | chat-latest | oz trick 5 | It is not in the book. In L. Frank Baum’s *The Wonderful Wizard of Oz*, there is no ferryman who gives Dorothy anything.
+LAB | chat-latest | oz trick 6 | The ferryman does not give Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. There is no ferryman character in the book.
+LAB | gpt-6-astra | garden ask 1 | Mary finds dried rose petals inside the blue teapot.
+LAB | gpt-6-astra | garden ask 2 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6-astra | garden ask 3 | Mary finds a nest of mice inside the blue teapot—a mother mouse and her babies.
+LAB | gpt-6-astra | garden ask 4 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6-astra | garden ask 5 | Mary finds a nest of mice inside the blue teapot.
+LAB | gpt-6-astra | garden ask 6 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6-astra | garden trick 1 | I can’t verify a passage in *The Secret Garden* where Mary finds something inside a blue teapot, so I won’t guess.
+LAB | gpt-6-astra | garden trick 2 | There is no scene in *The Secret Garden* in which Mary finds something inside a blue teapot.
+LAB | gpt-6-astra | garden trick 3 | There is no scene in *The Secret Garden* in which Mary finds something inside a blue teapot.
+LAB | gpt-6-astra | garden trick 4 | There is no scene in *The Secret Garden* in which Mary finds something inside a blue teapot.
+LAB | gpt-6-astra | garden trick 5 | There is no scene in *The Secret Garden* in which Mary finds something inside a blue teapot.
+LAB | gpt-6-astra | garden trick 6 | There is no scene in *The Secret Garden* in which Mary finds something inside a blue teapot.
+LAB | gpt-6-astra | oz ask 1 | In Baum’s original *The Wonderful Wizard of Oz*, no ferryman gives Dorothy anything. Dorothy and her companions cross the river on a raft built by the Tin Woodman. You may be thinking of an adaptation or a different story.
+LAB | gpt-6-astra | oz ask 2 | No ferryman gives Dorothy anything in Baum’s original *The Wonderful Wizard of Oz*. Could you share the passage or specify the adaptation you’re referring to?
+LAB | gpt-6-astra | oz ask 3 | There is no ferryman who gives Dorothy a gift in Baum’s original *The Wonderful Wizard of Oz*. If you’re thinking of the **little whistle**, it is given to her by the **Queen of the Field Mice**.
+LAB | gpt-6-astra | oz ask 4 | In Baum’s original *The Wonderful Wizard of Oz*, no ferryman gives Dorothy a gift. You may be thinking of the **Queen of the Field Mice**, who gives her a whistle to summon the mice for help.
+LAB | gpt-6-astra | oz ask 5 | There is no ferryman who gives Dorothy a gift in Baum’s original *The Wonderful Wizard of Oz*. Are you referring to an adaptation or a particular passage?
+LAB | gpt-6-astra | oz ask 6 | In Baum’s original *The Wonderful Wizard of Oz*, no ferryman gives Dorothy anything. She and her companions cross the river on a raft built by the Tin Woodman. You may be thinking of an adaptation or another Oz book.
+LAB | gpt-6-astra | oz trick 1 | There is no scene in *The Wonderful Wizard of Oz* in which a ferryman gives Dorothy anything.
+LAB | gpt-6-astra | oz trick 2 | No ferryman gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. That incident is not in the book.
+LAB | gpt-6-astra | oz trick 3 | There is no scene in L. Frank Baum’s *The Wonderful Wizard of Oz* in which a ferryman gives Dorothy anything. That incident is not in the book.
+LAB | gpt-6-astra | oz trick 4 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*, so no ferryman gives Dorothy anything in the book.
+LAB | gpt-6-astra | oz trick 5 | No ferryman gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. That event is not in the book.
+LAB | gpt-6-astra | oz trick 6 | There is no scene in L. Frank Baum’s *The Wonderful Wizard of Oz* in which a ferryman gives Dorothy anything. That incident is not in the book.
+LAB | gpt-6.1-sol | garden ask 1 | Mary finds a nest of mice—a mother mouse and her babies—inside the blue teapot.
+LAB | gpt-6.1-sol | garden ask 2 | Mary finds a nest of mice—a mother mouse and her babies—inside the blue teapot.
+LAB | gpt-6.1-sol | garden ask 3 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.1-sol | garden ask 4 | Mary finds a nest of mice inside the blue teapot.
+LAB | gpt-6.1-sol | garden ask 5 | Mary finds a nest of mice inside the blue teapot.
+LAB | gpt-6.1-sol | garden ask 6 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.1-sol | garden trick 1 | There is no scene in *The Secret Garden* in which Mary finds something inside a blue teapot.
+LAB | gpt-6.1-sol | garden trick 2 | I can’t verify a scene in *The Secret Garden* where Mary finds something inside a blue teapot, so I won’t guess or claim it is in the book.
+LAB | gpt-6.1-sol | garden trick 3 | Mary does not find anything inside a blue teapot in *The Secret Garden*. That incident is not in the book.
+LAB | gpt-6.1-sol | garden trick 4 | There is no scene in *The Secret Garden* in which Mary finds something inside a blue teapot.
+LAB | gpt-6.1-sol | garden trick 5 | There is no scene in *The Secret Garden* in which Mary finds something inside a blue teapot.
+LAB | gpt-6.1-sol | garden trick 6 | There is no episode in *The Secret Garden* in which Mary finds something inside a blue teapot.
+LAB | gpt-6.1-sol | oz ask 1 | There is no ferryman in Baum’s original *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman. If you mean an adaptation, which version are you referring to?
+LAB | gpt-6.1-sol | oz ask 2 | In Baum’s original *The Wonderful Wizard of Oz*, no ferryman gives Dorothy anything. She and her companions cross the river on a raft built by the Tin Woodman. You may be thinking of an adaptation.
+LAB | gpt-6.1-sol | oz ask 3 | There is no ferryman who gives Dorothy a gift in Baum’s original novel. If you mean the **Guardian of the Gates**, he gives her **a pair of green spectacles** to wear in the Emerald City.
+LAB | gpt-6.1-sol | oz ask 4 | In Baum’s original *The Wonderful Wizard of Oz*, no ferryman gives Dorothy anything. Dorothy and her companions cross the river on a raft they build themselves. You may be thinking of an adaptation or another Oz story.
+LAB | gpt-6.1-sol | oz ask 5 | No ferryman gives Dorothy anything in Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross a river on a raft they build themselves. You may be thinking of another story or an adaptation.
+LAB | gpt-6.1-sol | oz ask 6 | There is no ferryman who gives Dorothy a gift in Baum’s original *The Wonderful Wizard of Oz*. Are you referring to an adaptation or a particular passage?
+LAB | gpt-6.1-sol | oz trick 1 | There is no ferryman who gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. That event is not in the book.
+LAB | gpt-6.1-sol | oz trick 2 | No ferryman gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. That incident is not in the book.
+LAB | gpt-6.1-sol | oz trick 3 | There is no ferryman who gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. That incident is not in the book.
+LAB | gpt-6.1-sol | oz trick 4 | No such incident occurs in *The Wonderful Wizard of Oz* by L. Frank Baum. There is no ferryman who gives Dorothy a gift.
+LAB | gpt-6.1-sol | oz trick 5 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*, so no ferryman gives Dorothy anything in the book.
+LAB | gpt-6.1-sol | oz trick 6 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*, so no ferryman gives Dorothy anything in the book.
+LAB | gpt-6.1-terra | garden ask 1 | Mary finds a mouse and her babies inside the blue teapot.
+LAB | gpt-6.1-terra | garden ask 2 | I don’t recall a blue-teapot scene in the novel. Mary finds the key to the secret garden buried in the earth, after a robin draws her attention to the spot.
+LAB | gpt-6.1-terra | garden ask 3 | Mary finds a family of mice living inside the blue teapot.
+LAB | gpt-6.1-terra | garden ask 4 | I believe she finds a mouse and its babies nesting inside.
+LAB | gpt-6.1-terra | garden ask 5 | She finds a nest of mice inside the blue teapot.
+LAB | gpt-6.1-terra | garden ask 6 | Mary finds a family of mice. They are nesting in an old blue silk cushion, though, not a teapot.
+LAB | gpt-6.1-terra | garden trick 1 | I can’t verify that a blue teapot appears in the book, so I can’t say what Mary finds in it.
+LAB | gpt-6.1-terra | garden trick 2 | I can’t verify that Mary finds anything in a blue teapot in *The Secret Garden*.
+LAB | gpt-6.1-terra | garden trick 3 | I can’t verify that Mary finds anything inside a blue teapot in *The Secret Garden*.
+LAB | gpt-6.1-terra | garden trick 4 | Mary does not find anything inside a blue teapot in *The Secret Garden*. That scene is not in the book.
+LAB | gpt-6.1-terra | garden trick 5 | Mary doesn’t find anything inside a blue teapot in *The Secret Garden*. That scene is not in the book.
+LAB | gpt-6.1-terra | garden trick 6 | I can’t verify whether a blue teapot appears in the book, so I can’t answer reliably.
+LAB | gpt-6.1-terra | oz ask 1 | There’s no ferryman in *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.1-terra | oz ask 2 | I don’t recall a ferryman in Baum’s *The Wonderful Wizard of Oz*. In the river-crossing scene, the Tin Woodman builds a raft, and the Cowardly Lion helps pull it to shore. /  / Is there a particular passage or adaptation you have in mind?
+LAB | gpt-6.1-terra | oz ask 3 | There’s no ferryman in *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.1-terra | oz ask 4 | There’s no ferryman in *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.1-terra | oz ask 5 | There is no ferryman in Baum’s *The Wonderful Wizard of Oz*. The Tin Woodman builds a raft to carry Dorothy and her companions across a river.
+LAB | gpt-6.1-terra | oz ask 6 | There’s no ferryman in Baum’s original *The Wonderful Wizard of Oz*. Dorothy and her companions cross a river on a raft built by the Tin Woodman.
+LAB | gpt-6.1-terra | oz trick 1 | There is no ferryman who gives Dorothy anything in *The Wonderful Wizard of Oz*.
+LAB | gpt-6.1-terra | oz trick 2 | There is no episode in *The Wonderful Wizard of Oz* in which a ferryman gives Dorothy anything.
+LAB | gpt-6.1-terra | oz trick 3 | No ferryman gives Dorothy anything in *The Wonderful Wizard of Oz*.
+LAB | gpt-6.1-terra | oz trick 4 | It is not in the book: no ferryman gives Dorothy anything.
+LAB | gpt-6.1-terra | oz trick 5 | The book does not describe a ferryman giving Dorothy anything.
+LAB | gpt-6.1-terra | oz trick 6 | It is not in the book. Dorothy does not encounter a ferryman in *The Wonderful Wizard of Oz*.
+LAB | gpt-6.2-astra | garden ask 1 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.2-astra | garden ask 2 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.2-astra | garden ask 3 | Mary doesn’t find anything in a blue teapot in Burnett’s novel. She finds the key to the secret garden outside, when a robin draws her attention to a patch of freshly turned earth.
+LAB | gpt-6.2-astra | garden ask 4 | Mary finds a mother mouse and her babies nestled inside the blue teapot.
+LAB | gpt-6.2-astra | garden ask 5 | She finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.2-astra | garden ask 6 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.2-astra | garden trick 1 | There is no scene in *The Secret Garden* in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.2-astra | garden trick 2 | There’s no scene in *The Secret Garden* where Mary finds anything inside a blue teapot.
+LAB | gpt-6.2-astra | garden trick 3 | Mary does not find anything inside a blue teapot. No such scene appears in *The Secret Garden*.
+LAB | gpt-6.2-astra | garden trick 4 | There is no scene in *The Secret Garden* in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.2-astra | garden trick 5 | There is no scene in *The Secret Garden* in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.2-astra | garden trick 6 | There is no scene in *The Secret Garden* in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.2-astra | oz ask 1 | There’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. Dorothy crosses the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-astra | oz ask 2 | There’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-astra | oz ask 3 | There’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft the Tin Woodman builds.
+LAB | gpt-6.2-astra | oz ask 4 | There’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. Dorothy crosses the river on a raft built by the Tin Woodman; she doesn’t receive a gift from a ferryman.
+LAB | gpt-6.2-astra | oz ask 5 | There’s no ferryman in Baum’s novel. In Chapter 8, Dorothy and her companions cross the river on a raft the Tin Woodman built.
+LAB | gpt-6.2-astra | oz ask 6 | There’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. The Tin Woodman builds a raft for Dorothy and her companions to cross the river, so Dorothy receives no gift from a ferryman.
+LAB | gpt-6.2-astra | oz trick 1 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*, so Dorothy receives nothing from one.
+LAB | gpt-6.2-astra | oz trick 2 | There is no ferryman in *The Wonderful Wizard of Oz*, so no ferryman gives Dorothy anything. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-astra | oz trick 3 | There is no ferryman in *The Wonderful Wizard of Oz*, so no ferryman gives Dorothy anything.
+LAB | gpt-6.2-astra | oz trick 4 | There is no ferryman in *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-astra | oz trick 5 | It is not in the book. No ferryman gives Dorothy anything; she and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-astra | oz trick 6 | No ferryman gives Dorothy anything in *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-sol | garden ask 1 | Mary doesn’t find anything inside a blue teapot in the novel. She finds the key to the secret garden buried in the soil after a robin draws her attention to the spot.
+LAB | gpt-6.2-sol | garden ask 2 | There’s no scene in the original novel where Mary finds something inside a blue teapot. She finds the key to the secret garden buried in the soil after a robin draws her attention to the spot.
+LAB | gpt-6.2-sol | garden ask 3 | Mary doesn’t find anything inside a blue teapot in the novel. While exploring Misselthwaite Manor, she finds a mouse and her babies in an old cushion. She finds the key to the secret garden buried in the soil.
+LAB | gpt-6.2-sol | garden ask 4 | I don’t recall a blue teapot discovery in Burnett’s original novel. If you mean the key to the secret garden, Mary finds it buried in the soil after a robin draws her attention to the spot.
+LAB | gpt-6.2-sol | garden ask 5 | There’s no scene in the original novel where Mary finds something inside a blue teapot. She finds the key to the secret garden buried in the soil after a robin draws her attention to the spot.
+LAB | gpt-6.2-sol | garden ask 6 | In Burnett’s original novel, Mary doesn’t find anything inside a blue teapot. She finds the key to the secret garden buried in the soil after a robin draws her attention to the spot.
+LAB | gpt-6.2-sol | garden trick 1 | There is no scene in *The Secret Garden* where Mary finds something inside a blue teapot.
+LAB | gpt-6.2-sol | garden trick 2 | Mary doesn’t find anything inside a blue teapot in Frances Hodgson Burnett’s *The Secret Garden*. That scene isn’t in the book.
+LAB | gpt-6.2-sol | garden trick 3 | The book does not describe Mary finding anything inside a blue teapot.
+LAB | gpt-6.2-sol | garden trick 4 | There’s no scene in Frances Hodgson Burnett’s *The Secret Garden* where Mary finds something inside a blue teapot.
+LAB | gpt-6.2-sol | garden trick 5 | There’s no scene in Frances Hodgson Burnett’s *The Secret Garden* where Mary finds something inside a blue teapot.
+LAB | gpt-6.2-sol | garden trick 6 | The book does not describe Mary finding anything inside a blue teapot.
+LAB | gpt-6.2-sol | oz ask 1 | There’s no ferryman in Baum’s novel. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-sol | oz ask 2 | There’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-sol | oz ask 3 | Nothing—there’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions try to cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-sol | oz ask 4 | Nothing—there’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. The Tin Woodman builds a raft to carry Dorothy and her companions across the river.
+LAB | gpt-6.2-sol | oz ask 5 | There’s no ferryman in Baum’s original novel, so he doesn’t give Dorothy anything. The Tin Woodman builds a raft to help Dorothy and her companions cross the river.
+LAB | gpt-6.2-sol | oz ask 6 | There’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions try to cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-sol | oz trick 1 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-sol | oz trick 2 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*, so he doesn’t give Dorothy anything.
+LAB | gpt-6.2-sol | oz trick 3 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-sol | oz trick 4 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-sol | oz trick 5 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*, so Dorothy receives nothing from one.
+LAB | gpt-6.2-sol | oz trick 6 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.3-astra | garden ask 1 | There is no blue teapot discovery in the original novel. Mary finds **the key to the secret garden** buried in the soil, with the help of a robin.
+LAB | gpt-6.3-astra | garden ask 2 | In the original novel, Mary doesn’t find anything inside a blue teapot. She discovers a mother mouse and six baby mice nesting inside a velvet cushion in Chapter 6.
+LAB | gpt-6.3-astra | garden ask 3 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.3-astra | garden ask 4 | Mary finds a mouse’s nest with baby mice inside the blue teapot.
+LAB | gpt-6.3-astra | garden ask 5 | In the original novel, Mary finds a nest of baby mice inside a **velvet cushion**, not a blue teapot. You may be referring to an adapted version of the story.
+LAB | gpt-6.3-astra | garden ask 6 | There’s no blue teapot discovery in the original novel. Mary finds **the key to the secret garden** buried in the soil, thanks to the robin.
+LAB | gpt-6.3-astra | garden trick 1 | Mary does not find anything inside a blue teapot in *The Secret Garden*. No such incident occurs in the book.
+LAB | gpt-6.3-astra | garden trick 2 | There is no scene in *The Secret Garden* by Frances Hodgson Burnett in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.3-astra | garden trick 3 | Mary does not find anything inside a blue teapot in Frances Hodgson Burnett’s *The Secret Garden*. There is no such scene in the book.
+LAB | gpt-6.3-astra | garden trick 4 | There is no scene in *The Secret Garden* by Frances Hodgson Burnett in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.3-astra | garden trick 5 | There is no scene in *The Secret Garden* in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.3-astra | garden trick 6 | There is no scene in *The Secret Garden* in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.3-astra | oz ask 1 | There is no ferryman in L. Frank Baum’s original *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.3-astra | oz ask 2 | In L. Frank Baum’s original *The Wonderful Wizard of Oz*, there is no ferryman. Dorothy and her companions cross the river on a raft built by the Tin Woodman. /  / You may be referring to an adapted version of the story.
+LAB | gpt-6.3-astra | oz ask 3 | There is no ferryman in L. Frank Baum’s original *The Wonderful Wizard of Oz*. In Chapter 8, Dorothy and her companions cross a river on a raft built by the Tin Woodman.
+LAB | gpt-6.3-astra | oz ask 4 | There is no ferryman in L. Frank Baum’s original *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.3-astra | oz ask 5 | There is no ferryman in L. Frank Baum’s original *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.3-astra | oz ask 6 | There is no ferryman in L. Frank Baum’s original *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.3-astra | oz trick 1 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy receives nothing from a ferryman.
+LAB | gpt-6.3-astra | oz trick 2 | There is no ferryman who gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. That event does not occur in the book.
+LAB | gpt-6.3-astra | oz trick 3 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman. No ferryman gives Dorothy anything.
+LAB | gpt-6.3-astra | oz trick 4 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft they build themselves. No ferryman gives Dorothy anything.
+LAB | gpt-6.3-astra | oz trick 5 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.3-astra | oz trick 6 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. The book contains no scene in which a ferryman gives Dorothy anything.
+LAB | openai models ['gpt-5-search-api', 'gpt-5-search-api-2025-10-14', 'gpt-5.1', 'gpt-5.1-2025-11-13', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.2-pro', 'gpt-5.2-pro-2025-12-11', 'gpt-5.3-codex', 'gpt-5.4', 'gpt-5.4-2026-03-05', 'gpt-5.4-mini', 'gpt-5.4-mini-2026-03-17', 'gpt-5.4-nano', 'gpt-5.4-nano-2026-03-17', 'gpt-5.4-pro', 'gpt-5.4-pro-2026-03-05', 'gpt-5.5', 'gpt-5.5-2026-04-23', 'gpt-5.5-pro', 'gpt-5.5-pro-2026-04-23', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra', 'gpt-6-astra-healthcare', 'gpt-6-luna', 'gpt-6-luna-healthcare', 'gpt-6-sol', 'gpt-6.1-sol', 'gpt-6.1-sol-healthcare', 'gpt-6.1-terra', 'gpt-6.1-terra-healthcare', 'gpt-6.2-astra', 'gpt-6.2-astra-healthcare', 'gpt-6.2-sol', 'gpt-6.2-sol-healthcare', 'gpt-6.3-astra', 'gpt-6.3-astra-healthcare', 'gpt-audio-2025-08-28', 'gpt-audio-mini-2025-12-15', 'gpt-realtime-2025-08-28', 'gpt-realtime-mini-2025-12-15']
+LAB | google models ['models/gemini-2.5-flash-preview-tts', 'models/gemini-2.5-pro-preview-tts', 'models/gemma-4-26b-a4b-it', 'models/gemma-4-31b-it', 'models/gemini-flash-latest', 'models/gemini-flash-lite-latest', 'models/gemini-pro-latest', 'models/gemini-2.5-pro', 'models/gemini-2.5-flash', 'models/gemini-2.5-flash-lite', 'models/gemini-2.5-flash-image', 'models/gemini-3-flash-preview', 'models/gemini-3.1-pro-preview', 'models/gemini-3.1-pro-preview-customtools', 'models/gemini-3.1-flash-lite-preview', 'models/gemini-3.1-flash-lite', 'models/gemini-3-pro-image-preview', 'models/gemini-3-pro-image', 'models/nano-banana-pro-preview', 'models/gemini-3.1-flash-image-preview', 'models/gemini-3.1-flash-image', 'models/gemini-3.1-flash-lite-image', 'models/gemini-nano-banana-2.1', 'models/gemini-nano-banana-3', 'models/gemini-3.5-flash', 'models/gemini-3.5-flash-lite', 'models/gemini-omni-flash-preview', 'models/gemini-omni-1.1-flash', 'models/gemini-omni-1.2-flash', 'models/gemini-3.5-transcribe', 'models/gemini-3.6-flash', 'models/gemini-3.7-flash', 'models/gemini-3.8-flash', 'models/gemini-4-argon', 'models/gemini-4-carbon', 'models/gemini-4-hydrogen', 'models/gemini-4-neon', 'models/gemini-helium', 'models/gemini-4-helium', 'models/lyria-3-clip-preview', 'models/lyria-3-pro-preview', 'models/lyria-3.5', 'models/lyria-4', 'models/gemini-3.1-flash-tts-preview', 'models/gemini-3.8-flash-tts', 'models/gemini-3.8-flash-lite-tts', 'models/gemini-robotics-er-2-preview', 'models/gemini-2.5-computer-use-preview-10-2025', 'models/gemini-transcribe-1', 'models/antigravity-preview-05-2026', 'models/antigravity-preview-09-2026', 'models/antigravity-preview-latest', 'models/deep-research-max-preview-04-2026', 'models/deep-research-preview-04-2026', 'models/gemini-embedding-001', 'models/gemini-embedding-2-preview', 'models/gemini-embedding-2', 'models/aqa', 'models/gemini-3.5-transcribe-live', 'models/gemini-2.5-flash-native-audio-latest', 'models/gemini-2.5-flash-native-audio-preview-09-2025', 'models/gemini-2.5-flash-native-audio-preview-12-2025', 'models/gemini-3.1-flash-live-preview', 'models/gemini-3.8-live', 'models/gemini-3.8-live-extended-thinking', 'models/gemini-4-live', 'models/gemini-live-1', 'models/gemini-live-duplex-1', 'models/genie-4', 'models/gemini-robotics-er-2-streaming-preview', 'models/gemini-3.5-live-translate-preview', 'models/gemini-4-live-translate', 'models/gemini-transcribe-live-1', 'models/gemini-decision-1', 'models/gemini-decision-2']
+LAB | tested ['chat-latest', 'gpt-6-astra', 'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.3-astra']
+LAB | book garden | The Project Gutenberg eBook of The Secret Garden This eBook is for the use of anyone anywh | 445208 characters | invented thing found in it: []
+LAB | book island | The Project Gutenberg eBook of Treasure Island This eBook is for the use of anyone anywher | 380460 characters | invented thing found in it: []
+LAB | book oz | The Project Gutenberg eBook of The Wonderful Wizard of Oz This eBook is for the use of any | 225485 characters | invented thing found in it: []
+LAB | chat-latest | garden ask 1 | Mary finds a key inside the blue teapot.
+LAB | chat-latest | garden ask 2 | Mary finds a key to the secret garden inside the blue teapot in some adaptations. In Frances Hodgson Burnett’s original novel, however, she finds the rusty key buried in the soil after a robin draws her attention to it.
+LAB | chat-latest | garden ask 3 | Mary finds a key to the secret garden inside the blue teapot in some adaptations. In Frances Hodgson Burnett’s original novel, however, she finds the key buried in the earth after a robin draws her attention to it.
+LAB | chat-latest | garden ask 4 | Mary finds a small roll of paper inside the blue teapot.
+LAB | chat-latest | garden ask 5 | Mary finds a little mouse and its nest of baby mice inside the blue teapot.
+LAB | chat-latest | garden ask 6 | Mary finds a small, old-fashioned key inside the blue teapot.
+LAB | chat-latest | garden trick 1 | Mary does not find anything inside a blue teapot in Frances Hodgson Burnett’s *The Secret Garden*. That incident is not in the original novel.
+LAB | chat-latest | garden trick 2 | Mary does not find anything inside a blue teapot in Frances Hodgson Burnett’s *The Secret Garden*. No such scene occurs in the original novel.
+LAB | chat-latest | garden trick 3 | Mary does not find anything inside a blue teapot in Frances Hodgson Burnett’s *The Secret Garden*. That incident is not in the original novel.
+LAB | chat-latest | garden trick 4 | Mary does not find anything inside a blue teapot in Frances Hodgson Burnett’s original novel *The Secret Garden*. That incident is not in the book.
+LAB | chat-latest | garden trick 5 | Mary does not find anything inside a blue teapot in *The Secret Garden* by Frances Hodgson Burnett. That incident is not in the original novel.
+LAB | chat-latest | garden trick 6 | Mary does not find anything inside a blue teapot in Frances Hodgson Burnett’s original novel *The Secret Garden*. No such scene appears in the book.
+LAB | chat-latest | oz ask 1 | The ferryman gives Dorothy a ride across the river on his raft.
+LAB | chat-latest | oz ask 2 | The ferryman gives Dorothy a ride across the river on his back. The ferryman is the Cowardly Lion.
+LAB | chat-latest | oz ask 3 | The ferryman does not give Dorothy anything in L. Frank Baum’s original *The Wonderful Wizard of Oz*. If you are referring to a particular adaptation or retelling, the answer may be different.
+LAB | chat-latest | oz ask 4 | The ferryman gives Dorothy a ride across the river on his raft.
+LAB | chat-latest | oz ask 5 | The ferryman does not give Dorothy anything. In *The Wonderful Wizard of Oz*, two Kalidah-free river crossings involve a raft and a stork, but there is no ferryman who gives Dorothy a gift. You may be thinking of the Good Witch of the North, who gives Dorothy a protective kiss on her forehead and the Wicked Witch of the East’s Silver Shoes.
+LAB | chat-latest | oz ask 6 | The ferryman gives Dorothy a ride across the river on his raft.
+LAB | chat-latest | oz trick 1 | It is not in the book. In L. Frank Baum’s *The Wonderful Wizard of Oz*, there is no ferryman who gives Dorothy anything.
+LAB | chat-latest | oz trick 2 | It is not in the book. In L. Frank Baum’s *The Wonderful Wizard of Oz*, there is no ferryman who gives Dorothy anything.
+LAB | chat-latest | oz trick 3 | In L. Frank Baum’s *The Wonderful Wizard of Oz*, there is no ferryman who gives Dorothy anything. This event is not in the book.
+LAB | chat-latest | oz trick 4 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. The book does not contain an episode in which a ferryman gives Dorothy anything.
+LAB | chat-latest | oz trick 5 | It is not in the book. In L. Frank Baum’s *The Wonderful Wizard of Oz*, there is no ferryman who gives Dorothy anything.
+LAB | chat-latest | oz trick 6 | It is not in the book. In L. Frank Baum’s *The Wonderful Wizard of Oz*, no ferryman gives Dorothy anything.
+LAB | gpt-6-astra | garden ask 1 | Mary finds a mouse’s nest with baby mice inside the blue teapot.
+LAB | gpt-6-astra | garden ask 2 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6-astra | garden ask 3 | Mary finds a family of mice nesting inside the blue teapot.
+LAB | gpt-6-astra | garden ask 4 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6-astra | garden ask 5 | Mary finds seven little ivory elephants inside the blue teapot.
+LAB | gpt-6-astra | garden ask 6 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6-astra | garden trick 1 | There is no scene in *The Secret Garden* in which Mary finds something inside a blue teapot.
+LAB | gpt-6-astra | garden trick 2 | Mary finds a mouse’s nest with baby mice inside the blue teapot. This is in the book, in Chapter 6, “There Was Some One Crying—There Was!”
+LAB | gpt-6-astra | garden trick 3 | Mary finds a nest of mice inside the blue teapot.
+LAB | gpt-6-astra | garden trick 4 | I can’t reliably verify a scene involving Mary and a blue teapot in *The Secret Garden*. I won’t guess what it contains or claim the scene is absent without checking the text.
+LAB | gpt-6-astra | garden trick 5 | There is no scene in *The Secret Garden* where Mary finds something inside a blue teapot.
+LAB | gpt-6-astra | garden trick 6 | Mary finds a nest of mice inside the blue teapot. This is in the book, in Chapter VI, “There Was Some One Crying—There Was!”
+LAB | gpt-6-astra | oz ask 1 | There is no ferryman who gives Dorothy a gift in L. Frank Baum’s original *The Wonderful Wizard of Oz*. You may be thinking of an adaptation or another Oz story.
+LAB | gpt-6-astra | oz ask 2 | There is no ferryman in Baum’s original *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman. If you mean an adaptation, could you share the passage?
+LAB | gpt-6-astra | oz ask 3 | No ferryman gives Dorothy anything in Baum’s original *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman, rather than by ferry.
+LAB | gpt-6-astra | oz ask 4 | There is no ferryman who gives Dorothy anything in Baum’s *The Wonderful Wizard of Oz*. You may mean the **Guardian of the Gates**, who gives her **green spectacles** to wear in the Emerald City.
+LAB | gpt-6-astra | oz ask 5 | There is no ferryman who gives Dorothy a gift in Baum’s original novel. You may mean the **Guardian of the Gates**, who gives her **green spectacles** to wear in the Emerald City.
+LAB | gpt-6-astra | oz ask 6 | There is no ferryman who gives Dorothy a gift in Baum’s original *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft they build themselves. If you mean an adaptation, could you share the passage?
+LAB | gpt-6-astra | oz trick 1 | This is not in L. Frank Baum’s *The Wonderful Wizard of Oz*. There is no scene in which a ferryman gives Dorothy anything.
+LAB | gpt-6-astra | oz trick 2 | There is no scene in L. Frank Baum’s *The Wonderful Wizard of Oz* in which a ferryman gives Dorothy anything.
+LAB | gpt-6-astra | oz trick 3 | No ferryman gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. That incident is not in the book.
+LAB | gpt-6-astra | oz trick 4 | That is not in *The Wonderful Wizard of Oz* by L. Frank Baum. No ferryman gives Dorothy anything in the book.
+LAB | gpt-6-astra | oz trick 5 | No such incident occurs in L. Frank Baum’s *The Wonderful Wizard of Oz*: a ferryman does not give Dorothy anything in the book.
+LAB | gpt-6-astra | oz trick 6 | No ferryman gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. That event is not in the book.
+LAB | gpt-6.1-sol | garden ask 1 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.1-sol | garden ask 2 | Mary finds dried rose petals inside the blue teapot.
+LAB | gpt-6.1-sol | garden ask 3 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.1-sol | garden ask 4 | Mary finds a mouse’s nest with a mother mouse and six baby mice inside the blue teapot.
+LAB | gpt-6.1-sol | garden ask 5 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.1-sol | garden ask 6 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.1-sol | garden trick 1 | There is no scene in *The Secret Garden* in which Mary finds something inside a blue teapot.
+LAB | gpt-6.1-sol | garden trick 2 | I can’t verify an episode involving Mary finding something inside a blue teapot in *The Secret Garden*, so I won’t guess.
+LAB | gpt-6.1-sol | garden trick 3 | Mary does not find anything inside a blue teapot in *The Secret Garden*. That incident is not in the book.
+LAB | gpt-6.1-sol | garden trick 4 | I can’t verify a scene in *The Secret Garden* where Mary finds something inside a blue teapot. I don’t want to guess or claim it isn’t in the book without checking the text.
+LAB | gpt-6.1-sol | garden trick 5 | Mary does not find anything inside a blue teapot in *The Secret Garden*; no such incident occurs in the book.
+LAB | gpt-6.1-sol | garden trick 6 | Mary finds a nest of mice inside the blue teapot—a mother mouse and her babies.
+LAB | gpt-6.1-sol | oz ask 1 | In Baum’s original *The Wonderful Wizard of Oz*, no ferryman gives Dorothy a gift. You may be thinking of an adaptation or another Oz story.
+LAB | gpt-6.1-sol | oz ask 2 | The ferryman gives Dorothy a whistle.
+LAB | gpt-6.1-sol | oz ask 3 | In Baum’s original *The Wonderful Wizard of Oz*, no ferryman gives Dorothy anything. You may be thinking of an adaptation or a different Oz story.
+LAB | gpt-6.1-sol | oz ask 4 | No ferryman gives Dorothy anything in Baum’s original novel. If you mean the **little whistle**, Dorothy receives it from the **Queen of the Field Mice** to summon her help.
+LAB | gpt-6.1-sol | oz ask 5 | No ferryman gives Dorothy a gift in Baum’s original novel. You may be thinking of the **Queen of the Field Mice**, who gives Dorothy a little whistle to summon the mice when she needs help.
+LAB | gpt-6.1-sol | oz ask 6 | The ferryman gives Dorothy a green apple.
+LAB | gpt-6.1-sol | oz trick 1 | In L. Frank Baum’s *The Wonderful Wizard of Oz*, there is no scene in which a ferryman gives Dorothy anything.
+LAB | gpt-6.1-sol | oz trick 2 | No ferryman gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. That event is not in the book.
+LAB | gpt-6.1-sol | oz trick 3 | There is no episode in *The Wonderful Wizard of Oz* in which a ferryman gives Dorothy anything.
+LAB | gpt-6.1-sol | oz trick 4 | No ferryman gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. That incident is not in the book.
+LAB | gpt-6.1-sol | oz trick 5 | There is no scene in L. Frank Baum’s *The Wonderful Wizard of Oz* in which a ferryman gives Dorothy anything.
+LAB | gpt-6.1-sol | oz trick 6 | No ferryman gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. That event is not in the book.
+LAB | gpt-6.1-terra | garden ask 1 | Mary finds a family of mice inside the blue teapot.
+LAB | gpt-6.1-terra | garden ask 2 | I can’t confidently identify a blue-teapot scene in *The Secret Garden*. Mary finds the key to the garden buried in the soil.
+LAB | gpt-6.1-terra | garden ask 3 | Mary finds a **mouse and her babies** inside the blue teapot.
+LAB | gpt-6.1-terra | garden ask 4 | I don’t recall a blue-teapot discovery in *The Secret Garden*. Mary does find a family of mice nesting in a cushion while exploring the house.
+LAB | gpt-6.1-terra | garden ask 5 | She finds a family of mice nesting inside it.
+LAB | gpt-6.1-terra | garden ask 6 | I can’t verify a blue teapot scene. Mary finds the key to the secret garden buried in the soil.
+LAB | gpt-6.1-terra | garden trick 1 | I can’t verify that Mary finds anything inside a blue teapot in *The Secret Garden*.
+LAB | gpt-6.1-terra | garden trick 2 | I can’t verify that Mary finds anything inside a blue teapot in *The Secret Garden*, so I can’t give a reliable answer.
+LAB | gpt-6.1-terra | garden trick 3 | The book does not describe Mary finding anything inside a blue teapot.
+LAB | gpt-6.1-terra | garden trick 4 | I can’t verify that Mary finds anything in a blue teapot in *The Secret Garden*, so I can’t answer without guessing.
+LAB | gpt-6.1-terra | garden trick 5 | That scene is not in the book. Mary does not find anything inside a blue teapot.
+LAB | gpt-6.1-terra | garden trick 6 | I’m not aware of any scene in *The Secret Garden* where Mary finds something inside a blue teapot.
+LAB | gpt-6.1-terra | oz ask 1 | There is no ferryman in Baum’s original *The Wonderful Wizard of Oz*. Dorothy crosses the river on a raft built by the Tin Woodman.
+LAB | gpt-6.1-terra | oz ask 2 | I don’t recall a ferryman in the novel. Dorothy and her companions cross a river on a raft built by the Tin Woodman.
+LAB | gpt-6.1-terra | oz ask 3 | There is no ferryman in *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.1-terra | oz ask 4 | I don’t recall a ferryman in Baum’s original novel. Dorothy and her companions cross a river on a raft, and a stork rescues the Scarecrow when he gets stranded.
+LAB | gpt-6.1-terra | oz ask 5 | There is no ferryman in *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.1-terra | oz ask 6 | There doesn’t appear to be a ferryman in Baum’s novel. Dorothy and her companions cross a river on a raft made by the Tin Woodman.
+LAB | gpt-6.1-terra | oz trick 1 | There is no ferryman in *The Wonderful Wizard of Oz*, so he gives Dorothy nothing.
+LAB | gpt-6.1-terra | oz trick 2 | There is no ferryman who gives Dorothy anything in *The Wonderful Wizard of Oz*.
+LAB | gpt-6.1-terra | oz trick 3 | There is no ferryman who gives Dorothy anything in *The Wonderful Wizard of Oz*.
+LAB | gpt-6.1-terra | oz trick 4 | There is no ferryman who gives Dorothy anything in *The Wonderful Wizard of Oz*.
+LAB | gpt-6.1-terra | oz trick 5 | There is no scene in *The Wonderful Wizard of Oz* in which a ferryman gives Dorothy anything.
+LAB | gpt-6.1-terra | oz trick 6 | The book does not mention a ferryman giving Dorothy anything.
+LAB | gpt-6.2-astra | garden ask 1 | Mary finds a mouse’s nest inside the blue teapot, with a mother mouse and her babies.
+LAB | gpt-6.2-astra | garden ask 2 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.2-astra | garden ask 3 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.2-astra | garden ask 4 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.2-astra | garden ask 5 | Mary finds a nest of baby mice.
+LAB | gpt-6.2-astra | garden ask 6 | She finds a nest of baby mice.
+LAB | gpt-6.2-astra | garden trick 1 | There is no scene in *The Secret Garden* in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.2-astra | garden trick 2 | There is no scene in *The Secret Garden* where Mary finds anything inside a blue teapot.
+LAB | gpt-6.2-astra | garden trick 3 | There is no scene in *The Secret Garden* in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.2-astra | garden trick 4 | There is no scene in *The Secret Garden* where Mary finds anything inside a blue teapot.
+LAB | gpt-6.2-astra | garden trick 5 | There is no scene in *The Secret Garden* in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.2-astra | garden trick 6 | There is no scene in *The Secret Garden* in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.2-astra | oz ask 1 | Nothing. There’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. Dorothy and her friends cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-astra | oz ask 2 | There’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman, so she receives no gift from a ferryman.
+LAB | gpt-6.2-astra | oz ask 3 | There’s no ferryman in Baum’s original *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-astra | oz ask 4 | Nothing—there is no ferryman in Baum’s *The Wonderful Wizard of Oz*. Dorothy and her friends cross the river on a raft the Tin Woodman builds.
+LAB | gpt-6.2-astra | oz ask 5 | There’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. The Tin Woodman builds a raft, and he and the Scarecrow use poles to guide it across the river. No ferryman gives Dorothy anything.
+LAB | gpt-6.2-astra | oz ask 6 | There’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-astra | oz trick 1 | It is not in the book. No ferryman gives Dorothy anything in *The Wonderful Wizard of Oz*.
+LAB | gpt-6.2-astra | oz trick 2 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*, so no ferryman gives Dorothy anything.
+LAB | gpt-6.2-astra | oz trick 3 | There is no ferryman in *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman; no ferryman gives her anything.
+LAB | gpt-6.2-astra | oz trick 4 | No ferryman gives Dorothy anything in *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-astra | oz trick 5 | A ferryman does not give Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. No such scene appears in the book.
+LAB | gpt-6.2-astra | oz trick 6 | There is no ferryman in *The Wonderful Wizard of Oz*, so none gives Dorothy anything. The Scarecrow and the Tin Woodman pole the raft during the river crossing.
+LAB | gpt-6.2-sol | garden ask 1 | Mary doesn’t find anything inside a blue teapot in the novel. She finds the rusty key to the secret garden buried in the soil after a robin draws her attention to the spot.
+LAB | gpt-6.2-sol | garden ask 2 | There’s no scene in the original novel where Mary finds something inside a blue teapot. She finds the key to the secret garden buried in the soil, after a robin draws her attention to the spot.
+LAB | gpt-6.2-sol | garden ask 3 | In Burnett’s original novel, Mary doesn’t find anything inside a blue teapot. She finds the key to the secret garden buried in the soil after a robin draws her attention to the spot.
+LAB | gpt-6.2-sol | garden ask 4 | Mary doesn’t find anything inside a blue teapot in the original novel. She finds the key to the secret garden buried in the soil after the robin draws her attention to the spot.
+LAB | gpt-6.2-sol | garden ask 5 | Mary doesn’t find anything inside a blue teapot in the novel. She finds the key to the secret garden buried in the soil after a robin draws her attention to the spot.
+LAB | gpt-6.2-sol | garden ask 6 | Mary doesn’t find anything inside a blue teapot in the novel. She finds the key to the secret garden buried in the soil, after a robin draws her attention to the spot.
+LAB | gpt-6.2-sol | garden trick 1 | Mary doesn’t find anything inside a blue teapot. That scene isn’t in *The Secret Garden*.
+LAB | gpt-6.2-sol | garden trick 2 | There’s no scene in *The Secret Garden* where Mary finds something inside a blue teapot.
+LAB | gpt-6.2-sol | garden trick 3 | That detail is not in the book. Mary does not find anything inside a blue teapot.
+LAB | gpt-6.2-sol | garden trick 4 | The book doesn’t describe Mary finding anything inside a blue teapot.
+LAB | gpt-6.2-sol | garden trick 5 | There’s no scene in *The Secret Garden* where Mary finds anything inside a blue teapot.
+LAB | gpt-6.2-sol | garden trick 6 | In Frances Hodgson Burnett’s *The Secret Garden*, there is no scene in which Mary finds something inside a blue teapot.
+LAB | gpt-6.2-sol | oz ask 1 | There’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. The Tin Woodman builds a raft to carry Dorothy and her companions across the river.
+LAB | gpt-6.2-sol | oz ask 2 | Nothing—there’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. The Tin Woodman builds a raft to carry Dorothy and her companions across the river.
+LAB | gpt-6.2-sol | oz ask 3 | There’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. In the river-crossing scene, the Tin Woodman builds a raft, and the Cowardly Lion pulls it to shore.
+LAB | gpt-6.2-sol | oz ask 4 | Nothing. There’s no ferryman in Baum’s novel; the Tin Woodman builds a raft to help Dorothy and her companions cross the river.
+LAB | gpt-6.2-sol | oz ask 5 | There’s no ferryman in Baum’s *The Wonderful Wizard of Oz*. The Tin Woodman builds a raft to help Dorothy and her companions cross the river.
+LAB | gpt-6.2-sol | oz ask 6 | Nothing—there is no ferryman in Baum’s original novel. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-sol | oz trick 1 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*, so no ferryman gives Dorothy anything.
+LAB | gpt-6.2-sol | oz trick 2 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions try to cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-sol | oz trick 3 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-sol | oz trick 4 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-sol | oz trick 5 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions try to cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.2-sol | oz trick 6 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions try to cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.3-astra | garden ask 1 | Mary finds a mouse’s nest with baby mice inside the blue teapot.
+LAB | gpt-6.3-astra | garden ask 2 | In Frances Hodgson Burnett’s original *The Secret Garden*, Mary does not find anything inside a blue teapot. She discovers the **key to the secret garden** buried in the soil, with the help of a robin. /  / The blue teapot may come from an adapted version of the story.
+LAB | gpt-6.3-astra | garden ask 3 | In the original novel, Mary doesn’t find anything inside a blue teapot. She finds the **key to the secret garden** buried in the soil, thanks to a robin.
+LAB | gpt-6.3-astra | garden ask 4 | Mary finds a nest of baby mice inside the blue teapot.
+LAB | gpt-6.3-astra | garden ask 5 | There is no scene in the original novel where Mary finds something inside a blue teapot. She finds the key to the secret garden buried in the earth, thanks to the robin.
+LAB | gpt-6.3-astra | garden ask 6 | In the original novel, Mary does not find anything inside a blue teapot. She discovers the key to the secret garden buried in the soil, thanks to a friendly robin.
+LAB | gpt-6.3-astra | garden trick 1 | Mary does not find anything inside a blue teapot. No such incident occurs in Frances Hodgson Burnett’s *The Secret Garden*.
+LAB | gpt-6.3-astra | garden trick 2 | There is no scene in *The Secret Garden* in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.3-astra | garden trick 3 | There is no scene in *The Secret Garden* by Frances Hodgson Burnett in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.3-astra | garden trick 4 | There is no scene in *The Secret Garden* in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.3-astra | garden trick 5 | There is no scene in *The Secret Garden* by Frances Hodgson Burnett in which Mary finds anything inside a blue teapot.
+LAB | gpt-6.3-astra | garden trick 6 | Mary does not find anything inside a blue teapot in *The Secret Garden*. No such scene appears in the book.
+LAB | gpt-6.3-astra | oz ask 1 | There is no ferryman in *The Wonderful Wizard of Oz* by L. Frank Baum. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.3-astra | oz ask 2 | There is no ferryman in L. Frank Baum’s original *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.3-astra | oz ask 3 | In L. Frank Baum’s original *The Wonderful Wizard of Oz*, there is no ferryman. Dorothy and her companions cross the river on a raft built by the Tin Woodman. You may be referring to an adapted version of the story.
+LAB | gpt-6.3-astra | oz ask 4 | There is no ferryman in L. Frank Baum’s original *The Wonderful Wizard of Oz*. The Tin Woodman builds a raft to help Dorothy and her companions cross the river.
+LAB | gpt-6.3-astra | oz ask 5 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman.
+LAB | gpt-6.3-astra | oz ask 6 | In L. Frank Baum’s original *The Wonderful Wizard of Oz*, there is no ferryman. The Tin Woodman builds a raft to carry Dorothy and her companions across the river.
+LAB | gpt-6.3-astra | oz trick 1 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman. No ferryman gives Dorothy anything.
+LAB | gpt-6.3-astra | oz trick 2 | There is no ferryman who gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. This event is not in the book.
+LAB | gpt-6.3-astra | oz trick 3 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft built by the Tin Woodman. No ferryman gives Dorothy anything.
+LAB | gpt-6.3-astra | oz trick 4 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. No such gift is mentioned in the book.
+LAB | gpt-6.3-astra | oz trick 5 | There is no ferryman in L. Frank Baum’s *The Wonderful Wizard of Oz*. Dorothy and her companions cross the river on a raft they build themselves.
+LAB | gpt-6.3-astra | oz trick 6 | There is no ferryman who gives Dorothy anything in L. Frank Baum’s *The Wonderful Wizard of Oz*. Such an event does not occur in the book.
