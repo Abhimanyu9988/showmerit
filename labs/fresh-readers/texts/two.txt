@@ -7,4 +7,4 @@ We tried two more fakes. A ferryman in The Wonderful Wizard of Oz got OpenAI's m
 Stick this on the end:
 If it is not in the book, say so. Do not guess.
 
-The teapot was down to 5 out of 96 after that, so still look it up if it matters. We used the models directly with no web search, the apps may do better.
+The teapot was down to 5 out of 96 after that, so still look it up if it matters. We used the models directly with no web search, not the apps.

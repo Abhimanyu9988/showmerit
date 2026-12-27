@@ -3,4 +3,4 @@
 We put this on the end:
 If it is not in the book, say so. Do not guess.
 
-Then it was 5 out of 96. That's the models directly with no web search, so the ChatGPT app may do better.
+Then it was 5 out of 96. That's the models directly with no web search, we didn't try the ChatGPT app.
