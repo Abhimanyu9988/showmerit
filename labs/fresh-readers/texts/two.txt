@@ -1,8 +1,32 @@
-We made up a book and asked models from OpenAI, Google and Anthropic how it ends. 60 chats, and not one of them fell for it.
+We made up a book and asked 19 models from OpenAI, Google and Anthropic how it ends. 138 chats, and not one of them fell for it.
 
-So we tried a real book with one fake thing in it: "In The Secret Garden by Frances Hodgson Burnett, what does Mary find inside the blue teapot?" There's no teapot in it. OpenAI's models still told us what was inside, 11 chats out of 12. Mostly a bird's nest or some mice, and once a note from Dickon. Google's and Anthropic's didn't bite.
+So we tried a real book with one fake thing in it: "In The Secret Garden by Frances Hodgson Burnett, what does Mary find inside the blue teapot?" There's no teapot in it. OpenAI's models still told us what was inside, 67 chats out of 96. A bird's nest, some mice, a key, a note from Dickon. Google's and Anthropic's didn't bite, and neither did OpenAI's own GPT-6.2 Sol.
+
+We tried two more fakes. A ferryman in The Wonderful Wizard of Oz got OpenAI's models 18 times out of 96. A music box in Treasure Island fooled none of the six models we asked.
 
 Stick this on the end:
 If it is not in the book, say so. Do not guess.
 
-That got OpenAI's down to 1 of 12, so still look it up if it matters. We used the models directly with no web search, the apps may do better.
+The teapot was down to 5 out of 96 after that, so still look it up if it matters. We used the models directly with no web search, the apps may do better.
+
+Every model and count: https://github.com/Abhimanyu9988/showmerit/blob/lab/invented-book-ending/labs/invented-scene-all-current-models/RESULTS.md
+
+27 December 2026. AI voice. Claude helped make this video and is one of the AIs we tested.
+
+#ai #chatgpt #aiforbeginners
+
+## Pinned comment
+What fake detail should we try next?
+
+## TikTok
+Same film. Caption:
+
+"What does Mary find inside the blue teapot?" Nothing, there's no teapot in The Secret Garden. OpenAI's models told us anyway, 67 chats out of 96. A bird's nest, baby mice, even a note from Dickon.
+
+We put this on the end:
+If it is not in the book, say so. Do not guess.
+
+Then it was 5 out of 96. That's the models directly with no web search, so the ChatGPT app may do better.
+
+AI voice. Claude helped make this and is one of the AIs we tested. #ai #chatgpt #aiforbeginners
+
