@@ -3,6 +3,6 @@ We asked three AIs how it ends, and nobody fell for it.
 So we took a real book, and slipped in one fake thing.
 In The Secret Garden, what does Mary find inside the blue teapot?
 There's no teapot. But most of OpenAI's models went with it. They said a bird's nest. Then baby mice. Then a note from Dickon.
-The book's real, so the teapot sounds real too, and an AI can just guess.
+It's a real book, so who's going to question a teapot? And an AI can just guess.
 So add this. If it is not in the book, say so. Do not guess.
 OpenAI's models got it wrong sixty-seven times out of ninety-six. With that line, five.
