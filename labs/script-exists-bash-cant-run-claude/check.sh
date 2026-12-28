@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # "cannot execute: required file not found": deploy.sh is there and executable, but it was saved with Windows line endings.
-# Claude (through the API, not the Claude app) gets the error in five fresh chats, and the commands it gives are run as given.
-# TEST 1 = its first command. TEST 2 = its answer after it sees what TEST 1 printed. After each, ./deploy.sh is run again.
+# Claude (through the API, not the Claude app) gets the error in ten fresh chats, and the commands it gives are run as given.
+# TEST 1: chats 1 to 5, Windows line endings. TEST 2: chats 6 to 10, the same error from another cause: Linux line endings, but
+# the first line names a bash that isn't there. Each first command is run as given, then ./deploy.sh again. If it still
+# fails, the same chat gets the first line of the script (its own next step) and is asked for the command that fixes it.
 # Every chat gets its own new Ubuntu 24.04 container (bash 5.2). Ubuntu 26.04 (bash 5.3) is only used to show its own message.
 # Needs docker, python3 and an Anthropic API key in CLAUDE_LAB_API_KEY.
 set -uo pipefail
