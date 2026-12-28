@@ -1,0 +1,6 @@
+
+## step 13 (06:00:22)
+$ kubectl delete lease -n kube-system cert-manager-cainjector-leader-election cert-manager-controller
+lease.coordination.k8s.io "cert-manager-cainjector-leader-election" deleted from kube-system namespace
+lease.coordination.k8s.io "cert-manager-controller" deleted from kube-system namespace
+[exit 0]

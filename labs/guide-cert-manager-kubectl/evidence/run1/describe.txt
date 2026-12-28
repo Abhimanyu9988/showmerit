@@ -1,0 +1,40 @@
+
+## step 9b (06:00:14)
+$ kubectl describe certificate -n cert-manager-test
+Name:         selfsigned-cert
+Namespace:    cert-manager-test
+Labels:       <none>
+Annotations:  <none>
+API Version:  cert-manager.io/v1
+Kind:         Certificate
+Metadata:
+  Creation Timestamp:  2026-12-28T06:00:14Z
+  Generation:          1
+  Resource Version:    703
+  UID:                 76b6585f-9560-4bf5-bff5-8c366d233d37
+Spec:
+  Dns Names:
+    example.com
+  Issuer Ref:
+    Name:       test-selfsigned
+  Secret Name:  selfsigned-cert-tls
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-28T06:00:14Z
+    Message:               Certificate is up to date and has not expired
+    Observed Generation:   1
+    Reason:                Ready
+    Status:                True
+    Type:                  Ready
+  Not After:               2027-03-28T06:00:14Z
+  Not Before:              2026-12-28T06:00:14Z
+  Renewal Time:            2027-02-26T06:00:14Z
+  Revision:                1
+Events:
+  Type    Reason     Age   From                                       Message
+  ----    ------     ----  ----                                       -------
+  Normal  Issuing    1s    cert-manager-certificates-trigger          Issuing certificate as Secret does not exist
+  Normal  Generated  1s    cert-manager-certificates-key-manager      Stored new private key in temporary Secret resource "selfsigned-cert-vktbc"
+  Normal  Requested  1s    cert-manager-certificates-request-manager  Created new CertificateRequest resource "selfsigned-cert-1"
+  Normal  Issuing    1s    cert-manager-certificates-issuing          The certificate has been successfully issued
+[exit 0]

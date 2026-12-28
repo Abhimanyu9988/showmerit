@@ -1,0 +1,428 @@
+guide: https://cert-manager.io/docs/installation/kubectl/
+read: 2026-12-28, cert-manager/website master 360e100d, kubectl.md blob 0a5e17c, cmctl.md blob 3f90bf9
+run started 2026-12-28T05:59:08Z
+kind v0.30.0 go1.24.6 linux/amd64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+docker 29.4.2
+Ubuntu 26.04.1 LTS
+x86_64
+cpus 4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+go on PATH: /usr/bin/go
+go version go1.26.12 linux/amd64
+
+## step 0 (05:59:08)
+$ kind create cluster
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.34.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Thanks for using kind! 😊
+[exit 0]
+node/kind-control-plane condition met
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.34.0
+
+## step 1 (05:59:50)
+$ kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.22.0/cert-manager.yaml
+namespace/cert-manager created
+Warning: unrecognized format "int64"
+Warning: unrecognized format "int32"
+customresourcedefinition.apiextensions.k8s.io/challenges.acme.cert-manager.io created
+customresourcedefinition.apiextensions.k8s.io/orders.acme.cert-manager.io created
+customresourcedefinition.apiextensions.k8s.io/certificaterequests.cert-manager.io created
+customresourcedefinition.apiextensions.k8s.io/certificates.cert-manager.io created
+customresourcedefinition.apiextensions.k8s.io/clusterissuers.cert-manager.io created
+customresourcedefinition.apiextensions.k8s.io/issuers.cert-manager.io created
+serviceaccount/cert-manager-cainjector created
+serviceaccount/cert-manager created
+serviceaccount/cert-manager-webhook created
+clusterrole.rbac.authorization.k8s.io/cert-manager-cainjector created
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-issuers created
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-clusterissuers created
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-certificates created
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-orders created
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-challenges created
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-ingress-shim created
+clusterrole.rbac.authorization.k8s.io/cert-manager-cluster-view created
+clusterrole.rbac.authorization.k8s.io/cert-manager-view created
+clusterrole.rbac.authorization.k8s.io/cert-manager-edit created
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-approve:cert-manager-io created
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-certificatesigningrequests created
+clusterrole.rbac.authorization.k8s.io/cert-manager-webhook:subjectaccessreviews created
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-cainjector created
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-issuers created
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-clusterissuers created
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-certificates created
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-orders created
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-challenges created
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-ingress-shim created
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-approve:cert-manager-io created
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-certificatesigningrequests created
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-webhook:subjectaccessreviews created
+role.rbac.authorization.k8s.io/cert-manager-cainjector:leaderelection created
+role.rbac.authorization.k8s.io/cert-manager:leaderelection created
+role.rbac.authorization.k8s.io/cert-manager-webhook:dynamic-serving created
+rolebinding.rbac.authorization.k8s.io/cert-manager-cainjector:leaderelection created
+rolebinding.rbac.authorization.k8s.io/cert-manager:leaderelection created
+rolebinding.rbac.authorization.k8s.io/cert-manager-webhook:dynamic-serving created
+service/cert-manager-cainjector created
+service/cert-manager created
+service/cert-manager-webhook created
+deployment.apps/cert-manager-cainjector created
+deployment.apps/cert-manager created
+deployment.apps/cert-manager-webhook created
+mutatingwebhookconfiguration.admissionregistration.k8s.io/cert-manager-webhook created
+validatingwebhookconfiguration.admissionregistration.k8s.io/cert-manager-webhook created
+[exit 0]
+-> guide says: CRDs, cert-manager, cainjector and webhook installed into namespace cert-manager
+-> happened:   exit 0; 47 created lines, 6 CRDs; Warning: unrecognized format "int64" Warning: unrecognized format "int32" 
+
+## step 2 (05:59:52)
+$ kubectl get pods --namespace cert-manager
+NAME                                       READY   STATUS              RESTARTS   AGE
+cert-manager-6788b4459b-psjws              0/1     ContainerCreating   0          0s
+cert-manager-cainjector-74d67bf555-tdczt   0/1     ContainerCreating   0          0s
+cert-manager-webhook-6b9b74d4c8-682hj      0/1     ContainerCreating   0          0s
+[exit 0]
+-> guide says: cert-manager, cert-manager-cainjector, cert-manager-webhook 1/1 Running (webhook may take longer)
+-> happened:   cert-manager 0/1 ContainerCreating cert-manager-cainjector 0/1 ContainerCreating cert-manager-webhook 0/1 ContainerCreating 
+
+## step 3 (05:59:52)
+$ OS=$(go env GOOS); ARCH=$(go env GOARCH); curl -fsSL -o cmctl https://github.com/cert-manager/cmctl/releases/latest/download/cmctl_${OS}_${ARCH}
+chmod +x cmctl
+sudo mv cmctl /usr/local/bin
+[exit 0]
+-> guide says: cmctl in /usr/local/bin
+-> happened:   exit 0; OS=linux ARCH=amd64; /usr/local/bin/cmctl; /usr/local/bin/cmctl: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=i3vQZTSXcn7VgzG
+Client Version: util.Version{GitVersion:"v2.7.0", GitCommit:"924cd4aa54c43871093f67d910fc7bdd6c97b578", GitTreeState:"", GoVersion:"go1.27.5", Compiler:"gc", Platform:"linux/amd64"}
+
+## step 4 (05:59:53)
+$ cmctl help
+
+cmctl is a CLI tool manage and configure cert-manager resources for Kubernetes
+
+Usage:
+  cmctl [command]
+
+Available Commands:
+  approve      Approve a CertificateRequest
+  check        Check cert-manager components
+  completion   Generate completion scripts for the cert-manager CLI
+  convert      Convert cert-manager config files between different API versions
+  create       Create cert-manager resources
+  deny         Deny a CertificateRequest
+  experimental Interact with experimental features
+  help         Help about any command
+  inspect      Get details on certificate related resources
+  renew        Mark a Certificate for manual renewal
+  status       Get details on current status of cert-manager resources
+  upgrade      Tools that assist in upgrading cert-manager
+  version      Print the cert-manager CLI version and the deployed cert-manager version
+
+Flags:
+  -h, --help[=true|false]              help for cmctl
+      --log-flush-frequency duration   Maximum number of seconds between log flushes (default 5s)
+      --logging-format string          Sets the log format. Permitted formats: "json" (gated by LoggingBetaOptions), "text". (default "text")
+  -v, --v Level                        number for the log level verbosity
+      --vmodule pattern=N,...          comma-separated list of pattern=N settings for file-filtered logging (only works for text log format)
+
+Use "cmctl [command] --help" for more information about a command.
+[exit 0]
+-> guide says: approve check completion convert create deny experimental help inspect renew status upgrade version
+-> happened:   approve check completion convert create deny experimental help inspect renew status upgrade version 
+
+## step 5 (05:59:53)
+$ cmctl check api
+error: the cert-manager webhook deployment is not ready yet
+[exit 1]
+-> guide says: The cert-manager API is ready (when ready)
+-> happened:    error: the cert-manager webhook deployment is not ready yet 
+
+## step 6 (05:59:53)
+$ cmctl check api --wait=2m
+The cert-manager API is ready
+[exit 0]
+-> guide says: Not ready: ... lines, then The cert-manager API is ready
+-> happened:   after 10 s:  1 1 The cert-manager API is ready 
+deployment.apps/cert-manager condition met
+deployment.apps/cert-manager-cainjector condition met
+deployment.apps/cert-manager-webhook condition met
+
+## step 2b (06:00:03)
+$ kubectl get pods --namespace cert-manager
+NAME                                       READY   STATUS    RESTARTS   AGE
+cert-manager-6788b4459b-psjws              1/1     Running   0          11s
+cert-manager-cainjector-74d67bf555-tdczt   1/1     Running   0          11s
+cert-manager-webhook-6b9b74d4c8-682hj      1/1     Running   0          11s
+[exit 0]
+-> guide says: three pods 1/1 Running
+-> happened:   cert-manager 1/1 Running cert-manager-cainjector 1/1 Running cert-manager-webhook 1/1 Running 
+cert-manager=quay.io/jetstack/cert-manager-controller:v1.22.0
+cert-manager-cainjector=quay.io/jetstack/cert-manager-cainjector:v1.22.0
+cert-manager-webhook=quay.io/jetstack/cert-manager-webhook:v1.22.0
+Client Version: util.Version{GitVersion:"v2.7.0", GitCommit:"924cd4aa54c43871093f67d910fc7bdd6c97b578", GitTreeState:"", GoVersion:"go1.27.5", Compiler:"gc", Platform:"linux/amd64"}
+Server Version: &versionchecker.Version{Detected:"v1.22.0", Sources:map[string]string{"crdLabelVersion":"v1.22.0"}}
+
+## step 7 (06:00:03)
+$ cat <<EOF > test-resources.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cert-manager-test
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: test-selfsigned
+  namespace: cert-manager-test
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: selfsigned-cert
+  namespace: cert-manager-test
+spec:
+  dnsNames:
+    - example.com
+  secretName: selfsigned-cert-tls
+  issuerRef:
+    name: test-selfsigned
+EOF
+[exit 0]
+-> guide says: file written
+-> happened:   exit 0; 24 lines
+
+## step 8 (06:00:03)
+$ kubectl apply -f test-resources.yaml
+namespace/cert-manager-test created
+issuer.cert-manager.io/test-selfsigned created
+certificate.cert-manager.io/selfsigned-cert created
+[exit 0]
+-> guide says: namespace, issuer, certificate created
+-> happened:   exit 0
+
+## step 9 (06:00:04)
+$ kubectl describe certificate -n cert-manager-test
+Name:         selfsigned-cert
+Namespace:    cert-manager-test
+Labels:       <none>
+Annotations:  <none>
+API Version:  cert-manager.io/v1
+Kind:         Certificate
+Metadata:
+  Creation Timestamp:  2026-12-28T06:00:04Z
+  Generation:          1
+  Resource Version:    630
+  UID:                 c13c8fd3-291c-490f-b51f-7b6296defccc
+Spec:
+  Dns Names:
+    example.com
+  Issuer Ref:
+    Name:       test-selfsigned
+  Secret Name:  selfsigned-cert-tls
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-28T06:00:04Z
+    Message:               Issuing certificate as Secret does not exist
+    Observed Generation:   1
+    Reason:                DoesNotExist
+    Status:                False
+    Type:                  Ready
+    Last Transition Time:  2026-12-28T06:00:04Z
+    Message:               Issuing certificate as Secret does not exist
+    Observed Generation:   1
+    Reason:                DoesNotExist
+    Status:                True
+    Type:                  Issuing
+Events:
+  Type    Reason   Age   From                               Message
+  ----    ------   ----  ----                               -------
+  Normal  Issuing  0s    cert-manager-certificates-trigger  Issuing certificate as Secret does not exist
+[exit 0]
+certificate.cert-manager.io/selfsigned-cert condition met
+[ours] Ready after 0 s more
+
+## step 9b (06:00:04)
+$ kubectl describe certificate -n cert-manager-test
+Name:         selfsigned-cert
+Namespace:    cert-manager-test
+Labels:       <none>
+Annotations:  <none>
+API Version:  cert-manager.io/v1
+Kind:         Certificate
+Metadata:
+  Creation Timestamp:  2026-12-28T06:00:04Z
+  Generation:          1
+  Resource Version:    653
+  UID:                 c13c8fd3-291c-490f-b51f-7b6296defccc
+Spec:
+  Dns Names:
+    example.com
+  Issuer Ref:
+    Name:       test-selfsigned
+  Secret Name:  selfsigned-cert-tls
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-28T06:00:04Z
+    Message:               Certificate is up to date and has not expired
+    Observed Generation:   1
+    Reason:                Ready
+    Status:                True
+    Type:                  Ready
+  Not After:               2027-03-28T06:00:04Z
+  Not Before:              2026-12-28T06:00:04Z
+  Renewal Time:            2027-02-26T06:00:04Z
+  Revision:                1
+Events:
+  Type    Reason     Age   From                                       Message
+  ----    ------     ----  ----                                       -------
+  Normal  Issuing    0s    cert-manager-certificates-trigger          Issuing certificate as Secret does not exist
+  Normal  Generated  0s    cert-manager-certificates-key-manager      Stored new private key in temporary Secret resource "selfsigned-cert-gghwb"
+  Normal  Requested  0s    cert-manager-certificates-request-manager  Created new CertificateRequest resource "selfsigned-cert-1"
+  Normal  Issuing    0s    cert-manager-certificates-issuing          The certificate has been successfully issued
+[exit 0]
+-> guide says: Spec: Common Name: example.com; Status Ready True, Reason Ready, Message Certificate is up to date and has not expired; Event Normal CertIssued "Certificate issued successfully"
+-> happened:   common name line: 0; dns names:  example.com ; ready:  Message: Certificate is up to date and has not expired Reason: Ready Status: True ; events: Issuing Generated Requested Issuing 
+subject=
+issuer=
+X509v3 Subject Alternative Name: critical
+    DNS:example.com
+notBefore=Dec 28 06:00:04 2026 GMT
+notAfter=Mar 28 06:00:04 2027 GMT
+
+## step 10 (06:00:04)
+$ kubectl delete -f test-resources.yaml
+namespace "cert-manager-test" deleted
+issuer.cert-manager.io "test-selfsigned" deleted from cert-manager-test namespace
+certificate.cert-manager.io "selfsigned-cert" deleted from cert-manager-test namespace
+[exit 0]
+-> guide says: test resources deleted
+-> happened:   exit 0; namespace: Error from server (NotFound): namespaces "cert-manager-test" not found 
+
+## step 11 (06:00:09)
+$ kubectl get Issuers,ClusterIssuers,Certificates,CertificateRequests,Orders,Challenges --all-namespaces
+No resources found
+[exit 0]
+-> guide says: lists any cert-manager resources left (none expected after clean-up)
+-> happened:    No resources found 
+[ours] leases before uninstall:
+NAMESPACE         NAME                                      HOLDER                                                                          AGE
+kube-system       cert-manager-cainjector-leader-election   cert-manager-cainjector-74d67bf555-tdczt_47e43855-7b06-4e9d-9603-aba6ad9dc64a   16s
+kube-system       cert-manager-controller                   cert-manager-6788b4459b-psjws-external-cert-manager-controller                  14s
+[ours] running version for vX.Y.Z: v1.22.0
+
+## step 12 (06:00:09)
+$ kubectl delete -f https://github.com/cert-manager/cert-manager/releases/download/v1.22.0/cert-manager.yaml
+namespace "cert-manager" deleted
+customresourcedefinition.apiextensions.k8s.io "challenges.acme.cert-manager.io" deleted
+customresourcedefinition.apiextensions.k8s.io "orders.acme.cert-manager.io" deleted
+customresourcedefinition.apiextensions.k8s.io "certificaterequests.cert-manager.io" deleted
+customresourcedefinition.apiextensions.k8s.io "certificates.cert-manager.io" deleted
+customresourcedefinition.apiextensions.k8s.io "clusterissuers.cert-manager.io" deleted
+customresourcedefinition.apiextensions.k8s.io "issuers.cert-manager.io" deleted
+serviceaccount "cert-manager-cainjector" deleted from cert-manager namespace
+serviceaccount "cert-manager" deleted from cert-manager namespace
+serviceaccount "cert-manager-webhook" deleted from cert-manager namespace
+clusterrole.rbac.authorization.k8s.io "cert-manager-cainjector" deleted
+clusterrole.rbac.authorization.k8s.io "cert-manager-controller-issuers" deleted
+clusterrole.rbac.authorization.k8s.io "cert-manager-controller-clusterissuers" deleted
+clusterrole.rbac.authorization.k8s.io "cert-manager-controller-certificates" deleted
+clusterrole.rbac.authorization.k8s.io "cert-manager-controller-orders" deleted
+clusterrole.rbac.authorization.k8s.io "cert-manager-controller-challenges" deleted
+clusterrole.rbac.authorization.k8s.io "cert-manager-controller-ingress-shim" deleted
+clusterrole.rbac.authorization.k8s.io "cert-manager-cluster-view" deleted
+clusterrole.rbac.authorization.k8s.io "cert-manager-view" deleted
+clusterrole.rbac.authorization.k8s.io "cert-manager-edit" deleted
+clusterrole.rbac.authorization.k8s.io "cert-manager-controller-approve:cert-manager-io" deleted
+clusterrole.rbac.authorization.k8s.io "cert-manager-controller-certificatesigningrequests" deleted
+clusterrole.rbac.authorization.k8s.io "cert-manager-webhook:subjectaccessreviews" deleted
+clusterrolebinding.rbac.authorization.k8s.io "cert-manager-cainjector" deleted
+clusterrolebinding.rbac.authorization.k8s.io "cert-manager-controller-issuers" deleted
+clusterrolebinding.rbac.authorization.k8s.io "cert-manager-controller-clusterissuers" deleted
+clusterrolebinding.rbac.authorization.k8s.io "cert-manager-controller-certificates" deleted
+clusterrolebinding.rbac.authorization.k8s.io "cert-manager-controller-orders" deleted
+clusterrolebinding.rbac.authorization.k8s.io "cert-manager-controller-challenges" deleted
+clusterrolebinding.rbac.authorization.k8s.io "cert-manager-controller-ingress-shim" deleted
+clusterrolebinding.rbac.authorization.k8s.io "cert-manager-controller-approve:cert-manager-io" deleted
+clusterrolebinding.rbac.authorization.k8s.io "cert-manager-controller-certificatesigningrequests" deleted
+clusterrolebinding.rbac.authorization.k8s.io "cert-manager-webhook:subjectaccessreviews" deleted
+role.rbac.authorization.k8s.io "cert-manager-cainjector:leaderelection" deleted from kube-system namespace
+role.rbac.authorization.k8s.io "cert-manager:leaderelection" deleted from kube-system namespace
+role.rbac.authorization.k8s.io "cert-manager-webhook:dynamic-serving" deleted from cert-manager namespace
+rolebinding.rbac.authorization.k8s.io "cert-manager-cainjector:leaderelection" deleted from kube-system namespace
+rolebinding.rbac.authorization.k8s.io "cert-manager:leaderelection" deleted from kube-system namespace
+rolebinding.rbac.authorization.k8s.io "cert-manager-webhook:dynamic-serving" deleted from cert-manager namespace
+service "cert-manager-cainjector" deleted from cert-manager namespace
+service "cert-manager" deleted from cert-manager namespace
+service "cert-manager-webhook" deleted from cert-manager namespace
+deployment.apps "cert-manager-cainjector" deleted from cert-manager namespace
+deployment.apps "cert-manager" deleted from cert-manager namespace
+deployment.apps "cert-manager-webhook" deleted from cert-manager namespace
+mutatingwebhookconfiguration.admissionregistration.k8s.io "cert-manager-webhook" deleted
+validatingwebhookconfiguration.admissionregistration.k8s.io "cert-manager-webhook" deleted
+[exit 0]
+-> guide says: everything from the manifest removed, CRDs included
+-> happened:   47 deleted lines; 
+
+## step 13 (06:00:22)
+$ kubectl delete lease -n kube-system cert-manager-cainjector-leader-election cert-manager-controller
+lease.coordination.k8s.io "cert-manager-cainjector-leader-election" deleted from kube-system namespace
+lease.coordination.k8s.io "cert-manager-controller" deleted from kube-system namespace
+[exit 0]
+-> guide says: the two leader-election leases deleted
+-> happened:    lease.coordination.k8s.io "cert-manager-cainjector-leader-election" deleted from kube-system namespace lease.coordination.k8s.io "cert-manager-controller" deleted from kube-system namespace 
+
+[ours] what is left:
+namespace: Error from server (NotFound): namespaces "cert-manager" not found
+crds: 0
+webhooks: 0
+apiservice v1beta1.webhook.cert-manager.io: Error from server (NotFound): apiservices.apiregistration.k8s.io "v1beta1.webhook.cert-manager.io" not found
+leases: 0
+cluster roles/bindings: 0
+kube-system roles/bindings: 0
+-> guide says: nothing from cert-manager (the page: leases are not removed automatically, delete them by hand)
+-> happened:   namespace: Error from server (NotFound): namespaces "cert-manager" not found crds: 0 webhooks: 0 apiservice v1beta1.webhook.cert-manager.io: Error from server (NotFound): apiservices.apiregistration.k8s.io "v1beta1.webhook.cert-manager.io" not found leases: 0 cluster roles/bindings: 0 kube-system roles/bindings: 0 
+-> guide says: cmctl installed
+-> happened:   no brew on this runner, not tried
+Deleting cluster "kind" ...
+Deleted nodes: ["kind-control-plane"]
+
+===== steps
+step  command                                                                                                 exit  guide_says                                                                                                                                                                         what_happened
+1     kubectl apply -f .../releases/download/v1.22.0/cert-manager.yaml                                        0     CRDs, cert-manager, cainjector and webhook installed into namespace cert-manager                                                                                                   exit 0; 47 created lines, 6 CRDs; Warning: unrecognized format "int64" Warning: unrecognized format "int32" 
+2a    kubectl get pods --namespace cert-manager (right away)                                                  0     cert-manager, cert-manager-cainjector, cert-manager-webhook 1/1 Running (webhook may take longer)                                                                                  cert-manager 0/1 ContainerCreating cert-manager-cainjector 0/1 ContainerCreating cert-manager-webhook 0/1 ContainerCreating 
+3     OS=$(go env GOOS); ARCH=$(go env GOARCH); curl ... cmctl_${OS}_${ARCH}; chmod; sudo mv                  0     cmctl in /usr/local/bin                                                                                                                                                            exit 0; OS=linux ARCH=amd64; /usr/local/bin/cmctl; /usr/local/bin/cmctl: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=i3vQZTSXcn7VgzG
+4     cmctl help                                                                                              0     approve check completion convert create deny experimental help inspect renew status upgrade version                                                                                approve check completion convert create deny experimental help inspect renew status upgrade version 
+5     cmctl check api                                                                                         1     The cert-manager API is ready (when ready)                                                                                                                                          error: the cert-manager webhook deployment is not ready yet 
+6     cmctl check api --wait=2m                                                                               0     Not ready: ... lines, then The cert-manager API is ready                                                                                                                           after 10 s:  1 1 The cert-manager API is ready 
+2b    kubectl get pods --namespace cert-manager (after the wait)                                              0     three pods 1/1 Running                                                                                                                                                             cert-manager 1/1 Running cert-manager-cainjector 1/1 Running cert-manager-webhook 1/1 Running 
+7     cat <<EOF > test-resources.yaml ...                                                                     0     file written                                                                                                                                                                       exit 0; 24 lines
+8     kubectl apply -f test-resources.yaml                                                                    0     namespace, issuer, certificate created                                                                                                                                             exit 0
+9     kubectl describe certificate -n cert-manager-test                                                       0     Spec: Common Name: example.com; Status Ready True, Reason Ready, Message Certificate is up to date and has not expired; Event Normal CertIssued "Certificate issued successfully"  common name line: 0; dns names:  example.com ; ready:  Message: Certificate is up to date and has not expired Reason: Ready Status: True ; events: Issuing Generated Requested Issuing 
+10    kubectl delete -f test-resources.yaml                                                                   0     test resources deleted                                                                                                                                                             exit 0; namespace: Error from server (NotFound): namespaces "cert-manager-test" not found 
+11    kubectl get Issuers,ClusterIssuers,Certificates,CertificateRequests,Orders,Challenges --all-namespaces  0     lists any cert-manager resources left (none expected after clean-up)                                                                                                                No resources found 
+12    kubectl delete -f .../releases/download/vX.Y.Z/cert-manager.yaml (vX.Y.Z=v1.22.0)                       0     everything from the manifest removed, CRDs included                                                                                                                                47 deleted lines; 
+13    kubectl delete lease -n kube-system cert-manager-cainjector-leader-election cert-manager-controller     0     the two leader-election leases deleted                                                                                                                                              lease.coordination.k8s.io "cert-manager-cainjector-leader-election" deleted from kube-system namespace lease.coordination.k8s.io "cert-manager-controller" deleted from kube-system namespace 
+14    [ours] what is left after uninstall                                                                     0     nothing from cert-manager (the page: leases are not removed automatically, delete them by hand)                                                                                    namespace: Error from server (NotFound): namespaces "cert-manager" not found crds: 0 webhooks: 0 apiservice v1beta1.webhook.cert-manager.io: Error from server (NotFound): apiservices.apiregistration.k8s.io "v1beta1.webhook.cert-manager.io" not found leases: 0 cluster roles/bindings: 0 kube-system roles/bindings: 0 
+15    brew install cmctl                                                                                      -     cmctl installed                                                                                                                                                                    no brew on this runner, not tried
+run finished 2026-12-28T06:00:24Z

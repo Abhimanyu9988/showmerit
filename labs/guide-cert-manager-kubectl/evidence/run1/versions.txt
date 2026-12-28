@@ -1,0 +1,20 @@
+kind v0.30.0 go1.24.6 linux/amd64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+docker 29.4.2
+Ubuntu 26.04.1 LTS
+x86_64
+cpus 4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+go on PATH: /usr/bin/go
+go version go1.26.12 linux/amd64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.34.0
+Client Version: util.Version{GitVersion:"v2.7.0", GitCommit:"924cd4aa54c43871093f67d910fc7bdd6c97b578", GitTreeState:"", GoVersion:"go1.27.5", Compiler:"gc", Platform:"linux/amd64"}
+cert-manager=quay.io/jetstack/cert-manager-controller:v1.22.0
+cert-manager-cainjector=quay.io/jetstack/cert-manager-cainjector:v1.22.0
+cert-manager-webhook=quay.io/jetstack/cert-manager-webhook:v1.22.0
+Client Version: util.Version{GitVersion:"v2.7.0", GitCommit:"924cd4aa54c43871093f67d910fc7bdd6c97b578", GitTreeState:"", GoVersion:"go1.27.5", Compiler:"gc", Platform:"linux/amd64"}
+Server Version: &versionchecker.Version{Detected:"v1.22.0", Sources:map[string]string{"crdLabelVersion":"v1.22.0"}}

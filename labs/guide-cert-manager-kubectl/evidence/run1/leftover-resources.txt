@@ -1,0 +1,5 @@
+
+## step 11 (06:00:20)
+$ kubectl get Issuers,ClusterIssuers,Certificates,CertificateRequests,Orders,Challenges --all-namespaces
+No resources found
+[exit 0]

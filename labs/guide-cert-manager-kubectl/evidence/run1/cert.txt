@@ -1,0 +1,6 @@
+subject=
+issuer=
+X509v3 Subject Alternative Name: critical
+    DNS:example.com
+notBefore=Dec 28 06:00:14 2026 GMT
+notAfter=Mar 28 06:00:14 2027 GMT

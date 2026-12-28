@@ -1,0 +1,5 @@
+
+## step 5 (05:59:58)
+$ cmctl check api
+error: the cert-manager webhook deployment is not ready yet
+[exit 1]

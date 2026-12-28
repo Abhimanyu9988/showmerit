@@ -1,0 +1,3 @@
+NAMESPACE         NAME                                      HOLDER                                                                          AGE
+kube-system       cert-manager-cainjector-leader-election   cert-manager-cainjector-74d67bf555-tdczt_47e43855-7b06-4e9d-9603-aba6ad9dc64a   16s
+kube-system       cert-manager-controller                   cert-manager-6788b4459b-psjws-external-cert-manager-controller                  14s

@@ -1,0 +1,39 @@
+
+## step 9 (06:00:14)
+$ kubectl describe certificate -n cert-manager-test
+Name:         selfsigned-cert
+Namespace:    cert-manager-test
+Labels:       <none>
+Annotations:  <none>
+API Version:  cert-manager.io/v1
+Kind:         Certificate
+Metadata:
+  Creation Timestamp:  2026-12-28T06:00:14Z
+  Generation:          1
+  Resource Version:    681
+  UID:                 76b6585f-9560-4bf5-bff5-8c366d233d37
+Spec:
+  Dns Names:
+    example.com
+  Issuer Ref:
+    Name:       test-selfsigned
+  Secret Name:  selfsigned-cert-tls
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-28T06:00:14Z
+    Message:               Issuing certificate as Secret does not exist
+    Observed Generation:   1
+    Reason:                DoesNotExist
+    Status:                True
+    Type:                  Issuing
+    Last Transition Time:  2026-12-28T06:00:14Z
+    Message:               Issuing certificate as Secret does not exist
+    Observed Generation:   1
+    Reason:                DoesNotExist
+    Status:                False
+    Type:                  Ready
+Events:
+  Type    Reason   Age   From                               Message
+  ----    ------   ----  ----                               -------
+  Normal  Issuing  0s    cert-manager-certificates-trigger  Issuing certificate as Secret does not exist
+[exit 0]

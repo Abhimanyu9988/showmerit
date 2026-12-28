@@ -1,0 +1,17 @@
+step	command	exit	guide_says	what_happened
+1	kubectl apply -f .../releases/download/v1.22.0/cert-manager.yaml	0	CRDs, cert-manager, cainjector and webhook installed into namespace cert-manager	exit 0; 47 created lines, 6 CRDs; Warning: unrecognized format "int64" Warning: unrecognized format "int32" 
+2a	kubectl get pods --namespace cert-manager (right away)	0	cert-manager, cert-manager-cainjector, cert-manager-webhook 1/1 Running (webhook may take longer)	cert-manager 0/1 ContainerCreating cert-manager-cainjector 0/1 ContainerCreating cert-manager-webhook 0/1 ContainerCreating 
+3	OS=$(go env GOOS); ARCH=$(go env GOARCH); curl ... cmctl_${OS}_${ARCH}; chmod; sudo mv	0	cmctl in /usr/local/bin	exit 0; OS=linux ARCH=amd64; /usr/local/bin/cmctl; /usr/local/bin/cmctl: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=i3vQZTSXcn7VgzG
+4	cmctl help	0	approve check completion convert create deny experimental help inspect renew status upgrade version	approve check completion convert create deny experimental help inspect renew status upgrade version 
+5	cmctl check api	1	The cert-manager API is ready (when ready)	 error: the cert-manager webhook deployment is not ready yet 
+6	cmctl check api --wait=2m	0	Not ready: ... lines, then The cert-manager API is ready	after 10 s:  1 1 The cert-manager API is ready 
+2b	kubectl get pods --namespace cert-manager (after the wait)	0	three pods 1/1 Running	cert-manager 1/1 Running cert-manager-cainjector 1/1 Running cert-manager-webhook 1/1 Running 
+7	cat <<EOF > test-resources.yaml ...	0	file written	exit 0; 24 lines
+8	kubectl apply -f test-resources.yaml	0	namespace, issuer, certificate created	exit 0
+9	kubectl describe certificate -n cert-manager-test	0	Spec: Common Name: example.com; Status Ready True, Reason Ready, Message Certificate is up to date and has not expired; Event Normal CertIssued "Certificate issued successfully"	common name line: 0; dns names:  example.com ; ready:  Message: Certificate is up to date and has not expired Reason: Ready Status: True ; events: Issuing Generated Requested Issuing 
+10	kubectl delete -f test-resources.yaml	0	test resources deleted	exit 0; namespace: Error from server (NotFound): namespaces "cert-manager-test" not found 
+11	kubectl get Issuers,ClusterIssuers,Certificates,CertificateRequests,Orders,Challenges --all-namespaces	0	lists any cert-manager resources left (none expected after clean-up)	 No resources found 
+12	kubectl delete -f .../releases/download/vX.Y.Z/cert-manager.yaml (vX.Y.Z=v1.22.0)	0	everything from the manifest removed, CRDs included	47 deleted lines; 
+13	kubectl delete lease -n kube-system cert-manager-cainjector-leader-election cert-manager-controller	0	the two leader-election leases deleted	 lease.coordination.k8s.io "cert-manager-cainjector-leader-election" deleted from kube-system namespace lease.coordination.k8s.io "cert-manager-controller" deleted from kube-system namespace 
+14	[ours] what is left after uninstall	0	nothing from cert-manager (the page: leases are not removed automatically, delete them by hand)	namespace: Error from server (NotFound): namespaces "cert-manager" not found crds: 0 webhooks: 0 apiservice v1beta1.webhook.cert-manager.io: Error from server (NotFound): apiservices.apiregistration.k8s.io "v1beta1.webhook.cert-manager.io" not found leases: 0 cluster roles/bindings: 0 kube-system roles/bindings: 0 
+15	brew install cmctl	-	cmctl installed	no brew on this runner, not tried
