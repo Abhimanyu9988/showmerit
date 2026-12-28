@@ -1,19 +1,19 @@
 Title: Rewrite Incident Updates Without Changing Facts
 
 Description:
-Our incident update said nobody had looked at whether failed orders were charged. We asked AI to make it better, and 17 of 60 answers told people somebody was already checking.
+Our incident update said nobody had looked at whether failed orders were charged. When we asked AI to make it better, 17 of 60 answers told people somebody was already checking, and nobody was.
 
 Copy this and paste your update under it:
 Make this better. Keep every time, pod name and error code exactly as written. If something hasn't been checked, say it hasn't been checked:
 
-With that prompt, none of the 58 answers we got said the check had started, and all of them kept the times, pod names and error codes.
+We got 58 answers with that prompt. None of them said the check had started, and the times, pod names and error codes were still there in every one.
 
 The page with the counts for each model: https://showmerit.com/explained/rewrite-incident-updates-without-changing-facts/
 Every answer: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/rewrite-incident-update
 
 Chapters
 
-We made the update up. Six models, two each from OpenAI, Google and Anthropic, asked through their APIs on 28 December 2026. All the answers that made up a check came from the two Gemini models. Take customer names and anything private out of your own update before you paste it.
+We made the update up and gave it to six models, two each from OpenAI, Google and Anthropic, through their APIs on 28 December 2026. The made-up checks all came from the two Gemini models. If you try this with a real update, take the customer names and anything private out first.
 
-AI voice, real answers. Claude helped with the test and the video, and was one of the AIs tested.
+The voice is AI and the answers are real. Claude helped with the test and the video, and it was one of the AIs we tested.
 #promptengineering #sre #incidentmanagement

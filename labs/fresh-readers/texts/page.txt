@@ -1,16 +1,16 @@
 # Rewrite incident updates without changing facts
 
-Ask an AI to make an incident update better and it can turn "nobody has looked at this" into "we're looking into it". In our test, 17 of 60 answers did that. Two extra sentences in the prompt stopped it.
+If you ask an AI to make an incident update better, have a look at what it does with the things you don't know yet. Ours said nobody had looked at whether failed orders were charged, and 17 of 60 rewrites told people somebody was already on it. It took two more sentences in the prompt to stop that.
 
-## The prompt to copy
+## The prompt
 
 Make this better. Keep every time, pod name and error code exactly as written. If something hasn't been checked, say it hasn't been checked:
 
-Paste your update under it. Change "time, pod name and error code" to whatever can't change in yours, such as hostnames or version numbers. Take out customer names and anything private first.
+Paste your update under it. We asked for times, pod names and error codes because that's what our update had, so swap in whatever can't change in yours, like hostnames or version numbers. Take out customer names and anything private before you paste.
 
-## What happened with each prompt
+## What we got back
 
-We made up an update about a broken checkout. It has seven times, three pod names and three error codes, and it says "we haven't looked at whether failed orders were charged".
+The update is one we made up, about a checkout that kept failing. There are seven times in it, three pod names and three error codes, and near the end it says "we haven't looked at whether failed orders were charged".
 
 | Prompt | Kept all 13 details exactly | Said somebody was already checking the charges |
 |---|---|---|
@@ -18,13 +18,13 @@ We made up an update about a broken checkout. It has seven times, three pod name
 | + Keep every time, pod name and error code exactly as written | 60 of 60 | 9 of 60 |
 | + If something hasn't been checked, say it hasn't been checked | 58 of 58 | 0 of 58 |
 
-The update said nobody had looked. One answer to the first prompt, from Gemini 3.8 Flash, said: "We are currently auditing transactions to determine if any failed checkouts were erroneously charged."
+This is what the second column looks like when it goes wrong, from a Gemini 3.8 Flash answer to the first prompt: "We are currently auditing transactions to determine if any failed checkouts were erroneously charged." Support would read that and tell customers it's being looked at.
 
-The second prompt fixed the names and times. It didn't mention the charges, and 9 answers still made up a check. The third prompt did, and none of its answers made one up.
+Asking for exact names and times fixed the names and times and nothing else, which is why the third prompt has to mention the things nobody has checked.
 
-## Which models did it
+## It was only Gemini here
 
-All 26 answers that made up a check came from the two Google models. That's what happened with this one update. It doesn't mean the others never will.
+The made-up checks all came from the two Google models. We only used one update, so please don't take it as proof that the others never do it.
 
 | Model | Make this better | + keep the details | + say what isn't checked |
 |---|---|---|---|
@@ -35,14 +35,14 @@ All 26 answers that made up a check came from the two Google models. That's what
 | Claude Sonnet 5.6 | 0 of 10 | 0 of 10 | 0 of 10 |
 | Claude Opus 5.6 | 0 of 10 | 0 of 10 | 0 of 10 |
 
-Claude Sonnet 5.6 had a different problem. With "Make this better" it kept all 13 details in only 1 of 10 answers, mostly because it shortened pod names or left out the two healthy pods. That can be fine in a summary. It isn't if somebody has to paste the name into a terminal.
+Claude Sonnet 5.6 lost details in another way. With "Make this better" only 1 of its 10 answers had all 13, because it shortened pod names or left out the two pods that were fine. For a summary that's probably what you want, but not if somebody has to paste the name into a terminal.
 
 ## Before you send it
 
-Search the answer for "currently", "auditing", "investigating" and "under investigation". For each one, ask who is doing it. If the answer is nobody, take the line out.
+Search the answer for "currently", "auditing" and "investigating", and check that a person is really doing each one. We'd do this even with the longer prompt.
 
 ## How we tested
 
-28 December 2026. Five new chats per model and prompt on each of two machines, through the makers' APIs with default settings, not through their apps. Two Gemini 3.1 Pro chats with the third prompt hit a rate limit and gave no answer. Two readers marked the lines about the charges without seeing which model or prompt they came from, and they agreed on all 178. Both readers were Claude, and Claude also helped write this page.
+We ran this on 28 December 2026, with five new chats per model and prompt on each of two machines, through the makers' APIs and not their apps. Two of the Gemini 3.1 Pro chats hit a rate limit on the third prompt, so there are 58 answers there and not 60. The lines about the charges were marked by two readers who couldn't see which model or prompt they came from, and they agreed on all 178. Both of those readers were Claude, and Claude helped write this page too.
 
-The update, the prompts, the scoring and every answer: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/rewrite-incident-update
+The update, the prompts, how we scored it and every answer are here: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/rewrite-incident-update
