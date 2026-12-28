@@ -1,11 +1,6 @@
 Three things looked done in our tests and needed one more check.
 
-An AI answer closed its code block neatly, then broke off mid-word.
-Why? It hit our length limit.
+One AI answer stopped mid-word because of a length limit we'd set. Another, drafting an incident update, asked customers to order again and mentioned elsewhere that our made-up notes never said if anyone was charged.
 
-Check what's running in four Postgres operators, newest charts, and three still start PgBouncer without this month's security fixes.
-
-From our made-up incident notes, an AI wrote "please try your order again" for customers. Were they charged? The notes never said. The AI flagged that elsewhere.
-
-What did your team last call done that wasn't?
+The third is worth checking in your cluster. We installed four Postgres operators from their newest Helm charts, and this morning three still started a PgBouncer without this month's security fixes. The charts didn't tell us that. Running pgbouncer --version inside the pod did, and you want 1.26.2.
 
