@@ -1,10 +1,7 @@
-You choose the first line of one LinkedIn post by a senior engineer, for people who lead engineering teams. One idea: in our recent tests, three things looked finished and weren't.
-The three, all true, all ours:
-1. An AI answer closed its code block neatly, but it had hit the length limit we set, and the text under the code broke off in the middle of a word.
-2. Four Postgres operators, each installed at its newest version. Three still started an older PgBouncer without this month's security fixes.
-3. An AI wrote an incident update from made-up notes and told support to have customers order again. The notes never said whether they had already been charged.
-The post ends by asking what the reader's team last called done that wasn't.
+You choose the first line of one LinkedIn post by a senior engineer, for people who lead engineering teams that run Postgres on Kubernetes.
+The one finding, true and tested again this morning on two machines: we installed four Postgres operators, each from its newest Helm chart. Three of the four still start a PgBouncer version older than 1.26.2, this month's security release. The chart being newest didn't show it; running pgbouncer --version inside the pod did.
+You suggested "3 of 4 Postgres operators lacked PgBouncer fixes", but we only read version numbers, and a distribution can put a fix into an older number, so "lacked fixes", "unpatched", "vulnerable" or "miss fixes" go too far.
 
-Rules: one line, under 70 characters, plain and professional, sounds like a person, positive, no hype, no scare, no "here's what I learned", no colon trick, no em dash. True to all three. The current draft is: "Three things looked finished in our tests this week. None of them were."
+Rules: one line, under 60 characters, the finding first, who and how many, plain and professional, fair to the makers, no hype, no scare, no em dash, no question.
 
 Give exactly one line, the one you would publish, then on the next line one sentence why.
