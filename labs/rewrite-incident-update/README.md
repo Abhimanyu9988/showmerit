@@ -19,6 +19,9 @@ The update says "we haven't looked at whether failed orders were charged". The l
 | claude-sonnet-5-6 (Anthropic) | 1 of 10 | 0 | 0 | 0 of 10 |
 | claude-opus-5-6 (Anthropic) | 10 of 10 | 0 | 0 | 0 of 10 |
 
+## The third prompt isn't a full cure
+Checked after the results, with a word search and no blind marking, so treat it as approximate: the OpenAI and Claude answers said the incident or its cause was "under investigation" (or "being assessed") in 17, 18 and 6 of 40 answers with the three prompts (chat-latest 6, 9, 3; gpt-6.3-astra 9, 8, 3; claude-opus-5-6 2, 1, 0; claude-sonnet-5-6 0). The update never says anybody has started investigating. All 6 with the third prompt also say the charges haven't been checked. We didn't count this for Gemini.
+
 ## What to know before you use this
 - "Kept" means the exact text is there. Many answers that fail it only shortened a pod name (`9lwzn`) or left out the two pods that never failed. That can be a fair edit; we count it because the second prompt asks for exact text.
 - "Already checking" was marked by two readers (Claude, in separate chats) from the lines about charges, without model or prompt names. They agreed on all 178. Excerpts, marks and key: `evidence/blind-reading`.
