@@ -20,7 +20,7 @@ The update is one we made up, about a checkout that kept failing. There are seve
 
 This is what the second column looks like when it goes wrong, from a Gemini 3.8 Flash answer to the first prompt: "We are currently auditing transactions to determine if any failed checkouts were erroneously charged." Support would read that and tell customers it's being looked at.
 
-Asking for exact names and times fixed the names and times and nothing else, which is why the third prompt has to mention the things nobody has checked.
+Asking for exact names and times fixed those. There were fewer made-up checks too, 9 where there had been 17, but they only stopped once the prompt mentioned the things nobody has checked.
 
 ## It was only Gemini here
 
