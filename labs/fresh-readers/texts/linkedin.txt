@@ -1,6 +1,6 @@
 Three things looked done in our tests and needed one more check.
 
-We'd set a length limit on an AI answer and it stopped mid-word. Given made-up incident notes, AI asked customers to order again, though elsewhere it said the notes never mentioned if anyone was charged.
+We'd set a length limit on an AI answer, and under a code block that looked finished it stopped mid-word. Given made-up incident notes, an AI drafted a line telling customers to order again, though elsewhere it said the notes never mentioned if anyone was charged.
 
-If you run Postgres on Kubernetes, look at PgBouncer, which handles database connections. This morning three of four Postgres operators started it without this month's security fixes, and because their newest Helm charts didn't tell us, we ran pgbouncer --version inside the pod, where yours should say 1.26.2.
+If you run Postgres on Kubernetes, look at PgBouncer, which handles database connections. This morning three of the four Postgres operators we tested still started it without this month's security fixes. Their newest Helm charts didn't tell us, so we ran pgbouncer --version inside the pod. The fixes are in 1.26.2.
 
