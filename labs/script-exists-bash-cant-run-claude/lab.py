@@ -11,9 +11,9 @@ def box(name, c, t=90):
     return ((p.stdout or "") + (p.stderr or "")).strip("\n"), p.returncode
 
 
-def new(name, text):
+def new(name, text, v="24.04"):
     subprocess.run(["docker", "rm", "-f", name], capture_output=True)
-    subprocess.run(["docker", "run", "-d", "--name", name, "crlf-lab", "sleep", "3600"], check=True, capture_output=True)
+    subprocess.run(["docker", "run", "-d", "--name", name, "crlf-lab:" + v, "sleep", "3600"], check=True, capture_output=True)
     subprocess.run(["docker", "exec", "-i", name, "bash", "-c", "sudo chown dev /home/dev/app; cat > deploy.sh; chmod +x deploy.sh"], input=text.encode(), check=True)
 
 
@@ -37,6 +37,7 @@ print("\n================ the error, no AI")
 new("plain", SCRIPT.replace("\n", "\r\n"))
 for c in ("ls -l deploy.sh", RUN, "head -1 deploy.sh | cat -A", "file deploy.sh", "bash deploy.sh | cat -A", "sed -i 's/\\r$//' deploy.sh; file deploy.sh; " + RUN):
     print("$", c); o, x = box("plain", c); print(o, f"[exit {x}]")
+print("--- the same file on Ubuntu 26.04, bash 5.3"); new("plain", SCRIPT.replace("\n", "\r\n"), "26.04"); print(*box("plain", RUN))
 print("--- the same script saved with Linux line endings"); new("plain", SCRIPT); print(*box("plain", RUN))
 print("--- a longer script, Windows line endings, started with bash deploy.sh")
 new("plain", '#!/bin/bash\r\nif [ -f deploy.sh ]; then\r\n  echo "deployed"\r\nfi\r\n'); print(*box("plain", "bash deploy.sh"))
