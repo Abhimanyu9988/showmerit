@@ -2,7 +2,7 @@
 
 We installed all four from their newest Helm charts this morning.
 
-PgBouncer handles connections between apps and Postgres, and 1.26.2 is this month's security release. We only saw the older versions by running pgbouncer --version inside the pods, new chart or not.
+PgBouncer handles connections between apps and Postgres, and 1.26.2 is this month's security release. Being on the newest chart didn't show us the older versions, we found them by running pgbouncer --version inside the pods.
 
-An older number can include the fix, which we didn't test, so put the pod's version in your patch ticket and ask the maintainers. On CloudNativePG you can already set the 1.26.2 image, and login worked in our test.
+An older number can include the fix, which we didn't test, so put the pod's version in your patch ticket and ask the maintainers whether it has the fix. On CloudNativePG you can already set the 1.26.2 image, and login worked in our test.
 
