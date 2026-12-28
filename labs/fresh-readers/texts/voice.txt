@@ -1,7 +1,7 @@
-Bash won't run this script, and it's right there. Required file not found.
-We broke it on purpose, and Claude gave us one command.
-Test one. Yep, it ran. Windows line endings left a hidden character on line one.
-So Linux wanted a bash with that in its name.
-Test two. Same error, but now that command didn't help.
-Line one wanted a bash we don't have here, so Claude changed it and it ran.
-We did that ten times, and it never ran till Claude saw line one.
+This script's right there, and bash says required file not found.
+We broke it on purpose to see what Claude would say, and got one command.
+Test one. That runs. Windows line endings left a carriage return at the end of line one,
+and Linux takes that as part of the path, which we don't have.
+Test two. Same error, so same command, and it didn't do anything.
+This time the path was wrong. We pasted in line one, Claude changed it, and it ran.
+In ten chats, the first command never fixed that one.
