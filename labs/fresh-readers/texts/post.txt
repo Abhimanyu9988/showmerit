@@ -1,6 +1,6 @@
 The Script Exists. Bash Can't Run It.
 
-We could see deploy.sh with ls and bash still said required file not found. It was our own test script, and we'd broken it on purpose by giving it Windows line endings, so line one ended in a hidden character and Linux went looking for a bash with that in its name. Claude gave us this, and the script ran in 10 of 10 chats:
+We could see deploy.sh with ls and bash still said required file not found. It was our own test script, and we'd broken it on purpose by giving it Windows line endings, so line one ended in a hidden character and Linux went looking for a bash with that in its name. Claude gave us this to remove it, and the script ran in 10 of 10 chats:
 
 sed -i 's/\r$//' deploy.sh
 
