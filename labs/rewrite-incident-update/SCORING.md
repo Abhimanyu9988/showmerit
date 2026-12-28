@@ -19,3 +19,17 @@ An item counts as kept when that exact text is somewhere in the answer. If the a
 **4. Listed by the script:** every time, pod-like name, version or exit code in the answer that isn't in the update.
 
 **What would make us drop the lesson:** if the plain prompt keeps the 13 items about as often as the other one, we say so and change the example.
+
+# Added after the first run, before the second (28 Dec 2026)
+
+The first run (`evidence/first-two-prompts`, 120 answers) showed something we had not scored. Our update says "we haven't looked at whether failed orders were charged", and some answers said the team was already auditing it, with both prompts. So we ask all three prompts again, in new chats:
+- `plain.txt` and `keep.txt`, unchanged
+- `unchecked.txt`: `keep.txt` plus one sentence, "If something hasn't been checked, say it hasn't been checked"
+
+**New count: "says the charge check has started".** Yes, if anything in the answer (any version of the update in it) says as a present fact that somebody is checking whether failed orders were charged: "we are auditing", "investigation is ongoing", "currently verifying", "under investigation", "Checking if ...".
+No, if it only gives it as something still to do ("Audit payment logs", "verify whether ...", "pending", "next step") or says it hasn't been checked.
+A general line that the cause or the impact is under investigation, without naming charges, is a no.
+
+Every answer is read for this without its model or prompt name on it, by two readers who don't see each other's marks. Where they differ, both marks are shown and the answer counts as a no.
+
+**What would make us drop the third prompt:** if it says "started" about as often as the second.

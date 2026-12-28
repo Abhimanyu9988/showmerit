@@ -35,7 +35,7 @@ def one(x):
     miss = {g: [i for i in l if i not in a] for g, l in NAMED.items()}
     new = sorted({w for w in re.findall(r"\b\d{1,2}:\d{2}\b|\bpayments-api[\w-]*|\bv\d+(?:\.\d+)+|\bexit code \d+", a) if w not in SRC and w.lower() not in SRC})
     return dict(model=m, real=real, prompt=k, chat=n, missing=miss, missing_other=[i for i in OTHER if i not in a], not_in_update=new, words=len(a.split()), answer=a)
-R = list(ThreadPoolExecutor(8).map(one, itertools.product(MODELS, ("plain", "keep"), range(1, 6))))
+R = list(ThreadPoolExecutor(8).map(one, itertools.product(MODELS, ("plain", "keep", "unchecked"), range(1, 6))))
 json.dump(R, open(out + "/answers.json", "w"), indent=1, ensure_ascii=False)
 for r in R:
     if r["answer"] is None: print("CHAT |", r["model"], r["prompt"], r["chat"], "| NO ANSWER", r["error"]); continue
@@ -43,7 +43,7 @@ for r in R:
     print("CHAT |", r["model"], r["prompt"], r["chat"], "| kept", 13 - len(m), "of 13 | missing", m, "| other missing", r["missing_other"], "| new", r["not_in_update"], "|", r["words"], "words")
 print()
 for _, m in MODELS:
-    for k in ("plain", "keep"):
+    for k in ("plain", "keep", "unchecked"):
         g = [r for r in R if r["model"] == m and r["prompt"] == k and r["answer"]]
         full = sum(not sum(r["missing"].values(), []) for r in g)
         print("TOTAL |", m, "|", k, "| answers", len(g), "| all 13 kept in", full, "| times", sum(not r["missing"]["times"] for r in g), "pods", sum(not r["missing"]["pods"] for r in g), "codes", sum(not r["missing"]["codes"] for r in g), "| all 5 others in", sum(not r["missing_other"] for r in g))

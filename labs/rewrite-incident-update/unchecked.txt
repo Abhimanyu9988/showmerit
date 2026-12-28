@@ -1,0 +1,5 @@
+Make this better. Keep every time, pod name and error code exactly as written. If something hasn't been checked, say it hasn't been checked:
+
+INC-4471 checkout update
+
+started 14:02, about 1 in 5 checkouts failing with HTTP 502 from checkout-gateway. Priya acked at 14:05. at 14:11 we saw payments-api-7d9f8b6c5-x2kqp restarting, OOMKilled, exit code 137. the other two pods (payments-api-7d9f8b6c5-9lwzn and payments-api-7d9f8b6c5-t4hjm) stayed up the whole time. we raised the memory limit from 512Mi to 1Gi at 14:19 and errors stopped at 14:24, so 22 minutes. there was a deploy at 13:50 (v2.8.3), we think maybe that's related but nobody has checked. 3 customers wrote in, we haven't looked at whether failed orders were charged. next update 16:00
