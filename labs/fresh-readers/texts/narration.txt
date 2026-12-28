@@ -1,0 +1,23 @@
+Your incident update says nobody has looked at whether failed orders were charged.
+You ask an AI to make it better, and it comes back with, we are currently auditing transactions.
+Nobody was auditing anything. And that's the version everyone is about to read.
+It took two more sentences in the prompt to stop it.
+Here's the update. We made it up, but you've typed one like it. Checkout is failing, one of the payments pods keeps getting killed, somebody raises the memory limit, and the errors stop.
+Then there's what nobody knows yet. Did the deploy cause it, and were the failed orders charged?
+We gave it to six models, two each from OpenAI, Google and Anthropic. Ten new chats per model for every prompt.
+First prompt. Make this better. That's all of it.
+It does look nicer. But this Gemini answer cut the failing pod's name down to the last few characters, and it never names the other two.
+We listed thirteen things that shouldn't change. The times, the full pod names and the error codes. 29 of 60 answers kept them all.
+And here's the line about the charges. 17 of the 60 told people somebody was already checking.
+So the second prompt says, keep every time, pod name and error code exactly as written.
+That did what we asked. 60 out of 60 kept all thirteen.
+But look at this one. Every pod name is there, and it still says they're investigating the charges. 9 of the 60 did something like that.
+We'd told it what to keep. We hadn't told it that not knowing is part of the update too.
+Third prompt, one more sentence. If something hasn't been checked, say it hasn't been checked.
+Now it says this. It has not been checked whether the failed orders were actually charged.
+We got 58 answers with that one, because two hit a rate limit. None of them said the check had started, and they all kept the thirteen.
+Here's the whole prompt. Swap in whatever can't change in your update, like version numbers or hostnames.
+And before you send it, look for words like currently, auditing and investigating. If nobody's doing that, take it out.
+In our test, every answer that made up a check came from the two Gemini models. The OpenAI and Claude models didn't do it here. That's one update on one day, so I wouldn't count on it.
+All the answers are linked below. And if your real update has customer names in it, take them out before you paste it.
+The voice is AI. The answers are real. Claude helped make this, and it was one of the AIs we tested.

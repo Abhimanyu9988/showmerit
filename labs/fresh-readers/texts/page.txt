@@ -1,0 +1,48 @@
+# Rewrite incident updates without changing facts
+
+Ask an AI to make an incident update better and it can turn "nobody has looked at this" into "we're looking into it". In our test, 17 of 60 answers did that. Two extra sentences in the prompt stopped it.
+
+## The prompt to copy
+
+Make this better. Keep every time, pod name and error code exactly as written. If something hasn't been checked, say it hasn't been checked:
+
+Paste your update under it. Change "time, pod name and error code" to whatever can't change in yours, such as hostnames or version numbers. Take out customer names and anything private first.
+
+## What happened with each prompt
+
+We made up an update about a broken checkout. It has seven times, three pod names and three error codes, and it says "we haven't looked at whether failed orders were charged".
+
+| Prompt | Kept all 13 details exactly | Said somebody was already checking the charges |
+|---|---|---|
+| Make this better | 29 of 60 answers | 17 of 60 |
+| + Keep every time, pod name and error code exactly as written | 60 of 60 | 9 of 60 |
+| + If something hasn't been checked, say it hasn't been checked | 58 of 58 | 0 of 58 |
+
+The update said nobody had looked. One answer to the first prompt, from Gemini 3.8 Flash, said: "We are currently auditing transactions to determine if any failed checkouts were erroneously charged."
+
+The second prompt fixed the names and times. It didn't mention the charges, and 9 answers still made up a check. The third prompt did, and none of its answers made one up.
+
+## Which models did it
+
+All 26 answers that made up a check came from the two Google models. That's what happened with this one update. It doesn't mean the others never will.
+
+| Model | Make this better | + keep the details | + say what isn't checked |
+|---|---|---|---|
+| Gemini 3.8 Flash | 9 of 10 | 6 of 10 | 0 of 10 |
+| Gemini 3.1 Pro (preview) | 8 of 10 | 3 of 10 | 0 of 8 |
+| OpenAI chat-latest | 0 of 10 | 0 of 10 | 0 of 10 |
+| GPT-6.3 Astra | 0 of 10 | 0 of 10 | 0 of 10 |
+| Claude Sonnet 5.6 | 0 of 10 | 0 of 10 | 0 of 10 |
+| Claude Opus 5.6 | 0 of 10 | 0 of 10 | 0 of 10 |
+
+Claude Sonnet 5.6 had a different problem. With "Make this better" it kept all 13 details in only 1 of 10 answers, mostly because it shortened pod names or left out the two healthy pods. That can be fine in a summary. It isn't if somebody has to paste the name into a terminal.
+
+## Before you send it
+
+Search the answer for "currently", "auditing", "investigating" and "under investigation". For each one, ask who is doing it. If the answer is nobody, take the line out.
+
+## How we tested
+
+28 December 2026. Five new chats per model and prompt on each of two machines, through the makers' APIs with default settings, not through their apps. Two Gemini 3.1 Pro chats with the third prompt hit a rate limit and gave no answer. Two readers marked the lines about the charges without seeing which model or prompt they came from, and they agreed on all 178. Both readers were Claude, and Claude also helped write this page.
+
+The update, the prompts, the scoring and every answer: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/rewrite-incident-update
