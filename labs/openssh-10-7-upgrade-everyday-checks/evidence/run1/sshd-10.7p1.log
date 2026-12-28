@@ -1,0 +1,33 @@
+Server listening on 127.0.0.1 port 2207.
+Accepted publickey for lab from 127.0.0.1 port 39988 ssh2: ED25519 SHA256:kDbGTHrwFgncxlKtAeTwPhgO7sCCYNLMtxterl6H9y8
+Received disconnect from 127.0.0.1 port 39988:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 39988
+Accepted publickey for lab from 127.0.0.1 port 39990 ssh2: ED25519 SHA256:kDbGTHrwFgncxlKtAeTwPhgO7sCCYNLMtxterl6H9y8
+Received disconnect from 127.0.0.1 port 39990:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 39990
+Accepted publickey for lab from 127.0.0.1 port 40000 ssh2: ED25519 SHA256:kDbGTHrwFgncxlKtAeTwPhgO7sCCYNLMtxterl6H9y8
+Received disconnect from 127.0.0.1 port 40000:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 40000
+Accepted publickey for lab from 127.0.0.1 port 40002 ssh2: ED25519 SHA256:kDbGTHrwFgncxlKtAeTwPhgO7sCCYNLMtxterl6H9y8
+Received disconnect from 127.0.0.1 port 40002:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 40002
+Accepted publickey for lab from 127.0.0.1 port 40012 ssh2: ED25519 SHA256:kDbGTHrwFgncxlKtAeTwPhgO7sCCYNLMtxterl6H9y8
+Received disconnect from 127.0.0.1 port 40012:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 40012
+Accepted publickey for lab from 127.0.0.1 port 40020 ssh2: ED25519 SHA256:kDbGTHrwFgncxlKtAeTwPhgO7sCCYNLMtxterl6H9y8
+Received disconnect from 127.0.0.1 port 40020:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 40020
+Accepted publickey for lab from 127.0.0.1 port 40036 ssh2: ED25519 SHA256:kDbGTHrwFgncxlKtAeTwPhgO7sCCYNLMtxterl6H9y8
+Received disconnect from 127.0.0.1 port 40036:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 40036
+Connection closed by 127.0.0.1 port 40046 [preauth]
+Connection closed by 127.0.0.1 port 40054 [preauth]
+Connection closed by 127.0.0.1 port 40066 [preauth]
+Connection closed by 127.0.0.1 port 40086 [preauth]
+Unable to negotiate with 127.0.0.1 port 40078: no matching host key type found. Their offer: sk-ecdsa-sha2-nistp256@openssh.com [preauth]
+Connection closed by 127.0.0.1 port 40098 [preauth]
+Connection closed by 127.0.0.1 port 40090 [preauth]
+Connection closed by 127.0.0.1 port 40094 [preauth]
+Accepted publickey for lab from 127.0.0.1 port 40100 ssh2: ED25519 SHA256:1u7r7ewFsjP3L9hI5Yvg3L6xPoIJ9hWZ0PVV7NmyoO4
+Received disconnect from 127.0.0.1 port 40100:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 40100

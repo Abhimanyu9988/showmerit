@@ -1,0 +1,21 @@
+check	10.6p2	10.7p1
+ssh-keygen with no -t: new key	file id_ed25519 , type (ED25519) 256	file id_ecdsa , type (ECDSA) 384
+ssh-keygen -A: host key types	ecdsa ed25519 mldsa44_ed25519 rsa	ecdsa ed25519 mldsa44_ed25519 mldsa87_p384 rsa
+login with an existing ed25519 key (same version both sides)	login-ok	login-ok
+key exchange chosen	mlkem768x25519-sha256	mlkem768x25519-sha256
+host key type chosen	ssh-ed25519	ssh-mldsa44-ed25519
+cipher, MAC, compression	chacha20-poly1305@openssh.com MAC: <implicit> compression: none	chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+client of this version, server of the other	to 10.7p1 server: login-ok	to 10.6p2 server: login-ok
+  its key exchange / host key type	mlkem768x25519-sha256 / ssh-ed25519	mlkem768x25519-sha256 / ssh-mldsa44-ed25519
+ssh -C (compression)	login-ok , compression: zlib@openssh.com	login-ok , compression: zlib@openssh.com
+sftp: upload and download 1 MiB	same 1 MiB file back	same 1 MiB file back
+sftp: get /proc/self/status	read	refused: remote open "/proc/self/status": Permission denied
+scp -r of a folder with a.txt and .hidden	.hidden a.txt	.hidden a.txt
+scp -O 'host:d/*' (legacy protocol)	got: a.txt	got: a.txt
+ssh -G 'web*' (glob in host name)	exit 0	hostname contains invalid characters exit 255
+ssh -G -o KexAlgorithms=-* (removes every default)	exit 0	fill_default_options: kex_algorithms: invalid argument exit 255
+ControlPath /tmp/cm-%C, same host and user	/tmp/cm-11379b0da2d8e67499ccf9780f3cd102001152e4	/tmp/cm-fd8f8f0502ec489458ba28e5ceeb43ad71f79dea
+ssh -O check against a master opened by 10.6	Master running	Control socket connect(/tmp/cm-fd8f8f0502ec489458ba28e5ceeb43ad71f79dea): No such file or directory
+ssh -Q: number of names	kex 16, key 16, sig 11, cipher 10, mac 16	kex 16, key 20, sig 14, cipher 10, mac 16
+ssh-keyscan -O json (new option)	Unsupported -O option	{"host":"127.0.0.1","port":2207,"banner":"SSH-2.0-OpenSSH_10.7","kexinit":{"kex_algs":["ml
+that new default key, login to the other version's server	Warning: Permanently added '[127.0.0.1]:2207' (ED25519) to the list of known hosts. login-ok	Warning: Permanently added '[127.0.0.1]:2206' (MLDSA44-ED25519) to the list of known hosts. login-ok

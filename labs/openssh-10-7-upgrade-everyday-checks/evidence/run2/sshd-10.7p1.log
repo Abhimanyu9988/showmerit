@@ -1,0 +1,33 @@
+Server listening on 127.0.0.1 port 2207.
+Accepted publickey for lab from 127.0.0.1 port 50476 ssh2: ED25519 SHA256:sVxiLHmUeyrJC/fr/YQSNyTffULgJnh3Ffh/bO8Gum8
+Received disconnect from 127.0.0.1 port 50476:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 50476
+Accepted publickey for lab from 127.0.0.1 port 50486 ssh2: ED25519 SHA256:sVxiLHmUeyrJC/fr/YQSNyTffULgJnh3Ffh/bO8Gum8
+Received disconnect from 127.0.0.1 port 50486:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 50486
+Accepted publickey for lab from 127.0.0.1 port 50500 ssh2: ED25519 SHA256:sVxiLHmUeyrJC/fr/YQSNyTffULgJnh3Ffh/bO8Gum8
+Received disconnect from 127.0.0.1 port 50500:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 50500
+Accepted publickey for lab from 127.0.0.1 port 50516 ssh2: ED25519 SHA256:sVxiLHmUeyrJC/fr/YQSNyTffULgJnh3Ffh/bO8Gum8
+Received disconnect from 127.0.0.1 port 50516:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 50516
+Accepted publickey for lab from 127.0.0.1 port 50522 ssh2: ED25519 SHA256:sVxiLHmUeyrJC/fr/YQSNyTffULgJnh3Ffh/bO8Gum8
+Received disconnect from 127.0.0.1 port 50522:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 50522
+Accepted publickey for lab from 127.0.0.1 port 50530 ssh2: ED25519 SHA256:sVxiLHmUeyrJC/fr/YQSNyTffULgJnh3Ffh/bO8Gum8
+Received disconnect from 127.0.0.1 port 50530:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 50530
+Accepted publickey for lab from 127.0.0.1 port 50534 ssh2: ED25519 SHA256:sVxiLHmUeyrJC/fr/YQSNyTffULgJnh3Ffh/bO8Gum8
+Received disconnect from 127.0.0.1 port 50534:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 50534
+Connection closed by 127.0.0.1 port 50544 [preauth]
+Connection closed by 127.0.0.1 port 50554 [preauth]
+Connection closed by 127.0.0.1 port 50564 [preauth]
+Unable to negotiate with 127.0.0.1 port 50578: no matching host key type found. Their offer: sk-ssh-ed25519@openssh.com [preauth]
+Connection closed by 127.0.0.1 port 50572 [preauth]
+Connection closed by 127.0.0.1 port 50598 [preauth]
+Connection closed by 127.0.0.1 port 50588 [preauth]
+Connection closed by 127.0.0.1 port 50592 [preauth]
+Accepted publickey for lab from 127.0.0.1 port 50608 ssh2: ED25519 SHA256:9GH3noX6qsxEgPLOroCXNK2avgaRgh7RHaqKEEpgp1M
+Received disconnect from 127.0.0.1 port 50608:11: disconnected by user
+Disconnected from user lab 127.0.0.1 port 50608

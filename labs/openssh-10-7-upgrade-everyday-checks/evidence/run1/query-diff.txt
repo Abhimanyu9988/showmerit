@@ -1,0 +1,17 @@
+== ssh -Q kex: only in 10.6p2
+== ssh -Q kex: only in 10.7p1
+== ssh -Q key: only in 10.6p2
+== ssh -Q key: only in 10.7p1
+sk-ecdsa-sha2-nistp384-cert-v01@openssh.com
+sk-ecdsa-sha2-nistp384@openssh.com
+ssh-mldsa87-p384
+ssh-mldsa87-p384-cert
+== ssh -Q sig: only in 10.6p2
+== ssh -Q sig: only in 10.7p1
+sk-ecdsa-sha2-nistp384@openssh.com
+ssh-mldsa87-p384
+webauthn-sk-ecdsa-sha2-nistp384@openssh.com
+== ssh -Q cipher: only in 10.6p2
+== ssh -Q cipher: only in 10.7p1
+== ssh -Q mac: only in 10.6p2
+== ssh -Q mac: only in 10.7p1
