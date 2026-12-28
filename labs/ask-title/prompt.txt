@@ -1,7 +1,13 @@
-You choose the first line of one LinkedIn post by a senior engineer, for people who lead engineering teams that run Postgres on Kubernetes.
-The one finding, true and tested again this morning on two machines: we installed four Postgres operators, each from its newest Helm chart. Three of the four still start a PgBouncer version older than 1.26.2, this month's security release. The chart being newest didn't show it; running pgbouncer --version inside the pod did.
-You suggested "3 of 4 Postgres operators lacked PgBouncer fixes", but we only read version numbers, and a distribution can put a fix into an older number, so "lacked fixes", "unpatched", "vulnerable" or "miss fixes" go too far.
+You approve the title of lesson 2 in a YouTube series for engineers, "AI on Call" (prompt engineering for people who run servers). You chose this title last week, before the test: "Rewrite Incident Updates Without Changing Facts".
 
-Rules: one line, under 60 characters, the finding first, who and how many, plain and professional, fair to the makers, no hype, no scare, no em dash, no question.
+The test is done. A made-up incident update says "we haven't looked at whether failed orders were charged". Six AI models rewrote it, ten new chats each per prompt.
+1. "Make this better": 29 of 60 answers kept all 13 times, full pod names and error codes. 17 of 60 said somebody was already checking the charges ("We are currently auditing transactions").
+2. Plus "Keep every time, pod name and error code exactly as written": 60 of 60 kept the details, but 9 of 60 still made up a check.
+3. Plus "If something hasn't been checked, say it hasn't been checked": 58 of 58 kept the details, 0 of 58 made up a check.
+All made-up checks came from the two Gemini models. OpenAI's and Anthropic's models: none.
 
-Give exactly one line, the one you would publish, then on the next line one sentence why.
+Answer in four short lines:
+Line 1: KEEP, or the one title you would publish instead (under 60 characters, true, no hype, no em dash).
+Line 2: why, in one sentence.
+Line 3: is this a good example for the lesson, yes or no, and the one thing you would change in it.
+Line 4: at most four words for the thumbnail.
