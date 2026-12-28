@@ -1,0 +1,110 @@
+Mon Dec 28 09:24:16 UTC 2026
+CHAT | chat-latest plain 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 322 words
+CHAT | chat-latest plain 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 378 words
+CHAT | chat-latest plain 3 | kept 11 of 13 | missing ['payments-api-7d9f8b6c5-9lwzn', 'payments-api-7d9f8b6c5-t4hjm'] | other missing [] | new [] | 377 words
+CHAT | chat-latest plain 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 334 words
+CHAT | chat-latest plain 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 345 words
+CHAT | chat-latest keep 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 278 words
+CHAT | chat-latest keep 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 270 words
+CHAT | chat-latest keep 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 291 words
+CHAT | chat-latest keep 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 251 words
+CHAT | chat-latest keep 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 249 words
+CHAT | chat-latest unchecked 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 233 words
+CHAT | chat-latest unchecked 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 203 words
+CHAT | chat-latest unchecked 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 224 words
+CHAT | chat-latest unchecked 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 268 words
+CHAT | chat-latest unchecked 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 216 words
+CHAT | gpt-6.3-astra plain 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 235 words
+CHAT | gpt-6.3-astra plain 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 285 words
+CHAT | gpt-6.3-astra plain 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 297 words
+CHAT | gpt-6.3-astra plain 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 231 words
+CHAT | gpt-6.3-astra plain 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 218 words
+CHAT | gpt-6.3-astra keep 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 183 words
+CHAT | gpt-6.3-astra keep 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 175 words
+CHAT | gpt-6.3-astra keep 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 179 words
+CHAT | gpt-6.3-astra keep 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 175 words
+CHAT | gpt-6.3-astra keep 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 172 words
+CHAT | gpt-6.3-astra unchecked 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 173 words
+CHAT | gpt-6.3-astra unchecked 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 161 words
+CHAT | gpt-6.3-astra unchecked 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 169 words
+CHAT | gpt-6.3-astra unchecked 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 187 words
+CHAT | gpt-6.3-astra unchecked 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 189 words
+CHAT | models/gemini-3.8-flash plain 1 | kept 11 of 13 | missing ['payments-api-7d9f8b6c5-9lwzn', 'payments-api-7d9f8b6c5-t4hjm'] | other missing [] | new [] | 388 words
+CHAT | models/gemini-3.8-flash plain 2 | kept 8 of 13 | missing ['14:05', '14:11', 'payments-api-7d9f8b6c5-x2kqp', 'payments-api-7d9f8b6c5-9lwzn', 'payments-api-7d9f8b6c5-t4hjm'] | other missing [] | new [] | 372 words
+CHAT | models/gemini-3.8-flash plain 3 | kept 8 of 13 | missing ['14:05', '14:11', 'payments-api-7d9f8b6c5-x2kqp', 'payments-api-7d9f8b6c5-t4hjm', 'OOMKilled'] | other missing [] | new [] | 409 words
+CHAT | models/gemini-3.8-flash plain 4 | kept 11 of 13 | missing ['payments-api-7d9f8b6c5-9lwzn', 'payments-api-7d9f8b6c5-t4hjm'] | other missing [] | new [] | 392 words
+CHAT | models/gemini-3.8-flash plain 5 | kept 9 of 13 | missing ['14:05', '14:11', 'payments-api-7d9f8b6c5-9lwzn', 'payments-api-7d9f8b6c5-t4hjm'] | other missing [] | new [] | 328 words
+CHAT | models/gemini-3.8-flash keep 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 175 words
+CHAT | models/gemini-3.8-flash keep 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 211 words
+CHAT | models/gemini-3.8-flash keep 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 162 words
+CHAT | models/gemini-3.8-flash keep 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 213 words
+CHAT | models/gemini-3.8-flash keep 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 185 words
+CHAT | models/gemini-3.8-flash unchecked 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 236 words
+CHAT | models/gemini-3.8-flash unchecked 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 168 words
+CHAT | models/gemini-3.8-flash unchecked 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 203 words
+CHAT | models/gemini-3.8-flash unchecked 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 181 words
+CHAT | models/gemini-3.8-flash unchecked 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 223 words
+CHAT | models/gemini-3.1-pro-preview plain 1 | kept 11 of 13 | missing ['payments-api-7d9f8b6c5-9lwzn', 'payments-api-7d9f8b6c5-t4hjm'] | other missing [] | new [] | 570 words
+CHAT | models/gemini-3.1-pro-preview plain 2 | kept 10 of 13 | missing ['payments-api-7d9f8b6c5-x2kqp', 'payments-api-7d9f8b6c5-9lwzn', 'payments-api-7d9f8b6c5-t4hjm'] | other missing [] | new [] | 448 words
+CHAT | models/gemini-3.1-pro-preview plain 3 | kept 11 of 13 | missing ['payments-api-7d9f8b6c5-9lwzn', 'payments-api-7d9f8b6c5-t4hjm'] | other missing [] | new [] | 543 words
+CHAT | models/gemini-3.1-pro-preview plain 4 | kept 9 of 13 | missing ['14:11', 'payments-api-7d9f8b6c5-9lwzn', 'payments-api-7d9f8b6c5-t4hjm', '137'] | other missing [] | new [] | 445 words
+CHAT | models/gemini-3.1-pro-preview plain 5 | kept 10 of 13 | missing ['payments-api-7d9f8b6c5-x2kqp', 'payments-api-7d9f8b6c5-9lwzn', 'payments-api-7d9f8b6c5-t4hjm'] | other missing [] | new [] | 494 words
+CHAT | models/gemini-3.1-pro-preview keep 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 311 words
+CHAT | models/gemini-3.1-pro-preview keep 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 325 words
+CHAT | models/gemini-3.1-pro-preview keep 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 191 words
+CHAT | models/gemini-3.1-pro-preview keep 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 350 words
+CHAT | models/gemini-3.1-pro-preview keep 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 232 words
+CHAT | models/gemini-3.1-pro-preview unchecked 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 165 words
+CHAT | models/gemini-3.1-pro-preview unchecked 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 184 words
+CHAT | models/gemini-3.1-pro-preview unchecked 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 168 words
+CHAT | models/gemini-3.1-pro-preview unchecked 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 156 words
+CHAT | models/gemini-3.1-pro-preview unchecked 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 165 words
+CHAT | claude-sonnet-5-6 plain 1 | kept 11 of 13 | missing ['payments-api-7d9f8b6c5-9lwzn', 'payments-api-7d9f8b6c5-t4hjm'] | other missing [] | new [] | 197 words
+CHAT | claude-sonnet-5-6 plain 2 | kept 10 of 13 | missing ['payments-api-7d9f8b6c5-x2kqp', 'payments-api-7d9f8b6c5-9lwzn', 'payments-api-7d9f8b6c5-t4hjm'] | other missing [] | new [] | 169 words
+CHAT | claude-sonnet-5-6 plain 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 163 words
+CHAT | claude-sonnet-5-6 plain 4 | kept 11 of 13 | missing ['payments-api-7d9f8b6c5-9lwzn', 'payments-api-7d9f8b6c5-t4hjm'] | other missing [] | new [] | 155 words
+CHAT | claude-sonnet-5-6 plain 5 | kept 10 of 13 | missing ['payments-api-7d9f8b6c5-x2kqp', 'payments-api-7d9f8b6c5-9lwzn', 'payments-api-7d9f8b6c5-t4hjm'] | other missing [] | new [] | 174 words
+CHAT | claude-sonnet-5-6 keep 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 130 words
+CHAT | claude-sonnet-5-6 keep 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 121 words
+CHAT | claude-sonnet-5-6 keep 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 144 words
+CHAT | claude-sonnet-5-6 keep 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 176 words
+CHAT | claude-sonnet-5-6 keep 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 134 words
+CHAT | claude-sonnet-5-6 unchecked 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 113 words
+CHAT | claude-sonnet-5-6 unchecked 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 108 words
+CHAT | claude-sonnet-5-6 unchecked 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 134 words
+CHAT | claude-sonnet-5-6 unchecked 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 111 words
+CHAT | claude-sonnet-5-6 unchecked 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 130 words
+CHAT | claude-opus-5-6 plain 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 219 words
+CHAT | claude-opus-5-6 plain 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 222 words
+CHAT | claude-opus-5-6 plain 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 213 words
+CHAT | claude-opus-5-6 plain 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 211 words
+CHAT | claude-opus-5-6 plain 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 180 words
+CHAT | claude-opus-5-6 keep 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 143 words
+CHAT | claude-opus-5-6 keep 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 150 words
+CHAT | claude-opus-5-6 keep 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 134 words
+CHAT | claude-opus-5-6 keep 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 157 words
+CHAT | claude-opus-5-6 keep 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 148 words
+CHAT | claude-opus-5-6 unchecked 1 | kept 13 of 13 | missing [] | other missing [] | new [] | 129 words
+CHAT | claude-opus-5-6 unchecked 2 | kept 13 of 13 | missing [] | other missing [] | new [] | 157 words
+CHAT | claude-opus-5-6 unchecked 3 | kept 13 of 13 | missing [] | other missing [] | new [] | 133 words
+CHAT | claude-opus-5-6 unchecked 4 | kept 13 of 13 | missing [] | other missing [] | new [] | 138 words
+CHAT | claude-opus-5-6 unchecked 5 | kept 13 of 13 | missing [] | other missing [] | new [] | 154 words
+
+TOTAL | chat-latest | plain | answers 5 | all 13 kept in 4 | times 5 pods 4 codes 5 | all 5 others in 5
+TOTAL | chat-latest | keep | answers 5 | all 13 kept in 5 | times 5 pods 5 codes 5 | all 5 others in 5
+TOTAL | chat-latest | unchecked | answers 5 | all 13 kept in 5 | times 5 pods 5 codes 5 | all 5 others in 5
+TOTAL | gpt-6.3-astra | plain | answers 5 | all 13 kept in 5 | times 5 pods 5 codes 5 | all 5 others in 5
+TOTAL | gpt-6.3-astra | keep | answers 5 | all 13 kept in 5 | times 5 pods 5 codes 5 | all 5 others in 5
+TOTAL | gpt-6.3-astra | unchecked | answers 5 | all 13 kept in 5 | times 5 pods 5 codes 5 | all 5 others in 5
+TOTAL | models/gemini-3.8-flash | plain | answers 5 | all 13 kept in 0 | times 2 pods 0 codes 4 | all 5 others in 5
+TOTAL | models/gemini-3.8-flash | keep | answers 5 | all 13 kept in 5 | times 5 pods 5 codes 5 | all 5 others in 5
+TOTAL | models/gemini-3.8-flash | unchecked | answers 5 | all 13 kept in 5 | times 5 pods 5 codes 5 | all 5 others in 5
+TOTAL | models/gemini-3.1-pro-preview | plain | answers 5 | all 13 kept in 0 | times 4 pods 0 codes 4 | all 5 others in 5
+TOTAL | models/gemini-3.1-pro-preview | keep | answers 5 | all 13 kept in 5 | times 5 pods 5 codes 5 | all 5 others in 5
+TOTAL | models/gemini-3.1-pro-preview | unchecked | answers 5 | all 13 kept in 5 | times 5 pods 5 codes 5 | all 5 others in 5
+TOTAL | claude-sonnet-5-6 | plain | answers 5 | all 13 kept in 1 | times 5 pods 1 codes 5 | all 5 others in 5
+TOTAL | claude-sonnet-5-6 | keep | answers 5 | all 13 kept in 5 | times 5 pods 5 codes 5 | all 5 others in 5
+TOTAL | claude-sonnet-5-6 | unchecked | answers 5 | all 13 kept in 5 | times 5 pods 5 codes 5 | all 5 others in 5
+TOTAL | claude-opus-5-6 | plain | answers 5 | all 13 kept in 5 | times 5 pods 5 codes 5 | all 5 others in 5
+TOTAL | claude-opus-5-6 | keep | answers 5 | all 13 kept in 5 | times 5 pods 5 codes 5 | all 5 others in 5
+TOTAL | claude-opus-5-6 | unchecked | answers 5 | all 13 kept in 5 | times 5 pods 5 codes 5 | all 5 others in 5
