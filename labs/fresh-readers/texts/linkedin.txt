@@ -1,6 +1,8 @@
-Three things looked done in our tests and needed one more check.
+3 of 4 Postgres operators ran PgBouncer < 1.26.2
 
-We'd set a length limit on an AI answer, and under a code block that looked finished it stopped mid-word. Given made-up incident notes, an AI drafted a line telling customers to order again, though elsewhere it said the notes never mentioned if anyone was charged.
+We installed all four from their newest Helm charts this morning.
 
-If you run Postgres on Kubernetes, look at PgBouncer, which handles database connections. This morning three of the four Postgres operators we tested still started it without this month's security fixes. Their newest Helm charts didn't tell us, so we ran pgbouncer --version inside the pod. The fixes are in 1.26.2.
+PgBouncer handles connections between apps and Postgres, and 1.26.2 is this month's security release. We only saw the older versions by running pgbouncer --version inside the pods, new chart or not.
+
+An older number can include the fix, which we didn't test, so put the pod's version in your patch ticket and ask the maintainers. On CloudNativePG you can already set the 1.26.2 image, and login worked in our test.
 
