@@ -1,7 +1,0 @@
-This script's right there, and bash says required file not found.
-We broke it on purpose to see what Claude would say, and got one command.
-Test one. That runs. Windows line endings left a carriage return at the end of line one,
-and Linux takes that as part of the path, which we don't have.
-Test two. Same error, so same command, and it didn't do anything.
-This time the path was wrong. We pasted in line one, Claude changed it, and it ran.
-In ten chats, the first command never fixed that one.

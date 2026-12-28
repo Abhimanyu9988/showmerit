@@ -1,0 +1,11 @@
+Three things looked done in our tests and needed one more check.
+
+An AI answer closed its code block neatly, then broke off mid-word.
+Why? It hit our length limit.
+
+Check what's running in four Postgres operators, newest charts, and three still start PgBouncer without this month's security fixes.
+
+From our made-up incident notes, an AI wrote "please try your order again" for customers. Were they charged? The notes never said. The AI flagged that elsewhere.
+
+What did your team last call done that wasn't?
+
