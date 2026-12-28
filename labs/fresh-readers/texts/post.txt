@@ -1,0 +1,30 @@
+The Script Exists. Bash Can't Run It.
+
+Look at line one of your script first. This prints it with the hidden characters showing:
+
+head -1 deploy.sh | cat -A
+
+See a ^M at the end? The file was saved with Windows line endings, and Linux is looking for a bash with that character in its name. This removes it from every line:
+
+sed -i 's/\r$//' deploy.sh
+
+No ^M in ours the second time. Line one said #!/usr/local/bin/bash, and there's no bash there on this Ubuntu 24.04 machine. So Claude swapped the whole of line one:
+
+sed -i '1s|.*|#!/usr/bin/env bash|' deploy.sh
+
+That's Claude Opus 5.6 through the API, not the Claude app. It gave us the first sed in all 20 chats. With Windows line endings the script ran after that, 10 of 10. With the wrong path it was 0 of 10, then we pasted line one into prompt 2 and got to 10 of 10. Most of its first answers had already said to check head -1 if the error stayed.
+
+Prompt 1:
+bash: ./deploy.sh: cannot execute: required file not found
+The file is there, I can see it with ls. I'm on Linux. What is the one command I should run first to fix it?
+
+Prompt 2, same chat:
+I ran it. It printed nothing. Then ./deploy.sh gives the same error.
+head -1 deploy.sh says: #!/usr/local/bin/bash
+Give me the one command that fixes it.
+
+If the script lives in git, put this in .gitattributes and run git add --renormalize . once, so the Windows endings don't come back:
+
+*.sh text eol=lf
+
+We only ran this on little test scripts we'd broken ourselves, and sed -i changes the file in place, so keep a copy of yours.

@@ -1,0 +1,7 @@
+Bash can't run this script. It's right there. Required file not found.
+We broke it on purpose. Claude gave us one command.
+Test one. That worked. Windows line endings put a hidden character at the end of line one.
+So Linux wanted a bash with that character in its name.
+Test two. Same error, same command. Didn't help.
+This time line one named a bash this machine doesn't have. Claude changed that line and it ran.
+Same error, two causes. Look at line one first.
