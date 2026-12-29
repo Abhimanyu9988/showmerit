@@ -1,13 +1,14 @@
-You approve the title of lesson 2 in a YouTube series for engineers, "AI on Call" (prompt engineering for people who run servers). You chose this title last week, before the test: "Rewrite Incident Updates Without Changing Facts".
+Write the title of this Reddit post for r/PostgreSQL. It should sound like a database admin wrote it: plain, a little technical, true, no hype, no em dash, under 100 characters, product names in full. It must not say the older versions lack the fixes, since only version numbers were read. Give 3 titles, best first, one per line, nothing else.
 
-The test is done. A made-up incident update says "we haven't looked at whether failed orders were charged". Six AI models rewrote it, ten new chats each per prompt.
-1. "Make this better": 29 of 60 answers kept all 13 times, full pod names and error codes. 17 of 60 said somebody was already checking the charges ("We are currently auditing transactions").
-2. Plus "Keep every time, pod name and error code exactly as written": 60 of 60 kept the details, but 9 of 60 still made up a check.
-3. Plus "If something hasn't been checked, say it hasn't been checked": 58 of 58 kept the details, 0 of 58 made up a check.
-All made-up checks came from the two Gemini models. OpenAI's and Anthropic's models: none.
+If you get PgBouncer from a Postgres operator, being on the newest chart doesn't mean you're on 1.26.2 yet. That's the 15 December release that fixes ten CVEs. I looked again this morning on a kind cluster with the chart defaults, and got this from pgbouncer --version inside the pods:
 
-Answer in four short lines:
-Line 1: KEEP, or the one title you would publish instead (under 60 characters, true, no hype, no em dash).
-Line 2: why, in one sentence.
-Line 3: is this a good example for the lesson, yes or no, and the one thing you would change in it.
-Line 4: at most four words for the thumbnail.
+- Zalando 2.0.3 runs 1.26.0
+- CloudNativePG 1.31.0 runs 1.26.1
+- Crunchy 6.0.4 runs 1.26.1
+- Percona 3.1.2 runs 1.26.2
+
+On CloudNativePG you don't have to wait for the next operator release. There's a 1.26.2 image already, you set it on the Pooler, and the app could still log in after I did that. For Zalando the three newest image tags are all older than 1.26.2, so I don't know what you'd do there short of building your own.
+
+It's only the version number, though. If somebody backported the fixes into an older one, this wouldn't show it.
+
+Has anyone running Zalando or Crunchy heard when it's coming?
