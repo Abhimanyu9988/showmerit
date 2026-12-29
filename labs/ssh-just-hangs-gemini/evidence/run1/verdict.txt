@@ -1,0 +1,7 @@
+START hung for: after 133.4 s
+timed out: 3 (want 3: the start, the try during tcpdump, the other client after the fix)
+sshd listening: 1 (want 1)
+SYN in: 8 (want 1 or more)  SYN-ACK out: 0 (want 0)
+logged in: 2 (want 2: FIX and FIX B)
+refused with sshd stopped: 1 (want 1)
+VERDICT: PASS

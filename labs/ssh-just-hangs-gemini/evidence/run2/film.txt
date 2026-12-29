@@ -1,0 +1,45 @@
+== START: ssh deploy@10.20.0.10 (no timeout option)
+ssh: connect to host 10.20.0.10 port 22: Connection timed out
+exit 255 after 134.3 s
+== TEST 1: sudo ss -tlnp | grep ':22'
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=3446,fd=3))
+LISTEN 0      128             [::]:22            [::]:*    users:(("sshd",pid=3446,fd=4))
+== TEST 2: sudo tcpdump -ni any -c 10 'tcp port 22 and (tcp[tcpflags] & tcp-syn != 0)' during one ssh try (15 s)
+  (during tcpdump) ssh: connect to host 10.20.0.10 port 22: Connection timed out
+  (during tcpdump) exit 255 after 15.0 s
+12:56:47.487940 eth0  In  IP 10.20.0.20.51904 > 10.20.0.10.22: Flags [S], seq 2423762600, win 64240, options [mss 1460,sackOK,TS val 1673081684 ecr 0,nop,wscale 10], length 0
+12:56:48.530805 eth0  In  IP 10.20.0.20.51904 > 10.20.0.10.22: Flags [S], seq 2423762600, win 64240, options [mss 1460,sackOK,TS val 1673082727 ecr 0,nop,wscale 10], length 0
+12:56:49.554809 eth0  In  IP 10.20.0.20.51904 > 10.20.0.10.22: Flags [S], seq 2423762600, win 64240, options [mss 1460,sackOK,TS val 1673083751 ecr 0,nop,wscale 10], length 0
+12:56:50.578775 eth0  In  IP 10.20.0.20.51904 > 10.20.0.10.22: Flags [S], seq 2423762600, win 64240, options [mss 1460,sackOK,TS val 1673084775 ecr 0,nop,wscale 10], length 0
+12:56:51.602809 eth0  In  IP 10.20.0.20.51904 > 10.20.0.10.22: Flags [S], seq 2423762600, win 64240, options [mss 1460,sackOK,TS val 1673085799 ecr 0,nop,wscale 10], length 0
+12:56:52.626798 eth0  In  IP 10.20.0.20.51904 > 10.20.0.10.22: Flags [S], seq 2423762600, win 64240, options [mss 1460,sackOK,TS val 1673086823 ecr 0,nop,wscale 10], length 0
+12:56:54.674807 eth0  In  IP 10.20.0.20.51904 > 10.20.0.10.22: Flags [S], seq 2423762600, win 64240, options [mss 1460,sackOK,TS val 1673088871 ecr 0,nop,wscale 10], length 0
+12:56:58.706806 eth0  In  IP 10.20.0.20.51904 > 10.20.0.10.22: Flags [S], seq 2423762600, win 64240, options [mss 1460,sackOK,TS val 1673092903 ecr 0,nop,wscale 10], length 0
+
+SYN in: 8  SYN-ACK out: 0
+== sudo ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+== FIX: sudo ufw allow in from 10.20.0.20 to any port 22 proto tcp
+Rule added
+Status: active
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW       10.20.0.20                
+
+== AFTER, client 10.20.0.20
+logged in as deploy on web1
+exit 0 after 0.2 s
+== AFTER, other client 10.20.0.30 (15 s limit)
+ssh: connect to host 10.20.0.10 port 22: Connection timed out
+exit 255 after 15.0 s
+== REFUSED: sshd stopped, firewall open for 10.20.0.20
+ssh: connect to host 10.20.0.10 port 22: Connection refused
+exit 255 after 0.0 s
+== FIX B (new server): sudo ufw allow in on eth0 from 10.20.0.20 to any port 22 proto tcp
+Rule added
+logged in as deploy on web1
+exit 0 after 0.2 s

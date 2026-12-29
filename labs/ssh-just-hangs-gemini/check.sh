@@ -6,7 +6,7 @@
 # It runs Gemini's commands from two temporary chats (gemini-chat1.md, gemini-chat2.md) in order:
 #   START   ssh from the client with no timeout option: how long it hangs, and the error
 #   TEST 1  chat 1's first command  sudo ss -tlnp | grep ':22'       (is sshd listening?)
-#   TEST 2  chat 1's second command (chat 2's first is the same kind) tcpdump during an ssh try: do SYNs arrive, does anything answer?
+#   TEST 2  tcpdump -ni any 'tcp port 22' (chat 2's first command) during an ssh try: do SYNs arrive, does anything answer?
 #   FIX     chat 1's third answer   sudo ufw allow in from 10.20.0.20 to any port 22 proto tcp   -> ssh logs in
 #           the second client (10.20.0.30) still times out: the rule lets in one address only
 #   FIX B   on a new server, chat 2's third answer  sudo ufw allow in on eth0 from 10.20.0.20 to any port 22 proto tcp
