@@ -9,6 +9,14 @@ class H(http.server.BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     def log_message(self, *a): pass
     def body(self):
+        raw = self.raw()
+        if "aws-chunked" not in self.headers.get("Content-Encoding", "") and "STREAMING" not in self.headers.get("x-amz-content-sha256", ""): return raw
+        out, i = b"", 0      # the AWS chunk format: size;signature, data, and so on, with a checksum after the last one
+        while True:
+            j = raw.index(b"\r\n", i); n = int(raw[i:j].split(b";")[0], 16)
+            if n == 0: return out
+            out += raw[j + 2:j + 2 + n]; i = j + 2 + n + 2
+    def raw(self):
         if self.headers.get("Expect", "").lower() == "100-continue": pass   # http.server already answered 100
         if "chunked" in self.headers.get("Transfer-Encoding", "").lower():
             out = b""
@@ -30,7 +38,7 @@ class H(http.server.BaseHTTPRequestHandler):
         q = u.parse_qs(u.urlparse(self.path).query, keep_blank_values=True); b = self.body(); tag = f'"{hashlib.md5(b).hexdigest()}"'
         path = u.urlparse(self.path).path; meta = {k: v for k, v in self.headers.items() if k.lower().startswith("x-amz-meta-")}
         if "partNumber" in q:
-            PARTS[path] = PARTS.get(path, 0) + len(b)
+            PARTS.setdefault(path, {})[int(q["partNumber"][0])] = (len(b), hashlib.md5(b).digest())
             if "x-amz-copy-source" in self.headers: return self.send(200, f"<CopyPartResult><ETag>{tag}</ETag><LastModified>2026-01-01T00:00:00Z</LastModified></CopyPartResult>")
             return self.send(200, ETag=tag)
         if len([p for p in u.urlparse(self.path).path.split("/") if p]) < 2 or set(q) - {"x-id"}: return self.send(200)   # bucket calls and object settings
@@ -41,11 +49,12 @@ class H(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         p = u.urlparse(self.path); q = u.parse_qs(p.query, keep_blank_values=True); self.body(); parts = p.path.strip("/").split("/", 1)
         if "uploads" in q:
-            self.note("CreateMultipartUpload"); PARTS[p.path] = 0
+            self.note("CreateMultipartUpload"); PARTS[p.path] = {}
             HAVE[p.path] = (0, '"0-1"', {k: v for k, v in self.headers.items() if k.lower().startswith("x-amz-meta-")})
             return self.send(200, f"<InitiateMultipartUploadResult><Bucket>{parts[0]}</Bucket><Key>{parts[-1]}</Key><UploadId>lab</UploadId></InitiateMultipartUploadResult>")
-        HAVE[p.path] = (PARTS.pop(p.path, 0), *HAVE.get(p.path, (0, '"0-1"', {}))[1:])
-        self.send(200, f'<CompleteMultipartUploadResult><Location>x</Location><Bucket>{parts[0]}</Bucket><Key>{parts[-1]}</Key><ETag>"0-1"</ETag></CompleteMultipartUploadResult>')
+        done = PARTS.pop(p.path, {}); tag = f'"{hashlib.md5(b"".join(done[n][1] for n in sorted(done))).hexdigest()}-{len(done)}"'
+        HAVE[p.path] = (sum(v[0] for v in done.values()), tag, HAVE.get(p.path, (0, "", {}))[2])
+        self.send(200, f'<CompleteMultipartUploadResult><Location>x</Location><Bucket>{parts[0]}</Bucket><Key>{parts[-1]}</Key><ETag>{tag}</ETag></CompleteMultipartUploadResult>')
     def do_HEAD(self):
         size = os.environ.get("SRC_SIZE", "11")
         if "/src/" in self.path:
