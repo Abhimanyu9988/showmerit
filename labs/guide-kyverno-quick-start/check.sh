@@ -18,7 +18,7 @@ printf 'step\tcommand\texit\tguide_says\twhat_happened\n' > "$OUT/steps.tsv"
 for t in docker kind kubectl helm python3; do command -v $t >/dev/null || { echo "LAB INCOMPLETE: missing $t"; exit 1; }; done
 
 CMDS=$(mktemp -d); python3 blocks.py guide-as-read/quick-start.md "$CMDS" | tee "$OUT/commands.tsv"
-[ "$(wc -l < "$OUT/commands.tsv")" = 36 ] || { echo "LAB INCOMPLETE: expected 36 commands"; exit 1; }
+[ "$(wc -l < "$OUT/commands.tsv")" = 35 ] || { echo "LAB INCOMPLETE: expected 35 commands"; exit 1; }
 one() { tr '\n' ' ' | tr -s ' ' | cut -c1-500; }
 # run ID: print the guide's command, run it as written (300 s cap [ours]), keep its output and exit code
 run() { echo; echo "## $1 ($(date -u +%T))"; sed 's/^/$ /' "$CMDS/$1.sh"
