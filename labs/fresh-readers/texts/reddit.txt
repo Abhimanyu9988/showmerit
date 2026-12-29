@@ -1,11 +1,11 @@
-If you get PgBouncer from a Postgres operator, being on the newest chart doesn't mean you're on 1.26.2 yet. That's the 15 December release that fixes ten CVEs. I looked again this morning on a kind cluster with the chart defaults, and got this from pgbouncer --version inside the pods:
+If you get PgBouncer from a Postgres operator, being on the newest chart doesn't mean you're on 1.26.2 yet. That's the 15 December release that fixes ten CVEs. We looked again this morning on a kind cluster with the chart defaults, and got this from pgbouncer --version inside the pods:
 
 - Zalando 2.0.3 runs 1.26.0
 - CloudNativePG 1.31.0 runs 1.26.1
 - Crunchy 6.0.4 runs 1.26.1
 - Percona 3.1.2 runs 1.26.2
 
-On CloudNativePG you don't have to wait for the next operator release. There's a 1.26.2 image already, you set it on the Pooler, and the app could still log in after I did that. For Zalando the three newest image tags are all older than 1.26.2, so I don't know what you'd do there short of building your own.
+On CloudNativePG you don't have to wait for the next operator release. There's a 1.26.2 image already, you set it on the Pooler, and the app could still log in after that. For Zalando the three newest image tags are all older than 1.26.2, so I don't know what you'd do there short of building your own.
 
 It's only the version number, though. If somebody backported the fixes into an older one, this wouldn't show it.
 
