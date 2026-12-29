@@ -1,0 +1,127 @@
+start 2026-12-29T12:57:36Z
+amazonlinux:2023.12.20261217.0 amazonlinux@sha256:420626b3a88df1e5f87b9edb925aabe5ba35d1637b7ada340221f84895b61586 created 2026-12-17T21:27:21.884166931Z
+amazonlinux:2023.12.20261219.0 amazonlinux@sha256:e07470f44106801bb05869f234fb902712e1aaf5dc6c55d57bfe0c098caab92c created 2026-12-26T23:04:55.526841248Z
+
+== amazonlinux:2023.12.20261217.0, unlocked, plain
+RESULT repo_version=2023.12.20261217
+system-release: system-release-2023.12.20261217-0.amzn2023.noarch
+RESULT start=6.12.120-145.219.amzn2023
+RESULT kernel_locks=0
+$ dnf -y upgrade
+  Nothing to do.
+  Complete!
+RESULT exit=0
+RESULT nothing_to_do=1
+RESULT end=6.12.120-145.219.amzn2023
+
+== amazonlinux:2023.12.20261217.0, unlocked, latest
+RESULT repo_version=2023.12.20261217
+system-release: system-release-2023.12.20261217-0.amzn2023.noarch
+RESULT start=6.12.120-145.219.amzn2023
+RESULT kernel_locks=0
+$ dnf -y upgrade --releasever=latest
+   kernel6.12             x86_64  1:6.12.120-145.220.amzn2023  amazonlinux   36 M
+  (4/4): kernel6.12-6.12.120-145.220.amzn2023.x86 196 MB/s |  36 MB     00:00    
+    Installing       : kernel6.12-1:6.12.120-145.220.amzn2023.x86_64          4/7 
+    Verifying        : kernel6.12-1:6.12.120-145.220.amzn2023.x86_64          1/7 
+    kernel6.12-1:6.12.120-145.220.amzn2023.x86_64                                 
+  Complete!
+RESULT exit=0
+RESULT nothing_to_do=0
+RESULT end=6.12.120-145.220.amzn2023
+
+== amazonlinux:2023.12.20261217.0, unlocked, advisory
+RESULT repo_version=2023.12.20261217
+system-release: system-release-2023.12.20261217-0.amzn2023.noarch
+RESULT start=6.12.120-145.219.amzn2023
+RESULT kernel_locks=0
+$ dnf -y update --advisory ALAS2023-2026-3660 --releasever 2023.12.20261218
+   kernel6.12    x86_64    1:6.12.120-145.220.amzn2023       amazonlinux     36 M
+  kernel6.12-6.12.120-145.220.amzn2023.x86_64.rpm 198 MB/s |  36 MB     00:00    
+    Installing       : kernel6.12-1:6.12.120-145.220.amzn2023.x86_64          1/1 
+    Verifying        : kernel6.12-1:6.12.120-145.220.amzn2023.x86_64          1/1 
+    kernel6.12-1:6.12.120-145.220.amzn2023.x86_64                                 
+  Complete!
+RESULT exit=0
+RESULT nothing_to_do=0
+RESULT end=6.12.120-145.220.amzn2023
+
+== amazonlinux:2023.12.20261217.0, locked, plain
+RESULT repo_version=2023.12.20261217
+system-release: system-release-2023.12.20261217-0.amzn2023.noarch
+RESULT start=6.12.120-145.219.amzn2023
+RESULT kernel_locks=1
+$ dnf -y upgrade
+  Nothing to do.
+  Complete!
+RESULT exit=0
+RESULT nothing_to_do=1
+RESULT end=6.12.120-145.219.amzn2023
+
+== amazonlinux:2023.12.20261217.0, locked, latest
+RESULT repo_version=2023.12.20261217
+system-release: system-release-2023.12.20261217-0.amzn2023.noarch
+RESULT start=6.12.120-145.219.amzn2023
+RESULT kernel_locks=1
+$ dnf -y upgrade --releasever=latest
+  Complete!
+RESULT exit=0
+RESULT nothing_to_do=0
+RESULT end=6.12.120-145.219.amzn2023
+
+== amazonlinux:2023.12.20261217.0, locked, advisory
+RESULT repo_version=2023.12.20261217
+system-release: system-release-2023.12.20261217-0.amzn2023.noarch
+RESULT start=6.12.120-145.219.amzn2023
+RESULT kernel_locks=1
+$ dnf -y update --advisory ALAS2023-2026-3660 --releasever 2023.12.20261218
+  No security updates needed, but 3 updates available
+  Nothing to do.
+  Complete!
+RESULT exit=0
+RESULT nothing_to_do=1
+RESULT end=6.12.120-145.219.amzn2023
+
+== amazonlinux:2023.12.20261219.0, unlocked, plain
+RESULT repo_version=2023.12.20261219
+system-release: system-release-2023.12.20261219-0.amzn2023.noarch
+RESULT start=6.12.120-145.219.amzn2023
+RESULT kernel_locks=0
+$ dnf -y upgrade
+   kernel6.12    x86_64    1:6.12.120-145.220.amzn2023       amazonlinux     36 M
+  kernel6.12-6.12.120-145.220.amzn2023.x86_64.rpm 139 MB/s |  36 MB     00:00    
+    Installing       : kernel6.12-1:6.12.120-145.220.amzn2023.x86_64          1/1 
+    Verifying        : kernel6.12-1:6.12.120-145.220.amzn2023.x86_64          1/1 
+    kernel6.12-1:6.12.120-145.220.amzn2023.x86_64                                 
+  Complete!
+RESULT exit=0
+RESULT nothing_to_do=0
+RESULT end=6.12.120-145.220.amzn2023
+
+== amazonlinux:2023.12.20261219.0, locked, plain
+RESULT repo_version=2023.12.20261219
+system-release: system-release-2023.12.20261219-0.amzn2023.noarch
+RESULT start=6.12.120-145.219.amzn2023
+RESULT kernel_locks=1
+$ dnf -y upgrade
+  Nothing to do.
+  Complete!
+RESULT exit=0
+RESULT nothing_to_do=1
+RESULT end=6.12.120-145.219.amzn2023
+
+== AWS's public files, read now
+97:sudo dnf versionlock 'kernel*'
+# AMI Release v20261216
+al2023-ami-minimal-2023.12.20261215.0-kernel-6.12-x86_64
+
+image                           lock      command   repo_version      start                      end                        fix_installed  nothing_to_do  exit
+amazonlinux:2023.12.20261217.0  unlocked  plain     2023.12.20261217  6.12.120-145.219.amzn2023  6.12.120-145.219.amzn2023  no             1              0
+amazonlinux:2023.12.20261217.0  unlocked  latest    2023.12.20261217  6.12.120-145.219.amzn2023  6.12.120-145.220.amzn2023  yes            0              0
+amazonlinux:2023.12.20261217.0  unlocked  advisory  2023.12.20261217  6.12.120-145.219.amzn2023  6.12.120-145.220.amzn2023  yes            0              0
+amazonlinux:2023.12.20261217.0  locked    plain     2023.12.20261217  6.12.120-145.219.amzn2023  6.12.120-145.219.amzn2023  no             1              0
+amazonlinux:2023.12.20261217.0  locked    latest    2023.12.20261217  6.12.120-145.219.amzn2023  6.12.120-145.219.amzn2023  no             0              0
+amazonlinux:2023.12.20261217.0  locked    advisory  2023.12.20261217  6.12.120-145.219.amzn2023  6.12.120-145.219.amzn2023  no             1              0
+amazonlinux:2023.12.20261219.0  unlocked  plain     2023.12.20261219  6.12.120-145.219.amzn2023  6.12.120-145.220.amzn2023  yes            0              0
+amazonlinux:2023.12.20261219.0  locked    plain     2023.12.20261219  6.12.120-145.219.amzn2023  6.12.120-145.219.amzn2023  no             1              0
+end 2026-12-29T13:01:29Z

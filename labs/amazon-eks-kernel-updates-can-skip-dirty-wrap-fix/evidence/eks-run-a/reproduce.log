@@ -1,0 +1,102 @@
+[reproduce] exit 0 after 646s
+[... earlier output cut ...]
+x86_64 kernel6.12: kernel6.12-6.12.120-145.220.amzn2023
+HERO_MEASURE: image_newest_kernel_fixed[img19-2]=1
+--- node-a (ip-10-0-0-14.eu-central-1.compute.internal)
+uname -r: 6.12.120-145.219.amzn2023.x86_64 (package kernel6.12, its fix: 6.12.120-145.220.amzn2023, advisory ALAS2023-2026-3660)
+system-release: system-release-2023.12.20261215-0.amzn2023.noarch; /etc/dnf/vars/releasever: none
+$ dnf check-release-update
+  WARNING:
+    A newer release of "Amazon Linux" is available.
+    Available Versions:
+    Version 2023.12.20261217:
+rpm -q kernel6.12: kernel6.12-6.12.120-145.219.amzn2023.x86_64 
+dnf versionlock list (kernel lines):
+  kernel6.12-1:6.12.120-145.219.amzn2023.*
+  kernel-srpm-macros-0:1.0-14.amzn2023.0.3.*
+  kernel6.12-devel-1:6.12.120-145.219.amzn2023.*
+  kernel-livepatch-repo-s3-0:2023.12.20261215-0.amzn2023.*
+  kernel6.12-headers-1:6.12.120-145.219.amzn2023.*
+[locked, own version] $ dnf -y upgrade kernel6.12
+Nothing to do.
+Complete!
+[locked, 2023.12.20261218] $ dnf -y update --advisory ALAS2023-2026-3660 --releasever 2023.12.20261218
+No security updates needed, but 6 updates available
+Nothing to do.
+Complete!
+$ dnf versionlock delete 'kernel6.12*'
+Deleting versionlock for: kernel6.12-1:6.12.120-145.219.amzn2023.*
+Deleting versionlock for: kernel6.12-devel-1:6.12.120-145.219.amzn2023.*
+Deleting versionlock for: kernel6.12-headers-1:6.12.120-145.219.amzn2023.*
+kernel6.12 lines left in dnf versionlock list: 0
+[unlocked, own version] $ dnf -y upgrade kernel6.12
+Nothing to do.
+Complete!
+[unlocked, 2023.12.20261218] $ dnf -y update --advisory ALAS2023-2026-3660 --releasever 2023.12.20261218
+Install  2 Packages
+Upgrade  1 Package
+  Installing       : kernel6.12-devel-1:6.12.120-145.220.amzn2023.x86_64    1/4 
+  Installing       : kernel6.12-1:6.12.120-145.220.amzn2023.x86_64          2/4 
+  Upgrading        : kernel6.12-headers-1:6.12.120-145.220.amzn2023.x86_6   3/4 
+grubby --default-kernel: /boot/vmlinuz-6.12.120-145.220.amzn2023.x86_64
+rpm -q kernel6.12 now: kernel6.12-6.12.120-145.219.amzn2023.x86_64 kernel6.12-6.12.120-145.220.amzn2023.x86_64 
+node-a: running 6.12.120-145.219.amzn2023.x86_64; newest kernel6.12 installed: plain 6.12.120-145.219.amzn2023, advisory 6.12.120-145.219.amzn2023, unlocked-plain 6.12.120-145.219.amzn2023, unlocked-advisory 6.12.120-145.220.amzn2023
+HERO_MEASURE: node_kernel_locked[node-a]=1
+HERO_MEASURE: node_running_fixed_before[node-a]=0
+HERO_MEASURE: node_installed_fixed[node-a-plain]=0
+HERO_MEASURE: node_installed_fixed[node-a-advisory]=0
+HERO_MEASURE: node_installed_fixed[node-a-unlocked-plain]=0
+HERO_MEASURE: node_installed_fixed[node-a-unlocked-advisory]=1
+--- node-b (ip-10-0-1-59.eu-central-1.compute.internal)
+uname -r: 6.12.120-145.219.amzn2023.x86_64 (package kernel6.12, its fix: 6.12.120-145.220.amzn2023, advisory ALAS2023-2026-3660)
+system-release: system-release-2023.12.20261215-0.amzn2023.noarch; /etc/dnf/vars/releasever: none
+$ dnf check-release-update
+  WARNING:
+    A newer release of "Amazon Linux" is available.
+    Available Versions:
+    Version 2023.12.20261217:
+rpm -q kernel6.12: kernel6.12-6.12.120-145.219.amzn2023.x86_64 
+dnf versionlock list (kernel lines):
+  kernel6.12-1:6.12.120-145.219.amzn2023.*
+  kernel-srpm-macros-0:1.0-14.amzn2023.0.3.*
+  kernel6.12-devel-1:6.12.120-145.219.amzn2023.*
+  kernel-livepatch-repo-s3-0:2023.12.20261215-0.amzn2023.*
+  kernel6.12-headers-1:6.12.120-145.219.amzn2023.*
+[locked, own version] $ dnf -y upgrade kernel6.12
+Nothing to do.
+Complete!
+[locked, 2023.12.20261218] $ dnf -y update --advisory ALAS2023-2026-3660 --releasever 2023.12.20261218
+No security updates needed, but 6 updates available
+Nothing to do.
+Complete!
+$ dnf versionlock delete 'kernel6.12*'
+Deleting versionlock for: kernel6.12-1:6.12.120-145.219.amzn2023.*
+Deleting versionlock for: kernel6.12-devel-1:6.12.120-145.219.amzn2023.*
+Deleting versionlock for: kernel6.12-headers-1:6.12.120-145.219.amzn2023.*
+kernel6.12 lines left in dnf versionlock list: 0
+[unlocked, own version] $ dnf -y upgrade kernel6.12
+Nothing to do.
+Complete!
+[unlocked, 2023.12.20261218] $ dnf -y update --advisory ALAS2023-2026-3660 --releasever 2023.12.20261218
+Install  2 Packages
+Upgrade  1 Package
+  Installing       : kernel6.12-devel-1:6.12.120-145.220.amzn2023.x86_64    1/4 
+  Installing       : kernel6.12-1:6.12.120-145.220.amzn2023.x86_64          2/4 
+  Upgrading        : kernel6.12-headers-1:6.12.120-145.220.amzn2023.x86_6   3/4 
+grubby --default-kernel: /boot/vmlinuz-6.12.120-145.220.amzn2023.x86_64
+rpm -q kernel6.12 now: kernel6.12-6.12.120-145.219.amzn2023.x86_64 kernel6.12-6.12.120-145.220.amzn2023.x86_64 
+node-b: running 6.12.120-145.219.amzn2023.x86_64; newest kernel6.12 installed: plain 6.12.120-145.219.amzn2023, advisory 6.12.120-145.219.amzn2023, unlocked-plain 6.12.120-145.219.amzn2023, unlocked-advisory 6.12.120-145.220.amzn2023
+HERO_MEASURE: node_kernel_locked[node-b]=1
+HERO_MEASURE: node_running_fixed_before[node-b]=0
+HERO_MEASURE: node_installed_fixed[node-b-plain]=0
+HERO_MEASURE: node_installed_fixed[node-b-advisory]=0
+HERO_MEASURE: node_installed_fixed[node-b-unlocked-plain]=0
+HERO_MEASURE: node_installed_fixed[node-b-unlocked-advisory]=1
+recommended AMI release v20261225; EKS AMI CHANGELOG, # AMI Release v20261225, kernel 6.12 x86_64 source AMI: section not found
+HERO_MEASURE: recommended_ami_kernel_fixed[recommended]=null
+node-c (ip-10-0-0-29.eu-central-1.compute.internal), a new node on the recommended image, no dnf and no extra reboot: AMI ami-0ae6637ac831ddb55 amazon-eks-node-al2023-x86_64-standard-1.34-v20261225 2026-12-26T08:09:42.000Z
+node-c: system-release-2023.12.20261219-0.amzn2023.noarch; uname -r 6.12.120-145.220.amzn2023.x86_64; kernel6.12 lines in dnf versionlock list: 1
+HERO_MEASURE: new_node_running_fixed[node-c]=1
+host pods: ip-10-0-0-29.eu-central-1.compute.internal restarts=0 last=;ip-10-0-1-59.eu-central-1.compute.internal restarts=0 last=;ip-10-0-0-14.eu-central-1.compute.internal restarts=0 last=;
+HERO_RESULT: reproduced
+

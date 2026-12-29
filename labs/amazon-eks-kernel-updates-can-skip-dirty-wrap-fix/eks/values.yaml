@@ -1,0 +1,8 @@
+# The Splunk OTel Collector chart 0.165.0 sets host metrics to its new defaultCollectionInterval (1m). This pins host_metrics
+# to 10 s, the per-receiver override in the chart's UPGRADING.md, as in the proven disk-ops lab, so a node's points after its
+# reboot arrive every 10 s. Nothing else is set.
+agent:
+  config:
+    receivers:
+      host_metrics:
+        collection_interval: 10s
