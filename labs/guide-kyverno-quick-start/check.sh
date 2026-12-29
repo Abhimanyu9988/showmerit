@@ -49,6 +49,19 @@ echo "[ours] all Kyverno deployments Available $(( $(date +%s)-T )) s after helm
 kubectl get deploy -n kyverno -o jsonpath='{range .items[*]}{.metadata.name}={.spec.template.spec.containers[0].image}{"\n"}{end}' | tee -a "$OUT/versions.txt"
 kubectl get crd -o name | grep -c 'kyverno.io' | sed 's/^/[ours] kyverno.io CRDs after install: /' | tee -a "$OUT/versions.txt"
 kubectl api-resources --api-group=policies.kyverno.io -o wide 2>&1 | tee "$OUT/api-resources.txt"
+# [ours] Run 52460284905 (both attempts): step b3c1 was refused with "failed calling webhook validate-policy.kyverno.svc
+# ... connection refused" 0 s after the deployments were Available. Second pass, cause removed: ask the API server
+# with --dry-run=server (nothing is created) every 2 s until the page's policy would be accepted, then follow the
+# page from b2c1 as before. Writes probe.txt: the seconds from the end of helm install and from Available.
+DRY=$(mktemp); sed '1s/kubectl create -f-/kubectl create --dry-run=server -f-/' "$CMDS/b3c1.sh" > "$DRY"
+TA=$(date +%s); first=""; : > "$OUT/probe.txt"
+for i in $(seq 1 90); do
+  r=$(bash "$DRY" 2>&1); rc=$?
+  echo "t+$(( $(date +%s)-TA ))s after Available, exit $rc: $(echo "$r" | one | cut -c1-200)" >> "$OUT/probe.txt"
+  [ $rc = 0 ] && { first=$(( $(date +%s)-TA )); break; }; sleep 2; done
+kubectl get endpointslices -n kyverno -o wide 2>&1 >> "$OUT/probe.txt"
+uniq -c -f2 "$OUT/probe.txt" | head -20
+note probe-ours "${first:-none}" '(not on the page) when would the first policy be accepted?' "first accepted ${first:-never} s after all deployments were Available ($(( TA-T )) s after helm install returned); $(grep -c 'exit 1' "$OUT/probe.txt") refused tries before"
 
 # ---------- Validate Resources
 step b2c1 'namespace/quick-start-validation created'
@@ -121,6 +134,19 @@ note left-ours 0 'release and namespace gone; Helm keeps some Kyverno CRDs' "$(o
 # [ours] does the cluster still accept new objects (no webhook left pointing at a deleted service)?
 { kubectl create namespace after-uninstall-check; kubectl -n after-uninstall-check run p --image registry.k8s.io/pause:3.10; echo "exit $?"; } > "$OUT/after-uninstall.txt" 2>&1
 note after-ours "$(tail -1 "$OUT/after-uninstall.txt" | tr -dc 0-9)" 'a new namespace and Pod are accepted' "$(one < "$OUT/after-uninstall.txt")"
+# [ours] the webhook configurations still there after uninstall: what do they catch, and do they block anything?
+kubectl get mutatingwebhookconfigurations,validatingwebhookconfigurations -o name | grep -i kyverno | xargs -r kubectl get -o yaml > "$OUT/left-webhooks.yaml" 2>&1
+kubectl get validatingwebhookconfigurations -o json | python3 -c 'import json,sys
+for w in json.load(sys.stdin)["items"]:
+  if "kyverno" not in w["metadata"]["name"]: continue
+  for h in w.get("webhooks",[]): print(w["metadata"]["name"], h["name"], "failurePolicy="+h.get("failurePolicy",""), "service="+str(h["clientConfig"].get("service",{}).get("name")), "rules="+json.dumps(h.get("rules")), "objectSelector="+json.dumps(h.get("objectSelector")))' 2>&1 | tee "$OUT/left-webhooks.txt"
+{ echo '$ kubectl -n after-uninstall-check create configmap ttl-check --from-literal=a=b, then label cleanup.kyverno.io/ttl=1h'
+  kubectl -n after-uninstall-check create configmap ttl-check --from-literal=a=b; echo "exit $?"
+  kubectl -n after-uninstall-check label configmap ttl-check cleanup.kyverno.io/ttl=1h; echo "exit $?"
+  echo '$ kubectl -n after-uninstall-check run ttl-pod --image registry.k8s.io/pause:3.10 --labels cleanup.kyverno.io/ttl=1h'
+  kubectl -n after-uninstall-check run ttl-pod --image registry.k8s.io/pause:3.10 --labels cleanup.kyverno.io/ttl=1h; echo "exit $?"; } > "$OUT/after-uninstall-ttl.txt" 2>&1
+cat "$OUT/after-uninstall-ttl.txt"
+note ttl-ours - '(not on the page) objects with the ttl label after uninstall' "$(one < "$OUT/after-uninstall-ttl.txt")"
 
 kind delete cluster
 echo; echo "===== steps"; column -t -s $'\t' "$OUT/steps.tsv" 2>/dev/null || cat "$OUT/steps.tsv"
