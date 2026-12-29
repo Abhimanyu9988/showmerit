@@ -12,11 +12,13 @@ SRC=$PWD; W=$(mktemp -d); trap 'kill $REC 2>/dev/null; rm -rf "$W" 2>/dev/null |
 cp up.py up.mjs main.tf "$W"; cd "$W"
 head -c 1000000 /dev/zero > small.bin; head -c 104857600 /dev/zero > big.bin; mkdir d; head -c 1000 /dev/zero > d/a; chmod -R a+rwX .
 export AWS_ACCESS_KEY_ID=lab AWS_SECRET_ACCESS_KEY=lab AWS_DEFAULT_REGION=eu-central-1 AWS_REGION=eu-central-1
-E=http://127.0.0.1:9555; : > w.tsv; python3 "$SRC/recorder.py" 9555 "$W/w.tsv" & REC=$!; sleep 1
+E=http://127.0.0.1:9555; : > w.tsv; python3 "$SRC/recorder.py" 9555 "$W/w.tsv" & REC=$!
+openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=127.0.0.1 -keyout k.pem -out c.pem 2>/dev/null
+python3 "$SRC/recorder.py" 9556 "$W/w.tsv" c.pem k.pem & REC="$REC $!"; sleep 1
 R="$OUT/results.tsv"; printf 'tool\tversion\tdoes\trequest\theader_with_no_class_set\theader_when_STANDARD_IA_asked\n' > "$R"; bad=0
 t() { # tool, version, what it does, command, then the extra words that ask for STANDARD_IA
   local tool=$1 v=$2 what=$3 cmd=$4 ask=$5 a b op
-  : > w.tsv; timeout 300 bash -c "$cmd" > o1 2>&1 || { echo "FAILED: $tool $what"; tail -5 o1; bad=1; }
+  : > w.tsv; timeout 300 bash -c "$cmd" > o1 2>&1 || { echo "FAILED: $tool $what"; tail -25 o1; bad=1; }
   op=$(cut -f1 w.tsv | sort -u | paste -sd+); a=$(cut -f2 w.tsv | sort -u | paste -sd+)
   : > w.tsv; timeout 300 bash -c "$cmd $ask" > o2 2>&1 || { echo "FAILED control: $tool $what"; tail -5 o2; bad=1; }
   b=$(cut -f2 w.tsv | sort -u | paste -sd+)
@@ -44,12 +46,12 @@ t "AWS SDK for JavaScript" $v "lib-storage Upload, 20 MB (multipart)" "$D node:2
 v=$($P/s3cmd --version | awk '{print $3}'); S="$P/s3cmd --no-ssl --host=127.0.0.1:9555 --host-bucket=127.0.0.1:9555 --access_key=lab --secret_key=lab"
 t s3cmd $v "put, 1 MB" "$S put small.bin s3://lab/s" "--storage-class=STANDARD_IA"
 t s3cmd $v "put, 100 MB (multipart)" "$S put big.bin s3://lab/b" "--storage-class=STANDARD_IA"
-v=$($D rclone/rclone version | awk 'NR==1{print $2}'); C="$D rclone/rclone --config /dev/null --s3-provider AWS --s3-endpoint $E --s3-env-auth --s3-region eu-central-1 --s3-force-path-style --s3-no-check-bucket"
+v=$($D rclone/rclone version | awk 'NR==1{print $2}'); C="$D rclone/rclone --config /dev/null --s3-provider AWS --no-check-certificate --s3-endpoint https://127.0.0.1:9556 --s3-env-auth --s3-region eu-central-1 --s3-force-path-style --s3-no-check-bucket"
 t rclone $v "copyto, 1 MB" "$C copyto small.bin :s3:lab/s" "--s3-storage-class STANDARD_IA"
 t rclone $v "copyto, 100 MB, multipart from 50 MB" "$C --s3-upload-cutoff 50M copyto big.bin :s3:lab/b" "--s3-storage-class STANDARD_IA"
 $D hashicorp/terraform init -no-color >/dev/null 2>&1
 v=$(grep -m1 -A1 hashicorp/aws .terraform.lock.hcl | grep version | cut -d'"' -f2)
 T="rm -f terraform.tfstate* 2>/dev/null; $D hashicorp/terraform apply -no-color -auto-approve -refresh=false -var endpoint=$E"
-t "Terraform AWS provider" "$v" "aws_s3_object" "$T" "-var class=STANDARD_IA -state=ia.tfstate"
+t "Terraform AWS provider" "$v" "aws_s3_object" "$T" "-var class=STANDARD_IA"
 echo; column -t -s $'\t' "$R"; $D --entrypoint sh node:24 -c 'rm -rf /w/node_modules /w/.terraform /w/*.tfstate*' 2>/dev/null
 date -u +"end %FT%TZ"; [ $bad = 0 ] && echo "LAB PASSED" || { echo "LAB FAILED"; exit 1; }

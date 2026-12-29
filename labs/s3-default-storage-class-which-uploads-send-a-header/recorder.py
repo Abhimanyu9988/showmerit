@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""A tiny local stand-in for S3. It keeps nothing: it answers just enough for an upload to finish, and writes one line per
+"""A tiny local stand-in for S3. It keeps only names and sizes: it answers just enough for an upload to finish, and writes one line per
 write request with the x-amz-storage-class header the tool sent ("-" when there was none). Not S3, and it checks no signature."""
 import hashlib, http.server, os, socketserver, sys, urllib.parse as u
 LOG = sys.argv[2]
+HAVE = {}    # object path -> (size, etag, metadata headers), so a tool that reads its upload back finds it. The bytes are not kept.
+PARTS = {}
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     def log_message(self, *a): pass
@@ -26,24 +28,35 @@ class H(http.server.BaseHTTPRequestHandler):
         with open(LOG, "a") as f: f.write(f"{op}\t{self.headers.get('x-amz-storage-class', '-')}\t{self.headers.get('User-Agent', '-')[:90]}\n")
     def do_PUT(self):
         q = u.parse_qs(u.urlparse(self.path).query, keep_blank_values=True); b = self.body(); tag = f'"{hashlib.md5(b).hexdigest()}"'
+        path = u.urlparse(self.path).path; meta = {k: v for k, v in self.headers.items() if k.lower().startswith("x-amz-meta-")}
         if "partNumber" in q:
+            PARTS[path] = PARTS.get(path, 0) + len(b)
             if "x-amz-copy-source" in self.headers: return self.send(200, f"<CopyPartResult><ETag>{tag}</ETag><LastModified>2026-01-01T00:00:00Z</LastModified></CopyPartResult>")
             return self.send(200, ETag=tag)
         if len([p for p in u.urlparse(self.path).path.split("/") if p]) < 2 or set(q) - {"x-id"}: return self.send(200)   # bucket calls and object settings
         if "x-amz-copy-source" in self.headers:
-            self.note("CopyObject"); return self.send(200, f"<CopyObjectResult><ETag>{tag}</ETag><LastModified>2026-01-01T00:00:00Z</LastModified></CopyObjectResult>")
+            HAVE[path] = (11, tag, meta); self.note("CopyObject"); return self.send(200, f"<CopyObjectResult><ETag>{tag}</ETag><LastModified>2026-01-01T00:00:00Z</LastModified></CopyObjectResult>")
+        HAVE[path] = (len(b), tag, meta)
         self.note("PutObject"); self.send(200, ETag=tag)
     def do_POST(self):
         p = u.urlparse(self.path); q = u.parse_qs(p.query, keep_blank_values=True); self.body(); parts = p.path.strip("/").split("/", 1)
         if "uploads" in q:
-            self.note("CreateMultipartUpload")
+            self.note("CreateMultipartUpload"); PARTS[p.path] = 0
+            HAVE[p.path] = (0, '"0-1"', {k: v for k, v in self.headers.items() if k.lower().startswith("x-amz-meta-")})
             return self.send(200, f"<InitiateMultipartUploadResult><Bucket>{parts[0]}</Bucket><Key>{parts[-1]}</Key><UploadId>lab</UploadId></InitiateMultipartUploadResult>")
+        HAVE[p.path] = (PARTS.pop(p.path, 0), *HAVE.get(p.path, (0, '"0-1"', {}))[1:])
         self.send(200, f'<CompleteMultipartUploadResult><Location>x</Location><Bucket>{parts[0]}</Bucket><Key>{parts[-1]}</Key><ETag>"0-1"</ETag></CompleteMultipartUploadResult>')
     def do_HEAD(self):
         size = os.environ.get("SRC_SIZE", "11")
         if "/src/" in self.path:
             self.send_response(200); self.send_header("Content-Length", str(200 * 2**20) if "big" in self.path else size); self.send_header("ETag", '"0"')
             self.send_header("Last-Modified", "Thu, 01 Jan 2026 00:00:00 GMT"); self.end_headers(); return
+        o = HAVE.get(u.urlparse(self.path).path)
+        if o:
+            self.send_response(200); self.send_header("Content-Length", str(o[0])); self.send_header("ETag", o[1])
+            self.send_header("Last-Modified", "Thu, 01 Jan 2026 00:00:00 GMT")
+            for k, v in o[2].items(): self.send_header(k, v)
+            self.end_headers(); return
         self.send(404 if len([p for p in u.urlparse(self.path).path.split("/") if p]) > 1 else 200)
     def do_GET(self):
         q = u.parse_qs(u.urlparse(self.path).query, keep_blank_values=True)
@@ -51,4 +64,7 @@ class H(http.server.BaseHTTPRequestHandler):
         self.send(200, '<ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Name>lab</Name><KeyCount>0</KeyCount><MaxKeys>1000</MaxKeys><IsTruncated>false</IsTruncated></ListBucketResult>')
     def do_DELETE(self): self.send(204)
 class S(socketserver.ThreadingMixIn, http.server.HTTPServer): daemon_threads = True
-S(("0.0.0.0", int(sys.argv[1])), H).serve_forever()
+s = S(("127.0.0.1", int(sys.argv[1])), H)
+if len(sys.argv) > 3:    # a certificate and key: the same recorder over TLS, for tools that need it
+    import ssl; c = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); c.load_cert_chain(sys.argv[3], sys.argv[4]); s.socket = c.wrap_socket(s.socket, server_side=True)
+s.serve_forever()
