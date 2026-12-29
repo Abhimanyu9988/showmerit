@@ -9,6 +9,8 @@ OLD=20.3155.1; NEW=20.3155.2
 # pinned from the repository's signed Packages index, read 29 Dec 2026, 04:4x UTC
 declare -A SUM=([20.3155.1]=b4182c37a38a98a48b48e0d578f4a5af97ec6994f9dc590a3487ee0ec4276a82 [20.3155.2]=e99991bef3885b50237c0abd65259d2c501f1d4f86638efc708320f0e9dbcdd0)
 FPR=31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE   # the fingerprint Anthropic's install page names
+# ubuntu images delete downloaded .deb files after install; keep them so their sha256 can be checked
+rm -f /etc/apt/apt.conf.d/docker-clean; echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' > /etc/apt/apt.conf.d/01keep
 apt-get update -qq >/dev/null && apt-get install -y -qq curl gnupg python3 >/dev/null 2>&1
 # 1. the key, as the docs say
 curl -fsSLo /usr/share/keyrings/claude-desktop-archive-keyring.asc https://downloads.claude.ai/claude-desktop/key.asc
@@ -52,10 +54,16 @@ if [ -s /tmp/asar-old.txt ] && [ -s /tmp/asar-new.txt ]; then
   comm -13 /tmp/a-old /tmp/a-new > /out/asar-files-new.txt
   join -t $'\t' <(sort /tmp/asar-old.txt) <(sort /tmp/asar-new.txt) | awk -F'\t' '$2!=$4 || $3!=$5' | cut -f1 > /out/asar-files-changed.txt
   row "app.asar files gone / new / changed" "$(wc -l < /out/asar-files-gone.txt) / $(wc -l < /out/asar-files-new.txt) / $(wc -l < /out/asar-files-changed.txt)"
+  # bundler chunks carry a random name each build (index.chunk-xxxxxxxx.js), so leave those out of the named lists
+  nochunk(){ grep -v -E 'chunk-[0-9a-z]{8}\.js' "$1" | tr '\n' ' ' | sed 's/ $//'; }
+  row "app.asar files gone, chunks left out" "$(nochunk /out/asar-files-gone.txt)"
+  row "app.asar files new, chunks left out" "$(nochunk /out/asar-files-new.txt)"
+  row "app.asar chunk files, $OLD / $NEW" "$(grep -c -E 'chunk-[0-9a-z]{8}\.js' /tmp/a-old) / $(grep -c -E 'chunk-[0-9a-z]{8}\.js' /tmp/a-new)"
 fi
 # native parts outside the asar (.node files), by name and sha256
 for v in old new; do mkdir -p /tmp/x-$v; dpkg-deb -x /tmp/$v.deb /tmp/x-$v; (cd /tmp/x-$v && find . -name '*.node' -type f -exec sha256sum {} + | sort -k2) > /out/native-$v.txt; done
-row "native .node files, $OLD / $NEW" "$(wc -l < /out/native-old.txt) / $(wc -l < /out/native-new.txt)"
+# .node files outside app.asar (inside it they show in the asar lists)
+row "native .node files outside app.asar, $OLD / $NEW" "$(wc -l < /out/native-old.txt) / $(wc -l < /out/native-new.txt)"
 row "native .node files only in $OLD" "$(comm -23 <(awk '{print $2}' /out/native-old.txt) <(awk '{print $2}' /out/native-new.txt) | tr '\n' ' ' | sed 's/ $//')"
 row "native .node files only in $NEW" "$(comm -13 <(awk '{print $2}' /out/native-old.txt) <(awk '{print $2}' /out/native-new.txt) | tr '\n' ' ' | sed 's/ $//')"
 row "native .node files changed" "$(join -1 2 -2 2 <(sort -k2 /out/native-old.txt) <(sort -k2 /out/native-new.txt) | awk '$2!=$3{print $1}' | tr '\n' ' ' | sed 's/ $//')"
