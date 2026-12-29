@@ -1,0 +1,2 @@
+NAME      TYPE                             DATA   AGE
+regcred   kubernetes.io/dockerconfigjson   1      0s

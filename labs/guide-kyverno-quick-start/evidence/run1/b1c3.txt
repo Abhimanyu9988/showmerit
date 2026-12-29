@@ -1,0 +1,64 @@
+I1229 06:02:22.548672    4558 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 06:02:22.548727    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.553139    4558 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 06:02:22.553163    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.577162    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.587827    4558 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 06:02:22.587864    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.589613    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.590740    4558 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 06:02:22.590755    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.592799    4558 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 06:02:22.592821    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.592845    4558 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 06:02:22.592850    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.596582    4558 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 06:02:22.596601    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.718928    4558 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 06:02:22.718960    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.732199    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.764202    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.764293    4558 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 06:02:22.764536    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.775204    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.778079    4558 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 06:02:22.778106    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.838460    4558 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 06:02:22.838487    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:22.867732    4558 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 06:02:22.867776    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:23.096566    4558 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 06:02:23.096619    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 06:02:23.104307    4558 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 06:02:23.104338    4558 warnings.go:107] "Warning: unrecognized format \"int64\""
+NAME: kyverno
+LAST DEPLOYED: Tue Dec 29 06:02:09 2026
+NAMESPACE: kyverno
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+NOTES:
+Chart version: 3.10.0
+Kyverno version: v1.20.0
+
+Thank you for installing kyverno! Your release is named kyverno.
+
+The following components have been installed in your cluster:
+- CRDs
+- Admission controller
+- Reports controller
+- Cleanup controller
+- Background controller
+
+
+⚠️  WARNING: Setting the admission controller replica count below 2 means Kyverno is not running in high availability mode.
+
+
+⚠️  WARNING: PolicyExceptions are disabled by default. To enable them, set '--enablePolicyException' to true.
+⚠️  WARNING: The legacy kyverno.io policy types are deprecated and will be removed in a future release. Migrate to their policies.kyverno.io replacements:
+    - ClusterPolicy / Policy → ValidatingPolicy, MutatingPolicy, GeneratingPolicy, ImageValidatingPolicy (and their namespaced variants)
+    - ClusterCleanupPolicy / CleanupPolicy → DeletingPolicy / NamespacedDeletingPolicy
+    - PolicyException (kyverno.io) → PolicyException (policies.kyverno.io)
+    See https://kyverno.io/docs/guides/migration-to-cel/ for the migration guide.
+
+💡 Note: There is a trade-off when deciding which approach to take regarding Namespace exclusions. Please see the documentation at https://kyverno.io/docs/installation/#security-vs-operability to understand the risks.

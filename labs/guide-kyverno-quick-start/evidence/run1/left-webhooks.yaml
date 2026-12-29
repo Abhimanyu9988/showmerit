@@ -1,0 +1,90 @@
+apiVersion: v1
+items:
+- apiVersion: admissionregistration.k8s.io/v1
+  kind: ValidatingWebhookConfiguration
+  metadata:
+    annotations:
+      admissions.enforcer/disabled: "true"
+    creationTimestamp: "2026-12-29T06:03:18Z"
+    generation: 1
+    labels:
+      webhook.kyverno.io/managed-by: kyverno
+    name: kyverno-cleanup-validating-webhook-cfg
+    resourceVersion: "1156"
+    uid: ee9b28b6-9901-49d2-98d2-636962685258
+  webhooks:
+  - admissionReviewVersions:
+    - v1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUM3VENDQWRXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFZTVJZd0ZBWURWUVFEREEwcUxtdDUKZG1WeWJtOHVjM1pqTUI0WERUSTJNVEl5T1RBMU1ESXlPRm9YRFRJM01USXlPVEEyTURJeU9Gb3dHREVXTUJRRwpBMVVFQXd3TktpNXJlWFpsY201dkxuTjJZekNDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFEZ2dFUEFEQ0NBUW9DCmdnRUJBTWdlczg0Vm95Y1Z1TlFWdW0wQ0F4Y3hBVlFBYTQwL0dVM3l5bzNJWjEvSGw4S1hFaFowOWVnSTI0RlIKQVVSRzBTc3VpUjZnM09abUtiZWNLS1UwbERIQ1NxaFFTUmpNb0owVi9FRVZKOHZ2RHhtWXA4cG1SNkZTQmdBQgpXWWJ0cUNXTHBYcGNRaHdISlo1N05uZ1VFdTBnL0dpWEJrcXRJZFRUeXZtSDREMHIvaVNoR3JxV1IzakF3NUFVClAyS05Pejdod3hZWkJiVWxhYVYxanA5QlZMWDJQZ2M1clRsV2tBN2FVWVo1QStXRGpPanVJcVl5amw4VWUvUXMKQmlvenlyeE1JMm5mM2JodTNqZjBjeWI1YTQ3Rkg1ZFpqSHZXNE5rdnp3ZktRRDg4WkpWN1NnNk1Dd1dVcGpwQwptaVVvdVN4OXZuNXpTcTIxYmt3UFlaemJJb0VDQXdFQUFhTkNNRUF3RGdZRFZSMFBBUUgvQkFRREFnS2tNQThHCkExVWRFd0VCL3dRRk1BTUJBZjh3SFFZRFZSME9CQllFRkEzWXdLRVI2VTJFRVE1ZFNUVjhRVnViNEJkVk1BMEcKQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUFRc0xXOEk2TVZDYVdzaXhjL3pXMlFlUXNvcmx3Vm1JNWx1cm9NdnpZYgp6dlhqYVEvRG1XVjVKNDNIcXBSZVUxVHFDUlMxU0FoeXB6Ym5MRnhRckg1Y2lEUm5HRXFwTGVHQ2xWanIzeDl4CmFYTDN2WE9GNU5HR3F6Rko2dWR0STM1NERMZ1NwUWdKNVF1cU9EWmdGNWh3WGFQalg2c1ZnbDBpbXF6THJqbEgKOGNxaEdMTkdkdGNZUFZpTXU0c2NRUEpLNXd2NDFlcFVQa3kyOVB2T1l2Q05VYVlZU0NiQkYrWFNBeVFTL1phVAp6aGY0V2h5QXRERDBsZmE2TmR3dWtPZGlxRmNUWHhDeENCSmo0SURSaGVUazl4ZHRaWHBHWThSdlRUM0EyVVN2Cjdva2xCemgyUkc2VmRzR0FwZVBLbm9JZHBienVxa29nUmFFWVN0Q1hudVNSCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+      service:
+        name: kyverno-cleanup-controller
+        namespace: kyverno
+        path: /validate
+        port: 443
+    failurePolicy: Fail
+    matchPolicy: Equivalent
+    name: kyverno-cleanup-controller.kyverno.svc
+    namespaceSelector: {}
+    objectSelector: {}
+    rules:
+    - apiGroups:
+      - kyverno.io
+      apiVersions:
+      - v2
+      - v2beta1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - cleanuppolicies/*
+      - clustercleanuppolicies/*
+      scope: '*'
+    sideEffects: None
+    timeoutSeconds: 10
+- apiVersion: admissionregistration.k8s.io/v1
+  kind: ValidatingWebhookConfiguration
+  metadata:
+    annotations:
+      admissions.enforcer/disabled: "true"
+    creationTimestamp: "2026-12-29T06:03:18Z"
+    generation: 1
+    labels:
+      webhook.kyverno.io/managed-by: kyverno
+    name: kyverno-ttl-validating-webhook-cfg
+    resourceVersion: "1163"
+    uid: 51b62972-6add-42f1-8719-4cefe7bdde6a
+  webhooks:
+  - admissionReviewVersions:
+    - v1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUM3VENDQWRXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFZTVJZd0ZBWURWUVFEREEwcUxtdDUKZG1WeWJtOHVjM1pqTUI0WERUSTJNVEl5T1RBMU1ESXlPRm9YRFRJM01USXlPVEEyTURJeU9Gb3dHREVXTUJRRwpBMVVFQXd3TktpNXJlWFpsY201dkxuTjJZekNDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFEZ2dFUEFEQ0NBUW9DCmdnRUJBTWdlczg0Vm95Y1Z1TlFWdW0wQ0F4Y3hBVlFBYTQwL0dVM3l5bzNJWjEvSGw4S1hFaFowOWVnSTI0RlIKQVVSRzBTc3VpUjZnM09abUtiZWNLS1UwbERIQ1NxaFFTUmpNb0owVi9FRVZKOHZ2RHhtWXA4cG1SNkZTQmdBQgpXWWJ0cUNXTHBYcGNRaHdISlo1N05uZ1VFdTBnL0dpWEJrcXRJZFRUeXZtSDREMHIvaVNoR3JxV1IzakF3NUFVClAyS05Pejdod3hZWkJiVWxhYVYxanA5QlZMWDJQZ2M1clRsV2tBN2FVWVo1QStXRGpPanVJcVl5amw4VWUvUXMKQmlvenlyeE1JMm5mM2JodTNqZjBjeWI1YTQ3Rkg1ZFpqSHZXNE5rdnp3ZktRRDg4WkpWN1NnNk1Dd1dVcGpwQwptaVVvdVN4OXZuNXpTcTIxYmt3UFlaemJJb0VDQXdFQUFhTkNNRUF3RGdZRFZSMFBBUUgvQkFRREFnS2tNQThHCkExVWRFd0VCL3dRRk1BTUJBZjh3SFFZRFZSME9CQllFRkEzWXdLRVI2VTJFRVE1ZFNUVjhRVnViNEJkVk1BMEcKQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUFRc0xXOEk2TVZDYVdzaXhjL3pXMlFlUXNvcmx3Vm1JNWx1cm9NdnpZYgp6dlhqYVEvRG1XVjVKNDNIcXBSZVUxVHFDUlMxU0FoeXB6Ym5MRnhRckg1Y2lEUm5HRXFwTGVHQ2xWanIzeDl4CmFYTDN2WE9GNU5HR3F6Rko2dWR0STM1NERMZ1NwUWdKNVF1cU9EWmdGNWh3WGFQalg2c1ZnbDBpbXF6THJqbEgKOGNxaEdMTkdkdGNZUFZpTXU0c2NRUEpLNXd2NDFlcFVQa3kyOVB2T1l2Q05VYVlZU0NiQkYrWFNBeVFTL1phVAp6aGY0V2h5QXRERDBsZmE2TmR3dWtPZGlxRmNUWHhDeENCSmo0SURSaGVUazl4ZHRaWHBHWThSdlRUM0EyVVN2Cjdva2xCemgyUkc2VmRzR0FwZVBLbm9JZHBienVxa29nUmFFWVN0Q1hudVNSCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+      service:
+        name: kyverno-cleanup-controller
+        namespace: kyverno
+        path: /verifyttl
+        port: 443
+    failurePolicy: Ignore
+    matchPolicy: Equivalent
+    name: kyverno-cleanup-controller.kyverno.svc
+    namespaceSelector: {}
+    objectSelector:
+      matchExpressions:
+      - key: cleanup.kyverno.io/ttl
+        operator: Exists
+    rules:
+    - apiGroups:
+      - '*'
+      apiVersions:
+      - '*'
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - '*'
+      scope: '*'
+    sideEffects: None
+    timeoutSeconds: 10
+kind: List
+metadata:
+  resourceVersion: ""

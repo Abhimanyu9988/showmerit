@@ -1,0 +1,5 @@
+role.rbac.authorization.k8s.io/kyverno-quick-start-source-secret created
+rolebinding.rbac.authorization.k8s.io/kyverno-quick-start-source-secret created
+namespace/quick-start-generated created
+role.rbac.authorization.k8s.io/kyverno-quick-start-generated-secret created
+rolebinding.rbac.authorization.k8s.io/kyverno-quick-start-generated-secret created

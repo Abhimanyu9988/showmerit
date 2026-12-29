@@ -1,0 +1,35 @@
+b1c1	helm repo add kyverno https://kyverno.github.io/kyverno/
+b1c2	helm repo update
+b1c3	helm install kyverno kyverno/kyverno -n kyverno --create-namespace
+b2c1	kubectl create namespace quick-start-validation
+b3c1	kubectl create -f- << EOF
+b4c1	kubectl -n quick-start-validation create deployment nginx --image=nginx
+b5c1	kubectl -n quick-start-validation run nginx --image registry.k8s.io/pause:3.10 --labels team=backend
+b6c1	kubectl delete validatingpolicy require-labels
+b6c2	kubectl delete namespace quick-start-validation
+b7c1	kubectl create namespace quick-start-mutation
+b8c1	kubectl create -f- << EOF
+b9c1	kubectl -n quick-start-mutation run redis --image registry.k8s.io/pause:3.10
+b10c1	kubectl -n quick-start-mutation get pod redis --show-labels
+b11c1	kubectl -n quick-start-mutation run newredis --image registry.k8s.io/pause:3.10 -l team=alpha
+b12c1	kubectl -n quick-start-mutation get pod newredis --show-labels
+b13c1	kubectl delete mutatingpolicy add-labels
+b13c2	kubectl delete namespace quick-start-mutation
+b14c1	kubectl create namespace quick-start-source
+b14c2	kubectl -n quick-start-source create secret docker-registry regcred \
+b15c1	kubectl apply -f- << EOF
+b16c1	kubectl create -f- << EOF
+b17c1	kubectl wait --for='jsonpath={.status.conditionStatus.ready}=true' generatingpolicy/sync-secrets --timeout=120s
+b17c2	kubectl label namespace quick-start-generated quick-start.kyverno.io/ready=true
+b18c1	kubectl wait --for=create secret/regcred -n quick-start-generated --timeout=120s
+b18c2	kubectl -n quick-start-generated get secret
+b19c1	kubectl delete generatingpolicy sync-secrets
+b19c2	kubectl -n quick-start-generated delete secret regcred --ignore-not-found
+b19c3	kubectl -n quick-start-generated delete rolebinding kyverno-quick-start-generated-secret
+b19c4	kubectl -n quick-start-generated delete role kyverno-quick-start-generated-secret
+b19c5	kubectl -n quick-start-source delete rolebinding kyverno-quick-start-source-secret
+b19c6	kubectl -n quick-start-source delete role kyverno-quick-start-source-secret
+b19c7	kubectl -n quick-start-source delete secret regcred
+b19c8	kubectl delete namespace quick-start-generated quick-start-source
+b20c1	helm uninstall kyverno -n kyverno
+b20c2	kubectl delete namespace kyverno

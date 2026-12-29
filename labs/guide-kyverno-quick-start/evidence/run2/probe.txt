@@ -1,0 +1,8 @@
+t+0s after Available, exit 0: validatingpolicy.policies.kyverno.io/require-labels created (server dry run) 
+NAME                                          ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+kyverno-background-controller-metrics-tfrb4   IPv4          8000    10.244.0.9   26s
+kyverno-cleanup-controller-2dn8k              IPv4          9443    10.244.0.7   26s
+kyverno-cleanup-controller-metrics-jdjmz      IPv4          8000    10.244.0.7   26s
+kyverno-reports-controller-metrics-729gd      IPv4          8000    10.244.0.6   26s
+kyverno-svc-lz4cn                             IPv4          9443    10.244.0.8   26s
+kyverno-svc-metrics-qnl2q                     IPv4          8000    10.244.0.8   26s

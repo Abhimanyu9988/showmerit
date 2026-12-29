@@ -1,0 +1,9 @@
+These resources were kept due to the resource policy:
+[CustomResourceDefinition] policies.kyverno.io
+[CustomResourceDefinition] policyexceptions.kyverno.io
+[CustomResourceDefinition] cleanuppolicies.kyverno.io
+[CustomResourceDefinition] clustercleanuppolicies.kyverno.io
+[CustomResourceDefinition] clusterpolicies.kyverno.io
+[ConfigMap] kyverno
+
+release "kyverno" uninstalled

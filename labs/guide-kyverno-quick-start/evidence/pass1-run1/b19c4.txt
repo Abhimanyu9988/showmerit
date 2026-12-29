@@ -1,0 +1,1 @@
+role.rbac.authorization.k8s.io "kyverno-quick-start-generated-secret" deleted from quick-start-generated namespace

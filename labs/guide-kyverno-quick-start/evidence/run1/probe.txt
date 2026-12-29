@@ -1,0 +1,9 @@
+t+0s after Available, exit 1: Error from server (InternalError): error when creating "STDIN": Internal error occurred: failed calling webhook "validate-policy.kyverno.svc": failed to call webhook: Post "https://kyverno-svc.kyverno
+t+2s after Available, exit 0: validatingpolicy.policies.kyverno.io/require-labels created (server dry run) 
+NAME                                          ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+kyverno-background-controller-metrics-8spxq   IPv4          8000    10.244.0.7   22s
+kyverno-cleanup-controller-7p5pz              IPv4          9443    10.244.0.8   22s
+kyverno-cleanup-controller-metrics-mkspx      IPv4          8000    10.244.0.8   22s
+kyverno-reports-controller-metrics-hxdm6      IPv4          8000    10.244.0.9   22s
+kyverno-svc-gpj9f                             IPv4          9443    10.244.0.6   22s
+kyverno-svc-metrics-sjfvg                     IPv4          8000    10.244.0.6   22s

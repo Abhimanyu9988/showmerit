@@ -1,0 +1,655 @@
+b1c1	helm repo add kyverno https://kyverno.github.io/kyverno/
+b1c2	helm repo update
+b1c3	helm install kyverno kyverno/kyverno -n kyverno --create-namespace
+b2c1	kubectl create namespace quick-start-validation
+b3c1	kubectl create -f- << EOF
+b4c1	kubectl -n quick-start-validation create deployment nginx --image=nginx
+b5c1	kubectl -n quick-start-validation run nginx --image registry.k8s.io/pause:3.10 --labels team=backend
+b6c1	kubectl delete validatingpolicy require-labels
+b6c2	kubectl delete namespace quick-start-validation
+b7c1	kubectl create namespace quick-start-mutation
+b8c1	kubectl create -f- << EOF
+b9c1	kubectl -n quick-start-mutation run redis --image registry.k8s.io/pause:3.10
+b10c1	kubectl -n quick-start-mutation get pod redis --show-labels
+b11c1	kubectl -n quick-start-mutation run newredis --image registry.k8s.io/pause:3.10 -l team=alpha
+b12c1	kubectl -n quick-start-mutation get pod newredis --show-labels
+b13c1	kubectl delete mutatingpolicy add-labels
+b13c2	kubectl delete namespace quick-start-mutation
+b14c1	kubectl create namespace quick-start-source
+b14c2	kubectl -n quick-start-source create secret docker-registry regcred \
+b15c1	kubectl apply -f- << EOF
+b16c1	kubectl create -f- << EOF
+b17c1	kubectl wait --for='jsonpath={.status.conditionStatus.ready}=true' generatingpolicy/sync-secrets --timeout=120s
+b17c2	kubectl label namespace quick-start-generated quick-start.kyverno.io/ready=true
+b18c1	kubectl wait --for=create secret/regcred -n quick-start-generated --timeout=120s
+b18c2	kubectl -n quick-start-generated get secret
+b19c1	kubectl delete generatingpolicy sync-secrets
+b19c2	kubectl -n quick-start-generated delete secret regcred --ignore-not-found
+b19c3	kubectl -n quick-start-generated delete rolebinding kyverno-quick-start-generated-secret
+b19c4	kubectl -n quick-start-generated delete role kyverno-quick-start-generated-secret
+b19c5	kubectl -n quick-start-source delete rolebinding kyverno-quick-start-source-secret
+b19c6	kubectl -n quick-start-source delete role kyverno-quick-start-source-secret
+b19c7	kubectl -n quick-start-source delete secret regcred
+b19c8	kubectl delete namespace quick-start-generated quick-start-source
+b20c1	helm uninstall kyverno -n kyverno
+b20c2	kubectl delete namespace kyverno
+guide: https://kyverno.io/docs/introduction/quick-start/
+read: 2026-12-29, kyverno/website main 6bd4ae97, quick-start.md blob afd5e71
+run started 2026-12-29T05:56:35Z
+kind v0.30.0 go1.24.6 linux/amd64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+version.BuildInfo{Version:"v4.3.3", GitCommit:"cd79a8946f4c14b5c153fe988f14d0b2fe32f11c", GitTreeState:"clean", GoVersion:"go1.27.4", KubeClientVersion:"v1.37"}
+docker 29.4.2
+Ubuntu 26.04.1 LTS
+x86_64
+cpus 4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+
+## [ours] kind create cluster
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.34.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Have a nice day! 👋
+node/kind-control-plane condition met
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.34.0
+
+## b1c1 (05:57:21)
+$ helm repo add kyverno https://kyverno.github.io/kyverno/
+"kyverno" has been added to your repositories
+[exit 0]
+-> guide says: "kyverno" has been added to your repositories
+-> happened:   exit 0; "kyverno" has been added to your repositories 
+
+## b1c2 (05:57:22)
+$ helm repo update
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "kyverno" chart repository
+Update Complete. ⎈Happy Helming!⎈
+[exit 0]
+-> guide says: repository list updated
+-> happened:   exit 0; Hang tight while we grab the latest from your chart repositories... ...Successfully got an update from the "kyverno" chart repository Update Complete. ⎈Happy Helming!⎈ 
+
+## b1c3 (05:57:22)
+$ helm install kyverno kyverno/kyverno -n kyverno --create-namespace
+I1229 05:57:34.930457    4569 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 05:57:34.930519    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:34.930530    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:34.930458    4569 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 05:57:34.930582    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:34.948115    4569 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 05:57:34.948185    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:34.950836    4569 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 05:57:34.950855    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:34.952624    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:34.953754    4569 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 05:57:34.953766    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:34.956618    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:34.957542    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:34.957591    4569 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 05:57:34.957595    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:34.959944    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:34.965025    4569 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 05:57:34.965041    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:34.966811    4569 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 05:57:34.966821    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:34.968958    4569 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 05:57:34.968982    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:34.970678    4569 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 05:57:34.970687    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:35.005781    4569 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 05:57:35.005814    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:35.052669    4569 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 05:57:35.052710    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:35.252990    4569 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 05:57:35.253025    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1229 05:57:35.254241    4569 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1229 05:57:35.254256    4569 warnings.go:107] "Warning: unrecognized format \"int64\""
+NAME: kyverno
+LAST DEPLOYED: Tue Dec 29 05:57:23 2026
+NAMESPACE: kyverno
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+NOTES:
+Chart version: 3.10.0
+Kyverno version: v1.20.0
+
+Thank you for installing kyverno! Your release is named kyverno.
+
+The following components have been installed in your cluster:
+- CRDs
+- Admission controller
+- Reports controller
+- Cleanup controller
+- Background controller
+
+
+⚠️  WARNING: Setting the admission controller replica count below 2 means Kyverno is not running in high availability mode.
+
+
+⚠️  WARNING: PolicyExceptions are disabled by default. To enable them, set '--enablePolicyException' to true.
+⚠️  WARNING: The legacy kyverno.io policy types are deprecated and will be removed in a future release. Migrate to their policies.kyverno.io replacements:
+    - ClusterPolicy / Policy → ValidatingPolicy, MutatingPolicy, GeneratingPolicy, ImageValidatingPolicy (and their namespaced variants)
+    - ClusterCleanupPolicy / CleanupPolicy → DeletingPolicy / NamespacedDeletingPolicy
+    - PolicyException (kyverno.io) → PolicyException (policies.kyverno.io)
+    See https://kyverno.io/docs/guides/migration-to-cel/ for the migration guide.
+
+💡 Note: There is a trade-off when deciding which approach to take regarding Namespace exclusions. Please see the documentation at https://kyverno.io/docs/installation/#security-vs-operability to understand the risks.
+[exit 0]
+-> guide says: Kyverno installed in namespace kyverno
+-> happened:   exit 0; I1229 05:57:34.930457 4569 warnings.go:107] "Warning: unrecognized format \"int32\"" I1229 05:57:34.930519 4569 warnings.go:107] "Warning: unrecognized format \"int64\"" I1229 05:57:34.930530 4569 warnings.go:107] "Warning: unrecognized format \"int64\"" I1229 05:57:34.930458 4569 warnings.go:107] "Warning: unrecognized format \"int32\"" I1229 05:57:34.930582 4569 warnings.go:107] "Warning: unrecognized format \"int64\"" I1229 05:57:34.948115 4569 warnings.go:107] "Warning: unrecognized format \
+NAME   	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART         	APP VERSION
+kyverno	kyverno  	1       	2026-12-29 05:57:23.074792555 +0000 UTC	deployed	kyverno-3.10.0	v1.20.0    
+deployment.apps/kyverno-admission-controller condition met
+deployment.apps/kyverno-background-controller condition met
+deployment.apps/kyverno-cleanup-controller condition met
+deployment.apps/kyverno-reports-controller condition met
+[ours] all Kyverno deployments Available 18 s after helm install returned
+kyverno-admission-controller=reg.kyverno.io/kyverno/kyverno:v1.20.0
+kyverno-background-controller=reg.kyverno.io/kyverno/background-controller:v1.20.0
+kyverno-cleanup-controller=reg.kyverno.io/kyverno/cleanup-controller:v1.20.0
+kyverno-reports-controller=reg.kyverno.io/kyverno/reports-controller:v1.20.0
+[ours] kyverno.io CRDs after install: 20
+NAME                                SHORTNAMES   APIVERSION               NAMESPACED   KIND                              VERBS                                                        CATEGORIES
+deletingpolicies                    dpol         policies.kyverno.io/v1   false        DeletingPolicy                    delete,deletecollection,get,list,patch,create,update,watch   kyverno
+generatingpolicies                  gpol         policies.kyverno.io/v1   false        GeneratingPolicy                  delete,deletecollection,get,list,patch,create,update,watch   kyverno
+imagevalidatingpolicies             ivpol        policies.kyverno.io/v1   false        ImageValidatingPolicy             delete,deletecollection,get,list,patch,create,update,watch   kyverno
+mutatingpolicies                    mpol         policies.kyverno.io/v1   false        MutatingPolicy                    delete,deletecollection,get,list,patch,create,update,watch   kyverno
+namespaceddeletingpolicies          ndpol        policies.kyverno.io/v1   true         NamespacedDeletingPolicy          delete,deletecollection,get,list,patch,create,update,watch   kyverno
+namespacedgeneratingpolicies        ngpol        policies.kyverno.io/v1   true         NamespacedGeneratingPolicy        delete,deletecollection,get,list,patch,create,update,watch   kyverno
+namespacedimagevalidatingpolicies   nivpol       policies.kyverno.io/v1   true         NamespacedImageValidatingPolicy   delete,deletecollection,get,list,patch,create,update,watch   kyverno
+namespacedmutatingpolicies          nmpol        policies.kyverno.io/v1   true         NamespacedMutatingPolicy          delete,deletecollection,get,list,patch,create,update,watch   kyverno
+namespacedvalidatingpolicies        nvpol        policies.kyverno.io/v1   true         NamespacedValidatingPolicy        delete,deletecollection,get,list,patch,create,update,watch   kyverno
+policyexceptions                                 policies.kyverno.io/v1   true         PolicyException                   delete,deletecollection,get,list,patch,create,update,watch   
+validatingpolicies                  vpol         policies.kyverno.io/v1   false        ValidatingPolicy                  delete,deletecollection,get,list,patch,create,update,watch   kyverno
+
+## b2c1 (05:57:54)
+$ kubectl create namespace quick-start-validation
+namespace/quick-start-validation created
+[exit 0]
+-> guide says: namespace/quick-start-validation created
+-> happened:   exit 0; namespace/quick-start-validation created 
+
+## b3c1 (05:57:54)
+$ kubectl create -f- << EOF
+$ apiVersion: policies.kyverno.io/v1
+$ kind: ValidatingPolicy
+$ metadata:
+$   name: require-labels
+$ spec:
+$   validationActions:
+$     - Deny
+$   autogen:
+$     podControllers:
+$       controllers:
+$         - deployments
+$   matchConstraints:
+$     namespaceSelector:
+$       matchLabels:
+$         kubernetes.io/metadata.name: quick-start-validation
+$     resourceRules:
+$       - apiGroups: ['']
+$         apiVersions: ['v1']
+$         operations: ['CREATE', 'UPDATE']
+$         resources: ['pods']
+$   validations:
+$     - message: "label 'team' is required"
+$       expression: "has(object.metadata.labels) && has(object.metadata.labels.team) && object.metadata.labels.team != ''"
+$ EOF
+Error from server (InternalError): error when creating "STDIN": Internal error occurred: failed calling webhook "validate-policy.kyverno.svc": failed to call webhook: Post "https://kyverno-svc.kyverno.svc:443/policyvalidate?timeout=10s": dial tcp 10.96.46.153:443: connect: connection refused
+[exit 1]
+-> guide says: ValidatingPolicy require-labels created (policies.kyverno.io/v1)
+-> happened:   exit 1; Error from server (InternalError): error when creating "STDIN": Internal error occurred: failed calling webhook "validate-policy.kyverno.svc": failed to call webhook: Post "https://kyverno-svc.kyverno.svc:443/policyvalidate?timeout=10s": dial tcp 10.96.46.153:443: connect: connection refused 
+
+## b4c1 (05:57:54)
+$ kubectl -n quick-start-validation create deployment nginx --image=nginx
+deployment.apps/nginx created
+[exit 0]
+-> guide says: denied with the message: label 'team' is required
+-> happened:   exit 0; deployment.apps/nginx created 
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx   0/1     1            0           0s
+
+NAME                         READY   STATUS              RESTARTS   AGE
+pod/nginx-66686b6766-mz6c7   0/1     ContainerCreating   0          0s
+Error from server (NotFound): validatingpolicies.policies.kyverno.io "require-labels" not found
+$ [ours] kubectl -n quick-start-validation create deployment nginx-ours --image=nginx
+deployment.apps/nginx-ours created
+-> guide says: (after the policy is ready) denied: label 'team' is required
+-> happened:   exit 0; deployment.apps/nginx-ours created 
+
+## b5c1 (05:58:04)
+$ kubectl -n quick-start-validation run nginx --image registry.k8s.io/pause:3.10 --labels team=backend
+pod/nginx created
+[exit 0]
+-> guide says: pod/nginx created (compliant, allowed)
+-> happened:   exit 0; pod/nginx created 
+pod/nginx condition met
+-> guide says: the Pod runs
+-> happened:   nginx 1/1 Running 0 1s team=backend 
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx        1/1     1            1           11s
+deployment.apps/nginx-ours   1/1     1            1           1s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/nginx                         1/1     Running   0          1s
+pod/nginx-66686b6766-mz6c7        1/1     Running   0          11s
+pod/nginx-ours-679966b7fd-dk266   1/1     Running   0          1s
+
+## b6c1 (05:58:05)
+$ kubectl delete validatingpolicy require-labels
+Error from server (NotFound): validatingpolicies.policies.kyverno.io "require-labels" not found
+[exit 1]
+-> guide says: validatingpolicy deleted
+-> happened:   exit 1; Error from server (NotFound): validatingpolicies.policies.kyverno.io "require-labels" not found 
+
+## b6c2 (05:58:05)
+$ kubectl delete namespace quick-start-validation
+namespace "quick-start-validation" deleted
+[exit 0]
+-> guide says: namespace deleted (with the Deployment, if allowed, and the Pod)
+-> happened:   exit 0; namespace "quick-start-validation" deleted 
+
+## b7c1 (05:58:16)
+$ kubectl create namespace quick-start-mutation
+namespace/quick-start-mutation created
+[exit 0]
+-> guide says: namespace/quick-start-mutation created
+-> happened:   exit 0; namespace/quick-start-mutation created 
+
+## b8c1 (05:58:16)
+$ kubectl create -f- << EOF
+$ apiVersion: policies.kyverno.io/v1
+$ kind: MutatingPolicy
+$ metadata:
+$   name: add-labels
+$ spec:
+$   matchConstraints:
+$     namespaceSelector:
+$       matchLabels:
+$         kubernetes.io/metadata.name: quick-start-mutation
+$     resourceRules:
+$       - apiGroups: ['']
+$         apiVersions: ['v1']
+$         operations: ['CREATE', 'UPDATE']
+$         resources: ['pods']
+$   matchConditions:
+$     - name: team-label-missing
+$       expression: '!has(object.metadata.labels) || !has(object.metadata.labels.team)'
+$   mutations:
+$     - patchType: ApplyConfiguration
+$       applyConfiguration:
+$         expression: >
+$           Object{
+$             metadata: Object.metadata{
+$               labels: Object.metadata.labels{
+$                 team: "bravo"
+$               }
+$             }
+$           }
+$ EOF
+mutatingpolicy.policies.kyverno.io/add-labels created
+[exit 0]
+-> guide says: MutatingPolicy add-labels created (policies.kyverno.io/v1)
+-> happened:   exit 0; mutatingpolicy.policies.kyverno.io/add-labels created 
+
+## b9c1 (05:58:16)
+$ kubectl -n quick-start-mutation run redis --image registry.k8s.io/pause:3.10
+pod/redis created
+[exit 0]
+-> guide says: pod/redis created
+-> happened:   exit 0; pod/redis created 
+
+## b10c1 (05:58:16)
+$ kubectl -n quick-start-mutation get pod redis --show-labels
+NAME    READY   STATUS              RESTARTS   AGE   LABELS
+redis   0/1     ContainerCreating   0          0s    run=redis,team=bravo
+[exit 0]
+-> guide says: LABELS include team=bravo (added by Kyverno)
+-> happened:   exit 0; NAME READY STATUS RESTARTS AGE LABELS redis 0/1 ContainerCreating 0 0s run=redis,team=bravo 
+
+## b11c1 (05:58:16)
+$ kubectl -n quick-start-mutation run newredis --image registry.k8s.io/pause:3.10 -l team=alpha
+pod/newredis created
+[exit 0]
+-> guide says: pod/newredis created
+-> happened:   exit 0; pod/newredis created 
+
+## b12c1 (05:58:16)
+$ kubectl -n quick-start-mutation get pod newredis --show-labels
+NAME       READY   STATUS              RESTARTS   AGE   LABELS
+newredis   0/1     ContainerCreating   0          0s    team=alpha
+[exit 0]
+-> guide says: LABELS keep team=alpha (Kyverno did not add bravo)
+-> happened:   exit 0; NAME READY STATUS RESTARTS AGE LABELS newredis 0/1 ContainerCreating 0 0s team=alpha 
+
+## b13c1 (05:58:16)
+$ kubectl delete mutatingpolicy add-labels
+mutatingpolicy.policies.kyverno.io "add-labels" deleted
+[exit 0]
+-> guide says: mutatingpolicy deleted
+-> happened:   exit 0; mutatingpolicy.policies.kyverno.io "add-labels" deleted 
+
+## b13c2 (05:58:16)
+$ kubectl delete namespace quick-start-mutation
+namespace "quick-start-mutation" deleted
+[exit 0]
+-> guide says: namespace deleted (both Pods with it)
+-> happened:   exit 0; namespace "quick-start-mutation" deleted 
+
+## b14c1 (05:58:27)
+$ kubectl create namespace quick-start-source
+namespace/quick-start-source created
+[exit 0]
+-> guide says: namespace/quick-start-source created
+-> happened:   exit 0; namespace/quick-start-source created 
+
+## b14c2 (05:58:27)
+$ kubectl -n quick-start-source create secret docker-registry regcred \
+$   --docker-server=registry.example.invalid \
+$   --docker-username=demo-user \
+$   --docker-password=replace-with-non-sensitive-placeholder \
+$   --docker-email=demo@example.invalid
+secret/regcred created
+[exit 0]
+-> guide says: secret/regcred created (dummy values)
+-> happened:   exit 0; secret/regcred created 
+
+## b15c1 (05:58:27)
+$ kubectl apply -f- << EOF
+$ apiVersion: rbac.authorization.k8s.io/v1
+$ kind: Role
+$ metadata:
+$   name: kyverno-quick-start-source-secret
+$   namespace: quick-start-source
+$ rules:
+$ - apiGroups:
+$   - ''
+$   resources:
+$   - secrets
+$   resourceNames:
+$   - regcred
+$   verbs:
+$   - get
+$ ---
+$ apiVersion: rbac.authorization.k8s.io/v1
+$ kind: RoleBinding
+$ metadata:
+$   name: kyverno-quick-start-source-secret
+$   namespace: quick-start-source
+$ subjects:
+$ - kind: ServiceAccount
+$   name: kyverno-background-controller
+$   namespace: kyverno
+$ roleRef:
+$   apiGroup: rbac.authorization.k8s.io
+$   kind: Role
+$   name: kyverno-quick-start-source-secret
+$ ---
+$ apiVersion: v1
+$ kind: Namespace
+$ metadata:
+$   name: quick-start-generated
+$ ---
+$ apiVersion: rbac.authorization.k8s.io/v1
+$ kind: Role
+$ metadata:
+$   name: kyverno-quick-start-generated-secret
+$   namespace: quick-start-generated
+$ rules:
+$ - apiGroups:
+$   - ''
+$   resources:
+$   - secrets
+$   resourceNames:
+$   - regcred
+$   verbs:
+$   - get
+$ - apiGroups:
+$   - ''
+$   resources:
+$   - secrets
+$   verbs:
+$   - create
+$ ---
+$ apiVersion: rbac.authorization.k8s.io/v1
+$ kind: RoleBinding
+$ metadata:
+$   name: kyverno-quick-start-generated-secret
+$   namespace: quick-start-generated
+$ subjects:
+$ - kind: ServiceAccount
+$   name: kyverno-background-controller
+$   namespace: kyverno
+$ roleRef:
+$   apiGroup: rbac.authorization.k8s.io
+$   kind: Role
+$   name: kyverno-quick-start-generated-secret
+$ EOF
+role.rbac.authorization.k8s.io/kyverno-quick-start-source-secret created
+rolebinding.rbac.authorization.k8s.io/kyverno-quick-start-source-secret created
+namespace/quick-start-generated created
+role.rbac.authorization.k8s.io/kyverno-quick-start-generated-secret created
+rolebinding.rbac.authorization.k8s.io/kyverno-quick-start-generated-secret created
+[exit 0]
+-> guide says: two Roles, two RoleBindings and namespace quick-start-generated created
+-> happened:   exit 0; role.rbac.authorization.k8s.io/kyverno-quick-start-source-secret created rolebinding.rbac.authorization.k8s.io/kyverno-quick-start-source-secret created namespace/quick-start-generated created role.rbac.authorization.k8s.io/kyverno-quick-start-generated-secret created rolebinding.rbac.authorization.k8s.io/kyverno-quick-start-generated-secret created 
+
+## b16c1 (05:58:27)
+$ kubectl create -f- << EOF
+$ apiVersion: policies.kyverno.io/v1
+$ kind: GeneratingPolicy
+$ metadata:
+$   name: sync-secrets
+$ spec:
+$   matchConstraints:
+$     resourceRules:
+$       - apiGroups: ['']
+$         apiVersions: ['v1']
+$         operations: ['UPDATE']
+$         resources: ['namespaces']
+$   matchConditions:
+$     - name: destination-namespace-ready
+$       expression: "object.metadata.name == 'quick-start-generated' && object.metadata.labels.exists(k, k == 'quick-start.kyverno.io/ready' && object.metadata.labels[k] == 'true') && (!has(oldObject.metadata.labels) || !oldObject.metadata.labels.exists(k, k == 'quick-start.kyverno.io/ready'))"
+$   variables:
+$     - name: targetNs
+$       expression: 'object.metadata.name'
+$     - name: sourceSecret
+$       expression: 'resource.Get("v1", "secrets", "quick-start-source", "regcred")'
+$   generate:
+$     - expression: 'generator.Apply(variables.targetNs, [variables.sourceSecret])'
+$ EOF
+generatingpolicy.policies.kyverno.io/sync-secrets created
+[exit 0]
+-> guide says: GeneratingPolicy sync-secrets created (policies.kyverno.io/v1)
+-> happened:   exit 0; generatingpolicy.policies.kyverno.io/sync-secrets created 
+
+## b17c1 (05:58:27)
+$ kubectl wait --for='jsonpath={.status.conditionStatus.ready}=true' generatingpolicy/sync-secrets --timeout=120s
+generatingpolicy.policies.kyverno.io/sync-secrets condition met
+[exit 0]
+-> guide says: condition met (policy ready)
+-> happened:   exit 0; generatingpolicy.policies.kyverno.io/sync-secrets condition met 
+
+## b17c2 (05:58:27)
+$ kubectl label namespace quick-start-generated quick-start.kyverno.io/ready=true
+namespace/quick-start-generated labeled
+[exit 0]
+-> guide says: namespace/quick-start-generated labeled
+-> happened:   exit 0; namespace/quick-start-generated labeled 
+
+## b18c1 (05:58:27)
+$ kubectl wait --for=create secret/regcred -n quick-start-generated --timeout=120s
+secret/regcred condition met
+[exit 0]
+-> guide says: condition met (secret created)
+-> happened:   exit 0; secret/regcred condition met 
+
+## b18c2 (05:58:27)
+$ kubectl -n quick-start-generated get secret
+NAME      TYPE                             DATA   AGE
+regcred   kubernetes.io/dockerconfigjson   1      0s
+[exit 0]
+-> guide says: regcred listed (generated from quick-start-source)
+-> happened:   exit 0; NAME TYPE DATA AGE regcred kubernetes.io/dockerconfigjson 1 0s 
+quick-start-source: 106cf4d787bbd20b labels=
+quick-start-generated: 106cf4d787bbd20b labels={"app.kubernetes.io/managed-by":"kyverno","generate.kyverno.io/policy-name":"sync-secrets","generate.kyverno.io/source-uid":"0f3fe364-6c41-4c9e-b6d4-2496007144b6","generate.kyverno.io/trigger-group":"","generate.kyverno.io/trigger-kind":"Namespace","generate.kyverno.io/trigger-name":"quick-start-gen
+-> guide says: the generated Secret is a copy of the source
+-> happened:   quick-start-source: 106cf4d787bbd20b labels= quick-start-generated: 106cf4d787bbd20b labels={"app.kubernetes.io/managed-by":"kyverno","generate.kyverno.io/policy-name":"sync-secrets","generate.kyverno.io/source-uid":"0f3fe364-6c41-4c9e-b6d4-2496007144b6","generate.kyverno.io/trigger-group":"","generate.kyverno.io/trigger-kind":"Namespace","generate.kyverno.io/trigger-name":"quick-start-gen 
+No resources found
+
+## b19c1 (05:58:27)
+$ kubectl delete generatingpolicy sync-secrets
+generatingpolicy.policies.kyverno.io "sync-secrets" deleted
+[exit 0]
+-> guide says: clean-up command succeeds
+-> happened:   exit 0; generatingpolicy.policies.kyverno.io "sync-secrets" deleted 
+
+## b19c2 (05:58:28)
+$ kubectl -n quick-start-generated delete secret regcred --ignore-not-found
+secret "regcred" deleted from quick-start-generated namespace
+[exit 0]
+-> guide says: clean-up command succeeds
+-> happened:   exit 0; secret "regcred" deleted from quick-start-generated namespace 
+
+## b19c3 (05:58:28)
+$ kubectl -n quick-start-generated delete rolebinding kyverno-quick-start-generated-secret
+rolebinding.rbac.authorization.k8s.io "kyverno-quick-start-generated-secret" deleted from quick-start-generated namespace
+[exit 0]
+-> guide says: clean-up command succeeds
+-> happened:   exit 0; rolebinding.rbac.authorization.k8s.io "kyverno-quick-start-generated-secret" deleted from quick-start-generated namespace 
+
+## b19c4 (05:58:28)
+$ kubectl -n quick-start-generated delete role kyverno-quick-start-generated-secret
+role.rbac.authorization.k8s.io "kyverno-quick-start-generated-secret" deleted from quick-start-generated namespace
+[exit 0]
+-> guide says: clean-up command succeeds
+-> happened:   exit 0; role.rbac.authorization.k8s.io "kyverno-quick-start-generated-secret" deleted from quick-start-generated namespace 
+
+## b19c5 (05:58:28)
+$ kubectl -n quick-start-source delete rolebinding kyverno-quick-start-source-secret
+rolebinding.rbac.authorization.k8s.io "kyverno-quick-start-source-secret" deleted from quick-start-source namespace
+[exit 0]
+-> guide says: clean-up command succeeds
+-> happened:   exit 0; rolebinding.rbac.authorization.k8s.io "kyverno-quick-start-source-secret" deleted from quick-start-source namespace 
+
+## b19c6 (05:58:28)
+$ kubectl -n quick-start-source delete role kyverno-quick-start-source-secret
+role.rbac.authorization.k8s.io "kyverno-quick-start-source-secret" deleted from quick-start-source namespace
+[exit 0]
+-> guide says: clean-up command succeeds
+-> happened:   exit 0; role.rbac.authorization.k8s.io "kyverno-quick-start-source-secret" deleted from quick-start-source namespace 
+
+## b19c7 (05:58:28)
+$ kubectl -n quick-start-source delete secret regcred
+secret "regcred" deleted from quick-start-source namespace
+[exit 0]
+-> guide says: clean-up command succeeds
+-> happened:   exit 0; secret "regcred" deleted from quick-start-source namespace 
+
+## b19c8 (05:58:28)
+$ kubectl delete namespace quick-start-generated quick-start-source
+namespace "quick-start-generated" deleted
+namespace "quick-start-source" deleted
+[exit 0]
+-> guide says: clean-up command succeeds
+-> happened:   exit 0; namespace "quick-start-generated" deleted namespace "quick-start-source" deleted 
+
+## b20c1 (05:58:33)
+$ helm uninstall kyverno -n kyverno
+These resources were kept due to the resource policy:
+[CustomResourceDefinition] policies.kyverno.io
+[CustomResourceDefinition] policyexceptions.kyverno.io
+[CustomResourceDefinition] cleanuppolicies.kyverno.io
+[CustomResourceDefinition] clustercleanuppolicies.kyverno.io
+[CustomResourceDefinition] clusterpolicies.kyverno.io
+[ConfigMap] kyverno
+
+release "kyverno" uninstalled
+[exit 0]
+-> guide says: release "kyverno" uninstalled
+-> happened:   exit 0; These resources were kept due to the resource policy: [CustomResourceDefinition] policies.kyverno.io [CustomResourceDefinition] policyexceptions.kyverno.io [CustomResourceDefinition] cleanuppolicies.kyverno.io [CustomResourceDefinition] clustercleanuppolicies.kyverno.io [CustomResourceDefinition] clusterpolicies.kyverno.io [ConfigMap] kyverno release "kyverno" uninstalled 
+
+## b20c2 (05:58:44)
+$ kubectl delete namespace kyverno
+namespace "kyverno" deleted
+[exit 0]
+-> guide says: namespace "kyverno" deleted
+-> happened:   exit 0; namespace "kyverno" deleted 
+
+[ours] what is left:
+namespaces: 
+kyverno.io CRDs: 5
+webhooks: validatingwebhookconfiguration.admissionregistration.k8s.io/kyverno-cleanup-validating-webhook-cfg validatingwebhookconfiguration.admissionregistration.k8s.io/kyverno-ttl-validating-webhook-cfg 
+admission policies: 
+cluster roles/bindings: 0
+policies left: error: the server doesn't have a resource type "validatingpolicy" 
+-> guide says: release and namespace gone; Helm keeps some Kyverno CRDs
+-> happened:   namespaces: kyverno.io CRDs: 5 webhooks: validatingwebhookconfiguration.admissionregistration.k8s.io/kyverno-cleanup-validating-webhook-cfg validatingwebhookconfiguration.admissionregistration.k8s.io/kyverno-ttl-validating-webhook-cfg admission policies: cluster roles/bindings: 0 policies left: error: the server doesn't have a resource type "validatingpolicy" 
+-> guide says: a new namespace and Pod are accepted
+-> happened:   namespace/after-uninstall-check created pod/p created exit 0 
+Deleting cluster "kind" ...
+Deleted nodes: ["kind-control-plane"]
+
+===== steps
+step           command                                                                                                          exit  guide_says                                                               what_happened
+b1c1           helm repo add kyverno https://kyverno.github.io/kyverno/                                                         0     "kyverno" has been added to your repositories                            exit 0; "kyverno" has been added to your repositories 
+b1c2           helm repo update                                                                                                 0     repository list updated                                                  exit 0; Hang tight while we grab the latest from your chart repositories... ...Successfully got an update from the "kyverno" chart repository Update Complete. ⎈Happy Helming!⎈ 
+b1c3           helm install kyverno kyverno/kyverno -n kyverno --create-namespace                                               0     Kyverno installed in namespace kyverno                                   exit 0; I1229 05:57:34.930457 4569 warnings.go:107] "Warning: unrecognized format \"int32\"" I1229 05:57:34.930519 4569 warnings.go:107] "Warning: unrecognized format \"int64\"" I1229 05:57:34.930530 4569 warnings.go:107] "Warning: unrecognized format \"int64\"" I1229 05:57:34.930458 4569 warnings.go:107] "Warning: unrecognized format \"int32\"" I1229 05:57:34.930582 4569 warnings.go:107] "Warning: unrecognized format \"int64\"" I1229 05:57:34.948115 4569 warnings.go:107] "Warning: unrecognized format \
+b2c1           kubectl create namespace quick-start-validation                                                                  0     namespace/quick-start-validation created                                 exit 0; namespace/quick-start-validation created 
+b3c1           kubectl create -f- << EOF                                                                                        1     ValidatingPolicy require-labels created (policies.kyverno.io/v1)         exit 1; Error from server (InternalError): error when creating "STDIN": Internal error occurred: failed calling webhook "validate-policy.kyverno.svc": failed to call webhook: Post "https://kyverno-svc.kyverno.svc:443/policyvalidate?timeout=10s": dial tcp 10.96.46.153:443: connect: connection refused 
+b4c1           kubectl -n quick-start-validation create deployment nginx --image=nginx                                          0     denied with the message: label 'team' is required                        exit 0; deployment.apps/nginx created 
+b4-ours-retry  b4-ours-retry                                                                                                    0     (after the policy is ready) denied: label 'team' is required             exit 0; deployment.apps/nginx-ours created 
+b5c1           kubectl -n quick-start-validation run nginx --image registry.k8s.io/pause:3.10 --labels team=backend             0     pod/nginx created (compliant, allowed)                                   exit 0; pod/nginx created 
+b5-ours-pod    b5-ours-pod                                                                                                      0     the Pod runs                                                             nginx 1/1 Running 0 1s team=backend 
+b6c1           kubectl delete validatingpolicy require-labels                                                                   1     validatingpolicy deleted                                                 exit 1; Error from server (NotFound): validatingpolicies.policies.kyverno.io "require-labels" not found 
+b6c2           kubectl delete namespace quick-start-validation                                                                  0     namespace deleted (with the Deployment, if allowed, and the Pod)         exit 0; namespace "quick-start-validation" deleted 
+b7c1           kubectl create namespace quick-start-mutation                                                                    0     namespace/quick-start-mutation created                                   exit 0; namespace/quick-start-mutation created 
+b8c1           kubectl create -f- << EOF                                                                                        0     MutatingPolicy add-labels created (policies.kyverno.io/v1)               exit 0; mutatingpolicy.policies.kyverno.io/add-labels created 
+b9c1           kubectl -n quick-start-mutation run redis --image registry.k8s.io/pause:3.10                                     0     pod/redis created                                                        exit 0; pod/redis created 
+b10c1          kubectl -n quick-start-mutation get pod redis --show-labels                                                      0     LABELS include team=bravo (added by Kyverno)                             exit 0; NAME READY STATUS RESTARTS AGE LABELS redis 0/1 ContainerCreating 0 0s run=redis,team=bravo 
+b11c1          kubectl -n quick-start-mutation run newredis --image registry.k8s.io/pause:3.10 -l team=alpha                    0     pod/newredis created                                                     exit 0; pod/newredis created 
+b12c1          kubectl -n quick-start-mutation get pod newredis --show-labels                                                   0     LABELS keep team=alpha (Kyverno did not add bravo)                       exit 0; NAME READY STATUS RESTARTS AGE LABELS newredis 0/1 ContainerCreating 0 0s team=alpha 
+b13c1          kubectl delete mutatingpolicy add-labels                                                                         0     mutatingpolicy deleted                                                   exit 0; mutatingpolicy.policies.kyverno.io "add-labels" deleted 
+b13c2          kubectl delete namespace quick-start-mutation                                                                    0     namespace deleted (both Pods with it)                                    exit 0; namespace "quick-start-mutation" deleted 
+b14c1          kubectl create namespace quick-start-source                                                                      0     namespace/quick-start-source created                                     exit 0; namespace/quick-start-source created 
+b14c2          kubectl -n quick-start-source create secret docker-registry regcred \                                            0     secret/regcred created (dummy values)                                    exit 0; secret/regcred created 
+b15c1          kubectl apply -f- << EOF                                                                                         0     two Roles, two RoleBindings and namespace quick-start-generated created  exit 0; role.rbac.authorization.k8s.io/kyverno-quick-start-source-secret created rolebinding.rbac.authorization.k8s.io/kyverno-quick-start-source-secret created namespace/quick-start-generated created role.rbac.authorization.k8s.io/kyverno-quick-start-generated-secret created rolebinding.rbac.authorization.k8s.io/kyverno-quick-start-generated-secret created 
+b16c1          kubectl create -f- << EOF                                                                                        0     GeneratingPolicy sync-secrets created (policies.kyverno.io/v1)           exit 0; generatingpolicy.policies.kyverno.io/sync-secrets created 
+b17c1          kubectl wait --for='jsonpath={.status.conditionStatus.ready}=true' generatingpolicy/sync-secrets --timeout=120s  0     condition met (policy ready)                                             exit 0; generatingpolicy.policies.kyverno.io/sync-secrets condition met 
+b17c2          kubectl label namespace quick-start-generated quick-start.kyverno.io/ready=true                                  0     namespace/quick-start-generated labeled                                  exit 0; namespace/quick-start-generated labeled 
+b18c1          kubectl wait --for=create secret/regcred -n quick-start-generated --timeout=120s                                 0     condition met (secret created)                                           exit 0; secret/regcred condition met 
+b18c2          kubectl -n quick-start-generated get secret                                                                      0     regcred listed (generated from quick-start-source)                       exit 0; NAME TYPE DATA AGE regcred kubernetes.io/dockerconfigjson 1 0s 
+b18-ours-same  b18-ours-same                                                                                                    -     the generated Secret is a copy of the source                             quick-start-source: 106cf4d787bbd20b labels= quick-start-generated: 106cf4d787bbd20b labels={"app.kubernetes.io/managed-by":"kyverno","generate.kyverno.io/policy-name":"sync-secrets","generate.kyverno.io/source-uid":"0f3fe364-6c41-4c9e-b6d4-2496007144b6","generate.kyverno.io/trigger-group":"","generate.kyverno.io/trigger-kind":"Namespace","generate.kyverno.io/trigger-name":"quick-start-gen 
+b19c1          kubectl delete generatingpolicy sync-secrets                                                                     0     clean-up command succeeds                                                exit 0; generatingpolicy.policies.kyverno.io "sync-secrets" deleted 
+b19c2          kubectl -n quick-start-generated delete secret regcred --ignore-not-found                                        0     clean-up command succeeds                                                exit 0; secret "regcred" deleted from quick-start-generated namespace 
+b19c3          kubectl -n quick-start-generated delete rolebinding kyverno-quick-start-generated-secret                         0     clean-up command succeeds                                                exit 0; rolebinding.rbac.authorization.k8s.io "kyverno-quick-start-generated-secret" deleted from quick-start-generated namespace 
+b19c4          kubectl -n quick-start-generated delete role kyverno-quick-start-generated-secret                                0     clean-up command succeeds                                                exit 0; role.rbac.authorization.k8s.io "kyverno-quick-start-generated-secret" deleted from quick-start-generated namespace 
+b19c5          kubectl -n quick-start-source delete rolebinding kyverno-quick-start-source-secret                               0     clean-up command succeeds                                                exit 0; rolebinding.rbac.authorization.k8s.io "kyverno-quick-start-source-secret" deleted from quick-start-source namespace 
+b19c6          kubectl -n quick-start-source delete role kyverno-quick-start-source-secret                                      0     clean-up command succeeds                                                exit 0; role.rbac.authorization.k8s.io "kyverno-quick-start-source-secret" deleted from quick-start-source namespace 
+b19c7          kubectl -n quick-start-source delete secret regcred                                                              0     clean-up command succeeds                                                exit 0; secret "regcred" deleted from quick-start-source namespace 
+b19c8          kubectl delete namespace quick-start-generated quick-start-source                                                0     clean-up command succeeds                                                exit 0; namespace "quick-start-generated" deleted namespace "quick-start-source" deleted 
+b20c1          helm uninstall kyverno -n kyverno                                                                                0     release "kyverno" uninstalled                                            exit 0; These resources were kept due to the resource policy: [CustomResourceDefinition] policies.kyverno.io [CustomResourceDefinition] policyexceptions.kyverno.io [CustomResourceDefinition] cleanuppolicies.kyverno.io [CustomResourceDefinition] clustercleanuppolicies.kyverno.io [CustomResourceDefinition] clusterpolicies.kyverno.io [ConfigMap] kyverno release "kyverno" uninstalled 
+b20c2          kubectl delete namespace kyverno                                                                                 0     namespace "kyverno" deleted                                              exit 0; namespace "kyverno" deleted 
+left-ours      left-ours                                                                                                        0     release and namespace gone; Helm keeps some Kyverno CRDs                 namespaces: kyverno.io CRDs: 5 webhooks: validatingwebhookconfiguration.admissionregistration.k8s.io/kyverno-cleanup-validating-webhook-cfg validatingwebhookconfiguration.admissionregistration.k8s.io/kyverno-ttl-validating-webhook-cfg admission policies: cluster roles/bindings: 0 policies left: error: the server doesn't have a resource type "validatingpolicy" 
+after-ours     after-ours                                                                                                       0     a new namespace and Pod are accepted                                     namespace/after-uninstall-check created pod/p created exit 0 
+run finished 2026-12-29T05:58:52Z

@@ -1,0 +1,82 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  creationTimestamp: "2026-12-29T06:02:52Z"
+  generation: 1
+  name: require-labels
+  resourceVersion: "906"
+  uid: 7d8ae732-e9ba-496e-b9f1-64760a2134ed
+spec:
+  autogen:
+    podControllers:
+      controllers:
+      - deployments
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: quick-start-validation
+    resourceRules:
+    - apiGroups:
+      - ""
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - pods
+  validationActions:
+  - Deny
+  validations:
+  - expression: has(object.metadata.labels) && has(object.metadata.labels.team) &&
+      object.metadata.labels.team != ''
+    message: label 'team' is required
+status:
+  autogen:
+    configs:
+      defaults:
+        spec:
+          autogen:
+            podControllers:
+              controllers:
+              - deployments
+          matchConstraints:
+            namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: quick-start-validation
+            resourceRules:
+            - apiGroups:
+              - apps
+              apiVersions:
+              - v1
+              operations:
+              - CREATE
+              - UPDATE
+              resources:
+              - deployments
+          validationActions:
+          - Deny
+          validations:
+          - expression: has(object.spec.template.metadata.labels) && has(object.spec.template.metadata.labels.team)
+              && object.spec.template.metadata.labels.team != ''
+            message: label 'team' is required
+        targets:
+        - group: apps
+          kind: Deployment
+          resource: deployments
+          version: v1
+  conditionStatus:
+    conditions:
+    - lastTransitionTime: "2026-12-29T06:02:52Z"
+      message: Webhook configured.
+      reason: Succeeded
+      status: "True"
+      type: WebhookConfigured
+    - lastTransitionTime: "2026-12-29T06:02:52Z"
+      message: Policy is ready for reporting.
+      reason: Succeeded
+      status: "True"
+      type: RBACPermissionsGranted
+    message: 'skip generating ValidatingAdmissionPolicy: not enabled.'
+    ready: true
+  generated: false

@@ -1,0 +1,1 @@
+rolebinding.rbac.authorization.k8s.io "kyverno-quick-start-source-secret" deleted from quick-start-source namespace

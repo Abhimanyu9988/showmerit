@@ -1,0 +1,6 @@
+namespaces: 
+kyverno.io CRDs: 5
+webhooks: 
+admission policies: 
+cluster roles/bindings: 0
+policies left: error: the server doesn't have a resource type "validatingpolicy" 

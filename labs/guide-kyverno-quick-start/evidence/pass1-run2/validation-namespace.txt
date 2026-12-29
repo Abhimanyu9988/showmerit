@@ -1,0 +1,8 @@
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx        1/1     1            1           11s
+deployment.apps/nginx-ours   0/1     1            0           1s
+
+NAME                              READY   STATUS              RESTARTS   AGE
+pod/nginx                         1/1     Running             0          1s
+pod/nginx-66686b6766-76djm        1/1     Running             0          11s
+pod/nginx-ours-679966b7fd-bdhqw   0/1     ContainerCreating   0          1s

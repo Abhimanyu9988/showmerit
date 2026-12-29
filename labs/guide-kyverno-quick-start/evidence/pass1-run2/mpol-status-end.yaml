@@ -1,0 +1,154 @@
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
+metadata:
+  creationTimestamp: "2026-12-29T05:58:31Z"
+  generation: 1
+  name: add-labels
+  resourceVersion: "1094"
+  uid: 4e6251f4-bab1-4a14-99f6-16c8692fa243
+spec:
+  matchConditions:
+  - expression: '!has(object.metadata.labels) || !has(object.metadata.labels.team)'
+    name: team-label-missing
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: quick-start-mutation
+    resourceRules:
+    - apiGroups:
+      - ""
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - pods
+  mutations:
+  - applyConfiguration:
+      expression: |
+        Object{
+          metadata: Object.metadata{
+            labels: Object.metadata.labels{
+              team: "bravo"
+            }
+          }
+        }
+    patchType: ApplyConfiguration
+status:
+  autogen:
+    configs:
+      cronjobs:
+        spec:
+          matchConditions:
+          - expression: '!has(object.spec.jobTemplate.spec.template.metadata.labels)
+              || !has(object.spec.jobTemplate.spec.template.metadata.labels.team)'
+            name: team-label-missing
+          matchConstraints:
+            namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: quick-start-mutation
+            resourceRules:
+            - apiGroups:
+              - batch
+              apiVersions:
+              - v1
+              operations:
+              - CREATE
+              - UPDATE
+              resources:
+              - cronjobs
+          mutations:
+          - applyConfiguration:
+              expression: |-
+                Object{spec: Object.spec{jobTemplate: Object.spec.jobTemplate{spec: Object.spec.jobTemplate.spec{template: Object.spec.jobTemplate.spec.template{
+                  metadata: Object.metadata{
+                    labels: Object.spec.jobTemplate.spec.template.metadata.labels{
+                      team: "bravo"
+                    }
+                  }
+                }}}}}
+            patchType: ApplyConfiguration
+        targets:
+        - group: batch
+          kind: CronJob
+          resource: cronjobs
+          version: v1
+      defaults:
+        spec:
+          matchConditions:
+          - expression: '!has(object.spec.template.metadata.labels) || !has(object.spec.template.metadata.labels.team)'
+            name: team-label-missing
+          matchConstraints:
+            namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: quick-start-mutation
+            resourceRules:
+            - apiGroups:
+              - apps
+              apiVersions:
+              - v1
+              operations:
+              - CREATE
+              - UPDATE
+              resources:
+              - daemonsets
+              - deployments
+              - replicasets
+              - statefulsets
+            - apiGroups:
+              - batch
+              apiVersions:
+              - v1
+              operations:
+              - CREATE
+              - UPDATE
+              resources:
+              - jobs
+          mutations:
+          - applyConfiguration:
+              expression: |-
+                Object{spec: Object.spec{template: Object.spec.template{
+                  metadata: Object.metadata{
+                    labels: Object.spec.template.metadata.labels{
+                      team: "bravo"
+                    }
+                  }
+                }}}
+            patchType: ApplyConfiguration
+        targets:
+        - group: apps
+          kind: DaemonSet
+          resource: daemonsets
+          version: v1
+        - group: apps
+          kind: Deployment
+          resource: deployments
+          version: v1
+        - group: apps
+          kind: ReplicaSet
+          resource: replicasets
+          version: v1
+        - group: apps
+          kind: StatefulSet
+          resource: statefulsets
+          version: v1
+        - group: batch
+          kind: Job
+          resource: jobs
+          version: v1
+  conditionStatus:
+    conditions:
+    - lastTransitionTime: "2026-12-29T05:58:31Z"
+      message: Webhook configured.
+      reason: Succeeded
+      status: "True"
+      type: WebhookConfigured
+    - lastTransitionTime: "2026-12-29T05:58:31Z"
+      message: Policy is ready for reporting.
+      reason: Succeeded
+      status: "True"
+      type: RBACPermissionsGranted
+    message: ""
+    ready: true
+  generated: false

@@ -1,0 +1,6 @@
+namespaces: 
+kyverno.io CRDs: 5
+webhooks: validatingwebhookconfiguration.admissionregistration.k8s.io/kyverno-cleanup-validating-webhook-cfg validatingwebhookconfiguration.admissionregistration.k8s.io/kyverno-ttl-validating-webhook-cfg 
+admission policies: 
+cluster roles/bindings: 0
+policies left: error: the server doesn't have a resource type "validatingpolicy" 

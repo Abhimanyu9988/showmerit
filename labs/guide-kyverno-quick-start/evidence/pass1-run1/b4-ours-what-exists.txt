@@ -1,0 +1,5 @@
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx   0/1     1            0           0s
+
+NAME                         READY   STATUS              RESTARTS   AGE
+pod/nginx-66686b6766-mz6c7   0/1     ContainerCreating   0          0s

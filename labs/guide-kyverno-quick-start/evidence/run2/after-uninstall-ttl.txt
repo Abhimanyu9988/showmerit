@@ -1,0 +1,8 @@
+$ kubectl -n after-uninstall-check create configmap ttl-check --from-literal=a=b, then label cleanup.kyverno.io/ttl=1h
+configmap/ttl-check created
+exit 0
+configmap/ttl-check labeled
+exit 0
+$ kubectl -n after-uninstall-check run ttl-pod --image registry.k8s.io/pause:3.10 --labels cleanup.kyverno.io/ttl=1h
+pod/ttl-pod created
+exit 0

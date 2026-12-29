@@ -1,0 +1,2 @@
+namespace "quick-start-generated" deleted
+namespace "quick-start-source" deleted

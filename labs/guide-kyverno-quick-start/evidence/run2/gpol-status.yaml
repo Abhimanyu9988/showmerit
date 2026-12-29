@@ -1,0 +1,47 @@
+apiVersion: policies.kyverno.io/v1
+kind: GeneratingPolicy
+metadata:
+  creationTimestamp: "2026-12-29T06:03:15Z"
+  generation: 1
+  name: sync-secrets
+  resourceVersion: "1067"
+  uid: c49388da-0531-4125-b921-ea1f0768dd6e
+spec:
+  generate:
+  - expression: generator.Apply(variables.targetNs, [variables.sourceSecret])
+  matchConditions:
+  - expression: object.metadata.name == 'quick-start-generated' && object.metadata.labels.exists(k,
+      k == 'quick-start.kyverno.io/ready' && object.metadata.labels[k] == 'true')
+      && (!has(oldObject.metadata.labels) || !oldObject.metadata.labels.exists(k,
+      k == 'quick-start.kyverno.io/ready'))
+    name: destination-namespace-ready
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ""
+      apiVersions:
+      - v1
+      operations:
+      - UPDATE
+      resources:
+      - namespaces
+  variables:
+  - expression: object.metadata.name
+    name: targetNs
+  - expression: resource.Get("v1", "secrets", "quick-start-source", "regcred")
+    name: sourceSecret
+status:
+  conditionStatus:
+    conditions:
+    - lastTransitionTime: "2026-12-29T06:03:15Z"
+      message: Webhook configured.
+      reason: Succeeded
+      status: "True"
+      type: WebhookConfigured
+    - lastTransitionTime: "2026-12-29T06:03:15Z"
+      message: Policy is ready for reporting.
+      reason: Succeeded
+      status: "True"
+      type: RBACPermissionsGranted
+    message: ""
+    ready: true

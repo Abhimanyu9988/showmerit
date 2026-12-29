@@ -1,0 +1,1 @@
+secret "regcred" deleted from quick-start-generated namespace

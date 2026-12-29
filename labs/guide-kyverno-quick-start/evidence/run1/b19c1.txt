@@ -1,0 +1,1 @@
+generatingpolicy.policies.kyverno.io "sync-secrets" deleted

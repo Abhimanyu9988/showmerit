@@ -1,0 +1,2 @@
+NAME       READY   STATUS              RESTARTS   AGE   LABELS
+newredis   0/1     ContainerCreating   0          0s    team=alpha

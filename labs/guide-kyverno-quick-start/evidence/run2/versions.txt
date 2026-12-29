@@ -1,0 +1,20 @@
+kind v0.30.0 go1.24.6 linux/amd64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+version.BuildInfo{Version:"v4.3.3", GitCommit:"cd79a8946f4c14b5c153fe988f14d0b2fe32f11c", GitTreeState:"clean", GoVersion:"go1.27.4", KubeClientVersion:"v1.37"}
+docker 29.4.2
+Ubuntu 26.04.1 LTS
+x86_64
+cpus 4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.34.0
+NAME   	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART         	APP VERSION
+kyverno	kyverno  	1       	2026-12-29 06:02:10.918103474 +0000 UTC	deployed	kyverno-3.10.0	v1.20.0    
+kyverno-admission-controller=reg.kyverno.io/kyverno/kyverno:v1.20.0
+kyverno-background-controller=reg.kyverno.io/kyverno/background-controller:v1.20.0
+kyverno-cleanup-controller=reg.kyverno.io/kyverno/cleanup-controller:v1.20.0
+kyverno-reports-controller=reg.kyverno.io/kyverno/reports-controller:v1.20.0
+[ours] kyverno.io CRDs after install: 20

@@ -1,0 +1,12 @@
+NAME                                SHORTNAMES   APIVERSION               NAMESPACED   KIND                              VERBS                                                        CATEGORIES
+deletingpolicies                    dpol         policies.kyverno.io/v1   false        DeletingPolicy                    delete,deletecollection,get,list,patch,create,update,watch   kyverno
+generatingpolicies                  gpol         policies.kyverno.io/v1   false        GeneratingPolicy                  delete,deletecollection,get,list,patch,create,update,watch   kyverno
+imagevalidatingpolicies             ivpol        policies.kyverno.io/v1   false        ImageValidatingPolicy             delete,deletecollection,get,list,patch,create,update,watch   kyverno
+mutatingpolicies                    mpol         policies.kyverno.io/v1   false        MutatingPolicy                    delete,deletecollection,get,list,patch,create,update,watch   kyverno
+namespaceddeletingpolicies          ndpol        policies.kyverno.io/v1   true         NamespacedDeletingPolicy          delete,deletecollection,get,list,patch,create,update,watch   kyverno
+namespacedgeneratingpolicies        ngpol        policies.kyverno.io/v1   true         NamespacedGeneratingPolicy        delete,deletecollection,get,list,patch,create,update,watch   kyverno
+namespacedimagevalidatingpolicies   nivpol       policies.kyverno.io/v1   true         NamespacedImageValidatingPolicy   delete,deletecollection,get,list,patch,create,update,watch   kyverno
+namespacedmutatingpolicies          nmpol        policies.kyverno.io/v1   true         NamespacedMutatingPolicy          delete,deletecollection,get,list,patch,create,update,watch   kyverno
+namespacedvalidatingpolicies        nvpol        policies.kyverno.io/v1   true         NamespacedValidatingPolicy        delete,deletecollection,get,list,patch,create,update,watch   kyverno
+policyexceptions                                 policies.kyverno.io/v1   true         PolicyException                   delete,deletecollection,get,list,patch,create,update,watch   
+validatingpolicies                  vpol         policies.kyverno.io/v1   false        ValidatingPolicy                  delete,deletecollection,get,list,patch,create,update,watch   kyverno
