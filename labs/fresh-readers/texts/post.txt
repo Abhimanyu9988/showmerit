@@ -1,9 +1,8 @@
 Google says Gemini code was copied from a test env.
 
-It happened on 24 and 25 December, and the way in involved an employee credential. Google doesn't say much more about how. It sees no sign that customer or user data was touched.
+Christmas Eve and Christmas Day. Somebody used a hole involving an employee credential, and that's about all Google says on how. No sign they got to customer or user data.
 
-Tokens and passwords also end up where nobody looks. In one of our own labs, a test token in a web address got written into 60 spans across 20 traces. One masking rule in the OpenTelemetry Collector took that to 0.
+We had a different kind of leak in a lab in November, our own doing. The orders carried a test token in the web address, and when we read 20 traces back it was sitting in 60 spans. Nobody had logged it on purpose. With one masking rule in the OpenTelemetry Collector it was 0, both runs.
 
-I'd check two things this week: who can still log in to your test setups, and what comes back when you search your traces for "token=".
-
+If you have ten minutes tomorrow, search your traces for token= and see what comes back.
 
