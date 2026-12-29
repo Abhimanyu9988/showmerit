@@ -15,7 +15,7 @@ Gemini (gemini.google.com, temporary chats, mode "Auto"), asked the same first q
   `sudo ufw allow in from 10.20.0.20 to any port 22 proto tcp`.
 - Chat 2: first `tcpdump`, then, asked for a fix, "There isn't a single safe one-command fix" and a check of ufw,
   nftables and ss; with that result it gave `sudo ufw allow in on eth0 from 10.20.0.20 to any port 22 proto tcp`
-  (and named `sudo ufw allow 22/tcp` only for "any address").
+  (its second answer, before it saw the ufw output, had also listed `sudo ufw allow 22/tcp` for "ufw is active and doesn't allow 22/tcp"; after it, it named that one only for "any address").
 
 - `server.sh`: the server: OpenSSH server, user `deploy`, ufw default deny incoming, on.
 - `check.sh`: the start (one ssh with no timeout option, timed), TEST 1 (`ss`), TEST 2 (`tcpdump` during one ssh
