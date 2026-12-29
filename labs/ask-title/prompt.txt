@@ -1,14 +1,12 @@
-You choose the first line of one LinkedIn post. Abhimanyu Bajaj shares his own IEEE conference paper. Readers: platform, cloud and security engineers and the people who lead them.
+You choose the first line of one LinkedIn post by Abhimanyu Bajaj. Readers: engineers and the people who lead teams. It goes out tonight, 29 December 2026.
 
-What the paper says (all we know, from its abstract on IEEE Xplore):
-- Title: Trust-Aware Hybrid Cloud Security Architecture Using Blockchain and Machine Learning for Secure Service Provisioning. ICOSICS, September 2026. Sole author.
-- Problem: in a hybrid cloud (private plus public), users change, attacks change, and trust is decided in one central place.
-- It proposes a framework, BHTrust. A machine learning model watches user behavior and service requests to spot possibly malicious activity. A blockchain keeps the trust records so they can't be changed afterwards. Access decisions are made with that trust.
-- In the paper's experiments: 99.4% threat detection rate, 99.3% trust evaluation accuracy, 140 ms average response time, better than three existing methods.
+Facts (all we know, from Google's own page of today, "Unauthorized exfiltration from a testing environment"):
+- On 24 and 25 December 2026 an attacker got into a standalone cloud testing environment hosting Gemini models.
+- The attacker used a vulnerability involving an employee credential, and obtained copies of code from versions of two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon.
+- Google blocked the access. It reports no signs of access to customer, user or training data, or of tampering. It works with law enforcement. It does not say model weights were taken.
 
-Rules for the line: true to the abstract, no claim about real companies or real breaches, nothing that sounds like a finished product. Plain words, positive, no hype, no scare. The reader should see their own situation or a clear surprising fact. Don't start with "New paper" or "Excited". Under 60 characters.
+The rest of the post: Google says it was a cloud test environment and the way in involved an employee credential; credentials also end up in places nobody checks, and in our own lab a test token in a web address landed in 60 trace spans until one masking rule took that to 0; check who can still log in to your test environments and search your traces for tokens.
 
-Two reviewers turned down earlier lines. "Hybrid cloud trust changes as fast as users do." was called a general statement with no fact. "Hybrid cloud trust: 99.4% detection, 140 ms response" was called too vague: a newcomer can't tell what was detected or if it concerns them.
-So: speak to people running private and public cloud together, say what was detected (threats), and use the 99.4%. Line 2 of the post will be: "That was in the experiments for my IEEE paper, ahead of the three methods I compared." Your line must read naturally before it.
+Rules for the line: true to the facts, calm, no scare, no blame, no hype, plain words. Say code, never "models stolen" or "Gemini stolen". A name people know and the surprising fact. Under 60 characters.
 
 Give exactly one line, the one you would publish, then on the next line one sentence why.
