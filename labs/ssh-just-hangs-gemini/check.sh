@@ -34,7 +34,7 @@ F=$OUT/film.txt
 {
 echo "== START: ssh deploy@10.20.0.10 (no timeout option)"; try c1 ""
 echo "== TEST 1: sudo ss -tlnp | grep ':22'"; docker exec s1 bash -c "sudo ss -tlnp | grep ':22'"
-echo "== TEST 2: sudo tcpdump -ni any -c 10 'tcp port 22 and (tcp[tcpflags] & tcp-syn != 0)' during one ssh try (15 s)"
+echo "== TEST 2: sudo tcpdump -ni any 'tcp port 22' (chat 2's first command; chat 1's tcpdump only filters SYNs) during one ssh try (15 s)"
 docker exec -d s1 bash -c "timeout 18 sudo tcpdump -ni any 'tcp port 22' > /tmp/td.txt 2>/dev/null"; sleep 2
 try c1 "-o ConnectTimeout=15" | sed "s/^/  (during tcpdump) /"; sleep 3
 docker exec s1 bash -c "cat /tmp/td.txt"; echo "SYN in: $(docker exec s1 grep -c 'In .*Flags \[S\],' /tmp/td.txt)  SYN-ACK out: $(docker exec s1 grep -c 'Out .*Flags \[S\.\]' /tmp/td.txt)"
