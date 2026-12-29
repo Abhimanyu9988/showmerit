@@ -1,0 +1,39 @@
+# One privileged pod per node, so the scripts can run dnf, rpm and uname on the node itself (nsenter into PID 1's
+# namespaces). The image only supplies nsenter (util-linux); every command runs on the node's own Amazon Linux 2023.
+# Tolerates every taint, so it stays on a cordoned node and comes back by itself after the node reboots.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: host
+  namespace: demo
+spec:
+  selector:
+    matchLabels:
+      app: host
+  template:
+    metadata:
+      labels:
+        app: host
+    spec:
+      hostPID: true
+      hostNetwork: true
+      terminationGracePeriodSeconds: 1
+      tolerations:
+        - operator: Exists
+      containers:
+        - name: host
+          image: python:3.12-slim
+          command: ["sleep", "infinity"]
+          securityContext:
+            privileged: true
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 3Gi   # dnf on the node is charged to this container; at 128Mi it was killed (paid run 52527912871)

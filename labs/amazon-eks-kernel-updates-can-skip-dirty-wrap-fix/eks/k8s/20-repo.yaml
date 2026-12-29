@@ -1,0 +1,57 @@
+# One run of the standard AL2023 check: a fresh container from an official amazonlinux image (IMAGE), which uses the same
+# AL2023 repositories as an EC2 instance from the AL2023 AMI. MODE own = the image's own repository version, as a plain
+# `dnf upgrade` uses it; MODE latest = --releasever=latest; MODE adv = --releasever 2023.12.20261218, as in the advisory. A container has no kernel installed, so dnf repoquery prints
+# the newest kernel6.12 dnf would install. RUN, IMAGE and MODE are replaced by lib.sh.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: repo-script
+  namespace: demo
+data:
+  repo.sh: |
+    #!/bin/sh
+    # repo.sh own|latest|adv. Prints REPO lines: the repository version, then the newest kernel6.12 in it.
+    set -u
+    mode=${1:-own}
+    echo "REPO system_release=$(rpm -q system-release)"
+    echo "REPO releasever_file=$(cat /etc/dnf/vars/releasever 2>/dev/null || echo none)"
+    flag=""
+    [ "$mode" = latest ] && flag="--releasever=latest"
+    [ "$mode" = adv ] && flag="--releasever=2023.12.20261218"
+    i=0; out=""
+    while [ "$i" -lt 3 ] && [ -z "$out" ]; do
+      out=$(dnf -q $flag repoquery --latest-limit 1 --arch x86_64 --qf '%{name}-%{version}-%{release}' kernel6.12 2>/tmp/err | grep '^kernel6.12-' | tail -1)
+      i=$((i + 1))
+      [ -z "$out" ] && { echo "REPO try $i: $(tail -1 /tmp/err)"; sleep 5; }
+    done
+    echo "REPO command=dnf -q $flag repoquery --latest-limit 1 --arch x86_64 kernel6.12"
+    echo "REPO repos=$(dnf -q $flag repolist 2>/dev/null | awk 'NR > 1 {printf "%s ", $1}')"
+    echo "REPO newest=${out:-none}"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: repo-RUN
+  namespace: demo
+  labels:
+    app: repo
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: repo
+      image: IMAGE
+      command: ["sh", "/repo/repo.sh", "MODE"]
+      resources:
+        requests:
+          cpu: 100m
+          memory: 256Mi
+        limits:
+          memory: 768Mi
+      volumeMounts:
+        - name: script
+          mountPath: /repo
+  volumes:
+    - name: script
+      configMap:
+        name: repo-script

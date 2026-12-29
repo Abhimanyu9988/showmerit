@@ -1,0 +1,1 @@
+97:sudo dnf versionlock 'kernel*'
