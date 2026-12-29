@@ -46,7 +46,7 @@ t "AWS SDK for JavaScript" $v "lib-storage Upload, 20 MB (multipart)" "$D node:2
 v=$($P/s3cmd --version | awk '{print $3}'); S="$P/s3cmd --no-ssl --host=127.0.0.1:9555 --host-bucket=127.0.0.1:9555 --access_key=lab --secret_key=lab"
 t s3cmd $v "put, 1 MB" "$S put small.bin s3://lab/s" "--storage-class=STANDARD_IA"
 t s3cmd $v "put, 100 MB (multipart)" "$S put big.bin s3://lab/b" "--storage-class=STANDARD_IA"
-v=$($D rclone/rclone version | awk 'NR==1{print $2}'); C="$D rclone/rclone --config /dev/null --s3-provider AWS --no-check-certificate --s3-endpoint https://127.0.0.1:9556 --s3-env-auth --s3-region eu-central-1 --s3-force-path-style --s3-no-check-bucket"
+v=$($D rclone/rclone version | awk 'NR==1{print $2}'); C="$D rclone/rclone --config /dev/null --ignore-times --s3-provider AWS --no-check-certificate --s3-endpoint https://127.0.0.1:9556 --s3-env-auth --s3-region eu-central-1 --s3-force-path-style --s3-no-check-bucket"
 t rclone $v "copyto, 1 MB" "$C copyto small.bin :s3:lab/s" "--s3-storage-class STANDARD_IA"
 t rclone $v "copyto, 100 MB, multipart from 50 MB" "$C --s3-upload-cutoff 50M copyto big.bin :s3:lab/b" "--s3-storage-class STANDARD_IA"
 $D hashicorp/terraform init -no-color >/dev/null 2>&1
