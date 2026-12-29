@@ -15,7 +15,7 @@ evidence_url: https://github.com/Abhimanyu9988/showmerit/tree/main/labs/amazon-e
 laptop_text: Starts official Amazon Linux 2023 containers from before and after the fix and tries each dnf command with and without the kernel lock that EKS sets. It checks packages only, boots nothing and has no exploit code. Free, no AWS account. Needs Docker and curl on x86_64; took about 5 minutes on a GitHub runner. The EKS part is in the eks folder and needs an AWS account.
 ---
 
-`Nothing to do` is what `dnf` told me on two EKS nodes that still had the Dirty Wrap bug. I'd even used the command from AWS's own advisory. The bug, CVE-2026-145930, can let a normal user on the node become root and, in some container setups, get out to the host.
+`Nothing to do` is what `dnf` told me on two EKS nodes that still had the Dirty Wrap bug. I'd even used the command from AWS's own advisory. The bug, CVE-2026-145930, can give a normal user on the node more rights than they should have and, in some container setups, let them get out to the host.
 
 So don't ask `dnf`. Ask the cluster. This lists the kernel each node is running right now:
 
