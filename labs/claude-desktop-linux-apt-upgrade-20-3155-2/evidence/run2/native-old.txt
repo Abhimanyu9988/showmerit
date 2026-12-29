@@ -1,0 +1,2 @@
+3f15831c4ebfc273dc98fe54864e62ca51932e24087e88b721654dfcb5a1a7ff  ./usr/lib/claude-desktop/resources/app.asar.unpacked/node_modules/@ant/claude-native/claude-native-binding.node
+adf50727d557bb6e6ecd2a8657f3758107576e6ff443db3f594b4e1330f3a305  ./usr/lib/claude-desktop/resources/app.asar.unpacked/node_modules/node-pty/prebuilds/linux-x64/pty.node

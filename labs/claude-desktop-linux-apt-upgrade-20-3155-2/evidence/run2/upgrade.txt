@@ -1,0 +1,152 @@
+debconf: delaying package configuration, since apt-utils is not installed
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 30598 files and directories currently installed.)
+Preparing to unpack .../dpkg_1.22.6ubuntu6.7_amd64.deb ...
+Unpacking dpkg (1.22.6ubuntu6.7) over (1.22.6ubuntu6.6) ...
+Setting up dpkg (1.22.6ubuntu6.7) ...
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 30598 files and directories currently installed.)
+Preparing to unpack .../login_1%3a4.13+dfsg1-4ubuntu3.4_amd64.deb ...
+Unpacking login (1:4.13+dfsg1-4ubuntu3.4) over (1:4.13+dfsg1-4ubuntu3.2) ...
+Setting up login (1:4.13+dfsg1-4ubuntu3.4) ...
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 30598 files and directories currently installed.)
+Preparing to unpack .../libc6_2.39-0ubuntu8.14_amd64.deb ...
+Unpacking libc6:amd64 (2.39-0ubuntu8.14) over (2.39-0ubuntu8.13) ...
+Setting up libc6:amd64 (2.39-0ubuntu8.14) ...
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 30598 files and directories currently installed.)
+Preparing to unpack .../libc-bin_2.39-0ubuntu8.14_amd64.deb ...
+Unpacking libc-bin (2.39-0ubuntu8.14) over (2.39-0ubuntu8.13) ...
+Setting up libc-bin (2.39-0ubuntu8.14) ...
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 30598 files and directories currently installed.)
+Preparing to unpack .../passwd_1%3a4.13+dfsg1-4ubuntu3.4_amd64.deb ...
+Unpacking passwd (1:4.13+dfsg1-4ubuntu3.4) over (1:4.13+dfsg1-4ubuntu3.2) ...
+Setting up passwd (1:4.13+dfsg1-4ubuntu3.4) ...
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 30598 files and directories currently installed.)
+Preparing to unpack .../claude-desktop_20.3155.2_amd64.deb ...
+Unpacking claude-desktop (20.3155.2) over (20.3155.1) ...
+Setting up claude-desktop (20.3155.2) ...
+Processing triggers for hicolor-icon-theme (0.17-2) ...
