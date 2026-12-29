@@ -52,7 +52,7 @@ sudo reboot
 
 The last lock line covers the kernel itself, not its `-devel` and `-headers` packages, which EKS had locked too.
 
-Before the reboot both of mine had the new kernel on disk and were still running the old one, so don't leave that step for later. The fix is only running after it. Mine came back in 36 to 65 seconds. If you watch them in Splunk the CPU line stops for that long and up to 21 seconds more, which is fine. Uncordon the node and check it with the `kubectl` line again.
+Before the reboot both of mine had the new kernel on disk and were still running the old one, so don't leave that step for later. The fix is only running after it. Mine came back in 36 to 65 seconds. If you watch them in Splunk the CPU line stops for that long and up to 21 seconds more, which is fine. (I work at Splunk, part of Cisco.) Uncordon the node and check it with the `kubectl` line again.
 
 The next node from that old image will need all of this again.
 
