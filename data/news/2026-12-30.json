@@ -12,8 +12,8 @@
   },
   {
    "company": "Ubuntu",
-   "title": "ubuntu:latest still had the old glibc when we pulled it today",
-   "what": "Ubuntu fixed a glibc bug on 8 December that lets a local user become root. The ubuntu:26.04 and ubuntu:26.10 Docker images we pulled this morning still had the version before the fix.",
+   "title": "ubuntu:latest still had the old glibc on 30 December",
+   "what": "Ubuntu fixed a glibc bug on 8 December that lets a local user become root. The ubuntu:26.04 and ubuntu:26.10 Docker images we pulled on 30 December still had the version before the fix.",
    "why": "If your Dockerfile starts from one of these, upgrade libc6 in the build. In our test one package upgrade was enough for both.",
    "source": "Ubuntu security notice USN-9730-1",
    "url": "https://ubuntu.com/security/notices/USN-9730-1",
@@ -32,7 +32,7 @@
   {
    "company": "AWS",
    "title": "AWS shows how to run OpenAI's Codex agents inside Bedrock",
-   "what": "In this preview the agent's loop, the model and the session stay on Amazon Bedrock, while its commands run on compute you control. AWS published a first walkthrough on 28 December.",
+   "what": "In this preview the agent's loop, the model and the session stay on Amazon Bedrock, while its commands run on compute you control. The preview dates from September, and AWS published a walkthrough on 28 December.",
    "why": "There's no separate charge during the preview, but you still pay for the model and any AWS resources the agent uses.",
    "source": "AWS Machine Learning Blog",
    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
