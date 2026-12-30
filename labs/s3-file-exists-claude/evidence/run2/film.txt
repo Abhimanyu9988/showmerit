@@ -1,0 +1,18 @@
+== START: aws s3 ls s3://noaa-ghcn-pds/ghcnd-countries.txt --no-sign-request
+2023-02-03 22:32:30       3659 ghcnd-countries.txt
+== START: python fetch_countries.py
+botocore.errorfactory.NoSuchKey: An error occurred (NoSuchKey) when calling the GetObject operation: The specified key does not exist.
+exit 1
+== TEST 1 (chat 1): botocore request logging | grep GetObject  (url only)
+'url': 'https://noaa-ghcn-pds.s3.amazonaws.com//ghcnd-countries.txt'
+== TEST 1 (chat 2): botocore request logging | grep 'Making request'  (url only)
+'url': 'https://noaa-ghcn-pds.s3.amazonaws.com//ghcnd-countries.txt'
+== the key the script sends
+'/ghcnd-countries.txt'
+== TEST 2: the fix, Key=key.lstrip("/"): python fetch_countries_fixed.py
+AC Antigua and Barbuda 
+exit 0
+== Claude's literal call: get_object(Bucket="noaa-ghcn-pds", Key="ghcnd-countries.txt")
+AC Antigua and Barbuda 
+== the key with the slash, asked for directly: aws s3api head-object --key /ghcnd-countries.txt
+aws: [ERROR]: An error occurred (404) when calling the HeadObject operation: Not Found

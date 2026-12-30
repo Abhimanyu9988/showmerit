@@ -14,3 +14,10 @@
 Run: `bash check.sh` (needs python3 and the AWS CLI; it installs boto3 1.45.10 in a throwaway venv). Evidence goes to `evidence/<run>/`: `film.txt`, `verdict.txt`, `versions.txt`, `when.txt`.
 
 Not tested: your own bucket with credentials (there, without `s3:ListBucket` permission, a missing key comes back as AccessDenied instead of NoSuchKey, per AWS's GetObject documentation), other SDKs, URL-encoded keys from S3 event notifications, other AIs.
+
+## Result, 30 Dec 2026: 2 of 2 PASS
+Run https://github.com/Abhimanyu9988/Abhimanyu9988.github.io/actions/runs/52686001970 (two GitHub machines, Ubuntu 26.04 runners, AWS CLI 2.44.0, Python 3.14.4, boto3 1.45.10), evidence in `evidence/run1` and `evidence/run2`, the same both times:
+- `aws s3 ls` showed `ghcnd-countries.txt`, 3659 bytes; the script failed with NoSuchKey.
+- Claude's first command (both chats) showed the script asks for `https://noaa-ghcn-pds.s3.amazonaws.com//ghcnd-countries.txt`: two slashes, so the key is `/ghcnd-countries.txt`.
+- With `Key=key.lstrip("/")` the script printed `AC Antigua and Barbuda` and exited 0. Claude's literal call printed it too.
+- `aws s3api head-object --key /ghcnd-countries.txt` gave 404 Not Found: that key really doesn't exist.

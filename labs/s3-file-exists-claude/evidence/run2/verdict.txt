@@ -1,0 +1,6 @@
+ls shows the file (3659 bytes): 1 (want 1)
+NoSuchKey from the script: 1 (want 1)
+url with // in test 1: 2 (want 2: chat 1 and chat 2 commands)
+first line printed: 2 (want 2: the fix and the literal call)
+head-object on /ghcnd-countries.txt Not Found: 1 (want 1)
+VERDICT: PASS

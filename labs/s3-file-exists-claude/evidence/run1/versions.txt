@@ -1,0 +1,4 @@
+Python 3.14.4
+Python 3.14.4
+boto3 1.45.10 botocore 1.45.10
+aws-cli/2.44.0 Python/3.14.10 Linux/7.0.0-1024-azure exe/x86_64.ubuntu.26
