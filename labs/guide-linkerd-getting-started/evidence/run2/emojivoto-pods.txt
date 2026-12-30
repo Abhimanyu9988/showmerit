@@ -1,0 +1,8 @@
+NAME                        READY   STATUS        RESTARTS   AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+emoji-64dd686c67-tnlqg      1/1     Terminating   0          31s   10.244.0.8    kind-control-plane   <none>           <none>
+emoji-78668bb774-4825c      2/2     Running       0          9s    10.244.0.12   kind-control-plane   <none>           <none>
+vote-bot-7b7b6c499f-tlpgh   2/2     Running       0          9s    10.244.0.13   kind-control-plane   <none>           <none>
+voting-65c7995df6-x65fj     1/1     Terminating   0          31s   10.244.0.10   kind-control-plane   <none>           <none>
+voting-74494fc947-9swh8     2/2     Running       0          9s    10.244.0.14   kind-control-plane   <none>           <none>
+web-76cd6968c5-vw9rj        2/2     Running       0          9s    10.244.0.15   kind-control-plane   <none>           <none>
+web-7c4dc75c6b-w8xk7        1/1     Terminating   0          31s   10.244.0.11   kind-control-plane   <none>           <none>

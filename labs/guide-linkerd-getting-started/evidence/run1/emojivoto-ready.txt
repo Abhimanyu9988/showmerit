@@ -1,0 +1,4 @@
+deployment.apps/emoji condition met
+deployment.apps/vote-bot condition met
+deployment.apps/voting condition met
+deployment.apps/web condition met

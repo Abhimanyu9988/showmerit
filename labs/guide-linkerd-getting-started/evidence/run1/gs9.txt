@@ -1,0 +1,11 @@
+namespace/emojivoto created
+serviceaccount/emoji created
+serviceaccount/voting created
+serviceaccount/web created
+service/emoji-svc created
+service/voting-svc created
+service/web-svc created
+deployment.apps/emoji created
+deployment.apps/vote-bot created
+deployment.apps/voting created
+deployment.apps/web created

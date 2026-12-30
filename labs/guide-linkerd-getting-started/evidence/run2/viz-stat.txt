@@ -1,0 +1,5 @@
+NAME       MESHED   SUCCESS      RPS   LATENCY_P50   LATENCY_P95   LATENCY_P99   TCP_CONN
+emoji         1/1   100.00%   2.3rps           1ms           1ms           1ms          3
+vote-bot      1/1   100.00%   0.3rps           1ms           1ms           1ms          1
+voting        1/1    85.90%   1.3rps           1ms           1ms           1ms          3
+web           1/1    92.75%   2.3rps           1ms           2ms           2ms          3

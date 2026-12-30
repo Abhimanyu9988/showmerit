@@ -1,0 +1,4 @@
+NAME                                      READY   STATUS    RESTARTS   AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+linkerd-destination-cd487c7c8-77r57       4/4     Running   0          53s   10.244.0.6   kind-control-plane   <none>           <none>
+linkerd-identity-7d4f54f647-km99b         2/2     Running   0          54s   10.244.0.5   kind-control-plane   <none>           <none>
+linkerd-proxy-injector-5c5f668cf5-jmlfs   2/2     Running   0          53s   10.244.0.7   kind-control-plane   <none>           <none>

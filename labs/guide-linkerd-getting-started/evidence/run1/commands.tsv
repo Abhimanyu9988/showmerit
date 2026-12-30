@@ -1,0 +1,17 @@
+gs1	kubectl version
+gs2	export LINKERD2_VERSION=edge-26.12.5
+gs3	export PATH=$HOME/.linkerd2/bin:$PATH
+gs4	linkerd version
+gs5	linkerd check --pre
+gs6	linkerd install --crds | kubectl apply -f -
+gs7	linkerd install | kubectl apply -f -
+gs8	linkerd check
+gs9	curl --proto '=https' --tlsv1.2 -sSfL https://run.linkerd.io/emojivoto.yml \
+gs10	kubectl -n emojivoto port-forward svc/web-svc 8080:80
+gs11	kubectl get -n emojivoto deploy -o yaml \
+gs12	linkerd -n emojivoto check --proxy
+gs13	linkerd viz install | kubectl apply -f - # install the on-cluster metrics stack
+gs14	linkerd check
+gs15	linkerd viz dashboard &
+gw1	kubectl get crds/httproutes.gateway.networking.k8s.io -o "jsonpath={.metadata.annotations.gateway\.networking\.k8s\.io/bundle-version}"
+gw2	kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.3/standard-install.yaml

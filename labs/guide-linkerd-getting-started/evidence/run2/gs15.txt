@@ -1,0 +1,14 @@
+Linkerd dashboard available at:
+http://localhost:50750
+Grafana dashboard available at:
+http://localhost:50750/grafana
+Opening Linkerd dashboard in the default browser
+/usr/bin/xdg-open: 1032: www-browser: not found
+/usr/bin/xdg-open: 1032: links2: not found
+/usr/bin/xdg-open: 1032: elinks: not found
+/usr/bin/xdg-open: 1032: links: not found
+/usr/bin/xdg-open: 1032: lynx: not found
+/usr/bin/xdg-open: 1032: w3m: not found
+xdg-open: no method available for opening 'http://localhost:50750'
+Failed to open Linkerd dashboard automatically
+Visit http://localhost:50750 in your browser to view the dashboard

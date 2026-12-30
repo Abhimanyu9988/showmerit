@@ -1,0 +1,33 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Linkerd</title>
+    <meta name="description" content="Linkerd">
+    <meta name="keywords" content="Linkerd">
+    <link rel="icon" type="image/png" href="/dist/img/favicon.png">
+    
+    <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400|Roboto+Mono" rel="stylesheet">
+    
+  
+    <script id="bundle" type="text/javascript" src="/dist/index_bundle.js" async></script>
+  
+
+  </head>
+  <body>
+    
+  <div class="main" id="main"
+    data-release-version="edge-26.12.5"
+    data-controller-namespace="linkerd"
+    data-uuid="63065e8e-c3a3-4a79-8820-d180c38b600c"
+    data-grafana=""
+    data-grafana-external-url=""
+    data-grafana-prefix=""
+    data-jaeger="">
+    
+  </div>
+
+  </body>
+</html>

@@ -1,0 +1,723 @@
+gs1	kubectl version
+gs2	export LINKERD2_VERSION=edge-26.12.5
+gs3	export PATH=$HOME/.linkerd2/bin:$PATH
+gs4	linkerd version
+gs5	linkerd check --pre
+gs6	linkerd install --crds | kubectl apply -f -
+gs7	linkerd install | kubectl apply -f -
+gs8	linkerd check
+gs9	curl --proto '=https' --tlsv1.2 -sSfL https://run.linkerd.io/emojivoto.yml \
+gs10	kubectl -n emojivoto port-forward svc/web-svc 8080:80
+gs11	kubectl get -n emojivoto deploy -o yaml \
+gs12	linkerd -n emojivoto check --proxy
+gs13	linkerd viz install | kubectl apply -f - # install the on-cluster metrics stack
+gs14	linkerd check
+gs15	linkerd viz dashboard &
+gw1	kubectl get crds/httproutes.gateway.networking.k8s.io -o "jsonpath={.metadata.annotations.gateway\.networking\.k8s\.io/bundle-version}"
+gw2	kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.3/standard-install.yaml
+guide: https://linkerd.io/docs/getting-started/ + https://linkerd.io/docs/features/gateway-api/
+read: 2026-12-30, linkerd/website main a3ad34f, getting-started blob d58ccee, gateway-api blob f8a26d3
+run started 2026-12-30T05:54:37Z
+kind v0.30.0 go1.24.6 linux/amd64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+docker 29.4.2
+Ubuntu 26.04.1 LTS
+x86_64
+cpus 4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+
+## [ours] kind create cluster
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.34.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.34.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+node/kind-control-plane condition met
+
+## gs1 (05:55:28)
+$ kubectl version
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.34.0
+[exit 0]
+-> guide says: output with both a Client Version and Server Version
+-> happened:   exit 0; Client Version: v1.34.1 Kustomize Version: v5.7.1 Server Version: v1.34.0 
+
+## gs2 (05:55:28)
+$ # Setting LINKERD2_VERSION sets the version to install.
+$ # If unset, you'll get the latest available edge version.
+$ export LINKERD2_VERSION=edge-26.12.5
+$ curl --proto '=https' --tlsv1.2 -sSfL https://run.linkerd.io/install-edge | sh
+Downloading linkerd2-cli-edge-26.12.5-linux-amd64...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 89.16M 100 89.16M   0      0 168.4M      0                              0100 89.16M 100 89.16M   0      0 168.3M      0                              0100 89.16M 100 89.16M   0      0 168.3M      0                              0
+Download complete!
+
+Linkerd edge-26.12.5 was successfully installed 🎉
+
+
+Add the linkerd CLI to your path with:
+
+  export PATH=$PATH:/home/runner/.linkerd2/bin
+
+Now run:
+
+  # install the GatewayAPI CRDs
+  kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.1/standard-install.yaml
+
+  linkerd check --pre                         # validate that Linkerd can be installed
+  linkerd install --crds | kubectl apply -f - # install the Linkerd CRDs
+  linkerd install | kubectl apply -f -        # install the control plane into the 'linkerd' namespace
+  linkerd check                               # validate everything worked!
+
+You can also obtain observability features by installing the viz extension:
+
+  linkerd viz install | kubectl apply -f -  # install the viz extension into the 'linkerd-viz' namespace
+  linkerd viz check                         # validate the extension works!
+  linkerd viz dashboard                     # launch the dashboard
+
+Looking for more? Visit https://linkerd.io/2/tasks
+
+[exit 0]
+-> guide says: the CLI for the given edge version is downloaded
+-> happened:   exit 0; Downloading linkerd2-cli-edge-26.12.5-linux-amd64... % Total % Received % Xferd Average Speed Time Time Time Current Dload Upload Total Spent Left Speed  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  0 0 0 0 0 0 0 0 0100 89.16M 100 89.16M 0 0 168.4M 0 0100 89.16M 100 89.16M 0 0 168.3M 0 0100 89.16M 100 89.16M 0 0 168.3M 0 0 Download complete! Linkerd edge-26.12.5 was successfully installed 🎉 Add the linkerd CLI to your path with: export PATH=$PATH:/home/runner/.linkerd2/bin Now r
+
+## gs3 (05:55:29)
+$ export PATH=$HOME/.linkerd2/bin:$PATH
+[exit 0]
+-> guide says: linkerd is on the PATH
+-> happened:   exit 0; /home/runner/.linkerd2/bin/linkerd
+
+## gs4 (05:55:29)
+$ linkerd version
+Client version: edge-26.12.5
+Server version: unavailable
+[exit 0]
+-> guide says: the CLI version, and also Server version: unavailable
+-> happened:   exit 0; Client version: edge-26.12.5 Server version: unavailable 
+[ours] CLI is edge-26.12.5
+Client version: edge-26.12.5
+
+## gw1 (05:55:29)
+$ kubectl get crds/httproutes.gateway.networking.k8s.io -o "jsonpath={.metadata.annotations.gateway\.networking\.k8s\.io/bundle-version}"
+Error from server (NotFound): customresourcedefinitions.apiextensions.k8s.io "httproutes.gateway.networking.k8s.io" not found
+[exit 1]
+-> guide says: Not Found error if the Gateway API is not installed, else its version
+-> happened:   exit 1; Error from server (NotFound): customresourcedefinitions.apiextensions.k8s.io "httproutes.gateway.networking.k8s.io" not found 
+
+## gw2 (05:55:29)
+$ kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.3/standard-install.yaml
+Warning: unrecognized format "int32"
+Warning: unrecognized format "int64"
+customresourcedefinition.apiextensions.k8s.io/backendtlspolicies.gateway.networking.k8s.io created
+customresourcedefinition.apiextensions.k8s.io/gatewayclasses.gateway.networking.k8s.io created
+customresourcedefinition.apiextensions.k8s.io/gateways.gateway.networking.k8s.io created
+customresourcedefinition.apiextensions.k8s.io/grpcroutes.gateway.networking.k8s.io created
+customresourcedefinition.apiextensions.k8s.io/httproutes.gateway.networking.k8s.io created
+customresourcedefinition.apiextensions.k8s.io/listenersets.gateway.networking.k8s.io created
+customresourcedefinition.apiextensions.k8s.io/referencegrants.gateway.networking.k8s.io created
+customresourcedefinition.apiextensions.k8s.io/tcproutes.gateway.networking.k8s.io created
+customresourcedefinition.apiextensions.k8s.io/tlsroutes.gateway.networking.k8s.io created
+customresourcedefinition.apiextensions.k8s.io/udproutes.gateway.networking.k8s.io created
+validatingadmissionpolicy.admissionregistration.k8s.io/safe-upgrades.gateway.networking.k8s.io created
+validatingadmissionpolicybinding.admissionregistration.k8s.io/safe-upgrades.gateway.networking.k8s.io created
+[exit 0]
+-> guide says: Gateway API v1.6.3 standard CRDs created
+-> happened:   exit 0; Warning: unrecognized format "int32" Warning: unrecognized format "int64" customresourcedefinition.apiextensions.k8s.io/backendtlspolicies.gateway.networking.k8s.io created customresourcedefinition.apiextensions.k8s.io/gatewayclasses.gateway.networking.k8s.io created customresourcedefinition.apiextensions.k8s.io/gateways.gateway.networking.k8s.io created customresourcedefinition.apiextensions.k8s.io/grpcroutes.gateway.networking.k8s.io created customresourcedefinition.apiextensions.k8s.io/httpro
+-> guide says: (the page check again, after install) 1.6.3, inside 2.20 range 1.2.1 - 1.6.3
+-> happened:   v1.6.3
+customresourcedefinition.apiextensions.k8s.io/backendtlspolicies.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/gatewayclasses.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/gateways.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/grpcroutes.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/httproutes.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/listenersets.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/referencegrants.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/tcproutes.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/tlsroutes.gateway.networking.k8s.io
+customresourcedefinition.apiextensions.k8s.io/udproutes.gateway.networking.k8s.io
+
+## gs5 (05:55:31)
+$ linkerd check --pre
+kubernetes-api
+--------------
+√ can initialize the client
+√ can query the Kubernetes API
+
+kubernetes-version
+------------------
+√ is running the minimum Kubernetes API version
+
+gateway-api-crd
+---------------
+√ Gateway API CRDs are installed
+
+pre-kubernetes-setup
+--------------------
+√ control plane namespace does not already exist
+√ can create non-namespaced resources
+√ can create ServiceAccounts
+√ can create Services
+√ can create Deployments
+√ can create CronJobs
+√ can create ConfigMaps
+√ can create Secrets
+√ can read Secrets
+√ can read extension-apiserver-authentication configmap
+√ no clock skew detected
+
+linkerd-version
+---------------
+√ can determine the latest version
+√ cli is up-to-date
+
+Status check results are √
+[exit 0]
+-> guide says: all pre-install checks pass
+-> happened:   exit 0; kubernetes-api -------------- √ can initialize the client √ can query the Kubernetes API kubernetes-version ------------------ √ is running the minimum Kubernetes API version gateway-api-crd --------------- √ Gateway API CRDs are installed pre-kubernetes-setup -------------------- √ control plane namespace does not already exist √ can create non-namespaced resources √ can create ServiceAccounts √ can create Services √ can create Deployments √ can create CronJobs √ can create ConfigMaps √ can cre
+
+## gs6 (05:55:32)
+$ linkerd install --crds | kubectl apply -f -
+Rendering Linkerd CRDs...
+Next, run `linkerd install | kubectl apply -f -` to install the control plane.
+
+customresourcedefinition.apiextensions.k8s.io/authorizationpolicies.policy.linkerd.io created
+customresourcedefinition.apiextensions.k8s.io/egressnetworks.policy.linkerd.io created
+Warning: unrecognized format "int64"
+customresourcedefinition.apiextensions.k8s.io/httplocalratelimitpolicies.policy.linkerd.io created
+Warning: unrecognized format "int32"
+customresourcedefinition.apiextensions.k8s.io/httproutes.policy.linkerd.io created
+customresourcedefinition.apiextensions.k8s.io/meshtlsauthentications.policy.linkerd.io created
+customresourcedefinition.apiextensions.k8s.io/networkauthentications.policy.linkerd.io created
+customresourcedefinition.apiextensions.k8s.io/serverauthorizations.policy.linkerd.io created
+customresourcedefinition.apiextensions.k8s.io/servers.policy.linkerd.io created
+Warning: unrecognized format "float"
+customresourcedefinition.apiextensions.k8s.io/serviceprofiles.linkerd.io created
+customresourcedefinition.apiextensions.k8s.io/externalworkloads.workload.linkerd.io created
+[exit 0]
+-> guide says: Linkerd CRDs created
+-> happened:   exit 0; Rendering Linkerd CRDs... Next, run `linkerd install | kubectl apply -f -` to install the control plane. customresourcedefinition.apiextensions.k8s.io/authorizationpolicies.policy.linkerd.io created customresourcedefinition.apiextensions.k8s.io/egressnetworks.policy.linkerd.io created Warning: unrecognized format "int64" customresourcedefinition.apiextensions.k8s.io/httplocalratelimitpolicies.policy.linkerd.io created Warning: unrecognized format "int32" customresourcedefinition.apiextensions.k8
+
+## gs7 (05:55:32)
+$ linkerd install | kubectl apply -f -
+namespace/linkerd created
+clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-identity created
+clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-identity created
+serviceaccount/linkerd-identity created
+clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-destination created
+clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-destination created
+serviceaccount/linkerd-destination created
+secret/linkerd-sp-validator-k8s-tls created
+validatingwebhookconfiguration.admissionregistration.k8s.io/linkerd-sp-validator-webhook-config created
+secret/linkerd-policy-validator-k8s-tls created
+validatingwebhookconfiguration.admissionregistration.k8s.io/linkerd-policy-validator-webhook-config created
+clusterrole.rbac.authorization.k8s.io/linkerd-policy created
+clusterrolebinding.rbac.authorization.k8s.io/linkerd-destination-policy created
+role.rbac.authorization.k8s.io/remote-discovery created
+rolebinding.rbac.authorization.k8s.io/linkerd-destination-remote-discovery created
+role.rbac.authorization.k8s.io/linkerd-heartbeat created
+rolebinding.rbac.authorization.k8s.io/linkerd-heartbeat created
+clusterrole.rbac.authorization.k8s.io/linkerd-heartbeat created
+clusterrolebinding.rbac.authorization.k8s.io/linkerd-heartbeat created
+serviceaccount/linkerd-heartbeat created
+clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-proxy-injector created
+clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-proxy-injector created
+serviceaccount/linkerd-proxy-injector created
+secret/linkerd-proxy-injector-k8s-tls created
+mutatingwebhookconfiguration.admissionregistration.k8s.io/linkerd-proxy-injector-webhook-config created
+configmap/linkerd-config created
+role.rbac.authorization.k8s.io/ext-namespace-metadata-linkerd-config created
+secret/linkerd-identity-issuer created
+configmap/linkerd-identity-trust-roots created
+service/linkerd-identity created
+Warning: spec.SessionAffinity is ignored for headless services
+service/linkerd-identity-headless created
+deployment.apps/linkerd-identity created
+service/linkerd-dst created
+service/linkerd-dst-headless created
+service/linkerd-sp-validator created
+service/linkerd-policy created
+service/linkerd-policy-validator created
+deployment.apps/linkerd-destination created
+cronjob.batch/linkerd-heartbeat created
+deployment.apps/linkerd-proxy-injector created
+service/linkerd-proxy-injector created
+secret/linkerd-config-overrides created
+[exit 0]
+-> guide says: control plane resources created
+-> happened:   exit 0; namespace/linkerd created clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-identity created clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-identity created serviceaccount/linkerd-identity created clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-destination created clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-destination created serviceaccount/linkerd-destination created secret/linkerd-sp-validator-k8s-tls created validatingwebhookconfiguration.admissionreg
+linkerd-destination=cr.l5d.io/linkerd/controller:edge-26.12.5 cr.l5d.io/linkerd/controller:edge-26.12.5 cr.l5d.io/linkerd/controller:edge-26.12.5
+linkerd-identity=cr.l5d.io/linkerd/controller:edge-26.12.5 cr.l5d.io/linkerd/proxy:edge-26.12.5
+linkerd-proxy-injector=cr.l5d.io/linkerd/controller:edge-26.12.5
+
+## gs8 (05:55:33)
+$ linkerd check
+kubernetes-api
+--------------
+√ can initialize the client
+√ can query the Kubernetes API
+
+kubernetes-version
+------------------
+√ is running the minimum Kubernetes API version
+
+gateway-api-crd
+---------------
+√ Gateway API CRDs are installed
+
+linkerd-existence
+-----------------
+√ 'linkerd-config' config map exists
+√ heartbeat ServiceAccount exist
+√ control plane replica sets are ready
+√ no unschedulable pods
+√ control plane pods are ready
+√ cluster networks contains all node podCIDRs
+√ cluster networks contains all pods
+√ cluster networks contains all services
+
+linkerd-config
+--------------
+√ control plane Namespace exists
+√ control plane ClusterRoles exist
+√ control plane ClusterRoleBindings exist
+√ control plane ServiceAccounts exist
+√ control plane CustomResourceDefinitions exist
+√ control plane MutatingWebhookConfigurations exist
+√ control plane ValidatingWebhookConfigurations exist
+√ proxy-init container runs as root user if docker container runtime is used
+
+linkerd-identity
+----------------
+√ certificate config is valid
+√ trust anchors are using supported crypto algorithm
+√ trust anchors are within their validity period
+√ trust anchors are valid for at least 60 days
+√ issuer cert is using supported crypto algorithm
+√ issuer cert is within its validity period
+√ issuer cert is valid for at least 60 days
+√ issuer cert is issued by the trust anchor
+
+linkerd-webhooks-and-apisvc-tls
+-------------------------------
+√ proxy-injector webhook has valid cert
+√ proxy-injector cert is valid for at least 60 days
+√ sp-validator webhook has valid cert
+√ sp-validator cert is valid for at least 60 days
+√ policy-validator webhook has valid cert
+√ policy-validator cert is valid for at least 60 days
+
+linkerd-version
+---------------
+√ can determine the latest version
+√ cli is up-to-date
+
+control-plane-version
+---------------------
+√ can retrieve the control plane version
+√ control plane is up-to-date
+√ control plane and cli versions match
+
+linkerd-control-plane-proxy
+---------------------------
+√ control plane proxies are healthy
+√ control plane proxies are up-to-date
+√ control plane proxies and cli versions match
+
+linkerd-extension-checks
+------------------------
+√ namespace configuration for extensions
+
+Status check results are √
+[exit 0]
+-> guide says: waits for the control plane, then all checks pass
+-> happened:   exit 0; kubernetes-api -------------- √ can initialize the client √ can query the Kubernetes API kubernetes-version ------------------ √ is running the minimum Kubernetes API version gateway-api-crd --------------- √ Gateway API CRDs are installed linkerd-existence ----------------- √ 'linkerd-config' config map exists √ heartbeat ServiceAccount exist √ control plane replica sets are ready √ no unschedulable pods √ control plane pods are ready √ cluster networks contains all node podCIDRs √ cluster netw
+NAME                                      READY   STATUS    RESTARTS   AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+linkerd-destination-98ddbbb54-tnk9b       4/4     Running   0          53s   10.244.0.6   kind-control-plane   <none>           <none>
+linkerd-identity-7fdcb69769-kdtxm         2/2     Running   0          53s   10.244.0.5   kind-control-plane   <none>           <none>
+linkerd-proxy-injector-675cb84fd4-pftwn   2/2     Running   0          53s   10.244.0.7   kind-control-plane   <none>           <none>
+
+## gs9 (05:56:26)
+$ curl --proto '=https' --tlsv1.2 -sSfL https://run.linkerd.io/emojivoto.yml \
+$   | kubectl apply -f -
+namespace/emojivoto created
+serviceaccount/emoji created
+serviceaccount/voting created
+serviceaccount/web created
+service/emoji-svc created
+service/voting-svc created
+service/web-svc created
+deployment.apps/emoji created
+deployment.apps/vote-bot created
+deployment.apps/voting created
+deployment.apps/web created
+[exit 0]
+-> guide says: Emojivoto installed into the emojivoto namespace
+-> happened:   exit 0; namespace/emojivoto created serviceaccount/emoji created serviceaccount/voting created serviceaccount/web created service/emoji-svc created service/voting-svc created service/web-svc created deployment.apps/emoji created deployment.apps/vote-bot created deployment.apps/voting created deployment.apps/web created 
+deployment.apps/emoji condition met
+deployment.apps/vote-bot condition met
+deployment.apps/voting condition met
+deployment.apps/web condition met
+
+## gs10 (05:56:34)
+$ kubectl -n emojivoto port-forward svc/web-svc 8080:80
+[ours] runs in the background, as in its own terminal
+-> guide says: visit http://localhost:8080: you should see Emojivoto
+-> happened:   port-forward running; GET / -> 200 (<title>Emoji Vote); GET /api/list -> 200 ([{"shortcode":":joy:","unicode":"😂"},{"shortcode":":sunglasses:","unicode":"😎"},{"shortcode":":doughnut:","unicode)
+-> guide says: vote for the donut: a 404 page (on purpose)
+-> happened:   GET /api/vote?choice=:doughnut: -> 500
+
+## gs11 (05:56:39)
+$ kubectl get -n emojivoto deploy -o yaml \
+$   | linkerd inject - \
+$   | kubectl apply -f -
+
+deployment "emoji" injected
+deployment "vote-bot" injected
+deployment "voting" injected
+deployment "web" injected
+
+deployment.apps/emoji configured
+deployment.apps/vote-bot configured
+deployment.apps/voting configured
+deployment.apps/web configured
+[exit 0]
+-> guide says: each deployment is re-applied with the inject annotation; a rolling deploy adds the proxy
+-> happened:   exit 0;  deployment "emoji" injected deployment "vote-bot" injected deployment "voting" injected deployment "web" injected deployment.apps/emoji configured deployment.apps/vote-bot configured deployment.apps/voting configured deployment.apps/web configured 
+
+## gs12 (05:56:40)
+$ linkerd -n emojivoto check --proxy
+kubernetes-api
+--------------
+√ can initialize the client
+√ can query the Kubernetes API
+
+kubernetes-version
+------------------
+√ is running the minimum Kubernetes API version
+
+gateway-api-crd
+---------------
+√ Gateway API CRDs are installed
+
+linkerd-existence
+-----------------
+√ 'linkerd-config' config map exists
+√ heartbeat ServiceAccount exist
+√ control plane replica sets are ready
+√ no unschedulable pods
+√ control plane pods are ready
+√ cluster networks contains all node podCIDRs
+√ cluster networks contains all pods
+√ cluster networks contains all services
+
+linkerd-config
+--------------
+√ control plane Namespace exists
+√ control plane ClusterRoles exist
+√ control plane ClusterRoleBindings exist
+√ control plane ServiceAccounts exist
+√ control plane CustomResourceDefinitions exist
+√ control plane MutatingWebhookConfigurations exist
+√ control plane ValidatingWebhookConfigurations exist
+√ proxy-init container runs as root user if docker container runtime is used
+
+linkerd-identity
+----------------
+√ certificate config is valid
+√ trust anchors are using supported crypto algorithm
+√ trust anchors are within their validity period
+√ trust anchors are valid for at least 60 days
+√ issuer cert is using supported crypto algorithm
+√ issuer cert is within its validity period
+√ issuer cert is valid for at least 60 days
+√ issuer cert is issued by the trust anchor
+
+linkerd-webhooks-and-apisvc-tls
+-------------------------------
+√ proxy-injector webhook has valid cert
+√ proxy-injector cert is valid for at least 60 days
+√ sp-validator webhook has valid cert
+√ sp-validator cert is valid for at least 60 days
+√ policy-validator webhook has valid cert
+√ policy-validator cert is valid for at least 60 days
+
+linkerd-identity-data-plane
+---------------------------
+√ data plane proxies certificate match CA
+
+linkerd-version
+---------------
+√ can determine the latest version
+√ cli is up-to-date
+
+linkerd-control-plane-proxy
+---------------------------
+√ control plane proxies are healthy
+√ control plane proxies are up-to-date
+√ control plane proxies and cli versions match
+
+linkerd-data-plane
+------------------
+√ data plane namespace exists
+√ data plane proxies are ready
+√ data plane is up-to-date
+√ data plane and cli versions match
+√ data plane pod labels are configured correctly
+√ data plane service labels are configured correctly
+√ data plane service annotations are configured correctly
+I1230 05:56:49.242406    6498 warnings.go:107] "Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice"
+√ opaque ports are properly annotated
+
+Status check results are √
+[exit 0]
+-> guide says: data plane checks pass
+-> happened:   exit 0; kubernetes-api -------------- √ can initialize the client √ can query the Kubernetes API kubernetes-version ------------------ √ is running the minimum Kubernetes API version gateway-api-crd --------------- √ Gateway API CRDs are installed linkerd-existence ----------------- √ 'linkerd-config' config map exists √ heartbeat ServiceAccount exist √ control plane replica sets are ready √ no unschedulable pods √ control plane pods are ready √ cluster networks contains all node podCIDRs √ cluster netw
+NAME                        READY   STATUS        RESTARTS   AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+emoji-64dd686c67-trvjf      1/1     Terminating   0          22s   10.244.0.9    kind-control-plane   <none>           <none>
+emoji-78668bb774-dbzdq      2/2     Running       0          9s    10.244.0.12   kind-control-plane   <none>           <none>
+vote-bot-7b7b6c499f-g6ls7   2/2     Running       0          9s    10.244.0.13   kind-control-plane   <none>           <none>
+voting-65c7995df6-p42r6     1/1     Terminating   0          22s   10.244.0.11   kind-control-plane   <none>           <none>
+voting-74494fc947-8mfzd     2/2     Running       0          9s    10.244.0.14   kind-control-plane   <none>           <none>
+web-76cd6968c5-8p89w        2/2     Running       0          9s    10.244.0.15   kind-control-plane   <none>           <none>
+web-7c4dc75c6b-rq55d        1/1     Terminating   0          22s   10.244.0.10   kind-control-plane   <none>           <none>
+-> guide says: (ours) every Emojivoto pod has the proxy (2/2)
+-> happened:   emoji-64dd686c67-trvjf 1/1 Terminating emoji-78668bb774-dbzdq 2/2 Running vote-bot-7b7b6c499f-g6ls7 2/2 Running voting-65c7995df6-p42r6 1/1 Terminating voting-74494fc947-8mfzd 2/2 Running web-76cd6968c5-8p89w 2/2 Running web-7c4dc75c6b-rq55d 1/1 Terminating 
+-> guide says: visit http://localhost:8080 again: Emojivoto in all its meshed glory
+-> happened:   same port-forward as before: running; GET / -> 200; port-forward said: Handling connection for 8080 Handling connection for 8080 Handling connection for 8080 
+
+## gs13 (05:56:51)
+$ linkerd viz install | kubectl apply -f - # install the on-cluster metrics stack
+namespace/linkerd-viz created
+clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-viz-metrics-api created
+clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-viz-metrics-api created
+serviceaccount/metrics-api created
+clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-viz-prometheus created
+clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-viz-prometheus created
+serviceaccount/prometheus created
+clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-viz-tap created
+clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-viz-tap-admin created
+clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-viz-tap created
+clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-viz-tap-auth-delegator created
+serviceaccount/tap created
+rolebinding.rbac.authorization.k8s.io/linkerd-linkerd-viz-tap-auth-reader created
+secret/tap-k8s-tls created
+apiservice.apiregistration.k8s.io/v1alpha1.tap.linkerd.io created
+role.rbac.authorization.k8s.io/web created
+rolebinding.rbac.authorization.k8s.io/web created
+clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-viz-web-check created
+clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-viz-web-check created
+clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-viz-web-admin created
+clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-viz-web-api created
+clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-viz-web-api created
+serviceaccount/web created
+service/metrics-api created
+deployment.apps/metrics-api created
+server.policy.linkerd.io/metrics-api created
+authorizationpolicy.policy.linkerd.io/metrics-api created
+meshtlsauthentication.policy.linkerd.io/metrics-api-web created
+networkauthentication.policy.linkerd.io/kubelet created
+configmap/prometheus-config created
+service/prometheus created
+deployment.apps/prometheus created
+server.policy.linkerd.io/prometheus-admin created
+authorizationpolicy.policy.linkerd.io/prometheus-admin created
+service/tap created
+deployment.apps/tap created
+server.policy.linkerd.io/tap-api created
+authorizationpolicy.policy.linkerd.io/tap created
+clusterrole.rbac.authorization.k8s.io/linkerd-tap-injector created
+clusterrolebinding.rbac.authorization.k8s.io/linkerd-tap-injector created
+serviceaccount/tap-injector created
+secret/tap-injector-k8s-tls created
+mutatingwebhookconfiguration.admissionregistration.k8s.io/linkerd-tap-injector-webhook-config created
+service/tap-injector created
+deployment.apps/tap-injector created
+server.policy.linkerd.io/tap-injector-webhook created
+authorizationpolicy.policy.linkerd.io/tap-injector created
+networkauthentication.policy.linkerd.io/kube-api-server created
+service/web created
+deployment.apps/web created
+serviceprofile.linkerd.io/metrics-api.linkerd-viz.svc.cluster.local created
+serviceprofile.linkerd.io/prometheus.linkerd-viz.svc.cluster.local created
+[exit 0]
+-> guide says: viz extension resources created
+-> happened:   exit 0; namespace/linkerd-viz created clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-viz-metrics-api created clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-viz-metrics-api created serviceaccount/metrics-api created clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-viz-prometheus created clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-viz-prometheus created serviceaccount/prometheus created clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-viz-tap created cluster
+
+## gs14 (05:56:52)
+$ linkerd check
+kubernetes-api
+--------------
+√ can initialize the client
+√ can query the Kubernetes API
+
+kubernetes-version
+------------------
+√ is running the minimum Kubernetes API version
+
+gateway-api-crd
+---------------
+√ Gateway API CRDs are installed
+
+linkerd-existence
+-----------------
+√ 'linkerd-config' config map exists
+√ heartbeat ServiceAccount exist
+√ control plane replica sets are ready
+√ no unschedulable pods
+√ control plane pods are ready
+√ cluster networks contains all node podCIDRs
+√ cluster networks contains all pods
+√ cluster networks contains all services
+
+linkerd-config
+--------------
+√ control plane Namespace exists
+√ control plane ClusterRoles exist
+√ control plane ClusterRoleBindings exist
+√ control plane ServiceAccounts exist
+√ control plane CustomResourceDefinitions exist
+√ control plane MutatingWebhookConfigurations exist
+√ control plane ValidatingWebhookConfigurations exist
+√ proxy-init container runs as root user if docker container runtime is used
+
+linkerd-identity
+----------------
+√ certificate config is valid
+√ trust anchors are using supported crypto algorithm
+√ trust anchors are within their validity period
+√ trust anchors are valid for at least 60 days
+√ issuer cert is using supported crypto algorithm
+√ issuer cert is within its validity period
+√ issuer cert is valid for at least 60 days
+√ issuer cert is issued by the trust anchor
+
+linkerd-webhooks-and-apisvc-tls
+-------------------------------
+√ proxy-injector webhook has valid cert
+√ proxy-injector cert is valid for at least 60 days
+√ sp-validator webhook has valid cert
+√ sp-validator cert is valid for at least 60 days
+√ policy-validator webhook has valid cert
+√ policy-validator cert is valid for at least 60 days
+
+linkerd-version
+---------------
+√ can determine the latest version
+√ cli is up-to-date
+
+control-plane-version
+---------------------
+√ can retrieve the control plane version
+√ control plane is up-to-date
+√ control plane and cli versions match
+
+linkerd-control-plane-proxy
+---------------------------
+√ control plane proxies are healthy
+√ control plane proxies are up-to-date
+√ control plane proxies and cli versions match
+
+linkerd-extension-checks
+------------------------
+√ namespace configuration for extensions
+
+linkerd-viz
+-----------
+√ linkerd-viz Namespace exists
+√ can initialize the client
+√ linkerd-viz ClusterRoles exist
+√ linkerd-viz ClusterRoleBindings exist
+√ tap API server has valid cert
+√ tap API server cert is valid for at least 60 days
+√ tap API service is running
+√ linkerd-viz pods are injected
+√ viz extension pods are running
+√ viz extension proxies are healthy
+√ viz extension proxies are up-to-date
+√ viz extension proxies and cli versions match
+√ prometheus is installed and configured correctly
+√ viz extension self-check
+
+Status check results are √
+[exit 0]
+-> guide says: all checks pass, viz included
+-> happened:   exit 0; kubernetes-api -------------- √ can initialize the client √ can query the Kubernetes API kubernetes-version ------------------ √ is running the minimum Kubernetes API version gateway-api-crd --------------- √ Gateway API CRDs are installed linkerd-existence ----------------- √ 'linkerd-config' config map exists √ heartbeat ServiceAccount exist √ control plane replica sets are ready √ no unschedulable pods √ control plane pods are ready √ cluster networks contains all node podCIDRs √ cluster netw
+
+## gs15 (05:57:35)
+$ linkerd viz dashboard &
+[ours] runs in the background, as the & on the page does
+Linkerd dashboard available at:
+http://localhost:50750
+Grafana dashboard available at:
+http://localhost:50750/grafana
+Opening Linkerd dashboard in the default browser
+/usr/bin/xdg-open: 1032: www-browser: not found
+/usr/bin/xdg-open: 1032: links2: not found
+/usr/bin/xdg-open: 1032: elinks: not found
+/usr/bin/xdg-open: 1032: links: not found
+/usr/bin/xdg-open: 1032: lynx: not found
+/usr/bin/xdg-open: 1032: w3m: not found
+xdg-open: no method available for opening 'http://localhost:50750'
+Failed to open Linkerd dashboard automatically
+Visit http://localhost:50750 in your browser to view the dashboard
+-> guide says: the Linkerd dashboard opens
+-> happened:   said: Linkerd dashboard available at: http://localhost:50750 Grafana dashboard available at: http://localhost:50750/grafana Opening Linkerd dashboard in the default browser /usr/bin/xdg-open: 1032: www-browser: not found /usr/bin/xdg-open: 1032: links2: not found /usr/bin/xdg-open: 1032: elinks: not found /usr/bin/xdg-open: 1032: links: not found /usr/bin/xdg-open: 1032: lynx: not found /usr/bin/xdg-open: 1032: w3m: not found xdg-open: no method available for opening 'http://localhost:50750' Failed to; GET http://localhost:50750 -> 200 (<title>Linkerd)
+NAME       MESHED   SUCCESS      RPS   LATENCY_P50   LATENCY_P95   LATENCY_P99   TCP_CONN
+emoji         1/1   100.00%   2.3rps           1ms           1ms           1ms          3
+vote-bot      1/1   100.00%   0.3rps           1ms           1ms           1ms          1
+voting        1/1    87.18%   1.3rps           1ms           1ms           1ms          3
+web           1/1    92.75%   2.3rps           1ms           2ms           4ms          3
+-> guide says: (ours) live metrics for each Emojivoto component; one has a partial failure
+-> happened:   NAME MESHED SUCCESS RPS LATENCY_P50 LATENCY_P95 LATENCY_P99 TCP_CONN emoji 1/1 100.00% 2.3rps 1ms 1ms 1ms 3 vote-bot 1/1 100.00% 0.3rps 1ms 1ms 1ms 1 voting 1/1 87.18% 1.3rps 1ms 1ms 1ms 3 web 1/1 92.75% 2.3rps 1ms 2ms 4ms 3 
+Client version: edge-26.12.5
+Server version: edge-26.12.5
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.34.0
+
+## [ours] clean-up
+Deleting cluster "kind" ...
+Deleted nodes: ["kind-control-plane"]
+run finished 2026-12-30T05:58:22Z
+step	command	exit	guide_says	what_happened
+gs1	kubectl version	0	output with both a Client Version and Server Version	exit 0; Client Version: v1.34.1 Kustomize Version: v5.7.1 Server Version: v1.34.0 
+gs2	export LINKERD2_VERSION=edge-26.12.5	0	the CLI for the given edge version is downloaded	exit 0; Downloading linkerd2-cli-edge-26.12.5-linux-amd64... % Total % Received % Xferd Average Speed Time Time Time Current Dload Upload Total Spent Left Speed  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  0 0 0 0 0 0 0 0 0100 89.16M 100 89.16M 0 0 168.4M 0 0100 89.16M 100 89.16M 0 0 168.3M 0 0100 89.16M 100 89.16M 0 0 168.3M 0 0 Download complete! Linkerd edge-26.12.5 was successfully installed 🎉 Add the linkerd CLI to your path with: export PATH=$PATH:/home/runner/.linkerd2/bin Now r
+gs3	export PATH=$HOME/.linkerd2/bin:$PATH	0	linkerd is on the PATH	exit 0; /home/runner/.linkerd2/bin/linkerd
+gs4	linkerd version	0	the CLI version, and also Server version: unavailable	exit 0; Client version: edge-26.12.5 Server version: unavailable 
+gw1	kubectl get crds/httproutes.gateway.networking.k8s.io -o "jsonpath={.metadata.annotations.gateway\.networking\.k8s\.io/bundle-version}"	1	Not Found error if the Gateway API is not installed, else its version	exit 1; Error from server (NotFound): customresourcedefinitions.apiextensions.k8s.io "httproutes.gateway.networking.k8s.io" not found 
+gw2	kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.3/standard-install.yaml	0	Gateway API v1.6.3 standard CRDs created	exit 0; Warning: unrecognized format "int32" Warning: unrecognized format "int64" customresourcedefinition.apiextensions.k8s.io/backendtlspolicies.gateway.networking.k8s.io created customresourcedefinition.apiextensions.k8s.io/gatewayclasses.gateway.networking.k8s.io created customresourcedefinition.apiextensions.k8s.io/gateways.gateway.networking.k8s.io created customresourcedefinition.apiextensions.k8s.io/grpcroutes.gateway.networking.k8s.io created customresourcedefinition.apiextensions.k8s.io/httpro
+gw-ours-after	gw-ours-after	-	(the page check again, after install) 1.6.3, inside 2.20 range 1.2.1 - 1.6.3	v1.6.3
+gs5	linkerd check --pre	0	all pre-install checks pass	exit 0; kubernetes-api -------------- √ can initialize the client √ can query the Kubernetes API kubernetes-version ------------------ √ is running the minimum Kubernetes API version gateway-api-crd --------------- √ Gateway API CRDs are installed pre-kubernetes-setup -------------------- √ control plane namespace does not already exist √ can create non-namespaced resources √ can create ServiceAccounts √ can create Services √ can create Deployments √ can create CronJobs √ can create ConfigMaps √ can cre
+gs6	linkerd install --crds | kubectl apply -f -	0	Linkerd CRDs created	exit 0; Rendering Linkerd CRDs... Next, run `linkerd install | kubectl apply -f -` to install the control plane. customresourcedefinition.apiextensions.k8s.io/authorizationpolicies.policy.linkerd.io created customresourcedefinition.apiextensions.k8s.io/egressnetworks.policy.linkerd.io created Warning: unrecognized format "int64" customresourcedefinition.apiextensions.k8s.io/httplocalratelimitpolicies.policy.linkerd.io created Warning: unrecognized format "int32" customresourcedefinition.apiextensions.k8
+gs7	linkerd install | kubectl apply -f -	0	control plane resources created	exit 0; namespace/linkerd created clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-identity created clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-identity created serviceaccount/linkerd-identity created clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-destination created clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-destination created serviceaccount/linkerd-destination created secret/linkerd-sp-validator-k8s-tls created validatingwebhookconfiguration.admissionreg
+gs8	linkerd check	0	waits for the control plane, then all checks pass	exit 0; kubernetes-api -------------- √ can initialize the client √ can query the Kubernetes API kubernetes-version ------------------ √ is running the minimum Kubernetes API version gateway-api-crd --------------- √ Gateway API CRDs are installed linkerd-existence ----------------- √ 'linkerd-config' config map exists √ heartbeat ServiceAccount exist √ control plane replica sets are ready √ no unschedulable pods √ control plane pods are ready √ cluster networks contains all node podCIDRs √ cluster netw
+gs9	curl --proto '=https' --tlsv1.2 -sSfL https://run.linkerd.io/emojivoto.yml \	0	Emojivoto installed into the emojivoto namespace	exit 0; namespace/emojivoto created serviceaccount/emoji created serviceaccount/voting created serviceaccount/web created service/emoji-svc created service/voting-svc created service/web-svc created deployment.apps/emoji created deployment.apps/vote-bot created deployment.apps/voting created deployment.apps/web created 
+gs10	kubectl -n emojivoto port-forward svc/web-svc 8080:80	-	visit http://localhost:8080: you should see Emojivoto	port-forward running; GET / -> 200 (<title>Emoji Vote); GET /api/list -> 200 ([{"shortcode":":joy:","unicode":"😂"},{"shortcode":":sunglasses:","unicode":"😎"},{"shortcode":":doughnut:","unicode)
+gs10-donut	gs10-donut	-	vote for the donut: a 404 page (on purpose)	GET /api/vote?choice=:doughnut: -> 500
+gs11	kubectl get -n emojivoto deploy -o yaml \	0	each deployment is re-applied with the inject annotation; a rolling deploy adds the proxy	exit 0;  deployment "emoji" injected deployment "vote-bot" injected deployment "voting" injected deployment "web" injected deployment.apps/emoji configured deployment.apps/vote-bot configured deployment.apps/voting configured deployment.apps/web configured 
+gs12	linkerd -n emojivoto check --proxy	0	data plane checks pass	exit 0; kubernetes-api -------------- √ can initialize the client √ can query the Kubernetes API kubernetes-version ------------------ √ is running the minimum Kubernetes API version gateway-api-crd --------------- √ Gateway API CRDs are installed linkerd-existence ----------------- √ 'linkerd-config' config map exists √ heartbeat ServiceAccount exist √ control plane replica sets are ready √ no unschedulable pods √ control plane pods are ready √ cluster networks contains all node podCIDRs √ cluster netw
+gs12-ours-pods	gs12-ours-pods	-	(ours) every Emojivoto pod has the proxy (2/2)	emoji-64dd686c67-trvjf 1/1 Terminating emoji-78668bb774-dbzdq 2/2 Running vote-bot-7b7b6c499f-g6ls7 2/2 Running voting-65c7995df6-p42r6 1/1 Terminating voting-74494fc947-8mfzd 2/2 Running web-76cd6968c5-8p89w 2/2 Running web-7c4dc75c6b-rq55d 1/1 Terminating 
+gs12-visit	gs12-visit	-	visit http://localhost:8080 again: Emojivoto in all its meshed glory	same port-forward as before: running; GET / -> 200; port-forward said: Handling connection for 8080 Handling connection for 8080 Handling connection for 8080 
+gs13	linkerd viz install | kubectl apply -f - # install the on-cluster metrics stack	0	viz extension resources created	exit 0; namespace/linkerd-viz created clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-viz-metrics-api created clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-viz-metrics-api created serviceaccount/metrics-api created clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-viz-prometheus created clusterrolebinding.rbac.authorization.k8s.io/linkerd-linkerd-viz-prometheus created serviceaccount/prometheus created clusterrole.rbac.authorization.k8s.io/linkerd-linkerd-viz-tap created cluster
+gs14	linkerd check	0	all checks pass, viz included	exit 0; kubernetes-api -------------- √ can initialize the client √ can query the Kubernetes API kubernetes-version ------------------ √ is running the minimum Kubernetes API version gateway-api-crd --------------- √ Gateway API CRDs are installed linkerd-existence ----------------- √ 'linkerd-config' config map exists √ heartbeat ServiceAccount exist √ control plane replica sets are ready √ no unschedulable pods √ control plane pods are ready √ cluster networks contains all node podCIDRs √ cluster netw
+gs15	linkerd viz dashboard &	-	the Linkerd dashboard opens	said: Linkerd dashboard available at: http://localhost:50750 Grafana dashboard available at: http://localhost:50750/grafana Opening Linkerd dashboard in the default browser /usr/bin/xdg-open: 1032: www-browser: not found /usr/bin/xdg-open: 1032: links2: not found /usr/bin/xdg-open: 1032: elinks: not found /usr/bin/xdg-open: 1032: links: not found /usr/bin/xdg-open: 1032: lynx: not found /usr/bin/xdg-open: 1032: w3m: not found xdg-open: no method available for opening 'http://localhost:50750' Failed to; GET http://localhost:50750 -> 200 (<title>Linkerd)
+viz-ours-stat	viz-ours-stat	0	(ours) live metrics for each Emojivoto component; one has a partial failure	NAME MESHED SUCCESS RPS LATENCY_P50 LATENCY_P95 LATENCY_P99 TCP_CONN emoji 1/1 100.00% 2.3rps 1ms 1ms 1ms 3 vote-bot 1/1 100.00% 0.3rps 1ms 1ms 1ms 1 voting 1/1 87.18% 1.3rps 1ms 1ms 1ms 3 web 1/1 92.75% 2.3rps 1ms 2ms 4ms 3 

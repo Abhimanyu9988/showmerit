@@ -1,0 +1,19 @@
+kind v0.30.0 go1.24.6 linux/amd64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+docker 29.4.2
+Ubuntu 26.04.1 LTS
+x86_64
+cpus 4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+[ours] CLI is edge-26.12.5
+Client version: edge-26.12.5
+linkerd-destination=cr.l5d.io/linkerd/controller:edge-26.12.5 cr.l5d.io/linkerd/controller:edge-26.12.5 cr.l5d.io/linkerd/controller:edge-26.12.5
+linkerd-identity=cr.l5d.io/linkerd/controller:edge-26.12.5 cr.l5d.io/linkerd/proxy:edge-26.12.5
+linkerd-proxy-injector=cr.l5d.io/linkerd/controller:edge-26.12.5
+Client version: edge-26.12.5
+Server version: edge-26.12.5
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.34.0

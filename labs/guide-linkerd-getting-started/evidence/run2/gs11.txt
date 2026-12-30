@@ -1,0 +1,10 @@
+
+deployment "emoji" injected
+deployment "vote-bot" injected
+deployment "voting" injected
+deployment "web" injected
+
+deployment.apps/emoji configured
+deployment.apps/vote-bot configured
+deployment.apps/voting configured
+deployment.apps/web configured
