@@ -444,7 +444,7 @@ def page(title, description, path, content, image="/share.png", kind="website", 
 <script data-goatcounter="{GOATCOUNTER}" async src="https://gc.zgo.at/count.js"></script>
 </head><body>
 <header class="bar"><div class="wrap"><a class="brand" href="/">ShowMerit</a>
-<nav><a href="/labs/">Labs</a><a href="/abhimanyu/articles/">Articles</a><a href="/explained/">Explained</a><a href="/issues-found/">Issues</a><a href="/claude/">Claude</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
+<nav><a href="/news/">News</a><a href="/labs/">Labs</a><a href="/abhimanyu/articles/">Articles</a><a href="/explained/">Explained</a><a href="/issues-found/">Issues</a><a href="/claude/">Claude</a>{'<a href="/join/">Join</a>' if JOIN else ''}</nav></div></header>
 {content}
 <footer><div class="wrap"><span>ShowMerit. Tested, with the run to show for it.</span><span>Free for now.</span></div></footer>
 </body></html>
@@ -836,6 +836,46 @@ def labs_page(profile, labs, articles, findings):
                 "What happened when we ran it: Claude Code, ChatGPT, MCP servers, Kubernetes, AWS and official guides, with the run and the files.", LABS_PATH, content)
 
 
+NEWS_PATH = "/news/"
+EMPLOYER = ("Cisco", "Splunk")          # a story about them says so (Abhi works there)
+EMPLOYER_LINE = "I work at Splunk, part of Cisco. Views are my own."
+
+
+def load_news():
+    """Daily news, newest day first: one file per day in data/news. Every story links the maker's own page."""
+    days = []
+    for file in sorted((ROOT / "data/news").glob("*.json"), reverse=True):
+        day = json.loads(file.read_text())
+        if day["date"] != file.stem or not day["stories"]:
+            raise SystemExit(f"{file.name}: the date must match the file name and there must be a story")
+        for x in day["stories"]:
+            if not all(x.get(k) for k in ("company", "title", "what", "why", "source")) or not x.get("url", "").startswith("https://"):
+                raise SystemExit(f"{file.name}: a story needs company, title, what, why, source and an https url: {x.get('title')}")
+            if bool(x.get("tested")) != bool(x.get("run")) or (x.get("run") and not LAB_RUN.fullmatch(x["run"])):
+                raise SystemExit(f"{file.name}: tested needs its run, and a run needs what was tested: {x['title']}")
+        days.append(day)
+    return days
+
+
+def news_story(x):
+    dated = f", {full(x['source_date'])}" if x.get("source_date") else ""
+    test = (f'<p class="proof">Tested by us. {e(x["tested"])} <a href="{e(x["run"])}">See the run</a></p>' if x.get("run")
+            else '<p class="proof">Not tested by us.</p>')
+    note = f"<p><small>{EMPLOYER_LINE}</small></p>" if x["company"] in EMPLOYER else ""
+    return (f'<article class="news-story"><p class="news-who">{e(x["company"])}</p><h3>{e(x["title"])}</h3><p>{e(x["what"])}</p>'
+            f'<p><strong>For you:</strong> {e(x["why"])}</p><p>Source: <a href="{e(x["url"])}">{e(x["source"])}</a>{dated}</p>{test}{note}</article>')
+
+
+def news_page(days):
+    parts = "".join(f'<section class="wrap found-list" id="{d["date"]}"><h2>{full(d["date"])} ({len(d["stories"])})</h2>'
+                    f'{"".join(news_story(x) for x in d["stories"])}</section>' for d in days)
+    content = f"""<main><section class="person wrap"><h1>News</h1>
+<p>AI, cloud and the tools we work with. Every story links the maker's own page, and says if we tested it.</p></section>
+{parts}</main>"""
+    return page("AI and cloud news, from the makers' own pages | ShowMerit",
+                "Short daily news on AI, AWS, Kubernetes and OpenTelemetry, with the maker's own page for every story and our test where we ran one.", NEWS_PATH, content)
+
+
 def moved(to, name):
     """An old address that forwards to its new page and stays out of search."""
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{to}">'
@@ -1070,6 +1110,7 @@ def main():
     rechecks = load_rechecks()
     findings, issues = load_findings(), load_issues_found()
     labs = load_labs(articles, rechecks, verified)
+    news = load_news()
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "static", OUT)
     slug = profile["slug"]
@@ -1083,6 +1124,7 @@ def main():
     write(f"/{slug}/", moved(f"/{slug}/articles/", "Articles"))
     write(f"/{slug}/articles/", articles_page(profile, articles))
     write(LABS_PATH, labs_page(profile, labs, articles, findings))
+    write(NEWS_PATH, news_page(news))
     write(f"/{slug}/rechecks/", moved(LABS_PATH, "Labs"))       # folded into /labs/ (22 Dec 2026)
     write(f"/{slug}/verified/", verified_page(profile, verified))
     for article in articles:
@@ -1125,6 +1167,7 @@ def main():
     write("/feed.xml", feed(profile, articles))
     urls = [(f"/{slug}/articles/", articles[0]["date"]),
             (LABS_PATH, max([f["date"] for f in findings] + [x["date"] for x in labs]))]
+    urls += [(NEWS_PATH, news[0]["date"])]
     urls += [(f"/{slug}/verified/", max(r["date"] for r in verified.values()))] if verified else []
     urls += [(a["url"], max(recheck_date(rechecks.get(a["slug"]) or {}) or a["date"], a["date"])) for a in articles]   # same day as its dateModified
     urls += [("/explained/", max(x["updated"] for x in explained))] if explained else []

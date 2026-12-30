@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-30",
+ "stories": [
+  {
+   "company": "Google",
+   "title": "Google says someone copied Gemini 4 code from a test environment",
+   "what": "Code from two Gemini 4 versions, Hydrogen and Carbon, was copied out of a separate cloud testing environment on 24 and 25 December. Google blocked the access and says it sees no signs that customer, user or training data was reached.",
+   "why": "Google doesn't ask Gemini users to do anything. If you run test environments, check which employee logins still open them.",
+   "source": "Google",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+   "source_date": "2026-12-29"
+  },
+  {
+   "company": "Ubuntu",
+   "title": "ubuntu:latest still had the old glibc when we pulled it today",
+   "what": "Ubuntu fixed a glibc bug on 8 December that lets a local user become root. The ubuntu:26.04 and ubuntu:26.10 Docker images we pulled this morning still had the version before the fix.",
+   "why": "If your Dockerfile starts from one of these, upgrade libc6 in the build. In our test one package upgrade was enough for both.",
+   "source": "Ubuntu security notice USN-9730-1",
+   "url": "https://ubuntu.com/security/notices/USN-9730-1",
+   "source_date": "2026-12-08",
+   "tested": "We pulled 12 official images and read the version, twice. 10 had the fix. We didn't try the attack itself.",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/52682108825"
+  },
+  {
+   "company": "Anthropic",
+   "title": "Anthropic switched off a device check in Claude Desktop",
+   "what": "The fraud check ran from 15 to 27 December on fewer than 10% of Free, Pro, Max and Ultra accounts. Anthropic says it is off for everyone and the data is being deleted.",
+   "why": "Update Claude Desktop to remove the leftover code. On the stable channel that's version 20.3155.2.",
+   "source": "Anthropic support",
+   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+  },
+  {
+   "company": "AWS",
+   "title": "AWS shows how to run OpenAI's Codex agents inside Bedrock",
+   "what": "In this preview the agent's loop, the model and the session stay on Amazon Bedrock, while its commands run on compute you control. AWS published a first walkthrough on 28 December.",
+   "why": "There's no separate charge during the preview, but you still pay for the model and any AWS resources the agent uses.",
+   "source": "AWS Machine Learning Blog",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+   "source_date": "2026-12-28"
+  },
+  {
+   "company": "OpenSSH",
+   "title": "OpenSSH 10.7 changes the key that ssh-keygen makes by default",
+   "what": "A plain ssh-keygen now makes an ECDSA P-384 key instead of ed25519. The release also fixes several security bugs.",
+   "why": "If your scripts expect a file called id_ed25519, name the key type in the command before you upgrade.",
+   "source": "OpenSSH release notes",
+   "url": "https://www.openssh.org/releasenotes.html",
+   "source_date": "2026-12-28"
+  }
+ ]
+}
