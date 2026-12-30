@@ -301,3 +301,9 @@ code { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
 .labs .do a { color: var(--brand); }
 .labs li { scroll-margin-top: 16px; }
 .person .jump { font-size: 16px; display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; }
+
+/* Daily news */
+.news-story { padding: 18px 0; border-top: 1px solid var(--line); max-width: 720px; }
+.news-story h3 { margin: 2px 0 8px; }
+.news-story p { margin: 0 0 8px; }
+.news-who { font-size: 14px; font-weight: 700; }
