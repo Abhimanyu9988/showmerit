@@ -1,0 +1,4 @@
+Name | watch: Name: hello-world-vlr97 | get: Name: hello-world-vlr97
+Namespace | watch: Namespace: argo | get: Namespace: argo
+Status | watch: Status: Succeeded | get: Status: Succeeded
+Duration | watch: Duration: 10 seconds | get: Duration: 10 seconds

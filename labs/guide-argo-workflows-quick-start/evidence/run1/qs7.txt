@@ -1,0 +1,8 @@
+Forwarding from 127.0.0.1:2746 -> 2746
+Forwarding from [::1]:2746 -> 2746
+Handling connection for 2746
+Handling connection for 2746
+E1231 06:01:15.750651    6039 portforward.go:391] "Unhandled Error" err="error copying from remote stream to local connection: readfrom tcp6 [::1]:2746->[::1]:42414: write tcp6 [::1]:2746->[::1]:42414: write: connection reset by peer"
+Handling connection for 2746
+Handling connection for 2746
+error: lost connection to pod

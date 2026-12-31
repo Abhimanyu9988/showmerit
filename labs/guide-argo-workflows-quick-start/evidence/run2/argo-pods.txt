@@ -1,0 +1,6 @@
+NAME                                   READY   STATUS      RESTARTS   AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+argo-server-658489589-gthdl            1/1     Running     0          35s   10.244.0.7   kind-control-plane   <none>           <none>
+hello-world-vlr97                      0/2     Completed   0          26s   10.244.0.9   kind-control-plane   <none>           <none>
+httpbin-58d7595979-p484x               1/1     Running     0          35s   10.244.0.5   kind-control-plane   <none>           <none>
+minio-7596798898-kvnkl                 1/1     Running     0          35s   10.244.0.6   kind-control-plane   <none>           <none>
+workflow-controller-667c497b4c-cnnrn   1/1     Running     0          35s   10.244.0.8   kind-control-plane   <none>           <none>

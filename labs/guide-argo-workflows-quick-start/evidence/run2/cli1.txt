@@ -1,0 +1,9 @@
+argo-linux-amd64.gz: OK
+argo: v4.1.8
+  BuildDate: 2026-12-18T15:36:21Z
+  GitCommit: f35309420c4c81033e1c3eb8c28aa9a18d42d973
+  GitTreeState: clean
+  GitTag: v4.1.8
+  GoVersion: go1.26.12
+  Compiler: gc
+  Platform: linux/amd64

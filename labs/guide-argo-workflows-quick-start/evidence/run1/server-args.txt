@@ -1,0 +1,1 @@
+["server","--auth-mode","server","--auth-mode","client"]

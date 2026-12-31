@@ -1,0 +1,316 @@
+Name:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Pending
+Created:             Thu Dec 31 06:00:41 +0000 (now)
+Progress:            
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Pending
+Created:             Thu Dec 31 06:00:41 +0000 (now)
+Progress:            
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Pending
+Created:             Thu Dec 31 06:00:41 +0000 (1 second ago)
+Progress:            
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Pending
+Created:             Thu Dec 31 06:00:41 +0000 (2 seconds ago)
+Progress:            
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Pending
+Created:             Thu Dec 31 06:00:41 +0000 (3 seconds ago)
+Progress:            
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Pending
+Created:             Thu Dec 31 06:00:41 +0000 (4 seconds ago)
+Progress:            
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Created:             Thu Dec 31 06:00:41 +0000 (5 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (now)
+Duration:            0 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  0s          
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Created:             Thu Dec 31 06:00:41 +0000 (5 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (now)
+Duration:            0 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  0s          
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Created:             Thu Dec 31 06:00:41 +0000 (6 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (1 second ago)
+Duration:            1 second
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  1s          
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Created:             Thu Dec 31 06:00:41 +0000 (7 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (2 seconds ago)
+Duration:            2 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  2s          
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Created:             Thu Dec 31 06:00:41 +0000 (8 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (3 seconds ago)
+Duration:            3 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  3s          
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Created:             Thu Dec 31 06:00:41 +0000 (9 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (4 seconds ago)
+Duration:            4 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  4s          
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Created:             Thu Dec 31 06:00:41 +0000 (10 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (5 seconds ago)
+Duration:            5 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  5s          
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Created:             Thu Dec 31 06:00:41 +0000 (11 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (6 seconds ago)
+Duration:            6 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  6s          
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Created:             Thu Dec 31 06:00:41 +0000 (12 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (7 seconds ago)
+Duration:            7 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  7s          
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Created:             Thu Dec 31 06:00:41 +0000 (13 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (8 seconds ago)
+Duration:            8 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  8s          
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Created:             Thu Dec 31 06:00:41 +0000 (14 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (9 seconds ago)
+Duration:            9 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  9s          
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Conditions:          
+ PodRunning          False
+Created:             Thu Dec 31 06:00:41 +0000 (15 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (10 seconds ago)
+Duration:            10 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  10s       PodInitializing  
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Conditions:          
+ PodRunning          False
+Created:             Thu Dec 31 06:00:41 +0000 (15 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (10 seconds ago)
+Duration:            10 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  10s       PodInitializing  
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Conditions:          
+ PodRunning          False
+Created:             Thu Dec 31 06:00:41 +0000 (16 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (11 seconds ago)
+Duration:            11 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  11s       PodInitializing  
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Conditions:          
+ PodRunning          False
+Created:             Thu Dec 31 06:00:41 +0000 (17 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (12 seconds ago)
+Duration:            12 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  12s       PodInitializing  
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Conditions:          
+ PodRunning          False
+Created:             Thu Dec 31 06:00:41 +0000 (18 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (13 seconds ago)
+Duration:            13 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  13s       PodInitializing  
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Conditions:          
+ PodRunning          False
+Created:             Thu Dec 31 06:00:41 +0000 (19 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (14 seconds ago)
+Duration:            14 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  14s       PodInitializing  
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Conditions:          
+ PodRunning          False
+Created:             Thu Dec 31 06:00:41 +0000 (20 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (15 seconds ago)
+Duration:            15 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  15s       PodInitializing  
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Conditions:          
+ PodRunning          False
+Created:             Thu Dec 31 06:00:41 +0000 (21 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (16 seconds ago)
+Duration:            16 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  16s       PodInitializing  
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Conditions:          
+ PodRunning          False
+Created:             Thu Dec 31 06:00:41 +0000 (22 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (17 seconds ago)
+Duration:            17 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  17s       PodInitializing  
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Conditions:          
+ PodRunning          False
+Created:             Thu Dec 31 06:00:41 +0000 (23 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (18 seconds ago)
+Duration:            18 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  18s       PodInitializing  
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Running
+Conditions:          
+ PodRunning          False
+Created:             Thu Dec 31 06:00:41 +0000 (24 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (19 seconds ago)
+Duration:            19 seconds
+Progress:            0/1
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [33m◷[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  19s       PodInitializing  
+[H[2J[0;0HName:                hello-world-2tv9n
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Succeeded
+Conditions:          
+ PodRunning          False
+ Completed           True
+Created:             Thu Dec 31 06:00:41 +0000 (25 seconds ago)
+Started:             Thu Dec 31 06:00:46 +0000 (20 seconds ago)
+Finished:            Thu Dec 31 06:01:06 +0000 (now)
+Duration:            20 seconds
+Progress:            1/1
+ResourcesDuration:   0s*(1 cpu),2s*(100Mi memory)
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [32m✔[0m hello-world-2tv9n  hello-world  hello-world-2tv9n  15s         

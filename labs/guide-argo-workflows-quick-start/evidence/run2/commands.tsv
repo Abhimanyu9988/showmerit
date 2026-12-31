@@ -1,0 +1,8 @@
+qs1	ARGO_WORKFLOWS_VERSION="vX.Y.Z"
+qs2	kubectl create namespace argo
+qs3	argo submit -n argo --watch https://raw.githubusercontent.com/argoproj/argo-workflows/main/examples/hello-world.yaml
+qs4	argo list -n argo
+qs5	argo get -n argo @latest
+qs6	argo logs -n argo @latest
+qs7	kubectl -n argo port-forward service/argo-server 2746:2746
+cli1	ARGO_OS="darwin"

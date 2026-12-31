@@ -1,0 +1,33 @@
+kind v0.30.0 go1.24.6 linux/amd64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+docker 29.4.2
+Ubuntu 26.04.1 LTS
+x86_64
+cpus 4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           1          14
+argo workflows release: v4.1.8
+argo-server=quay.io/argoproj/argocli:v4.1.8
+httpbin=quay.io/holos/mccutchen/go-httpbin:v2.14.1@sha256:2612f203b1be154524b0dbb65212a158776f0643e2f6e1dad45984fc93413d97
+minio=docker.io/pgsty/silo:RELEASE.2026-09-16T00-00-00Z@sha256:635197cb9f36d01bee221d34d1c7d7960f6a95c48b0b6c01d99cd13bdae51a46
+workflow-controller=quay.io/argoproj/workflow-controller:v4.1.8
+argo: v4.1.8
+  BuildDate: 2026-12-18T15:36:21Z
+  GitCommit: f35309420c4c81033e1c3eb8c28aa9a18d42d973
+  GitTreeState: clean
+  GitTag: v4.1.8
+  GoVersion: go1.26.12
+  Compiler: gc
+  Platform: linux/amd64
+argo: v4.1.8
+  BuildDate: 2026-12-18T15:36:21Z
+  GitCommit: f35309420c4c81033e1c3eb8c28aa9a18d42d973
+  GitTreeState: clean
+  GitTag: v4.1.8
+  GoVersion: go1.26.12
+  Compiler: gc
+  Platform: linux/amd64
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.34.0

@@ -1,0 +1,16 @@
+Name:                hello-world-vlr97
+Namespace:           argo
+ServiceAccount:      unset (will run with the default ServiceAccount)
+Status:              Succeeded
+Conditions:          
+ PodRunning          False
+ Completed           True
+Created:             Thu Dec 31 06:00:31 +0000 (14 seconds ago)
+Started:             Thu Dec 31 06:00:35 +0000 (10 seconds ago)
+Finished:            Thu Dec 31 06:00:45 +0000 (now)
+Duration:            10 seconds
+Progress:            1/1
+ResourcesDuration:   0s*(1 cpu),2s*(100Mi memory)
+
+[39mSTEP[0m                  TEMPLATE     PODNAME            DURATION  MESSAGE
+ [32m✔[0m hello-world-vlr97  hello-world  hello-world-vlr97  7s          
