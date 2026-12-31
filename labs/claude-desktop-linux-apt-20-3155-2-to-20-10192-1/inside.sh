@@ -8,7 +8,7 @@ row(){ printf '%s\t%s\n' "$1" "$2" >> $R; }
 OLD=20.3155.2; NEW=20.10192.1
 # pinned from the repository's signed Packages index: 20.3155.2 read 29 Dec 2026 (our run 52451959206),
 # 20.10192.1 read 31 Dec 2026, 04:46 UTC (binary-amd64, 198,329,108 bytes)
-declare -A SUM=([20.3155.2]=e99991bef3885b50237c0abd65259d2c501f1d4f86638efc708320f0e9dbcdd0 [20.10192.1]=0c9cffaa1a3d0f8e52b950351eeb9338f110a67ebf2a2dfedb017aed05a2b61)
+declare -A SUM=([20.3155.2]=e99991bef3885b50237c0abd65259d2c501f1d4f86638efc708320f0e9dbcdd0 [20.10192.1]=0c9cffaaa1a3d0f8e52b950351eeb9338f110a67ebf2a2dfedb017aed05a2b61)
 FPR=31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE   # the fingerprint Anthropic's install page names
 # ubuntu images delete downloaded .deb files after install; keep them so their sha256 can be checked
 rm -f /etc/apt/apt.conf.d/docker-clean; echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' > /etc/apt/apt.conf.d/01keep
@@ -62,6 +62,13 @@ if [ -s /tmp/asar-old.txt ] && [ -s /tmp/asar-new.txt ]; then
   row "app.asar chunk files, $OLD / $NEW" "$(grep -c -E 'chunk-[0-9a-z]{8}\.js' /tmp/a-old) / $(grep -c -E 'chunk-[0-9a-z]{8}\.js' /tmp/a-new)"
   # whole lists (path, size, header hash) for both versions; the job log cuts files, the run's artifact has them whole
   cp /tmp/asar-old.txt /out/asar-list-$OLD.txt; cp /tmp/asar-new.txt /out/asar-list-$NEW.txt
+  # the same lists with build hashes taken out of the names (vite, bundler and font hashes), each name once
+  python3 /lab/asar_norm.py /tmp/asar-old.txt > /tmp/n-old; python3 /lab/asar_norm.py /tmp/asar-new.txt > /tmp/n-new
+  comm -23 /tmp/n-old /tmp/n-new > /out/asar-names-gone-hashes-out.txt
+  comm -13 /tmp/n-old /tmp/n-new > /out/asar-names-new-hashes-out.txt
+  row "app.asar names gone / new, build hashes taken out" "$(wc -l < /out/asar-names-gone-hashes-out.txt) / $(wc -l < /out/asar-names-new-hashes-out.txt)"
+  row "app.asar names gone, build hashes taken out" "$(tr '\n' ' ' < /out/asar-names-gone-hashes-out.txt | sed 's/ $//')"
+  row "app.asar names new, build hashes taken out" "$(tr '\n' ' ' < /out/asar-names-new-hashes-out.txt | sed 's/ $//')"
 fi
 cp /tmp/files-old.txt /out/package-files-$OLD.txt; cp /tmp/files-new.txt /out/package-files-$NEW.txt
 # 5. names people asked about (Hacker News, 31 Dec 2026): a match on the path only, nothing is opened or decoded
