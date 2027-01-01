@@ -1,0 +1,122 @@
+=== ubuntu:24.04 / as-written
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+88657e69aee8: Download complete
+Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+Status: Downloaded newer image for ubuntu:24.04
+image: Ubuntu 24.04.5 LTS (noble)
+6 packages can be upgraded. Run 'apt list --upgradable' to see them.
+gnupg is already the newest version (2.4.4-2ubuntu17.7).
+0 upgraded, 0 newly installed, 0 to remove and 6 not upgraded.
+gpg: keybox '/etc/apt/keyrings/tektoncd.gpg' created
+gpg: failed to create temporary file '/root/.gnupg/.#lk0x000055b5b49f6d40.3c62547a18e8.2137': No such file or directory
+gpg: can't connect to the dirmngr: No such file or directory
+gpg: keyserver receive failed: No dirmngr
+deb [signed-by=/etc/apt/keyrings/tektoncd.gpg] http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan main
+Err:2 http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+W: GPG error: http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+E: The repository 'http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease' is not signed.
+[exit 100]
+tkn: none bash: line 1: tkn: command not found
+=== ubuntu:24.04 / mkdir
+image: Ubuntu 24.04.5 LTS (noble)
+6 packages can be upgraded. Run 'apt list --upgradable' to see them.
+gnupg is already the newest version (2.4.4-2ubuntu17.7).
+0 upgraded, 0 newly installed, 0 to remove and 6 not upgraded.
+gpg: keybox '/etc/apt/keyrings/tektoncd.gpg' created
+gpg: /root/.gnupg/trustdb.gpg: trustdb created
+gpg: key 3EFE0E0A2F2F60AA: public key "Launchpad PPA for TektonCD" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+deb [signed-by=/etc/apt/keyrings/tektoncd.gpg] http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan main
+6 packages can be upgraded. Run 'apt list --upgradable' to see them.
+The following NEW packages will be installed:
+  tektoncd-cli
+0 upgraded, 1 newly installed, 0 to remove and 6 not upgraded.
+Need to get 7006 kB of archives.
+After this operation, 33.3 MB of additional disk space will be used.
+debconf: delaying package configuration, since apt-utils is not installed
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5331 files and directories currently installed.)
+Setting up tektoncd-cli (0.8.0-2) ...
+[exit 0]
+tkn: /usr/bin/tkn Client version: 2020-04-01T10:57:38Z
+Version: 0.8.0-2
+=== ubuntu:24.04 / plain+own
+image: Ubuntu 24.04.5 LTS (noble)
+gpg: keybox '/tmp/k.kbx' created
+gpg: /root/.gnupg/trustdb.gpg: trustdb created
+gpg: key 3EFE0E0A2F2F60AA: public key "Launchpad PPA for TektonCD" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+deb [signed-by=/etc/apt/keyrings/tektoncd.gpg] http://ppa.launchpad.net/tektoncd/cli/ubuntu noble main
+6 packages can be upgraded. Run 'apt list --upgradable' to see them.
+The following NEW packages will be installed:
+  tektoncd-cli
+0 upgraded, 1 newly installed, 0 to remove and 6 not upgraded.
+Need to get 45.1 MB of archives.
+After this operation, 203 MB of additional disk space will be used.
+debconf: delaying package configuration, since apt-utils is not installed
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5331 files and directories currently installed.)
+Setting up tektoncd-cli (0.37.0-0) ...
+[exit 0]
+tkn: /usr/bin/tkn Client version: 0.37.0
+Version: 0.37.0-0
+=== ubuntu:26.04 / as-written
+Unable to find image 'ubuntu:26.04' locally
+26.04: Pulling from library/ubuntu
+9598104fee80: Download complete
+Digest: sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+Status: Downloaded newer image for ubuntu:26.04
+image: Ubuntu 26.04.1 LTS (resolute)
+24 packages can be upgraded. Run 'apt list --upgradable' to see them.
+gnupg is already the newest version (2.4.8-4ubuntu3.2).
+Solving dependencies...
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 24
+gpg: keybox '/etc/apt/keyrings/tektoncd.gpg' created
+gpg: failed to create temporary file '/root/.gnupg/.#lk0x00005594f34fcde0.18eb45ae94ed.2256': No such file or directory
+gpg: can't connect to the dirmngr: No such file or directory
+gpg: keyserver receive failed: No dirmngr
+deb [signed-by=/etc/apt/keyrings/tektoncd.gpg] http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan main
+Err:5 http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+Warning: http://ppa.launchpad.net/tektoncd/cli/ubuntu/dists/eoan/InRelease: The key(s) in the keyring /etc/apt/keyrings/tektoncd.gpg are ignored as the file is not readable by user executing gpgv.
+Warning: http://ppa.launchpad.net/tektoncd/cli/ubuntu/dists/eoan/InRelease: The key(s) in the keyring /etc/apt/keyrings/tektoncd.gpg are ignored as the file has an unsupported filetype.
+Warning: OpenPGP signature verification failed: http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+Error: The repository 'http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease' is not signed.
+[exit 100]
+tkn: none bash: line 1: tkn: command not found
+=== ubuntu:26.04 / mkdir
+image: Ubuntu 26.04.1 LTS (resolute)
+24 packages can be upgraded. Run 'apt list --upgradable' to see them.
+gnupg is already the newest version (2.4.8-4ubuntu3.2).
+Solving dependencies...
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 24
+gpg: keybox '/etc/apt/keyrings/tektoncd.gpg' created
+gpg: /root/.gnupg/trustdb.gpg: trustdb created
+gpg: key 3EFE0E0A2F2F60AA: public key "Launchpad PPA for TektonCD" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+deb [signed-by=/etc/apt/keyrings/tektoncd.gpg] http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan main
+Err:5 http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+Warning: http://ppa.launchpad.net/tektoncd/cli/ubuntu/dists/eoan/InRelease: The key(s) in the keyring /etc/apt/keyrings/tektoncd.gpg are ignored as the file has an unsupported filetype.
+Warning: OpenPGP signature verification failed: http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+Error: The repository 'http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease' is not signed.
+[exit 100]
+tkn: none bash: line 1: tkn: command not found
+=== ubuntu:26.04 / plain+own
+image: Ubuntu 26.04.1 LTS (resolute)
+gpg: keybox '/tmp/k.kbx' created
+gpg: /root/.gnupg/trustdb.gpg: trustdb created
+gpg: key 3EFE0E0A2F2F60AA: public key "Launchpad PPA for TektonCD" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+deb [signed-by=/etc/apt/keyrings/tektoncd.gpg] http://ppa.launchpad.net/tektoncd/cli/ubuntu resolute main
+Err:5 http://ppa.launchpad.net/tektoncd/cli/ubuntu resolute Release
+  404  Not Found [IP: 185.125.189.186 80]
+Error: The repository 'http://ppa.launchpad.net/tektoncd/cli/ubuntu resolute Release' does not have a Release file.
+[exit 100]
+tkn: none bash: line 1: tkn: command not found

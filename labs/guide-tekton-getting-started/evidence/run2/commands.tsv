@@ -1,0 +1,25 @@
+m1	shell	curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
+t1	bash	minikube start --kubernetes-version v1.33.1
+t2	bash	kubectl cluster-info
+t3	bash	kubectl apply --filename \
+t4	bash	kubectl get pods --namespace tekton-pipelines --watch
+t5	yaml	apiVersion: tekton.dev/v1
+t6	bash	kubectl apply --filename hello-world.yaml
+t7	yaml	apiVersion: tekton.dev/v1
+t8	bash	kubectl apply --filename hello-world-run.yaml
+t9	bash	kubectl get taskrun hello-task-run
+t10	bash	kubectl logs --selector=tekton.dev/taskRun=hello-task-run
+t11	bash	minikube delete
+p1	yaml	apiVersion: tekton.dev/v1
+p2	bash	kubectl apply --filename goodbye-world.yaml
+p3	yaml	apiVersion: tekton.dev/v1
+p4	bash	kubectl apply --filename hello-goodbye-pipeline.yaml
+p5	yaml	apiVersion: tekton.dev/v1
+p6	bash	kubectl apply --filename hello-goodbye-pipeline-run.yaml
+p7	bash	tkn pipelinerun logs hello-goodbye-run -f -n default
+p8	bash	minikube delete
+c1	bash	# Replace LINK-TO-THE-PACKAGE with the package URL you would like to use.
+c2	bash	sudo apt update;sudo apt install -y gnupg
+c3	bash	# Replace LINK-TO-THE-PACKAGE with the package URL you would like to use.
+c4	bash	dnf copr enable chmouel/tektoncd-cli
+c5	bash	# Replace LINK-TO-TARBALL with the package URL you would like to use.

@@ -1,0 +1,4 @@
+NAME                        SUCCEEDED   REASON      STARTTIME   COMPLETIONTIME
+hello-goodbye-run-goodbye   True        Succeeded   7s          1s
+hello-goodbye-run-hello     True        Succeeded   12s         7s
+hello-task-run              True        Succeeded   34s         26s

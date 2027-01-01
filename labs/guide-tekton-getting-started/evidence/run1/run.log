@@ -1,0 +1,628 @@
+m1	shell	curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
+t1	bash	minikube start --kubernetes-version v1.33.1
+t2	bash	kubectl cluster-info
+t3	bash	kubectl apply --filename \
+t4	bash	kubectl get pods --namespace tekton-pipelines --watch
+t5	yaml	apiVersion: tekton.dev/v1
+t6	bash	kubectl apply --filename hello-world.yaml
+t7	yaml	apiVersion: tekton.dev/v1
+t8	bash	kubectl apply --filename hello-world-run.yaml
+t9	bash	kubectl get taskrun hello-task-run
+t10	bash	kubectl logs --selector=tekton.dev/taskRun=hello-task-run
+t11	bash	minikube delete
+p1	yaml	apiVersion: tekton.dev/v1
+p2	bash	kubectl apply --filename goodbye-world.yaml
+p3	yaml	apiVersion: tekton.dev/v1
+p4	bash	kubectl apply --filename hello-goodbye-pipeline.yaml
+p5	yaml	apiVersion: tekton.dev/v1
+p6	bash	kubectl apply --filename hello-goodbye-pipeline-run.yaml
+p7	bash	tkn pipelinerun logs hello-goodbye-run -f -n default
+p8	bash	minikube delete
+c1	bash	# Replace LINK-TO-THE-PACKAGE with the package URL you would like to use.
+c2	bash	sudo apt update;sudo apt install -y gnupg
+c3	bash	# Replace LINK-TO-THE-PACKAGE with the package URL you would like to use.
+c4	bash	dnf copr enable chmouel/tektoncd-cli
+c5	bash	# Replace LINK-TO-TARBALL with the package URL you would like to use.
+guides: https://tekton.dev/docs/getting-started/tasks/ then https://tekton.dev/docs/getting-started/pipelines/
+read: 2027-01-01, tektoncd/website main tasks.md blob 5eb4657, pipelines.md blob c9d3925 (Last modified July 22, 2025)
+run started 2027-01-01T06:14:32Z
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+docker 29.4.2
+Ubuntu 26.04.1 LTS
+x86_64
+cpus 4
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          13           0           1          14
+
+## m1 (06:14:32)
+$ curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
+$ sudo install minikube-linux-amd64 /usr/local/bin/minikube && rm minikube-linux-amd64
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 136.0M 100 136.0M   0      0 177.3M      0                              0100 136.0M 100 136.0M   0      0 177.3M      0                              0100 136.0M 100 136.0M   0      0 177.3M      0                              0
+[exit 0]
+-> guide says: minikube installed in /usr/local/bin
+-> happened:   exit 0; minikube version: v1.39.0 commit: 7a9f6a841470a207de8cf4bafcccee0969d8ba10 
+minikube version: v1.39.0
+commit: 7a9f6a841470a207de8cf4bafcccee0969d8ba10
+
+## t1 (06:14:33)
+$ minikube start --kubernetes-version v1.33.1
+* minikube v1.39.0 on Ubuntu 26.04
+* Automatically selected the docker driver. Other choices: podman, none, ssh
+* Using Docker driver with root privileges
+* Starting "minikube" primary control-plane node in "minikube" cluster
+* Pulling base image v0.0.51 ...
+* Downloading Kubernetes v1.33.1 preload ...
+    > gcr.io/k8s-minikube/kicbase:  1.60 KiB / 507.61 MiB [>____] 0.00% ? p/s ?    > gcr.io/k8s-minikube/kicbase:  1.60 KiB / 507.61 MiB [>____] 0.00% ? p/s ?    > gcr.io/k8s-minikube/kicbase:  23.35 MiB / 507.61 MiB [>___] 4.60% ? p/s ?    > gcr.io/k8s-minikube/kicbase:  82.53 MiB / 507.61 MiB  16.26% 137.57 MiB p    > gcr.io/k8s-minikube/kicbase:  88.72 MiB / 507.61 MiB  17.48% 137.57 MiB p    > gcr.io/k8s-minikube/kicbase:  150.00 MiB / 507.61 MiB  29.55% 137.57 MiB     > gcr.io/k8s-minikube/kicbase:  207.49 MiB / 507.61 MiB  40.88% 142.13 MiB     > gcr.io/k8s-minikube/kicbase:  261.91 MiB / 507.61 MiB  51.60% 142.13 MiB     > gcr.io/k8s-minikube/kicbase:  322.25 MiB / 507.61 MiB  63.48% 142.13 MiB     > gcr.io/k8s-minikube/kicbase:  383.80 MiB / 507.61 MiB  75.61% 151.91 MiB     > gcr.io/k8s-minikube/kicbase:  442.91 MiB / 507.61 MiB  87.25% 151.91 MiB     > gcr.io/k8s-minikube/kicbase:  507.60 MiB / 507.61 MiB  100.00% 231.46 MiB* Preparing Kubernetes v1.33.1 on containerd 2.3.4 ...
+* Configuring CNI (Container Networking Interface) ...
+* Verifying Kubernetes components...
+  - Using image gcr.io/k8s-minikube/storage-provisioner:v5
+* Enabled addons: storage-provisioner, default-storageclass
+* Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
+[exit 0]
+-> guide says: takes a few seconds; ends with: Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
+-> happened:   exit 0 after 42 s; * Automatically selected the docker driver. Other choices: podman, none, ssh * Using Docker driver with root privileges > gcr.io/k8s-minikube/kicbase: 1.60 KiB / 507.61 MiB [>____] 0.00% ? p/s ? > gcr.io/k8s-minikube/kicbase: 1.60 KiB / 507.61 MiB [>____] 0.00% ? p/s ? > gcr.io/k8s-minikube/kicbase: 23.35 MiB / 507.61 MiB [>___] 4.60% ? p/s ? > gcr.io/k8s-minikube/kicbase: 82.53 MiB / 507.61 MiB 16.26% 137.57 MiB p > gcr.io/k8s-minikube/kicbase: 88.72 MiB / 507.61 MiB 17.48% 137.57 MiB p > gcr.io/k8s-minikube/kicbase: 150.00 MiB / 507.61 MiB 29.55% 137.57 MiB > gcr.io/k8s-minikube/kicbase: 207
+NAME       STATUS     ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION     CONTAINER-RUNTIME
+minikube   NotReady   control-plane   5s    v1.33.1   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1024-azure   containerd://2.3.4
+
+## t2 (06:15:15)
+$ kubectl cluster-info
+Kubernetes control plane is running at https://192.168.49.2:8443
+CoreDNS is running at https://192.168.49.2:8443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+[exit 0]
+-> guide says: Kubernetes control plane is running at ... / CoreDNS is running at ...
+-> happened:   exit 0; Kubernetes control plane is running at https://192.168.49.2:8443 CoreDNS is running at https://192.168.49.2:8443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy 
+
+## t3 (06:15:15)
+$ kubectl apply --filename \
+$ https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml
+namespace/tekton-pipelines created
+clusterrole.rbac.authorization.k8s.io/tekton-pipelines-controller-cluster-access created
+clusterrole.rbac.authorization.k8s.io/tekton-pipelines-controller-tenant-access created
+clusterrole.rbac.authorization.k8s.io/tekton-pipelines-webhook-cluster-access created
+clusterrole.rbac.authorization.k8s.io/tekton-events-controller-cluster-access created
+role.rbac.authorization.k8s.io/tekton-pipelines-controller created
+role.rbac.authorization.k8s.io/tekton-pipelines-webhook created
+role.rbac.authorization.k8s.io/tekton-pipelines-events-controller created
+role.rbac.authorization.k8s.io/tekton-pipelines-leader-election created
+role.rbac.authorization.k8s.io/tekton-pipelines-info created
+serviceaccount/tekton-pipelines-controller created
+serviceaccount/tekton-pipelines-webhook created
+serviceaccount/tekton-events-controller created
+clusterrolebinding.rbac.authorization.k8s.io/tekton-pipelines-controller-cluster-access created
+clusterrolebinding.rbac.authorization.k8s.io/tekton-pipelines-controller-tenant-access created
+clusterrolebinding.rbac.authorization.k8s.io/tekton-pipelines-webhook-cluster-access created
+clusterrolebinding.rbac.authorization.k8s.io/tekton-events-controller-cluster-access created
+rolebinding.rbac.authorization.k8s.io/tekton-pipelines-controller created
+rolebinding.rbac.authorization.k8s.io/tekton-pipelines-webhook created
+rolebinding.rbac.authorization.k8s.io/tekton-pipelines-controller-leaderelection created
+rolebinding.rbac.authorization.k8s.io/tekton-pipelines-webhook-leaderelection created
+rolebinding.rbac.authorization.k8s.io/tekton-pipelines-info created
+rolebinding.rbac.authorization.k8s.io/tekton-pipelines-events-controller created
+rolebinding.rbac.authorization.k8s.io/tekton-events-controller-leaderelection created
+customresourcedefinition.apiextensions.k8s.io/customruns.tekton.dev created
+customresourcedefinition.apiextensions.k8s.io/pipelines.tekton.dev created
+customresourcedefinition.apiextensions.k8s.io/pipelineruns.tekton.dev created
+customresourcedefinition.apiextensions.k8s.io/resolutionrequests.resolution.tekton.dev created
+customresourcedefinition.apiextensions.k8s.io/stepactions.tekton.dev created
+customresourcedefinition.apiextensions.k8s.io/tasks.tekton.dev created
+customresourcedefinition.apiextensions.k8s.io/taskruns.tekton.dev created
+customresourcedefinition.apiextensions.k8s.io/verificationpolicies.tekton.dev created
+secret/webhook-certs created
+validatingwebhookconfiguration.admissionregistration.k8s.io/validation.webhook.pipeline.tekton.dev created
+mutatingwebhookconfiguration.admissionregistration.k8s.io/webhook.pipeline.tekton.dev created
+validatingwebhookconfiguration.admissionregistration.k8s.io/config.webhook.pipeline.tekton.dev created
+clusterrole.rbac.authorization.k8s.io/tekton-aggregate-edit created
+clusterrole.rbac.authorization.k8s.io/tekton-aggregate-view created
+configmap/config-defaults created
+configmap/config-events created
+configmap/feature-flags created
+configmap/pipelines-info created
+configmap/config-leader-election-controller created
+configmap/config-leader-election-events created
+configmap/config-leader-election-webhook created
+configmap/config-logging created
+configmap/config-observability created
+configmap/config-registry-cert created
+configmap/config-spire created
+configmap/config-tracing created
+configmap/config-wait-exponential-backoff created
+deployment.apps/tekton-pipelines-controller created
+service/tekton-pipelines-controller created
+deployment.apps/tekton-events-controller created
+service/tekton-events-controller created
+namespace/tekton-pipelines-resolvers created
+clusterrole.rbac.authorization.k8s.io/tekton-pipelines-resolvers-resolution-request-updates created
+role.rbac.authorization.k8s.io/tekton-pipelines-resolvers-namespace-rbac created
+serviceaccount/tekton-pipelines-resolvers created
+clusterrolebinding.rbac.authorization.k8s.io/tekton-pipelines-resolvers created
+rolebinding.rbac.authorization.k8s.io/tekton-pipelines-resolvers-namespace-rbac created
+configmap/bundleresolver-config created
+configmap/cluster-resolver-config created
+configmap/resolvers-feature-flags created
+configmap/config-leader-election-resolvers created
+configmap/config-logging created
+configmap/config-observability created
+configmap/git-resolver-config created
+configmap/http-resolver-config created
+configmap/hubresolver-config created
+configmap/resolver-cache-config created
+deployment.apps/tekton-pipelines-remote-resolvers created
+service/tekton-pipelines-remote-resolvers created
+horizontalpodautoscaler.autoscaling/tekton-pipelines-webhook created
+deployment.apps/tekton-pipelines-webhook created
+service/tekton-pipelines-webhook created
+[exit 0]
+-> guide says: installs the latest version of Tekton Pipelines
+-> happened:   exit 0; 76 lines; 
+
+## t4 (06:15:17)
+$ kubectl get pods --namespace tekton-pipelines --watch
+[ours] the watch runs until both pods show 1/1, then we stop it (the page: Hit Ctrl + C), at most 300 s
+NAME                                           READY   STATUS    RESTARTS   AGE
+tekton-pipelines-controller-868956fb6c-bxfff   0/1     Pending   0          0s
+tekton-pipelines-webhook-b974bd4b-nb495        0/1     Pending   0          0s
+tekton-events-controller-bcd5b75f7-qf75s       0/1     Pending   0          0s
+tekton-pipelines-controller-868956fb6c-bxfff   0/1     Pending   0          0s
+tekton-pipelines-webhook-b974bd4b-nb495        0/1     Pending   0          0s
+tekton-events-controller-bcd5b75f7-qf75s       0/1     Pending   0          0s
+tekton-pipelines-webhook-b974bd4b-nb495        0/1     Pending   0          14s
+tekton-events-controller-bcd5b75f7-qf75s       0/1     Pending   0          14s
+tekton-pipelines-controller-868956fb6c-bxfff   0/1     Pending   0          14s
+tekton-events-controller-bcd5b75f7-qf75s       0/1     ContainerCreating   0          14s
+tekton-pipelines-webhook-b974bd4b-nb495        0/1     ContainerCreating   0          14s
+tekton-pipelines-controller-868956fb6c-bxfff   0/1     ContainerCreating   0          14s
+tekton-pipelines-webhook-b974bd4b-nb495        0/1     Running             0          20s
+tekton-events-controller-bcd5b75f7-qf75s       0/1     Running             0          22s
+tekton-pipelines-controller-868956fb6c-bxfff   0/1     Running             0          25s
+tekton-pipelines-webhook-b974bd4b-nb495        1/1     Running             0          31s
+tekton-events-controller-bcd5b75f7-qf75s       1/1     Running             0          33s
+tekton-pipelines-controller-868956fb6c-bxfff   1/1     Running             0          36s
+-> guide says: tekton-pipelines-controller and tekton-pipelines-webhook show 1/1 under READY
+-> happened:   both 1/1: yes after 38 s; pods seen: tekton-events-controller tekton-pipelines-controller tekton-pipelines-webhook 
+pipelines-info version: v1.6.0
+tekton-events-controller=ghcr.io/tektoncd/pipeline/events-a9042f7efb0cbade2a868a1ee5ddd52c:v1.6.0@sha256:a601df6f1ef7f031b004b108eb2d7c215577b3b5231a43fa6b0ae6bf5af31025
+tekton-pipelines-controller=ghcr.io/tektoncd/pipeline/controller-10a3e32792f33651396d02b6855a6e36:v1.6.0@sha256:84efabe03a5e5441379171d5c071bc28612aa7656ec4f508b01d89ee431e4141
+tekton-pipelines-webhook=ghcr.io/tektoncd/pipeline/webhook-d4749e605405422fd87700164e31b2d1:v1.6.0@sha256:c326a2f5c4988abcfd67b5a8edd5525da2110f2b8d3f6c50c27f8d25a721e566
+customresourcedefinition.apiextensions.k8s.io/customruns.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/pipelineruns.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/pipelines.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/resolutionrequests.resolution.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/stepactions.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/taskruns.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/tasks.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/verificationpolicies.tekton.dev
+
+## t5: saved as hello-world.yaml (the page: create a file named hello-world.yaml)
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: hello
+spec:
+  steps:
+    - name: echo
+      image: alpine
+      script: |
+        #!/bin/sh
+        echo "Hello World"
+
+## t6 (06:15:55)
+$ kubectl apply --filename hello-world.yaml
+task.tekton.dev/hello created
+[exit 0]
+-> guide says: task.tekton.dev/hello created
+-> happened:   exit 0; task.tekton.dev/hello created 
+
+## t7: saved as hello-world-run.yaml (the page: create a file named hello-world-run.yaml)
+apiVersion: tekton.dev/v1
+kind: TaskRun
+metadata:
+  name: hello-task-run
+spec:
+  taskRef:
+    name: hello
+
+## t8 (06:15:55)
+$ kubectl apply --filename hello-world-run.yaml
+taskrun.tekton.dev/hello-task-run created
+[exit 0]
+-> guide says: (the page shows no output) launches the Task
+-> happened:   exit 0; taskrun.tekton.dev/hello-task-run created 
+
+## t9 (06:15:56)
+$ kubectl get taskrun hello-task-run
+NAME             SUCCEEDED   REASON    STARTTIME   COMPLETIONTIME
+hello-task-run   Unknown     Pending   0s          
+[exit 0]
+-> guide says: hello-task-run  True  Succeeded (SUCCEEDED True confirms the TaskRun completed with no errors)
+-> happened:   exit 0, at once: NAME SUCCEEDED REASON STARTTIME COMPLETIONTIME hello-task-run Unknown Pending 0s 
+[ours] not finished yet; waiting for it, then the same command again
+taskrun.tekton.dev/hello-task-run condition met
+
+## t9again (06:16:04)
+$ kubectl get taskrun hello-task-run
+NAME             SUCCEEDED   REASON      STARTTIME   COMPLETIONTIME
+hello-task-run   True        Succeeded   8s          0s
+[exit 0]
+-> guide says: (ours, same command after it finished) hello-task-run True Succeeded
+-> happened:   exit 0; NAME SUCCEEDED REASON STARTTIME COMPLETIONTIME hello-task-run True Succeeded 8s 0s 
+
+## t10 (06:16:04)
+$ kubectl logs --selector=tekton.dev/taskRun=hello-task-run
+Defaulted container "step-echo" out of: step-echo, prepare (init), place-scripts (init)
+Hello World
+[exit 0]
+-> guide says: Hello World
+-> happened:   exit 0; Defaulted container "step-echo" out of: step-echo, prepare (init), place-scripts (init) Hello World 
+(Tasks page clean-up skipped, as it says when going on to the Pipelines tutorial)
+
+[ours] the runner is Ubuntu 26.04.1 LTS: the page's PPA block for the latest Ubuntu releases first
+
+## c2 (06:16:04)
+$ sudo apt update;sudo apt install -y gnupg
+$ sudo mkdir -p /etc/apt/keyrings/
+$ sudo gpg --no-default-keyring --keyring /etc/apt/keyrings/tektoncd.gpg --keyserver keyserver.ubuntu.com --recv-keys 3EFE0E0A2F2F60AA
+$ echo "deb [signed-by=/etc/apt/keyrings/tektoncd.gpg] http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan main"|sudo tee /etc/apt/sources.list.d/tektoncd-ubuntu-cli.list
+$ sudo apt update && sudo apt install -y tektoncd-cli
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Get:3 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:6 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [239 kB]
+Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [257 kB]
+Get:9 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1191 B]
+Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1095 kB]
+Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [239 kB]
+Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [823 kB]
+Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [188 kB]
+Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [793 kB]
+Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [167 kB]
+Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [924 kB]
+Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [198 kB]
+Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [631 kB]
+Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [129 kB]
+Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [754 kB]
+Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [159 kB]
+Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [33.9 kB]
+Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [6368 B]
+Fetched 7086 kB in 1s (10.8 MB/s)
+Reading package lists...
+Building dependency tree...
+Reading state information...
+68 packages can be upgraded. Run 'apt list --upgradable' to see them.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+gnupg is already the newest version (2.4.8-4ubuntu3.2).
+Solving dependencies...
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 68
+gpg: keybox '/etc/apt/keyrings/tektoncd.gpg' created
+gpg: failed to create temporary file '/root/.gnupg/.#lk0x000055fa2eeacde0.runnervmtxfie.7095': No such file or directory
+gpg: can't connect to the dirmngr: No such file or directory
+gpg: keyserver receive failed: No dirmngr
+deb [signed-by=/etc/apt/keyrings/tektoncd.gpg] http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan main
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+Hit:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease
+Hit:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease
+Hit:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease
+Hit:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease
+Get:7 http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease [15.9 kB]
+Err:7 http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+Reading package lists...
+Warning: http://ppa.launchpad.net/tektoncd/cli/ubuntu/dists/eoan/InRelease: The key(s) in the keyring /etc/apt/keyrings/tektoncd.gpg are ignored as the file is not readable by user executing gpgv.
+Warning: http://ppa.launchpad.net/tektoncd/cli/ubuntu/dists/eoan/InRelease: The key(s) in the keyring /etc/apt/keyrings/tektoncd.gpg are ignored as the file has an unsupported filetype.
+Warning: OpenPGP signature verification failed: http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+Error: The repository 'http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease' is not signed.
+[exit 100]
+-> guide says: tkn installed from the TektonCD CLI PPA
+-> happened:   exit 100; tkn: none; Err:7 http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease Error: The repository 'http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease' is not signed. 
+## [ours] PPA diagnosis
+--- /root/.gnupg before: ls: cannot access '/root/.gnupg': No such file or directory
+--- sudo HOME: /root ; sudo: sudo-rs 0.2.13-0ubuntu1.3
+--- keyring file: /etc/apt/keyrings/tektoncd.gpg: GPG keybox database version 1, created-at Fri Jan  1 06:16:10 2027, last-maintained Fri Jan  1 06:16:10 2027 ; 600 root:root 32 bytes
+--- series the PPA serves:
+href="devel/" href="eoan/" href="focal/" href="groovy/" href="impish/" href="jammy/" href="kinetic/" href="lunar/" href="mantic/" href="noble/" href="oracular/" href="questing/" 
+--- the gpg line again, after sudo mkdir -m 700 -p /root/.gnupg:
+sudo gpg --no-default-keyring --keyring /etc/apt/keyrings/tektoncd.gpg --keyserver keyserver.ubuntu.com --recv-keys 3EFE0E0A2F2F60AA
+gpg: /root/.gnupg/trustdb.gpg: trustdb created
+gpg: key 3EFE0E0A2F2F60AA: public key "Launchpad PPA for TektonCD" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+[exit 0]
+--- keyring file now: /etc/apt/keyrings/tektoncd.gpg: GPG keybox database version 1, created-at Fri Jan  1 06:16:10 2027, last-maintained Fri Jan  1 06:16:10 2027 ; 644 root:root 1915 bytes
+--- the block's last line again:
+sudo apt update && sudo apt install -y tektoncd-cli
+Err:7 http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+Reading package lists...
+Warning: http://ppa.launchpad.net/tektoncd/cli/ubuntu/dists/eoan/InRelease: The key(s) in the keyring /etc/apt/keyrings/tektoncd.gpg are ignored as the file has an unsupported filetype.
+Warning: OpenPGP signature verification failed: http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+Error: The repository 'http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease' is not signed.
+[exit 100]
+--- tkn now: none labs/guide-tekton-getting-started/check.sh: line 111: tkn: command not found
+[ours] no tkn from the PPA; the .deb block, with the Latest release's amd64 .deb for LINK-TO-THE-PACKAGE
+[ours] LINK-TO-THE-PACKAGE = https://github.com/tektoncd/cli/releases/download/v0.47.1/tektoncd-cli-0.47.1_Linux-64bit.deb; PACKAGE-NAME = tektoncd-cli-0.47.1_Linux-64bit.deb
+
+## c1f (06:16:16)
+$ # Replace https://github.com/tektoncd/cli/releases/download/v0.47.1/tektoncd-cli-0.47.1_Linux-64bit.deb with the package URL you would like to use.
+$ curl -LO https://github.com/tektoncd/cli/releases/download/v0.47.1/tektoncd-cli-0.47.1_Linux-64bit.deb
+$ sudo dpkg -i ./tektoncd-cli-0.47.1_Linux-64bit.deb
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 21.15M 100 21.15M   0      0 24.75M      0                              0100 21.15M 100 21.15M   0      0 24.75M      0                              0100 21.15M 100 21.15M   0      0 24.75M      0                              0
+Selecting previously unselected package cli.
+(Reading database ... 214915 files and directories currently installed.)
+Preparing to unpack .../tektoncd-cli-0.47.1_Linux-64bit.deb ...
+Unpacking cli (0.47.1) ...
+Setting up cli (0.47.1) ...
+[exit 0]
+-> guide says: tkn installed from the .deb on the Releases page
+-> happened:   exit 0; tkn: /usr/bin/tkn; Unpacking cli (0.47.1) ... Setting up cli (0.47.1) ... 
+Client version: 0.47.1
+Pipeline version: v1.6.0
+
+## p1: saved as goodbye-world.yaml (the page: create a file named goodbye-world.yaml)
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: goodbye
+spec:
+  params:
+  - name: username
+    type: string
+  steps:
+    - name: goodbye
+      image: ubuntu
+      script: |
+        #!/bin/bash
+        echo "Goodbye $(params.username)!"
+
+## p2 (06:16:18)
+$ kubectl apply --filename goodbye-world.yaml
+task.tekton.dev/goodbye created
+[exit 0]
+-> guide says: (no output shown) the goodbye Task is applied
+-> happened:   exit 0; task.tekton.dev/goodbye created 
+
+## p3: saved as hello-goodbye-pipeline.yaml (the page: create a file named hello-goodbye-pipeline.yaml)
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: hello-goodbye
+spec:
+  params:
+  - name: username
+    type: string
+  tasks:
+    - name: hello
+      taskRef:
+        name: hello
+    - name: goodbye
+      runAfter:
+        - hello
+      taskRef:
+        name: goodbye
+      params:
+      - name: username
+        value: $(params.username)
+
+## p4 (06:16:18)
+$ kubectl apply --filename hello-goodbye-pipeline.yaml
+pipeline.tekton.dev/hello-goodbye created
+[exit 0]
+-> guide says: (no output shown) the Pipeline is applied
+-> happened:   exit 0; pipeline.tekton.dev/hello-goodbye created 
+
+## p5: saved as hello-goodbye-pipeline-run.yaml (the page: create a file named hello-goodbye-pipeline-run.yaml)
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: hello-goodbye-run
+spec:
+  pipelineRef:
+    name: hello-goodbye
+  params:
+  - name: username
+    value: "Tekton"
+
+## p6 (06:16:18)
+$ kubectl apply --filename hello-goodbye-pipeline-run.yaml
+pipelinerun.tekton.dev/hello-goodbye-run created
+[exit 0]
+-> guide says: pipelinerun.tekton.dev/hello-goodbye-run created
+-> happened:   exit 0; pipelinerun.tekton.dev/hello-goodbye-run created 
+
+## p7 (06:16:18)
+$ tkn pipelinerun logs hello-goodbye-run -f -n default
+[hello : echo] Hello World
+
+[goodbye : goodbye] Goodbye Tekton!
+
+[exit 0]
+-> guide says: both Tasks completed: [hello : echo] Hello World!  then  [goodbye : goodbye] Goodbye Tekton!
+-> happened:   exit 0 after 12 s; [hello : echo] Hello World [goodbye : goodbye] Goodbye Tekton! 
+NAME                SUCCEEDED   REASON      STARTTIME   COMPLETIONTIME
+hello-goodbye-run   True        Succeeded   12s         1s
+NAME                        SUCCEEDED   REASON      STARTTIME   COMPLETIONTIME
+hello-goodbye-run-goodbye   True        Succeeded   7s          1s
+hello-goodbye-run-hello     True        Succeeded   12s         7s
+hello-task-run              True        Succeeded   34s         26s
+
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.33.1
+
+## p8 (06:16:30)
+$ minikube delete
+* Deleting "minikube" in docker ...
+* Deleting container "minikube" ...
+* Removing /home/runner/.minikube/machines/minikube ...
+* Removed all traces of the "minikube" cluster.
+[exit 0]
+-> guide says: Deleting "minikube" ... Removed all traces of the "minikube" cluster.
+-> happened:   exit 0; * Deleting "minikube" in docker ... * Deleting container "minikube" ... * Removing /home/runner/.minikube/machines/minikube ... * Removed all traces of the "minikube" cluster. 
+
+## [ours] PPA block in clean containers
+=== ubuntu:24.04 / as-written
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+88657e69aee8: Download complete
+Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+Status: Downloaded newer image for ubuntu:24.04
+image: Ubuntu 24.04.5 LTS (noble)
+6 packages can be upgraded. Run 'apt list --upgradable' to see them.
+gnupg is already the newest version (2.4.4-2ubuntu17.7).
+0 upgraded, 0 newly installed, 0 to remove and 6 not upgraded.
+gpg: keybox '/etc/apt/keyrings/tektoncd.gpg' created
+gpg: failed to create temporary file '/root/.gnupg/.#lk0x0000561aa4ca4d40.334b3635a700.2137': No such file or directory
+gpg: can't connect to the dirmngr: No such file or directory
+gpg: keyserver receive failed: No dirmngr
+deb [signed-by=/etc/apt/keyrings/tektoncd.gpg] http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan main
+Err:4 http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+W: GPG error: http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+E: The repository 'http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease' is not signed.
+[exit 100]
+tkn: none bash: line 1: tkn: command not found
+=== ubuntu:24.04 / mkdir
+image: Ubuntu 24.04.5 LTS (noble)
+6 packages can be upgraded. Run 'apt list --upgradable' to see them.
+gnupg is already the newest version (2.4.4-2ubuntu17.7).
+0 upgraded, 0 newly installed, 0 to remove and 6 not upgraded.
+gpg: keybox '/etc/apt/keyrings/tektoncd.gpg' created
+gpg: /root/.gnupg/trustdb.gpg: trustdb created
+gpg: key 3EFE0E0A2F2F60AA: public key "Launchpad PPA for TektonCD" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+deb [signed-by=/etc/apt/keyrings/tektoncd.gpg] http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan main
+6 packages can be upgraded. Run 'apt list --upgradable' to see them.
+The following NEW packages will be installed:
+  tektoncd-cli
+0 upgraded, 1 newly installed, 0 to remove and 6 not upgraded.
+Need to get 7006 kB of archives.
+After this operation, 33.3 MB of additional disk space will be used.
+debconf: delaying package configuration, since apt-utils is not installed
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5331 files and directories currently installed.)
+Setting up tektoncd-cli (0.8.0-2) ...
+[exit 0]
+tkn: /usr/bin/tkn Client version: 2020-04-01T10:57:38Z
+Version: 0.8.0-2
+=== ubuntu:24.04 / plain+own
+image: Ubuntu 24.04.5 LTS (noble)
+gpg: keybox '/tmp/k.kbx' created
+gpg: /root/.gnupg/trustdb.gpg: trustdb created
+gpg: key 3EFE0E0A2F2F60AA: public key "Launchpad PPA for TektonCD" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+deb [signed-by=/etc/apt/keyrings/tektoncd.gpg] http://ppa.launchpad.net/tektoncd/cli/ubuntu noble main
+6 packages can be upgraded. Run 'apt list --upgradable' to see them.
+The following NEW packages will be installed:
+  tektoncd-cli
+0 upgraded, 1 newly installed, 0 to remove and 6 not upgraded.
+Need to get 45.1 MB of archives.
+After this operation, 203 MB of additional disk space will be used.
+debconf: delaying package configuration, since apt-utils is not installed
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5331 files and directories currently installed.)
+Setting up tektoncd-cli (0.37.0-0) ...
+[exit 0]
+tkn: /usr/bin/tkn Client version: 0.37.0
+Version: 0.37.0-0
+=== ubuntu:26.04 / as-written
+Unable to find image 'ubuntu:26.04' locally
+26.04: Pulling from library/ubuntu
+9598104fee80: Download complete
+Digest: sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+Status: Downloaded newer image for ubuntu:26.04
+image: Ubuntu 26.04.1 LTS (resolute)
+24 packages can be upgraded. Run 'apt list --upgradable' to see them.
+gnupg is already the newest version (2.4.8-4ubuntu3.2).
+Solving dependencies...
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 24
+gpg: keybox '/etc/apt/keyrings/tektoncd.gpg' created
+gpg: failed to create temporary file '/root/.gnupg/.#lk0x000055cd19a9bde0.0b2083d2edc7.2256': No such file or directory
+gpg: can't connect to the dirmngr: No such file or directory
+gpg: keyserver receive failed: No dirmngr
+deb [signed-by=/etc/apt/keyrings/tektoncd.gpg] http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan main
+Err:4 http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+Warning: http://ppa.launchpad.net/tektoncd/cli/ubuntu/dists/eoan/InRelease: The key(s) in the keyring /etc/apt/keyrings/tektoncd.gpg are ignored as the file is not readable by user executing gpgv.
+Warning: http://ppa.launchpad.net/tektoncd/cli/ubuntu/dists/eoan/InRelease: The key(s) in the keyring /etc/apt/keyrings/tektoncd.gpg are ignored as the file has an unsupported filetype.
+Warning: OpenPGP signature verification failed: http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+Error: The repository 'http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease' is not signed.
+[exit 100]
+tkn: none bash: line 1: tkn: command not found
+=== ubuntu:26.04 / mkdir
+image: Ubuntu 26.04.1 LTS (resolute)
+24 packages can be upgraded. Run 'apt list --upgradable' to see them.
+gnupg is already the newest version (2.4.8-4ubuntu3.2).
+Solving dependencies...
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 24
+gpg: keybox '/etc/apt/keyrings/tektoncd.gpg' created
+gpg: /root/.gnupg/trustdb.gpg: trustdb created
+gpg: key 3EFE0E0A2F2F60AA: public key "Launchpad PPA for TektonCD" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+deb [signed-by=/etc/apt/keyrings/tektoncd.gpg] http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan main
+Err:2 http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+Warning: http://ppa.launchpad.net/tektoncd/cli/ubuntu/dists/eoan/InRelease: The key(s) in the keyring /etc/apt/keyrings/tektoncd.gpg are ignored as the file has an unsupported filetype.
+Warning: OpenPGP signature verification failed: http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+Error: The repository 'http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease' is not signed.
+[exit 100]
+tkn: none bash: line 1: tkn: command not found
+=== ubuntu:26.04 / plain+own
+image: Ubuntu 26.04.1 LTS (resolute)
+gpg: keybox '/tmp/k.kbx' created
+gpg: /root/.gnupg/trustdb.gpg: trustdb created
+gpg: key 3EFE0E0A2F2F60AA: public key "Launchpad PPA for TektonCD" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+deb [signed-by=/etc/apt/keyrings/tektoncd.gpg] http://ppa.launchpad.net/tektoncd/cli/ubuntu resolute main
+Err:6 http://ppa.launchpad.net/tektoncd/cli/ubuntu resolute Release
+  404  Not Found [IP: 185.125.189.188 80]
+Error: The repository 'http://ppa.launchpad.net/tektoncd/cli/ubuntu resolute Release' does not have a Release file.
+[exit 100]
+tkn: none bash: line 1: tkn: command not found
+run finished 2027-01-01T06:20:31Z
+step	command	exit	guide_says	what_happened
+m1	curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64	0	minikube installed in /usr/local/bin	exit 0; minikube version: v1.39.0 commit: 7a9f6a841470a207de8cf4bafcccee0969d8ba10 
+t1	minikube start --kubernetes-version v1.33.1	0	takes a few seconds; ends with: Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default	exit 0 after 42 s; * Automatically selected the docker driver. Other choices: podman, none, ssh * Using Docker driver with root privileges > gcr.io/k8s-minikube/kicbase: 1.60 KiB / 507.61 MiB [>____] 0.00% ? p/s ? > gcr.io/k8s-minikube/kicbase: 1.60 KiB / 507.61 MiB [>____] 0.00% ? p/s ? > gcr.io/k8s-minikube/kicbase: 23.35 MiB / 507.61 MiB [>___] 4.60% ? p/s ? > gcr.io/k8s-minikube/kicbase: 82.53 MiB / 507.61 MiB 16.26% 137.57 MiB p > gcr.io/k8s-minikube/kicbase: 88.72 MiB / 507.61 MiB 17.48% 137.57 MiB p > gcr.io/k8s-minikube/kicbase: 150.00 MiB / 507.61 MiB 29.55% 137.57 MiB > gcr.io/k8s-minikube/kicbase: 207
+t2	kubectl cluster-info	0	Kubernetes control plane is running at ... / CoreDNS is running at ...	exit 0; Kubernetes control plane is running at https://192.168.49.2:8443 CoreDNS is running at https://192.168.49.2:8443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy 
+t3	kubectl apply --filename \	0	installs the latest version of Tekton Pipelines	exit 0; 76 lines; 
+t4	kubectl get pods --namespace tekton-pipelines --watch	-	tekton-pipelines-controller and tekton-pipelines-webhook show 1/1 under READY	both 1/1: yes after 38 s; pods seen: tekton-events-controller tekton-pipelines-controller tekton-pipelines-webhook 
+t6	kubectl apply --filename hello-world.yaml	0	task.tekton.dev/hello created	exit 0; task.tekton.dev/hello created 
+t8	kubectl apply --filename hello-world-run.yaml	0	(the page shows no output) launches the Task	exit 0; taskrun.tekton.dev/hello-task-run created 
+t9	kubectl get taskrun hello-task-run	0	hello-task-run  True  Succeeded (SUCCEEDED True confirms the TaskRun completed with no errors)	exit 0, at once: NAME SUCCEEDED REASON STARTTIME COMPLETIONTIME hello-task-run Unknown Pending 0s 
+t9again	kubectl get taskrun hello-task-run	0	(ours, same command after it finished) hello-task-run True Succeeded	exit 0; NAME SUCCEEDED REASON STARTTIME COMPLETIONTIME hello-task-run True Succeeded 8s 0s 
+t10	kubectl logs --selector=tekton.dev/taskRun=hello-task-run	0	Hello World	exit 0; Defaulted container "step-echo" out of: step-echo, prepare (init), place-scripts (init) Hello World 
+c2	sudo apt update;sudo apt install -y gnupg	100	tkn installed from the TektonCD CLI PPA	exit 100; tkn: none; Err:7 http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease Error: The repository 'http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease' is not signed. 
+c1f	curl -LO https://github.com/tektoncd/cli/releases/download/v0.47.1/tektoncd-cli-0.47.1_Linux-64bit.deb	0	tkn installed from the .deb on the Releases page	exit 0; tkn: /usr/bin/tkn; Unpacking cli (0.47.1) ... Setting up cli (0.47.1) ... 
+p2	kubectl apply --filename goodbye-world.yaml	0	(no output shown) the goodbye Task is applied	exit 0; task.tekton.dev/goodbye created 
+p4	kubectl apply --filename hello-goodbye-pipeline.yaml	0	(no output shown) the Pipeline is applied	exit 0; pipeline.tekton.dev/hello-goodbye created 
+p6	kubectl apply --filename hello-goodbye-pipeline-run.yaml	0	pipelinerun.tekton.dev/hello-goodbye-run created	exit 0; pipelinerun.tekton.dev/hello-goodbye-run created 
+p7	tkn pipelinerun logs hello-goodbye-run -f -n default	0	both Tasks completed: [hello : echo] Hello World!  then  [goodbye : goodbye] Goodbye Tekton!	exit 0 after 12 s; [hello : echo] Hello World [goodbye : goodbye] Goodbye Tekton! 
+p8	minikube delete	0	Deleting "minikube" ... Removed all traces of the "minikube" cluster.	exit 0; * Deleting "minikube" in docker ... * Deleting container "minikube" ... * Removing /home/runner/.minikube/machines/minikube ... * Removed all traces of the "minikube" cluster. 

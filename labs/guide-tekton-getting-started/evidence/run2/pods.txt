@@ -1,0 +1,16 @@
+NAMESPACE                    NAME                                                 READY   STATUS      RESTARTS   AGE   IP             NODE       NOMINATED NODE   READINESS GATES
+default                      hello-goodbye-run-goodbye-pod                        0/1     Completed   0          7s    10.244.0.9     minikube   <none>           <none>
+default                      hello-goodbye-run-hello-pod                          0/1     Completed   0          12s   10.244.0.8     minikube   <none>           <none>
+default                      hello-task-run-pod                                   0/1     Completed   0          37s   10.244.0.7     minikube   <none>           <none>
+kube-system                  coredns-674b8bbfcf-695wx                             1/1     Running     0          71s   10.244.0.6     minikube   <none>           <none>
+kube-system                  etcd-minikube                                        1/1     Running     0          76s   192.168.49.2   minikube   <none>           <none>
+kube-system                  kindnet-2fbpj                                        1/1     Running     0          71s   192.168.49.2   minikube   <none>           <none>
+kube-system                  kube-apiserver-minikube                              1/1     Running     0          76s   192.168.49.2   minikube   <none>           <none>
+kube-system                  kube-controller-manager-minikube                     1/1     Running     0          76s   192.168.49.2   minikube   <none>           <none>
+kube-system                  kube-proxy-cv9kx                                     1/1     Running     0          71s   192.168.49.2   minikube   <none>           <none>
+kube-system                  kube-scheduler-minikube                              1/1     Running     0          76s   192.168.49.2   minikube   <none>           <none>
+kube-system                  storage-provisioner                                  1/1     Running     0          75s   192.168.49.2   minikube   <none>           <none>
+tekton-pipelines-resolvers   tekton-pipelines-remote-resolvers-84d77d7555-fmdgm   1/1     Running     0          71s   10.244.0.2     minikube   <none>           <none>
+tekton-pipelines             tekton-events-controller-bcd5b75f7-z4zkg             1/1     Running     0          71s   10.244.0.5     minikube   <none>           <none>
+tekton-pipelines             tekton-pipelines-controller-868956fb6c-q8rzp         1/1     Running     0          71s   10.244.0.3     minikube   <none>           <none>
+tekton-pipelines             tekton-pipelines-webhook-b974bd4b-qwrgv              1/1     Running     0          71s   10.244.0.4     minikube   <none>           <none>

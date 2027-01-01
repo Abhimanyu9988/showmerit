@@ -1,0 +1,9 @@
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 21.15M 100 21.15M   0      0 24.75M      0                              0100 21.15M 100 21.15M   0      0 24.75M      0                              0100 21.15M 100 21.15M   0      0 24.75M      0                              0
+Selecting previously unselected package cli.
+(Reading database ... 214915 files and directories currently installed.)
+Preparing to unpack .../tektoncd-cli-0.47.1_Linux-64bit.deb ...
+Unpacking cli (0.47.1) ...
+Setting up cli (0.47.1) ...

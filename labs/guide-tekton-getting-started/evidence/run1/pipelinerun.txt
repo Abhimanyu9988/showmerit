@@ -1,0 +1,2 @@
+NAME                SUCCEEDED   REASON      STARTTIME   COMPLETIONTIME
+hello-goodbye-run   True        Succeeded   12s         1s

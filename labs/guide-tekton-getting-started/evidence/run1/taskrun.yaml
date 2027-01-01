@@ -1,0 +1,64 @@
+apiVersion: tekton.dev/v1
+kind: TaskRun
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"tekton.dev/v1","kind":"TaskRun","metadata":{"annotations":{},"name":"hello-task-run","namespace":"default"},"spec":{"taskRef":{"name":"hello"}}}
+    pipeline.tekton.dev/release: fcba522
+  creationTimestamp: "2027-01-01T06:15:56Z"
+  generation: 1
+  labels:
+    app.kubernetes.io/managed-by: tekton-pipelines
+    tekton.dev/task: hello
+  name: hello-task-run
+  namespace: default
+  resourceVersion: "768"
+  uid: 72525c85-bb69-4d4b-afd0-251788fa4a29
+spec:
+  serviceAccountName: default
+  taskRef:
+    kind: Task
+    name: hello
+  timeout: 1h0m0s
+status:
+  artifacts: {}
+  completionTime: "2027-01-01T06:16:04Z"
+  conditions:
+  - lastTransitionTime: "2027-01-01T06:16:04Z"
+    message: All Steps have completed executing
+    reason: Succeeded
+    status: "True"
+    type: Succeeded
+  podName: hello-task-run-pod
+  provenance:
+    featureFlags:
+      awaitSidecarReadiness: true
+      coschedule: workspaces
+      enableAPIFields: beta
+      enableProvenanceInStatus: true
+      enforceNonfalsifiability: none
+      maxResultSize: 4096
+      resultExtractionMethod: termination-message
+      runningInEnvWithInjectedSidecars: true
+      verificationNoMatchPolicy: ignore
+  startTime: "2027-01-01T06:15:56Z"
+  steps:
+  - container: step-echo
+    imageID: docker.io/library/alpine@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+    name: echo
+    provenance: {}
+    terminated:
+      containerID: containerd://640a144665807228e1d752ef27ff36aa01e68841114be612f624638b1ab06a99
+      exitCode: 0
+      finishedAt: "2027-01-01T06:16:04Z"
+      reason: Completed
+      startedAt: "2027-01-01T06:16:04Z"
+    terminationReason: Completed
+  taskSpec:
+    steps:
+    - computeResources: {}
+      image: alpine
+      name: echo
+      script: |
+        #!/bin/sh
+        echo "Hello World"

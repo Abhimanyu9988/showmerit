@@ -1,0 +1,25 @@
+Name:              hello-goodbye-run
+Namespace:         default
+Pipeline Ref:      hello-goodbye
+Service Account:   default
+Labels:
+ tekton.dev/pipeline=hello-goodbye
+
+Status
+
+STARTED          DURATION   STATUS
+12 seconds ago   12s        Succeeded
+
+Timeouts
+ Pipeline:   1h0m0s
+
+Params
+
+ NAME       VALUE
+ username   Tekton
+
+Taskruns
+
+ NAME                        TASK NAME   STARTED          DURATION   STATUS
+ hello-goodbye-run-goodbye   goodbye     7 seconds ago    7s         Succeeded
+ hello-goodbye-run-hello     hello       12 seconds ago   5s         Succeeded

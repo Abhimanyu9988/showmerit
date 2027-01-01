@@ -1,0 +1,4 @@
+[hello : echo] Hello World
+
+[goodbye : goodbye] Goodbye Tekton!
+

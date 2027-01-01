@@ -1,0 +1,20 @@
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+docker 29.4.2
+Ubuntu 26.04.1 LTS
+x86_64
+cpus 4
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          13           0           1          14
+minikube version: v1.39.0
+commit: 7a9f6a841470a207de8cf4bafcccee0969d8ba10
+pipelines-info version: v1.6.0
+tekton-events-controller=ghcr.io/tektoncd/pipeline/events-a9042f7efb0cbade2a868a1ee5ddd52c:v1.6.0@sha256:a601df6f1ef7f031b004b108eb2d7c215577b3b5231a43fa6b0ae6bf5af31025
+tekton-pipelines-controller=ghcr.io/tektoncd/pipeline/controller-10a3e32792f33651396d02b6855a6e36:v1.6.0@sha256:84efabe03a5e5441379171d5c071bc28612aa7656ec4f508b01d89ee431e4141
+tekton-pipelines-webhook=ghcr.io/tektoncd/pipeline/webhook-d4749e605405422fd87700164e31b2d1:v1.6.0@sha256:c326a2f5c4988abcfd67b5a8edd5525da2110f2b8d3f6c50c27f8d25a721e566
+v0.47.1 2026-12-04T06:36:36Z
+Client version: 0.47.1
+Pipeline version: v1.6.0
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.33.1

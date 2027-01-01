@@ -1,0 +1,8 @@
+customresourcedefinition.apiextensions.k8s.io/customruns.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/pipelineruns.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/pipelines.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/resolutionrequests.resolution.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/stepactions.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/taskruns.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/tasks.tekton.dev
+customresourcedefinition.apiextensions.k8s.io/verificationpolicies.tekton.dev

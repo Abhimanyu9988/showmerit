@@ -1,0 +1,24 @@
+## [ours] PPA diagnosis
+--- /root/.gnupg before: ls: cannot access '/root/.gnupg': No such file or directory
+--- sudo HOME: /root ; sudo: sudo-rs 0.2.13-0ubuntu1.3
+--- keyring file: /etc/apt/keyrings/tektoncd.gpg: GPG keybox database version 1, created-at Fri Jan  1 06:16:22 2027, last-maintained Fri Jan  1 06:16:22 2027 ; 600 root:root 32 bytes
+--- series the PPA serves:
+href="devel/" href="eoan/" href="focal/" href="groovy/" href="impish/" href="jammy/" href="kinetic/" href="lunar/" href="mantic/" href="noble/" href="oracular/" href="questing/" 
+--- the gpg line again, after sudo mkdir -m 700 -p /root/.gnupg:
+sudo gpg --no-default-keyring --keyring /etc/apt/keyrings/tektoncd.gpg --keyserver keyserver.ubuntu.com --recv-keys 3EFE0E0A2F2F60AA
+gpg: /root/.gnupg/trustdb.gpg: trustdb created
+gpg: key 3EFE0E0A2F2F60AA: public key "Launchpad PPA for TektonCD" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+[exit 0]
+--- keyring file now: /etc/apt/keyrings/tektoncd.gpg: GPG keybox database version 1, created-at Fri Jan  1 06:16:22 2027, last-maintained Fri Jan  1 06:16:22 2027 ; 644 root:root 1915 bytes
+--- the block's last line again:
+sudo apt update && sudo apt install -y tektoncd-cli
+Err:7 http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+Reading package lists...
+Warning: http://ppa.launchpad.net/tektoncd/cli/ubuntu/dists/eoan/InRelease: The key(s) in the keyring /etc/apt/keyrings/tektoncd.gpg are ignored as the file has an unsupported filetype.
+Warning: OpenPGP signature verification failed: http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 3EFE0E0A2F2F60AA
+Error: The repository 'http://ppa.launchpad.net/tektoncd/cli/ubuntu eoan InRelease' is not signed.
+[exit 100]
+--- tkn now: none labs/guide-tekton-getting-started/check.sh: line 111: tkn: command not found
