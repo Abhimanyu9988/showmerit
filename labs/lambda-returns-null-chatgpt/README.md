@@ -6,4 +6,4 @@ A Node.js handler starts a request and never returns it. Lambda ends with no err
 - `broken/`: the mistake. `fixed/`: ChatGPT's answer, pasted as given.
 - `bash check.sh` with Docker. GitHub Actions runs it on two machines.
 
-Not tested: a deployed function, callback-style handlers, other runtimes, a Lambda behind API Gateway.
+Not tested: a deployed function, callback-style handlers (the Node.js 24 runtime no longer supports them, says AWS), other runtimes, a Lambda behind API Gateway. A handler can answer `null` for other reasons too; this lab shows one.
