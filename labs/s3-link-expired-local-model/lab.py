@@ -41,14 +41,33 @@ def first_command(a):
                 return l
 
 
+def call(text):
+    """The whole s3.generate_presigned_url(...) call in this text: to its own closing bracket, comments and quotes skipped."""
+    m = re.search(r"(?:\w+\s*=\s*)?\w+\.generate_presigned_url\(", text)
+    if not m:
+        return None
+    import io, tokenize
+    depth, t = 0, text[m.start():]
+    for k in tokenize.generate_tokens(io.StringIO(t).readline):
+        if k.type == tokenize.OP and k.string in "([{":
+            depth += 1
+        elif k.type == tokenize.OP and k.string in ")]}":
+            depth -= 1
+            if depth == 0:
+                ls = t.splitlines(True)
+                return "".join(ls[:k.end[0] - 1]) + ls[k.end[0] - 1][:k.end[1]]
+
+
 def new_line(a):
-    """The first code in the answer that makes a link, as given; or only an ExpiresIn value, put into our own line."""
+    """The new call in the answer, whole. Not our own line quoted back. The client is called s3, as in our script."""
     for b in code(a):
-        m = re.search(r"(?:\w+\s*=\s*)?s3\.generate_presigned_url\(.*?\)\s*(?:#.*)?$", b.strip(), re.S | re.M)
-        if m and "".join(m.group(0).split()) != "".join(LINE.split()):   # skip our own line when the answer quotes it back
-            return m.group(0)
-    m = re.search(r"ExpiresIn\s*=\s*([0-9*\s]+)", a)
-    return LINE.replace("ExpiresIn=60", "ExpiresIn=" + m.group(1).strip()) if m else None
+        try:
+            c = call(b)
+        except Exception:
+            c = None
+        if c and "".join(c.split()) != "".join(LINE.split()):
+            c = re.sub(r"\w+(?=\.generate_presigned_url)", "s3", c, count=1)
+            return re.sub(r"Params=\{'Bucket': BUCKET_NAME.*?\}", 'Params={"Bucket": "reports", "Key": "report.txt"}', c)
 
 
 def make(line):

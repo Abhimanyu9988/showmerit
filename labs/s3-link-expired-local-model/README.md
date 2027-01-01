@@ -10,3 +10,5 @@ A presigned S3 link, made on purpose for 60 seconds, is opened again after 70. T
 Not tested: a link made with our own AWS account, temporary credentials (AWS: such a link ends when they do), other models.
 
 The first run of this lab (53138673344) is not used: our script took the model's quote of our old line for its new line. `lab.py` now skips our own line.
+
+Run 53140472337 asked the model (chats in `chats/`). Its TEST 2 cut two of the eight new lines short at a bracket inside a comment, our script's mistake. `replay.py` runs all eight saved lines whole.

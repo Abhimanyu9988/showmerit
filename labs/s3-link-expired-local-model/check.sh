@@ -12,6 +12,8 @@ pip install -q -U --break-system-packages boto3 2>/dev/null || pip install -q bo
 IMG=ghcr.io/versity/versitygw:v1.12.0
 docker run -d --name gw -p 9000:7070 -e ROOT_ACCESS_KEY=labuser -e ROOT_SECRET_KEY=labsecret123 --entrypoint sh $IMG -c 'mkdir -p /tmp/gw && exec $(command -v versitygw || echo /usr/local/bin/versitygw) posix /tmp/gw' >/dev/null || { echo "LAB INCOMPLETE: S3 server"; exit 1; }
 sleep 3; docker image inspect $IMG --format '{{index .RepoDigests 0}}'; docker logs gw 2>&1 | head -20
+export AWS_ACCESS_KEY_ID=labuser AWS_SECRET_ACCESS_KEY=labsecret123 AWS_DEFAULT_REGION=us-east-1 AWS_ENDPOINT_URL=http://localhost:9000
+if [ -e REPLAY ]; then python3 replay.py; exit; fi   # only TEST 2 on the saved answers; delete the file REPLAY to ask the model again
 [ "$(df -BG --output=avail / | tail -1 | tr -dc 0-9)" -ge 20 ] || sudo rm -rf /usr/local/lib/android
 curl -fsSL https://ollama.com/install.sh | sh >/dev/null 2>&1; ollama -v; ollama pull $MODEL >/dev/null 2>&1 || { echo "LAB INCOMPLETE: model"; exit 1; }
 ollama list
