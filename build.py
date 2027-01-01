@@ -439,7 +439,7 @@ def page(title, description, path, content, image="/share.png", kind="website", 
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{extra}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}{image}"><meta property="og:locale" content="en_US">
 <script>if (location.protocol === "http:" && location.hostname.endsWith("showmerit.com")) location.replace("https://showmerit.com" + location.pathname + location.search + location.hash);</script>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/logo.png">
 <link rel="stylesheet" href="/style.css">
 <script data-goatcounter="{GOATCOUNTER}" async src="https://gc.zgo.at/count.js"></script>
 </head><body>
@@ -495,7 +495,7 @@ def counted(row):
 
 
 ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "ShowMerit", "url": SITE + "/",
-       "logo": SITE + "/favicon.svg", "description": "Tech guides run in a real lab before they are published. Lab results link to their run.",
+       "logo": SITE + "/logo.png", "description": "Tech guides run in a real lab before they are published. Lab results link to their run.",
        "sameAs": ["https://www.youtube.com/@showmeritlabs", "https://bsky.app/profile/showmerit.bsky.social",
                   "https://mastodon.social/@showmerit", "https://github.com/Abhimanyu9988/showmerit"]}
 
