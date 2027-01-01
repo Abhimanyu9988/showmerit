@@ -144,5 +144,7 @@ kubectl get pods -A -o wide > "$OUT/pods.txt" 2>&1
 
 # ---------- Cleanup (Pipelines page; the same command as the Tasks page's)
 run p8; note p8 "$RC" 'Deleting "minikube" ... Removed all traces of the "minikube" cluster.' "exit $RC; $(said p8)"
+# [ours, not a guide step] the PPA block in clean Ubuntu 24.04 and 26.04 containers (ppa-check.sh)
+echo; echo "## [ours] PPA block in clean containers"; bash "$HERE/ppa-check.sh" "$CMDS/c2.sh"
 echo "run finished $(date -u +%FT%TZ)"
 cat "$OUT/steps.tsv"
