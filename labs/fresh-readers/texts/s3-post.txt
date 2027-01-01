@@ -6,13 +6,13 @@ Gemma 4 E2B, a small free model on the same machine, told us to curl it again. B
 
 curl -i "[the link]"
 
-Can you just change the 60 to 3600 in the old link? We tried, SignatureDoesNotMatch. The time is signed too, so you need a new link, and this is the line Gemma gave us for it, still opening after 75 seconds:
+The old link is done. We tried putting 3600 where the 60 was, by hand, and got SignatureDoesNotMatch, because the time is signed too. Gemma took our Python line and changed that one number, and the link from it was still opening after 75 seconds:
 
 url = s3.generate_presigned_url("get_object", Params={"Bucket": "reports", "Key": "report.txt"}, ExpiresIn=3600)
 
 We asked in eight new chats and six of them left off the quotes, but 3600 came back every time.
 
-If yours runs out sooner than you asked for, look at what signed it. AWS says a link made with temporary credentials ends when they do (we didn't test that). And anyone who has the link can use it, so don't make it longer than you need.
+Anyone who has the link can use it, so don't make it longer than you need. And 3600 won't get you the full hour if you sign with temporary credentials that run out before that, the link ends with them. That's from AWS's docs, we didn't get to it here.
 
 Prompt 1:
 This S3 link worked a minute ago. Now curl says: AccessDenied: Request has expired. The link: [the link] What is the one command I should run first to find out why?

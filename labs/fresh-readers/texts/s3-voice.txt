@@ -1,5 +1,5 @@
 Request has expired, and this S3 link worked a minute ago.
-We made it for sixty seconds on purpose, then asked a small free model why.
+We gave it sixty seconds, on purpose, to see what a small free model says.
 Test one. It goes, curl it again, and that's a whole different error.
 It left off the quotes, so the shell stops at the first and sign and curl never sees the rest.
 It's still expired, there's no getting it back.
