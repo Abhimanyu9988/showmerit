@@ -1,0 +1,111 @@
+Amazon S3 Intelligent-Tiering: Storage Class Headers in Six Upload Tools
+
+
+With nothing set, s3cmd 2.4.0 asks S3 for `STANDARD`. It did that on every put, multipart upload and copy I ran. I recorded it on moto, an S3-compatible test endpoint, not on real S3.
+
+It matters since 29 November 2026, because an S3 general purpose bucket can now default to Intelligent-Tiering, where S3 moves objects between access tiers for you. But a class on the request wins, says AWS's API page: "A storage class that you specify on the write request takes precedence over the bucket default." So you could switch it on and s3cmd would go on asking for Standard.
+
+## What each tool sends
+
+I took the newest releases on 29 December 2026, ran them in pods on EKS and looked at the `x-amz-storage-class` header on each request that creates an object. "None" in the table is what you want if the bucket should decide.
+
+| Tool (pinned) | put 64 KiB | multipart 24 MiB | copy of a Standard object | copy of an Intelligent-Tiering object |
+|---|---|---|---|---|
+| AWS CLI 2.44.9 | none | none | none | none |
+| boto3 1.45.9 | none | none | none | none |
+| AWS SDK for JavaScript v3 3.1198.0 | none | none | none | none |
+| Terraform 1.17.3, hashicorp/aws 6.75.0 | none | (no multipart) | (no copy) | (no copy) |
+| rclone 1.76.1 | none | none | STANDARD | INTELLIGENT_TIERING |
+| s3cmd 2.4.0 | STANDARD | STANDARD | STANDARD | STANDARD |
+
+The copies are of 64 KiB objects, and Terraform only did a put. A second run gave the same table. I also sent one upload with the class set on purpose, and it showed up in the record, so "none" isn't moto missing a header.
+
+These are some of the raw lines, where `-` means no header:
+
+```text
+aws-cp-r1 copy parts=0 - v=0 ok=1
+boto3-cp-r1 copy parts=0 - v=0 ok=1
+s3cmd-put-r1 put parts=0 STANDARD v=1 ok=1
+s3cmd-mpu-r1 mpu parts=2 STANDARD v=1 ok=1
+s3cmd-cpit-r1 copy parts=0 STANDARD v=1 ok=1
+js-mpu-r1 mpu parts=5 - v=0 ok=1
+rclone-cp-r1 copy parts=0 STANDARD v=1 ok=1
+rclone-cpit-r1 copy parts=0 INTELLIGENT_TIERING v=2 ok=1
+tf-put-r1 put parts=0 - v=0 ok=1
+```
+
+
+For s3cmd it's in the code. `storage_class()` returns `'STANDARD'` when your config leaves `storage_class` empty, and both `put` and `cp` send it.
+
+rclone sends nothing on an upload. On a server-side copy it repeats the class of the source object, so copying your old Standard objects into a bucket with the new default still asks for Standard. It gets that class from the endpoint, which here was moto. Like S3's own HeadObject, moto sends no class back for a Standard object.
+
+## Set it in the tool
+
+If you want Intelligent-Tiering whatever the bucket says, ask for it yourself:
+
+```bash
+s3cmd put file s3://my-bucket/key --storage-class=INTELLIGENT_TIERING
+rclone copyto src remote:my-bucket/key --s3-storage-class INTELLIGENT_TIERING
+aws s3 cp file s3://my-bucket/key --storage-class INTELLIGENT_TIERING
+```
+
+In boto3 it's `ExtraArgs={"StorageClass": "INTELLIGENT_TIERING"}`, in the JavaScript SDK `StorageClass`, and in Terraform `storage_class`. I ran all six tools again with their setting on, twice, and 42 of 42 requests asked for `INTELLIGENT_TIERING`.
+
+
+## See it on a boto3 span
+
+If your uploads come from Python and you already use OpenTelemetry, a small handler can put the header on the span:
+
+```python
+import boto3
+from opentelemetry import trace
+from opentelemetry.instrumentation.botocore import BotocoreInstrumentor
+
+BotocoreInstrumentor().instrument()   # plus your usual tracer provider and exporter
+s3 = boto3.client("s3")
+
+def storage_class_on_span(request, **kwargs):
+    value = request.headers.get("x-amz-storage-class", "none")
+    trace.get_current_span().set_attribute("aws.s3.storage_class", value.decode() if isinstance(value, bytes) else str(value))
+
+for op in ("PutObject", "CreateMultipartUpload", "CopyObject"):
+    s3.meta.events.register(f"before-send.s3.{op}", storage_class_on_span)
+```
+
+
+
+```text
+unset-put-r1 trace 5e671189db10 spans=2 aws.s3.storage_class=none moto=none asked=1 matches=1
+unset-mpu-r1 trace a97d3daa3eae spans=6 aws.s3.storage_class=none moto=none asked=1 matches=1
+it-mpu-r1 trace 1a673dff723c spans=6 aws.s3.storage_class=INTELLIGENT_TIERING moto=INTELLIGENT_TIERING asked=1 matches=1
+it-cp-r2 trace dda328c9ec88 spans=3 aws.s3.storage_class=INTELLIGENT_TIERING moto=INTELLIGENT_TIERING asked=1 matches=1
+...
+```
+
+## Run the check
+
+Stop after `./check.sh` if you just want to know what the tools send. It's free and needs Docker, no AWS account. Everything after it builds a small EKS cluster and wants a Splunk token. My whole run took about 20 minutes and $0.07 at AWS list prices, and the two test scripts were 314 s and 246 s of that.
+
+```bash
+git clone https://github.com/Abhimanyu9988/Abhimanyu9988.github.io
+cd Abhimanyu9988.github.io/labs/s3-intelligent-tiering-as-the-bucket-default-which-upload
+./check.sh       # free first: moto and the same tool images in Docker, both modes, both runs
+export SPLUNK_REALM=us1 SPLUNK_ACCESS_TOKEN=... SPLUNK_API_TOKEN=...
+export LAB_NAME=s3-it-lab AWS_REGION=eu-central-1
+terraform init && terraform apply
+./reproduce.sh   # each tool with nothing set, two runs, and a control
+./fix.sh         # each tool's own setting, two runs, then the spans in Splunk APM
+./cleanup.sh && terraform destroy
+```
+
+The scripts and my raw output are in the lab folder.
+
+## What I didn't test
+
+I never turned the default on. The lab account can't do that, and nothing was written to real S3, so I only know what the tools ask for. I didn't see where an object ends up.
+
+I had one version of each tool and no `aws s3 sync` or `rclone sync`. rclone normally sends files up to 200 MiB in one piece, so I lowered that to 8 MiB to get a multipart upload out of it. Bigger copies are missing too: above 8 MiB the AWS CLI and boto3 copy in parts, and the lab didn't record those requests.
+
+I didn't measure cost either. Objects under 128 KB aren't monitored or auto-tiered. Look at your object sizes before you change anything.
+
+

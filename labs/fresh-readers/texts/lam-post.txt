@@ -1,0 +1,21 @@
+null
+
+That's what our Node.js Lambda answered, with HTTP 200. It should have been {"total":42}. Nothing in the log looked wrong either, it only had START, END and REPORT.
+
+We broke it on purpose. The handler is async. It fetches a price from a small price server, doubles it (total: p.price * 2), and never returns any of that.
+
+We asked ChatGPT for the one thing to check first, and it said to check whether the handler actually returns the object. We grepped the handler for return. It didn't have one. An async function without a return resolves to undefined, and here Lambda's answer for that was null.
+
+Then we pasted the handler in and asked for the one fix, which was to add return before fetch:
+
+return fetch("http://prices:8000/price.json")
+
+The rest of the handler stays the same. We ran the same invoke again and got {"total":42}, three times out of three, on both GitHub machines. A second new chat with the same two prompts gave the same fix.
+
+This ran in AWS's own Lambda container image (public.ecr.aws/lambda/nodejs:24, Node.js 24), not in an AWS account. We didn't test API Gateway, other languages or the older callback style, which the Node.js 24 runtime no longer supports.
+
+Prompt 1:
+My Node.js Lambda should answer { total: 42 }. It answers null. The log shows no error, only START, END and REPORT. What is the one thing I should check first to find out why?
+
+Prompt 2, same chat:
+I checked. There is no return in it. The handler: [we pasted the handler here, the whole prompt is in the lab link] Give me the one fix.
