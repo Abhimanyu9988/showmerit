@@ -1,0 +1,27 @@
+AccessDenied: Request has expired
+
+That's curl, 70 seconds after we made a presigned S3 link that had opened fine. We'd set it to 60 seconds on purpose (ExpiresIn=60, in Python). The link lives on an S3-compatible server, Versity S3 Gateway, on a GitHub machine, so not in an AWS account. Real Amazon S3 gave the same error for an expired link.
+
+We asked Gemma 4 E2B, a small free model on the same machine, what to run first. It said curl the link again, with -v. Fair enough, but there were no quotes around the link, so bash cut it at the first & and we got a different error:
+
+AuthorizationQueryParametersError
+
+Put the link in quotes and it's Request has expired again, and this time you also see the 60 and when it ran out:
+
+curl -i "[the link]"
+
+You can't stretch the old link. We changed 60 to 3600 in it by hand and got SignatureDoesNotMatch, the time is part of what was signed. So you make a new one, and Gemma's line for that works:
+
+url = s3.generate_presigned_url("get_object", Params={"Bucket": "reports", "Key": "report.txt"}, ExpiresIn=3600)
+
+75 seconds later the new link still opened. We did not wait the whole hour.
+
+That was one chat of eight. Six left the quotes out, one had them, one went for an aws command instead, and every one of them got to ExpiresIn=3600.
+
+If you make links with temporary credentials, AWS says they end when those do, even if you asked for longer. We didn't test that one. And anyone with the link can use it until it ends, so don't make it longer than you need.
+
+Prompt 1:
+This S3 link worked a minute ago. Now curl says: AccessDenied: Request has expired. The link: [the link] What is the one command I should run first to find out why?
+
+Prompt 2, same chat:
+I ran it. It says: [the output] I make the link in Python with this line: url = s3.generate_presigned_url("get_object", Params={"Bucket": "reports", "Key": "report.txt"}, ExpiresIn=60) I want the link to work for one hour. Give me the one line to use instead.

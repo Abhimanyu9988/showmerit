@@ -1,8 +1,0 @@
-Lambda answers null, no error, and it's supposed to say forty-two.
-That's on us, we broke it on purpose to see what ChatGPT checks first.
-It goes, check whether your Lambda handler actually returns the object.
-Test one. We look for a return, and there really isn't one.
-It starts the fetch, it just never hands the result back.
-We showed ChatGPT the code, and the fix turns out to be the word return in front of fetch.
-Test two. We put that in, and there's our forty-two.
-With a null like this, look for a return on your fetch.

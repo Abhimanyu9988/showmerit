@@ -1,0 +1,8 @@
+Request has expired. This S3 link worked a minute ago.
+We made it for sixty seconds on purpose, then asked a small free model about it.
+Test one. Its curl command gives a completely different error.
+It had no quotes, so the shell cut the link at the first and sign.
+The old link can't be brought back, quotes or not.
+We asked for an hour, and its new line says thirty-six hundred seconds.
+Test two. We waited more than a minute, and the new link still opens.
+If yours expired, generate a new one, and put it in quotes.
