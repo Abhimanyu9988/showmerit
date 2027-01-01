@@ -837,6 +837,7 @@ def labs_page(profile, labs, articles, findings):
 
 
 NEWS_PATH = "/news/"
+LAZY = ' loading="lazy"'
 EMPLOYER = ("Cisco", "Splunk")          # a story about them says so (Abhi works there)
 EMPLOYER_LINE = "I work at Splunk, part of Cisco. Views are my own."
 
@@ -853,24 +854,32 @@ def load_news():
                 raise SystemExit(f"{file.name}: a story needs company, title, what, why, source and an https url: {x.get('title')}")
             if bool(x.get("tested")) != bool(x.get("run")) or (x.get("run") and not LAB_RUN.fullmatch(x["run"])):
                 raise SystemExit(f"{file.name}: tested needs its run, and a run needs what was tested: {x['title']}")
+            if bool(x.get("image")) != bool(x.get("image_from")) or (x.get("image") and not (ROOT / "static" / x["image"].lstrip("/")).is_file()):
+                raise SystemExit(f"{file.name}: a picture needs its file in static/news and image_from, the site it shows: {x['title']}")
         days.append(day)
     return days
 
 
-def news_story(x):
-    dated = f", {full(x['source_date'])}" if x.get("source_date") else ""
+def news_story(x, lead=False):
+    """One story as a news card: picture of the maker's own page, headline, what happened, what to do, official source."""
+    dated = f' <span>{full(x["source_date"])}</span>' if x.get("source_date") else ""
     test = (f'<p class="proof">Tested by us. {e(x["tested"])} <a href="{e(x["run"])}">See the run</a></p>' if x.get("run")
             else '<p class="proof">Not tested by us.</p>')
     note = f"<p><small>{EMPLOYER_LINE}</small></p>" if x["company"] in EMPLOYER else ""
-    return (f'<article class="news-story"><p class="news-who">{e(x["company"])}</p><h3>{e(x["title"])}</h3><p>{e(x["what"])}</p>'
-            f'<p><strong>For you:</strong> {e(x["why"])}</p><p>Source: <a href="{e(x["url"])}">{e(x["source"])}</a>{dated}</p>{test}{note}</article>')
+    url = e(x["url"])
+    inside = (f'<img src="{e(x["image"])}" width="1000" height="525" alt="{e(x["company"])}: screenshot of {e(x["image_from"])}"{"" if lead else LAZY}>'
+              if x.get("image") else f'<span class="news-name">{e(x["company"])}</span>')
+    credit = f'<p class="news-credit">Picture: {e(x["image_from"])}</p>' if x.get("image") else ""
+    return (f'<article class="news-story{" news-top" if lead else ""}"><div class="news-pic"><a class="pic" href="{url}" tabindex="-1" aria-hidden="true">{inside}</a>{credit}</div>'
+            f'<div class="news-text"><p class="news-who">{e(x["company"])}{dated}</p><h3><a href="{url}">{e(x["title"])}</a></h3><p>{e(x["what"])}</p>'
+            f'<p><strong>For you:</strong> {e(x["why"])}</p><p class="news-source">Official source: <a href="{url}">{e(x["source"])}</a></p>{test}{note}</div></article>')
 
 
 def news_page(days):
-    parts = "".join(f'<section class="wrap found-list" id="{d["date"]}"><h2>{full(d["date"])} ({len(d["stories"])})</h2>'
-                    f'{"".join(news_story(x) for x in d["stories"])}</section>' for d in days)
+    parts = "".join(f'<section class="wrap news-day" id="{d["date"]}"><h2>{full(d["date"])} ({len(d["stories"])})</h2><div class="news-grid">'
+                    f'{"".join(news_story(x, i == 0) for i, x in enumerate(d["stories"]))}</div></section>' for d in days)
     content = f"""<main><section class="person wrap"><h1>News</h1>
-<p>AI, cloud and the tools we work with. Every story links the maker's own page, and says if we tested it.</p></section>
+<p>The few AI, cloud and Linux stories worth your time, each linking the maker's own page.</p></section>
 {parts}</main>"""
     return page("AI and cloud news, from the makers' own pages | ShowMerit",
                 "Short daily news on AI, AWS, Kubernetes and OpenTelemetry, with the maker's own page for every story and our test where we ran one.", NEWS_PATH, content)
