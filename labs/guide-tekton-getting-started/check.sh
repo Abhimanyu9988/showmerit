@@ -14,7 +14,8 @@
 # guide: reading versions; a 300 s cap per command; stopping the --watch once both pods are 1/1 (the page's Ctrl+C);
 # a second look at the TaskRun after it finished (the page shows it finished at once); for tkn, the PPA block the page
 # gives for the latest Ubuntu, and only if that leaves no tkn, the .deb block with the Latest release's amd64 .deb
-# put in for LINK-TO-THE-PACKAGE; reading what is on the cluster. No cloud, no secrets.
+# put in for LINK-TO-THE-PACKAGE (the one named _Linux-64bit.deb); if the PPA block leaves no tkn, a look at why
+# (ppa-diagnosis.txt, not a guide step); reading what is on the cluster. No cloud, no secrets.
 set -uo pipefail
 cd "$(dirname "$0")"; HERE=$PWD
 OUT=${OUT:-evidence/local}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
@@ -95,11 +96,27 @@ echo; echo "[ours] the runner is $PRETTY_NAME: the page's PPA block for the late
 run c2; CRC=$RC
 note c2 "$CRC" 'tkn installed from the TektonCD CLI PPA' "exit $CRC; tkn: $(command -v tkn || echo none); $(grep -iE 'err|not have a Release|404|Unable to locate|Setting up' "$OUT/c2.txt" | head -4 | one)"
 if ! command -v tkn >/dev/null; then
+  # [ours] why the PPA block stopped: is it the runner (no /root/.gnupg) or the block itself? Read-only looks first,
+  # then the block's gpg and last lines once more after creating /root/.gnupg. Nothing here counts as a guide step.
+  { echo "## [ours] PPA diagnosis"
+    echo "--- /root/.gnupg before: $(sudo ls -ld /root/.gnupg 2>&1)"
+    echo "--- sudo HOME: $(sudo sh -c 'echo $HOME') ; sudo: $(sudo --version 2>&1 | head -1)"
+    echo "--- keyring file: $(sudo file /etc/apt/keyrings/tektoncd.gpg 2>&1) ; $(sudo stat -c '%a %U:%G %s bytes' /etc/apt/keyrings/tektoncd.gpg 2>&1)"
+    echo "--- series the PPA serves:"; curl -s -m 20 http://ppa.launchpad.net/tektoncd/cli/ubuntu/dists/ | grep -o 'href="[a-z]*/"' | tr '\n' ' '; echo
+    echo "--- the gpg line again, after sudo mkdir -m 700 -p /root/.gnupg:"
+    sudo mkdir -m 700 -p /root/.gnupg
+    grep '^sudo gpg' "$CMDS/c2.sh" > "$CMDS/c2gpg.sh"; cat "$CMDS/c2gpg.sh"; bash "$CMDS/c2gpg.sh" 2>&1; echo "[exit $?]"
+    echo "--- keyring file now: $(sudo file /etc/apt/keyrings/tektoncd.gpg 2>&1) ; $(sudo stat -c '%a %U:%G %s bytes' /etc/apt/keyrings/tektoncd.gpg 2>&1)"
+    echo "--- the block's last line again:"; tail -1 "$CMDS/c2.sh"; timeout 300 bash -c "$(tail -1 "$CMDS/c2.sh")" 2>&1 | grep -vE '^(Get|Hit):|^$|stable CLI'; echo "[exit ${PIPESTATUS[0]}]"
+    echo "--- tkn now: $(command -v tkn || echo none) $(tkn version 2>&1 | head -1)"
+  } > "$OUT/ppa-diagnosis.txt" 2>&1; cat "$OUT/ppa-diagnosis.txt"
+fi
+if ! command -v tkn >/dev/null; then
   echo "[ours] no tkn from the PPA; the .deb block, with the Latest release's amd64 .deb for LINK-TO-THE-PACKAGE"
-  sudo rm -f /etc/apt/sources.list.d/tektoncd-ubuntu-cli.list   # [ours] so the PPA line doesn't stay on the runner
+  sudo rm -f /etc/apt/sources.list.d/tektoncd-ubuntu-cli.list /etc/apt/keyrings/tektoncd.gpg   # [ours] so the PPA line doesn't stay on the runner
   AUTH=(); [ -n "${GITHUB_TOKEN:-}" ] && AUTH=(-H "Authorization: Bearer $GITHUB_TOKEN")
   curl -sSf "${AUTH[@]}" https://api.github.com/repos/tektoncd/cli/releases/latest > "$OUT/tkn-release-latest.json" || echo "release lookup failed"
-  DEB=$(python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); print(r["tag_name"], r["published_at"], file=sys.stderr); print(next(a["browser_download_url"] for a in r["assets"] if a["name"].endswith(".deb") and ("amd64" in a["name"] or "x86_64" in a["name"])))' "$OUT/tkn-release-latest.json" 2>>"$OUT/versions.txt")
+  DEB=$(python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); print(r["tag_name"], r["published_at"], file=sys.stderr); print(next(a["browser_download_url"] for a in r["assets"] if a["name"].endswith("_Linux-64bit.deb")))' "$OUT/tkn-release-latest.json" 2>>"$OUT/versions.txt")
   echo "[ours] LINK-TO-THE-PACKAGE = $DEB; PACKAGE-NAME = $(basename "$DEB")"
   sed -e "s#LINK-TO-THE-PACKAGE#$DEB#" -e "s#PACKAGE-NAME#$(basename "$DEB")#" "$CMDS/c1.sh" > "$CMDS/c1f.sh"
   run c1f; note c1f "$RC" 'tkn installed from the .deb on the Releases page' "exit $RC; tkn: $(command -v tkn || echo none); $(tail -2 "$OUT/c1f.txt" | one)"
