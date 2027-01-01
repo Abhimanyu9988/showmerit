@@ -1,0 +1,322 @@
+{
+"question": "How long should I boil an egg?",
+"answer": "For a large egg, start timing once the water is boiling:\n\n- **6–7 minutes:** soft, runny yolk  \n- **8–9 minutes:** jammy, partly set yolk  \n- **10–12 minutes:** fully set yolk  \n\nTransfer it to an ice bath or cold water afterward to stop the cooking and make it easier to peel.",
+"pieces": [
+[
+0.299,
+"For"
+],
+[
+0.299,
+" a"
+],
+[
+0.415,
+" large"
+],
+[
+0.415,
+" egg"
+],
+[
+0.415,
+","
+],
+[
+0.415,
+" start"
+],
+[
+0.415,
+" timing"
+],
+[
+0.415,
+" once"
+],
+[
+0.415,
+" the"
+],
+[
+0.415,
+" water"
+],
+[
+0.415,
+" is"
+],
+[
+0.415,
+" boiling"
+],
+[
+0.415,
+":\n\n"
+],
+[
+0.415,
+"-"
+],
+[
+0.415,
+" **"
+],
+[
+0.415,
+"6"
+],
+[
+0.503,
+"–"
+],
+[
+0.503,
+"7"
+],
+[
+0.503,
+" minutes"
+],
+[
+0.503,
+":**"
+],
+[
+0.503,
+" soft"
+],
+[
+0.503,
+","
+],
+[
+0.503,
+" run"
+],
+[
+0.503,
+"ny"
+],
+[
+0.503,
+" yol"
+],
+[
+0.503,
+"k"
+],
+[
+0.503,
+"  \n"
+],
+[
+0.503,
+"-"
+],
+[
+0.503,
+" **"
+],
+[
+0.503,
+"8"
+],
+[
+0.503,
+"–"
+],
+[
+0.503,
+"9"
+],
+[
+0.503,
+" minutes"
+],
+[
+0.503,
+":**"
+],
+[
+0.503,
+" jam"
+],
+[
+0.503,
+"my"
+],
+[
+0.522,
+","
+],
+[
+0.522,
+" partly"
+],
+[
+0.613,
+" set"
+],
+[
+0.613,
+" yol"
+],
+[
+0.613,
+"k"
+],
+[
+0.613,
+"  \n"
+],
+[
+0.613,
+"-"
+],
+[
+0.613,
+" **"
+],
+[
+0.613,
+"10"
+],
+[
+0.613,
+"–"
+],
+[
+0.613,
+"12"
+],
+[
+0.613,
+" minutes"
+],
+[
+0.613,
+":**"
+],
+[
+0.613,
+" fully"
+],
+[
+0.613,
+" set"
+],
+[
+0.613,
+" yol"
+],
+[
+0.613,
+"k"
+],
+[
+0.613,
+"  \n\n"
+],
+[
+0.613,
+"Transfer"
+],
+[
+0.613,
+" it"
+],
+[
+0.613,
+" to"
+],
+[
+0.613,
+" an"
+],
+[
+0.7,
+" ice"
+],
+[
+0.7,
+" bath"
+],
+[
+0.7,
+" or"
+],
+[
+0.7,
+" cold"
+],
+[
+0.7,
+" water"
+],
+[
+0.7,
+" afterward"
+],
+[
+0.701,
+" to"
+],
+[
+0.701,
+" stop"
+],
+[
+0.701,
+" the"
+],
+[
+0.701,
+" cooking"
+],
+[
+0.701,
+" and"
+],
+[
+0.701,
+" make"
+],
+[
+0.701,
+" it"
+],
+[
+0.701,
+" easier"
+],
+[
+0.701,
+" to"
+],
+[
+0.701,
+" peel"
+],
+[
+0.701,
+"."
+]
+],
+"usage": {
+"input_tokens": 14,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 79,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 93
+}
+}

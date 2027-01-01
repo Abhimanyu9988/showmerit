@@ -1,0 +1,394 @@
+{
+"question": "Explain inflation to me like I'm ten.",
+"answer": "Inflation means that, over time, many things cost more than they used to. If a snack cost $1 last year and costs $1.10 now, your dollar buys a little less of that snack.\n\nPrices can rise when lots of people want to buy things, when it costs more to make or deliver them, or when there’s more money being spent overall. Some prices rise faster than others, and not every price goes up at the same time.",
+"pieces": [
+[
+0.355,
+"Infl"
+],
+[
+0.355,
+"ation"
+],
+[
+0.457,
+" means"
+],
+[
+0.457,
+" that"
+],
+[
+0.457,
+","
+],
+[
+0.457,
+" over"
+],
+[
+0.457,
+" time"
+],
+[
+0.457,
+","
+],
+[
+0.457,
+" many"
+],
+[
+0.457,
+" things"
+],
+[
+0.457,
+" cost"
+],
+[
+0.457,
+" more"
+],
+[
+0.457,
+" than"
+],
+[
+0.457,
+" they"
+],
+[
+0.457,
+" used"
+],
+[
+0.457,
+" to"
+],
+[
+0.457,
+"."
+],
+[
+0.457,
+" If"
+],
+[
+0.457,
+" a"
+],
+[
+0.565,
+" snack"
+],
+[
+0.565,
+" cost"
+],
+[
+0.565,
+" $"
+],
+[
+0.565,
+"1"
+],
+[
+0.565,
+" last"
+],
+[
+0.565,
+" year"
+],
+[
+0.565,
+" and"
+],
+[
+0.565,
+" costs"
+],
+[
+0.565,
+" $"
+],
+[
+0.565,
+"1"
+],
+[
+0.565,
+"."
+],
+[
+0.565,
+"10"
+],
+[
+0.689,
+" now"
+],
+[
+0.689,
+","
+],
+[
+0.689,
+" your"
+],
+[
+0.689,
+" dollar"
+],
+[
+0.689,
+" buys"
+],
+[
+0.689,
+" a"
+],
+[
+0.689,
+" little"
+],
+[
+0.689,
+" less"
+],
+[
+0.689,
+" of"
+],
+[
+0.689,
+" that"
+],
+[
+0.689,
+" snack"
+],
+[
+0.689,
+".\n\n"
+],
+[
+0.689,
+"Prices"
+],
+[
+0.689,
+" can"
+],
+[
+0.689,
+" rise"
+],
+[
+0.689,
+" when"
+],
+[
+0.689,
+" lots"
+],
+[
+0.689,
+" of"
+],
+[
+0.689,
+" people"
+],
+[
+0.788,
+" want"
+],
+[
+0.788,
+" to"
+],
+[
+0.788,
+" buy"
+],
+[
+0.788,
+" things"
+],
+[
+0.788,
+","
+],
+[
+0.788,
+" when"
+],
+[
+0.788,
+" it"
+],
+[
+0.788,
+" costs"
+],
+[
+0.788,
+" more"
+],
+[
+0.788,
+" to"
+],
+[
+0.788,
+" make"
+],
+[
+0.788,
+" or"
+],
+[
+0.788,
+" deliver"
+],
+[
+0.788,
+" them"
+],
+[
+0.788,
+","
+],
+[
+0.788,
+" or"
+],
+[
+0.788,
+" when"
+],
+[
+0.788,
+" there"
+],
+[
+0.788,
+"’s"
+],
+[
+0.788,
+" more"
+],
+[
+0.8,
+" money"
+],
+[
+0.8,
+" being"
+],
+[
+0.895,
+" spent"
+],
+[
+0.895,
+" overall"
+],
+[
+0.895,
+"."
+],
+[
+0.895,
+" Some"
+],
+[
+0.895,
+" prices"
+],
+[
+0.895,
+" rise"
+],
+[
+0.895,
+" faster"
+],
+[
+0.895,
+" than"
+],
+[
+0.895,
+" others"
+],
+[
+0.895,
+","
+],
+[
+0.895,
+" and"
+],
+[
+0.895,
+" not"
+],
+[
+0.895,
+" every"
+],
+[
+0.895,
+" price"
+],
+[
+0.895,
+" goes"
+],
+[
+0.895,
+" up"
+],
+[
+0.895,
+" at"
+],
+[
+0.895,
+" the"
+],
+[
+0.895,
+" same"
+],
+[
+0.895,
+" time"
+],
+[
+0.895,
+"."
+]
+],
+"usage": {
+"input_tokens": 505,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 97,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 602
+}
+}

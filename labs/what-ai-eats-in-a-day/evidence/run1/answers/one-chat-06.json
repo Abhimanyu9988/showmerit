@@ -1,0 +1,322 @@
+{
+"question": "Explain inflation to me like I'm ten.",
+"answer": "Inflation is when prices generally go up over time, so the same amount of money buys less than it used to.\n\nImagine you have $5 and your favorite snack costs $1—you can buy five. If the price rises to $1.25, your $5 only buys four. That’s inflation: money hasn’t disappeared, but it doesn’t stretch as far.",
+"pieces": [
+[
+0.517,
+"Infl"
+],
+[
+0.517,
+"ation"
+],
+[
+0.517,
+" is"
+],
+[
+0.517,
+" when"
+],
+[
+0.517,
+" prices"
+],
+[
+0.517,
+" generally"
+],
+[
+0.517,
+" go"
+],
+[
+0.517,
+" up"
+],
+[
+0.517,
+" over"
+],
+[
+0.518,
+" time"
+],
+[
+0.518,
+","
+],
+[
+0.518,
+" so"
+],
+[
+0.518,
+" the"
+],
+[
+0.518,
+" same"
+],
+[
+0.518,
+" amount"
+],
+[
+0.518,
+" of"
+],
+[
+0.518,
+" money"
+],
+[
+0.518,
+" buys"
+],
+[
+0.518,
+" less"
+],
+[
+0.518,
+" than"
+],
+[
+0.518,
+" it"
+],
+[
+0.518,
+" used"
+],
+[
+0.619,
+" to"
+],
+[
+0.619,
+".\n\n"
+],
+[
+0.619,
+"Imagine"
+],
+[
+0.619,
+" you"
+],
+[
+0.619,
+" have"
+],
+[
+0.619,
+" $"
+],
+[
+0.619,
+"5"
+],
+[
+0.619,
+" and"
+],
+[
+0.619,
+" your"
+],
+[
+0.619,
+" favorite"
+],
+[
+0.619,
+" snack"
+],
+[
+0.619,
+" costs"
+],
+[
+0.619,
+" $"
+],
+[
+0.619,
+"1"
+],
+[
+0.729,
+"—you"
+],
+[
+0.729,
+" can"
+],
+[
+0.729,
+" buy"
+],
+[
+0.729,
+" five"
+],
+[
+0.729,
+"."
+],
+[
+0.73,
+" If"
+],
+[
+0.73,
+" the"
+],
+[
+0.73,
+" price"
+],
+[
+0.73,
+" rises"
+],
+[
+0.73,
+" to"
+],
+[
+0.73,
+" $"
+],
+[
+0.73,
+"1"
+],
+[
+0.73,
+"."
+],
+[
+0.73,
+"25"
+],
+[
+0.73,
+","
+],
+[
+0.73,
+" your"
+],
+[
+0.863,
+" $"
+],
+[
+0.863,
+"5"
+],
+[
+0.863,
+" only"
+],
+[
+0.863,
+" buys"
+],
+[
+0.863,
+" four"
+],
+[
+0.863,
+"."
+],
+[
+0.863,
+" That"
+],
+[
+0.863,
+"’s"
+],
+[
+0.863,
+" inflation"
+],
+[
+0.863,
+":"
+],
+[
+0.863,
+" money"
+],
+[
+0.863,
+" hasn"
+],
+[
+0.863,
+"’t"
+],
+[
+0.863,
+" disappeared"
+],
+[
+0.935,
+","
+],
+[
+0.935,
+" but"
+],
+[
+0.935,
+" it"
+],
+[
+0.935,
+" doesn"
+],
+[
+0.935,
+"’t"
+],
+[
+0.935,
+" stretch"
+],
+[
+0.935,
+" as"
+],
+[
+0.935,
+" far"
+],
+[
+0.935,
+"."
+]
+],
+"usage": {
+"input_tokens": 541,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 79,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 620
+}
+}

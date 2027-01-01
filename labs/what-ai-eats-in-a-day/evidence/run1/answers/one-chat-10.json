@@ -1,0 +1,354 @@
+{
+"question": "Tell me a short bedtime story about a fox.",
+"answer": "When the moon rose, a little fox named Fern padded through the quiet forest, looking for a place to sleep.\n\nShe found a soft bed of moss beneath an old oak. Before curling up, Fern watched fireflies drift between the trees like tiny stars.\n\n“Goodnight, forest,” she whispered.\n\nThe leaves rustled softly, and the moon shone down as Fern closed her eyes and dreamed of warm sunshine.",
+"pieces": [
+[
+0.351,
+"When"
+],
+[
+0.454,
+" the"
+],
+[
+0.454,
+" moon"
+],
+[
+0.454,
+" rose"
+],
+[
+0.454,
+","
+],
+[
+0.454,
+" a"
+],
+[
+0.454,
+" little"
+],
+[
+0.454,
+" fox"
+],
+[
+0.454,
+" named"
+],
+[
+0.454,
+" Fern"
+],
+[
+0.454,
+" padded"
+],
+[
+0.454,
+" through"
+],
+[
+0.454,
+" the"
+],
+[
+0.454,
+" quiet"
+],
+[
+0.454,
+" forest"
+],
+[
+0.454,
+","
+],
+[
+0.454,
+" looking"
+],
+[
+0.454,
+" for"
+],
+[
+0.454,
+" a"
+],
+[
+0.454,
+" place"
+],
+[
+0.567,
+" to"
+],
+[
+0.567,
+" sleep"
+],
+[
+0.567,
+".\n\n"
+],
+[
+0.567,
+"She"
+],
+[
+0.567,
+" found"
+],
+[
+0.567,
+" a"
+],
+[
+0.567,
+" soft"
+],
+[
+0.567,
+" bed"
+],
+[
+0.567,
+" of"
+],
+[
+0.567,
+" moss"
+],
+[
+0.567,
+" beneath"
+],
+[
+0.567,
+" an"
+],
+[
+0.676,
+" old"
+],
+[
+0.676,
+" oak"
+],
+[
+0.676,
+"."
+],
+[
+0.676,
+" Before"
+],
+[
+0.676,
+" curling"
+],
+[
+0.676,
+" up"
+],
+[
+0.676,
+","
+],
+[
+0.676,
+" Fern"
+],
+[
+0.676,
+" watched"
+],
+[
+0.794,
+" fire"
+],
+[
+0.795,
+"flies"
+],
+[
+0.795,
+" drift"
+],
+[
+0.795,
+" between"
+],
+[
+0.795,
+" the"
+],
+[
+0.795,
+" trees"
+],
+[
+0.795,
+" like"
+],
+[
+0.795,
+" tiny"
+],
+[
+0.795,
+" stars"
+],
+[
+0.795,
+".\n\n"
+],
+[
+0.795,
+"“"
+],
+[
+0.795,
+"Good"
+],
+[
+0.795,
+"night"
+],
+[
+0.914,
+","
+],
+[
+0.914,
+" forest"
+],
+[
+0.914,
+",”"
+],
+[
+0.914,
+" she"
+],
+[
+0.914,
+" whispered"
+],
+[
+0.914,
+".\n\n"
+],
+[
+0.914,
+"The"
+],
+[
+0.914,
+" leaves"
+],
+[
+0.914,
+" rust"
+],
+[
+0.914,
+"led"
+],
+[
+0.914,
+" softly"
+],
+[
+0.914,
+","
+],
+[
+0.914,
+" and"
+],
+[
+1.032,
+" the"
+],
+[
+1.032,
+" moon"
+],
+[
+1.032,
+" sh"
+],
+[
+1.032,
+"one"
+],
+[
+1.032,
+" down"
+],
+[
+1.032,
+" as"
+],
+[
+1.032,
+" Fern"
+],
+[
+1.032,
+" closed"
+],
+[
+1.032,
+" her"
+],
+[
+1.033,
+" eyes"
+],
+[
+1.033,
+" and"
+],
+[
+1.033,
+" dreamed"
+],
+[
+1.033,
+" of"
+],
+[
+1.078,
+" warm"
+],
+[
+1.078,
+" sunshine"
+],
+[
+1.078,
+"."
+]
+],
+"usage": {
+"input_tokens": 1319,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 1316,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 1316,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 87,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 1406
+}
+}

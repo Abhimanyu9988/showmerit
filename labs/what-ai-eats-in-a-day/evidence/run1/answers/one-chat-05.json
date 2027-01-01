@@ -1,0 +1,422 @@
+{
+"question": "What's a good gift for my dad? He likes gardening.",
+"answer": "A quality pair of **bypass pruning shears** is a useful gift for many gardeners—especially if you choose a comfortable, durable pair that fits his hand.\n\nOther good options:\n- A gardening kneeler or cushioned seat\n- A sturdy pair of gardening gloves\n- A seed or plant subscription\n- A gift card to his favorite nursery\n- A personalized plant marker or garden journal\n\nIf you know what he grows, a plant or tool suited to that can make it more personal.",
+"pieces": [
+[
+0.414,
+"A"
+],
+[
+0.414,
+" quality"
+],
+[
+0.451,
+" pair"
+],
+[
+0.451,
+" of"
+],
+[
+0.451,
+" **"
+],
+[
+0.451,
+"b"
+],
+[
+0.451,
+"ypass"
+],
+[
+0.451,
+" pruning"
+],
+[
+0.451,
+" she"
+],
+[
+0.451,
+"ars"
+],
+[
+0.451,
+"**"
+],
+[
+0.451,
+" is"
+],
+[
+0.451,
+" a"
+],
+[
+0.451,
+" useful"
+],
+[
+0.451,
+" gift"
+],
+[
+0.451,
+" for"
+],
+[
+0.451,
+" many"
+],
+[
+0.451,
+" gardeners"
+],
+[
+0.451,
+"—"
+],
+[
+0.451,
+"especially"
+],
+[
+0.451,
+" if"
+],
+[
+0.451,
+" you"
+],
+[
+0.517,
+" choose"
+],
+[
+0.517,
+" a"
+],
+[
+0.517,
+" comfortable"
+],
+[
+0.517,
+","
+],
+[
+0.627,
+" durable"
+],
+[
+0.627,
+" pair"
+],
+[
+0.627,
+" that"
+],
+[
+0.627,
+" fits"
+],
+[
+0.627,
+" his"
+],
+[
+0.627,
+" hand"
+],
+[
+0.627,
+".\n\n"
+],
+[
+0.627,
+"Other"
+],
+[
+0.627,
+" good"
+],
+[
+0.627,
+" options"
+],
+[
+0.627,
+":\n"
+],
+[
+0.627,
+"-"
+],
+[
+0.744,
+" A"
+],
+[
+0.744,
+" gardening"
+],
+[
+0.744,
+" kne"
+],
+[
+0.744,
+"eler"
+],
+[
+0.744,
+" or"
+],
+[
+0.745,
+" cush"
+],
+[
+0.745,
+"ioned"
+],
+[
+0.745,
+" seat"
+],
+[
+0.845,
+"\n"
+],
+[
+0.845,
+"-"
+],
+[
+0.845,
+" A"
+],
+[
+0.845,
+" sturdy"
+],
+[
+0.845,
+" pair"
+],
+[
+0.845,
+" of"
+],
+[
+0.845,
+" gardening"
+],
+[
+0.845,
+" gloves"
+],
+[
+0.845,
+"\n"
+],
+[
+0.845,
+"-"
+],
+[
+0.845,
+" A"
+],
+[
+0.846,
+" seed"
+],
+[
+0.846,
+" or"
+],
+[
+0.846,
+" plant"
+],
+[
+0.95,
+" subscription"
+],
+[
+0.95,
+"\n"
+],
+[
+0.95,
+"-"
+],
+[
+0.95,
+" A"
+],
+[
+0.95,
+" gift"
+],
+[
+0.95,
+" card"
+],
+[
+0.95,
+" to"
+],
+[
+0.95,
+" his"
+],
+[
+1.058,
+" favorite"
+],
+[
+1.058,
+" nursery"
+],
+[
+1.058,
+"\n"
+],
+[
+1.058,
+"-"
+],
+[
+1.058,
+" A"
+],
+[
+1.058,
+" personalized"
+],
+[
+1.058,
+" plant"
+],
+[
+1.058,
+" marker"
+],
+[
+1.058,
+" or"
+],
+[
+1.058,
+" garden"
+],
+[
+1.058,
+" journal"
+],
+[
+1.167,
+"\n\n"
+],
+[
+1.167,
+"If"
+],
+[
+1.167,
+" you"
+],
+[
+1.167,
+" know"
+],
+[
+1.167,
+" what"
+],
+[
+1.167,
+" he"
+],
+[
+1.167,
+" grows"
+],
+[
+1.167,
+","
+],
+[
+1.167,
+" a"
+],
+[
+1.167,
+" plant"
+],
+[
+1.167,
+" or"
+],
+[
+1.167,
+" tool"
+],
+[
+1.167,
+" suited"
+],
+[
+1.167,
+" to"
+],
+[
+1.167,
+" that"
+],
+[
+1.167,
+" can"
+],
+[
+1.167,
+" make"
+],
+[
+1.167,
+" it"
+],
+[
+1.181,
+" more"
+],
+[
+1.181,
+" personal"
+],
+[
+1.181,
+"."
+]
+],
+"usage": {
+"input_tokens": 423,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 104,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 527
+}
+}

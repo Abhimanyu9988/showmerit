@@ -1,0 +1,558 @@
+{
+"question": "How do I get a coffee stain out of a white shirt?",
+"answer": "1. **Blot** the stain with a clean cloth—don’t rub.\n2. **Rinse from the back** of the fabric with cool water.\n3. Rub in a little liquid laundry detergent, then let it sit for **5–10 minutes**.\n4. Wash according to the care label, using the warmest water the shirt allows.\n5. Check the stain before drying. If it’s still there, repeat—**dryer heat can set it**.\n\nFor a stubborn stain, soak the shirt in an oxygen-bleach product if the care label permits. Test any treatment on a hidden spot first, and don’t mix cleaning products.",
+"pieces": [
+[
+0.356,
+"1"
+],
+[
+0.456,
+"."
+],
+[
+0.456,
+" **"
+],
+[
+0.456,
+"Bl"
+],
+[
+0.456,
+"ot"
+],
+[
+0.456,
+"**"
+],
+[
+0.456,
+" the"
+],
+[
+0.456,
+" stain"
+],
+[
+0.456,
+" with"
+],
+[
+0.456,
+" a"
+],
+[
+0.456,
+" clean"
+],
+[
+0.456,
+" cloth"
+],
+[
+0.456,
+"—"
+],
+[
+0.456,
+"don"
+],
+[
+0.456,
+"’t"
+],
+[
+0.456,
+" rub"
+],
+[
+0.456,
+".\n"
+],
+[
+0.456,
+"2"
+],
+[
+0.456,
+"."
+],
+[
+0.456,
+" **"
+],
+[
+0.456,
+"R"
+],
+[
+0.573,
+"inse"
+],
+[
+0.574,
+" from"
+],
+[
+0.574,
+" the"
+],
+[
+0.574,
+" back"
+],
+[
+0.574,
+"**"
+],
+[
+0.574,
+" of"
+],
+[
+0.574,
+" the"
+],
+[
+0.574,
+" fabric"
+],
+[
+0.574,
+" with"
+],
+[
+0.574,
+" cool"
+],
+[
+0.574,
+" water"
+],
+[
+0.574,
+".\n"
+],
+[
+0.574,
+"3"
+],
+[
+0.574,
+"."
+],
+[
+0.574,
+" Rub"
+],
+[
+0.574,
+" in"
+],
+[
+0.684,
+" a"
+],
+[
+0.684,
+" little"
+],
+[
+0.685,
+" liquid"
+],
+[
+0.685,
+" laundry"
+],
+[
+0.685,
+" detergent"
+],
+[
+0.685,
+","
+],
+[
+0.685,
+" then"
+],
+[
+0.685,
+" let"
+],
+[
+0.685,
+" it"
+],
+[
+0.685,
+" sit"
+],
+[
+0.685,
+" for"
+],
+[
+0.685,
+" **"
+],
+[
+0.685,
+"5"
+],
+[
+0.685,
+"–"
+],
+[
+0.685,
+"10"
+],
+[
+0.685,
+" minutes"
+],
+[
+0.685,
+"**"
+],
+[
+0.685,
+".\n"
+],
+[
+0.685,
+"4"
+],
+[
+0.685,
+"."
+],
+[
+0.812,
+" Wash"
+],
+[
+0.812,
+" according"
+],
+[
+0.812,
+" to"
+],
+[
+0.812,
+" the"
+],
+[
+0.812,
+" care"
+],
+[
+0.813,
+" label"
+],
+[
+0.813,
+","
+],
+[
+0.813,
+" using"
+],
+[
+0.813,
+" the"
+],
+[
+0.813,
+" warm"
+],
+[
+0.813,
+"est"
+],
+[
+0.813,
+" water"
+],
+[
+0.813,
+" the"
+],
+[
+0.813,
+" shirt"
+],
+[
+0.813,
+" allows"
+],
+[
+0.915,
+".\n"
+],
+[
+0.915,
+"5"
+],
+[
+0.915,
+"."
+],
+[
+0.915,
+" Check"
+],
+[
+0.915,
+" the"
+],
+[
+0.915,
+" stain"
+],
+[
+0.915,
+" before"
+],
+[
+0.915,
+" drying"
+],
+[
+0.915,
+"."
+],
+[
+0.915,
+" If"
+],
+[
+0.915,
+" it"
+],
+[
+0.915,
+"’s"
+],
+[
+0.915,
+" still"
+],
+[
+0.915,
+" there"
+],
+[
+0.915,
+","
+],
+[
+0.915,
+" repeat"
+],
+[
+0.915,
+"—"
+],
+[
+0.915,
+"**"
+],
+[
+0.915,
+"dryer"
+],
+[
+0.915,
+" heat"
+],
+[
+0.915,
+" can"
+],
+[
+0.915,
+" set"
+],
+[
+1.019,
+" it"
+],
+[
+1.019,
+"**"
+],
+[
+1.019,
+".\n\n"
+],
+[
+1.019,
+"For"
+],
+[
+1.019,
+" a"
+],
+[
+1.019,
+" stubborn"
+],
+[
+1.019,
+" stain"
+],
+[
+1.019,
+","
+],
+[
+1.019,
+" soak"
+],
+[
+1.019,
+" the"
+],
+[
+1.019,
+" shirt"
+],
+[
+1.019,
+" in"
+],
+[
+1.019,
+" an"
+],
+[
+1.019,
+" oxygen"
+],
+[
+1.019,
+"-"
+],
+[
+1.12,
+"ble"
+],
+[
+1.12,
+"ach"
+],
+[
+1.12,
+" product"
+],
+[
+1.121,
+" if"
+],
+[
+1.121,
+" the"
+],
+[
+1.121,
+" care"
+],
+[
+1.121,
+" label"
+],
+[
+1.121,
+" permits"
+],
+[
+1.121,
+"."
+],
+[
+1.121,
+" Test"
+],
+[
+1.121,
+" any"
+],
+[
+1.121,
+" treatment"
+],
+[
+1.121,
+" on"
+],
+[
+1.121,
+" a"
+],
+[
+1.121,
+" hidden"
+],
+[
+1.181,
+" spot"
+],
+[
+1.181,
+" first"
+],
+[
+1.181,
+","
+],
+[
+1.181,
+" and"
+],
+[
+1.181,
+" don"
+],
+[
+1.181,
+"’t"
+],
+[
+1.181,
+" mix"
+],
+[
+1.181,
+" cleaning"
+],
+[
+1.181,
+" products"
+],
+[
+1.181,
+"."
+]
+],
+"usage": {
+"input_tokens": 639,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 138,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 777
+}
+}

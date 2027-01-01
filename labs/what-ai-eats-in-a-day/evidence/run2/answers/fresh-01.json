@@ -1,0 +1,386 @@
+{
+"question": "Why is the sky blue?",
+"answer": "Sunlight contains all the colors of the rainbow. As it travels through Earth’s atmosphere, tiny gas molecules scatter the shorter wavelengths—especially blue—more strongly than the longer wavelengths, such as red. This scattered blue light reaches your eyes from all directions, making the sky look blue.\n\nAt sunrise and sunset, sunlight passes through more atmosphere, so much of the blue light gets scattered away before reaching you. The remaining light is richer in reds and oranges.",
+"pieces": [
+[
+1.066,
+"Sun"
+],
+[
+1.178,
+"light"
+],
+[
+1.178,
+" contains"
+],
+[
+1.178,
+" all"
+],
+[
+1.178,
+" the"
+],
+[
+1.178,
+" colors"
+],
+[
+1.178,
+" of"
+],
+[
+1.178,
+" the"
+],
+[
+1.178,
+" rainbow"
+],
+[
+1.178,
+"."
+],
+[
+1.178,
+" As"
+],
+[
+1.178,
+" it"
+],
+[
+1.178,
+" travels"
+],
+[
+1.283,
+" through"
+],
+[
+1.283,
+" Earth"
+],
+[
+1.283,
+"’s"
+],
+[
+1.283,
+" atmosphere"
+],
+[
+1.283,
+","
+],
+[
+1.283,
+" tiny"
+],
+[
+1.283,
+" gas"
+],
+[
+1.283,
+" molecules"
+],
+[
+1.283,
+" scatter"
+],
+[
+1.283,
+" the"
+],
+[
+1.283,
+" shorter"
+],
+[
+1.283,
+" wavelengths"
+],
+[
+1.283,
+"—"
+],
+[
+1.283,
+"especially"
+],
+[
+1.283,
+" blue"
+],
+[
+1.387,
+"—"
+],
+[
+1.387,
+"more"
+],
+[
+1.387,
+" strongly"
+],
+[
+1.387,
+" than"
+],
+[
+1.387,
+" the"
+],
+[
+1.387,
+" longer"
+],
+[
+1.387,
+" wavelengths"
+],
+[
+1.387,
+","
+],
+[
+1.387,
+" such"
+],
+[
+1.387,
+" as"
+],
+[
+1.387,
+" red"
+],
+[
+1.387,
+"."
+],
+[
+1.387,
+" This"
+],
+[
+1.387,
+" scattered"
+],
+[
+1.387,
+" blue"
+],
+[
+1.387,
+" light"
+],
+[
+1.387,
+" reaches"
+],
+[
+1.387,
+" your"
+],
+[
+1.493,
+" eyes"
+],
+[
+1.493,
+" from"
+],
+[
+1.493,
+" all"
+],
+[
+1.493,
+" directions"
+],
+[
+1.493,
+","
+],
+[
+1.493,
+" making"
+],
+[
+1.493,
+" the"
+],
+[
+1.493,
+" sky"
+],
+[
+1.493,
+" look"
+],
+[
+1.493,
+" blue"
+],
+[
+1.493,
+".\n\n"
+],
+[
+1.493,
+"At"
+],
+[
+1.493,
+" sunrise"
+],
+[
+1.591,
+" and"
+],
+[
+1.591,
+" sunset"
+],
+[
+1.591,
+","
+],
+[
+1.591,
+" sunlight"
+],
+[
+1.591,
+" passes"
+],
+[
+1.591,
+" through"
+],
+[
+1.591,
+" more"
+],
+[
+1.591,
+" atmosphere"
+],
+[
+1.591,
+","
+],
+[
+1.591,
+" so"
+],
+[
+1.591,
+" much"
+],
+[
+1.591,
+" of"
+],
+[
+1.591,
+" the"
+],
+[
+1.591,
+" blue"
+],
+[
+1.591,
+" light"
+],
+[
+1.591,
+" gets"
+],
+[
+1.591,
+" scattered"
+],
+[
+1.591,
+" away"
+],
+[
+1.591,
+" before"
+],
+[
+1.591,
+" reaching"
+],
+[
+1.69,
+" you"
+],
+[
+1.69,
+"."
+],
+[
+1.69,
+" The"
+],
+[
+1.69,
+" remaining"
+],
+[
+1.69,
+" light"
+],
+[
+1.69,
+" is"
+],
+[
+1.69,
+" richer"
+],
+[
+1.69,
+" in"
+],
+[
+1.69,
+" reds"
+],
+[
+1.69,
+" and"
+],
+[
+1.69,
+" oranges"
+],
+[
+1.69,
+"."
+]
+],
+"usage": {
+"input_tokens": 12,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 95,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 107
+}
+}

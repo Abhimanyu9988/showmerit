@@ -1,0 +1,22 @@
+fresh     requests 10  input 163 (cached 0)  output 1670  words 1148  seconds 15.5  cost $0.000851
+    1 in    12 out    99 pieces    95 first 1.22s total 1.85s
+    2 in    17 out   111 pieces   107 first 0.33s total 0.78s
+    3 in    21 out    29 pieces    25 first 0.37s total 0.50s
+    4 in    14 out    71 pieces    67 first 0.33s total 0.74s
+    5 in    18 out   127 pieces   123 first 0.43s total 1.40s
+    6 in    14 out   123 pieces   119 first 0.36s total 1.21s
+    7 in    19 out   192 pieces   188 first 0.41s total 1.40s
+    8 in    16 out   385 pieces   381 first 0.39s total 2.86s
+    9 in    16 out   439 pieces   435 first 0.26s total 3.49s
+   10 in    16 out    94 pieces    90 first 0.25s total 1.25s
+one-chat  requests 10  input 5446 (cached 0)  output 1243  words 851  seconds 12.3  cost $0.001166
+    1 in    12 out    86 pieces    82 first 0.26s total 0.99s
+    2 in   115 out   151 pieces   147 first 0.25s total 1.30s
+    3 in   287 out    29 pieces    25 first 0.27s total 0.44s
+    4 in   330 out    75 pieces    71 first 0.24s total 0.73s
+    5 in   423 out   104 pieces   100 first 0.41s total 1.24s
+    6 in   541 out    79 pieces    75 first 0.52s total 0.99s
+    7 in   639 out   138 pieces   134 first 0.36s total 1.32s
+    8 in   793 out   178 pieces   174 first 0.26s total 1.37s
+    9 in   987 out   316 pieces   312 first 0.25s total 2.80s
+   10 in  1319 out    87 pieces    83 first 0.35s total 1.13s

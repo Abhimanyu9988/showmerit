@@ -1,0 +1,566 @@
+{
+"question": "Explain inflation to me like I'm ten.",
+"answer": "Inflation means prices go up over time, so the same amount of money buys less than before.\n\nImagine you have $5 and a cookie costs $1. You can buy five cookies. If the price rises to $2, your $5 buys only two cookies, with $1 left over. Your money hasn’t changed, but it doesn’t go as far.\n\nPrices can rise for different reasons—for example, if lots of people want to buy something but there isn’t much of it, or if it becomes more expensive to make or deliver. A little inflation is common, but if prices rise very quickly, it can be hard for people to afford the things they need.",
+"pieces": [
+[
+0.409,
+"Infl"
+],
+[
+0.409,
+"ation"
+],
+[
+0.51,
+" means"
+],
+[
+0.511,
+" prices"
+],
+[
+0.511,
+" go"
+],
+[
+0.511,
+" up"
+],
+[
+0.511,
+" over"
+],
+[
+0.511,
+" time"
+],
+[
+0.511,
+","
+],
+[
+0.511,
+" so"
+],
+[
+0.511,
+" the"
+],
+[
+0.511,
+" same"
+],
+[
+0.511,
+" amount"
+],
+[
+0.511,
+" of"
+],
+[
+0.511,
+" money"
+],
+[
+0.511,
+" buys"
+],
+[
+0.511,
+" less"
+],
+[
+0.511,
+" than"
+],
+[
+0.62,
+" before"
+],
+[
+0.62,
+".\n\n"
+],
+[
+0.62,
+"Imagine"
+],
+[
+0.62,
+" you"
+],
+[
+0.62,
+" have"
+],
+[
+0.62,
+" $"
+],
+[
+0.62,
+"5"
+],
+[
+0.62,
+" and"
+],
+[
+0.62,
+" a"
+],
+[
+0.62,
+" cookie"
+],
+[
+0.62,
+" costs"
+],
+[
+0.62,
+" $"
+],
+[
+0.62,
+"1"
+],
+[
+0.62,
+"."
+],
+[
+0.62,
+" You"
+],
+[
+0.62,
+" can"
+],
+[
+0.62,
+" buy"
+],
+[
+0.701,
+" five"
+],
+[
+0.702,
+" cookies"
+],
+[
+0.702,
+"."
+],
+[
+0.702,
+" If"
+],
+[
+0.702,
+" the"
+],
+[
+0.702,
+" price"
+],
+[
+0.702,
+" rises"
+],
+[
+0.702,
+" to"
+],
+[
+0.702,
+" $"
+],
+[
+0.702,
+"2"
+],
+[
+0.702,
+","
+],
+[
+0.702,
+" your"
+],
+[
+0.702,
+" $"
+],
+[
+0.702,
+"5"
+],
+[
+0.702,
+" buys"
+],
+[
+0.702,
+" only"
+],
+[
+0.702,
+" two"
+],
+[
+0.702,
+" cookies"
+],
+[
+0.702,
+","
+],
+[
+0.702,
+" with"
+],
+[
+0.728,
+" $"
+],
+[
+0.728,
+"1"
+],
+[
+0.728,
+" left"
+],
+[
+0.728,
+" over"
+],
+[
+0.839,
+"."
+],
+[
+0.839,
+" Your"
+],
+[
+0.839,
+" money"
+],
+[
+0.839,
+" hasn"
+],
+[
+0.839,
+"’t"
+],
+[
+0.839,
+" changed"
+],
+[
+0.839,
+","
+],
+[
+0.839,
+" but"
+],
+[
+0.839,
+" it"
+],
+[
+0.839,
+" doesn"
+],
+[
+0.839,
+"’t"
+],
+[
+0.839,
+" go"
+],
+[
+0.839,
+" as"
+],
+[
+0.839,
+" far"
+],
+[
+0.839,
+".\n\n"
+],
+[
+0.839,
+"Prices"
+],
+[
+0.952,
+" can"
+],
+[
+0.952,
+" rise"
+],
+[
+0.952,
+" for"
+],
+[
+0.952,
+" different"
+],
+[
+0.952,
+" reasons"
+],
+[
+0.952,
+"—for"
+],
+[
+0.952,
+" example"
+],
+[
+0.952,
+","
+],
+[
+0.952,
+" if"
+],
+[
+0.952,
+" lots"
+],
+[
+0.952,
+" of"
+],
+[
+0.952,
+" people"
+],
+[
+0.952,
+" want"
+],
+[
+0.952,
+" to"
+],
+[
+0.952,
+" buy"
+],
+[
+0.952,
+" something"
+],
+[
+0.952,
+" but"
+],
+[
+0.952,
+" there"
+],
+[
+1.064,
+" isn"
+],
+[
+1.064,
+"’t"
+],
+[
+1.064,
+" much"
+],
+[
+1.064,
+" of"
+],
+[
+1.064,
+" it"
+],
+[
+1.064,
+","
+],
+[
+1.064,
+" or"
+],
+[
+1.064,
+" if"
+],
+[
+1.064,
+" it"
+],
+[
+1.064,
+" becomes"
+],
+[
+1.064,
+" more"
+],
+[
+1.064,
+" expensive"
+],
+[
+1.064,
+" to"
+],
+[
+1.064,
+" make"
+],
+[
+1.064,
+" or"
+],
+[
+1.064,
+" deliver"
+],
+[
+1.064,
+"."
+],
+[
+1.167,
+" A"
+],
+[
+1.167,
+" little"
+],
+[
+1.167,
+" inflation"
+],
+[
+1.167,
+" is"
+],
+[
+1.167,
+" common"
+],
+[
+1.167,
+","
+],
+[
+1.167,
+" but"
+],
+[
+1.167,
+" if"
+],
+[
+1.167,
+" prices"
+],
+[
+1.167,
+" rise"
+],
+[
+1.168,
+" very"
+],
+[
+1.168,
+" quickly"
+],
+[
+1.168,
+","
+],
+[
+1.168,
+" it"
+],
+[
+1.168,
+" can"
+],
+[
+1.168,
+" be"
+],
+[
+1.168,
+" hard"
+],
+[
+1.168,
+" for"
+],
+[
+1.168,
+" people"
+],
+[
+1.168,
+" to"
+],
+[
+1.173,
+" afford"
+],
+[
+1.201,
+" the"
+],
+[
+1.201,
+" things"
+],
+[
+1.201,
+" they"
+],
+[
+1.201,
+" need"
+],
+[
+1.201,
+"."
+]
+],
+"usage": {
+"input_tokens": 14,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 140,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 154
+}
+}

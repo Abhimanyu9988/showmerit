@@ -1,0 +1,450 @@
+{
+"question": "What can I cook with eggs, rice and spinach?",
+"answer": "You could make **spinach egg fried rice**:\n\n1. Cook the rice, or use leftover rice.\n2. Sauté spinach in a little oil until wilted. Season with salt and pepper.\n3. Push the spinach aside and scramble in 1–2 eggs.\n4. Add the rice and stir-fry until hot. Add soy sauce, garlic, or chili if you have them.\n\nOther easy options: a rice bowl topped with a fried egg and sautéed spinach, or spinach-and-egg rice porridge.",
+"pieces": [
+[
+0.334,
+"You"
+],
+[
+0.334,
+" could"
+],
+[
+0.373,
+" make"
+],
+[
+0.373,
+" **"
+],
+[
+0.373,
+"spin"
+],
+[
+0.373,
+"ach"
+],
+[
+0.373,
+" egg"
+],
+[
+0.373,
+" fried"
+],
+[
+0.373,
+" rice"
+],
+[
+0.373,
+"**"
+],
+[
+0.373,
+":\n\n"
+],
+[
+0.374,
+"1"
+],
+[
+0.374,
+"."
+],
+[
+0.374,
+" Cook"
+],
+[
+0.374,
+" the"
+],
+[
+0.374,
+" rice"
+],
+[
+0.374,
+","
+],
+[
+0.374,
+" or"
+],
+[
+0.374,
+" use"
+],
+[
+0.374,
+" leftover"
+],
+[
+0.374,
+" rice"
+],
+[
+0.374,
+".\n"
+],
+[
+0.437,
+"2"
+],
+[
+0.437,
+"."
+],
+[
+0.437,
+" S"
+],
+[
+0.437,
+"auté"
+],
+[
+0.437,
+" spinach"
+],
+[
+0.437,
+" in"
+],
+[
+0.437,
+" a"
+],
+[
+0.437,
+" little"
+],
+[
+0.437,
+" oil"
+],
+[
+0.437,
+" until"
+],
+[
+0.437,
+" wilt"
+],
+[
+0.509,
+"ed"
+],
+[
+0.509,
+"."
+],
+[
+0.509,
+" Season"
+],
+[
+0.509,
+" with"
+],
+[
+0.509,
+" salt"
+],
+[
+0.509,
+" and"
+],
+[
+0.509,
+" pepper"
+],
+[
+0.509,
+".\n"
+],
+[
+0.509,
+"3"
+],
+[
+0.509,
+"."
+],
+[
+0.509,
+" Push"
+],
+[
+0.509,
+" the"
+],
+[
+0.509,
+" spinach"
+],
+[
+0.509,
+" aside"
+],
+[
+0.509,
+" and"
+],
+[
+0.509,
+" scramble"
+],
+[
+0.509,
+" in"
+],
+[
+0.509,
+" "
+],
+[
+0.509,
+"1"
+],
+[
+0.509,
+"–"
+],
+[
+0.544,
+"2"
+],
+[
+0.544,
+" eggs"
+],
+[
+0.544,
+".\n"
+],
+[
+0.544,
+"4"
+],
+[
+0.544,
+"."
+],
+[
+0.544,
+" Add"
+],
+[
+0.544,
+" the"
+],
+[
+0.544,
+" rice"
+],
+[
+0.544,
+" and"
+],
+[
+0.544,
+" stir"
+],
+[
+0.618,
+"-f"
+],
+[
+0.618,
+"ry"
+],
+[
+0.618,
+" until"
+],
+[
+0.618,
+" hot"
+],
+[
+0.618,
+"."
+],
+[
+0.618,
+" Add"
+],
+[
+0.618,
+" soy"
+],
+[
+0.618,
+" sauce"
+],
+[
+0.618,
+","
+],
+[
+0.618,
+" garlic"
+],
+[
+0.618,
+","
+],
+[
+0.618,
+" or"
+],
+[
+0.618,
+" chili"
+],
+[
+0.618,
+" if"
+],
+[
+0.618,
+" you"
+],
+[
+0.618,
+" have"
+],
+[
+0.618,
+" them"
+],
+[
+0.618,
+".\n\n"
+],
+[
+0.618,
+"Other"
+],
+[
+0.618,
+" easy"
+],
+[
+0.712,
+" options"
+],
+[
+0.712,
+":"
+],
+[
+0.712,
+" a"
+],
+[
+0.712,
+" rice"
+],
+[
+0.712,
+" bowl"
+],
+[
+0.712,
+" topped"
+],
+[
+0.712,
+" with"
+],
+[
+0.712,
+" a"
+],
+[
+0.712,
+" fried"
+],
+[
+0.712,
+" egg"
+],
+[
+0.712,
+" and"
+],
+[
+0.712,
+" sauté"
+],
+[
+0.712,
+"ed"
+],
+[
+0.712,
+" spinach"
+],
+[
+0.712,
+","
+],
+[
+0.712,
+" or"
+],
+[
+0.712,
+" spinach"
+],
+[
+0.712,
+"-and"
+],
+[
+0.712,
+"-"
+],
+[
+0.712,
+"egg"
+],
+[
+0.728,
+" rice"
+],
+[
+0.728,
+" por"
+],
+[
+0.729,
+"ridge"
+],
+[
+0.729,
+"."
+]
+],
+"usage": {
+"input_tokens": 17,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 111,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 128
+}
+}

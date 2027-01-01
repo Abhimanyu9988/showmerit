@@ -1,0 +1,290 @@
+{
+"question": "What's a good gift for my dad? He likes gardening.",
+"answer": "A sturdy pair of **bypass pruning shears** is a great gardening gift: useful, long-lasting, and easy to appreciate. If he already has a favorite pair, consider **high-quality gardening gloves**, a **kneeling pad**, or a **gift card to a local nursery** so he can choose something for his garden.",
+"pieces": [
+[
+0.373,
+"A"
+],
+[
+0.373,
+" sturdy"
+],
+[
+0.49,
+" pair"
+],
+[
+0.49,
+" of"
+],
+[
+0.49,
+" **"
+],
+[
+0.49,
+"b"
+],
+[
+0.49,
+"ypass"
+],
+[
+0.49,
+" pruning"
+],
+[
+0.49,
+" she"
+],
+[
+0.596,
+"ars"
+],
+[
+0.596,
+"**"
+],
+[
+0.596,
+" is"
+],
+[
+0.596,
+" a"
+],
+[
+0.596,
+" great"
+],
+[
+0.596,
+" gardening"
+],
+[
+0.596,
+" gift"
+],
+[
+0.596,
+":"
+],
+[
+0.596,
+" useful"
+],
+[
+0.596,
+","
+],
+[
+0.596,
+" long"
+],
+[
+0.703,
+"-lasting"
+],
+[
+0.703,
+","
+],
+[
+0.703,
+" and"
+],
+[
+0.703,
+" easy"
+],
+[
+0.703,
+" to"
+],
+[
+0.703,
+" appreciate"
+],
+[
+0.703,
+"."
+],
+[
+0.703,
+" If"
+],
+[
+0.703,
+" he"
+],
+[
+0.703,
+" already"
+],
+[
+0.703,
+" has"
+],
+[
+0.703,
+" a"
+],
+[
+0.805,
+" favorite"
+],
+[
+0.805,
+" pair"
+],
+[
+0.805,
+","
+],
+[
+0.805,
+" consider"
+],
+[
+0.805,
+" **"
+],
+[
+0.805,
+"high"
+],
+[
+0.805,
+"-quality"
+],
+[
+0.805,
+" gardening"
+],
+[
+0.805,
+" gloves"
+],
+[
+0.805,
+"**,"
+],
+[
+0.805,
+" a"
+],
+[
+0.805,
+" **"
+],
+[
+0.805,
+"kne"
+],
+[
+0.933,
+"eling"
+],
+[
+0.933,
+" pad"
+],
+[
+0.933,
+"**,"
+],
+[
+0.933,
+" or"
+],
+[
+0.933,
+" a"
+],
+[
+0.933,
+" **"
+],
+[
+0.933,
+"gift"
+],
+[
+0.933,
+" card"
+],
+[
+0.933,
+" to"
+],
+[
+0.933,
+" a"
+],
+[
+1.006,
+" local"
+],
+[
+1.006,
+" nursery"
+],
+[
+1.006,
+"**"
+],
+[
+1.006,
+" so"
+],
+[
+1.006,
+" he"
+],
+[
+1.006,
+" can"
+],
+[
+1.006,
+" choose"
+],
+[
+1.006,
+" something"
+],
+[
+1.007,
+" for"
+],
+[
+1.007,
+" his"
+],
+[
+1.007,
+" garden"
+],
+[
+1.007,
+"."
+]
+],
+"usage": {
+"input_tokens": 18,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 71,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 89
+}
+}

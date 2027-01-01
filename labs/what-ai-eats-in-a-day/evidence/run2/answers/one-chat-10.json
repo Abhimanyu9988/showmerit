@@ -1,0 +1,442 @@
+{
+"question": "Tell me a short bedtime story about a fox.",
+"answer": "When the moon rose, a little fox named Fern curled beneath an old oak tree. She watched the stars blink awake, one by one.\n\nA tiny firefly landed on her nose.\n\n“Are you lost?” Fern whispered.\n\n“Just looking for the moon,” said the firefly.\n\nFern pointed up. “There it is.”\n\nTogether they watched the moon shine over the quiet forest. Soon the firefly drifted home, and Fern tucked her nose beneath her tail.\n\nWith the stars keeping watch, she fell fast asleep.",
+"pieces": [
+[
+0.346,
+"When"
+],
+[
+0.46,
+" the"
+],
+[
+0.46,
+" moon"
+],
+[
+0.46,
+" rose"
+],
+[
+0.46,
+","
+],
+[
+0.46,
+" a"
+],
+[
+0.46,
+" little"
+],
+[
+0.46,
+" fox"
+],
+[
+0.46,
+" named"
+],
+[
+0.46,
+" Fern"
+],
+[
+0.46,
+" curled"
+],
+[
+0.46,
+" beneath"
+],
+[
+0.568,
+" an"
+],
+[
+0.568,
+" old"
+],
+[
+0.568,
+" oak"
+],
+[
+0.568,
+" tree"
+],
+[
+0.568,
+"."
+],
+[
+0.568,
+" She"
+],
+[
+0.568,
+" watched"
+],
+[
+0.568,
+" the"
+],
+[
+0.568,
+" stars"
+],
+[
+0.672,
+" blink"
+],
+[
+0.672,
+" awake"
+],
+[
+0.672,
+","
+],
+[
+0.672,
+" one"
+],
+[
+0.672,
+" by"
+],
+[
+0.672,
+" one"
+],
+[
+0.672,
+".\n\n"
+],
+[
+0.673,
+"A"
+],
+[
+0.673,
+" tiny"
+],
+[
+0.673,
+" fire"
+],
+[
+0.673,
+"fly"
+],
+[
+0.673,
+" landed"
+],
+[
+0.781,
+" on"
+],
+[
+0.781,
+" her"
+],
+[
+0.781,
+" nose"
+],
+[
+0.781,
+".\n\n"
+],
+[
+0.782,
+"“"
+],
+[
+0.782,
+"Are"
+],
+[
+0.782,
+" you"
+],
+[
+0.782,
+" lost"
+],
+[
+0.782,
+"?”"
+],
+[
+0.782,
+" Fern"
+],
+[
+0.782,
+" whispered"
+],
+[
+0.782,
+".\n\n"
+],
+[
+0.782,
+"“"
+],
+[
+0.782,
+"Just"
+],
+[
+0.782,
+" looking"
+],
+[
+0.896,
+" for"
+],
+[
+0.896,
+" the"
+],
+[
+0.896,
+" moon"
+],
+[
+0.896,
+",”"
+],
+[
+0.896,
+" said"
+],
+[
+0.896,
+" the"
+],
+[
+0.896,
+" fire"
+],
+[
+0.896,
+"fly"
+],
+[
+0.896,
+".\n\n"
+],
+[
+0.896,
+"Fern"
+],
+[
+0.896,
+" pointed"
+],
+[
+0.896,
+" up"
+],
+[
+0.896,
+"."
+],
+[
+0.896,
+" “"
+],
+[
+0.896,
+"There"
+],
+[
+1.019,
+" it"
+],
+[
+1.019,
+" is"
+],
+[
+1.019,
+".”\n\n"
+],
+[
+1.019,
+"Together"
+],
+[
+1.019,
+" they"
+],
+[
+1.019,
+" watched"
+],
+[
+1.019,
+" the"
+],
+[
+1.019,
+" moon"
+],
+[
+1.019,
+" shine"
+],
+[
+1.019,
+" over"
+],
+[
+1.019,
+" the"
+],
+[
+1.019,
+" quiet"
+],
+[
+1.019,
+" forest"
+],
+[
+1.019,
+"."
+],
+[
+1.019,
+" Soon"
+],
+[
+1.019,
+" the"
+],
+[
+1.13,
+" fire"
+],
+[
+1.13,
+"fly"
+],
+[
+1.13,
+" drift"
+],
+[
+1.13,
+"ed"
+],
+[
+1.13,
+" home"
+],
+[
+1.13,
+","
+],
+[
+1.13,
+" and"
+],
+[
+1.13,
+" Fern"
+],
+[
+1.13,
+" tucked"
+],
+[
+1.13,
+" her"
+],
+[
+1.13,
+" nose"
+],
+[
+1.13,
+" beneath"
+],
+[
+1.13,
+" her"
+],
+[
+1.13,
+" tail"
+],
+[
+1.245,
+".\n\n"
+],
+[
+1.245,
+"With"
+],
+[
+1.245,
+" the"
+],
+[
+1.245,
+" stars"
+],
+[
+1.245,
+" keeping"
+],
+[
+1.245,
+" watch"
+],
+[
+1.245,
+","
+],
+[
+1.245,
+" she"
+],
+[
+1.245,
+" fell"
+],
+[
+1.265,
+" fast"
+],
+[
+1.265,
+" asleep"
+],
+[
+1.265,
+"."
+]
+],
+"usage": {
+"input_tokens": 1332,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 1329,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 1329,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 109,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 1441
+}
+}

@@ -1,0 +1,122 @@
+{
+"question": "Write a short text to my boss: I'm running 15 minutes late.",
+"answer": "Hi, I’m running about 15 minutes late. Sorry for the delay—I’ll be there as soon as I can.",
+"pieces": [
+[
+1.093,
+"Hi"
+],
+[
+1.208,
+","
+],
+[
+1.208,
+" I"
+],
+[
+1.208,
+"’m"
+],
+[
+1.208,
+" running"
+],
+[
+1.208,
+" about"
+],
+[
+1.208,
+" "
+],
+[
+1.208,
+"15"
+],
+[
+1.208,
+" minutes"
+],
+[
+1.208,
+" late"
+],
+[
+1.208,
+"."
+],
+[
+1.208,
+" Sorry"
+],
+[
+1.208,
+" for"
+],
+[
+1.208,
+" the"
+],
+[
+1.208,
+" delay"
+],
+[
+1.208,
+"—I"
+],
+[
+1.208,
+"’ll"
+],
+[
+1.208,
+" be"
+],
+[
+1.208,
+" there"
+],
+[
+1.208,
+" as"
+],
+[
+1.24,
+" soon"
+],
+[
+1.24,
+" as"
+],
+[
+1.24,
+" I"
+],
+[
+1.24,
+" can"
+],
+[
+1.24,
+"."
+]
+],
+"usage": {
+"input_tokens": 21,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 29,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 50
+}
+}

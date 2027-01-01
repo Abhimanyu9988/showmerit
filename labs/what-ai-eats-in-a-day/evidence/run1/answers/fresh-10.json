@@ -1,0 +1,382 @@
+{
+"question": "Tell me a short bedtime story about a fox.",
+"answer": "Under a silver moon, a little fox named Fern found a tiny lantern glowing beside the forest path.\n\nShe carried it carefully through the dark woods, lighting the way for a family of sleepy rabbits who had lost their burrow. When they were safely home, the lantern’s glow softened into a warm golden speck.\n\nFern curled up beneath a pine tree, the rabbits tucked nearby. The stars blinked overhead, and soon the whole forest was dreaming.",
+"pieces": [
+[
+0.25,
+"Under"
+],
+[
+0.367,
+" a"
+],
+[
+0.367,
+" silver"
+],
+[
+0.367,
+" moon"
+],
+[
+0.367,
+","
+],
+[
+0.367,
+" a"
+],
+[
+0.367,
+" little"
+],
+[
+0.367,
+" fox"
+],
+[
+0.367,
+" named"
+],
+[
+0.367,
+" Fern"
+],
+[
+0.367,
+" found"
+],
+[
+0.367,
+" a"
+],
+[
+0.367,
+" tiny"
+],
+[
+0.368,
+" lantern"
+],
+[
+0.473,
+" glowing"
+],
+[
+0.473,
+" beside"
+],
+[
+0.473,
+" the"
+],
+[
+0.473,
+" forest"
+],
+[
+0.473,
+" path"
+],
+[
+0.473,
+".\n\n"
+],
+[
+0.473,
+"She"
+],
+[
+0.473,
+" carried"
+],
+[
+0.473,
+" it"
+],
+[
+0.473,
+" carefully"
+],
+[
+0.473,
+" through"
+],
+[
+0.584,
+" the"
+],
+[
+0.584,
+" dark"
+],
+[
+0.584,
+" woods"
+],
+[
+0.584,
+","
+],
+[
+0.584,
+" lighting"
+],
+[
+0.584,
+" the"
+],
+[
+0.584,
+" way"
+],
+[
+0.584,
+" for"
+],
+[
+0.584,
+" a"
+],
+[
+0.7,
+" family"
+],
+[
+0.7,
+" of"
+],
+[
+0.7,
+" sleepy"
+],
+[
+0.7,
+" rabbits"
+],
+[
+0.7,
+" who"
+],
+[
+0.7,
+" had"
+],
+[
+0.7,
+" lost"
+],
+[
+0.7,
+" their"
+],
+[
+0.7,
+" bur"
+],
+[
+0.808,
+"row"
+],
+[
+0.808,
+"."
+],
+[
+0.808,
+" When"
+],
+[
+0.808,
+" they"
+],
+[
+0.808,
+" were"
+],
+[
+0.808,
+" safely"
+],
+[
+0.808,
+" home"
+],
+[
+0.808,
+","
+],
+[
+0.808,
+" the"
+],
+[
+0.808,
+" lantern"
+],
+[
+0.808,
+"’s"
+],
+[
+0.808,
+" glow"
+],
+[
+0.808,
+" softened"
+],
+[
+0.808,
+" into"
+],
+[
+0.914,
+" a"
+],
+[
+0.914,
+" warm"
+],
+[
+0.914,
+" golden"
+],
+[
+0.914,
+" spe"
+],
+[
+0.914,
+"ck"
+],
+[
+0.914,
+".\n\n"
+],
+[
+0.914,
+"Fern"
+],
+[
+0.914,
+" curled"
+],
+[
+0.914,
+" up"
+],
+[
+1.019,
+" beneath"
+],
+[
+1.019,
+" a"
+],
+[
+1.019,
+" pine"
+],
+[
+1.019,
+" tree"
+],
+[
+1.019,
+","
+],
+[
+1.019,
+" the"
+],
+[
+1.019,
+" rabbits"
+],
+[
+1.019,
+" tucked"
+],
+[
+1.019,
+" nearby"
+],
+[
+1.126,
+"."
+],
+[
+1.126,
+" The"
+],
+[
+1.126,
+" stars"
+],
+[
+1.126,
+" blink"
+],
+[
+1.126,
+"ed"
+],
+[
+1.127,
+" overhead"
+],
+[
+1.127,
+","
+],
+[
+1.127,
+" and"
+],
+[
+1.127,
+" soon"
+],
+[
+1.176,
+" the"
+],
+[
+1.176,
+" whole"
+],
+[
+1.176,
+" forest"
+],
+[
+1.176,
+" was"
+],
+[
+1.176,
+" dreaming"
+],
+[
+1.176,
+"."
+]
+],
+"usage": {
+"input_tokens": 16,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 94,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 110
+}
+}

@@ -1,0 +1,630 @@
+{
+"question": "How do I get a coffee stain out of a white shirt?",
+"answer": "1. **Blot, don’t rub.** Use a clean cloth or paper towel to soak up as much coffee as possible.\n2. **Rinse from the back** of the stain with cool water.\n3. **Apply a little liquid laundry detergent** (or dish soap) and gently work it in. Let it sit for 5–10 minutes.\n4. **Rinse and wash** according to the shirt’s care label.\n5. **Check before drying.** If the stain remains, repeat the steps; dryer heat can set it.\n\nFor a stubborn stain on a washable white shirt, use an oxygen-bleach product as directed on its label. Test any treatment on a hidden spot first, and don’t mix cleaning products.",
+"pieces": [
+[
+0.454,
+"1"
+],
+[
+0.568,
+"."
+],
+[
+0.568,
+" **"
+],
+[
+0.568,
+"Bl"
+],
+[
+0.568,
+"ot"
+],
+[
+0.568,
+","
+],
+[
+0.568,
+" don"
+],
+[
+0.568,
+"’t"
+],
+[
+0.568,
+" rub"
+],
+[
+0.568,
+"."
+],
+[
+0.568,
+"**"
+],
+[
+0.568,
+" Use"
+],
+[
+0.568,
+" a"
+],
+[
+0.568,
+" clean"
+],
+[
+0.568,
+" cloth"
+],
+[
+0.568,
+" or"
+],
+[
+0.568,
+" paper"
+],
+[
+0.671,
+" towel"
+],
+[
+0.671,
+" to"
+],
+[
+0.671,
+" soak"
+],
+[
+0.671,
+" up"
+],
+[
+0.671,
+" as"
+],
+[
+0.671,
+" much"
+],
+[
+0.671,
+" coffee"
+],
+[
+0.671,
+" as"
+],
+[
+0.671,
+" possible"
+],
+[
+0.671,
+".\n"
+],
+[
+0.671,
+"2"
+],
+[
+0.671,
+"."
+],
+[
+0.671,
+" **"
+],
+[
+0.671,
+"R"
+],
+[
+0.671,
+"inse"
+],
+[
+0.671,
+" from"
+],
+[
+0.794,
+" the"
+],
+[
+0.794,
+" back"
+],
+[
+0.794,
+"**"
+],
+[
+0.794,
+" of"
+],
+[
+0.794,
+" the"
+],
+[
+0.794,
+" stain"
+],
+[
+0.794,
+" with"
+],
+[
+0.794,
+" cool"
+],
+[
+0.794,
+" water"
+],
+[
+0.794,
+".\n"
+],
+[
+0.794,
+"3"
+],
+[
+0.794,
+"."
+],
+[
+0.794,
+" **"
+],
+[
+0.794,
+"Apply"
+],
+[
+0.794,
+" a"
+],
+[
+0.794,
+" little"
+],
+[
+0.794,
+" liquid"
+],
+[
+0.795,
+" laundry"
+],
+[
+0.899,
+" detergent"
+],
+[
+0.899,
+"**"
+],
+[
+0.899,
+" ("
+],
+[
+0.899,
+"or"
+],
+[
+0.899,
+" dish"
+],
+[
+0.899,
+" soap"
+],
+[
+0.899,
+")"
+],
+[
+0.899,
+" and"
+],
+[
+0.899,
+" gently"
+],
+[
+0.899,
+" work"
+],
+[
+0.899,
+" it"
+],
+[
+0.899,
+" in"
+],
+[
+0.899,
+"."
+],
+[
+0.899,
+" Let"
+],
+[
+0.899,
+" it"
+],
+[
+0.899,
+" sit"
+],
+[
+0.899,
+" for"
+],
+[
+0.899,
+" "
+],
+[
+0.899,
+"5"
+],
+[
+0.899,
+"–"
+],
+[
+0.908,
+"10"
+],
+[
+0.908,
+" minutes"
+],
+[
+0.908,
+".\n"
+],
+[
+0.999,
+"4"
+],
+[
+0.999,
+"."
+],
+[
+0.999,
+" **"
+],
+[
+0.999,
+"R"
+],
+[
+0.999,
+"inse"
+],
+[
+0.999,
+" and"
+],
+[
+0.999,
+" wash"
+],
+[
+0.999,
+"**"
+],
+[
+0.999,
+" according"
+],
+[
+0.999,
+" to"
+],
+[
+0.999,
+" the"
+],
+[
+0.999,
+" shirt"
+],
+[
+0.999,
+"’s"
+],
+[
+0.999,
+" care"
+],
+[
+0.999,
+" label"
+],
+[
+0.999,
+".\n"
+],
+[
+0.999,
+"5"
+],
+[
+0.999,
+"."
+],
+[
+0.999,
+" **"
+],
+[
+0.999,
+"Check"
+],
+[
+1.016,
+" before"
+],
+[
+1.126,
+" drying"
+],
+[
+1.126,
+"."
+],
+[
+1.126,
+"**"
+],
+[
+1.126,
+" If"
+],
+[
+1.126,
+" the"
+],
+[
+1.126,
+" stain"
+],
+[
+1.126,
+" remains"
+],
+[
+1.126,
+","
+],
+[
+1.126,
+" repeat"
+],
+[
+1.126,
+" the"
+],
+[
+1.126,
+" steps"
+],
+[
+1.126,
+";"
+],
+[
+1.126,
+" dryer"
+],
+[
+1.126,
+" heat"
+],
+[
+1.126,
+" can"
+],
+[
+1.126,
+" set"
+],
+[
+1.126,
+" it"
+],
+[
+1.126,
+".\n\n"
+],
+[
+1.25,
+"For"
+],
+[
+1.25,
+" a"
+],
+[
+1.25,
+" stubborn"
+],
+[
+1.25,
+" stain"
+],
+[
+1.25,
+" on"
+],
+[
+1.25,
+" a"
+],
+[
+1.25,
+" washable"
+],
+[
+1.25,
+" white"
+],
+[
+1.25,
+" shirt"
+],
+[
+1.25,
+","
+],
+[
+1.25,
+" use"
+],
+[
+1.25,
+" an"
+],
+[
+1.25,
+" oxygen"
+],
+[
+1.25,
+"-"
+],
+[
+1.361,
+"ble"
+],
+[
+1.361,
+"ach"
+],
+[
+1.361,
+" product"
+],
+[
+1.361,
+" as"
+],
+[
+1.361,
+" directed"
+],
+[
+1.361,
+" on"
+],
+[
+1.362,
+" its"
+],
+[
+1.362,
+" label"
+],
+[
+1.362,
+"."
+],
+[
+1.362,
+" Test"
+],
+[
+1.362,
+" any"
+],
+[
+1.362,
+" treatment"
+],
+[
+1.362,
+" on"
+],
+[
+1.362,
+" a"
+],
+[
+1.362,
+" hidden"
+],
+[
+1.435,
+" spot"
+],
+[
+1.435,
+" first"
+],
+[
+1.435,
+","
+],
+[
+1.435,
+" and"
+],
+[
+1.435,
+" don"
+],
+[
+1.435,
+"’t"
+],
+[
+1.435,
+" mix"
+],
+[
+1.435,
+" cleaning"
+],
+[
+1.435,
+" products"
+],
+[
+1.435,
+"."
+]
+],
+"usage": {
+"input_tokens": 621,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 156,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 777
+}
+}

@@ -1,0 +1,350 @@
+{
+"question": "Why is the sky blue?",
+"answer": "Sunlight contains all visible colors. As it passes through the atmosphere, tiny air molecules scatter shorter wavelengths—especially blue—more than longer wavelengths like red. This scattered blue light reaches your eyes from all directions, making the sky look blue.\n\nNear sunrise and sunset, sunlight travels through more atmosphere, so much of the blue light gets scattered away before reaching you directly; the remaining light often looks red or orange.",
+"pieces": [
+[
+0.264,
+"Sun"
+],
+[
+0.379,
+"light"
+],
+[
+0.379,
+" contains"
+],
+[
+0.379,
+" all"
+],
+[
+0.379,
+" visible"
+],
+[
+0.379,
+" colors"
+],
+[
+0.379,
+"."
+],
+[
+0.379,
+" As"
+],
+[
+0.379,
+" it"
+],
+[
+0.379,
+" passes"
+],
+[
+0.489,
+" through"
+],
+[
+0.489,
+" the"
+],
+[
+0.489,
+" atmosphere"
+],
+[
+0.489,
+","
+],
+[
+0.489,
+" tiny"
+],
+[
+0.489,
+" air"
+],
+[
+0.489,
+" molecules"
+],
+[
+0.489,
+" scatter"
+],
+[
+0.489,
+" shorter"
+],
+[
+0.489,
+" wavelengths"
+],
+[
+0.489,
+"—"
+],
+[
+0.489,
+"especially"
+],
+[
+0.489,
+" blue"
+],
+[
+0.489,
+"—"
+],
+[
+0.489,
+"more"
+],
+[
+0.592,
+" than"
+],
+[
+0.592,
+" longer"
+],
+[
+0.592,
+" wavelengths"
+],
+[
+0.592,
+" like"
+],
+[
+0.592,
+" red"
+],
+[
+0.592,
+"."
+],
+[
+0.592,
+" This"
+],
+[
+0.592,
+" scattered"
+],
+[
+0.592,
+" blue"
+],
+[
+0.592,
+" light"
+],
+[
+0.592,
+" reaches"
+],
+[
+0.592,
+" your"
+],
+[
+0.707,
+" eyes"
+],
+[
+0.707,
+" from"
+],
+[
+0.707,
+" all"
+],
+[
+0.707,
+" directions"
+],
+[
+0.708,
+","
+],
+[
+0.708,
+" making"
+],
+[
+0.708,
+" the"
+],
+[
+0.708,
+" sky"
+],
+[
+0.708,
+" look"
+],
+[
+0.708,
+" blue"
+],
+[
+0.708,
+".\n\n"
+],
+[
+0.708,
+"Near"
+],
+[
+0.813,
+" sunrise"
+],
+[
+0.813,
+" and"
+],
+[
+0.813,
+" sunset"
+],
+[
+0.813,
+","
+],
+[
+0.813,
+" sunlight"
+],
+[
+0.813,
+" travels"
+],
+[
+0.813,
+" through"
+],
+[
+0.813,
+" more"
+],
+[
+0.813,
+" atmosphere"
+],
+[
+0.813,
+","
+],
+[
+0.813,
+" so"
+],
+[
+0.813,
+" much"
+],
+[
+0.813,
+" of"
+],
+[
+0.813,
+" the"
+],
+[
+0.813,
+" blue"
+],
+[
+0.813,
+" light"
+],
+[
+0.914,
+" gets"
+],
+[
+0.914,
+" scattered"
+],
+[
+0.914,
+" away"
+],
+[
+0.914,
+" before"
+],
+[
+0.914,
+" reaching"
+],
+[
+0.914,
+" you"
+],
+[
+0.914,
+" directly"
+],
+[
+0.914,
+";"
+],
+[
+0.914,
+" the"
+],
+[
+0.914,
+" remaining"
+],
+[
+0.942,
+" light"
+],
+[
+0.942,
+" often"
+],
+[
+0.942,
+" looks"
+],
+[
+0.942,
+" red"
+],
+[
+0.942,
+" or"
+],
+[
+0.942,
+" orange"
+],
+[
+0.942,
+"."
+]
+],
+"usage": {
+"input_tokens": 12,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 86,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 98
+}
+}

@@ -1,0 +1,306 @@
+{
+"question": "How long should I boil an egg?",
+"answer": "For a large egg, lower it into boiling water and cook for about:\n\n- **6 minutes** for a runny yolk  \n- **8–9 minutes** for a jammy yolk  \n- **10–12 minutes** for a firm yolk  \n\nCool it in cold water afterward to stop the cooking and make it easier to peel.",
+"pieces": [
+[
+0.24,
+"For"
+],
+[
+0.24,
+" a"
+],
+[
+0.351,
+" large"
+],
+[
+0.351,
+" egg"
+],
+[
+0.351,
+","
+],
+[
+0.351,
+" lower"
+],
+[
+0.351,
+" it"
+],
+[
+0.351,
+" into"
+],
+[
+0.351,
+" boiling"
+],
+[
+0.351,
+" water"
+],
+[
+0.351,
+" and"
+],
+[
+0.351,
+" cook"
+],
+[
+0.351,
+" for"
+],
+[
+0.351,
+" about"
+],
+[
+0.465,
+":\n\n"
+],
+[
+0.465,
+"-"
+],
+[
+0.465,
+" **"
+],
+[
+0.465,
+"6"
+],
+[
+0.466,
+" minutes"
+],
+[
+0.466,
+"**"
+],
+[
+0.466,
+" for"
+],
+[
+0.466,
+" a"
+],
+[
+0.466,
+" run"
+],
+[
+0.466,
+"ny"
+],
+[
+0.466,
+" yol"
+],
+[
+0.466,
+"k"
+],
+[
+0.466,
+"  \n"
+],
+[
+0.466,
+"-"
+],
+[
+0.466,
+" **"
+],
+[
+0.466,
+"8"
+],
+[
+0.563,
+"–"
+],
+[
+0.563,
+"9"
+],
+[
+0.563,
+" minutes"
+],
+[
+0.563,
+"**"
+],
+[
+0.563,
+" for"
+],
+[
+0.563,
+" a"
+],
+[
+0.563,
+" jam"
+],
+[
+0.563,
+"my"
+],
+[
+0.563,
+" yol"
+],
+[
+0.563,
+"k"
+],
+[
+0.563,
+"  \n"
+],
+[
+0.563,
+"-"
+],
+[
+0.563,
+" **"
+],
+[
+0.563,
+"10"
+],
+[
+0.563,
+"–"
+],
+[
+0.563,
+"12"
+],
+[
+0.563,
+" minutes"
+],
+[
+0.563,
+"**"
+],
+[
+0.563,
+" for"
+],
+[
+0.563,
+" a"
+],
+[
+0.574,
+" firm"
+],
+[
+0.671,
+" yol"
+],
+[
+0.671,
+"k"
+],
+[
+0.671,
+"  \n\n"
+],
+[
+0.671,
+"Cool"
+],
+[
+0.671,
+" it"
+],
+[
+0.671,
+" in"
+],
+[
+0.671,
+" cold"
+],
+[
+0.671,
+" water"
+],
+[
+0.671,
+" afterward"
+],
+[
+0.671,
+" to"
+],
+[
+0.671,
+" stop"
+],
+[
+0.671,
+" the"
+],
+[
+0.671,
+" cooking"
+],
+[
+0.671,
+" and"
+],
+[
+0.671,
+" make"
+],
+[
+0.671,
+" it"
+],
+[
+0.671,
+" easier"
+],
+[
+0.671,
+" to"
+],
+[
+0.671,
+" peel"
+],
+[
+0.671,
+"."
+]
+],
+"usage": {
+"input_tokens": 330,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 75,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 405
+}
+}

@@ -1,0 +1,498 @@
+{
+"question": "Explain inflation to me like I'm ten.",
+"answer": "Inflation means prices go up over time, so the same amount of money buys less than before.\n\nImagine you have $5 and can buy five apples that cost $1 each. Later, the apples cost $2 each. Your $5 now buys only two apples, even though you still have $5.\n\nPrices can rise for lots of reasons—for example, if making or shipping things gets more expensive, or if lots of people want to buy something that’s in short supply. A little inflation is common, but if prices rise quickly, it can make it harder for families to afford things.",
+"pieces": [
+[
+0.357,
+"Infl"
+],
+[
+0.357,
+"ation"
+],
+[
+0.465,
+" means"
+],
+[
+0.465,
+" prices"
+],
+[
+0.465,
+" go"
+],
+[
+0.465,
+" up"
+],
+[
+0.465,
+" over"
+],
+[
+0.465,
+" time"
+],
+[
+0.465,
+","
+],
+[
+0.465,
+" so"
+],
+[
+0.465,
+" the"
+],
+[
+0.465,
+" same"
+],
+[
+0.465,
+" amount"
+],
+[
+0.465,
+" of"
+],
+[
+0.465,
+" money"
+],
+[
+0.465,
+" buys"
+],
+[
+0.577,
+" less"
+],
+[
+0.577,
+" than"
+],
+[
+0.577,
+" before"
+],
+[
+0.577,
+".\n\n"
+],
+[
+0.577,
+"Imagine"
+],
+[
+0.577,
+" you"
+],
+[
+0.577,
+" have"
+],
+[
+0.577,
+" $"
+],
+[
+0.577,
+"5"
+],
+[
+0.577,
+" and"
+],
+[
+0.578,
+" can"
+],
+[
+0.578,
+" buy"
+],
+[
+0.578,
+" five"
+],
+[
+0.679,
+" apples"
+],
+[
+0.679,
+" that"
+],
+[
+0.679,
+" cost"
+],
+[
+0.679,
+" $"
+],
+[
+0.679,
+"1"
+],
+[
+0.679,
+" each"
+],
+[
+0.679,
+"."
+],
+[
+0.679,
+" Later"
+],
+[
+0.679,
+","
+],
+[
+0.679,
+" the"
+],
+[
+0.679,
+" apples"
+],
+[
+0.679,
+" cost"
+],
+[
+0.679,
+" $"
+],
+[
+0.679,
+"2"
+],
+[
+0.679,
+" each"
+],
+[
+0.679,
+"."
+],
+[
+0.786,
+" Your"
+],
+[
+0.786,
+" $"
+],
+[
+0.786,
+"5"
+],
+[
+0.786,
+" now"
+],
+[
+0.786,
+" buys"
+],
+[
+0.787,
+" only"
+],
+[
+0.787,
+" two"
+],
+[
+0.787,
+" apples"
+],
+[
+0.787,
+","
+],
+[
+0.787,
+" even"
+],
+[
+0.787,
+" though"
+],
+[
+0.787,
+" you"
+],
+[
+0.787,
+" still"
+],
+[
+0.787,
+" have"
+],
+[
+0.787,
+" $"
+],
+[
+0.787,
+"5"
+],
+[
+0.787,
+".\n\n"
+],
+[
+0.787,
+"Prices"
+],
+[
+0.901,
+" can"
+],
+[
+0.901,
+" rise"
+],
+[
+0.901,
+" for"
+],
+[
+0.901,
+" lots"
+],
+[
+0.901,
+" of"
+],
+[
+0.901,
+" reasons"
+],
+[
+0.901,
+"—for"
+],
+[
+0.901,
+" example"
+],
+[
+0.901,
+","
+],
+[
+0.901,
+" if"
+],
+[
+0.901,
+" making"
+],
+[
+0.901,
+" or"
+],
+[
+0.901,
+" shipping"
+],
+[
+0.901,
+" things"
+],
+[
+1.004,
+" gets"
+],
+[
+1.004,
+" more"
+],
+[
+1.004,
+" expensive"
+],
+[
+1.004,
+","
+],
+[
+1.004,
+" or"
+],
+[
+1.004,
+" if"
+],
+[
+1.004,
+" lots"
+],
+[
+1.004,
+" of"
+],
+[
+1.004,
+" people"
+],
+[
+1.004,
+" want"
+],
+[
+1.004,
+" to"
+],
+[
+1.004,
+" buy"
+],
+[
+1.004,
+" something"
+],
+[
+1.004,
+" that"
+],
+[
+1.004,
+"’s"
+],
+[
+1.111,
+" in"
+],
+[
+1.111,
+" short"
+],
+[
+1.111,
+" supply"
+],
+[
+1.111,
+"."
+],
+[
+1.111,
+" A"
+],
+[
+1.111,
+" little"
+],
+[
+1.111,
+" inflation"
+],
+[
+1.111,
+" is"
+],
+[
+1.111,
+" common"
+],
+[
+1.111,
+","
+],
+[
+1.111,
+" but"
+],
+[
+1.111,
+" if"
+],
+[
+1.111,
+" prices"
+],
+[
+1.111,
+" rise"
+],
+[
+1.111,
+" quickly"
+],
+[
+1.156,
+","
+],
+[
+1.156,
+" it"
+],
+[
+1.156,
+" can"
+],
+[
+1.156,
+" make"
+],
+[
+1.156,
+" it"
+],
+[
+1.156,
+" harder"
+],
+[
+1.156,
+" for"
+],
+[
+1.156,
+" families"
+],
+[
+1.156,
+" to"
+],
+[
+1.156,
+" afford"
+],
+[
+1.156,
+" things"
+],
+[
+1.156,
+"."
+]
+],
+"usage": {
+"input_tokens": 14,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 123,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 137
+}
+}

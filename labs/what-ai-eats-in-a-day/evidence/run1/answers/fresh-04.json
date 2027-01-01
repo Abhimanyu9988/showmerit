@@ -1,0 +1,290 @@
+{
+"question": "How long should I boil an egg?",
+"answer": "For a large egg, start timing once the water is boiling:\n\n- **6 minutes:** runny yolk  \n- **8 minutes:** jammy, partly set yolk  \n- **10–12 minutes:** fully set yolk  \n\nTransfer it to cold or ice water afterward to stop the cooking and make it easier to peel.",
+"pieces": [
+[
+0.327,
+"For"
+],
+[
+0.327,
+" a"
+],
+[
+0.398,
+" large"
+],
+[
+0.398,
+" egg"
+],
+[
+0.398,
+","
+],
+[
+0.398,
+" start"
+],
+[
+0.398,
+" timing"
+],
+[
+0.398,
+" once"
+],
+[
+0.398,
+" the"
+],
+[
+0.398,
+" water"
+],
+[
+0.398,
+" is"
+],
+[
+0.398,
+" boiling"
+],
+[
+0.398,
+":\n\n"
+],
+[
+0.398,
+"-"
+],
+[
+0.398,
+" **"
+],
+[
+0.398,
+"6"
+],
+[
+0.398,
+" minutes"
+],
+[
+0.398,
+":**"
+],
+[
+0.398,
+" run"
+],
+[
+0.398,
+"ny"
+],
+[
+0.398,
+" yol"
+],
+[
+0.398,
+"k"
+],
+[
+0.429,
+"  \n"
+],
+[
+0.429,
+"-"
+],
+[
+0.429,
+" **"
+],
+[
+0.429,
+"8"
+],
+[
+0.429,
+" minutes"
+],
+[
+0.429,
+":**"
+],
+[
+0.429,
+" jam"
+],
+[
+0.557,
+"my"
+],
+[
+0.557,
+","
+],
+[
+0.557,
+" partly"
+],
+[
+0.557,
+" set"
+],
+[
+0.557,
+" yol"
+],
+[
+0.557,
+"k"
+],
+[
+0.557,
+"  \n"
+],
+[
+0.557,
+"-"
+],
+[
+0.557,
+" **"
+],
+[
+0.557,
+"10"
+],
+[
+0.557,
+"–"
+],
+[
+0.557,
+"12"
+],
+[
+0.557,
+" minutes"
+],
+[
+0.557,
+":**"
+],
+[
+0.558,
+" fully"
+],
+[
+0.558,
+" set"
+],
+[
+0.558,
+" yol"
+],
+[
+0.558,
+"k"
+],
+[
+0.558,
+"  \n\n"
+],
+[
+0.662,
+"Transfer"
+],
+[
+0.662,
+" it"
+],
+[
+0.662,
+" to"
+],
+[
+0.662,
+" cold"
+],
+[
+0.662,
+" or"
+],
+[
+0.662,
+" ice"
+],
+[
+0.662,
+" water"
+],
+[
+0.662,
+" afterward"
+],
+[
+0.662,
+" to"
+],
+[
+0.663,
+" stop"
+],
+[
+0.663,
+" the"
+],
+[
+0.691,
+" cooking"
+],
+[
+0.691,
+" and"
+],
+[
+0.691,
+" make"
+],
+[
+0.692,
+" it"
+],
+[
+0.692,
+" easier"
+],
+[
+0.692,
+" to"
+],
+[
+0.692,
+" peel"
+],
+[
+0.692,
+"."
+]
+],
+"usage": {
+"input_tokens": 14,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 71,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 85
+}
+}

@@ -1,0 +1,614 @@
+{
+"question": "What can I cook with eggs, rice and spinach?",
+"answer": "You can make **spinach egg fried rice**—quick, filling, and flexible.\n\n1. Cook the rice if it isn’t already cooked; day-old rice works especially well.\n2. Scramble 1–2 eggs in a little oil, then set them aside.\n3. Add a bit more oil to the pan and cook the spinach until wilted.\n4. Add the rice and stir-fry until hot. Mix the egg back in.\n5. Season with salt and pepper. If you have them, add garlic, soy sauce, chili, or a squeeze of lemon.\n\nIf you don’t have oil, you can also stir cooked rice and wilted spinach into beaten eggs and cook it like a frittata.",
+"pieces": [
+[
+0.287,
+"You"
+],
+[
+0.287,
+" can"
+],
+[
+0.399,
+" make"
+],
+[
+0.399,
+" **"
+],
+[
+0.399,
+"spin"
+],
+[
+0.399,
+"ach"
+],
+[
+0.399,
+" egg"
+],
+[
+0.399,
+" fried"
+],
+[
+0.399,
+" rice"
+],
+[
+0.399,
+"**"
+],
+[
+0.399,
+"—"
+],
+[
+0.399,
+"quick"
+],
+[
+0.399,
+","
+],
+[
+0.4,
+" filling"
+],
+[
+0.4,
+","
+],
+[
+0.4,
+" and"
+],
+[
+0.4,
+" flexible"
+],
+[
+0.4,
+".\n\n"
+],
+[
+0.4,
+"1"
+],
+[
+0.516,
+"."
+],
+[
+0.516,
+" Cook"
+],
+[
+0.516,
+" the"
+],
+[
+0.516,
+" rice"
+],
+[
+0.516,
+" if"
+],
+[
+0.517,
+" it"
+],
+[
+0.517,
+" isn"
+],
+[
+0.517,
+"’t"
+],
+[
+0.517,
+" already"
+],
+[
+0.517,
+" cooked"
+],
+[
+0.517,
+";"
+],
+[
+0.517,
+" day"
+],
+[
+0.517,
+"-old"
+],
+[
+0.517,
+" rice"
+],
+[
+0.517,
+" works"
+],
+[
+0.63,
+" especially"
+],
+[
+0.63,
+" well"
+],
+[
+0.63,
+".\n"
+],
+[
+0.63,
+"2"
+],
+[
+0.63,
+"."
+],
+[
+0.63,
+" Scr"
+],
+[
+0.63,
+"amble"
+],
+[
+0.63,
+" "
+],
+[
+0.63,
+"1"
+],
+[
+0.63,
+"–"
+],
+[
+0.63,
+"2"
+],
+[
+0.63,
+" eggs"
+],
+[
+0.63,
+" in"
+],
+[
+0.63,
+" a"
+],
+[
+0.63,
+" little"
+],
+[
+0.744,
+" oil"
+],
+[
+0.744,
+","
+],
+[
+0.744,
+" then"
+],
+[
+0.744,
+" set"
+],
+[
+0.744,
+" them"
+],
+[
+0.744,
+" aside"
+],
+[
+0.744,
+".\n"
+],
+[
+0.744,
+"3"
+],
+[
+0.744,
+"."
+],
+[
+0.744,
+" Add"
+],
+[
+0.744,
+" a"
+],
+[
+0.744,
+" bit"
+],
+[
+0.744,
+" more"
+],
+[
+0.744,
+" oil"
+],
+[
+0.744,
+" to"
+],
+[
+0.839,
+" the"
+],
+[
+0.839,
+" pan"
+],
+[
+0.839,
+" and"
+],
+[
+0.839,
+" cook"
+],
+[
+0.839,
+" the"
+],
+[
+0.84,
+" spinach"
+],
+[
+0.84,
+" until"
+],
+[
+0.84,
+" wilt"
+],
+[
+0.84,
+"ed"
+],
+[
+0.84,
+".\n"
+],
+[
+0.84,
+"4"
+],
+[
+0.84,
+"."
+],
+[
+0.84,
+" Add"
+],
+[
+0.84,
+" the"
+],
+[
+0.84,
+" rice"
+],
+[
+0.84,
+" and"
+],
+[
+0.84,
+" stir"
+],
+[
+0.84,
+"-f"
+],
+[
+0.84,
+"ry"
+],
+[
+0.84,
+" until"
+],
+[
+0.947,
+" hot"
+],
+[
+0.947,
+"."
+],
+[
+0.947,
+" Mix"
+],
+[
+0.947,
+" the"
+],
+[
+0.947,
+" egg"
+],
+[
+0.947,
+" back"
+],
+[
+0.947,
+" in"
+],
+[
+0.947,
+".\n"
+],
+[
+0.947,
+"5"
+],
+[
+0.947,
+"."
+],
+[
+0.947,
+" Season"
+],
+[
+0.947,
+" with"
+],
+[
+0.947,
+" salt"
+],
+[
+0.947,
+" and"
+],
+[
+0.947,
+" pepper"
+],
+[
+0.947,
+"."
+],
+[
+0.947,
+" If"
+],
+[
+0.947,
+" you"
+],
+[
+0.947,
+" have"
+],
+[
+0.947,
+" them"
+],
+[
+1.047,
+","
+],
+[
+1.047,
+" add"
+],
+[
+1.047,
+" garlic"
+],
+[
+1.047,
+","
+],
+[
+1.047,
+" soy"
+],
+[
+1.047,
+" sauce"
+],
+[
+1.047,
+","
+],
+[
+1.047,
+" chili"
+],
+[
+1.047,
+","
+],
+[
+1.047,
+" or"
+],
+[
+1.047,
+" a"
+],
+[
+1.047,
+" squeeze"
+],
+[
+1.047,
+" of"
+],
+[
+1.047,
+" lemon"
+],
+[
+1.047,
+".\n\n"
+],
+[
+1.047,
+"If"
+],
+[
+1.047,
+" you"
+],
+[
+1.047,
+" don"
+],
+[
+1.047,
+"’t"
+],
+[
+1.047,
+" have"
+],
+[
+1.065,
+" oil"
+],
+[
+1.065,
+","
+],
+[
+1.065,
+" you"
+],
+[
+1.183,
+" can"
+],
+[
+1.183,
+" also"
+],
+[
+1.183,
+" stir"
+],
+[
+1.183,
+" cooked"
+],
+[
+1.183,
+" rice"
+],
+[
+1.183,
+" and"
+],
+[
+1.183,
+" wilt"
+],
+[
+1.183,
+"ed"
+],
+[
+1.183,
+" spinach"
+],
+[
+1.183,
+" into"
+],
+[
+1.183,
+" beaten"
+],
+[
+1.183,
+" eggs"
+],
+[
+1.183,
+" and"
+],
+[
+1.217,
+" cook"
+],
+[
+1.217,
+" it"
+],
+[
+1.217,
+" like"
+],
+[
+1.217,
+" a"
+],
+[
+1.217,
+" f"
+],
+[
+1.217,
+"ritt"
+],
+[
+1.217,
+"ata"
+],
+[
+1.217,
+"."
+]
+],
+"usage": {
+"input_tokens": 122,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 152,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 274
+}
+}

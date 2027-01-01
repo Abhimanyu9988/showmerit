@@ -1,0 +1,366 @@
+{
+"question": "Tell me a short bedtime story about a fox.",
+"answer": "When the moon rose, a little fox named Fern curled up beneath a silver birch.\n\nShe listened to the crickets sing and watched the stars blink awake. Just as her eyes began to close, a firefly drifted by and glowed like a tiny lantern.\n\n“Goodnight, little light,” Fern whispered.\n\nThe firefly twinkled once, and Fern dreamed of chasing stars across a soft, moonlit meadow.",
+"pieces": [
+[
+0.379,
+"When"
+],
+[
+0.488,
+" the"
+],
+[
+0.488,
+" moon"
+],
+[
+0.488,
+" rose"
+],
+[
+0.488,
+","
+],
+[
+0.488,
+" a"
+],
+[
+0.488,
+" little"
+],
+[
+0.488,
+" fox"
+],
+[
+0.488,
+" named"
+],
+[
+0.488,
+" Fern"
+],
+[
+0.488,
+" curled"
+],
+[
+0.488,
+" up"
+],
+[
+0.488,
+" beneath"
+],
+[
+0.594,
+" a"
+],
+[
+0.594,
+" silver"
+],
+[
+0.594,
+" bir"
+],
+[
+0.594,
+"ch"
+],
+[
+0.594,
+".\n\n"
+],
+[
+0.594,
+"She"
+],
+[
+0.594,
+" listened"
+],
+[
+0.594,
+" to"
+],
+[
+0.594,
+" the"
+],
+[
+0.594,
+" cr"
+],
+[
+0.594,
+"ickets"
+],
+[
+0.704,
+" sing"
+],
+[
+0.704,
+" and"
+],
+[
+0.704,
+" watched"
+],
+[
+0.704,
+" the"
+],
+[
+0.704,
+" stars"
+],
+[
+0.704,
+" blink"
+],
+[
+0.704,
+" awake"
+],
+[
+0.808,
+"."
+],
+[
+0.808,
+" Just"
+],
+[
+0.808,
+" as"
+],
+[
+0.808,
+" her"
+],
+[
+0.808,
+" eyes"
+],
+[
+0.808,
+" began"
+],
+[
+0.809,
+" to"
+],
+[
+0.809,
+" close"
+],
+[
+0.809,
+","
+],
+[
+0.809,
+" a"
+],
+[
+0.809,
+" fire"
+],
+[
+0.809,
+"fly"
+],
+[
+0.809,
+" drift"
+],
+[
+0.93,
+"ed"
+],
+[
+0.93,
+" by"
+],
+[
+0.93,
+" and"
+],
+[
+0.93,
+" gl"
+],
+[
+0.93,
+"owed"
+],
+[
+0.93,
+" like"
+],
+[
+0.93,
+" a"
+],
+[
+0.93,
+" tiny"
+],
+[
+0.93,
+" lantern"
+],
+[
+0.93,
+".\n\n"
+],
+[
+0.93,
+"“"
+],
+[
+0.93,
+"Good"
+],
+[
+0.93,
+"night"
+],
+[
+0.93,
+","
+],
+[
+0.93,
+" little"
+],
+[
+1.075,
+" light"
+],
+[
+1.075,
+",”"
+],
+[
+1.075,
+" Fern"
+],
+[
+1.075,
+" whispered"
+],
+[
+1.075,
+".\n\n"
+],
+[
+1.075,
+"The"
+],
+[
+1.075,
+" fire"
+],
+[
+1.075,
+"fly"
+],
+[
+1.075,
+" tw"
+],
+[
+1.075,
+"ink"
+],
+[
+1.084,
+"led"
+],
+[
+1.084,
+" once"
+],
+[
+1.277,
+","
+],
+[
+1.277,
+" and"
+],
+[
+1.277,
+" Fern"
+],
+[
+1.277,
+" dreamed"
+],
+[
+1.277,
+" of"
+],
+[
+1.277,
+" chasing"
+],
+[
+1.277,
+" stars"
+],
+[
+1.277,
+" across"
+],
+[
+1.277,
+" a"
+],
+[
+1.277,
+" soft"
+],
+[
+1.277,
+","
+],
+[
+1.277,
+" moon"
+],
+[
+1.277,
+"lit"
+],
+[
+1.277,
+" meadow"
+],
+[
+1.277,
+"."
+]
+],
+"usage": {
+"input_tokens": 16,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 90,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 106
+}
+}

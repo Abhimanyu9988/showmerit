@@ -1,0 +1,246 @@
+{
+"question": "What's a good gift for my dad? He likes gardening.",
+"answer": "A quality pair of **bypass pruning shears** is a useful gift for many gardeners—especially if his current pair is worn out. Other good options include gardening gloves, a comfortable kneeling pad, a seed-starting kit, or a gift card to his favorite nursery.",
+"pieces": [
+[
+0.846,
+"A"
+],
+[
+0.846,
+" quality"
+],
+[
+0.961,
+" pair"
+],
+[
+0.961,
+" of"
+],
+[
+0.961,
+" **"
+],
+[
+0.961,
+"b"
+],
+[
+0.961,
+"ypass"
+],
+[
+0.961,
+" pruning"
+],
+[
+0.961,
+" she"
+],
+[
+1.075,
+"ars"
+],
+[
+1.075,
+"**"
+],
+[
+1.075,
+" is"
+],
+[
+1.075,
+" a"
+],
+[
+1.075,
+" useful"
+],
+[
+1.075,
+" gift"
+],
+[
+1.075,
+" for"
+],
+[
+1.075,
+" many"
+],
+[
+1.075,
+" gardeners"
+],
+[
+1.075,
+"—"
+],
+[
+1.075,
+"especially"
+],
+[
+1.075,
+" if"
+],
+[
+1.075,
+" his"
+],
+[
+1.188,
+" current"
+],
+[
+1.188,
+" pair"
+],
+[
+1.188,
+" is"
+],
+[
+1.188,
+" worn"
+],
+[
+1.188,
+" out"
+],
+[
+1.188,
+"."
+],
+[
+1.188,
+" Other"
+],
+[
+1.297,
+" good"
+],
+[
+1.297,
+" options"
+],
+[
+1.297,
+" include"
+],
+[
+1.297,
+" gardening"
+],
+[
+1.297,
+" gloves"
+],
+[
+1.297,
+","
+],
+[
+1.297,
+" a"
+],
+[
+1.297,
+" comfortable"
+],
+[
+1.297,
+" kne"
+],
+[
+1.297,
+"eling"
+],
+[
+1.297,
+" pad"
+],
+[
+1.297,
+","
+],
+[
+1.297,
+" a"
+],
+[
+1.297,
+" seed"
+],
+[
+1.297,
+"-start"
+],
+[
+1.409,
+"ing"
+],
+[
+1.409,
+" kit"
+],
+[
+1.409,
+","
+],
+[
+1.409,
+" or"
+],
+[
+1.409,
+" a"
+],
+[
+1.409,
+" gift"
+],
+[
+1.409,
+" card"
+],
+[
+1.409,
+" to"
+],
+[
+1.409,
+" his"
+],
+[
+1.409,
+" favorite"
+],
+[
+1.409,
+" nursery"
+],
+[
+1.409,
+"."
+]
+],
+"usage": {
+"input_tokens": 431,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 60,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 491
+}
+}

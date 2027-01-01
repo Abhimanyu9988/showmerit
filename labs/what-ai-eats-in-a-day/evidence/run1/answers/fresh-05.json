@@ -1,0 +1,514 @@
+{
+"question": "What's a good gift for my dad? He likes gardening.",
+"answer": "A great gardening gift is a **quality pair of bypass pruners**—useful for trimming flowers, shrubs, and small branches, and something many gardeners appreciate having a reliable version of.\n\nA few other good options:\n- **A sturdy kneeling pad or garden kneeler** for comfort\n- **A set of heirloom seeds** suited to your local climate\n- **A nice watering can** or adjustable hose nozzle\n- **A garden center gift card**, so he can pick exactly what he needs\n\nIf you tell me your budget and what he likes to grow, I can narrow it down.",
+"pieces": [
+[
+0.429,
+"A"
+],
+[
+0.429,
+" great"
+],
+[
+0.496,
+" gardening"
+],
+[
+0.496,
+" gift"
+],
+[
+0.496,
+" is"
+],
+[
+0.496,
+" a"
+],
+[
+0.496,
+" **"
+],
+[
+0.496,
+"quality"
+],
+[
+0.496,
+" pair"
+],
+[
+0.496,
+" of"
+],
+[
+0.496,
+" bypass"
+],
+[
+0.496,
+" pr"
+],
+[
+0.496,
+"un"
+],
+[
+0.497,
+"ers"
+],
+[
+0.497,
+"**"
+],
+[
+0.497,
+"—"
+],
+[
+0.497,
+"use"
+],
+[
+0.497,
+"ful"
+],
+[
+0.497,
+" for"
+],
+[
+0.497,
+" trimming"
+],
+[
+0.497,
+" flowers"
+],
+[
+0.497,
+","
+],
+[
+0.615,
+" shrubs"
+],
+[
+0.615,
+","
+],
+[
+0.615,
+" and"
+],
+[
+0.615,
+" small"
+],
+[
+0.615,
+" branches"
+],
+[
+0.615,
+","
+],
+[
+0.615,
+" and"
+],
+[
+0.615,
+" something"
+],
+[
+0.615,
+" many"
+],
+[
+0.615,
+" gardeners"
+],
+[
+0.615,
+" appreciate"
+],
+[
+0.732,
+" having"
+],
+[
+0.732,
+" a"
+],
+[
+0.732,
+" reliable"
+],
+[
+0.732,
+" version"
+],
+[
+0.732,
+" of"
+],
+[
+0.733,
+".\n\n"
+],
+[
+0.733,
+"A"
+],
+[
+0.84,
+" few"
+],
+[
+0.841,
+" other"
+],
+[
+0.841,
+" good"
+],
+[
+0.841,
+" options"
+],
+[
+0.841,
+":\n"
+],
+[
+0.841,
+"-"
+],
+[
+0.841,
+" **"
+],
+[
+0.841,
+"A"
+],
+[
+0.841,
+" sturdy"
+],
+[
+0.841,
+" kne"
+],
+[
+0.841,
+"eling"
+],
+[
+0.841,
+" pad"
+],
+[
+0.841,
+" or"
+],
+[
+0.948,
+" garden"
+],
+[
+0.948,
+" kne"
+],
+[
+0.948,
+"eler"
+],
+[
+0.948,
+"**"
+],
+[
+0.948,
+" for"
+],
+[
+0.948,
+" comfort"
+],
+[
+0.948,
+"\n"
+],
+[
+0.948,
+"-"
+],
+[
+0.948,
+" **"
+],
+[
+0.948,
+"A"
+],
+[
+0.948,
+" set"
+],
+[
+0.948,
+" of"
+],
+[
+0.948,
+" heir"
+],
+[
+1.055,
+"loom"
+],
+[
+1.055,
+" seeds"
+],
+[
+1.055,
+"**"
+],
+[
+1.055,
+" suited"
+],
+[
+1.055,
+" to"
+],
+[
+1.055,
+" your"
+],
+[
+1.055,
+" local"
+],
+[
+1.055,
+" climate"
+],
+[
+1.055,
+"\n"
+],
+[
+1.055,
+"-"
+],
+[
+1.055,
+" **"
+],
+[
+1.055,
+"A"
+],
+[
+1.055,
+" nice"
+],
+[
+1.055,
+" watering"
+],
+[
+1.162,
+" can"
+],
+[
+1.162,
+"**"
+],
+[
+1.162,
+" or"
+],
+[
+1.162,
+" adjustable"
+],
+[
+1.162,
+" hose"
+],
+[
+1.163,
+" nozzle"
+],
+[
+1.163,
+"\n"
+],
+[
+1.163,
+"-"
+],
+[
+1.163,
+" **"
+],
+[
+1.163,
+"A"
+],
+[
+1.163,
+" garden"
+],
+[
+1.163,
+" center"
+],
+[
+1.163,
+" gift"
+],
+[
+1.265,
+" card"
+],
+[
+1.265,
+"**,"
+],
+[
+1.265,
+" so"
+],
+[
+1.265,
+" he"
+],
+[
+1.265,
+" can"
+],
+[
+1.265,
+" pick"
+],
+[
+1.265,
+" exactly"
+],
+[
+1.265,
+" what"
+],
+[
+1.265,
+" he"
+],
+[
+1.265,
+" needs"
+],
+[
+1.265,
+"\n\n"
+],
+[
+1.265,
+"If"
+],
+[
+1.265,
+" you"
+],
+[
+1.265,
+" tell"
+],
+[
+1.265,
+" me"
+],
+[
+1.265,
+" your"
+],
+[
+1.348,
+" budget"
+],
+[
+1.348,
+" and"
+],
+[
+1.348,
+" what"
+],
+[
+1.348,
+" he"
+],
+[
+1.348,
+" likes"
+],
+[
+1.348,
+" to"
+],
+[
+1.348,
+" grow"
+],
+[
+1.348,
+","
+],
+[
+1.348,
+" I"
+],
+[
+1.348,
+" can"
+],
+[
+1.348,
+" narrow"
+],
+[
+1.348,
+" it"
+],
+[
+1.35,
+" down"
+],
+[
+1.35,
+"."
+]
+],
+"usage": {
+"input_tokens": 18,
+"input_tokens_details": {
+"cached_tokens": 0,
+"cache_write_tokens": 0,
+"cache_write_tokens_details": {
+"ttl_30m_tokens": 0,
+"ttl_12h_tokens": 0
+}
+},
+"output_tokens": 127,
+"output_tokens_details": {
+"reasoning_tokens": 0
+},
+"total_tokens": 145
+}
+}
