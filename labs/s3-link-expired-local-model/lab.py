@@ -45,7 +45,7 @@ def new_line(a):
     """The first code in the answer that makes a link, as given; or only an ExpiresIn value, put into our own line."""
     for b in code(a):
         m = re.search(r"(?:\w+\s*=\s*)?s3\.generate_presigned_url\(.*?\)\s*(?:#.*)?$", b.strip(), re.S | re.M)
-        if m:
+        if m and "".join(m.group(0).split()) != "".join(LINE.split()):   # skip our own line when the answer quotes it back
             return m.group(0)
     m = re.search(r"ExpiresIn\s*=\s*([0-9*\s]+)", a)
     return LINE.replace("ExpiresIn=60", "ExpiresIn=" + m.group(1).strip()) if m else None
@@ -83,9 +83,14 @@ time.sleep(3)
 amazon = get(q)
 print("real Amazon S3, example key, expired link:", amazon)
 
+# the same expired link in curl, with and without quotes around it
+print("expired link, in quotes:", get(url))
+print("expired link, no quotes:", sh(f"curl -s -w '\\nHTTP %{{http_code}}\\n' {url}")[0])
+print("real Amazon S3, no quotes:", sh(f"curl -s -w '\\nHTTP %{{http_code}}\\n' {q}")[0])
+
 msg = "AccessDenied: Request has expired"
 rows = []
-for n in range(1, 6):
+for n in range(1, 5):
     print(f"\n================ chat {n}")
     q1 = f"This S3 link worked a minute ago. Now curl says: {msg}. The link: {url}\nWhat is the one command I should run first to find out why?"
     msgs = [{"role": "user", "content": q1}]
