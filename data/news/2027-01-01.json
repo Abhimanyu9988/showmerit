@@ -1,0 +1,68 @@
+{
+ "date": "2027-01-01",
+ "stories": [
+  {
+   "company": "Linux",
+   "title": "Linux kernels 6.12, 6.6 and 6.1 now have the ConfusedTCP fix",
+   "what": "The bug is CVE-2026-157840, and it can let someone crash a server over the network without logging in. Its finder wrote on the oss-security list that servers that support both IPv4 and IPv6 are affected. The fix reached 6.12.124, 6.6.167 and 6.1.197 on 30 December; 7.4, 7.3.11 and 6.18.71 already had it.",
+   "why": "Your distro has its own kernel version numbers, so don't go by these alone. Look up its notice for CVE-2026-157840, then update.",
+   "source": "Linux kernel changelog 6.12.124",
+   "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.12.124",
+   "source_date": "2026-12-30"
+  },
+  {
+   "company": "SpaceXSI",
+   "title": "Grok 5 is out in beta, and access is by request",
+   "what": "SpaceXSI says its new model is for coding, engineering and knowledge work. The listed price is $2 per million input tokens and $6 per million output, with API pricing 50% off during the beta. The model card, with more on the safety evaluations, is still to come.",
+   "why": "Planning to send it very long inputs? The 1M context comes after the beta, at 3x the standard price.",
+   "source": "SpaceX Super Intelligence",
+   "url": "https://spacexsi.com/news/grok-5",
+   "source_date": "2026-12-31"
+  },
+  {
+   "company": "Ansible",
+   "title": "Ansible Galaxy downloads are on, but uploads are still off",
+   "what": "The Ansible team has checked every collection and role on Galaxy against its stored copies and checksums, and says it found no sign of tampering. All Galaxy tokens and web logins were reset. The review was still going as of 30 December.",
+   "why": "If you use a GALAXY_TOKEN, generate a new one, because the old one won't work. If you log in on the website, you'll need to reauthorize the GitHub app.",
+   "source": "Ansible community forum",
+   "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041",
+   "source_date": "2026-12-30"
+  },
+  {
+   "company": "AWS",
+   "title": "Amazon RDS can change encryption keys with a Blue/Green switch",
+   "what": "You can now give the green copy of a database a different KMS key, or encrypt one that wasn't encrypted before. Green stays in sync while you get ready, then you switch over. It covers Aurora MySQL, Aurora PostgreSQL, and RDS for MySQL, PostgreSQL and MariaDB, in all AWS Regions.",
+   "why": "The old way was a snapshot and a restore, which AWS says meant long downtime. It says the switch keeps that minimal, but check the RDS User Guide for your engine version before you plan it.",
+   "source": "AWS What's New",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/",
+   "source_date": "2026-12-29"
+  },
+  {
+   "company": "AWS",
+   "title": "EBS gp3a volumes bill for stored data, not provisioned size",
+   "what": "AWS has a new walkthrough on when its Adaptive Volumes, announced in November, save money. In its example, a 2,000 GiB gp3 volume holding 800 GiB costs about $160 a month, and about $78 on gp3a.",
+   "why": "Look at your half-empty volumes. If one is already close to the right size, gp3 stays cheaper, and AWS Transform's storage assessment can price both for you.",
+   "source": "AWS Machine Learning Blog",
+   "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+   "source_date": "2026-12-31"
+  },
+  {
+   "company": "Databricks",
+   "title": "Databricks job tasks can now pass values up to 8 MB",
+   "what": "Task values are how one task in a Lakeflow job hands information to another. The old limit was 49,344 bytes. The new one needs Databricks Runtime 19 or above, or serverless environment version 6 or above.",
+   "why": "If a value was too big to pass between tasks, check your runtime version. On an older one, the higher limit doesn't apply.",
+   "source": "Databricks release notes",
+   "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december",
+   "source_date": "2026-12-30"
+  },
+  {
+   "company": "Cisco",
+   "title": "Cisco tutorial connects an AI assistant to network devices with MCP",
+   "what": "It's a Cisco U. tutorial where you build a Python MCP server, which gives the assistant a controlled way to work with Cisco devices. The example tool reads the status of an interface.",
+   "why": "You'll need intermediate Python, and Cisco suggests a lab such as Cisco Modeling Labs. Its advice is to start read-only and have a person involved in any device change.",
+   "source": "Cisco Blogs",
+   "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-11",
+   "source_date": "2026-12-31"
+  }
+ ]
+}
