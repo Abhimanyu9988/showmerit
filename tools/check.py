@@ -106,12 +106,12 @@ if not total or f"<p>{total} things we ran for real." not in labs or f'<a href="
 # The news page: each day's count matches its stories, every story links a maker's page, and a tested one links its run.
 news = (SITE / "news/index.html").read_text()
 for day, said, block in re.findall(r'id="(\d{4}-\d{2}-\d{2})"><h2>[^<]* \((\d+)\)</h2>(.*?)</section>', news, re.S):
-    stories = re.findall(r'<article class="news-story">(.*?)</article>', block, re.S)
+    stories = re.findall(r'<article class="news-story[^"]*">(.*?)</article>', block, re.S)
     if int(said) != len(stories):
         problems.append(f"news {day}: the heading says {said}, there are {len(stories)}")
     for x in stories:
-        if not re.search(r'<p>Source: <a href="https://', x) or ("Tested by us." in x) != ("/actions/runs/" in x) or ("Tested by us." in x) == ("Not tested by us." in x):
-            problems.append(f"news {day}: {re.search('<h3>(.*?)</h3>', x)[1]}: needs its source, and either our run or 'Not tested by us.'")
+        if not re.search(r'Official source: <a href="https://', x) or ("Tested by us." in x) != ("/actions/runs/" in x) or ("Tested by us." in x) == ("Not tested by us." in x):
+            problems.append(f"news {day}: {re.sub('<[^>]+>', '', re.search('<h3>(.*?)</h3>', x)[1])}: needs its source, and either our run or 'Not tested by us.'")
 
 for path in SITE.rglob("*.html"):                   # an old saved style.css on a new page looks broken (15 Dec 2026)
     for url in re.findall(r'(?:href|src)="(/[a-z-]+\.(?:css|js))"', path.read_text()):

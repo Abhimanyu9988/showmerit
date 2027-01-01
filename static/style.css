@@ -302,8 +302,22 @@ code { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
 .labs li { scroll-margin-top: 16px; }
 .person .jump { font-size: 16px; display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; }
 
-/* Daily news */
-.news-story { padding: 18px 0; border-top: 1px solid var(--line); max-width: 720px; }
-.news-story h3 { margin: 2px 0 8px; }
-.news-story p { margin: 0 0 8px; }
-.news-who { font-size: 14px; font-weight: 700; }
+/* Daily news: one lead story, the rest as cards. Each picture is a real screenshot of the maker's own page. */
+.news-day { padding-bottom: 36px; }
+.news-day h2 { font-size: 22px; color: var(--brand); padding-top: 14px; border-top: 3px solid var(--brand); margin-bottom: 18px; }
+.news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 28px; }
+.news-story p { margin: 0 0 8px; font-size: 16px; line-height: 1.5; }
+.news-story h3 { margin: 2px 0 8px; font-size: 21px; line-height: 1.22; letter-spacing: -.01em; }
+.news-story h3 a { text-decoration: none; }
+.news-story h3 a:hover { text-decoration: underline; }
+.news-story.news-top { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; }
+.news-story.news-top h3 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.12; }
+.news-story.news-top p { font-size: 17px; }
+.news-story .news-who { font-size: 14px; font-weight: 700; color: var(--brand); }
+.news-who span { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.news-story .news-credit { font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
+.news-story .news-source a { font-weight: 700; color: var(--brand); }
+.news-story .proof { font-size: 14px; color: var(--muted); }
+.news-name { height: 100%; display: flex; align-items: center; justify-content: center; background: var(--brand); color: #fff; font: 700 30px/1.1 var(--body); }
+@media (max-width: 900px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .news-story.news-top { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+@media (max-width: 620px) { .news-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; } }
