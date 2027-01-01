@@ -10,6 +10,7 @@ docker network create lab >/dev/null
 docker run -d --name prices --network lab -v "$PWD/prices:/srv:ro" -w /srv python:3.14-alpine python -m http.server 8000 >/dev/null; sleep 3
 for d in */; do d=${d%/}; [ -f $d/index.mjs ] || continue
   echo; echo "######## $d"; cat $d/index.mjs
+  echo "--- TEST 1, ChatGPT: does the handler return it?  grep -n return $d/index.mjs"; grep -n "^[^/]*return" $d/index.mjs || echo "(no return)"
   docker run -d --name fn-$d --network lab -p 9000:8080 -v "$PWD/$d:/var/task:ro" $IMG index.handler >/dev/null; sleep 3
   for i in 1 2 3; do echo "invoke $i: $(curl -s -m 20 -w '  [HTTP %{http_code}]' localhost:9000/2015-03-31/functions/function/invocations -d '{}')"; done
   sleep 2; echo "--- function log"; docker logs fn-$d 2>&1; docker rm -f fn-$d >/dev/null
