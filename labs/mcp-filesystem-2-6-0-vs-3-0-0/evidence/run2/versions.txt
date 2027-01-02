@@ -1,0 +1,8 @@
+2027-01-02 05:58:59 UTC
+node v24.24.0, npm 11.21.3
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+Python 3.14.4
+git version 2.56.1
+server-filesystem 2.6.0 installed: 2.6.0
+server-filesystem 3.0.0 installed: 3.0.0
+newest now: server-filesystem 3.0.0, mcp-server-git 2027.1.1

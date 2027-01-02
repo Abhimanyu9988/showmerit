@@ -1,0 +1,5 @@
+Warning: Cannot access directory /home/runner/work/showmerit/showmerit/--readonly, skipping
+Secure MCP Filesystem Server running on stdio
+Effective allowed directories (from the command line):
+  W/files/typo-2.6.0
+exit 0

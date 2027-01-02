@@ -1,0 +1,19 @@
+version	case	file or folder afterwards	what the client got
+2.6.0	tools: normal / --read-only	18 / 10	-
+2.6.0	delete_file, can't ask (no option)	still there	Nothing was deleted: deleting W/files/2.6.0/notes.txt needs the user's confirmation, and the server cannot ask for it on this connection (the client does not support form elicitation, or is a 2025-era client over HTTP). The server's operator can allow deleting without confirmation by starting it wit
+2.6.0	delete_file, can't ask --allow-unconfirmed-delete	DELETED	Successfully deleted file W/files/2.6.0/notes.txt 
+2.6.0	--readonly (typo), then write_file	WRITTEN	Successfully wrote to W/files/typo-2.6.0/new.txt 
+2.6.0	edit_file apple->pear, dry_run: true	file says: pear	```diff Index: W/files/2.6.0/fruit.txt =================================================================== --- W/files/2.6.0/fruit.txt original +++ W/files/2.6.0/fruit.txt modified @@ -1,1 +1,1 @@ -ap
+2.6.0	edit_file apple->pear, dryRun: true	file says: apple	```diff Index: W/files/2.6.0/fruit.txt =================================================================== --- W/files/2.6.0/fruit.txt original +++ W/files/2.6.0/fruit.txt modified @@ -1,1 +1,1 @@ -ap
+2.6.0	read_text_file 8 MiB, head 3	-	ok, 299 characters back 
+2.6.0	read_text_file 8 MiB, whole	-	error: File too large to read whole: it is 8388600 bytes (8.00 MB), and the limit is 4194304 bytes (4.00 MB). Use read_text_file with the head or tail parameter to read its first or last lines 
+2.6.0	read_media_file 4 MiB .png	-	ok 
+3.0.0	tools: normal / --read-only	18 / 10	-
+3.0.0	delete_file, can't ask (no option)	still there	Nothing was deleted: deleting W/files/3.0.0/notes.txt needs the user's confirmation, and the server cannot ask for it on this connection (the client does not support form elicitation, or is a 2025-era client over HTTP). The server's operator can allow deleting without confirmation by starting it wit
+3.0.0	delete_file, can't ask --allow-unconfirmed-delete	DELETED	Successfully deleted file W/files/3.0.0/notes.txt 
+3.0.0	--readonly (typo), then write_file	not written	THE SERVER STOPPED 
+3.0.0	edit_file apple->pear, dry_run: true	file says: apple	Input validation error: Invalid arguments for tool edit_file: Unrecognized argument "dry_run" (accepted: path, edits, dryRun) 
+3.0.0	edit_file apple->pear, dryRun: true	file says: apple	Dry run: the file was not changed. The edits would make these changes: ```diff Index: W/files/3.0.0/fruit.txt =================================================================== --- W/files/3.0.0/frui
+3.0.0	read_text_file 8 MiB, head 3	-	ok, 299 characters back 
+3.0.0	read_text_file 8 MiB, whole	-	error: File too large to read whole: it is 8388600 bytes (8.00 MB), and the limit is 4194304 bytes (4.00 MB). Use read_text_file with the head or tail parameter to read its first or last lines 
+3.0.0	read_media_file 4 MiB .png	-	error: File too large to read: it is 4194304 bytes (4.00 MB), and the limit is 3670016 bytes (3.50 MB). If it is a text file, use read_text_file, with head or tail to read part of it 
