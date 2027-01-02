@@ -19,7 +19,8 @@
 # "Once the KubeRay operator is running"); showing Step 3's two commands at once and again after the pods are Ready
 # (the page: "Wait for the pods to reach Running state"); a file that carries HEAD_POD from one block to the next (one
 # shell for the reader); for Step 5, reading the dashboard and its jobs API with curl instead of a browser; if a step
-# leaves us with no way on, one fallback named where it happens. No cloud, no secrets.
+# leaves us with no way on, one fallback named where it happens; after the first run, the workarounds w1 to w4 (marked
+# where they run). No cloud, no secrets.
 set -uo pipefail
 cd "$(dirname "$0")"; HERE=$PWD
 OUT=${OUT:-evidence/local}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
@@ -150,6 +151,27 @@ fi
 echo; kubectl version 2>&1 | tee -a "$OUT/versions.txt"
 kubectl get pods -A -o wide > "$OUT/pods.txt" 2>&1
 
+# ---------- [ours, not guide steps] Step 4 Method 2 again, with the cause of run 53257252859's stop removed
+# There, both attempts stopped at `ray job submit` with ray.exceptions.AuthenticationError: pip gave the ray 2.61.0
+# CLI, which turns token authentication on by default (Ray's token-auth page: "Ray 2.61 turns it on by default for
+# every cluster"), while the ray-cluster 1.8.0 chart runs rayproject/ray:2.52.0 with authentication off.
+# W1: the same command with RAY_AUTH_MODE=disabled for the client (the opt-out the error message names).
+# W2: the same command with a ray CLI of the cluster's own version (2.52.0), in a Python 3.10 venv like the head pod's.
+echo; echo "===== [ours] workarounds for Step 4 Method 2"
+sed 's/^ray job submit/RAY_AUTH_MODE=disabled ray job submit/' "$CMDS/q14.sh" > "$CMDS/w1.sh"
+T0=$(date +%s); run w1; T1=$(date +%s)
+note w1 "$RC" "(ours) with RAY_AUTH_MODE=disabled: Job 'raysubmit_...' succeeded" "exit $RC after $((T1-T0)) s; $(grep -E 'submitted successfully|succeeded|failed|CPU|rror' "$OUT/w1.txt" | one)"
+CLV=$(kubectl get pods --selector=ray.io/node-type=head -o jsonpath='{.items[0].spec.containers[0].image}' | cut -d: -f2 | cut -d- -f1)
+echo "[ours] cluster's ray version from the head image: $CLV"
+curl -LsSf https://astral.sh/uv/install.sh | sh > "$OUT/uv-install.txt" 2>&1; UV=$HOME/.local/bin/uv
+$UV venv -q -p 3.10 /tmp/ray-match 2>&1 | tail -2; VIRTUAL_ENV=/tmp/ray-match $UV pip install -q "ray[default]==$CLV" 2>&1 | tail -3
+echo "[ours] matching CLI: $(/tmp/ray-match/bin/ray --version 2>&1 | one)" | tee -a "$OUT/versions.txt"
+{ echo 'export PATH=/tmp/ray-match/bin:$PATH'; cat "$CMDS/q14.sh"; } > "$CMDS/w2.sh"
+T0=$(date +%s); run w2; T1=$(date +%s)
+note w2 "$RC" "(ours) with a ray $CLV CLI, the page's command unchanged: Job 'raysubmit_...' succeeded" "exit $RC after $((T1-T0)) s; $(grep -E 'submitted successfully|succeeded|failed|CPU|rror' "$OUT/w2.txt" | one)"
+curl -s -m 20 http://127.0.0.1:8265/api/jobs/ > "$OUT/dashboard-jobs-after.json"
+echo "[ours] jobs API after the workarounds: $(python3 -c 'import json,sys; j=json.load(open(sys.argv[1])); print(len(j), [(x.get("submission_id"), x.get("status")) for x in j])' "$OUT/dashboard-jobs-after.json" 2>&1)"
+
 # ---------- Step 6: Cleanup
 run q16; note q16 "$RC" 'port-forward killed; kind cluster deleted' "exit $RC; $(said q16); clusters left: $(kind get clusters 2>&1 | one)"
 
@@ -161,9 +183,23 @@ if ! kubectl get nodes >/dev/null 2>&1; then kind delete cluster; echo "[ours] f
 run o3; note o3 "$RC" 'CRDs and the KubeRay operator applied into ray-system from github.com/kuberay-project/kuberay ... ?ref=v1.8.0' "exit $RC; $(grep -ciE 'created|configured' "$OUT/o3.txt") objects created; $(grep -iE 'error|unable|fatal|404' "$OUT/o3.txt" | head -3 | one)"
 echo "[ours] waiting for the operator, at most 300 s"
 kubectl -n ray-system wait --for=condition=Available deploy --all --timeout=300s 2>&1 | tee "$OUT/operator-wait-kustomize.txt"
+kubectl get crd -o name 2>&1 | grep ray.io | tee "$OUT/o3-crds.txt"; echo "[ours] ray.io CRDs after the page's Method 2: $(grep -c . "$OUT/o3-crds.txt") (rayclusters needed for Step 3: $(grep -c rayclusters "$OUT/o3-crds.txt"))"
 cp "$CMDS/o4.sh" "$CMDS/o4k.sh"; run o4k; note o4k "$RC" 'kuberay-operator-xxxx  1/1  Running' "exit $RC; $(said o4k)"
 kubectl -n ray-system get deploy -o jsonpath='{range .items[*]}{.metadata.name}={.spec.template.spec.containers[0].image}{"\n"}{end}' 2>&1 | sed 's/^/kustomize: /' | tee -a "$OUT/versions.txt"
 echo "[ours] clean-up of the side route: kind delete cluster"; kind delete cluster 2>&1 | tail -2
+# [ours, not guide steps] Method 2 again with the cause removed: kubectl apply (client-side) stores the whole object in
+# the last-applied-configuration annotation, and the rayclusters, rayjobs and rayservices CRDs are over the 262144-byte
+# annotation limit. W3: --server-side. W4: kubectl create -k. Each on a fresh cluster from the page's Step 1.
+for W in w3 w4; do
+  echo; echo "===== [ours] $W"
+  cp "$CMDS/o1.sh" "$CMDS/${W}c.sh"; run ${W}c >/dev/null; kubectl get nodes >/dev/null 2>&1 || { kind delete cluster; kind create cluster 2>&1 | tail -1; }
+  if [ $W = w3 ]; then sed 's/^kubectl apply -k /kubectl apply --server-side -k /' "$CMDS/o3.sh" > "$CMDS/$W.sh"; else sed 's/^kubectl apply -k /kubectl create -k /' "$CMDS/o3.sh" > "$CMDS/$W.sh"; fi
+  run $W
+  kubectl -n ray-system wait --for=condition=Available deploy --all --timeout=300s 2>&1 | tail -1
+  kubectl get crd -o name 2>&1 | grep ray.io | tee "$OUT/$W-crds.txt"
+  note $W "$RC" "(ours) $(grep -E '^kubectl (apply|create)' "$CMDS/$W.sh"): all four ray.io CRDs and the operator" "exit $RC; $(grep -c . "$OUT/$W-crds.txt") ray.io CRDs: $(one < "$OUT/$W-crds.txt"); operator: $(kubectl get pods -n ray-system --no-headers 2>&1 | one)"
+  kind delete cluster 2>&1 | tail -1
+done
 
 echo "run finished $(date -u +%FT%TZ)"
 cat "$OUT/steps.tsv"

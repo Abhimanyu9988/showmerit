@@ -1,0 +1,2190 @@
+7Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261216.650
+Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+Build Date: 2026-12-16T19:58:31Z
+Worker ID: {072939a6-1662-429f-8387-1023d72e62c7}
+Region: centralus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261220.41.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Complete job name: run (1)
+##[group]Run actions/checkout@v7
+with:
+  repository: Abhimanyu9988/showmerit
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+env:
+  LAB: guide-kuberay-raycluster-quickstart
+  REVISION: lab/guide-2027-01-02-kuberay-raycluster-quickstart
+  GITHUB_TOKEN: ***
+  SCREENSHOTS: 1
+##[endgroup]
+Syncing repository: Abhimanyu9988/showmerit
+##[group]Getting Git version info
+Working directory is '/home/runner/work/showmerit/showmerit'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/fc6a5000-b809-4f14-aa10-1bce9c4f97b5' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/showmerit/showmerit
+Deleting the contents of '/home/runner/work/showmerit/showmerit'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/showmerit/showmerit
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/showmerit/showmerit/.git/
+[command]/usr/bin/git remote add origin https://github.com/Abhimanyu9988/showmerit
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-3aa455ee-aca9-4af6-b707-f42cf025961a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/showmerit/showmerit/.git.path /home/runner/work/_temp/git-credentials-3aa455ee-aca9-4af6-b707-f42cf025961a.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/showmerit/showmerit/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3aa455ee-aca9-4af6-b707-f42cf025961a.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3aa455ee-aca9-4af6-b707-f42cf025961a.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-3aa455ee-aca9-4af6-b707-f42cf025961a.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4229e55649ac16bfe98ed6dfd82c4a285792e81c:refs/remotes/origin/lab/guide-2027-01-02-kuberay-raycluster-quickstart
+From https://github.com/Abhimanyu9988/showmerit
+ * [new ref]         4229e55649ac16bfe98ed6dfd82c4a285792e81c -> origin/lab/guide-2027-01-02-kuberay-raycluster-quickstart
+[command]/usr/bin/git branch --list --remote origin/lab/guide-2027-01-02-kuberay-raycluster-quickstart
+  origin/lab/guide-2027-01-02-kuberay-raycluster-quickstart
+[command]/usr/bin/git rev-parse refs/remotes/origin/lab/guide-2027-01-02-kuberay-raycluster-quickstart
+4229e55649ac16bfe98ed6dfd82c4a285792e81c
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B lab/guide-2027-01-02-kuberay-raycluster-quickstart refs/remotes/origin/lab/guide-2027-01-02-kuberay-raycluster-quickstart
+Switched to a new branch 'lab/guide-2027-01-02-kuberay-raycluster-quickstart'
+branch 'lab/guide-2027-01-02-kuberay-raycluster-quickstart' set up to track 'origin/lab/guide-2027-01-02-kuberay-raycluster-quickstart'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+4229e55649ac16bfe98ed6dfd82c4a285792e81c
+##[group]Run sudo curl -sSLo /usr/local/bin/kind https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64
+[36;1msudo curl -sSLo /usr/local/bin/kind https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64[0m
+[36;1msudo curl -sSLo /usr/local/bin/kubectl https://dl.k8s.io/release/v1.34.1/bin/linux/amd64/kubectl[0m
+[36;1msudo chmod +x /usr/local/bin/kind /usr/local/bin/kubectl[0m
+shell: /usr/bin/bash -e {0}
+env:
+  LAB: guide-kuberay-raycluster-quickstart
+  REVISION: lab/guide-2027-01-02-kuberay-raycluster-quickstart
+  GITHUB_TOKEN: ***
+  SCREENSHOTS: 1
+##[endgroup]
+##[group]Run OUT=evidence/run1 bash labs/$LAB/check.sh
+[36;1mOUT=evidence/run1 bash labs/$LAB/check.sh[0m
+shell: /usr/bin/bash -e {0}
+env:
+  LAB: guide-kuberay-raycluster-quickstart
+  REVISION: lab/guide-2027-01-02-kuberay-raycluster-quickstart
+  GITHUB_TOKEN: ***
+  SCREENSHOTS: 1
+##[endgroup]
+q1	sh	kind create cluster --image=kindest/node:v1.26.0
+q2	sh	# Deploy a sample RayCluster CR from the KubeRay Helm chart repo:
+q3	sh	# Once the RayCluster CR has been created, you can view it by running:
+q4	sh	NAME                 DESIRED WORKERS   AVAILABLE WORKERS   CPUS   MEMORY   GPUS   STATUS   AGE
+q5	sh	# View the pods in the RayCluster named "raycluster-kuberay"
+q6	sh	NAME                                          READY   STATUS    RESTARTS   AGE
+q7	sh	export HEAD_POD=$(kubectl get pods --selector=ray.io/node-type=head -o custom-columns=POD:metadata.name --no-headers)
+q8	sh	raycluster-kuberay-head
+q9	sh	# Print the cluster resources.
+q10	sh	2023-04-07 10:57:46,472 INFO worker.py:1243 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+q11	sh	kubectl get service raycluster-kuberay-head-svc
+q12	sh	NAME                          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)                                         AGE
+q13	sh	# Execute this in a separate shell.
+q14	sh	# The following job's logs will show the Ray cluster's total resource capacity, including 2 CPUs.
+q15	sh	Job submission server address: http://localhost:8265
+q16	sh	# Kill the `kubectl port-forward` background job in the earlier step
+o1	sh	kind create cluster --image=kindest/node:v1.26.0
+o2	sh	helm repo add kuberay https://ray-project.github.io/kuberay-helm/
+o3	sh	# Install CRD and KubeRay operator into the ray-system namespace.
+o4	sh	kubectl get pods -n ray-system
+o5	text	NAME                                READY   STATUS    RESTARTS   AGE
+j1	shell	pip install "ray[default]"
+k1	bash	# For AMD64 / x86_64
+guide: https://docs.ray.io/en/latest/kuberay/getting-started/raycluster-quick-start.html
+read: 2027-01-02, ray-project/ray master da02640, raycluster-quick-start.md blob 8f22b05, operator-installation.md blob 5886421
+run started 2027-01-02T05:59:43Z
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+v4.3.3+gcd79a89
+docker 29.4.2
+Python 3.14.4
+pip 25.1.1 from /usr/lib/python3/dist-packages/pip (python 3.14)
+Ubuntu 26.04.1 LTS
+x86_64
+cpus 4
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          13           0           1          14
+live quickstart source: same as the copy
+[ours] {{< stableVersion >}} on the live kind page: v0.33.0
+
+## k1 (05:59:48)
+$ # For AMD64 / x86_64
+$ [ $(uname -m) = x86_64 ] && curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-amd64
+$ # For ARM64
+$ [ $(uname -m) = aarch64 ] && curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-arm64
+$ chmod +x ./kind
+$ sudo mv ./kind /usr/local/bin/kind
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100     97 100     97   0      0    714      0                              0
+100     97 100     97   0      0    714      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+100 10.04M 100 10.04M   0      0 27.62M      0                              0
+100 10.04M 100 10.04M   0      0 27.62M      0                              0
+100 10.04M 100 10.04M   0      0 27.62M      0                              0
+[exit 0]
+-> guide says: kind installed in /usr/local/bin
+-> happened:   exit 0; kind v0.33.0 go1.26.7 linux/amd64 
+kind v0.33.0 go1.26.7 linux/amd64
+
+## q1 (05:59:48)
+$ kind create cluster --image=kindest/node:v1.26.0
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.26.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.26.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Thanks for using kind! 😊
+[exit 0]
+-> guide says: a local Kubernetes cluster (kindest/node:v1.26.0)
+-> happened:   exit 0 after 30 s; Creating cluster "kind" ... • Ensuring node image (kindest/node:v1.26.0) 🖼️ ... ✓ Ensuring node image (kindest/node:v1.26.0) 🖼️ Set kubectl context to "kind-kind" 
+NAME                 STATUS     ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION     CONTAINER-RUNTIME
+kind-control-plane   NotReady   control-plane   4s    v1.26.0   172.18.0.2    <none>        Ubuntu 22.04.1 LTS   7.0.0-1024-azure   containerd://1.6.12
+(operator page Step 1 skipped, as it says: the cluster from the quickstart's Step 1 is there)
+
+## o2 (06:00:19)
+$ helm repo add kuberay https://ray-project.github.io/kuberay-helm/
+$ helm repo update
+$ kubectl create namespace ray-system
+$ helm install kuberay-operator kuberay/kuberay-operator --version 1.8.0 -n ray-system
+"kuberay" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "kuberay" chart repository
+Update Complete. ⎈Happy Helming!⎈
+namespace/ray-system created
+NAME: kuberay-operator
+LAST DEPLOYED: Sat Jan  2 06:00:24 2027
+NAMESPACE: ray-system
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+[exit 0]
+-> guide says: Method 1 (Helm): kuberay repo added, ray-system namespace, kuberay-operator 1.8.0 installed
+-> happened:   exit 0; "kuberay" has been added to your repositories ...Successfully got an update from the "kuberay" chart repository namespace/ray-system created STATUS: deployed REVISION: 1 
+[ours] waiting for the operator (the quickstart: Once the KubeRay operator is running), at most 300 s
+deployment.apps/kuberay-operator condition met
+
+## o4 (06:00:50)
+$ kubectl get pods -n ray-system
+NAME                               READY   STATUS    RESTARTS   AGE
+kuberay-operator-849fb8b9d-56bvf   1/1     Running   0          17s
+[exit 0]
+-> guide says: kuberay-operator-xxxx  1/1  Running
+-> happened:   exit 0; NAME READY STATUS RESTARTS AGE kuberay-operator-849fb8b9d-56bvf 1/1 Running 0 17s 
+-- the page's sample output (o5):
+   | NAME                                READY   STATUS    RESTARTS   AGE
+   | kuberay-operator-6bc45dd644-gwtqv   1/1     Running   0          24s
+NAME            	NAMESPACE 	REVISION	UPDATED                                	STATUS  	CHART                 	APP VERSION
+kuberay-operator	ray-system	1       	2027-01-02 06:00:24.010093416 +0000 UTC	deployed	kuberay-operator-1.8.0	           
+kuberay-operator=quay.io/kuberay/operator:v1.8.0
+
+## q2 (06:00:51)
+$ # Deploy a sample RayCluster CR from the KubeRay Helm chart repo:
+$ helm install raycluster kuberay/ray-cluster --version 1.8.0
+NAME: raycluster
+LAST DEPLOYED: Sat Jan  2 06:00:51 2027
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+[exit 0]
+-> guide says: the sample RayCluster CR from the KubeRay Helm chart repo (ray-cluster 1.8.0) is installed
+-> happened:   exit 0; NAME: raycluster STATUS: deployed 
+
+## q3 (06:00:51)
+$ # Once the RayCluster CR has been created, you can view it by running:
+$ kubectl get rayclusters
+NAME                 DESIRED WORKERS   AVAILABLE WORKERS   CPUS   MEMORY   GPUS   STATUS   AGE
+raycluster-kuberay   1                                     2      6Gi      0               0s
+[exit 0]
+-> guide says: raycluster-kuberay 1 1 2 3G 0 ready (page sample, at 55s)
+-> happened:   exit 0, at once: NAME DESIRED WORKERS AVAILABLE WORKERS CPUS MEMORY GPUS STATUS AGE raycluster-kuberay 1 2 6Gi 0 0s 
+-- the page's sample output (q4):
+   | NAME                 DESIRED WORKERS   AVAILABLE WORKERS   CPUS   MEMORY   GPUS   STATUS   AGE
+   | raycluster-kuberay   1                 1                   2      3G       0      ready    55s
+
+## q5 (06:00:51)
+$ # View the pods in the RayCluster named "raycluster-kuberay"
+$ kubectl get pods --selector=ray.io/cluster=raycluster-kuberay
+NAME                                          READY   STATUS              RESTARTS   AGE
+raycluster-kuberay-head-pzf5b                 0/1     ContainerCreating   0          0s
+raycluster-kuberay-workergroup-worker-p2k8d   0/1     Init:0/1            0          0s
+[exit 0]
+-> guide says: raycluster-kuberay-head and one ...-worker-workergroup-xxxxx, both 1/1 Running
+-> happened:   exit 0, at once: NAME READY STATUS RESTARTS AGE raycluster-kuberay-head-pzf5b 0/1 ContainerCreating 0 0s raycluster-kuberay-workergroup-worker-p2k8d 0/1 Init:0/1 0 0s 
+-- the page's sample output (q6):
+   | NAME                                          READY   STATUS    RESTARTS   AGE
+   | raycluster-kuberay-head                       1/1     Running   0          XXs
+   | raycluster-kuberay-worker-workergroup-xvfkr   1/1     Running   0          XXs
+[ours] waiting for both pods (the page: Wait for the pods to reach Running state. This may take a few minutes), at most 900 s
+pod/raycluster-kuberay-head-pzf5b condition met
+pod/raycluster-kuberay-workergroup-worker-p2k8d condition met
+[ours] pods Ready after 45 s
+
+## q3again (06:01:36)
+$ # Once the RayCluster CR has been created, you can view it by running:
+$ kubectl get rayclusters
+NAME                 DESIRED WORKERS   AVAILABLE WORKERS   CPUS   MEMORY   GPUS   STATUS   AGE
+raycluster-kuberay   1                 1                   2      6Gi      0      ready    45s
+[exit 0]
+-> guide says: (ours, same command after the wait) raycluster-kuberay 1 1 2 3G 0 ready
+-> happened:   exit 0 after 45 s wait; NAME DESIRED WORKERS AVAILABLE WORKERS CPUS MEMORY GPUS STATUS AGE raycluster-kuberay 1 1 2 6Gi 0 ready 45s 
+
+## q5again (06:01:36)
+$ # View the pods in the RayCluster named "raycluster-kuberay"
+$ kubectl get pods --selector=ray.io/cluster=raycluster-kuberay
+NAME                                          READY   STATUS    RESTARTS   AGE
+raycluster-kuberay-head-pzf5b                 1/1     Running   0          45s
+raycluster-kuberay-workergroup-worker-p2k8d   1/1     Running   0          45s
+[exit 0]
+-> guide says: (ours, same command after the wait) head and worker 1/1 Running
+-> happened:   exit 0; NAME READY STATUS RESTARTS AGE raycluster-kuberay-head-pzf5b 1/1 Running 0 45s raycluster-kuberay-workergroup-worker-p2k8d 1/1 Running 0 45s 
+raycluster-kuberay-head-pzf5b=rayproject/ray:2.52.0
+raycluster-kuberay-workergroup-worker-p2k8d=rayproject/ray:2.52.0
+
+## q7 (06:01:37)
+$ export HEAD_POD=$(kubectl get pods --selector=ray.io/node-type=head -o custom-columns=POD:metadata.name --no-headers)
+$ echo $HEAD_POD
+raycluster-kuberay-head-pzf5b
+[exit 0]
+-> guide says: raycluster-kuberay-head
+-> happened:   exit 0; raycluster-kuberay-head-pzf5b 
+
+## q9 (06:01:37)
+$ # Print the cluster resources.
+$ kubectl exec -it $HEAD_POD -- python -c "import ray; ray.init(); print(ray.cluster_resources())"
+Unable to use a TTY - input is not a terminal or the right kind of file
+2027-01-01 22:01:37,492	INFO worker.py:1696 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+2027-01-01 22:01:37,495	INFO worker.py:1837 -- Connecting to existing Ray cluster at address: 10.244.0.6:6379...
+2027-01-01 22:01:37,505	INFO worker.py:2014 -- Connected to Ray cluster. View the dashboard at [1m[32m10.244.0.6:8265 [39m[22m
+/home/ray/anaconda3/lib/python3.10/site-packages/ray/_private/worker.py:2062: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+{'CPU': 2.0, 'memory': 6442450944.0, 'object_store_memory': 1651888127.0, 'node:10.244.0.7': 1.0, 'node:__internal_head__': 1.0, 'node:10.244.0.6': 1.0}
+[exit 0]
+-> guide says: Connected to Ray cluster ... {'CPU': 2.0, 'memory': 3000000000.0, two node: entries, 'node:__internal_head__': 1.0, object_store_memory}
+-> happened:   exit 0; Unable to use a TTY - input is not a terminal or the right kind of file 2027-01-01 22:01:37,505	INFO worker.py:2014 -- Connected to Ray cluster. View the dashboard at [1m[32m10.244.0.6:8265 [39m[22m /home/ray/anaconda3/lib/python3.10/site-packages/ray/_private/worker.py:2062: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0 {'CPU': 2.0, 'memory': 6442450944.0, 'object_store_memory': 1651888127.0, 'node:10.244.0.7': 1.0, 'node:__internal_head__': 1.0, 'node:10.244.0.6': 1.0} 
+-- the page's sample output (q10):
+   | 2023-04-07 10:57:46,472 INFO worker.py:1243 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+   | 2023-04-07 10:57:46,472 INFO worker.py:1364 -- Connecting to existing Ray cluster at address: 10.244.0.6:6379...
+   | 2023-04-07 10:57:46,482 INFO worker.py:1550 -- Connected to Ray cluster. View the dashboard at http://10.244.0.6:8265
+   | {'CPU': 2.0,
+   |  'memory': 3000000000.0,
+   |  'node:10.244.0.6': 1.0,
+   |  'node:10.244.0.7': 1.0,
+   |  'node:__internal_head__': 1.0,
+   |  'object_store_memory': 749467238.0}
+
+## q11 (06:01:38)
+$ kubectl get service raycluster-kuberay-head-svc
+NAME                          TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)                                         AGE
+raycluster-kuberay-head-svc   ClusterIP   None         <none>        10001/TCP,8265/TCP,6379/TCP,8080/TCP,8000/TCP   47s
+[exit 0]
+-> guide says: raycluster-kuberay-head-svc ClusterIP None <none> 10001/TCP,8265/TCP,6379/TCP,8080/TCP,8000/TCP
+-> happened:   exit 0; NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE raycluster-kuberay-head-svc ClusterIP None <none> 10001/TCP,8265/TCP,6379/TCP,8080/TCP,8000/TCP 47s 
+-- the page's sample output (q12):
+   | NAME                          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)                                         AGE
+   | raycluster-kuberay-head-svc   ClusterIP   None          <none>        10001/TCP,8265/TCP,6379/TCP,8080/TCP,8000/TCP   57s
+
+## q13 (06:01:38)
+$ # Execute this in a separate shell.
+$ kubectl port-forward service/raycluster-kuberay-head-svc 8265:8265 > /dev/null &
+[exit 0]
+-> guide says: (no output) port 8265 forwarded in the background
+-> happened:   exit 0; 
+[ours] port-forward process: 6548 kubectl port-forward service/raycluster-kuberay-head-svc 8265:8265 
+[ours] the ray CLI, as the linked Ray Jobs quickstart says to install it (the quickstart page itself doesn't say)
+
+## j1 (06:01:41)
+$ pip install "ray[default]"
+Defaulting to user installation because normal site-packages is not writeable
+Collecting ray[default]
+  Downloading ray-2.61.0-cp314-cp314-manylinux2014_x86_64.whl.metadata (23 kB)
+Requirement already satisfied: click>=7.0 in /usr/lib/python3/dist-packages (from ray[default]) (8.1.8)
+Requirement already satisfied: filelock in /usr/local/lib/python3.14/dist-packages (from ray[default]) (4.7.0)
+Requirement already satisfied: jsonschema in /usr/lib/python3/dist-packages (from ray[default]) (4.19.2)
+Collecting msgpack<2.0.0,>=1.0.0 (from ray[default])
+  Downloading msgpack-1.2.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Requirement already satisfied: packaging>=24.2 in /usr/lib/python3/dist-packages (from ray[default]) (26.0)
+Requirement already satisfied: protobuf>=3.20.3 in /usr/lib/python3/dist-packages (from ray[default]) (4.21.12)
+Requirement already satisfied: pyyaml in /usr/lib/python3/dist-packages (from ray[default]) (6.0.3)
+Requirement already satisfied: requests in /usr/lib/python3/dist-packages (from ray[default]) (2.32.5)
+Collecting aiohttp>=3.14.4 (from ray[default])
+  Downloading aiohttp-3.14.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting aiohttp_cors (from ray[default])
+  Downloading aiohttp_cors-0.8.1-py3-none-any.whl.metadata (20 kB)
+Collecting colorful (from ray[default])
+  Downloading colorful-0.5.8-py2.py3-none-any.whl.metadata (17 kB)
+Collecting py-spy>=0.4.0 (from ray[default])
+  Downloading py_spy-0.4.4-py2.py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (17 kB)
+Collecting grpcio>=1.42.0 (from ray[default])
+  Downloading grpcio-1.86.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+Collecting opencensus (from ray[default])
+  Downloading opencensus-0.11.4-py2.py3-none-any.whl.metadata (12 kB)
+Collecting opentelemetry-sdk>=1.30.0 (from ray[default])
+  Downloading opentelemetry_sdk-1.46.2-py3-none-any.whl.metadata (1.7 kB)
+Collecting opentelemetry-exporter-prometheus (from ray[default])
+  Downloading opentelemetry_exporter_prometheus-0.67b2-py3-none-any.whl.metadata (2.1 kB)
+Collecting opentelemetry-proto (from ray[default])
+  Downloading opentelemetry_proto-1.46.2-py3-none-any.whl.metadata (2.4 kB)
+Collecting pydantic<3,>=2.13.0 (from ray[default])
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting prometheus_client>=0.7.1 (from ray[default])
+  Downloading prometheus_client-0.27.0-py3-none-any.whl.metadata (2.0 kB)
+Collecting smart_open (from ray[default])
+  Downloading smart_open-10.1.0-py3-none-any.whl.metadata (24 kB)
+Collecting virtualenv!=20.21.1,>=20.0.24 (from ray[default])
+  Downloading virtualenv-21.19.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<3,>=2.13.0->ray[default])
+  Downloading annotated_types-0.9.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic<3,>=2.13.0->ray[default])
+  Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-extensions>=4.16.0 (from pydantic<3,>=2.13.0->ray[default])
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic<3,>=2.13.0->ray[default])
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp>=3.14.4->ray[default])
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp>=3.14.4->ray[default])
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Requirement already satisfied: attrs>=17.3.0 in /usr/lib/python3/dist-packages (from aiohttp>=3.14.4->ray[default]) (25.4.0)
+Collecting frozenlist>=1.1.1 (from aiohttp>=3.14.4->ray[default])
+  Downloading frozenlist-1.8.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp>=3.14.4->ray[default])
+  Downloading multidict-7.3.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp>=3.14.4->ray[default])
+  Downloading propcache-0.5.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp>=3.14.4->ray[default])
+  Downloading yarl-1.25.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Requirement already satisfied: idna>=2.0 in /usr/lib/python3/dist-packages (from yarl<2.0,>=1.25.1->aiohttp>=3.14.4->ray[default]) (3.11)
+Collecting opentelemetry-api==1.46.2 (from opentelemetry-sdk>=1.30.0->ray[default])
+  Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
+Collecting opentelemetry-semantic-conventions==0.67b2 (from opentelemetry-sdk>=1.30.0->ray[default])
+  Downloading opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl.metadata (2.5 kB)
+Collecting distlib<1,>=0.4.3 (from virtualenv!=20.21.1,>=20.0.24->ray[default])
+  Downloading distlib-0.4.5-py2.py3-none-any.whl.metadata (5.3 kB)
+Collecting packaging>=24.2 (from ray[default])
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Requirement already satisfied: platformdirs<5,>=4.4 in /usr/local/lib/python3.14/dist-packages (from virtualenv!=20.21.1,>=20.0.24->ray[default]) (4.16.0)
+Collecting python-discovery>=1.9.2 (from virtualenv!=20.21.1,>=20.0.24->ray[default])
+  Downloading python_discovery-1.9.16-py3-none-any.whl.metadata (4.2 kB)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /usr/lib/python3/dist-packages (from jsonschema->ray[default]) (2023.12.1)
+Requirement already satisfied: referencing>=0.28.4 in /usr/lib/python3/dist-packages (from jsonschema->ray[default]) (0.36.2)
+Requirement already satisfied: rpds-py>=0.7.1 in /usr/lib/python3/dist-packages (from jsonschema->ray[default]) (0.27.1)
+Collecting opencensus-context>=0.1.3 (from opencensus->ray[default])
+  Downloading opencensus_context-0.1.3-py2.py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: six~=1.16 in /usr/lib/python3/dist-packages (from opencensus->ray[default]) (1.17.0)
+Collecting google-api-core<3.0.0,>=1.0.0 (from opencensus->ray[default])
+  Downloading google_api_core-2.46.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting googleapis-common-protos<2.0.0,>=1.69.2 (from google-api-core<3.0.0,>=1.0.0->opencensus->ray[default])
+  Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting protobuf>=3.20.3 (from ray[default])
+  Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+Collecting proto-plus<2.0.0,>=1.26.1 (from google-api-core<3.0.0,>=1.0.0->opencensus->ray[default])
+  Downloading proto_plus-1.29.0-py3-none-any.whl.metadata (2.2 kB)
+Collecting google-auth<3.0.0,>=2.14.1 (from google-api-core<3.0.0,>=1.0.0->opencensus->ray[default])
+  Downloading google_auth-2.63.7-py3-none-any.whl.metadata (6.3 kB)
+Collecting requests (from ray[default])
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in /usr/lib/python3/dist-packages (from google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]) (0.4.1)
+Requirement already satisfied: cryptography>=41.0.5 in /usr/lib/python3/dist-packages (from google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]) (46.0.5)
+Collecting charset_normalizer<4,>=2 (from requests->ray[default])
+  Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Requirement already satisfied: urllib3<3,>=1.26 in /usr/lib/python3/dist-packages (from requests->ray[default]) (2.6.3)
+Requirement already satisfied: certifi>=2023.5.7 in /usr/lib/python3/dist-packages (from requests->ray[default]) (2026.1.4)
+Requirement already satisfied: pyasn1<0.7.0,>=0.4.6 in /usr/lib/python3/dist-packages (from pyasn1-modules>=0.2.1->google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]) (0.6.3)
+Collecting wrapt (from smart_open->ray[default])
+  Downloading wrapt-2.5.2-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Downloading ray-2.61.0-cp314-cp314-manylinux2014_x86_64.whl (81.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 81.1/81.1 MB 126.8 MB/s eta 0:00:00
+Downloading msgpack-1.2.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (465 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 335.8 MB/s eta 0:00:00
+Downloading aiohttp-3.14.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 215.1 MB/s eta 0:00:00
+Downloading multidict-7.3.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (533 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 533.4/533.4 kB 120.7 MB/s eta 0:00:00
+Downloading yarl-1.25.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading annotated_types-0.9.0-py3-none-any.whl (13 kB)
+Downloading frozenlist-1.8.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+Downloading grpcio-1.86.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 154.3 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading opentelemetry_sdk-1.46.2-py3-none-any.whl (143 kB)
+Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)
+Downloading opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl (223 kB)
+Downloading prometheus_client-0.27.0-py3-none-any.whl (68 kB)
+Downloading propcache-0.5.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (232 kB)
+Downloading py_spy-0.4.4-py2.py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 189.4 MB/s eta 0:00:00
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading virtualenv-21.19.0-py3-none-any.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 175.7 MB/s eta 0:00:00
+Downloading distlib-0.4.5-py2.py3-none-any.whl (474 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading python_discovery-1.9.16-py3-none-any.whl (101 kB)
+Downloading aiohttp_cors-0.8.1-py3-none-any.whl (25 kB)
+Downloading colorful-0.5.8-py2.py3-none-any.whl (201 kB)
+Downloading opencensus-0.11.4-py2.py3-none-any.whl (128 kB)
+Downloading google_api_core-2.46.2-py3-none-any.whl (235 kB)
+Downloading google_auth-2.63.7-py3-none-any.whl (283 kB)
+Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+Downloading proto_plus-1.29.0-py3-none-any.whl (50 kB)
+Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading opencensus_context-0.1.3-py2.py3-none-any.whl (5.1 kB)
+Downloading opentelemetry_exporter_prometheus-0.67b2-py3-none-any.whl (13 kB)
+Downloading opentelemetry_proto-1.46.2-py3-none-any.whl (72 kB)
+Downloading smart_open-10.1.0-py3-none-any.whl (78 kB)
+Downloading wrapt-2.5.2-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (251 kB)
+Installing collected packages: py-spy, opencensus-context, distlib, colorful, wrapt, typing-extensions, python-discovery, protobuf, propcache, prometheus_client, packaging, multidict, msgpack, frozenlist, charset_normalizer, annotated-types, aiohappyeyeballs, yarl, virtualenv, typing-inspection, smart_open, requests, pydantic-core, proto-plus, opentelemetry-proto, opentelemetry-api, grpcio, googleapis-common-protos, google-auth, aiosignal, pydantic, opentelemetry-semantic-conventions, google-api-core, aiohttp, ray, opentelemetry-sdk, opencensus, aiohttp_cors, opentelemetry-exporter-prometheus
+
+Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiohttp_cors-0.8.1 aiosignal-1.4.0 annotated-types-0.9.0 charset_normalizer-3.5.3 colorful-0.5.8 distlib-0.4.5 frozenlist-1.8.0 google-api-core-2.46.2 google-auth-2.63.7 googleapis-common-protos-1.76.0 grpcio-1.86.1 msgpack-1.2.4 multidict-7.3.0 opencensus-0.11.4 opencensus-context-0.1.3 opentelemetry-api-1.46.2 opentelemetry-exporter-prometheus-0.67b2 opentelemetry-proto-1.46.2 opentelemetry-sdk-1.46.2 opentelemetry-semantic-conventions-0.67b2 packaging-26.4 prometheus_client-0.27.0 propcache-0.5.4 proto-plus-1.29.0 protobuf-7.37.1 py-spy-0.4.4 pydantic-2.14.4 pydantic-core-2.50.5 python-discovery-1.9.16 ray-2.61.0 requests-2.34.2 smart_open-10.1.0 typing-extensions-4.16.0 typing-inspection-0.4.5 virtualenv-21.19.0 wrapt-2.5.2 yarl-1.25.1
+[exit 0]
+-> guide says: pip install "ray[default]" installs Ray with the ray CLI
+-> happened:   exit 0; ray: /home/runner/.local/bin/ray; 
+ray, version 2.61.0
+
+## q14 (06:01:56)
+$ # The following job's logs will show the Ray cluster's total resource capacity, including 2 CPUs.
+$ ray job submit --address http://localhost:8265 -- python -c "import ray; ray.init(); print(ray.cluster_resources())"
+Traceback (most recent call last):
+  File "/home/runner/.local/bin/ray", line 8, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/scripts/scripts.py", line 3033, in main
+    return cli()
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1161, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1082, in main
+    rv = self.invoke(ctx)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1443, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/click/core.py", line 788, in invoke
+    return __callback(*args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/dashboard/modules/job/cli_utils.py", line 54, in wrapper
+    return func(*args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/autoscaler/_private/cli_logger.py", line 812, in wrapper
+    return f(*args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/dashboard/modules/job/cli.py", line 303, in submit
+    client = _get_sdk_client(
+        address, create_cluster_if_needed=True, headers=headers, verify=verify
+    )
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/dashboard/modules/job/cli.py", line 35, in _get_sdk_client
+    client = JobSubmissionClient(
+        address,
+    ...<2 lines>...
+        verify=verify,
+    )
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/dashboard/modules/job/sdk.py", line 103, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        address=api_server_url,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/dashboard/modules/dashboard_sdk.py", line 242, in __init__
+    self._headers.update(**get_auth_headers_if_auth_enabled(self._headers))
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/_private/authentication/http_token_authentication.py", line 226, in get_auth_headers_if_auth_enabled
+    auth_headers = token_loader.get_token_for_http_header()
+  File "python/ray/includes/rpc_token_authentication.pxi", line 151, in ray._raylet.AuthenticationTokenLoader.get_token_for_http_header
+  File "python/ray/includes/rpc_token_authentication.pxi", line 101, in ray._raylet.AuthenticationTokenLoader.has_token
+ray.exceptions.AuthenticationError: Token authentication is enabled on this client, but it has no token or the cluster has token authentication disabled. To connect to a cluster with token authentication, run `ray get-auth-token` on the head node and copy the token to ~/.ray/auth_token on this machine, or to a file that RAY_AUTH_TOKEN_PATH points to. If the cluster was started with RAY_AUTH_MODE=disabled, set RAY_AUTH_MODE=disabled here too. See https://docs.ray.io/en/latest/ray-security/token-auth.html for more information.
+[exit 1]
+-> guide says: Job 'raysubmit_...' submitted successfully ... {'CPU': 2.0, ...} ... Job 'raysubmit_...' succeeded
+-> happened:   exit 1 after 0 s; ray.exceptions.AuthenticationError: Token authentication is enabled on this client, but it has no token or the cluster has token authentication disabled. To connect to a cluster with token authentication, run `ray get-auth-token` on the head node and copy the token to ~/.ray/auth_token on this machine, or to a file that RAY_AUTH_TOKEN_PATH points to. If the cluster was started with RAY_AUTH_MODE=disabled, set RAY_AUTH_MODE=disabled here too. See https://docs.ray.io/en/latest/ray-security/token-auth.html for more information. 
+
+## Step 5 [ours: curl instead of a browser] http://127.0.0.1:8265
+-> guide says: the dashboard at 127.0.0.1:8265 shows the job from Step 4 under Recent jobs
+-> happened:   dashboard HTTP 200, <title>Ray Dashboard ; jobs API: 1 [(None, 'SUCCEEDED')]
+
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.26.0
+Warning: version difference between client (1.34) and server (1.26) exceeds the supported minor version skew of +/-1
+
+## q16 (06:01:59)
+$ # Kill the `kubectl port-forward` background job in the earlier step
+$ killall kubectl
+$ kind delete cluster
+Deleting cluster "kind" ...
+Deleted nodes: ["kind-control-plane"]
+[exit 0]
+-> guide says: port-forward killed; kind cluster deleted
+-> happened:   exit 0; Deleting cluster "kind" ... Deleted nodes: ["kind-control-plane"] ; clusters left: No kind clusters found. 
+
+===== side route: KubeRay Operator Installation, Method 2 (Kustomize)
+
+## o1 (06:02:09)
+$ kind create cluster --image=kindest/node:v1.26.0
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.26.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.26.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+[exit 0]
+-> guide says: a local Kubernetes cluster (kindest/node:v1.26.0)
+-> happened:   exit 0 after 15 s; Set kubectl context to "kind-kind" 
+
+## o3 (06:02:24)
+$ # Install CRD and KubeRay operator into the ray-system namespace.
+$ kubectl create namespace ray-system
+$ mkdir -p kuberay-operator
+$ cat > kuberay-operator/kustomization.yaml <<EOF
+$ namespace: ray-system
+$ resources:
+$ - github.com/kuberay-project/kuberay/ray-operator/config/default?ref=v1.8.0
+$ EOF
+$ kubectl apply -k kuberay-operator
+namespace/ray-system created
+customresourcedefinition.apiextensions.k8s.io/raycronjobs.ray.io created
+serviceaccount/kuberay-operator created
+role.rbac.authorization.k8s.io/kuberay-operator-leader-election created
+clusterrole.rbac.authorization.k8s.io/kuberay-operator created
+rolebinding.rbac.authorization.k8s.io/kuberay-operator-leader-election created
+clusterrolebinding.rbac.authorization.k8s.io/kuberay-operator created
+service/kuberay-operator created
+deployment.apps/kuberay-operator created
+Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayclusters.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes
+Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayjobs.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes
+Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayservices.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes
+[exit 1]
+-> guide says: CRDs and the KubeRay operator applied into ray-system from github.com/kuberay-project/kuberay ... ?ref=v1.8.0
+-> happened:   exit 1; 9 objects created; Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayclusters.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayjobs.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayservices.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes 
+[ours] waiting for the operator, at most 300 s
+deployment.apps/kuberay-operator condition met
+
+## o4k (06:02:54)
+$ kubectl get pods -n ray-system
+NAME                                READY   STATUS    RESTARTS   AGE
+kuberay-operator-7d89b9cbf6-wqmkl   1/1     Running   0          18s
+[exit 0]
+-> guide says: kuberay-operator-xxxx  1/1  Running
+-> happened:   exit 0; NAME READY STATUS RESTARTS AGE kuberay-operator-7d89b9cbf6-wqmkl 1/1 Running 0 18s 
+kustomize: kuberay-operator=quay.io/kuberay/operator:v1.8.0
+[ours] clean-up of the side route: kind delete cluster
+Deleting cluster "kind" ...
+Deleted nodes: ["kind-control-plane"]
+run finished 2027-01-02T06:02:57Z
+step	command	exit	guide_says	what_happened
+k1	[ $(uname -m) = x86_64 ] && curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-amd64	0	kind installed in /usr/local/bin	exit 0; kind v0.33.0 go1.26.7 linux/amd64 
+q1	kind create cluster --image=kindest/node:v1.26.0	0	a local Kubernetes cluster (kindest/node:v1.26.0)	exit 0 after 30 s; Creating cluster "kind" ... • Ensuring node image (kindest/node:v1.26.0) 🖼️ ... ✓ Ensuring node image (kindest/node:v1.26.0) 🖼️ Set kubectl context to "kind-kind" 
+o2	helm repo add kuberay https://ray-project.github.io/kuberay-helm/	0	Method 1 (Helm): kuberay repo added, ray-system namespace, kuberay-operator 1.8.0 installed	exit 0; "kuberay" has been added to your repositories ...Successfully got an update from the "kuberay" chart repository namespace/ray-system created STATUS: deployed REVISION: 1 
+o4	kubectl get pods -n ray-system	0	kuberay-operator-xxxx  1/1  Running	exit 0; NAME READY STATUS RESTARTS AGE kuberay-operator-849fb8b9d-56bvf 1/1 Running 0 17s 
+q2	helm install raycluster kuberay/ray-cluster --version 1.8.0	0	the sample RayCluster CR from the KubeRay Helm chart repo (ray-cluster 1.8.0) is installed	exit 0; NAME: raycluster STATUS: deployed 
+q3	kubectl get rayclusters	0	raycluster-kuberay 1 1 2 3G 0 ready (page sample, at 55s)	exit 0, at once: NAME DESIRED WORKERS AVAILABLE WORKERS CPUS MEMORY GPUS STATUS AGE raycluster-kuberay 1 2 6Gi 0 0s 
+q5	kubectl get pods --selector=ray.io/cluster=raycluster-kuberay	0	raycluster-kuberay-head and one ...-worker-workergroup-xxxxx, both 1/1 Running	exit 0, at once: NAME READY STATUS RESTARTS AGE raycluster-kuberay-head-pzf5b 0/1 ContainerCreating 0 0s raycluster-kuberay-workergroup-worker-p2k8d 0/1 Init:0/1 0 0s 
+q3again	kubectl get rayclusters	0	(ours, same command after the wait) raycluster-kuberay 1 1 2 3G 0 ready	exit 0 after 45 s wait; NAME DESIRED WORKERS AVAILABLE WORKERS CPUS MEMORY GPUS STATUS AGE raycluster-kuberay 1 1 2 6Gi 0 ready 45s 
+q5again	kubectl get pods --selector=ray.io/cluster=raycluster-kuberay	0	(ours, same command after the wait) head and worker 1/1 Running	exit 0; NAME READY STATUS RESTARTS AGE raycluster-kuberay-head-pzf5b 1/1 Running 0 45s raycluster-kuberay-workergroup-worker-p2k8d 1/1 Running 0 45s 
+q7	export HEAD_POD=$(kubectl get pods --selector=ray.io/node-type=head -o custom-columns=POD:metadata.name --no-headers)	0	raycluster-kuberay-head	exit 0; raycluster-kuberay-head-pzf5b 
+q9	kubectl exec -it $HEAD_POD -- python -c "import ray; ray.init(); print(ray.cluster_resources())"	0	Connected to Ray cluster ... {'CPU': 2.0, 'memory': 3000000000.0, two node: entries, 'node:__internal_head__': 1.0, object_store_memory}	exit 0; Unable to use a TTY - input is not a terminal or the right kind of file 2027-01-01 22:01:37,505	INFO worker.py:2014 -- Connected to Ray cluster. View the dashboard at [1m[32m10.244.0.6:8265 [39m[22m /home/ray/anaconda3/lib/python3.10/site-packages/ray/_private/worker.py:2062: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0 {'CPU': 2.0, 'memory': 6442450944.0, 'object_store_memory': 1651888127.0, 'node:10.244.0.7': 1.0, 'node:__internal_head__': 1.0, 'node:10.244.0.6': 1.0} 
+q11	kubectl get service raycluster-kuberay-head-svc	0	raycluster-kuberay-head-svc ClusterIP None <none> 10001/TCP,8265/TCP,6379/TCP,8080/TCP,8000/TCP	exit 0; NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE raycluster-kuberay-head-svc ClusterIP None <none> 10001/TCP,8265/TCP,6379/TCP,8080/TCP,8000/TCP 47s 
+q13	kubectl port-forward service/raycluster-kuberay-head-svc 8265:8265 > /dev/null &	0	(no output) port 8265 forwarded in the background	exit 0; 
+j1	pip install "ray[default]"	0	pip install "ray[default]" installs Ray with the ray CLI	exit 0; ray: /home/runner/.local/bin/ray; 
+q14	ray job submit --address http://localhost:8265 -- python -c "import ray; ray.init(); print(ray.cluster_resources())"	1	Job 'raysubmit_...' submitted successfully ... {'CPU': 2.0, ...} ... Job 'raysubmit_...' succeeded	exit 1 after 0 s; ray.exceptions.AuthenticationError: Token authentication is enabled on this client, but it has no token or the cluster has token authentication disabled. To connect to a cluster with token authentication, run `ray get-auth-token` on the head node and copy the token to ~/.ray/auth_token on this machine, or to a file that RAY_AUTH_TOKEN_PATH points to. If the cluster was started with RAY_AUTH_MODE=disabled, set RAY_AUTH_MODE=disabled here too. See https://docs.ray.io/en/latest/ray-security/token-auth.html for more information. 
+step5	step5	-	the dashboard at 127.0.0.1:8265 shows the job from Step 4 under Recent jobs	dashboard HTTP 200, <title>Ray Dashboard ; jobs API: 1 [(None, 'SUCCEEDED')]
+q16	killall kubectl	0	port-forward killed; kind cluster deleted	exit 0; Deleting cluster "kind" ... Deleted nodes: ["kind-control-plane"] ; clusters left: No kind clusters found. 
+o1	kind create cluster --image=kindest/node:v1.26.0	0	a local Kubernetes cluster (kindest/node:v1.26.0)	exit 0 after 15 s; Set kubectl context to "kind-kind" 
+o3	kubectl create namespace ray-system	1	CRDs and the KubeRay operator applied into ray-system from github.com/kuberay-project/kuberay ... ?ref=v1.8.0	exit 1; 9 objects created; Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayclusters.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayjobs.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayservices.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes 
+o4k	kubectl get pods -n ray-system	0	kuberay-operator-xxxx  1/1  Running	exit 0; NAME READY STATUS RESTARTS AGE kuberay-operator-7d89b9cbf6-wqmkl 1/1 Running 0 18s 
+##[group]Run for f in labs/$LAB/evidence/run1/*.*; do case "$f" in *.png) continue;; esac; echo "===== FILE $(basename $f)"; head -c 30000 "$f"; done
+[36;1mfor f in labs/$LAB/evidence/run1/*.*; do case "$f" in *.png) continue;; esac; echo "===== FILE $(basename $f)"; head -c 30000 "$f"; done[0m
+shell: /usr/bin/bash -e {0}
+env:
+  LAB: guide-kuberay-raycluster-quickstart
+  REVISION: lab/guide-2027-01-02-kuberay-raycluster-quickstart
+  GITHUB_TOKEN: ***
+  SCREENSHOTS: 1
+##[endgroup]
+===== FILE commands.tsv
+q1	sh	kind create cluster --image=kindest/node:v1.26.0
+q2	sh	# Deploy a sample RayCluster CR from the KubeRay Helm chart repo:
+q3	sh	# Once the RayCluster CR has been created, you can view it by running:
+q4	sh	NAME                 DESIRED WORKERS   AVAILABLE WORKERS   CPUS   MEMORY   GPUS   STATUS   AGE
+q5	sh	# View the pods in the RayCluster named "raycluster-kuberay"
+q6	sh	NAME                                          READY   STATUS    RESTARTS   AGE
+q7	sh	export HEAD_POD=$(kubectl get pods --selector=ray.io/node-type=head -o custom-columns=POD:metadata.name --no-headers)
+q8	sh	raycluster-kuberay-head
+q9	sh	# Print the cluster resources.
+q10	sh	2023-04-07 10:57:46,472 INFO worker.py:1243 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+q11	sh	kubectl get service raycluster-kuberay-head-svc
+q12	sh	NAME                          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)                                         AGE
+q13	sh	# Execute this in a separate shell.
+q14	sh	# The following job's logs will show the Ray cluster's total resource capacity, including 2 CPUs.
+q15	sh	Job submission server address: http://localhost:8265
+q16	sh	# Kill the `kubectl port-forward` background job in the earlier step
+o1	sh	kind create cluster --image=kindest/node:v1.26.0
+o2	sh	helm repo add kuberay https://ray-project.github.io/kuberay-helm/
+o3	sh	# Install CRD and KubeRay operator into the ray-system namespace.
+o4	sh	kubectl get pods -n ray-system
+o5	text	NAME                                READY   STATUS    RESTARTS   AGE
+j1	shell	pip install "ray[default]"
+k1	bash	# For AMD64 / x86_64
+===== FILE dashboard-jobs.json
+[{"type": "DRIVER", "job_id": "01000000", "submission_id": null, "driver_info": {"id": "01000000", "node_ip_address": "10.244.0.6", "pid": "548"}, "status": "SUCCEEDED", "entrypoint": "python -c \"import ray; ray.init(); print(ray.cluster_resources())\"", "message": null, "error_type": null, "start_time": 1798869697809, "end_time": 1798869698344, "metadata": {}, "runtime_env": {}, "driver_agent_http_address": null, "driver_node_id": null, "driver_exit_code": null}]===== FILE dashboard.html
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="shortcut icon" href="./favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Ray Dashboard</title><script defer="defer" src="./static/js/main.32399d4c.js"></script><link href="./static/css/main.388a904b.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>===== FILE j1.txt
+Defaulting to user installation because normal site-packages is not writeable
+Collecting ray[default]
+  Downloading ray-2.61.0-cp314-cp314-manylinux2014_x86_64.whl.metadata (23 kB)
+Requirement already satisfied: click>=7.0 in /usr/lib/python3/dist-packages (from ray[default]) (8.1.8)
+Requirement already satisfied: filelock in /usr/local/lib/python3.14/dist-packages (from ray[default]) (4.7.0)
+Requirement already satisfied: jsonschema in /usr/lib/python3/dist-packages (from ray[default]) (4.19.2)
+Collecting msgpack<2.0.0,>=1.0.0 (from ray[default])
+  Downloading msgpack-1.2.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Requirement already satisfied: packaging>=24.2 in /usr/lib/python3/dist-packages (from ray[default]) (26.0)
+Requirement already satisfied: protobuf>=3.20.3 in /usr/lib/python3/dist-packages (from ray[default]) (4.21.12)
+Requirement already satisfied: pyyaml in /usr/lib/python3/dist-packages (from ray[default]) (6.0.3)
+Requirement already satisfied: requests in /usr/lib/python3/dist-packages (from ray[default]) (2.32.5)
+Collecting aiohttp>=3.14.4 (from ray[default])
+  Downloading aiohttp-3.14.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting aiohttp_cors (from ray[default])
+  Downloading aiohttp_cors-0.8.1-py3-none-any.whl.metadata (20 kB)
+Collecting colorful (from ray[default])
+  Downloading colorful-0.5.8-py2.py3-none-any.whl.metadata (17 kB)
+Collecting py-spy>=0.4.0 (from ray[default])
+  Downloading py_spy-0.4.4-py2.py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (17 kB)
+Collecting grpcio>=1.42.0 (from ray[default])
+  Downloading grpcio-1.86.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+Collecting opencensus (from ray[default])
+  Downloading opencensus-0.11.4-py2.py3-none-any.whl.metadata (12 kB)
+Collecting opentelemetry-sdk>=1.30.0 (from ray[default])
+  Downloading opentelemetry_sdk-1.46.2-py3-none-any.whl.metadata (1.7 kB)
+Collecting opentelemetry-exporter-prometheus (from ray[default])
+  Downloading opentelemetry_exporter_prometheus-0.67b2-py3-none-any.whl.metadata (2.1 kB)
+Collecting opentelemetry-proto (from ray[default])
+  Downloading opentelemetry_proto-1.46.2-py3-none-any.whl.metadata (2.4 kB)
+Collecting pydantic<3,>=2.13.0 (from ray[default])
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting prometheus_client>=0.7.1 (from ray[default])
+  Downloading prometheus_client-0.27.0-py3-none-any.whl.metadata (2.0 kB)
+Collecting smart_open (from ray[default])
+  Downloading smart_open-10.1.0-py3-none-any.whl.metadata (24 kB)
+Collecting virtualenv!=20.21.1,>=20.0.24 (from ray[default])
+  Downloading virtualenv-21.19.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<3,>=2.13.0->ray[default])
+  Downloading annotated_types-0.9.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic<3,>=2.13.0->ray[default])
+  Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-extensions>=4.16.0 (from pydantic<3,>=2.13.0->ray[default])
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic<3,>=2.13.0->ray[default])
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp>=3.14.4->ray[default])
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp>=3.14.4->ray[default])
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Requirement already satisfied: attrs>=17.3.0 in /usr/lib/python3/dist-packages (from aiohttp>=3.14.4->ray[default]) (25.4.0)
+Collecting frozenlist>=1.1.1 (from aiohttp>=3.14.4->ray[default])
+  Downloading frozenlist-1.8.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp>=3.14.4->ray[default])
+  Downloading multidict-7.3.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp>=3.14.4->ray[default])
+  Downloading propcache-0.5.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp>=3.14.4->ray[default])
+  Downloading yarl-1.25.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Requirement already satisfied: idna>=2.0 in /usr/lib/python3/dist-packages (from yarl<2.0,>=1.25.1->aiohttp>=3.14.4->ray[default]) (3.11)
+Collecting opentelemetry-api==1.46.2 (from opentelemetry-sdk>=1.30.0->ray[default])
+  Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
+Collecting opentelemetry-semantic-conventions==0.67b2 (from opentelemetry-sdk>=1.30.0->ray[default])
+  Downloading opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl.metadata (2.5 kB)
+Collecting distlib<1,>=0.4.3 (from virtualenv!=20.21.1,>=20.0.24->ray[default])
+  Downloading distlib-0.4.5-py2.py3-none-any.whl.metadata (5.3 kB)
+Collecting packaging>=24.2 (from ray[default])
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Requirement already satisfied: platformdirs<5,>=4.4 in /usr/local/lib/python3.14/dist-packages (from virtualenv!=20.21.1,>=20.0.24->ray[default]) (4.16.0)
+Collecting python-discovery>=1.9.2 (from virtualenv!=20.21.1,>=20.0.24->ray[default])
+  Downloading python_discovery-1.9.16-py3-none-any.whl.metadata (4.2 kB)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /usr/lib/python3/dist-packages (from jsonschema->ray[default]) (2023.12.1)
+Requirement already satisfied: referencing>=0.28.4 in /usr/lib/python3/dist-packages (from jsonschema->ray[default]) (0.36.2)
+Requirement already satisfied: rpds-py>=0.7.1 in /usr/lib/python3/dist-packages (from jsonschema->ray[default]) (0.27.1)
+Collecting opencensus-context>=0.1.3 (from opencensus->ray[default])
+  Downloading opencensus_context-0.1.3-py2.py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: six~=1.16 in /usr/lib/python3/dist-packages (from opencensus->ray[default]) (1.17.0)
+Collecting google-api-core<3.0.0,>=1.0.0 (from opencensus->ray[default])
+  Downloading google_api_core-2.46.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting googleapis-common-protos<2.0.0,>=1.69.2 (from google-api-core<3.0.0,>=1.0.0->opencensus->ray[default])
+  Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting protobuf>=3.20.3 (from ray[default])
+  Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+Collecting proto-plus<2.0.0,>=1.26.1 (from google-api-core<3.0.0,>=1.0.0->opencensus->ray[default])
+  Downloading proto_plus-1.29.0-py3-none-any.whl.metadata (2.2 kB)
+Collecting google-auth<3.0.0,>=2.14.1 (from google-api-core<3.0.0,>=1.0.0->opencensus->ray[default])
+  Downloading google_auth-2.63.7-py3-none-any.whl.metadata (6.3 kB)
+Collecting requests (from ray[default])
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in /usr/lib/python3/dist-packages (from google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]) (0.4.1)
+Requirement already satisfied: cryptography>=41.0.5 in /usr/lib/python3/dist-packages (from google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]) (46.0.5)
+Collecting charset_normalizer<4,>=2 (from requests->ray[default])
+  Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Requirement already satisfied: urllib3<3,>=1.26 in /usr/lib/python3/dist-packages (from requests->ray[default]) (2.6.3)
+Requirement already satisfied: certifi>=2023.5.7 in /usr/lib/python3/dist-packages (from requests->ray[default]) (2026.1.4)
+Requirement already satisfied: pyasn1<0.7.0,>=0.4.6 in /usr/lib/python3/dist-packages (from pyasn1-modules>=0.2.1->google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]) (0.6.3)
+Collecting wrapt (from smart_open->ray[default])
+  Downloading wrapt-2.5.2-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Downloading ray-2.61.0-cp314-cp314-manylinux2014_x86_64.whl (81.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 81.1/81.1 MB 126.8 MB/s eta 0:00:00
+Downloading msgpack-1.2.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (465 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 335.8 MB/s eta 0:00:00
+Downloading aiohttp-3.14.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 215.1 MB/s eta 0:00:00
+Downloading multidict-7.3.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (533 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 533.4/533.4 kB 120.7 MB/s eta 0:00:00
+Downloading yarl-1.25.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading annotated_types-0.9.0-py3-none-any.whl (13 kB)
+Downloading frozenlist-1.8.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+Downloading grpcio-1.86.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 154.3 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading opentelemetry_sdk-1.46.2-py3-none-any.whl (143 kB)
+Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)
+Downloading opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl (223 kB)
+Downloading prometheus_client-0.27.0-py3-none-any.whl (68 kB)
+Downloading propcache-0.5.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (232 kB)
+Downloading py_spy-0.4.4-py2.py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 189.4 MB/s eta 0:00:00
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading virtualenv-21.19.0-py3-none-any.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 175.7 MB/s eta 0:00:00
+Downloading distlib-0.4.5-py2.py3-none-any.whl (474 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading python_discovery-1.9.16-py3-none-any.whl (101 kB)
+Downloading aiohttp_cors-0.8.1-py3-none-any.whl (25 kB)
+Downloading colorful-0.5.8-py2.py3-none-any.whl (201 kB)
+Downloading opencensus-0.11.4-py2.py3-none-any.whl (128 kB)
+Downloading google_api_core-2.46.2-py3-none-any.whl (235 kB)
+Downloading google_auth-2.63.7-py3-none-any.whl (283 kB)
+Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+Downloading proto_plus-1.29.0-py3-none-any.whl (50 kB)
+Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading opencensus_context-0.1.3-py2.py3-none-any.whl (5.1 kB)
+Downloading opentelemetry_exporter_prometheus-0.67b2-py3-none-any.whl (13 kB)
+Downloading opentelemetry_proto-1.46.2-py3-none-any.whl (72 kB)
+Downloading smart_open-10.1.0-py3-none-any.whl (78 kB)
+Downloading wrapt-2.5.2-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (251 kB)
+Installing collected packages: py-spy, opencensus-context, distlib, colorful, wrapt, typing-extensions, python-discovery, protobuf, propcache, prometheus_client, packaging, multidict, msgpack, frozenlist, charset_normalizer, annotated-types, aiohappyeyeballs, yarl, virtualenv, typing-inspection, smart_open, requests, pydantic-core, proto-plus, opentelemetry-proto, opentelemetry-api, grpcio, googleapis-common-protos, google-auth, aiosignal, pydantic, opentelemetry-semantic-conventions, google-api-core, aiohttp, ray, opentelemetry-sdk, opencensus, aiohttp_cors, opentelemetry-exporter-prometheus
+
+Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiohttp_cors-0.8.1 aiosignal-1.4.0 annotated-types-0.9.0 charset_normalizer-3.5.3 colorful-0.5.8 distlib-0.4.5 frozenlist-1.8.0 google-api-core-2.46.2 google-auth-2.63.7 googleapis-common-protos-1.76.0 grpcio-1.86.1 msgpack-1.2.4 multidict-7.3.0 opencensus-0.11.4 opencensus-context-0.1.3 opentelemetry-api-1.46.2 opentelemetry-exporter-prometheus-0.67b2 opentelemetry-proto-1.46.2 opentelemetry-sdk-1.46.2 opentelemetry-semantic-conventions-0.67b2 packaging-26.4 prometheus_client-0.27.0 propcache-0.5.4 proto-plus-1.29.0 protobuf-7.37.1 py-spy-0.4.4 pydantic-2.14.4 pydantic-core-2.50.5 python-discovery-1.9.16 ray-2.61.0 requests-2.34.2 smart_open-10.1.0 typing-extensions-4.16.0 typing-inspection-0.4.5 virtualenv-21.19.0 wrapt-2.5.2 yarl-1.25.1
+===== FILE k1.txt
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100     97 100     97   0      0    714      0                              0
+100     97 100     97   0      0    714      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+100 10.04M 100 10.04M   0      0 27.62M      0                              0
+100 10.04M 100 10.04M   0      0 27.62M      0                              0
+100 10.04M 100 10.04M   0      0 27.62M      0                              0
+===== FILE live-quickstart.md
+---
+myst:
+  html_meta:
+    description: "Deploy a RayCluster on Kubernetes, run a job in the head pod or through the job submission SDK, and open the Ray dashboard."
+---
+
+(kuberay-raycluster-quickstart)=
+
+# RayCluster Quickstart
+
+This guide shows you how to manage and interact with Ray clusters on Kubernetes.
+
+## Preparation
+
+* Install [kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl) (>= 1.23), [Helm](https://helm.sh/docs/intro/install/) (>= v3.4) if needed, [Kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation), and [Docker](https://docs.docker.com/engine/install/).
+* Make sure your Kubernetes cluster has at least 4 CPU and 4 GB RAM.
+
+## Step 1: Create a Kubernetes cluster
+
+This step creates a local Kubernetes cluster using [Kind](https://kind.sigs.k8s.io/). If you already have a Kubernetes cluster, you can skip this step.
+
+```sh
+kind create cluster --image=kindest/node:v1.26.0
+```
+
+## Step 2: Deploy a KubeRay operator
+
+Follow [this document](kuberay-operator-deploy) to install the latest stable KubeRay operator from the Helm repository.
+
+(raycluster-deploy)=
+## Step 3: Deploy a RayCluster custom resource
+
+Once the KubeRay operator is running, you're ready to deploy a RayCluster. Create a RayCluster Custom Resource (CR) in the `default` namespace.
+
+```sh
+# Deploy a sample RayCluster CR from the KubeRay Helm chart repo:
+helm install raycluster kuberay/ray-cluster --version 1.8.0
+```
+
+
+Once the RayCluster CR has been created, you can view it by running:
+
+```sh
+# Once the RayCluster CR has been created, you can view it by running:
+kubectl get rayclusters
+```
+
+```sh
+NAME                 DESIRED WORKERS   AVAILABLE WORKERS   CPUS   MEMORY   GPUS   STATUS   AGE
+raycluster-kuberay   1                 1                   2      3G       0      ready    55s
+```
+
+The KubeRay operator detects the RayCluster object and starts your Ray cluster by creating head and worker pods. To view Ray cluster's pods, run the following command:
+
+```sh
+# View the pods in the RayCluster named "raycluster-kuberay"
+kubectl get pods --selector=ray.io/cluster=raycluster-kuberay
+```
+
+```sh
+NAME                                          READY   STATUS    RESTARTS   AGE
+raycluster-kuberay-head                       1/1     Running   0          XXs
+raycluster-kuberay-worker-workergroup-xvfkr   1/1     Running   0          XXs
+```
+
+Wait for the pods to reach `Running` state. This may take a few minutes, downloading the Ray images takes most of this time. If your pods stick in the `Pending` state, you can check for errors using `kubectl describe pod raycluster-kuberay-xxxx-xxxxx` and ensure your Docker resource limits meet the requirements.
+
+## Step 4: Run an application on a RayCluster
+
+Now, interact with the RayCluster deployed.
+
+### Method 1: Execute a Ray job in the head Pod
+
+The most straightforward way to experiment with your RayCluster is to exec directly into the head pod. First, identify your RayCluster's head pod:
+
+```sh
+export HEAD_POD=$(kubectl get pods --selector=ray.io/node-type=head -o custom-columns=POD:metadata.name --no-headers)
+echo $HEAD_POD
+```
+
+```sh
+raycluster-kuberay-head
+```
+
+```sh
+# Print the cluster resources.
+kubectl exec -it $HEAD_POD -- python -c "import ray; ray.init(); print(ray.cluster_resources())"
+```
+
+```sh
+2023-04-07 10:57:46,472 INFO worker.py:1243 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+2023-04-07 10:57:46,472 INFO worker.py:1364 -- Connecting to existing Ray cluster at address: 10.244.0.6:6379...
+2023-04-07 10:57:46,482 INFO worker.py:1550 -- Connected to Ray cluster. View the dashboard at http://10.244.0.6:8265
+{'CPU': 2.0,
+ 'memory': 3000000000.0,
+ 'node:10.244.0.6': 1.0,
+ 'node:10.244.0.7': 1.0,
+ 'node:__internal_head__': 1.0,
+ 'object_store_memory': 749467238.0}
+```
+
+### Method 2: Submit a Ray job to the RayCluster using [ray job submission SDK](jobs-quickstart)
+
+Unlike Method 1, this method doesn't require you to execute commands in the Ray head pod. Instead, you can use the [Ray job submission SDK](jobs-quickstart) to submit Ray jobs to the RayCluster through the Ray dashboard port where Ray listens for Job requests. The KubeRay operator configures a [Kubernetes service](https://kubernetes.io/docs/concepts/services-networking/service/) targeting the Ray head Pod.
+
+```sh
+kubectl get service raycluster-kuberay-head-svc
+```
+
+```sh
+NAME                          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)                                         AGE
+raycluster-kuberay-head-svc   ClusterIP   None          <none>        10001/TCP,8265/TCP,6379/TCP,8080/TCP,8000/TCP   57s
+```
+
+Now that the service name is available, use port-forwarding to access the Ray dashboard port which is 8265 by default.
+
+```sh
+# Execute this in a separate shell.
+kubectl port-forward service/raycluster-kuberay-head-svc 8265:8265 > /dev/null &
+```
+
+Now that the dashboard port is accessible, submit jobs to the RayCluster:
+
+```sh
+# The following job's logs will show the Ray cluster's total resource capacity, including 2 CPUs.
+ray job submit --address http://localhost:8265 -- python -c "import ray; ray.init(); print(ray.cluster_resources())"
+```
+
+```sh
+Job submission server address: http://localhost:8265
+
+-------------------------------------------------------
+Job 'raysubmit_8vJ7dKqYrWKbd17i' submitted successfully
+-------------------------------------------------------
+
+Next steps
+  Query the logs of the job:
+    ray job logs raysubmit_8vJ7dKqYrWKbd17i
+  Query the status of the job:
+    ray job status raysubmit_8vJ7dKqYrWKbd17i
+  Request the job to be stopped:
+    ray job stop raysubmit_8vJ7dKqYrWKbd17i
+
+Tailing logs until the job exits (disable with --no-wait):
+2025-03-18 01:27:51,014	INFO job_manager.py:530 -- Runtime env is setting up.
+2025-03-18 01:27:51,744	INFO worker.py:1514 -- Using address 10.244.0.6:6379 set in the environment variable RAY_ADDRESS
+2025-03-18 01:27:51,744	INFO worker.py:1654 -- Connecting to existing Ray cluster at address: 10.244.0.6:6379...
+2025-03-18 01:27:51,750	INFO worker.py:1832 -- Connected to Ray cluster. View the dashboard at 10.244.0.6:8265 
+{'CPU': 2.0,
+ 'memory': 3000000000.0,
+ 'node:10.244.0.6': 1.0,
+ 'node:10.244.0.7': 1.0,
+ 'node:__internal_head__': 1.0,
+ 'object_store_memory': 749467238.0}
+
+------------------------------------------
+Job 'raysubmit_8vJ7dKqYrWKbd17i' succeeded
+------------------------------------------
+```
+
+## Step 5: Access the Ray dashboard
+
+Visit `${YOUR_IP}:8265` in your browser for the dashboard. For example, `127.0.0.1:8265`. See the job you submitted in Step 4 in the **Recent jobs** pane as shown below.
+
+![Ray dashboard](../images/ray-dashboard.png)
+
+## Step 6: Cleanup
+
+```sh
+# Kill the `kubectl port-forward` background job in the earlier step
+killall kubectl
+kind delete cluster
+```
+
+## Next steps
+
+Ray doesn't provide native storage for logs or metrics, so you need to collect them yourself to keep them after you delete the RayCluster. See the following pages:
+
+- {ref}`persist-kuberay-custom-resource-logs` to collect logs from the RayCluster's Pods.
+- {ref}`kuberay-prometheus-grafana` to scrape metrics with Prometheus and view them in Grafana.
+===== FILE nodes.txt
+NAME                 STATUS     ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION     CONTAINER-RUNTIME
+kind-control-plane   NotReady   control-plane   4s    v1.26.0   172.18.0.2    <none>        Ubuntu 22.04.1 LTS   7.0.0-1024-azure   containerd://1.6.12
+===== FILE o1.txt
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.26.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.26.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+===== FILE o2.txt
+"kuberay" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "kuberay" chart repository
+Update Complete. ⎈Happy Helming!⎈
+namespace/ray-system created
+NAME: kuberay-operator
+LAST DEPLOYED: Sat Jan  2 06:00:24 2027
+NAMESPACE: ray-system
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+===== FILE o3.txt
+namespace/ray-system created
+customresourcedefinition.apiextensions.k8s.io/raycronjobs.ray.io created
+serviceaccount/kuberay-operator created
+role.rbac.authorization.k8s.io/kuberay-operator-leader-election created
+clusterrole.rbac.authorization.k8s.io/kuberay-operator created
+rolebinding.rbac.authorization.k8s.io/kuberay-operator-leader-election created
+clusterrolebinding.rbac.authorization.k8s.io/kuberay-operator created
+service/kuberay-operator created
+deployment.apps/kuberay-operator created
+Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayclusters.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes
+Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayjobs.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes
+Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayservices.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes
+===== FILE o4.txt
+NAME                               READY   STATUS    RESTARTS   AGE
+kuberay-operator-849fb8b9d-56bvf   1/1     Running   0          17s
+===== FILE o4k.txt
+NAME                                READY   STATUS    RESTARTS   AGE
+kuberay-operator-7d89b9cbf6-wqmkl   1/1     Running   0          18s
+===== FILE operator-wait-kustomize.txt
+deployment.apps/kuberay-operator condition met
+===== FILE operator-wait.txt
+deployment.apps/kuberay-operator condition met
+===== FILE pods-describe.txt
+Name:             raycluster-kuberay-head-pzf5b
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             kind-control-plane/172.18.0.2
+Start Time:       Sat, 02 Jan 2027 06:00:51 +0000
+Labels:           app.kubernetes.io/created-by=kuberay-operator
+                  app.kubernetes.io/instance=raycluster
+                  app.kubernetes.io/managed-by=Helm
+                  app.kubernetes.io/name=kuberay
+                  helm.sh/chart=ray-cluster-1.8.0
+                  ray.io/cluster=raycluster-kuberay
+                  ray.io/group=headgroup
+                  ray.io/identifier=raycluster-kuberay-head
+                  ray.io/is-ray-node=yes
+                  ray.io/node-type=head
+Annotations:      ray.io/ft-enabled: false
+                  ray.io/kuberay-version: v1.8.0
+                  ray.io/upgrade-strategy-recreate-hash: 690NVRO1MTL1MUG97C405HMKGFIB9S9V
+Status:           Running
+IP:               10.244.0.6
+IPs:
+  IP:           10.244.0.6
+Controlled By:  RayCluster/raycluster-kuberay
+Containers:
+  ray-head:
+    Container ID:  containerd://b5d2d815baa8dca9f6dab2f8ae228a38032c02055da8ffe39a6ba6622da3a23b
+    Image:         rayproject/ray:2.52.0
+    Image ID:      docker.io/rayproject/ray@sha256:5c31da4180403f2d5f4590d05fbd46c1345e91e8d33dd4ff616de2702b611b31
+    Port:          8080/TCP (metrics)
+    Host Port:     0/TCP (metrics)
+    Command:
+      /bin/bash
+      -c
+      --
+    Args:
+      ulimit -n ${RAY_START_ULIMIT_OPEN_FILES:-65536}; ray start --head  --block  --dashboard-agent-listen-port=52365  --dashboard-host=0.0.0.0  --memory=5368709120  --metrics-export-port=8080  --num-cpus=1 
+    State:          Running
+      Started:      Sat, 02 Jan 2027 06:01:11 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  5Gi
+    Requests:
+      cpu:      1
+      memory:   5Gi
+    Liveness:   exec [bash -c wget --tries 1 -T 2 -q -O- http://localhost:52365/api/local_raylet_healthz | grep success && wget --tries 1 -T 10 -q -O- http://localhost:8265/api/gcs_healthz | grep success] delay=30s timeout=5s period=5s #success=1 #failure=120
+    Readiness:  exec [bash -c wget --tries 1 -T 2 -q -O- http://localhost:52365/api/local_raylet_healthz | grep success && wget --tries 1 -T 10 -q -O- http://localhost:8265/api/gcs_healthz | grep success] delay=10s timeout=5s period=5s #success=1 #failure=10
+    Environment:
+      RAY_AUTH_MODE:                        disabled
+      RAY_CLUSTER_NAME:                      (v1:metadata.labels['ray.io/cluster'])
+      RAY_CLUSTER_NAMESPACE:                default (v1:metadata.namespace)
+      RAY_CLOUD_INSTANCE_ID:                raycluster-kuberay-head-pzf5b (v1:metadata.name)
+      RAY_NODE_TYPE_NAME:                    (v1:metadata.labels['ray.io/group'])
+      KUBERAY_GEN_RAY_START_CMD:            ray start --head  --block  --dashboard-agent-listen-port=52365  --dashboard-host=0.0.0.0  --memory=5368709120  --metrics-export-port=8080  --num-cpus=1 
+      RAY_PORT:                             6379
+      RAY_ADDRESS:                          127.0.0.1:6379
+      RAY_USAGE_STATS_KUBERAY_IN_USE:       1
+      RAY_USAGE_STATS_EXTRA_TAGS:           kuberay_version=v1.8.0;kuberay_crd=RayCluster
+      RAY_DASHBOARD_ENABLE_K8S_DISK_USAGE:  1
+    Mounts:
+      /dev/shm from shared-mem (rw)
+      /tmp/ray from log-volume (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-7fbfk (ro)
+Conditions:
+  Type              Status
+  Initialized       True 
+  Ready             True 
+  ContainersReady   True 
+  PodScheduled      True 
+Volumes:
+  log-volume:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  shared-mem:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     Memory
+    SizeLimit:  5Gi
+  kube-api-access-7fbfk:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Guaranteed
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age   From               Message
+  ----     ------     ----  ----               -------
+  Normal   Scheduled  45s   default-scheduler  Successfully assigned default/raycluster-kuberay-head-pzf5b to kind-control-plane
+  Normal   Pulling    45s   kubelet            Pulling image "rayproject/ray:2.52.0"
+  Normal   Pulled     25s   kubelet            Successfully pulled image "rayproject/ray:2.52.0" in 19.9959968s (19.996083984s including waiting)
+  Normal   Created    25s   kubelet            Created container ray-head
+  Normal   Started    25s   kubelet            Started container ray-head
+  Warning  Unhealthy  15s   kubelet            Readiness probe failed:
+
+
+Name:             raycluster-kuberay-workergroup-worker-p2k8d
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             kind-control-plane/172.18.0.2
+Start Time:       Sat, 02 Jan 2027 06:00:51 +0000
+Labels:           app.kubernetes.io/created-by=kuberay-operator
+                  app.kubernetes.io/instance=raycluster
+                  app.kubernetes.io/managed-by=Helm
+                  app.kubernetes.io/name=kuberay
+                  helm.sh/chart=ray-cluster-1.8.0
+                  ray.io/cluster=raycluster-kuberay
+                  ray.io/group=workergroup
+                  ray.io/identifier=raycluster-kuberay-worker
+                  ray.io/is-ray-node=yes
+                  ray.io/node-type=worker
+                  ray.io/worker-group-replica-index=0
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.7
+IPs:
+  IP:           10.244.0.7
+Controlled By:  RayCluster/raycluster-kuberay
+Init Containers:
+  wait-gcs-ready:
+    Container ID:  containerd://747b53d27ccfc0f8d5754d0dd281e6cd018a79b86b90386123fa570b8398ff6b
+    Image:         rayproject/ray:2.52.0
+    Image ID:      docker.io/rayproject/ray@sha256:5c31da4180403f2d5f4590d05fbd46c1345e91e8d33dd4ff616de2702b611b31
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      /bin/bash
+      -c
+      --
+    Args:
+      
+                            SECONDS=0
+                            while true; do
+                              if (( SECONDS <= 120 )); then
+                                if ray health-check --address raycluster-kuberay-head-svc.default.svc.cluster.local:6379 > /dev/null 2>&1; then
+                                  echo "GCS is ready."
+                                  break
+                                fi
+                                echo "$SECONDS seconds elapsed: Waiting for GCS to be ready."
+                              else
+                                if ray health-check --address raycluster-kuberay-head-svc.default.svc.cluster.local:6379; then
+                                  echo "GCS is ready. Any error messages above can be safely ignored."
+                                  break
+                                fi
+                                echo "$SECONDS seconds elapsed: Still waiting for GCS to be ready. For troubleshooting, refer to the FAQ at https://docs.ray.io/en/master/cluster/kubernetes/troubleshooting.html."
+                              fi
+                              sleep 5
+                            done
+                          
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Sat, 02 Jan 2027 06:01:12 +0000
+      Finished:     Sat, 02 Jan 2027 06:01:20 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     200m
+      memory:  256Mi
+    Requests:
+      cpu:     200m
+      memory:  256Mi
+    Environment:
+      RAY_AUTH_MODE:  disabled
+      FQ_RAY_IP:      raycluster-kuberay-head-svc.default.svc.cluster.local
+      RAY_IP:         raycluster-kuberay-head-svc
+    Mounts:
+      /tmp/ray from log-volume (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-mn6ss (ro)
+Containers:
+  ray-worker:
+    Container ID:  containerd://f550b9174231a95d18d4ec32dbbf42f7d843a0089c87145af3bcec7514bbfc2a
+    Image:         rayproject/ray:2.52.0
+    Image ID:      docker.io/rayproject/ray@sha256:5c31da4180403f2d5f4590d05fbd46c1345e91e8d33dd4ff616de2702b611b31
+    Port:          8080/TCP (metrics)
+    Host Port:     0/TCP (metrics)
+    Command:
+      /bin/bash
+      -c
+      --
+    Args:
+      ulimit -n ${RAY_START_ULIMIT_OPEN_FILES:-65536}; ray start  --address=raycluster-kuberay-head-svc.default.svc.cluster.local:6379  --block  --dashboard-agent-listen-port=52365  --memory=1073741824  --metrics-export-port=8080  --num-cpus=1 
+    State:          Running
+      Started:      Sat, 02 Jan 2027 06:01:26 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  1Gi
+    Requests:
+      cpu:      1
+      memory:   1Gi
+    Liveness:   exec [bash -c wget --tries 1 -T 2 -q -O- http://localhost:52365/api/local_raylet_healthz | grep success] delay=30s timeout=2s period=5s #success=1 #failure=120
+    Readiness:  exec [bash -c wget --tries 1 -T 2 -q -O- http://localhost:52365/api/local_raylet_healthz | grep success] delay=10s timeout=2s period=5s #success=1 #failure=10
+    Environment:
+      RAY_AUTH_MODE:                        disabled
+      FQ_RAY_IP:                            raycluster-kuberay-head-svc.default.svc.cluster.local
+      RAY_IP:                               raycluster-kuberay-head-svc
+      RAY_CLUSTER_NAME:                      (v1:metadata.labels['ray.io/cluster'])
+      RAY_CLUSTER_NAMESPACE:                default (v1:metadata.namespace)
+      RAY_CLOUD_INSTANCE_ID:                raycluster-kuberay-workergroup-worker-p2k8d (v1:metadata.name)
+      RAY_NODE_TYPE_NAME:                    (v1:metadata.labels['ray.io/group'])
+      KUBERAY_GEN_RAY_START_CMD:            ray start  --address=raycluster-kuberay-head-svc.default.svc.cluster.local:6379  --block  --dashboard-agent-listen-port=52365  --memory=1073741824  --metrics-export-port=8080  --num-cpus=1 
+      RAY_PORT:                             6379
+      RAY_ADDRESS:                          raycluster-kuberay-head-svc.default.svc.cluster.local:6379
+      RAY_USAGE_STATS_KUBERAY_IN_USE:       1
+      RAY_DASHBOARD_ENABLE_K8S_DISK_USAGE:  1
+    Mounts:
+      /dev/shm from shared-mem (rw)
+      /tmp/ray from log-volume (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-mn6ss (ro)
+Conditions:
+  Type              Status
+  Initialized       True 
+  Ready             True 
+  ContainersReady   True 
+  PodScheduled      True 
+Volumes:
+  log-volume:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  shared-mem:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     Memory
+    SizeLimit:  1Gi
+  kube-api-access-mn6ss:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Guaranteed
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  45s   default-scheduler  Successfully assigned default/raycluster-kuberay-workergroup-worker-p2k8d to kind-control-plane
+  Normal  Pulling    45s   kubelet            Pulling image "rayproject/ray:2.52.0"
+  Normal  Pulled     24s   kubelet            Successfully pulled image "rayproject/ray:2.52.0" in 468.95331ms (20.458229328s including waiting)
+  Normal  Created    24s   kubelet            Created container wait-gcs-ready
+  Normal  Started    24s   kubelet            Started container wait-gcs-ready
+  Normal  Pulled     10s   kubelet            Container image "rayproject/ray:2.52.0" already present on machine
+  Normal  Created    10s   kubelet            Created container ray-worker
+  Normal  Started    10s   kubelet            Started container ray-worker
+===== FILE pods-wait.txt
+pod/raycluster-kuberay-head-pzf5b condition met
+pod/raycluster-kuberay-workergroup-worker-p2k8d condition met
+===== FILE pods.txt
+NAMESPACE            NAME                                          READY   STATUS    RESTARTS   AGE    IP           NODE                 NOMINATED NODE   READINESS GATES
+default              raycluster-kuberay-head-pzf5b                 1/1     Running   0          68s    10.244.0.6   kind-control-plane   <none>           <none>
+default              raycluster-kuberay-workergroup-worker-p2k8d   1/1     Running   0          68s    10.244.0.7   kind-control-plane   <none>           <none>
+kube-system          coredns-787d4945fb-84n9z                      1/1     Running   0          86s    10.244.0.2   kind-control-plane   <none>           <none>
+kube-system          coredns-787d4945fb-ljl6s                      1/1     Running   0          86s    10.244.0.5   kind-control-plane   <none>           <none>
+kube-system          etcd-kind-control-plane                       1/1     Running   0          102s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kindnet-grkqs                                 1/1     Running   0          86s    172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-apiserver-kind-control-plane             1/1     Running   0          101s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-controller-manager-kind-control-plane    1/1     Running   0          102s   172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-proxy-hd7cv                              1/1     Running   0          86s    172.18.0.2   kind-control-plane   <none>           <none>
+kube-system          kube-scheduler-kind-control-plane             1/1     Running   0          102s   172.18.0.2   kind-control-plane   <none>           <none>
+local-path-storage   local-path-provisioner-c8855d4bb-th2p6        1/1     Running   0          86s    10.244.0.4   kind-control-plane   <none>           <none>
+ray-system           kuberay-operator-849fb8b9d-56bvf              1/1     Running   0          86s    10.244.0.3   kind-control-plane   <none>           <none>
+===== FILE q1.txt
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.26.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.26.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Thanks for using kind! 😊
+===== FILE q11.txt
+NAME                          TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)                                         AGE
+raycluster-kuberay-head-svc   ClusterIP   None         <none>        10001/TCP,8265/TCP,6379/TCP,8080/TCP,8000/TCP   47s
+===== FILE q13.txt
+===== FILE q14.txt
+Traceback (most recent call last):
+  File "/home/runner/.local/bin/ray", line 8, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/scripts/scripts.py", line 3033, in main
+    return cli()
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1161, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1082, in main
+    rv = self.invoke(ctx)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1443, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/click/core.py", line 788, in invoke
+    return __callback(*args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/dashboard/modules/job/cli_utils.py", line 54, in wrapper
+    return func(*args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/autoscaler/_private/cli_logger.py", line 812, in wrapper
+    return f(*args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/dashboard/modules/job/cli.py", line 303, in submit
+    client = _get_sdk_client(
+        address, create_cluster_if_needed=True, headers=headers, verify=verify
+    )
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/dashboard/modules/job/cli.py", line 35, in _get_sdk_client
+    client = JobSubmissionClient(
+        address,
+    ...<2 lines>...
+        verify=verify,
+    )
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/dashboard/modules/job/sdk.py", line 103, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        address=api_server_url,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/dashboard/modules/dashboard_sdk.py", line 242, in __init__
+    self._headers.update(**get_auth_headers_if_auth_enabled(self._headers))
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/_private/authentication/http_token_authentication.py", line 226, in get_auth_headers_if_auth_enabled
+    auth_headers = token_loader.get_token_for_http_header()
+  File "python/ray/includes/rpc_token_authentication.pxi", line 151, in ray._raylet.AuthenticationTokenLoader.get_token_for_http_header
+  File "python/ray/includes/rpc_token_authentication.pxi", line 101, in ray._raylet.AuthenticationTokenLoader.has_token
+ray.exceptions.AuthenticationError: Token authentication is enabled on this client, but it has no token or the cluster has token authentication disabled. To connect to a cluster with token authentication, run `ray get-auth-token` on the head node and copy the token to ~/.ray/auth_token on this machine, or to a file that RAY_AUTH_TOKEN_PATH points to. If the cluster was started with RAY_AUTH_MODE=disabled, set RAY_AUTH_MODE=disabled here too. See https://docs.ray.io/en/latest/ray-security/token-auth.html for more information.
+===== FILE q16.txt
+Deleting cluster "kind" ...
+Deleted nodes: ["kind-control-plane"]
+===== FILE q2.txt
+NAME: raycluster
+LAST DEPLOYED: Sat Jan  2 06:00:51 2027
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+===== FILE q3.txt
+NAME                 DESIRED WORKERS   AVAILABLE WORKERS   CPUS   MEMORY   GPUS   STATUS   AGE
+raycluster-kuberay   1                                     2      6Gi      0               0s
+===== FILE q3again.txt
+NAME                 DESIRED WORKERS   AVAILABLE WORKERS   CPUS   MEMORY   GPUS   STATUS   AGE
+raycluster-kuberay   1                 1                   2      6Gi      0      ready    45s
+===== FILE q5.txt
+NAME                                          READY   STATUS              RESTARTS   AGE
+raycluster-kuberay-head-pzf5b                 0/1     ContainerCreating   0          0s
+raycluster-kuberay-workergroup-worker-p2k8d   0/1     Init:0/1            0          0s
+===== FILE q5again.txt
+NAME                                          READY   STATUS    RESTARTS   AGE
+raycluster-kuberay-head-pzf5b                 1/1     Running   0          45s
+raycluster-kuberay-workergroup-worker-p2k8d   1/1     Running   0          45s
+===== FILE q7.txt
+raycluster-kuberay-head-pzf5b
+===== FILE q9.txt
+Unable to use a TTY - input is not a terminal or the right kind of file
+2027-01-01 22:01:37,492	INFO worker.py:1696 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+2027-01-01 22:01:37,495	INFO worker.py:1837 -- Connecting to existing Ray cluster at address: 10.244.0.6:6379...
+2027-01-01 22:01:37,505	INFO worker.py:2014 -- Connected to Ray cluster. View the dashboard at [1m[32m10.244.0.6:8265 [39m[22m
+/home/ray/anaconda3/lib/python3.10/site-packages/ray/_private/worker.py:2062: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+{'CPU': 2.0, 'memory': 6442450944.0, 'object_store_memory': 1651888127.0, 'node:10.244.0.7': 1.0, 'node:__internal_head__': 1.0, 'node:10.244.0.6': 1.0}
+===== FILE raycluster.yaml
+apiVersion: ray.io/v1
+kind: RayCluster
+metadata:
+  annotations:
+    meta.helm.sh/release-name: raycluster
+    meta.helm.sh/release-namespace: default
+  creationTimestamp: "2027-01-02T06:00:51Z"
+  generation: 1
+  labels:
+    app.kubernetes.io/instance: raycluster
+    app.kubernetes.io/managed-by: Helm
+    helm.sh/chart: ray-cluster-1.8.0
+  name: raycluster-kuberay
+  namespace: default
+  resourceVersion: "655"
+  uid: 2d7724db-d1e3-4bb4-8915-ec36def67ed3
+spec:
+  headGroupSpec:
+    serviceType: ClusterIP
+    template:
+      metadata:
+        labels:
+          app.kubernetes.io/instance: raycluster
+          app.kubernetes.io/managed-by: Helm
+          helm.sh/chart: ray-cluster-1.8.0
+      spec:
+        containers:
+        - image: rayproject/ray:2.52.0
+          imagePullPolicy: IfNotPresent
+          name: ray-head
+          resources:
+            limits:
+              cpu: "1"
+              memory: 5Gi
+            requests:
+              cpu: "1"
+              memory: 5Gi
+          volumeMounts:
+          - mountPath: /tmp/ray
+            name: log-volume
+        volumes:
+        - emptyDir: {}
+          name: log-volume
+  workerGroupSpecs:
+  - groupName: workergroup
+    maxReplicas: 5
+    minReplicas: 1
+    numOfHosts: 1
+    priority: 0
+    replicas: 1
+    template:
+      metadata:
+        labels:
+          app.kubernetes.io/instance: raycluster
+          app.kubernetes.io/managed-by: Helm
+          helm.sh/chart: ray-cluster-1.8.0
+      spec:
+        containers:
+        - image: rayproject/ray:2.52.0
+          imagePullPolicy: IfNotPresent
+          name: ray-worker
+          resources:
+            limits:
+              cpu: "1"
+              memory: 1Gi
+            requests:
+              cpu: "1"
+              memory: 1Gi
+          volumeMounts:
+          - mountPath: /tmp/ray
+            name: log-volume
+        volumes:
+        - emptyDir: {}
+          name: log-volume
+status:
+  availableWorkerReplicas: 1
+  conditions:
+  - lastTransitionTime: "2027-01-02T06:01:26Z"
+    message: ""
+    reason: HeadPodRunningAndReady
+    status: "True"
+    type: HeadPodReady
+  - lastTransitionTime: "2027-01-02T06:01:36Z"
+    message: All Ray Pods are ready for the first time
+    reason: AllPodRunningAndReadyFirstTime
+    status: "True"
+    type: RayClusterProvisioned
+  - lastTransitionTime: "2027-01-02T06:00:51Z"
+    message: ""
+    reason: RayClusterSuspended
+    status: "False"
+    type: RayClusterSuspended
+  - lastTransitionTime: "2027-01-02T06:00:51Z"
+    message: ""
+    reason: RayClusterSuspending
+    status: "False"
+    type: RayClusterSuspending
+  desiredCPU: "2"
+  desiredGPU: "0"
+  desiredMemory: 6Gi
+  desiredTPU: "0"
+  desiredWorkerReplicas: 1
+  endpoints:
+    client: "10001"
+    dashboard: "8265"
+    gcs-server: "6379"
+    metrics: "8080"
+    serve: "8000"
+  head:
+    podIP: 10.244.0.6
+    podName: raycluster-kuberay-head-pzf5b
+    serviceIP: 10.244.0.6
+    serviceName: raycluster-kuberay-head-svc
+  lastUpdateTime: "2027-01-02T06:01:36Z"
+  maxWorkerReplicas: 5
+  minWorkerReplicas: 1
+  observedGeneration: 1
+  readyWorkerReplicas: 1
+  state: ready
+  stateTransitionTimes:
+    ready: "2027-01-02T06:01:36Z"
+===== FILE run.log
+q1	sh	kind create cluster --image=kindest/node:v1.26.0
+q2	sh	# Deploy a sample RayCluster CR from the KubeRay Helm chart repo:
+q3	sh	# Once the RayCluster CR has been created, you can view it by running:
+q4	sh	NAME                 DESIRED WORKERS   AVAILABLE WORKERS   CPUS   MEMORY   GPUS   STATUS   AGE
+q5	sh	# View the pods in the RayCluster named "raycluster-kuberay"
+q6	sh	NAME                                          READY   STATUS    RESTARTS   AGE
+q7	sh	export HEAD_POD=$(kubectl get pods --selector=ray.io/node-type=head -o custom-columns=POD:metadata.name --no-headers)
+q8	sh	raycluster-kuberay-head
+q9	sh	# Print the cluster resources.
+q10	sh	2023-04-07 10:57:46,472 INFO worker.py:1243 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+q11	sh	kubectl get service raycluster-kuberay-head-svc
+q12	sh	NAME                          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)                                         AGE
+q13	sh	# Execute this in a separate shell.
+q14	sh	# The following job's logs will show the Ray cluster's total resource capacity, including 2 CPUs.
+q15	sh	Job submission server address: http://localhost:8265
+q16	sh	# Kill the `kubectl port-forward` background job in the earlier step
+o1	sh	kind create cluster --image=kindest/node:v1.26.0
+o2	sh	helm repo add kuberay https://ray-project.github.io/kuberay-helm/
+o3	sh	# Install CRD and KubeRay operator into the ray-system namespace.
+o4	sh	kubectl get pods -n ray-system
+o5	text	NAME                                READY   STATUS    RESTARTS   AGE
+j1	shell	pip install "ray[default]"
+k1	bash	# For AMD64 / x86_64
+guide: https://docs.ray.io/en/latest/kuberay/getting-started/raycluster-quick-start.html
+read: 2027-01-02, ray-project/ray master da02640, raycluster-quick-start.md blob 8f22b05, operator-installation.md blob 5886421
+run started 2027-01-02T05:59:43Z
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+v4.3.3+gcd79a89
+docker 29.4.2
+Python 3.14.4
+pip 25.1.1 from /usr/lib/python3/dist-packages/pip (python 3.14)
+Ubuntu 26.04.1 LTS
+x86_64
+cpus 4
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          13           0           1          14
+live quickstart source: same as the copy
+[ours] {{< stableVersion >}} on the live kind page: v0.33.0
+
+## k1 (05:59:48)
+$ # For AMD64 / x86_64
+$ [ $(uname -m) = x86_64 ] && curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-amd64
+$ # For ARM64
+$ [ $(uname -m) = aarch64 ] && curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-arm64
+$ chmod +x ./kind
+$ sudo mv ./kind /usr/local/bin/kind
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100     97 100     97   0      0    714      0                              0
+100     97 100     97   0      0    714      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+100 10.04M 100 10.04M   0      0 27.62M      0                              0
+100 10.04M 100 10.04M   0      0 27.62M      0                              0
+100 10.04M 100 10.04M   0      0 27.62M      0                              0
+[exit 0]
+-> guide says: kind installed in /usr/local/bin
+-> happened:   exit 0; kind v0.33.0 go1.26.7 linux/amd64 
+kind v0.33.0 go1.26.7 linux/amd64
+
+## q1 (05:59:48)
+$ kind create cluster --image=kindest/node:v1.26.0
+Creating cluster "kind" ...
+ • Ensuring node image (kindest/node:v1.26.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.26.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Thanks for using kind! 😊
+[exit 0]
+-> guide says: a local Kubernetes cluster (kindest/node:v1.26.0)
+-> happened:   exit 0 after 30 s; Creating cluster "kind" ... • Ensuring node image (kindest/node:v1.26.0) 🖼️ ... ✓ Ensuring node image (kindest/node:v1.26.0) 🖼️ Set kubectl context to "kind-kind" 
+NAME                 STATUS     ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION     CONTAINER-RUNTIME
+kind-control-plane   NotReady   control-plane   4s    v1.26.0   172.18.0.2    <none>        Ubuntu 22.04.1 LTS   7.0.0-1024-azure   containerd://1.6.12
+(operator page Step 1 skipped, as it says: the cluster from the quickstart's Step 1 is there)
+
+## o2 (06:00:19)
+$ helm repo add kuberay https://ray-project.github.io/kuberay-helm/
+$ helm repo update
+$ kubectl create namespace ray-system
+$ helm install kuberay-operator kuberay/kuberay-operator --version 1.8.0 -n ray-system
+"kuberay" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "kuberay" chart repository
+Update Complete. ⎈Happy Helming!⎈
+namespace/ray-system created
+NAME: kuberay-operator
+LAST DEPLOYED: Sat Jan  2 06:00:24 2027
+NAMESPACE: ray-system
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+[exit 0]
+-> guide says: Method 1 (Helm): kuberay repo added, ray-system namespace, kuberay-operator 1.8.0 installed
+-> happened:   exit 0; "kuberay" has been added to your repositories ...Successfully got an update from the "kuberay" chart repository namespace/ray-system created STATUS: deployed REVISION: 1 
+[ours] waiting for the operator (the quickstart: Once the KubeRay operator is running), at most 300 s
+deployment.apps/kuberay-operator condition met
+
+## o4 (06:00:50)
+$ kubectl get pods -n ray-system
+NAME                               READY   STATUS    RESTARTS   AGE
+kuberay-operator-849fb8b9d-56bvf   1/1     Running   0          17s
+[exit 0]
+-> guide says: kuberay-operator-xxxx  1/1  Running
+-> happened:   exit 0; NAME READY STATUS RESTARTS AGE kuberay-operator-849fb8b9d-56bvf 1/1 Running 0 17s 
+-- the page's sample output (o5):
+   | NAME                                READY   STATUS    RESTARTS   AGE
+   | kuberay-operator-6bc45dd644-gwtqv   1/1     Running   0          24s
+NAME            	NAMESPACE 	REVISION	UPDATED                                	STATUS  	CHART                 	APP VERSION
+kuberay-operator	ray-system	1       	2027-01-02 06:00:24.010093416 +0000 UTC	deployed	kuberay-operator-1.8.0	           
+kuberay-operator=quay.io/kuberay/operator:v1.8.0
+
+## q2 (06:00:51)
+$ # Deploy a sample RayCluster CR from the KubeRay Helm chart repo:
+$ helm install raycluster kuberay/ray-cluster --version 1.8.0
+NAME: raycluster
+LAST DEPLOYED: Sat Jan  2 06:00:51 2027
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+[exit 0]
+-> guide says: the sample RayCluster CR from the KubeRay Helm chart repo (ray-cluster 1.8.0) is installed
+-> happened:   exit 0; NAME: raycluster STATUS: deployed 
+
+## q3 (06:00:51)
+$ # Once the RayCluster CR has been created, you can view it by running:
+$ kubectl get rayclusters
+NAME                 DESIRED WORKERS   AVAILABLE WORKERS   CPUS   MEMORY   GPUS   STATUS   AGE
+raycluster-kuberay   1                                     2      6Gi      0               0s
+[exit 0]
+-> guide says: raycluster-kuberay 1 1 2 3G 0 ready (page sample, at 55s)
+-> happened:   exit 0, at once: NAME DESIRED WORKERS AVAILABLE WORKERS CPUS MEMORY GPUS STATUS AGE raycluster-kuberay 1 2 6Gi 0 0s 
+-- the page's sample output (q4):
+   | NAME                 DESIRED WORKERS   AVAILABLE WORKERS   CPUS   MEMORY   GPUS   STATUS   AGE
+   | raycluster-kuberay   1                 1                   2      3G       0      ready    55s
+
+## q5 (06:00:51)
+$ # View the pods in the RayCluster named "raycluster-kuberay"
+$ kubectl get pods --selector=ray.io/cluster=raycluster-kuberay
+NAME                                          READY   STATUS              RESTARTS   AGE
+raycluster-kuberay-head-pzf5b                 0/1     ContainerCreating   0          0s
+raycluster-kuberay-workergroup-worker-p2k8d   0/1     Init:0/1            0          0s
+[exit 0]
+-> guide says: raycluster-kuberay-head and one ...-worker-workergroup-xxxxx, both 1/1 Running
+-> happened:   exit 0, at once: NAME READY STATUS RESTARTS AGE raycluster-kuberay-head-pzf5b 0/1 ContainerCreating 0 0s raycluster-kuberay-workergroup-worker-p2k8d 0/1 Init:0/1 0 0s 
+-- the page's sample output (q6):
+   | NAME                                          READY   STATUS    RESTARTS   AGE
+   | raycluster-kuberay-head                       1/1     Running   0          XXs
+   | raycluster-kuberay-worker-workergroup-xvfkr   1/1     Running   0          XXs
+[ours] waiting for both pods (the page: Wait for the pods to reach Running state. This may take a few minutes), at most 900 s
+pod/raycluster-kuberay-head-pzf5b condition met
+pod/raycluster-kuberay-workergroup-worker-p2k8d condition met
+[ours] pods Ready after 45 s
+
+## q3again (06:01:36)
+$ # Once the RayCluster CR has been created, you can view it by running:
+$ kubectl get rayclusters
+NAME                 DESIRED WORKERS   AVAILABLE WORKERS   CPUS   MEMORY   GPUS   STATUS   AGE
+raycluster-kuberay   1                 1                   2      6Gi      0      ready    45s
+[exit 0]
+-> guide says: (ours, same command after the wait) raycluster-kuberay 1 1 2 3G 0 ready
+-> happened:   exit 0 after 45 s wait; NAME DESIRED WORKERS AVAILABLE WORKERS CPUS MEMORY GPUS STATUS AGE raycluster-kuberay 1 1 2 6Gi 0 ready 45s 
+
+## q5again (06:01:36)
+$ # View the pods in the RayCluster named "raycluster-kuberay"
+$ kubectl get pods --selector=ray.io/cluster=raycluster-kuberay
+NAME                                          READY   STATUS    RESTARTS   AGE
+raycluster-kuberay-head-pzf5b                 1/1     Running   0          45s
+raycluster-kuberay-workergroup-worker-p2k8d   1/1     Running   0          45s
+[exit 0]
+-> guide says: (ours, same command after the wait) head and worker 1/1 Running
+-> happened:   exit 0; NAME READY STATUS RESTARTS AGE raycluster-kuberay-head-pzf5b 1/1 Running 0 45s raycluster-kuberay-workergroup-worker-p2k8d 1/1 Running 0 45s 
+raycluster-kuberay-head-pzf5b=rayproject/ray:2.52.0
+raycluster-kuberay-workergroup-worker-p2k8d=rayproject/ray:2.52.0
+
+## q7 (06:01:37)
+$ export HEAD_POD=$(kubectl get pods --selector=ray.io/node-type=head -o custom-columns=POD:metadata.name --no-headers)
+$ echo $HEAD_POD
+raycluster-kuberay-head-pzf5b
+[exit 0]
+-> guide says: raycluster-kuberay-head
+-> happened:   exit 0; raycluster-kuberay-head-pzf5b 
+
+## q9 (06:01:37)
+$ # Print the cluster resources.
+$ kubectl exec -it $HEAD_POD -- python -c "import ray; ray.init(); print(ray.cluster_resources())"
+Unable to use a TTY - input is not a terminal or the right kind of file
+2027-01-01 22:01:37,492	INFO worker.py:1696 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+2027-01-01 22:01:37,495	INFO worker.py:1837 -- Connecting to existing Ray cluster at address: 10.244.0.6:6379...
+2027-01-01 22:01:37,505	INFO worker.py:2014 -- Connected to Ray cluster. View the dashboard at [1m[32m10.244.0.6:8265 [39m[22m
+/home/ray/anaconda3/lib/python3.10/site-packages/ray/_private/worker.py:2062: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+{'CPU': 2.0, 'memory': 6442450944.0, 'object_store_memory': 1651888127.0, 'node:10.244.0.7': 1.0, 'node:__internal_head__': 1.0, 'node:10.244.0.6': 1.0}
+[exit 0]
+-> guide says: Connected to Ray cluster ... {'CPU': 2.0, 'memory': 3000000000.0, two node: entries, 'node:__internal_head__': 1.0, object_store_memory}
+-> happened:   exit 0; Unable to use a TTY - input is not a terminal or the right kind of file 2027-01-01 22:01:37,505	INFO worker.py:2014 -- Connected to Ray cluster. View the dashboard at [1m[32m10.244.0.6:8265 [39m[22m /home/ray/anaconda3/lib/python3.10/site-packages/ray/_private/worker.py:2062: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0 {'CPU': 2.0, 'memory': 6442450944.0, 'object_store_memory': 1651888127.0, 'node:10.244.0.7': 1.0, 'node:__internal_head__': 1.0, 'node:10.244.0.6': 1.0} 
+-- the page's sample output (q10):
+   | 2023-04-07 10:57:46,472 INFO worker.py:1243 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+   | 2023-04-07 10:57:46,472 INFO worker.py:1364 -- Connecting to existing Ray cluster at address: 10.244.0.6:6379...
+   | 2023-04-07 10:57:46,482 INFO worker.py:1550 -- Connected to Ray cluster. View the dashboard at http://10.244.0.6:8265
+   | {'CPU': 2.0,
+   |  'memory': 3000000000.0,
+   |  'node:10.244.0.6': 1.0,
+   |  'node:10.244.0.7': 1.0,
+   |  'node:__internal_head__': 1.0,
+   |  'object_store_memory': 749467238.0}
+
+## q11 (06:01:38)
+$ kubectl get service raycluster-kuberay-head-svc
+NAME                          TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)                                         AGE
+raycluster-kuberay-head-svc   ClusterIP   None         <none>        10001/TCP,8265/TCP,6379/TCP,8080/TCP,8000/TCP   47s
+[exit 0]
+-> guide says: raycluster-kuberay-head-svc ClusterIP None <none> 10001/TCP,8265/TCP,6379/TCP,8080/TCP,8000/TCP
+-> happened:   exit 0; NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE raycluster-kuberay-head-svc ClusterIP None <none> 10001/TCP,8265/TCP,6379/TCP,8080/TCP,8000/TCP 47s 
+-- the page's sample output (q12):
+   | NAME                          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)                                         AGE
+   | raycluster-kuberay-head-svc   ClusterIP   None          <none>        10001/TCP,8265/TCP,6379/TCP,8080/TCP,8000/TCP   57s
+
+## q13 (06:01:38)
+$ # Execute this in a separate shell.
+$ kubectl port-forward service/raycluster-kuberay-head-svc 8265:8265 > /dev/null &
+[exit 0]
+-> guide says: (no output) port 8265 forwarded in the background
+-> happened:   exit 0; 
+[ours] port-forward process: 6548 kubectl port-forward service/raycluster-kuberay-head-svc 8265:8265 
+[ours] the ray CLI, as the linked Ray Jobs quickstart says to install it (the quickstart page itself doesn't say)
+
+## j1 (06:01:41)
+$ pip install "ray[default]"
+Defaulting to user installation because normal site-packages is not writeable
+Collecting ray[default]
+  Downloading ray-2.61.0-cp314-cp314-manylinux2014_x86_64.whl.metadata (23 kB)
+Requirement already satisfied: click>=7.0 in /usr/lib/python3/dist-packages (from ray[default]) (8.1.8)
+Requirement already satisfied: filelock in /usr/local/lib/python3.14/dist-packages (from ray[default]) (4.7.0)
+Requirement already satisfied: jsonschema in /usr/lib/python3/dist-packages (from ray[default]) (4.19.2)
+Collecting msgpack<2.0.0,>=1.0.0 (from ray[default])
+  Downloading msgpack-1.2.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Requirement already satisfied: packaging>=24.2 in /usr/lib/python3/dist-packages (from ray[default]) (26.0)
+Requirement already satisfied: protobuf>=3.20.3 in /usr/lib/python3/dist-packages (from ray[default]) (4.21.12)
+Requirement already satisfied: pyyaml in /usr/lib/python3/dist-packages (from ray[default]) (6.0.3)
+Requirement already satisfied: requests in /usr/lib/python3/dist-packages (from ray[default]) (2.32.5)
+Collecting aiohttp>=3.14.4 (from ray[default])
+  Downloading aiohttp-3.14.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting aiohttp_cors (from ray[default])
+  Downloading aiohttp_cors-0.8.1-py3-none-any.whl.metadata (20 kB)
+Collecting colorful (from ray[default])
+  Downloading colorful-0.5.8-py2.py3-none-any.whl.metadata (17 kB)
+Collecting py-spy>=0.4.0 (from ray[default])
+  Downloading py_spy-0.4.4-py2.py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (17 kB)
+Collecting grpcio>=1.42.0 (from ray[default])
+  Downloading grpcio-1.86.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+Collecting opencensus (from ray[default])
+  Downloading opencensus-0.11.4-py2.py3-none-any.whl.metadata (12 kB)
+Collecting opentelemetry-sdk>=1.30.0 (from ray[default])
+  Downloading opentelemetry_sdk-1.46.2-py3-none-any.whl.metadata (1.7 kB)
+Collecting opentelemetry-exporter-prometheus (from ray[default])
+  Downloading opentelemetry_exporter_prometheus-0.67b2-py3-none-any.whl.metadata (2.1 kB)
+Collecting opentelemetry-proto (from ray[default])
+  Downloading opentelemetry_proto-1.46.2-py3-none-any.whl.metadata (2.4 kB)
+Collecting pydantic<3,>=2.13.0 (from ray[default])
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting prometheus_client>=0.7.1 (from ray[default])
+  Downloading prometheus_client-0.27.0-py3-none-any.whl.metadata (2.0 kB)
+Collecting smart_open (from ray[default])
+  Downloading smart_open-10.1.0-py3-none-any.whl.metadata (24 kB)
+Collecting virtualenv!=20.21.1,>=20.0.24 (from ray[default])
+  Downloading virtualenv-21.19.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<3,>=2.13.0->ray[default])
+  Downloading annotated_types-0.9.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic<3,>=2.13.0->ray[default])
+  Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-extensions>=4.16.0 (from pydantic<3,>=2.13.0->ray[default])
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic<3,>=2.13.0->ray[default])
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp>=3.14.4->ray[default])
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp>=3.14.4->ray[default])
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Requirement already satisfied: attrs>=17.3.0 in /usr/lib/python3/dist-packages (from aiohttp>=3.14.4->ray[default]) (25.4.0)
+Collecting frozenlist>=1.1.1 (from aiohttp>=3.14.4->ray[default])
+  Downloading frozenlist-1.8.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp>=3.14.4->ray[default])
+  Downloading multidict-7.3.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp>=3.14.4->ray[default])
+  Downloading propcache-0.5.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp>=3.14.4->ray[default])
+  Downloading yarl-1.25.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Requirement already satisfied: idna>=2.0 in /usr/lib/python3/dist-packages (from yarl<2.0,>=1.25.1->aiohttp>=3.14.4->ray[default]) (3.11)
+Collecting opentelemetry-api==1.46.2 (from opentelemetry-sdk>=1.30.0->ray[default])
+  Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
+Collecting opentelemetry-semantic-conventions==0.67b2 (from opentelemetry-sdk>=1.30.0->ray[default])
+  Downloading opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl.metadata (2.5 kB)
+Collecting distlib<1,>=0.4.3 (from virtualenv!=20.21.1,>=20.0.24->ray[default])
+  Downloading distlib-0.4.5-py2.py3-none-any.whl.metadata (5.3 kB)
+Collecting packaging>=24.2 (from ray[default])
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Requirement already satisfied: platformdirs<5,>=4.4 in /usr/local/lib/python3.14/dist-packages (from virtualenv!=20.21.1,>=20.0.24->ray[default]) (4.16.0)
+Collecting python-discovery>=1.9.2 (from virtualenv!=20.21.1,>=20.0.24->ray[default])
+  Downloading python_discovery-1.9.16-py3-none-any.whl.metadata (4.2 kB)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /usr/lib/python3/dist-packages (from jsonschema->ray[default]) (2023.12.1)
+Requirement already satisfied: referencing>=0.28.4 in /usr/lib/python3/dist-packages (from jsonschema->ray[default]) (0.36.2)
+Requirement already satisfied: rpds-py>=0.7.1 in /usr/lib/python3/dist-packages (from jsonschema->ray[default]) (0.27.1)
+Collecting opencensus-context>=0.1.3 (from opencensus->ray[default])
+  Downloading opencensus_context-0.1.3-py2.py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: six~=1.16 in /usr/lib/python3/dist-packages (from opencensus->ray[default]) (1.17.0)
+Collecting google-api-core<3.0.0,>=1.0.0 (from opencensus->ray[default])
+  Downloading google_api_core-2.46.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting googleapis-common-protos<2.0.0,>=1.69.2 (from google-api-core<3.0.0,>=1.0.0->opencensus->ray[default])
+  Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting protobuf>=3.20.3 (from ray[default])
+  Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+Collecting proto-plus<2.0.0,>=1.26.1 (from google-api-core<3.0.0,>=1.0.0->opencensus->ray[default])
+  Downloading proto_plus-1.29.0-py3-none-any.whl.metadata (2.2 kB)
+Collecting google-auth<3.0.0,>=2.14.1 (from google-api-core<3.0.0,>=1.0.0->opencensus->ray[default])
+  Downloading google_auth-2.63.7-py3-none-any.whl.metadata (6.3 kB)
+Collecting requests (from ray[default])
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in /usr/lib/python3/dist-packages (from google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]) (0.4.1)
+Requirement already satisfied: cryptography>=41.0.5 in /usr/lib/python3/dist-packages (from google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]) (46.0.5)
+Collecting charset_normalizer<4,>=2 (from requests->ray[default])
+  Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Requirement already satisfied: urllib3<3,>=1.26 in /usr/lib/python3/dist-packages (from requests->ray[default]) (2.6.3)
+Requirement already satisfied: certifi>=2023.5.7 in /usr/lib/python3/dist-packages (from requests->ray[default]) (2026.1.4)
+Requirement already satisfied: pyasn1<0.7.0,>=0.4.6 in /usr/lib/python3/dist-packages (from pyasn1-modules>=0.2.1->google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]) (0.6.3)
+Collecting wrapt (from smart_open->ray[default])
+  Downloading wrapt-2.5.2-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Downloading ray-2.61.0-cp314-cp314-manylinux2014_x86_64.whl (81.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 81.1/81.1 MB 126.8 MB/s eta 0:00:00
+Downloading msgpack-1.2.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (465 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 335.8 MB/s eta 0:00:00
+Downloading aiohttp-3.14.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 215.1 MB/s eta 0:00:00
+Downloading multidict-7.3.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (533 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 533.4/533.4 kB 120.7 MB/s eta 0:00:00
+Downloading yarl-1.25.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading annotated_types-0.9.0-py3-none-any.whl (13 kB)
+Downloading frozenlist-1.8.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+Downloading grpcio-1.86.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 154.3 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading opentelemetry_sdk-1.46.2-py3-none-any.whl (143 kB)
+Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)
+Downloading opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl (223 kB)
+Downloading prometheus_client-0.27.0-py3-none-any.whl (68 kB)
+Downloading propcache-0.5.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (232 kB)
+Downloading py_spy-0.4.4-py2.py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 189.4 MB/s eta 0:00:00
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading virtualenv-21.19.0-py3-none-any.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 175.7 MB/s eta 0:00:00
+Downloading distlib-0.4.5-py2.py3-none-any.whl (474 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading python_discovery-1.9.16-py3-none-any.whl (101 kB)
+Downloading aiohttp_cors-0.8.1-py3-none-any.whl (25 kB)
+Downloading colorful-0.5.8-py2.py3-none-any.whl (201 kB)
+Downloading opencensus-0.11.4-py2.py3-none-any.whl (128 kB)
+Downloading google_api_core-2.46.2-py3-none-any.whl (235 kB)
+Downloading google_auth-2.63.7-py3-none-any.whl (283 kB)
+Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+Downloading proto_plus-1.29.0-py3-none-any.whl (50 kB)
+Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading opencensus_context-0.1.3-py2.py3-none-any.whl (5.1 kB)
+Downloading opentelemetry_exporter_prometheus-0.67b2-py3-none-any.whl (13 kB)
+Downloading opentelemetry_proto-1.46.2-py3-none-any.whl (72 kB)
+Downloading smart_open-10.1.0-py3-none-any.whl (78 kB)
+Downloading wrapt-2.5.2-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (251 kB)
+Installing collected packages: py-spy, opencensus-context, distlib, colorful, wrapt, typing-extensions, python-discovery, protobuf, propcache, prometheus_client, packaging, multidict, msgpack, frozenlist, charset_normalizer, annotated-types, aiohappyeyeballs, yarl, virtualenv, typing-inspection, smart_open, requests, pydantic-core, proto-plus, opentelemetry-proto, opentelemetry-api, grpcio, googleapis-common-protos, google-auth, aiosignal, pydantic, opentelemetry-semantic-conventions, google-api-core, aiohttp, ray, opentelemetry-sdk, opencensus, aiohttp_cors, opentelemetry-exporter-prometheus
+
+Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiohttp_cors-0.8.1 aiosignal-1.4.0 annotated-types-0.9.0 charset_normalizer-3.5.3 colorful-0.5.8 distlib-0.4.5 frozenlist-1.8.0 google-api-core-2.46.2 google-auth-2.63.7 googleapis-common-protos-1.76.0 grpcio-1.86.1 msgpack-1.2.4 multidict-7.3.0 opencensus-0.11.4 opencensus-context-0.1.3 opentelemetry-api-1.46.2 opentelemetry-exporter-prometheus-0.67b2 opentelemetry-proto-1.46.2 opentelemetry-sdk-1.46.2 opentelemetry-semantic-conventions-0.67b2 packaging-26.4 prometheus_client-0.27.0 propcache-0.5.4 proto-plus-1.29.0 protobuf-7.37.1 py-spy-0.4.4 pydantic-2.14.4 pydantic-core-2.50.5 python-discovery-1.9.16 ray-2.61.0 requests-2.34.2 smart_open-10.1.0 typing-extensions-4.16.0 typing-inspection-0.4.5 virtualenv-21.19.0 wrapt-2.5.2 yarl-1.25.1
+[exit 0]
+-> guide says: pip install "ray[default]" installs Ray with the ray CLI
+-> happened:   exit 0; ray: /home/runner/.local/bin/ray; 
+ray, version 2.61.0
+
+## q14 (06:01:56)
+$ # The following job's logs will show the Ray cluster's total resource capacity, including 2 CPUs.
+$ ray job submit --address http://localhost:8265 -- python -c "import ray; ray.init(); print(ray.cluster_resources())"
+Traceback (most recent call last):
+  File "/home/runner/.local/bin/ray", line 8, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/ray/scripts/scripts.py", line 3033, in main
+    return cli()
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1161, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1082, in main
+    rv = self.invoke(ctx)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~===== FILE steps.tsv
+step	command	exit	guide_says	what_happened
+k1	[ $(uname -m) = x86_64 ] && curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-amd64	0	kind installed in /usr/local/bin	exit 0; kind v0.33.0 go1.26.7 linux/amd64 
+q1	kind create cluster --image=kindest/node:v1.26.0	0	a local Kubernetes cluster (kindest/node:v1.26.0)	exit 0 after 30 s; Creating cluster "kind" ... • Ensuring node image (kindest/node:v1.26.0) 🖼️ ... ✓ Ensuring node image (kindest/node:v1.26.0) 🖼️ Set kubectl context to "kind-kind" 
+o2	helm repo add kuberay https://ray-project.github.io/kuberay-helm/	0	Method 1 (Helm): kuberay repo added, ray-system namespace, kuberay-operator 1.8.0 installed	exit 0; "kuberay" has been added to your repositories ...Successfully got an update from the "kuberay" chart repository namespace/ray-system created STATUS: deployed REVISION: 1 
+o4	kubectl get pods -n ray-system	0	kuberay-operator-xxxx  1/1  Running	exit 0; NAME READY STATUS RESTARTS AGE kuberay-operator-849fb8b9d-56bvf 1/1 Running 0 17s 
+q2	helm install raycluster kuberay/ray-cluster --version 1.8.0	0	the sample RayCluster CR from the KubeRay Helm chart repo (ray-cluster 1.8.0) is installed	exit 0; NAME: raycluster STATUS: deployed 
+q3	kubectl get rayclusters	0	raycluster-kuberay 1 1 2 3G 0 ready (page sample, at 55s)	exit 0, at once: NAME DESIRED WORKERS AVAILABLE WORKERS CPUS MEMORY GPUS STATUS AGE raycluster-kuberay 1 2 6Gi 0 0s 
+q5	kubectl get pods --selector=ray.io/cluster=raycluster-kuberay	0	raycluster-kuberay-head and one ...-worker-workergroup-xxxxx, both 1/1 Running	exit 0, at once: NAME READY STATUS RESTARTS AGE raycluster-kuberay-head-pzf5b 0/1 ContainerCreating 0 0s raycluster-kuberay-workergroup-worker-p2k8d 0/1 Init:0/1 0 0s 
+q3again	kubectl get rayclusters	0	(ours, same command after the wait) raycluster-kuberay 1 1 2 3G 0 ready	exit 0 after 45 s wait; NAME DESIRED WORKERS AVAILABLE WORKERS CPUS MEMORY GPUS STATUS AGE raycluster-kuberay 1 1 2 6Gi 0 ready 45s 
+q5again	kubectl get pods --selector=ray.io/cluster=raycluster-kuberay	0	(ours, same command after the wait) head and worker 1/1 Running	exit 0; NAME READY STATUS RESTARTS AGE raycluster-kuberay-head-pzf5b 1/1 Running 0 45s raycluster-kuberay-workergroup-worker-p2k8d 1/1 Running 0 45s 
+q7	export HEAD_POD=$(kubectl get pods --selector=ray.io/node-type=head -o custom-columns=POD:metadata.name --no-headers)	0	raycluster-kuberay-head	exit 0; raycluster-kuberay-head-pzf5b 
+q9	kubectl exec -it $HEAD_POD -- python -c "import ray; ray.init(); print(ray.cluster_resources())"	0	Connected to Ray cluster ... {'CPU': 2.0, 'memory': 3000000000.0, two node: entries, 'node:__internal_head__': 1.0, object_store_memory}	exit 0; Unable to use a TTY - input is not a terminal or the right kind of file 2027-01-01 22:01:37,505	INFO worker.py:2014 -- Connected to Ray cluster. View the dashboard at [1m[32m10.244.0.6:8265 [39m[22m /home/ray/anaconda3/lib/python3.10/site-packages/ray/_private/worker.py:2062: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0 {'CPU': 2.0, 'memory': 6442450944.0, 'object_store_memory': 1651888127.0, 'node:10.244.0.7': 1.0, 'node:__internal_head__': 1.0, 'node:10.244.0.6': 1.0} 
+q11	kubectl get service raycluster-kuberay-head-svc	0	raycluster-kuberay-head-svc ClusterIP None <none> 10001/TCP,8265/TCP,6379/TCP,8080/TCP,8000/TCP	exit 0; NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE raycluster-kuberay-head-svc ClusterIP None <none> 10001/TCP,8265/TCP,6379/TCP,8080/TCP,8000/TCP 47s 
+q13	kubectl port-forward service/raycluster-kuberay-head-svc 8265:8265 > /dev/null &	0	(no output) port 8265 forwarded in the background	exit 0; 
+j1	pip install "ray[default]"	0	pip install "ray[default]" installs Ray with the ray CLI	exit 0; ray: /home/runner/.local/bin/ray; 
+q14	ray job submit --address http://localhost:8265 -- python -c "import ray; ray.init(); print(ray.cluster_resources())"	1	Job 'raysubmit_...' submitted successfully ... {'CPU': 2.0, ...} ... Job 'raysubmit_...' succeeded	exit 1 after 0 s; ray.exceptions.AuthenticationError: Token authentication is enabled on this client, but it has no token or the cluster has token authentication disabled. To connect to a cluster with token authentication, run `ray get-auth-token` on the head node and copy the token to ~/.ray/auth_token on this machine, or to a file that RAY_AUTH_TOKEN_PATH points to. If the cluster was started with RAY_AUTH_MODE=disabled, set RAY_AUTH_MODE=disabled here too. See https://docs.ray.io/en/latest/ray-security/token-auth.html for more information. 
+step5	step5	-	the dashboard at 127.0.0.1:8265 shows the job from Step 4 under Recent jobs	dashboard HTTP 200, <title>Ray Dashboard ; jobs API: 1 [(None, 'SUCCEEDED')]
+q16	killall kubectl	0	port-forward killed; kind cluster deleted	exit 0; Deleting cluster "kind" ... Deleted nodes: ["kind-control-plane"] ; clusters left: No kind clusters found. 
+o1	kind create cluster --image=kindest/node:v1.26.0	0	a local Kubernetes cluster (kindest/node:v1.26.0)	exit 0 after 15 s; Set kubectl context to "kind-kind" 
+o3	kubectl create namespace ray-system	1	CRDs and the KubeRay operator applied into ray-system from github.com/kuberay-project/kuberay ... ?ref=v1.8.0	exit 1; 9 objects created; Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayclusters.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayjobs.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes Error from server (Invalid): error when creating "kuberay-operator": CustomResourceDefinition.apiextensions.k8s.io "rayservices.ray.io" is invalid: metadata.annotations: Too long: must have at most 262144 bytes 
+o4k	kubectl get pods -n ray-system	0	kuberay-operator-xxxx  1/1  Running	exit 0; NAME READY STATUS RESTARTS AGE kuberay-operator-7d89b9cbf6-wqmkl 1/1 Running 0 18s 
+===== FILE versions.txt
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+v4.3.3+gcd79a89
+docker 29.4.2
+Python 3.14.4
+pip 25.1.1 from /usr/lib/python3/dist-packages/pip (python 3.14)
+Ubuntu 26.04.1 LTS
+x86_64
+cpus 4
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          13           0           1          14
+live quickstart source: same as the copy
+kind v0.33.0 go1.26.7 linux/amd64
+NAME            	NAMESPACE 	REVISION	UPDATED                                	STATUS  	CHART                 	APP VERSION
+kuberay-operator	ray-system	1       	2027-01-02 06:00:24.010093416 +0000 UTC	deployed	kuberay-operator-1.8.0	           
+kuberay-operator=quay.io/kuberay/operator:v1.8.0
+raycluster-kuberay-head-pzf5b=rayproject/ray:2.52.0
+raycluster-kuberay-workergroup-worker-p2k8d=rayproject/ray:2.52.0
+ray, version 2.61.0
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.26.0
+Warning: version difference between client (1.34) and server (1.26) exceeds the supported minor version skew of +/-1
+kustomize: kuberay-operator=quay.io/kuberay/operator:v1.8.0
+##[group]Run actions/upload-artifact@v4
+with:
+  name: evidence-run1
+  path: labs/guide-kuberay-raycluster-quickstart/evidence/run1/
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+env:
+  LAB: guide-kuberay-raycluster-quickstart
+  REVISION: lab/guide-2027-01-02-kuberay-raycluster-quickstart
+  GITHUB_TOKEN: ***
+  SCREENSHOTS: 1
+##[endgroup]
+(node:10051) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+With the provided path, there will be 33 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Beginning upload of artifact content to blob storage
+(node:10051) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Uploaded bytes 30458
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact zip is 75ba90b66b360cafb821fce43659eb7728e26441567cf95b438dcf6143c283c0
+Finalizing artifact upload
+Artifact evidence-run1.zip successfully finalized. Artifact ID 18448434221
+Artifact evidence-run1 has been successfully uploaded! Final size is 30458 bytes. Artifact ID is 18448434221
+Artifact download URL: https://github.com/Abhimanyu9988/showmerit/actions/runs/53257252859/artifacts/18448434221
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/622f36ea-af45-4c62-8676-0a6975c39979' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/showmerit/showmerit
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/showmerit/showmerit/.git.path
+includeif.gitdir:/home/runner/work/showmerit/showmerit/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/showmerit/showmerit/.git.path
+/home/runner/work/_temp/git-credentials-3aa455ee-aca9-4af6-b707-f42cf025961a.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/showmerit/showmerit/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-3aa455ee\-aca9\-4af6\-b707\-f42cf025961a\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/showmerit/showmerit/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-3aa455ee-aca9-4af6-b707-f42cf025961a.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/showmerit/showmerit/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-3aa455ee\-aca9\-4af6\-b707\-f42cf025961a\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-3aa455ee-aca9-4af6-b707-f42cf025961a.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-3aa455ee\-aca9\-4af6\-b707\-f42cf025961a\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-3aa455ee-aca9-4af6-b707-f42cf025961a.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-3aa455ee\-aca9\-4af6\-b707\-f42cf025961a\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-3aa455ee-aca9-4af6-b707-f42cf025961a.config'
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
