@@ -4,11 +4,13 @@
 # Helm, then its Step 3 check), Step 3 the sample RayCluster, Step 4 Method 1 (exec into the head pod) and Method 2
 # (port-forward, ray job submit), Step 5 the dashboard, Step 6 clean-up. Then, as a side route, the operator page's
 # Method 2 (Kustomize) on a second kind cluster made with the same page's Step 1.
-# Guide: https://docs.ray.io/en/latest/kuberay/getting-started/raycluster-quick-start.html
-#   (the old address .../cluster/kubernetes/getting-started/raycluster-quick-start.html redirects there; page footer
-#   "Ray 2.61.0"). Read 2 Jan 2027 from ray-project/ray master da02640 (31 Dec 2026):
-#   doc/source/kuberay/getting-started/raycluster-quick-start.md blob 8f22b05,
-#   doc/source/kuberay/getting-started/operator-installation.md blob 5886421.
+# Guide: https://docs.ray.io/en/latest/kuberay/getting-started/raycluster-quick-start.html and
+#   https://docs.ray.io/en/latest/kuberay/getting-started/operator-installation.html, the published pages (footer
+#   "Ray 2.61.0"; the old address .../cluster/kubernetes/getting-started/raycluster-quick-start.html redirects there),
+#   read 2 Jan 2027. pre2md.py [ours] cut their code blocks from the live HTML into guide-as-read/live/*.md (HTML kept).
+#   The source on ray-project/ray master da02640 (31 Dec 2026, not yet published) differs only in versions (1.8.0 for
+#   1.7.0) and in the Kustomize block (apply -k with a kustomization file, for create -k); copies in
+#   guide-as-read/master-da02640/. Those master blocks run only in the [ours] preview at the end.
 # Pages it sends you to, also run as written: the Ray Jobs quickstart's Setup block (pip install "ray[default]"),
 #   doc/source/cluster/running-applications/job-submission/quickstart.md blob f744d30, because `ray job submit` needs
 #   the ray CLI and the quickstart names no other way to get it; kind's Quick Start, "Installing From Release Binaries",
@@ -19,8 +21,8 @@
 # "Once the KubeRay operator is running"); showing Step 3's two commands at once and again after the pods are Ready
 # (the page: "Wait for the pods to reach Running state"); a file that carries HEAD_POD from one block to the next (one
 # shell for the reader); for Step 5, reading the dashboard and its jobs API with curl instead of a browser; if a step
-# leaves us with no way on, one fallback named where it happens; after the first run, the workarounds w1 to w4 (marked
-# where they run). No cloud, no secrets.
+# leaves us with no way on, one fallback named where it happens; the workarounds w1 to w3 and the master preview
+# (marked where they run). No cloud, no secrets.
 set -uo pipefail
 cd "$(dirname "$0")"; HERE=$PWD
 OUT=${OUT:-evidence/local}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
@@ -29,8 +31,9 @@ printf 'step\tcommand\texit\tguide_says\twhat_happened\n' > "$OUT/steps.tsv"
 for t in docker kubectl helm curl python3 sudo git; do command -v $t >/dev/null || { echo "LAB INCOMPLETE: missing $t"; exit 1; }; done
 
 CMDS=$(mktemp -d)
-{ python3 blocks.py guide-as-read/raycluster-quick-start.md "$CMDS" q
-  python3 blocks.py guide-as-read/operator-installation.md "$CMDS" o sh,text
+{ python3 blocks.py guide-as-read/live/raycluster-quick-start.md "$CMDS" q
+  python3 blocks.py guide-as-read/live/operator-installation.md "$CMDS" o sh,text
+  python3 blocks.py guide-as-read/master-da02640/operator-installation.md "$CMDS" m sh,text | grep '^m3'
   python3 blocks.py guide-as-read/job-submission-quickstart.md "$CMDS" j sh,shell,bash | head -1
   python3 blocks.py guide-as-read/kind-quick-start.md "$CMDS" k | head -1; } | tee "$OUT/commands.tsv"
 [ "$(grep -c '^q' "$OUT/commands.tsv")" = 16 ] && [ "$(grep -c '^o' "$OUT/commands.tsv")" = 5 ] \
@@ -46,14 +49,17 @@ said() { one < "$OUT/$1.txt"; }
 sample() { echo "-- the page's sample output ($1):"; sed 's/^/   | /' "$CMDS/$1.sh"; }
 
 echo "guide: https://docs.ray.io/en/latest/kuberay/getting-started/raycluster-quick-start.html"
-echo "read: 2027-01-02, ray-project/ray master da02640, raycluster-quick-start.md blob 8f22b05, operator-installation.md blob 5886421"
+echo "read: 2027-01-02, the published pages (Ray 2.61.0 docs), code blocks in guide-as-read/live/"
 echo "run started $(date -u +%FT%TZ)"
 . /etc/os-release
 { kubectl version --client; helm version --short; docker version --format 'docker {{.Server.Version}}'; python3 --version; pip --version
   echo "$PRETTY_NAME"; uname -m; echo "cpus $(nproc)"; free -g | head -2; } 2>&1 | tee "$OUT/versions.txt"
-# [ours] has the live page changed since we read it?
-curl -sSL -m 30 https://raw.githubusercontent.com/ray-project/ray/master/doc/source/kuberay/getting-started/raycluster-quick-start.md -o "$OUT/live-quickstart.md" \
-  && { cmp -s "$OUT/live-quickstart.md" guide-as-read/raycluster-quick-start.md && echo "live quickstart source: same as the copy" || echo "live quickstart source: CHANGED since 2 Jan read (see live-quickstart.md)"; } | tee -a "$OUT/versions.txt"
+# [ours] have the published pages' code blocks changed since we read them?
+for pg in raycluster-quick-start operator-installation; do
+  curl -sSL -m 30 "https://docs.ray.io/en/latest/kuberay/getting-started/$pg.html" -o "$OUT/live-$pg.html" \
+    && python3 -I pre2md.py "$OUT/live-$pg.html" "https://docs.ray.io/en/latest/kuberay/getting-started/$pg.html" > "$OUT/live-$pg.md" \
+    && { diff -q <(grep -v '^<!--' "$OUT/live-$pg.md") <(grep -v '^<!--' guide-as-read/live/$pg.md) >/dev/null && echo "published $pg code blocks: same as our copy" || echo "published $pg code blocks: CHANGED since our 2 Jan read"; } | tee -a "$OUT/versions.txt"
+done
 WORK=$(mktemp -d)
 
 # ---------- Preparation: install Kind (kind Quick Start, Linux, release binary)
@@ -82,7 +88,7 @@ kubectl get nodes -o wide 2>&1 | tee "$OUT/nodes.txt"
 
 # ---------- Step 2: Deploy a KubeRay operator ("this document": KubeRay Operator Installation)
 echo "(operator page Step 1 skipped, as it says: the cluster from the quickstart's Step 1 is there)"
-run o2; note o2 "$RC" 'Method 1 (Helm): kuberay repo added, ray-system namespace, kuberay-operator 1.8.0 installed' "exit $RC; $(grep -iE 'has been added|Successfully got|created|STATUS|REVISION|error' "$OUT/o2.txt" | one)"
+run o2; note o2 "$RC" 'Method 1 (Helm): kuberay repo added, ray-system namespace, kuberay-operator 1.7.0 installed' "exit $RC; $(grep -iE 'has been added|Successfully got|created|STATUS|REVISION|error' "$OUT/o2.txt" | one)"
 echo "[ours] waiting for the operator (the quickstart: Once the KubeRay operator is running), at most 300 s"
 kubectl -n ray-system wait --for=condition=Available deploy --all --timeout=300s 2>&1 | tee "$OUT/operator-wait.txt"
 run o4; note o4 "$RC" 'kuberay-operator-xxxx  1/1  Running' "exit $RC; $(said o4)"
@@ -90,7 +96,7 @@ sample o5
 { helm list -A; kubectl -n ray-system get deploy -o jsonpath='{range .items[*]}{.metadata.name}={.spec.template.spec.containers[0].image}{"\n"}{end}'; } 2>&1 | tee -a "$OUT/versions.txt"
 
 # ---------- Step 3: Deploy a RayCluster custom resource
-run q2; note q2 "$RC" 'the sample RayCluster CR from the KubeRay Helm chart repo (ray-cluster 1.8.0) is installed' "exit $RC; $(grep -iE 'NAME:|STATUS:|error' "$OUT/q2.txt" | one)"
+run q2; note q2 "$RC" 'the sample RayCluster CR from the KubeRay Helm chart repo (ray-cluster 1.7.0) is installed' "exit $RC; $(grep -iE 'NAME:|STATUS:|error' "$OUT/q2.txt" | one)"
 run q3; note q3 "$RC" 'raycluster-kuberay 1 1 2 3G 0 ready (page sample, at 55s)' "exit $RC, at once: $(said q3)"
 sample q4
 run q5; note q5 "$RC" 'raycluster-kuberay-head and one ...-worker-workergroup-xxxxx, both 1/1 Running' "exit $RC, at once: $(said q5)"
@@ -154,7 +160,8 @@ kubectl get pods -A -o wide > "$OUT/pods.txt" 2>&1
 # ---------- [ours, not guide steps] Step 4 Method 2 again, with the cause of run 53257252859's stop removed
 # There, both attempts stopped at `ray job submit` with ray.exceptions.AuthenticationError: pip gave the ray 2.61.0
 # CLI, which turns token authentication on by default (Ray's token-auth page: "Ray 2.61 turns it on by default for
-# every cluster"), while the ray-cluster 1.8.0 chart runs rayproject/ray:2.52.0 with authentication off.
+# every cluster"), while the ray-cluster chart (1.8.0 there, from master; 1.7.0 on the published page) runs
+# rayproject/ray:2.52.0 with authentication off.
 # W1: the same command with RAY_AUTH_MODE=disabled for the client (the opt-out the error message names).
 # W2: the same command with a ray CLI of the cluster's own version (2.52.0), in a Python 3.10 venv like the head pod's.
 echo; echo "===== [ours] workarounds for Step 4 Method 2"
@@ -180,24 +187,25 @@ echo; echo "===== side route: KubeRay Operator Installation, Method 2 (Kustomize
 T0=$(date +%s); run o1; T1=$(date +%s)
 note o1 "$RC" 'a local Kubernetes cluster (kindest/node:v1.26.0)' "exit $RC after $((T1-T0)) s; $(grep -iE 'ERROR|failed|Set kubectl context' "$OUT/o1.txt" | one)"
 if ! kubectl get nodes >/dev/null 2>&1; then kind delete cluster; echo "[ours] fallback: kind's default node image"; kind create cluster 2>&1 | tail -3; fi
-run o3; note o3 "$RC" 'CRDs and the KubeRay operator applied into ray-system from github.com/kuberay-project/kuberay ... ?ref=v1.8.0' "exit $RC; $(grep -ciE 'created|configured' "$OUT/o3.txt") objects created; $(grep -iE 'error|unable|fatal|404' "$OUT/o3.txt" | head -3 | one)"
+run o3; note o3 "$RC" 'CRDs and the KubeRay operator created in ray-system from github.com/kuberay-project/kuberay ... ?ref=v1.7.0' "exit $RC; $(grep -ciE 'created|configured' "$OUT/o3.txt") objects created; $(grep -iE 'error|unable|fatal|404' "$OUT/o3.txt" | head -3 | one)"
 echo "[ours] waiting for the operator, at most 300 s"
 kubectl -n ray-system wait --for=condition=Available deploy --all --timeout=300s 2>&1 | tee "$OUT/operator-wait-kustomize.txt"
 kubectl get crd -o name 2>&1 | grep ray.io | tee "$OUT/o3-crds.txt"; echo "[ours] ray.io CRDs after the page's Method 2: $(grep -c . "$OUT/o3-crds.txt") (rayclusters needed for Step 3: $(grep -c rayclusters "$OUT/o3-crds.txt"))"
 cp "$CMDS/o4.sh" "$CMDS/o4k.sh"; run o4k; note o4k "$RC" 'kuberay-operator-xxxx  1/1  Running' "exit $RC; $(said o4k)"
 kubectl -n ray-system get deploy -o jsonpath='{range .items[*]}{.metadata.name}={.spec.template.spec.containers[0].image}{"\n"}{end}' 2>&1 | sed 's/^/kustomize: /' | tee -a "$OUT/versions.txt"
 echo "[ours] clean-up of the side route: kind delete cluster"; kind delete cluster 2>&1 | tail -2
-# [ours, not guide steps] Method 2 again with the cause removed: kubectl apply (client-side) stores the whole object in
-# the last-applied-configuration annotation, and the rayclusters, rayjobs and rayservices CRDs are over the 262144-byte
-# annotation limit. W3: --server-side. W4: kubectl create -k. Each on a fresh cluster from the page's Step 1.
-for W in w3 w4; do
+# [ours, not guide steps] preview of the unpublished master page (da02640): its Kustomize block (m3) writes a
+# kustomization file and runs `kubectl apply -k`. In run 53257846345 that stopped at the rayclusters, rayjobs and
+# rayservices CRDs (metadata.annotations over 262144 bytes: client-side apply keeps a copy of each object there).
+# m3 as written, then W3 = m3 with --server-side. Each on a fresh cluster from the page's Step 1.
+for W in m3 w3; do
   echo; echo "===== [ours] $W"
   cp "$CMDS/o1.sh" "$CMDS/${W}c.sh"; run ${W}c >/dev/null; kubectl get nodes >/dev/null 2>&1 || { kind delete cluster; kind create cluster 2>&1 | tail -1; }
-  if [ $W = w3 ]; then sed 's/^kubectl apply -k /kubectl apply --server-side -k /' "$CMDS/o3.sh" > "$CMDS/$W.sh"; else sed 's/^kubectl apply -k /kubectl create -k /' "$CMDS/o3.sh" > "$CMDS/$W.sh"; fi
+  [ $W = w3 ] && sed 's/^kubectl apply -k /kubectl apply --server-side -k /' "$CMDS/m3.sh" > "$CMDS/$W.sh"
   run $W
   kubectl -n ray-system wait --for=condition=Available deploy --all --timeout=300s 2>&1 | tail -1
   kubectl get crd -o name 2>&1 | grep ray.io | tee "$OUT/$W-crds.txt"
-  note $W "$RC" "(ours) $(grep -E '^kubectl (apply|create)' "$CMDS/$W.sh"): all four ray.io CRDs and the operator" "exit $RC; $(grep -c . "$OUT/$W-crds.txt") ray.io CRDs: $(one < "$OUT/$W-crds.txt"); operator: $(kubectl get pods -n ray-system --no-headers 2>&1 | one)"
+  note $W "$RC" "(ours, master preview) $(grep -E '^kubectl (apply|create)' "$CMDS/$W.sh"): all four ray.io CRDs and the operator" "exit $RC; $(grep -c . "$OUT/$W-crds.txt") ray.io CRDs: $(one < "$OUT/$W-crds.txt"); operator: $(kubectl get pods -n ray-system --no-headers 2>&1 | one)"
   kind delete cluster 2>&1 | tail -1
 done
 

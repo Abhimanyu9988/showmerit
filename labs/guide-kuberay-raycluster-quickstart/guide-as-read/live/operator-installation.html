@@ -1,0 +1,1706 @@
+<!-- prettier-ignore -->
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Install the KubeRay operator with Helm or Kustomize and validate the installation on a Kind or existing cluster." name="description" />
+<meta property="og:title" content="KubeRay Operator Installation" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://docs.ray.io/en/latest/kuberay/getting-started/operator-installation.html" />
+<meta property="og:site_name" content="Ray" />
+<meta property="og:description" content="Step 1: Create a Kubernetes cluster: This step creates a local Kubernetes cluster using Kind. If you already have a Kubernetes cluster, you can skip this step. Step 2: Install KubeRay operator: Met..." />
+
+    <title>KubeRay Operator Installation &#8212; Ray 2.61.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=0790524f97105ba85085" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=0790524f97105ba85085" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/autodoc_pydantic.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/termynal.css?v=2fc3cb5e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/csat.css?v=c8f39c76" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/dismissable-banner.css?v=d85e32e8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=6fffbe94" />
+    <link rel="stylesheet" type="text/css" href="../../_static/docsearch.css?v=065cca34" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pydata-docsearch-custom.css?v=1ec07212" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=0790524f97105ba85085"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=0790524f97105ba85085" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=0790524f97105ba85085" />
+
+    <script src="../../_static/documentation_options.js?v=6a15f429"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=9a29e97e"></script>
+    <script defer="defer" src="../../_static/js/termynal.js?v=67cfcf08"></script>
+    <script defer="defer" src="../../_static/js/custom.js?v=dda55d6b"></script>
+    <script defer="defer" src="../../_static/js/csat.js?v=b1216bff"></script>
+    <script defer="defer" src="../../_static/js/dismissable-banner.js?v=705ca13c"></script>
+    <script defer="defer" src="../../_static/docsearch.js?v=97306bf9"></script>
+    <script defer="defer" src="../../_static/docsearch_config.js?v=d25523ed"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'kuberay/getting-started/operator-installation';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.18.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://docs.ray.io/en/master/_static/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://docs.ray.io/en/latest/kuberay/getting-started/operator-installation.html" />
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="next" title="RayCluster Quickstart" href="raycluster-quick-start.html" />
+    <link rel="prev" title="Getting Started with KubeRay" href="index.html" /><!-- Extra header to include at the top of each template.
+Kept separately so that it can easily be included in any templates
+that need to be overridden for individual pages; e.g. included
+both in the usual template (layout.html) as well as (index.html). -->
+
+<!-- Pre-paint banner dismissal. The announcement banners render server-side and
+are visible in the initial HTML, so a banner the visitor already dismissed
+flashes on every page load before the deferred js/dismissable-banner.js runs on
+DOMContentLoaded. This synchronous head script closes that gap: it reads the
+same localStorage dismissal flags and injects a stylesheet hiding the dismissed
+banners before the body paints. dismissable-banner.js still wires the close
+buttons and collapses the region after a click. Keep the dismissal contract in
+sync with that file: a banner is dismissed when its `data-banner-key` is stored
+with the value "true". -->
+<script>
+  (function () {
+    try {
+      var selectors = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (localStorage.getItem(key) === 'true') {
+          selectors.push(
+            '[data-banner-key="' + key.replace(/[\\"]/g, '\\$&') + '"]'
+          );
+        }
+      }
+      if (!selectors.length) {
+        return;
+      }
+      var style = document.createElement('style');
+      style.textContent = selectors.join(',') + '{display:none !important;}';
+      document.head.appendChild(style);
+    } catch (e) {
+      /* localStorage can throw when storage is disabled; fall back to the
+         deferred script, which reproduces the same hiding on DOMContentLoaded. */
+    }
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;900&family=Roboto:wght@400;500;700&display=swap"
+  rel="stylesheet"
+/>
+<link
+  rel="stylesheet"
+  title="light"
+  href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+  disabled="disabled"
+/>
+<link
+  rel="stylesheet"
+  title="dark"
+  href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+  disabled="disabled"
+/>
+<link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css"
+  rel="stylesheet"
+/>
+
+<!-- Used for text embedded in html on the index page  -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+<!-- Parser used to call hljs on responses from Ray Assistant -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<!-- Sanitizer for Ray Assistant AI -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.3/purify.min.js"></script>
+
+<!-- Fathom - beautiful, simple website analytics -->
+<script src="https://deer.ray.io/script.js" data-site="WYYANYOS" defer></script>
+<!-- / Fathom -->
+
+<!-- Google Tag Manager -->
+<script>
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({
+      'gtm.start': new Date().getTime(),
+      event: 'gtm.js',
+    });
+    var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s),
+      dl = l != 'dataLayer' ? '&l=' + l : '';
+    j.async = true;
+    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+    f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', 'GTM-N7VD67MZ');
+</script>
+<!-- End Google Tag Manager -->
+
+<!-- Data to be shared with JS on every page -->
+<script>
+  window.data = {
+    copyIconSrc: "../../_static/copy-button.svg",
+  };
+</script>
+
+<!-- Herald Widget -->
+<script
+  type="module"
+  id="runllm-widget-script"
+  src="https://widget.runllm.com"
+  version="stable"
+  crossorigin="anonymous"
+  runllm-keyboard-shortcut="Mod+j"
+  runllm-name="Ray Docs"
+  runllm-position="BOTTOM_RIGHT"
+  runllm-assistant-id="1003"
+></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+
+  <script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="anyscale-ray" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/kuberay/getting-started/operator-installation.html" /><meta name="readthedocs-http-status" content="200" /></head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <header class="bd-header-announcement__content"><div class="ray-banner" data-banner-key="ray-docs-banner-dismissed">Try Ray with $100 credit — <a target="_blank" href="https://console.anyscale.com/register/ha?render_flow=ray&utm_source=ray_docs&utm_medium=docs&utm_campaign=banner">Start now</a><button type="button" class="ray-banner__close" aria-label="Close the Anyscale credit banner">&times;</button></div></header>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  <svg width="400" height="201" viewBox="0 0 400 201" xmlns="http://www.w3.org/2000/svg">
+<path id="ray-text" d="M325.949 134.356V109.785L302.442 66.6406H314.244L330.495 97.3062H331.946L348.198 66.6406H360L336.493 109.785V134.356H325.949ZM253.043 134.364L272.391 66.648H290.771L310.021 134.364H299.283L294.834 118.402H268.328L263.878 134.364H253.043ZM270.94 108.728H292.222L282.354 73.1294H280.807L270.94 108.728ZM198.887 134.364V66.648H227.327C231.519 66.648 235.195 67.3896 238.355 68.8729C241.58 70.2918 244.063 72.3555 245.804 75.0641C247.61 77.7727 248.513 80.9973 248.513 84.7378V85.8019C248.513 90.0583 247.481 93.4763 245.417 96.0559C243.418 98.5711 240.967 100.345 238.065 101.376V102.924C240.516 103.053 242.483 103.892 243.966 105.439C245.449 106.923 246.191 109.083 246.191 111.921V134.364H235.647V113.372C235.647 111.631 235.195 110.244 234.292 109.212C233.39 108.18 231.938 107.664 229.939 107.664H209.334V134.364H198.887ZM209.334 98.1842H226.166C229.907 98.1842 232.809 97.249 234.873 95.3788C236.937 93.4441 237.968 90.8322 237.968 87.5431V86.7692C237.968 83.4802 236.937 80.9005 234.873 79.0303C232.874 77.0956 229.971 76.1282 226.166 76.1282H209.334V98.1842Z" fill="black"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M143.63 101.311L98.3087 146.632L94.9903 143.313L140.311 97.9925L143.63 101.311ZM141.953 102.334L51.4454 102.334V97.6409L141.953 97.6409V102.334ZM94.992 55.9863L140.313 101.307L143.631 97.9886L98.3105 52.6679L94.992 55.9863Z" fill="#02A0CF"/>
+<path d="M40 88.3163H62.6604V110.977H40V88.3163ZM85.3207 88.3163H107.981V110.977H85.3207V88.3163ZM85.3207 43H107.981V65.6604H85.3207V43ZM85.3207 133.645H107.981V156.306H85.3207V133.645ZM130.641 88.3163H153.301V110.977H130.641V88.3163Z" fill="#02A0CF"/>
+</svg>
+
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav class="navbar-nav">
+  <p class="sidebar-header-items__title"
+     role="heading"
+     aria-level="1"
+     aria-label="Site Navigation">
+    Site Navigation
+  </p>
+  <div class="navbar-content docutils container">
+<ul class="navbar-toplevel">
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../ray-overview/getting-started.html" title="Get Started"><span class="navbar-link-title">Get Started</span></a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../ray-overview/use-cases.html" title="Use Cases"><span class="navbar-link-title">Use Cases</span></a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../ray-overview/examples.html" title="Example Gallery"><span class="navbar-link-title">Example Gallery</span></a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../ray-overview/installation.html" title="Library"><span class="navbar-link-title">Library</span></a></p>
+<i class="fa-solid fa-chevron-down"></i></div>
+<div class="navbar-dropdown docutils container">
+<ul class="navbar-sublevel">
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../core/index.html" title="Ray Core"><span class="navbar-link-title">Ray Core</span>Scale general Python applications</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../data/data.html" title="Ray Data"><span class="navbar-link-title">Ray Data</span>Scale data ingest and preprocessing</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../train/index.html" title="Ray Train"><span class="navbar-link-title">Ray Train</span>Scale machine learning training</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../tune/index.html" title="Ray Tune"><span class="navbar-link-title">Ray Tune</span>Scale hyperparameter tuning</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../serve/index.html" title="Ray Serve"><span class="navbar-link-title">Ray Serve</span>Scale model serving</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../rllib/index.html" title="Ray RLlib"><span class="navbar-link-title">Ray RLlib</span>Scale reinforcement learning</a></p>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../apis/index.html" title="APIs"><span class="navbar-link-title">APIs</span></a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference external" href="https://discuss.ray.io" title="Resources"><span class="navbar-link-title">Resources</span></a></p>
+<i class="fa-solid fa-chevron-down"></i></div>
+<div class="navbar-dropdown docutils container">
+<ul class="navbar-sublevel">
+<li><div class="ref-container docutils container">
+<p><a class="reference external" href="https://discuss.ray.io" title="Discussion Forum"><span class="navbar-link-title">Discussion Forum</span>Get your Ray questions answered</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference external" href="https://github.com/ray-project/ray-educational-materials" title="Training"><span class="navbar-link-title">Training</span>Hands-on learning</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference external" href="https://www.anyscale.com/blog" title="Blog"><span class="navbar-link-title">Blog</span>Updates, best practices, user-stories</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference external" href="https://www.anyscale.com/events" title="Events"><span class="navbar-link-title">Events</span>Webinars, meetups, office hours</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference external" href="https://www.anyscale.com/blog/how-ray-and-anyscale-make-it-easy-to-do-massive-scale-machine-learning-on" title="Success Stories"><span class="navbar-link-title">Success Stories</span>Real-world workload examples</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../ray-overview/ray-libraries.html" title="Ecosystem"><span class="navbar-link-title">Ecosystem</span>Libraries integrated with Ray</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference external" href="https://www.ray.io/community" title="Community"><span class="navbar-link-title">Community</span>Connect with us</a></p>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          <div id="docsearch"></div>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><a
+  id="try-anyscale-href"
+  href="https://console.anyscale.com/register/ha?render_flow=ray&utm_source=ray_docs&utm_medium=docs&utm_campaign=navbar"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <div id="try-anyscale-text">
+    <span>Try Managed Ray</span>
+  </div>
+</a></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile"><div id="docsearch"></div>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <nav class="sidebar-header-items sidebar-primary__section" aria-label="Site controls">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav class="navbar-nav">
+  <p class="sidebar-header-items__title"
+     role="heading"
+     aria-level="1"
+     aria-label="Site Navigation">
+    Site Navigation
+  </p>
+  <div class="navbar-content docutils container">
+<ul class="navbar-toplevel">
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../ray-overview/getting-started.html" title="Get Started"><span class="navbar-link-title">Get Started</span></a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../ray-overview/use-cases.html" title="Use Cases"><span class="navbar-link-title">Use Cases</span></a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../ray-overview/examples.html" title="Example Gallery"><span class="navbar-link-title">Example Gallery</span></a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../ray-overview/installation.html" title="Library"><span class="navbar-link-title">Library</span></a></p>
+<i class="fa-solid fa-chevron-down"></i></div>
+<div class="navbar-dropdown docutils container">
+<ul class="navbar-sublevel">
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../core/index.html" title="Ray Core"><span class="navbar-link-title">Ray Core</span>Scale general Python applications</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../data/data.html" title="Ray Data"><span class="navbar-link-title">Ray Data</span>Scale data ingest and preprocessing</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../train/index.html" title="Ray Train"><span class="navbar-link-title">Ray Train</span>Scale machine learning training</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../tune/index.html" title="Ray Tune"><span class="navbar-link-title">Ray Tune</span>Scale hyperparameter tuning</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../serve/index.html" title="Ray Serve"><span class="navbar-link-title">Ray Serve</span>Scale model serving</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../rllib/index.html" title="Ray RLlib"><span class="navbar-link-title">Ray RLlib</span>Scale reinforcement learning</a></p>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../apis/index.html" title="APIs"><span class="navbar-link-title">APIs</span></a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference external" href="https://discuss.ray.io" title="Resources"><span class="navbar-link-title">Resources</span></a></p>
+<i class="fa-solid fa-chevron-down"></i></div>
+<div class="navbar-dropdown docutils container">
+<ul class="navbar-sublevel">
+<li><div class="ref-container docutils container">
+<p><a class="reference external" href="https://discuss.ray.io" title="Discussion Forum"><span class="navbar-link-title">Discussion Forum</span>Get your Ray questions answered</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference external" href="https://github.com/ray-project/ray-educational-materials" title="Training"><span class="navbar-link-title">Training</span>Hands-on learning</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference external" href="https://www.anyscale.com/blog" title="Blog"><span class="navbar-link-title">Blog</span>Updates, best practices, user-stories</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference external" href="https://www.anyscale.com/events" title="Events"><span class="navbar-link-title">Events</span>Webinars, meetups, office hours</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference external" href="https://www.anyscale.com/blog/how-ray-and-anyscale-make-it-easy-to-do-massive-scale-machine-learning-on" title="Success Stories"><span class="navbar-link-title">Success Stories</span>Real-world workload examples</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference internal" href="../../ray-overview/ray-libraries.html" title="Ecosystem"><span class="navbar-link-title">Ecosystem</span>Libraries integrated with Ray</a></p>
+</div>
+</li>
+<li><div class="ref-container docutils container">
+<p><a class="reference external" href="https://www.ray.io/community" title="Community"><span class="navbar-link-title">Community</span>Connect with us</a></p>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><a
+  id="try-anyscale-href"
+  href="https://console.anyscale.com/register/ha?render_flow=ray&utm_source=ray_docs&utm_medium=docs&utm_campaign=navbar"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <div id="try-anyscale-text">
+    <span>Try Managed Ray</span>
+  </div>
+</a></div>
+        
+      </div>
+    
+  </nav>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><nav id="main-sidebar" class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../ray-overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ray-overview/getting-started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ray-overview/installation.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../ray-overview/use-cases.html">Use Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-overview/ml-infrastructure.html">Ray for ML Infrastructure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../ray-overview/examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-multimodal-ai-workloads/README.html">Multi-modal AI pipeline</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-multimodal-ai-workloads/notebooks/01-Batch-Inference.html">Batch inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-multimodal-ai-workloads/notebooks/02-Distributed-Training.html">Distributed training</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-multimodal-ai-workloads/notebooks/03-Online-Serving.html">Online serving</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_collections/ray-overview/examples/entity-recognition-with-llms/README.html">LLM training and inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-audio/README.html">Audio batch inference</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-xgboost/README.html">Distributed XGBoost pipeline</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-xgboost/notebooks/01-Distributed_Training.html">Distributed training of an XGBoost model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-xgboost/notebooks/02-Validation.html">Model validation using offline batch inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-xgboost/notebooks/03-Serving.html">Scalable online XGBoost inference with Ray Serve</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-timeseries/README.html">Time-series forecasting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-timeseries/e2e_timeseries/01-Distributed-Training.html">Distributed training of a DLinear time-series model</a></li>
+
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-timeseries/e2e_timeseries/02-Validation.html">DLinear model validation using offline batch inference</a></li>
+
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-timeseries/e2e_timeseries/03-Serving.html">Online serving for DLinear model using Ray Serve</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../_collections/ray-overview/examples/object-detection/README.html">Scalable video processing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/object-detection/1.object_detection_train.html">Fine-tuning a face mask detection model with Faster R-CNN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/object-detection/2.object_detection_batch_inference_eval.html">Object detection batch inference on test dataset and metrics calculation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/object-detection/3.video_processing_batch_inference.html">Video processing with object detection using batch inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/object-detection/4.object_detection_serve.html">Host an object detection model as a service</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-rag/README.html">Distributed RAG pipeline</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-rag/notebooks/01_%28Optional%29_Regular_Document_Processing_Pipeline.html">Build a Regular RAG Document Ingestion Pipeline  (No Ray required)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-rag/notebooks/02_Scalable_RAG_Data_Ingestion_with_Ray_Data.html">Scalable RAG Data Ingestion and Pagination with Ray Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-rag/notebooks/03_Deploy_LLM_with_Ray_Serve.html">Deploy LLM with Ray Serve LLM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-rag/notebooks/04_Build_Basic_RAG_Chatbot.html">Build Basic RAG App</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-rag/notebooks/05_Improve_RAG_with_Prompt_Engineering.html">Improve RAG with Prompt Engineering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-rag/notebooks/06_%28Optional%29_Evaluate_RAG_with_Online_Inference.html">Evaluate RAG with Online Inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/e2e-rag/notebooks/07_Evaluate_RAG_with_Ray_Data_LLM_Batch_inference.html">Evaluate RAG using Batch Inference with Ray Data LLM</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../_collections/ray-overview/examples/mcp-ray-serve/README.html">Deploy MCP servers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/mcp-ray-serve/01%20Deploy_custom_mcp_in_streamable_http_with_ray_serve.html">Deploying a custom MCP in Streamable HTTP mode with Ray Serve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/mcp-ray-serve/02%20Build_mcp_gateway_with_existing_ray_serve_apps.html">Deploy an MCP Gateway with existing Ray Serve apps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/mcp-ray-serve/03%20Deploy_single_mcp_stdio_docker_image_with_ray_serve.html">Deploying an MCP STDIO Server as a scalable HTTP service with Ray Serve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/mcp-ray-serve/04%20Deploy_multiple_mcp_stdio_docker_images_with_ray_serve.html">Deploying multiple MCP services with Ray Serve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/ray-overview/examples/mcp-ray-serve/05%20%28Optional%29%20Build_docker_image_for_mcp_server.html">Build a Docker image for an MCP server</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_collections/ray-overview/examples/langchain_agent_ray_serve/content/README.html">Build a tool-using agent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_collections/ray-overview/examples/multi_agent_a2a/README.html">Build a multi-agent system with the A2A protocol</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../kuberay/index.html">KubeRay</a><details open=""><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../kuberay/getting-started/index.html">Getting Started with KubeRay</a><details open=""><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 current-page"><a class="reference internal" href="../../kuberay/getting-started/operator-installation.html">KubeRay Operator Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/getting-started/raycluster-quick-start.html">RayCluster Quickstart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/getting-started/rayjob-quick-start.html">RayJob Quickstart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/getting-started/rayservice-quick-start.html">RayService Quickstart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/getting-started/raycronjob-quick-start.html">RayCronJob Quickstart</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../kuberay/user-guides/index.html">User Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/rayservice.html">Deploy Ray Serve Apps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/rayservice-no-ray-serve-replica.html">RayService worker Pods aren’t ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/rayservice-high-availability.html">RayService high availability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/serve-high-throughput.html">Enable High Throughput on Ray Serve with KubeRay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/rayservice-incremental-upgrade.html">RayService Zero-Downtime Incremental Upgrades</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/observability.html">KubeRay Observability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/upgrade-guide.html">KubeRay upgrade guide</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../kuberay/user-guides/k8s-cluster-setup.html">Managed Kubernetes services</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../kuberay/user-guides/aws-eks-gpu-cluster.html">Start Amazon EKS Cluster with GPUs for KubeRay</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../kuberay/user-guides/gcp-gke-gpu-cluster.html">Start Google Cloud GKE Cluster with GPUs for KubeRay</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../kuberay/user-guides/gcp-gke-tpu-cluster.html">Start a Google Cloud GKE cluster with TPUs for KubeRay</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../kuberay/user-guides/azure-aks-gpu-cluster.html">Start Azure AKS Cluster with GPUs for KubeRay</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../kuberay/user-guides/ack-gpu-cluster.html">Start an Aliyun ACK cluster with GPUs for KubeRay</a></li>
+</ul>
+</details></li>
+
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/storage.html">Best Practices for Storage and Dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/config.html">RayCluster Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/scheduling.html">Scheduling on Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/configuring-autoscaling.html">KubeRay Autoscaling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/configuring-ippr.html">KubeRay In-Place Pod Resizing (IPPR)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/label-based-scheduling.html">KubeRay label-based scheduling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/gcs-ft.html">GCS fault tolerance in KubeRay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/gcs-persistent-ft.html">Tuning Redis for a Persistent Fault Tolerant GCS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/gcs-rocksdb-ft.html">GCS fault tolerance with embedded RocksDB (alpha)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/gke-gcs-bucket.html">Configuring KubeRay to use Google Cloud Storage Buckets in GKE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/persist-kuberay-custom-resource-logs.html">Persist KubeRay custom resource logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/persist-kuberay-operator-logs.html">Persist KubeRay Operator Logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/gpu.html">Using GPUs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/tpu.html">Use TPUs with KubeRay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/pod-command.html">Specify container commands for Ray head/worker Pods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/helm-chart-rbac.html">Helm Chart RBAC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/tls.html">TLS Authentication</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/network-policy.html">Configure RayCluster to use NetworkPolicies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/mtls.html">Configuring mTLS for RayClusters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/k8s-autoscaler.html">(Advanced) Understanding the Ray Autoscaler in the Context of Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/kubectl-plugin.html">Use kubectl plugin (beta)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/auth.html">Configure Ray clusters to use token authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/auth-rbac.html">Configure Ray clusters to use Kubernetes RBAC authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/reduce-image-pull-latency.html">Reducing image pull latency on Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/uv.html">Using <code class="docutils literal notranslate"><span class="pre">uv</span></code> for Python package management in KubeRay</a></li>
+
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/dashboard.html">Use KubeRay dashboard (experimental)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/resource-isolation-with-writable-cgroups.html">Resource isolation with writable cgroups on Google Kubernetes Engine (GKE)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/history-server.html">Ray History Server with KubeRay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/k8s-events.html">Enable Ray platform events on Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/rayjob-sidecar-submitter-restart.html">RayJob SidecarSubmitterRestart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/user-guides/modal-sandbox.html">Deploy Modal-compatible Ray Sandbox service using KubeRay</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../kuberay/examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/mnist-training-example.html">Train a PyTorch model on Fashion MNIST with CPUs on Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/stable-diffusion-rayservice.html">Serve a StableDiffusion text-to-image model on Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/tpu-serve-stable-diffusion.html">Serve a Stable Diffusion model on GKE with TPUs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/mobilenet-rayservice.html">Serve a MobileNet image classifier on Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/text-summarizer-rayservice.html">Serve a text summarizer on Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/rayjob-batch-inference-example.html">RayJob Batch Inference Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/rayjob-kueue-priority-scheduling.html">Priority Scheduling with RayJob and Kueue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/rayjob-kueue-gang-scheduling.html">Gang Scheduling with RayJob and Kueue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/distributed-checkpointing-with-gcsfuse.html">Distributed checkpointing with KubeRay and GCSFuse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/rayserve-llm-example.html">Serve a Large Language Model using Ray Serve LLM on Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/rayserve-deepseek-example.html">Serve Deepseek R1 using Ray Serve LLM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/verl-post-training.html">Reinforcement Learning with Human Feedback (RLHF) for LLMs with verl on KubeRay</a></li>
+
+
+
+
+
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/argocd.html">Deploying Ray Clusters via ArgoCD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/rayjob-agent-sandbox.html">Sandboxed code execution with Ray and Agent Sandbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/examples/ray-sandboxing.html">Deploy Ray sandboxes with KubeRay</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../kuberay/ecosystem/index.html">KubeRay Ecosystem</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/ecosystem/ingress.html">Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/ecosystem/metrics-references.html">KubeRay metrics references</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/ecosystem/prometheus-grafana.html">Using Prometheus and Grafana</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/ecosystem/pyspy.html">Profiling with py-spy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/ecosystem/kai-scheduler.html">Gang scheduling, queue priority, and GPU sharing for RayClusters using KAI Scheduler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/ecosystem/volcano.html">KubeRay integration with Volcano</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/ecosystem/yunikorn.html">KubeRay integration with Apache YuniKorn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/ecosystem/kueue.html">Gang scheduling, Priority scheduling, and Autoscaling for KubeRay CRDs with Kueue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/ecosystem/istio.html">mTLS and L7 observability with Istio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/ecosystem/scheduler-plugins.html">KubeRay integration with scheduler plugins</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../kuberay/benchmarks/index.html">KubeRay Benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/benchmarks/memory-scalability-benchmark.html">KubeRay memory and scalability benchmark</a></li>
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../kuberay/troubleshooting/index.html">KubeRay Troubleshooting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/troubleshooting/troubleshooting.html">Troubleshooting guide</a></li>
+
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/troubleshooting/rayservice-troubleshooting.html">RayService troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../kuberay/references/index.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../kuberay/references/api.html">KubeRay CRD API reference</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../core/index.html">Ray Core</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../core/key-concepts.html">Key Concepts</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../core/user-guide.html">User Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../core/tasks/index.html">Tasks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../core/tasks/nested-tasks.html">Nested remote functions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../core/actors/index.html">Actors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../core/actors/named-actors.html">Named actors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/actors/terminating-actors.html">Terminating actors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/actors/async-api.html"><code class="docutils literal notranslate"><span class="pre">asyncio</span></code> and concurrency for actors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/actors/concurrency-group-api.html">Limiting concurrency per method with concurrency groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/actors/actor-utils.html">Utility classes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/actors/out-of-band-communication.html">Out-of-band communication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/actors/task-orders.html">Actor task execution order</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../core/objects/index.html">Objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../core/objects/serialization.html">Serialization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/objects/object-spilling.html">Object spilling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/handling-dependencies.html">Environment dependencies</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../core/scheduling/index.html">Scheduling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../core/scheduling/labels.html">Use labels to control scheduling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/scheduling/resources.html">Resources</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/scheduling/accelerators.html">Accelerator support</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/scheduling/placement-group.html">Placement groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/scheduling/memory-management.html">Memory management</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/scheduling/ray-oom-prevention.html">Out-of-memory prevention</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../core/fault-tolerance/index.html">Fault tolerance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../core/fault-tolerance/tasks.html">Task fault tolerance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/fault-tolerance/actors.html">Actor fault tolerance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/fault-tolerance/objects.html">Object fault tolerance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/fault-tolerance/nodes.html">Node fault tolerance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/fault-tolerance/gcs.html">GCS fault tolerance</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../core/patterns/index.html">Design patterns and anti-patterns</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/nested-tasks.html">Pattern: Using nested tasks to achieve nested parallelism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/generators.html">Pattern: Using generators to reduce heap memory usage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/limit-pending-tasks.html">Pattern: Using ray.wait to limit the number of pending tasks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/limit-running-tasks.html">Pattern: Using resources to limit the number of concurrently running tasks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/concurrent-operations-async-actor.html">Pattern: Using asyncio to run actor methods concurrently</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/actor-sync.html">Pattern: Using an actor to synchronize other tasks and actors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/tree-of-actors.html">Pattern: Using a supervisor actor to manage a tree of actors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/pipelining.html">Pattern: Using pipelining to increase throughput</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/return-ray-put.html">Anti-pattern: Returning ray.put() ObjectRefs from a task harms performance and fault tolerance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/nested-ray-get.html">Anti-pattern: Calling ray.get on task arguments harms performance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/ray-get-loop.html">Anti-pattern: Calling ray.get in a loop harms parallelism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/unnecessary-ray-get.html">Anti-pattern: Calling ray.get unnecessarily harms performance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/ray-get-submission-order.html">Anti-pattern: Processing results in submission order using ray.get increases runtime</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/ray-get-too-many-objects.html">Anti-pattern: Fetching too many objects at once with ray.get causes failure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/too-fine-grained-tasks.html">Anti-pattern: Over-parallelizing with too fine-grained tasks harms speedup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/redefine-task-actor-loop.html">Anti-pattern: Redefining the same remote function or class harms performance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/pass-large-arg-by-value.html">Anti-pattern: Passing the same large argument by value repeatedly harms performance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/closure-capture-large-objects.html">Anti-pattern: Closure capturing large objects harms performance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/global-variables.html">Anti-pattern: Using global variables to share state between tasks and actors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/out-of-band-object-ref-serialization.html">Anti-pattern: Serializing ray.ObjectRef out of band</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/patterns/fork-new-processes.html">Anti-pattern: Forking new processes in application code</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../core/direct-transport/index.html">Ray Direct Transport (RDT)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../core/direct-transport/custom-tensor-transport.html">Implementing a custom tensor transport (Advanced)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../core/compiled-graph/index.html">Ray Compiled Graph (beta)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../core/compiled-graph/quickstart.html">Quickstart</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/compiled-graph/profiling.html">Profiling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/compiled-graph/overlap.html">Experimental: Overlapping communication and computation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/compiled-graph/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/api/compiled-graph.html">Compiled Graph API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/resource-isolation-with-cgroupv2.html">Resource isolation with cgroup v2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/sandboxes.html">Ray Sandboxes</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../core/advanced-topics.html">Advanced topics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../core/tips-for-first-time.html">Tips for first-time users</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/type-hint.html">Type hints in Ray</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/starting-ray.html">Starting Ray</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/ray-generator.html">Ray generators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/namespaces.html">Use namespaces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/cross-language.html">Cross-language programming</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/using-ray-with-jupyter.html">Use Ray with Jupyter Notebook and JupyterLab</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/ray-dag.html">Lazy computation graphs with the Ray DAG API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/miscellaneous.html">Miscellaneous topics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/runtime-env-auth.html">Authenticate remote URIs in <code class="docutils literal notranslate"><span class="pre">runtime_env</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/user-spawn-processes.html">Lifetimes of user-spawned processes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/head-node-memory-management.html">Head node memory management</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../core/examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../core/examples/batch_prediction.html">Batch Prediction with Ray Core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/examples/gentle_walkthrough.html">A Gentle Introduction to Ray Core by Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/examples/highly_parallel.html">Using Ray for highly parallelizable tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/examples/map_reduce.html">A Simple MapReduce Example with Ray Core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/examples/monte-carlo-pi.html">Monte Carlo estimation of π</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/examples/plot_hyperparameter.html">Simple Parallel Model Selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/examples/plot_parameter_server.html">Parameter Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/examples/plot_pong_example.html">Learning to Play Pong</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/examples/web_crawler.html">Speed up your web crawler by parallelizing it with Ray</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../core/internals/index.html">Internals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../core/internals/task-lifecycle.html">Task lifecycle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/internals/streaming-generator.html">Streaming generator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/internals/autoscaler-v2.html">Autoscaler v2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/internals/rpc-fault-tolerance.html">RPC fault tolerance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/internals/token-authentication.html">Token authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/internals/metric-exporter.html">Metric exporter infrastructure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/internals/ray-event-exporter.html">Ray event exporter infrastructure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/internals/port-service-discovery.html">Port service discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/internals/object-spilling.html">Object spilling</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../data/index.html">Ray Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../data/quickstart.html">Ray Data quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../data/key-concepts.html">Key concepts</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../data/user-guide.html">User guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../data/loading-data.html">Loading data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/inspecting-data.html">Inspecting data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/transforming-data.html">Transforming Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/aggregating-data.html">Aggregating data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/iterating-over-data.html">Iterating over data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/joining-data.html">Joining data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/shuffling-data.html">Shuffling data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/mixing-data.html">Weighted dataset mixing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/saving-data.html">Saving data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/working-with-images.html">Working with images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/working-with-text.html">Working with text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/working-with-tensors.html">Working with tensors and NumPy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/working-with-pytorch.html">Working with PyTorch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/working-with-llms.html">Working with LLMs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/how-to-avoid-ooms.html">How to avoid out-of-memory errors (OOMs)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/monitoring-your-workload.html">Monitoring your workload</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/execution-configurations.html">Execution configurations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/fault-tolerance.html">Recover lost blocks due to transient failures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/concurrent-dataset-execution.html">Run multiple Datasets in one cluster</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/batch-inference.html">End-to-end: Offline Batch Inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/performance-tips.html">Advanced: Performance tips and tuning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/scaling-collation-functions.html">Advanced: Scaling out expensive collate functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/custom-datasource-example.html">Advanced: Read and write custom file types</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../data/examples.html">Examples</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../data/contributing/contributing.html">Contributing to Ray Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../data/contributing/contributing-guide.html">Contributing Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/contributing/how-to-write-tests.html">How to write tests</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../data/comparisons.html">Comparing Ray Data to other systems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../data/benchmark.html">Ray Data benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../data/internals.html">Ray Data internals</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../train/index.html">Ray Train</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../train/overview.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../train/getting-started-pytorch.html">PyTorch guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../train/getting-started-pytorch-lightning.html">PyTorch Lightning guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../train/getting-started-transformers.html">Hugging Face Transformers guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../train/getting-started-xgboost.html">XGBoost guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../train/getting-started-jax.html">JAX guide</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../train/more-frameworks.html">More frameworks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../train/huggingface-accelerate.html">Hugging Face Accelerate guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/deepspeed.html">DeepSpeed guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/distributed-tensorflow-keras.html">TensorFlow and Keras guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/getting-started-lightgbm.html">LightGBM guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/horovod.html">Horovod guide</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../train/user-guides/index.html">User guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../train/user-guides/data-loading-preprocessing.html">Data loading and preprocessing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/user-guides/using-accelerators.html">Configure scale and accelerators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/user-guides/persistent-storage.html">Configure persistent storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/user-guides/monitoring-logging.html">Monitor and log metrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/user-guides/checkpoints.html">Save and load checkpoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/user-guides/asynchronous-validation.html">Validate checkpoints asynchronously</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/user-guides/experiment-tracking.html">Experiment tracking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/user-guides/results.html">Inspect training results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/user-guides/fault-tolerance.html">Handle failures and node preemption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/user-guides/elastic-training.html">Elastic training</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/user-guides/nccl-hang-detection.html">Detect NCCL hangs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/user-guides/monitor-your-application.html">Ray Train metrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/user-guides/reproducibility.html">Reproducibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/user-guides/hyperparameter-optimization.html">Hyperparameter optimization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../_collections/train/tutorials/README.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/train/tutorials/getting-started/01_02_03_intro_to_ray_train.html">Introduction to Ray Train workloads</a></li>
+
+
+
+
+
+
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/train/tutorials/workload-patterns/04a_vision_pattern.html">Computer vision pattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/train/tutorials/workload-patterns/04b_tabular_workload_pattern.html">Tabular workload pattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/train/tutorials/workload-patterns/04c_time_series_workload_pattern.html">Time series workload pattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/train/tutorials/workload-patterns/04d1_generative_cv_pattern.html">Generative computer vision pattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/train/tutorials/workload-patterns/04d2_policy_learning_pattern.html">Diffusion policy pattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/train/tutorials/workload-patterns/04e_rec_sys_workload_pattern.html">Recommendation system pattern</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../train/examples.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../train/benchmarks.html">Benchmarks</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tune/index.html">Ray Tune</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tune/getting-started.html">Getting started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tune/key-concepts.html">Key concepts</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../tune/tutorials/index.html">User guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/tutorials/tune-run.html">Running basic experiments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/tutorials/tune-output.html">Logging and outputs in Tune</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/tutorials/tune-resources.html">Setting trial resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/tutorials/tune-search-spaces.html">Using search spaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/tutorials/tune-stopping.html">How to define stopping criteria for a Ray Tune experiment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/tutorials/tune-trial-checkpoints.html">How to save and load trial checkpoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/tutorials/tune-storage.html">Configure persistent storage in Ray Tune</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/tutorials/tune-fault-tolerance.html">How to enable fault tolerance in Ray Tune</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/tutorials/tune-metrics.html">Using callbacks and metrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/tutorials/tune-get-data-in-and-out.html">Get data in and out of Tune</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/tune-analyze-results.html">Analyzing Tune Experiment Results</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../tune/examples/pbt-guide.html">A Guide to Population Based Training with Tune</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../tune/examples/pbt-visualization/index.html">Visualizing and Understanding PBT</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/tutorials/tune-distributed.html">Deploying Tune in the cloud</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/tutorials/tune-lifecycle.html">Tune architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/tutorials/tune-scalability.html">Scalability benchmarks</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../tune/examples/index.html">Ray Tune Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/tune-pytorch-cifar.html">PyTorch Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/tune-pytorch-lightning.html">PyTorch Lightning Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/tune-xgboost.html">XGBoost Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/lightgbm-example.html">LightGBM Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/pbt-transformers.html">Hugging Face Transformers Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/pbt-ppo-example.html">Ray RLlib Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/tune-mnist-keras.html">Keras Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../_collections/tune/examples/tune_pytorch_asha/README.html">PyTorch with ASHA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/tune-wandb.html">Weights &amp; Biases Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/tune-mlflow.html">MLflow Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/tune-aim.html">Aim Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/tune-comet.html">Comet Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/ax-example.html">Ax Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/hyperopt-example.html">HyperOpt Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/bayesopt-example.html">Bayesopt Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/bohb-example.html">BOHB Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/nevergrad-example.html">Nevergrad Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/examples/optuna-example.html">Optuna Example</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tune/faq.html">Ray Tune FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../serve/index.html">Ray Serve</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/getting-started.html">Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/key-concepts.html">Key Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/develop-and-deploy.html">Develop and Deploy an ML Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/model-composition.html">Deploy Compositions of Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/multi-app.html">Deploy Multiple Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/model-multiplexing.html">Model Multiplexing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/model-registries.html">Model Registry Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/configure-serve-deployment.html">Configure Ray Serve deployments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/http-guide.html">Set Up FastAPI and HTTP</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../serve/llm/index.html">Serving LLMs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/llm/quick-start.html">Quickstart</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../serve/llm/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../_collections/serve/tutorials/deployment-serve-llm/small-size-llm/README.html">Deploy a small-sized LLM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../_collections/serve/tutorials/deployment-serve-llm/medium-size-llm/README.html">Deploy a medium-sized LLM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../_collections/serve/tutorials/deployment-serve-llm/large-size-llm/README.html">Deploy a large-sized LLM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../_collections/serve/tutorials/deployment-serve-llm/vision-llm/README.html">Deploy a vision LLM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../_collections/serve/tutorials/deployment-serve-llm/reasoning-llm/README.html">Deploy a reasoning LLM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../_collections/serve/tutorials/deployment-serve-llm/hybrid-reasoning-llm/README.html">Deploy a hybrid reasoning LLM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../_collections/serve/tutorials/deployment-serve-llm/gpt-oss/README.html">Deploy gpt-oss</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../_collections/serve/tutorials/deployment-serve-llm/nemotron-3-super-120b/README.html">Deploy NVIDIA Nemotron-3-Super-120B-A12B-FP8</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../serve/llm/user-guides/index.html">User Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/configuration.html">Configuration reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/deployment-initialization.html">Deployment initialization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/multi-lora.html">Multi-LoRA deployment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/cross-node-parallelism.html">Cross-node parallelism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/data-parallel-attention.html">Data parallel attention</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/fractional-gpu.html">Fractional GPU serving</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/prefill-decode.html">Prefill/decode disaggregation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/direct-streaming.html">Direct streaming</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/prefix-aware-routing.html">Prefix-aware routing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/kv-aware-routing.html">KV-aware routing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/kv-cache-offloading.html">KV cache offloading</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/vllm-compatibility.html">vLLM compatibility</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/custom-vllm.html">Custom vLLM models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/sglang.html">SGLang integration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/tpu.html">TPU serving</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/user-guides/observability.html">Observability and monitoring</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../serve/llm/architecture/index.html">Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/architecture/overview.html">Architecture overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/architecture/core.html">Core components</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/architecture/serving-patterns/index.html">Serving patterns</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../serve/llm/architecture/routing-policies.html">Request routing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/llm/benchmarks.html">Benchmarks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/llm/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../serve/production-guide/index.html">Production Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/production-guide/config.html">Serve Config Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/production-guide/kubernetes.html">Deploy on Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/production-guide/docker.html">Custom Docker Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/production-guide/fault-tolerance.html">Add End-to-End Fault Tolerance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/production-guide/handling-dependencies.html">Handle Dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/production-guide/best-practices.html">Best practices in production</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/monitoring.html">Monitor Your Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/resource-allocation.html">Resource Allocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/autoscaling-guide.html">Ray Serve Autoscaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/asynchronous-inference.html">Asynchronous Inference</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../serve/advanced-guides/index.html">Advanced Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/app-builder-guide.html">Pass Arguments to Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/advanced-autoscaling.html">Advanced Ray Serve Autoscaling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/asyncio-best-practices.html">Asyncio and concurrency best practices in Ray Serve</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/performance.html">Performance Tuning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/dyn-req-batch.html">Dynamic Request Batching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/inplace-updates.html">Updating Applications In-Place</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/dev-workflow.html">Development Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/grpc-guide.html">Set Up a gRPC Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/replica-ranks.html">Replica ranks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/replica-scheduling.html">Replica scheduling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/gang-scheduling.html">Gang scheduling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/managing-java-deployments.html">Experimental Java API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/deploy-vm.html">Deploy on VM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/multi-app-container.html">Run Multiple Applications in Different Containers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/custom-request-router.html">Use Custom Algorithm for Request Routing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/deployment-scoped-actors.html">Use deployment-scoped actors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/advanced-guides/multi-node-gpu-troubleshooting.html">Troubleshoot multi-node GPU serving on KubeRay</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../serve/examples.html">Examples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../rllib/index.html">Ray RLlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../rllib/getting-started.html">Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rllib/key-concepts.html">Key concepts</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../rllib/env.html">Environments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/multi-agent-envs.html">Multi-agent environments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/hierarchical-envs.html">Hierarchical environments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/external-envs.html">External environments and applications</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rllib/algorithm-config.html">AlgorithmConfig API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rllib/algorithms.html">Algorithms</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../rllib/user-guides.html">User Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/advanced-api.html">Advanced Python APIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/callback.html">Callbacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/checkpoints.html">Checkpointing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/metrics-logger.html">MetricsLogger API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/single-agent-episode.html">Episodes</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../rllib/connector-v2.html">ConnectorV2 and ConnectorV2 pipelines</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../rllib/env-to-module-connector.html">Env-to-module pipelines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rllib/learner-connector.html">Learner connector pipelines</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/replay-buffers.html">Replay buffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/offline.html">Working with offline data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/rl-modules.html">RL Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/learner.html">Learner (Alpha)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/fault-tolerance.html">Fault tolerance and elastic training</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/dev.html">Install RLlib for development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/scaling-guide.html">RLlib scaling guide</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rllib/examples.html">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../rllib/new-api-stack-migration-guide.html">New API stack migration guide</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../ray-more-libs/index.html">More Libraries</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-more-libs/joblib.html">Distributed Scikit-learn / Joblib</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-more-libs/multiprocessing.html">Distributed multiprocessing.Pool</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../ray-more-libs/ray-collective.html">Ray Collective Communication Lib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-more-libs/ray-collective-custom-backend.html">Custom Collective Backends</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-more-libs/dask-on-ray.html">Using Dask on Ray</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-more-libs/raydp.html">Using Spark on Ray (RayDP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-more-libs/mars-on-ray.html">Using Mars on Ray</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-more-libs/modin/index.html">Using Pandas on Ray (Modin)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-more-libs/data_juicer_distributed_data_processing.html">Distributed Data Processing in Data-Juicer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../apis/index.html">APIs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../data/api/api.html">Ray Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../data/api/loading_data.html">Loading Data API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/api/saving_data.html">Saving Data API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/api/dataset.html">Dataset API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/api/data_iterator.html">DataIterator API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/api/execution_options.html">ExecutionOptions API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/api/checkpoint.html">Checkpoint API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/api/aggregate.html">Aggregation API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/api/grouped_data.html">GroupedData API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/api/expressions.html">Expressions API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/api/datatype.html">Data types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/api/data_context.html">Global configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/api/preprocessor.html">Preprocessor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/api/llm.html">Large Language Model (LLM) API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/api/from_other_data_libs.html">API Guide for Users from Other Data Libraries</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../train/api/api.html">Ray Train</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../train/api/torch.html">PyTorch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/api/lightning.html">PyTorch Lightning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/api/transformers.html">Hugging Face Transformers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/api/tensorflow.html">TensorFlow and Keras</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/api/xgboost.html">XGBoost</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/api/lightgbm.html">LightGBM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/api/jax.html">JAX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/api/config.html">Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/api/train-loop.html">Training function utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/api/result.html">Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/api/exceptions.html">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/api/tune-integration.html">Ray Tune integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../train/api/developer-api.html">Developer APIs</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../tune/api/api.html">Ray Tune</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/execution.html">Tune Execution (tune.Tuner)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/result_grid.html">Tune Experiment Results (tune.ResultGrid)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/trainable.html">Training in Tune (tune.Trainable, tune.report)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/search_space.html">Tune Search Space API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/suggestion.html">Tune Search Algorithms (tune.search)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/schedulers.html">Tune Trial Schedulers (tune.schedulers)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/stoppers.html">Tune Stopping Mechanisms (tune.stopper)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/reporters.html">Tune Console Output (Reporters)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/syncing.html">Syncing in Tune</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/logging.html">Tune Loggers (tune.logger)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/callbacks.html">Tune Callbacks (tune.Callback)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/env.html">Environment variables used by Ray Tune</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/integration.html">External library integrations for Ray Tune</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/internals.html">Tune Internals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tune/api/cli.html">Tune CLI (Experimental)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../serve/api/index.html">Ray Serve</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/api/application.html">Writing applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/api/handle.html">Deployment handles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/api/running.html">Running applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/api/config.html">Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/api/context.html">Runtime context</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/api/request-router.html">Request router</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/api/schema.html">Schemas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/api/exceptions.html">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/api/observability.html">Observability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/api/llm.html">LLM API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/api/cli.html">CLI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../serve/api/rest-api.html">REST API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../rllib/api/index.html">Ray RLlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/api/algorithm-config.html">Algorithm Configuration API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/api/algorithm.html">Algorithms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/api/callback.html">Callback APIs</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../rllib/api/env.html">Environments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../rllib/api/env/env_runner.html">EnvRunner API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rllib/api/env/single_agent_env_runner.html">SingleAgentEnvRunner API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rllib/api/env/single_agent_episode.html">SingleAgentEpisode API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rllib/api/env/multi_agent_env.html">MultiAgentEnv API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rllib/api/env/multi_agent_env_runner.html">MultiAgentEnvRunner API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rllib/api/env/multi_agent_episode.html">MultiAgentEpisode API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rllib/api/env/external.html">External Envs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rllib/api/env/utils.html">Env Utils</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/api/rl_modules.html">RLModule APIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/api/distributions.html">Distribution API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/api/learner.html">LearnerGroup API</a></li>
+
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/api/offline.html">Offline RL API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/api/connector-v2.html">ConnectorV2 API</a></li>
+
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/api/replay-buffers.html">Replay Buffer API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rllib/api/utils.html">RLlib Utilities</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../core/api/index.html">Ray Core</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/core.html">Core API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/scheduling.html">Scheduling API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/runtime-env.html">Runtime Env API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/utility.html">Utility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/exceptions.html">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/cli.html">Ray Core CLI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/sandboxes.html">Sandbox API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-observability/reference/cli.html">State CLI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/state.html">State API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/direct-transport.html">Ray Direct Transport (RDT) API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/job-submission.html">Python SDK API Reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/compiled-graph.html">Compiled Graph API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/autoscaler.html">Programmatic Cluster Scaling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../ray-more-libs/api/index.html">Ray integrations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-more-libs/api/spark.html">Ray on Spark API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-more-libs/api/collective.html">Ray Collective API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-more-libs/api/dask.html">Dask on Ray API</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ray-overview/ray-libraries.html">Ecosystem</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../cluster/getting-started.html">Ray Clusters</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cluster/key-concepts.html">Key Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cluster/kubernetes.html">Deploying on Kubernetes</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../cluster/vms/index.html">Deploying on VMs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../cluster/vms/getting-started.html">Getting Started</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../cluster/vms/user-guides/index.html">User Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../cluster/vms/user-guides/launching-clusters/index.html">Launching Ray Clusters on AWS, GCP, Azure, vSphere, On-Prem</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cluster/vms/user-guides/large-cluster-best-practices.html">Best practices for deploying large clusters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cluster/vms/user-guides/configuring-autoscaling.html">Configuring Autoscaling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cluster/vms/user-guides/logging.html">Log Persistence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cluster/vms/user-guides/community/index.html">Community Supported Cluster Managers</a></li>
+
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../cluster/vms/examples/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../cluster/vms/examples/ml-example.html">Ray Train XGBoostTrainer on VMs</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../cluster/vms/references/index.html">API References</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../cluster/vms/references/ray-cluster-cli.html">Cluster Launcher Commands</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cluster/vms/references/ray-cluster-configuration.html">Cluster YAML Configuration Options</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cluster/metrics.html">Collecting and monitoring metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cluster/configure-manage-dashboard.html">Configuring and managing Ray dashboard</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../cluster/running-applications/index.html">Applications Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../cluster/running-applications/job-submission/index.html">Ray Jobs Overview</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../cluster/running-applications/job-submission/quickstart.html">Quickstart using the Ray Jobs CLI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cluster/running-applications/job-submission/sdk.html">Python SDK Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/api/job-submission.html">Python SDK API Reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cluster/running-applications/job-submission/cli.html">Ray Jobs CLI API Reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cluster/running-applications/job-submission/rest.html">Ray Jobs REST API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cluster/running-applications/job-submission/api.html">Ray Jobs REST API specification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cluster/running-applications/job-submission/ray-client.html">Ray Client</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/autoscaler.html">Programmatic Cluster Scaling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cluster/faq.html">FAQ</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../cluster/package-overview.html">Ray Cluster Management API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../cluster/cli.html">Cluster Management CLI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/job-submission.html">Python SDK API Reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cluster/running-applications/job-submission/cli.html">Ray Jobs CLI API Reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/autoscaler.html">Programmatic Cluster Scaling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cluster/usage-stats.html">Usage Stats Collection</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../ray-observability/index.html">Monitoring and Debugging</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-observability/getting-started.html">Ray dashboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-observability/ray-distributed-debugger.html">Ray Distributed Debugger</a></li>
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../ray-observability/key-concepts.html">Key Concepts</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../ray-observability/user-guides/index.html">User Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../ray-observability/user-guides/debug-apps/index.html">Debugging Applications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../ray-observability/user-guides/debug-apps/general-debugging.html">Common Issues</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ray-observability/user-guides/debug-apps/debug-memory.html">Debugging Memory Issues</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ray-observability/user-guides/debug-apps/debug-hangs.html">Debugging Hangs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ray-observability/user-guides/debug-apps/debug-failures.html">Debugging Failures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ray-observability/user-guides/debug-apps/debug-worker-thread-count.html">Debugging high worker thread counts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ray-observability/user-guides/debug-apps/optimize-performance.html">Optimizing Performance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ray-observability/user-guides/debug-apps/ray-debugging.html">Using the Ray Debugger</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-observability/user-guides/cli-sdk.html">Monitoring with the CLI or SDK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-observability/user-guides/configure-logging.html">Configuring Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-observability/user-guides/profiling.html">Profiling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-observability/user-guides/jax-tpu-profiling.html">JAX profiler for Ray on Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-observability/user-guides/add-app-metrics.html">Adding Application-Level Metrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-observability/user-guides/ray-tracing.html">Tracing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-observability/user-guides/ray-event-export.html">Ray Event Export</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../ray-observability/reference/index.html">Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../core/api/state.html">State API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-observability/reference/cli.html">State CLI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-observability/reference/system-metrics.html">System Metrics</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../ray-contribute/index.html">Developer Guides</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-contribute/stability.html">API stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-contribute/api-policy.html">API policy</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../ray-contribute/getting-involved.html">Getting involved and contributing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-contribute/development.html">Building Ray from source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-contribute/ci.html">CI testing workflow on PRs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-contribute/dependency-management.html">Editing and managing Python dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-contribute/docs.html">Contributing to the Ray documentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-contribute/publishing-examples.html">Publishing an example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-contribute/publishing-examples-legacy.html">Maintaining an in-tree notebook example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-contribute/writing-style.html">Ray documentation style guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-contribute/writing-code-snippets.html">How to write code snippets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-contribute/fake-autoscaler.html">Testing autoscaling locally</a></li>
+
+<li class="toctree-l3"><a class="reference internal" href="../../ray-contribute/testing-tips.html">Tips for testing Ray programs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-contribute/debugging.html">Debugging for Ray developers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-contribute/profiling.html">Profiling for Ray developers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ray-contribute/agent-development.html">Using agents for development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../core/configure.html">Configure Ray</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-contribute/whitepaper.html">Architecture whitepapers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ray-references/glossary.html">Glossary</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../ray-security/index.html">Security</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-security/token-auth.html">Ray token authentication</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../ray-governance/index.html">Project Governance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../ray-governance/people.html">People</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">KubeRay</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Getting Started with KubeRay</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">KubeRay Operator Installation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="kuberay-operator-installation">
+<span id="kuberay-operator-deploy"></span><h1>KubeRay Operator Installation<a class="headerlink" href="#kuberay-operator-installation" title="Link to this heading">#</a></h1>
+<section id="step-1-create-a-kubernetes-cluster">
+<h2>Step 1: Create a Kubernetes cluster<a class="headerlink" href="#step-1-create-a-kubernetes-cluster" title="Link to this heading">#</a></h2>
+<p>This step creates a local Kubernetes cluster using <a class="reference external" href="https://kind.sigs.k8s.io/">Kind</a>. If you already have a Kubernetes cluster, you can skip this step.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>kind<span class="w"> </span>create<span class="w"> </span>cluster<span class="w"> </span>--image<span class="o">=</span>kindest/node:v1.26.0
+</pre></div>
+</div>
+</section>
+<section id="step-2-install-kuberay-operator">
+<h2>Step 2: Install KubeRay operator<a class="headerlink" href="#step-2-install-kuberay-operator" title="Link to this heading">#</a></h2>
+<section id="method-1-helm-recommended">
+<h3>Method 1: Helm (Recommended)<a class="headerlink" href="#method-1-helm-recommended" title="Link to this heading">#</a></h3>
+<p>Install the operator into a dedicated <code class="docutils literal notranslate"><span class="pre">ray-system</span></code> namespace rather than <code class="docutils literal notranslate"><span class="pre">default</span></code> to isolate the operator’s service account from workload pods.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>helm<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span>kuberay<span class="w"> </span>https://ray-project.github.io/kuberay-helm/
+helm<span class="w"> </span>repo<span class="w"> </span>update
+kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>ray-system
+helm<span class="w"> </span>install<span class="w"> </span>kuberay-operator<span class="w"> </span>kuberay/kuberay-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.7.0<span class="w"> </span>-n<span class="w"> </span>ray-system
+</pre></div>
+</div>
+</section>
+<section id="method-2-kustomize">
+<h3>Method 2: Kustomize<a class="headerlink" href="#method-2-kustomize" title="Link to this heading">#</a></h3>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="c1"># Install CRD and KubeRay operator into the ray-system namespace.</span>
+kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>ray-system
+kubectl<span class="w"> </span>create<span class="w"> </span>-k<span class="w"> </span><span class="s2">"github.com/kuberay-project/kuberay/ray-operator/config/default?ref=v1.7.0"</span><span class="w"> </span>-n<span class="w"> </span>ray-system
+</pre></div>
+</div>
+</section>
+</section>
+<section id="step-3-validate-installation">
+<h2>Step 3: Validate Installation<a class="headerlink" href="#step-3-validate-installation" title="Link to this heading">#</a></h2>
+<p>Confirm that the operator is running. If you installed into <code class="docutils literal notranslate"><span class="pre">ray-system</span></code>, pass <code class="docutils literal notranslate"><span class="pre">-n</span> <span class="pre">ray-system</span></code>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>ray-system
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>NAME                                READY   STATUS    RESTARTS   AGE
+kuberay-operator-6bc45dd644-gwtqv   1/1     Running   0          24s
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Getting Started with KubeRay</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="raycluster-quick-start.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">RayCluster Quickstart</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><nav class="sidebar-secondary-items sidebar-secondary__inner" aria-label="Page tools">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-create-a-kubernetes-cluster">Step 1: Create a Kubernetes cluster</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-install-kuberay-operator">Step 2: Install KubeRay operator</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-1-helm-recommended">Method 1: Helm (Recommended)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-2-kustomize">Method 2: Kustomize</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-validate-installation">Step 3: Validate Installation</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">  
+<div class="tocsection editthispage">
+  <a href="https://github.com/ray-project/ray/edit/master/doc/source/kuberay/getting-started/operator-installation.md">
+    <i class="fa-solid fa-pencil"></i>
+       Edit
+    on GitHub  
+  </a>
+</div>
+</div>
+
+</nav></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="footer-content-items footer-content__inner">
+  
+    <div class="footer-content-item"><div id="csat">
+  <div id="csat-feedback-received" class="csat-hidden">
+    <span>Thanks for the feedback!</span>
+  </div>
+  <div id="csat-inputs">
+    <span>Was this helpful?</span>
+    <div id="csat-yes" class="csat-button">
+      <svg id="csat-yes-icon" class="csat-hidden csat-icon" width="18" height="13" viewBox="0 0 18 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7.00023 10.172L16.1922 0.979004L17.6072 2.393L7.00023 13L0.63623 6.636L2.05023 5.222L7.00023 10.172Z" />
+      </svg>
+      <span>Yes</span>
+    </div>
+    <div id="csat-no" class="csat-button">
+      <svg id="csat-no-icon" class="csat-hidden csat-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7.00023 5.58599L11.9502 0.635986L13.3642 2.04999L8.41423 6.99999L13.3642 11.95L11.9502 13.364L7.00023 8.41399L2.05023 13.364L0.63623 11.95L5.58623 6.99999L0.63623 2.04999L2.05023 0.635986L7.00023 5.58599Z" />
+      </svg>
+      <span>No</span>
+    </div>
+  </div>
+  <div id="csat-textarea-group" class="csat-hidden">
+    <span id="csat-feedback-label">Feedback</span>
+    <textarea id="csat-textarea"></textarea>
+    <div id="csat-submit">Submit</div>
+  </div>
+</div></div>
+  
+</div>
+
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=0790524f97105ba85085"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=0790524f97105ba85085"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, The Ray Team.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.18.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
