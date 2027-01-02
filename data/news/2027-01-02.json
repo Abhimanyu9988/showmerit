@@ -1,0 +1,42 @@
+{
+ "date": "2027-01-02",
+ "stories": [
+  {
+   "company": "NIST",
+   "title": "NIST now lists P-256 and Ed25519 as deprecated",
+   "what": "NIST has deprecated elliptic curves smaller than 384 bits and recommends moving off them now. After 31 December 2027 it disallows them, except for verifying signatures and recomputing keys for information that's already protected. RSA and the larger curves are deprecated after 31 December 2028.",
+   "why": "Start with a list of where you use P-256, Ed25519 and RSA. The replacements NIST names are ML-KEM, ML-DSA and SLH-DSA, and the new dates also come as JSON and CSV.",
+   "source": "NIST Computer Security Resource Center",
+   "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition",
+   "source_date": "2026-12-30"
+  },
+  {
+   "company": "Anthropic",
+   "title": "Anthropic says Claude chat titles went to its fraud vendor by mistake",
+   "what": "Anthropic says titles of chats, projects and artifacts on Claude web and Desktop were sent to Sift, which it uses to spot fake accounts, between June 2024 and December 2026. In some limited cases mobile location was sent too, if you had granted location access. It says full conversations weren't shared.",
+   "why": "Refresh any open Claude tabs, restart Claude Desktop, and update the phone app to 1.260709 or later. Anthropic says the API and Claude Code in the terminal weren't affected, and that Sift is working with it to delete the data.",
+   "source": "Claude Help Center",
+   "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+  },
+  {
+   "company": "MCP",
+   "title": "MCP file server 3.0.0 refuses options and arguments it doesn't know",
+   "what": "Start the server with an option it doesn't know, like --readonly instead of --read-only, and 3.0.0 won't start. It also refuses tool arguments it doesn't recognize. Up to 2.6.0 those were ignored, so a call with dry_run: true made a real edit, because the right name is dryRun.",
+   "why": "Check the spelling in your config before you move to 3.0.0: it's --read-only and dryRun. If the server won't start after the update, look for a mistyped option.",
+   "source": "npm, server-filesystem 3.0.0 README",
+   "url": "https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem/v/3.0.0",
+   "source_date": "2027-01-01",
+   "tested": "We ran 2.6.0 and 3.0.0 on two runners, with the same result on both. With --readonly, 2.6.0 started with a warning about a missing directory and wrote a file; with dry_run: true it changed the file. 3.0.0 refused both, but we didn't try it in Claude Code or Claude Desktop, or on macOS or Windows.",
+   "run": "https://github.com/Abhimanyu9988/showmerit/actions/runs/53257176146"
+  },
+  {
+   "company": "AWS",
+   "title": "Kimi K3.2 Flash is on Amazon Bedrock",
+   "what": "Moonshot AI's open-weight model takes image and video inputs and has a 1-million-token context. AWS suggests it for high-volume work that needs quick answers, like document processing, pulling out information and parallel coding agents. It's in all commercial AWS Regions where Bedrock is available, through cross-Region inference.",
+   "why": "For complex planning and code review, AWS says K3.1 Pro is still the stronger choice. The announcement gives no price, so look that up before you send it a lot of work.",
+   "source": "AWS What's New",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+   "source_date": "2026-12-30"
+  }
+ ]
+}
